@@ -1,4 +1,521 @@
 {
+  "2.2.32": {
+    "version": "2.2.32",
+    "title": "Patch Notes 2.2.32 (Advanced Server)",
+    "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.32_(Advanced_Server)",
+    "date": "2026-11-29",
+    "dateSource": "wiki",
+    "summary": "Mga Hero Adjustment para sa 5 hero, kasama ang Revamped Natalia at Dori · Gatotkaca Gameplay Improvements · Main Interface at System Optimizations · Bang Bang Mode Skill Draft Adjustments",
+    "designerNotes": [],
+    "newHeroes": [],
+    "heroes": [
+      {
+        "name": "Ixia",
+        "type": "buff",
+        "tag": null,
+        "intro": "Hindi makagalaw si Ixia sa panahon ng kanyang Ultimate, na naglilimita sa halaga ng Movement Speed ​​boost ng Skill 1. Dahil dito, hindi gaanong nahilig ang mga manlalaro na bumili ng Boots para sa kanya. Kaya naman ginawa naming mas mahalaga sa kanya ang Movement Speed.",
+        "sections": [
+          {
+            "name": "Skill 3",
+            "slot": null,
+            "type": "buff",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "text": "Bagong Epekto: Habang nasa Full Barrage state, kino-convert ng Ixia ang bawat 2 puntos ng dagdag na Movement speed sa 1% na Attack speed. Maaari siyang makakuha ng hanggang 100% na Attack speed sa ganitong paraan."
+              }
+            ]
+          },
+          {
+            "name": "Passive",
+            "slot": null,
+            "type": "adjust",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "text": "Inalis na Epekto: Kino-convert ang bawat 1% Crit Chance sa 3 Pisikal na Pag-atake."
+              },
+              {
+                "text": "Inalis na Epekto: Kino-convert ang bawat 1% Crit Damage sa 2 Pisikal na Pag-atake."
+              },
+              {
+                "label": "Damage ng Dash",
+                "before": "300 (+110% Total Physical Attack)",
+                "after": "300 (+ 25 x Hero Level) (+ 80% Total Physical Attack) (only the Physical Attack Bonus portion can Crit)."
+              },
+              {
+                "text": "Bagong Epekto: Nagbibigay ng 125% dash damage sa creeps."
+              }
+            ]
+          },
+          {
+            "name": "Skill 1",
+            "slot": null,
+            "type": "buff",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "text": "Bagong Epekto: Nagdudulot ng 150% dagdag na damage sa mga minions."
+              }
+            ]
+          }
+        ],
+        "slug": "ixia"
+      },
+      {
+        "name": "Popol and Kupa",
+        "type": "nerf",
+        "tag": null,
+        "intro": "Bahagyang nabawasan ang lakas ni Popol at Kupa bilang Jungler.",
+        "sections": [
+          {
+            "name": "Passive",
+            "slot": null,
+            "type": "nerf",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "label": "Ang Karagdagang Damage ni Kupa sa Mga Kilabot",
+                "before": "77 + 3 x Hero Level",
+                "after": "70"
+              }
+            ]
+          },
+          {
+            "name": "Skill 1",
+            "slot": null,
+            "type": "nerf",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "label": "Nakuha ang Attack speed sa bawat Mark Stack",
+                "before": "6%-10%",
+                "after": "6%"
+              }
+            ]
+          },
+          {
+            "name": "Skill 2",
+            "slot": null,
+            "type": "nerf",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "label": "Dagdag Movement speed",
+                "before": "250-400",
+                "after": "250-355"
+              }
+            ]
+          }
+        ],
+        "slug": "popol-and-kupa"
+      },
+      {
+        "name": "Atlas",
+        "type": "nerf",
+        "tag": null,
+        "intro": "Bahagyang ibinalik ang nakaraang pagtaas sa tibay ng Atlas.",
+        "sections": [
+          {
+            "name": "Passive",
+            "slot": null,
+            "type": "nerf",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "label": "Nakuha ang Physical at Magic Defense Habang Malamig na Hininga",
+                "before": "25 (+0.8% Extra HP)",
+                "after": "20 (+0.7% Extra HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "atlas"
+      },
+      {
+        "name": "Dori",
+        "type": "adjust",
+        "tag": null,
+        "intro": "Ibinalik ang cooldown ng Skill 2 at inalis ang Movement Speed ​​boost nito.",
+        "sections": [
+          {
+            "name": "Skill 2",
+            "slot": null,
+            "type": "adjust",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "label": "Cooldown",
+                "before": "4.5s",
+                "after": "3.5s"
+              },
+              {
+                "text": "Inalis ang Movement Speed ​​boost na nakuha pagkatapos matamaan ang isang target."
+              }
+            ]
+          }
+        ],
+        "slug": "dori"
+      }
+    ],
+    "sections": [
+      {
+        "category": "system",
+        "title": "A. Gatotkaca Gameplay Improvements",
+        "entries": [],
+        "lines": [
+          {
+            "text": "Napansin namin na ang pagpapanatiling nakikita ang landing area ay higit na mahalaga kaysa sa pagsubaybay sa posisyon ni Gatotkaca sa panahon ng kanyang Ultimate. Kapag sinimulan na niyang i-cast ang kanyang Ultimate, nananatili na ngayon ang camera sa landing area sa halip na bumalik sa kanya. Pinapanatili nitong nakikita ang buong landing area sa buong cast.",
+            "level": 0,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "A. Pangunahing Interface - Itinatampok na Hero Update",
+        "entries": [],
+        "lines": [
+          {
+            "text": "Na-update ang pangunahing screen upang itampok ang bagong hero na si Dori gamit ang bagong feature ng pagpapakita ng video.",
+            "level": 1,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "B. Pangunahing Interface Clarity Optimizations",
+        "entries": [],
+        "lines": [
+          {
+            "text": "Upang panatilihing malinis at malinaw ang pangunahing interface, itatago ang shortcut ng [Manage Resources] kapag na-download na ang lahat ng karagdagang mapagkukunan. Maa-access pa rin ang page sa pamamagitan ng Mga Setting > Pamahalaan ang Mga Mapagkukunan.",
+            "level": 1,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "Mga Wallpaper ng Hero",
+        "entries": [],
+        "lines": [
+          {
+            "text": "Pumunta sa background ng display ng sinumang hero. I-tap ang [Wallpaper] sa ibabang kaliwang sulok para mag-browse ng high-resolution na hero at skin artwork. I-save ito sa iyong device sa isang tap at itakda ang iyong paboritong hero bilang wallpaper ng iyong telepono.",
+            "level": 1,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "A. Bang Bang Mode",
+        "entries": [],
+        "lines": [
+          {
+            "text": "[Bang Bang: Mga Pagsasaayos ng Skill Draft]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "1. Inalis ang paghihigpit sa Ultimate ni Yu Zhong habang aktibo ang Ultimate ni Sora.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "2. Hindi pinagana ang Ultimates ng Aldous, Classic Zilong, Lylia, at Argus habang naka-attach si Zhask o Angela sa pamamagitan ng kanilang Ultimate. Pinipigilan nito ang mga hindi sinasadyang pag-tap sa pag-aaksaya ng kanilang mga Ultimate. Inilipat ang napiling button ng skill ng Hirara upang hindi na ito mag-overlap sa mga sariling button ng skill ng manlalaro.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "3. Na-disable din ang Ultimate ni Layla at Aurora habang aktibo ang Ultimate ni Yu Zhong.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "4. Na-disable din ang Ultimate ni Xavier habang aktibo ang Skill 2 ni Balmond.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "[Iba pang Pagsasaayos]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "1. General Mode Attribute Adjustment: Lubos na nabawasan ang cooldown ni Regen.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "2. Mga Pangkalahatang Katangian para sa Mga Mahilig sa Draft ng Skill: Lubos na tumaas ang base na Movement speed.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "3. Maaari mo na ngayong kumpletuhin ang 5VS5 na mga gawain sa kaganapan sa Bang Bang Mode.",
+            "level": 1,
+            "type": null
+          }
+        ]
+      }
+    ],
+    "balance": {
+      "buff": 1,
+      "nerf": 2,
+      "adjust": 1
+    }
+  },
+  "2.2.30": {
+    "version": "2.2.30",
+    "title": "Patch Notes 2.2.30 (Advanced Server)",
+    "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.30_(Advanced_Server)",
+    "date": "2026-11-29",
+    "dateSource": "wiki",
+    "summary": "Mga Hero Adjustment para sa 5 hero, kabilang ang Revamped Natalia, Atlas, at Aldous · Battlefield Effect Test: Glowing Lantern · Control Optimizations · Ipinakilala ang Bagong Bang Bang Mode",
+    "designerNotes": [],
+    "newHeroes": [],
+    "heroes": [
+      {
+        "name": "Atlas",
+        "type": "buff",
+        "tag": null,
+        "intro": "Dati naming binawasan ang mga kakayahan ng crowd control ng Atlas. Sa pagkakataong ito, katamtaman naming pinataas ang kanyang tibay upang matulungan siyang makatanggap ng damage pagkatapos makipag-ugnayan. Passive:",
+        "sections": [
+          {
+            "name": null,
+            "slot": null,
+            "type": null,
+            "tag": null,
+            "generic": false,
+            "changes": [
+              {
+                "label": "Nakuha ang Physical at Magic Defense sa panahon ng Frigid Breath",
+                "before": "20 (+0.5% Extra HP)",
+                "after": "25 (+0.8% Extra HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "atlas"
+      },
+      {
+        "name": "Aldous",
+        "type": "buff",
+        "tag": null,
+        "intro": "Bahagyang nabawasan ang cooldown ng Skill 2. Skill 2:",
+        "sections": [
+          {
+            "name": null,
+            "slot": null,
+            "type": null,
+            "tag": null,
+            "generic": false,
+            "changes": [
+              {
+                "label": "Cooldown",
+                "before": "9.5s",
+                "after": "8s"
+              }
+            ]
+          }
+        ],
+        "slug": "aldous"
+      },
+      {
+        "name": "Dori",
+        "type": "nerf",
+        "tag": null,
+        "intro": "Bahagyang nadagdagan ang mga cooldown ng mga skill sa pagkontrol. Skill 1:",
+        "sections": [
+          {
+            "name": null,
+            "slot": null,
+            "type": null,
+            "tag": null,
+            "generic": false,
+            "changes": [
+              {
+                "label": "Cooldown",
+                "before": "12-10s",
+                "after": "14-10s"
+              },
+              {
+                "label": "Cooldown",
+                "before": "12-10s",
+                "after": "14-10s"
+              }
+            ]
+          }
+        ],
+        "slug": "dori"
+      },
+      {
+        "name": "Masha",
+        "type": "nerf",
+        "tag": null,
+        "intro": "Dahil sa mga pagpapahusay ng skill ni Masha, mas madaling ma-trigger ang Sugat, at mas madalas ang pag-atake ng kanyang kuko. Para makabawi, bahagyang nabawasan namin ang damage niya sa Sugat at HP Regen. Passive:",
+        "sections": [
+          {
+            "name": null,
+            "slot": null,
+            "type": null,
+            "tag": null,
+            "generic": false,
+            "changes": [
+              {
+                "label": "Passive Damage",
+                "before": "Extra Physical Damage equal to 3%",
+                "after": "2% of Max HP"
+              },
+              {
+                "label": "Passive HP Regen",
+                "before": "4-10% Max HP",
+                "after": "3-6% Max HP"
+              },
+              {
+                "label": "Damage",
+                "before": "120-240 (+ 80% Extra Physical Attack)",
+                "after": "60-240 (+40% Extra Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "masha"
+      }
+    ],
+    "sections": [
+      {
+        "category": "system",
+        "title": "A. Pagsubok sa Epekto ng Battlefield",
+        "entries": [],
+        "lines": [
+          {
+            "text": "[Nagliliwanag na Lantern]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "Nagdagdag ng dalawang bagong buff para sa Lantern Bearer:",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "1. Mabilis na Respawn: Ang oras ng Respawn ay lubhang nababawasan para sa unang kamatayan sa bawat round.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "2. Extra Bounty: Minion kills, creep kills, at enemy hero kills or assists magbigay ng malaking extra Gold.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "Gamitin ang Golden Lantern para sa mas malaking kalamangan sa labanan!",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "Tandaan: Ang mode na ito ay kasalukuyang sinusubok at magiging available paminsan-minsan sa panahon ng pagsubok. Mangyaring sumangguni sa in-game na impormasyon para sa aktwal na kakayahang magamit nito. Salamat sa iyong pag-unawa!",
+            "level": 0,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "B. Kontrolin ang Mga Pag-optimize",
+        "entries": [],
+        "lines": [
+          {
+            "text": "1. Nag-enable ng directional aiming indicator para sa ilang hero, kahit na naka-disable ang Basic Attack Smart Targeting. I-hold at i-drag ang Basic Attack para ipakita ito.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "2. Nagdagdag ng opsyon na nakapirming offset ng camera upang panatilihing nakikita ang larangan ng digmaan sa isang piniling direksyon. Dapat nitong bawasan ang pangangailangan na paulit-ulit na i-drag ang screen.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "3. I-tap ang maliit na button ng camera upang i-offset ang camera sa direksyon ng paggalaw ng hero. I-tap muli upang mas kamakailan.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "4. Pindutin ang pindutan ng maliit na camera upang buksan ang direksyon ng gulong. I-drag upang piliin ang direksyon ng offset ng camera, pagkatapos ay bitawan upang i-lock ito.",
+            "level": 1,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "A. Bang Bang Mode",
+        "entries": [],
+        "lines": [
+          {
+            "text": "Minamahal na Manlalaro, para bigyan ka ng mas magkakaibang at mabilis na karanasan sa 5VS5, plano naming ilunsad ang bagong [Bang Bang Mode] sa 10/30.",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "[Gabay sa Bang Bang Mode]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "Maligayang pagdating sa Bang Bang Mode! Ito ay isang mabilis na 5VS5 mode na walang mga paghihigpit sa pagpili ng tungkulin. Ang ginto at EXP mula sa mga creep at minions ay ibinibigay nang buo sa hanggang 2 manlalaro na nasa loob ng saklaw. Sa 8 minutong marka, ang parehong mga koponan ay nagpatawag ng isang Golem, at lahat ng mga manlalaro ay nakakulong sa isang maliit na lugar sa Mid Lane. Talunin ang kalaban na si Golem para manalo sa laban-at ang huling teamfight! Magtatampok ang Bang Bang Mode ng iba't ibang variant ng gameplay sa paglipas ng panahon. Ang kasalukuyang variant ay ipapakita sa entry point ng mode. Magsisimula tayo sa Bang Bang Overdrive, Bang Bang Skill Draft, at Bang Bang Physique. Ang mga variant na ito ay iikot bawat 3 araw.",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "[Bang Bang Overdrive Guide]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "Sa Bang Bang Overdrive, lahat ng manlalaro ay nagsisimula sa pinataas na Cooldown Reduction at Attack Speed, na may mas mataas na cap para sa dalawa. Ang mga takip ng antas at kagamitan ay tumaas din. Pagkatapos ng unang pagpatay, isang random na manlalaro ang nakakakuha ng Overdrive Core sa loob ng 1 minuto bawat minuto! Ang Overdrive Core ay lalong nagpapataas ng kanilang Cooldown Reduction, Attack Speed, at kani-kanilang caps! Pagkatapos ng 6 na minuto, lahat ng manlalaro ay makakakuha ng Overdrive Core para sa walang tigil na pagkilos!",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "[Bang Bang Skill Draft Guide]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "Ang mga hero ay natututo sa isa't isa sa buong larangan ng digmaan! Sa Bang Bang Skill Draft, ang mga hero ay nakakakuha ng 1 skill mula sa isa pang hero sa 1, 4, at 7 minuto. Ang mga skill ay nakukuha sa pamamagitan ng isang halo ng mga random na draw at pagpili ng manlalaro. Pagsamahin ang masaya at makapangyarihang mga skill upang lumikha ng isang one-of-a-kind na hero na may walang limitasyong potensyal! Ang antas ng skill ng mga kasanayang nakuha ay tumataas sa bawat pag-ikot!",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "[Bang Bang Physique Guide]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "Lambingin ang iyong katawan at lalong lumakas! Sa Bang Bang Physique, patuloy na kumpletuhin ang napili mong gawain sa simula ng laban para makakuha ng Physique Potions. Inumin ang mga ito para sa walang limitasyong paglago ng istatistika!",
+            "level": 0,
+            "type": null
+          }
+        ]
+      }
+    ],
+    "balance": {
+      "buff": 2,
+      "nerf": 2,
+      "adjust": 0
+    }
+  },
   "1.8.92": {
     "version": "1.8.92",
     "title": "Patch Notes 1.8.92 (Advanced Server)",
@@ -15291,1459 +15808,6 @@
       "buff": 13,
       "nerf": 13,
       "adjust": 1
-    }
-  },
-  "1.8.24": {
-    "version": "1.8.24",
-    "title": "Patch Notes 1.8.24 (Advanced Server)",
-    "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_1.8.24_(Advanced_Server)",
-    "date": "2023-09-27",
-    "dateSource": "notes",
-    "summary": "Aurora revamp, Argus YSS at Balmond experiments, at Selena Moskov nerf",
-    "designerNotes": [],
-    "newHeroes": [
-      {
-        "title": "Binagong Hero: Frost Oracle - Aurora",
-        "slug": "aurora",
-        "kind": "revamp"
-      }
-    ],
-    "heroes": [
-      {
-        "name": "Argus",
-        "type": "buff",
-        "tag": null,
-        "intro": "Mga Pang-eksperimentong Pagsasaayos: Ang kasalukuyang gameplay ni Argus ay medyo mura. Ang kanyang Ultimate ay tila parehong nakakasakit at nagtatanggol, ngunit sa katunayan, mahirap makamit ang nais na epekto. Ang Curse Damage ng Meteoric Sword ay bumubuo ng maraming lakas niya, ngunit hindi ito tumutugma sa kanyang istilo ng pag-spam ng Basic Attack. Kaya't nagpasya kaming muling idisenyo ang set ng skill at karanasan sa pakikipaglaban ni Argus.",
-        "sections": [
-          {
-            "name": "Warmonger",
-            "slot": "Passive",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Dagdag Pisikal na Damage",
-                "before": "155 + 100% Total Physical Attack",
-                "after": "100% Total Physical Attack"
-              },
-              {
-                "text": "Bagong Epekto: Hindi pinapansin ng Extra Attack ang 50% ng Physical Defense ng target."
-              },
-              {
-                "text": "Ang lohika ng Skill Recharge ng Malice Energy ay naayos mula sa recharging batay sa pinsalang natamo, hanggang sa muling pagkarga bawat segundo at sa bawat Basic Attack (ang kritikal na hit ay nagbibigay ng dagdag na recharge)."
-              }
-            ]
-          },
-          {
-            "name": "Demonic Grip",
-            "slot": "Skill 1",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Bahagyang nabawasan ang distansya ng gitling kapag ginamit muli"
-              },
-              {
-                "text": "Tumaas ang bilis ng gitling kapag ginamit muli"
-              }
-            ]
-          },
-          {
-            "name": "Meteoric Sword",
-            "slot": "Skill 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Bagong Epekto: Ang damage sa Meteoric Sword ay binibilang na ngayon bilang Basic Attack damage at maaaring mag-trigger ng Attack Effect."
-              },
-              {
-                "text": "Bagong Epekto: Ang pagitan ng pag-atake ng Meteoric Sword ngayon ay umiikli habang tumataas ang Attack speed."
-              },
-              {
-                "text": "Bagong Epekto: Ang Basic Attack ni Argus laban sa isang sinumpa na target ay magbibigay ng dobleng bilis ng pagsingil ng Malice Energy."
-              },
-              {
-                "text": "Inalis na Epekto: Ang sumpa ay hindi na nagdudulot ng damage."
-              }
-            ]
-          },
-          {
-            "name": "Eternal Evil",
-            "slot": "Ultimate",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Bagong Epekto: Passive na pinapataas ng Argus ang bilis ng pag-charge ng Malice Energy."
-              },
-              {
-                "text": "Inalis na Epekto: Permanenteng nakakakuha si Argus ng 10-30 Pisikal na Pag-atake."
-              }
-            ]
-          }
-        ],
-        "slug": "argus"
-      },
-      {
-        "name": "Yi Sun-shin",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Pang-eksperimentong pagsasaayos: Inayos namin ang Passive ni Yi Sun-shin para maging mas malinaw ang kanyang layunin sa Basic Attack. Ang damage sa arrow ng kanyang Skill 2 ay nadagdagan din nang husto upang lumikha ng karanasan na maaaring sirain ni Yi Sun-shin ang kalaban sa isang pag-atake matapos silang tamaan ng isang ganap na naka-charge na shot.",
-        "sections": [
-          {
-            "name": "Heavenly Vow",
-            "slot": "Passive",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Revamped Effect: Ang Basic Attack ng longbow ay magdaragdag ng Battle Scars sa target, hanggang 4 na stack. Maaaring ubusin ng Basic Attack ng glaive ang lahat ng Battle Scars sa target at mapataas ang damage ng Basic Attack na iyon."
-              }
-            ]
-          },
-          {
-            "name": "Traceless",
-            "slot": "Skill 1",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Binagong Pagbawas ng CD: Ang bawat stack ng Battle Scars na nakonsumo ay binabawasan ng 1s ang cooldown ng skill na ito."
-              }
-            ]
-          },
-          {
-            "name": "Blood Floods",
-            "slot": "Skill 2",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Inalis ang slash para sa Skill 2"
-              },
-              {
-                "label": "Damage ng Arrow",
-                "before": "240-240 + 80% Total Physical Attack",
-                "after": "240-390 + 80%-130% Total Physical Attack"
-              },
-              {
-                "text": "Ang kasanayang ito ay maaaring magdagdag ng Battle Scars sa target, at ang bilang ng mga stack na idinagdag ay tataas sa oras ng pag-charge."
-              }
-            ]
-          },
-          {
-            "name": "Mountain Shocker",
-            "slot": "Ultimate",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Ang kasanayang ito ay maaaring magdagdag ng Battle Scars sa target."
-              }
-            ]
-          }
-        ],
-        "slug": "yi-sun-shin"
-      },
-      {
-        "name": "Chang'e",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Gusto naming makayanan ni Chang'e ang magandang damage nang walang mataas na Passive stack, at mapahusay ang kanyang kakayahang pabagalin ang mga kaaway nang sabay.",
-        "sections": [
-          {
-            "name": "Trouble Maker",
-            "slot": "Passive",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Inalis ang epekto ng pagtaas ng damage, pinapabagal ang target ng 1% para sa bawat stack, hanggang 20%."
-              }
-            ]
-          },
-          {
-            "name": "Starmoon Shockwave",
-            "slot": "Skill 1",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage",
-                "before": "300-450 + 120% Magic Power",
-                "after": "350-500 + 130% Magic Power"
-              },
-              {
-                "label": "Mabagal na Epekto",
-                "before": "20%",
-                "after": "10%"
-              }
-            ]
-          },
-          {
-            "name": "Crescent Moon",
-            "slot": "Skill 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Dagdag na Pisikal na Attack Bonus",
-                "before": "15%",
-                "after": "35%"
-              }
-            ]
-          },
-          {
-            "name": "Meteor Shower",
-            "slot": "Ultimate",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage",
-                "before": "50-80 + 30% Magic Power",
-                "after": "60-90 + 33% Magic Power"
-              }
-            ]
-          }
-        ],
-        "slug": "chang-e"
-      },
-      {
-        "name": "Balmond",
-        "type": "buff",
-        "tag": null,
-        "intro": "Pagsasaayos ng eksperimento: Na-optimize na karanasan sa pagkontrol. Gusto naming maging mas makinis ang mga combo ni Balmond. Ang pagsasaayos na ito ay nag-o-optimize din sa problema na madalas na nakaligtaan ni Balmond ang kanyang Ultimate nang malapitan.",
-        "sections": [
-          {
-            "name": "Cyclone Sweep",
-            "slot": "Skill 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Bagong Epekto: Ang cyclone sweep ay hindi maaantala ng mga kakayahan sa pagkontrol (maaaring maantala ito ng airborne effect)"
-              },
-              {
-                "text": "Bagong Epekto: Makakuha ng 20% ​​Movement Speed ​​na bonus sa panahon ng skill cast."
-              },
-              {
-                "label": "Damage sa Base",
-                "before": "50-200 + 50% Total Physical Attack",
-                "after": "25-100 + 25% Total Physical Attack, double the hit rate (Total Damage remains unchanged)."
-              }
-            ]
-          },
-          {
-            "name": "Lethal Counter",
-            "slot": "Ultimate",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Nadagdagang hanay ng skill at na-optimize na visual effect"
-              },
-              {
-                "text": "Bagong Epekto: Ang skill ay hindi maaantala ng mga control effect."
-              }
-            ]
-          }
-        ],
-        "slug": "balmond"
-      },
-      {
-        "name": "Moskov",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Dahil ang teleport mula sa Ultimate ni Moskov ay nagbibigay sa kanya ng napakalakas na micro potential, na-nerf namin ang kanyang Ultimate damage para balansehin ang mga bagay. In-optimize din namin ang kanyang Basic Attack control habang nililigawan ang kapangyarihan ng ilang iba pang bahagi.",
-        "sections": [
-          {
-            "name": "Mga Katangian",
-            "slot": null,
-            "type": "nerf",
-            "tag": null,
-            "generic": true,
-            "changes": [
-              {
-                "label": "Paglago ng Pisikal na Pag-atake",
-                "before": "15.5",
-                "after": "12.5"
-              },
-              {
-                "label": "Paglago ng HP",
-                "before": "143",
-                "after": "128"
-              }
-            ]
-          },
-          {
-            "name": "Basic Attack",
-            "slot": null,
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Bahagyang pinaikli ang kanyang Basic Attack's foreswing time para mas makinis."
-              }
-            ]
-          },
-          {
-            "name": "Abyss Walker",
-            "slot": "Skill 1",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Bonus sa Attack speed",
-                "before": "1.15-1.4",
-                "after": "1.15-1.35"
-              }
-            ]
-          },
-          {
-            "name": "Spear of Destruction",
-            "slot": "Ultimate",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage sa Base",
-                "before": "500-700",
-                "after": "340-500"
-              },
-              {
-                "text": "Binawasan ang Penetrate Damage sa 1.1 beses na Base Damage."
-              }
-            ]
-          }
-        ],
-        "slug": "moskov"
-      },
-      {
-        "name": "Vale",
-        "type": "buff",
-        "tag": null,
-        "intro": "Pag-optimize: Ganap na na-upgrade ang mga skill effect ni Vale! Ang pangkalahatang mga epekto ay higit na naaayon sa kasalukuyang gameplay.",
-        "sections": [
-          {
-            "name": "Windblow",
-            "slot": "Skill 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Ang natitirang tagal ng whirlwind",
-                "before": "2s",
-                "after": "1.6s (total damage remains unchanged)"
-              }
-            ]
-          },
-          {
-            "name": "Windstorm",
-            "slot": "Ultimate",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Bagong Epekto: Habang tumatagal ang Windstorm, magpapatuloy itong haharapin ang maliit na halaga ng damage sa mga kaaway sa loob ng saklaw."
-              },
-              {
-                "label": "Tagal ng bagyo",
-                "before": "2s",
-                "after": "1.6s"
-              }
-            ]
-          }
-        ],
-        "slug": "vale"
-      },
-      {
-        "name": "Aldous",
-        "type": "buff",
-        "tag": null,
-        "intro": "Pagkatapos ng huling pagsasaayos, nalaman namin na ang bilis ng pagbuo ng stack ni Aldous ay makabuluhang napabuti. Ngunit napansin din namin na gusto ng mga manlalaro na maging mas malakas siya sa late game. Kaya nagpasya kaming gumawa ng ilang mga pagbabago.",
-        "sections": [
-          {
-            "name": "Contract Soul Steal",
-            "slot": "Skill 1",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Soul Steal Upper Limit",
-                "before": "500",
-                "after": "800"
-              }
-            ]
-          },
-          {
-            "name": "Contract Chase Fate",
-            "slot": "Ultimate",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage",
-                "before": "400-600 + 10% of target's Max HP",
-                "after": "250-400 + 8% of target's Max HP"
-              }
-            ]
-          }
-        ],
-        "slug": "aldous"
-      },
-      {
-        "name": "Masha",
-        "type": "buff",
-        "tag": null,
-        "intro": "Nalaman namin na ang Skill 1 ni Masha ay masyadong malakas, na nagiging sanhi ng kanyang pagiging napakalakas sa mid-game kaysa sa late-game. Ang pagsasaayos na ito ay naglilipat ng ilan sa mga katangian ng Attack speed mula sa mga skill patungo sa normal na paglaki, at bahagyang binabawasan ang cooldown ng Skill 1 sa unang bahagi ng laro.",
-        "sections": [
-          {
-            "name": "Attributes",
-            "slot": null,
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Pangunahing Attack speed",
-                "before": "95%",
-                "after": "103%"
-              },
-              {
-                "label": "Paglago/Antas ng Attack speed",
-                "before": "0",
-                "after": "3%"
-              }
-            ]
-          },
-          {
-            "name": "Wild Power",
-            "slot": "Skill 1",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Pagtaas ng Attack speed",
-                "before": "50%-100%",
-                "after": "50%"
-              },
-              {
-                "label": "Cooldown",
-                "before": "12-9s",
-                "after": "10s"
-              }
-            ]
-          }
-        ],
-        "slug": "masha"
-      },
-      {
-        "name": "Khaleed",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Dahil sa mga pagbabago noong nakaraang linggo, hindi na kailangan ang pagtaas ng damage sa Skill 1 ni Khaleed. Kaya't nagpasya kaming alisin ang epektong ito at bahagyang pahusayin ang kanyang kakayahang mag-clear ng mga lane sa mid-to-late na laro.",
-        "sections": [
-          {
-            "name": "Desert Tornado",
-            "slot": "Skill 1",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage sa Base",
-                "before": "180-480 + 125% Physical Attack",
-                "after": "200-525 + 135% Physical Attack"
-              },
-              {
-                "label": "Inalis ang Epekto",
-                "before": "15% damage increase per hit Damage on Minions: 50%",
-                "after": "50%-75%"
-              }
-            ]
-          }
-        ],
-        "slug": "khaleed"
-      },
-      {
-        "name": "Selena",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Bahagyang nabawasan ang kanyang lakas pagkatapos namin siyang gawing mas madaling maglaro, at na-optimize ang kanyang mga paglalarawan ng skill",
-        "sections": [
-          {
-            "name": "Symbiosis",
-            "slot": "Passive",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Ang mga Basic Attack sa ilalim ng Abyssal form ay hindi na magpapasabog sa Abyssal Mark."
-              },
-              {
-                "label": "Pagpapalakas ng Movement speed",
-                "before": "30%-45%",
-                "after": "20%-50%"
-              },
-              {
-                "label": "Cooldown",
-                "before": "4.5s",
-                "after": "5s"
-              }
-            ]
-          }
-        ],
-        "slug": "selena"
-      },
-      {
-        "name": "Dyrroth",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Ang Dyrroth ay nabalanse pagkatapos ng ilang mga pagsasaayos. Sa pagkakataong ito, napagpasyahan naming i-buff ang kanyang damage ngunit i-nerf ang kanyang cooldown, para magkaroon ng mas magandang karanasan si Dyrroth kapag nag-cast ng mga skill habang pinapanatili ang kanyang pangkalahatang lakas.",
-        "sections": [
-          {
-            "name": "Wrath of the Abyss",
-            "slot": "Passive",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage sa Base",
-                "before": "120% Total Physical Attack",
-                "after": "130% Total Physical Attack"
-              }
-            ]
-          },
-          {
-            "name": "Burst Strike",
-            "slot": "Skill 1",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Bahagyang nadagdagan ang cooldown ng skill."
-              }
-            ]
-          },
-          {
-            "name": "Spectre Step",
-            "slot": "Skill 2",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Bahagyang tumaas ang Damage at CD"
-              }
-            ]
-          }
-        ],
-        "slug": "dyrroth"
-      },
-      {
-        "name": "Ixia",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Binawasan ang potensyal na damage sa mid-late game ni Ixia.",
-        "sections": [
-          {
-            "name": "Mga Katangian",
-            "slot": null,
-            "type": "nerf",
-            "tag": null,
-            "generic": true,
-            "changes": [
-              {
-                "label": "Paglago ng Pisikal na Pag-atake",
-                "before": "10",
-                "after": "7"
-              }
-            ]
-          },
-          {
-            "name": "Siphon Starlium",
-            "slot": "Passive",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Inalis ang paglaki ng damage na \"Siphon Starlium\" mula sa pag-upgrade ng antas ng hero."
-              }
-            ]
-          }
-        ],
-        "slug": "ixia"
-      },
-      {
-        "name": "Ixia",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Binawasan ang potensyal na damage sa mid-late game ni Ixia.",
-        "sections": [
-          {
-            "name": "Mga Katangian",
-            "slot": null,
-            "type": "nerf",
-            "tag": null,
-            "generic": true,
-            "changes": [
-              {
-                "label": "Paglago ng Pisikal na Pag-atake",
-                "before": "10",
-                "after": "7"
-              }
-            ]
-          },
-          {
-            "name": "Siphon Starlium",
-            "slot": "Passive",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Inalis ang paglaki ng damage na \"Siphon Starlium\" mula sa pag-upgrade ng antas ng hero."
-              }
-            ]
-          }
-        ],
-        "slug": "ixia"
-      },
-      {
-        "name": "Rafaela",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Matapos magkaroon ng mabagal na kaligtasan sa sakit si Rafaela, ang kanyang sariling Movement Speed ​​bonus effect ay medyo masyadong mataas. Nagpasya kaming bawasan ang base na Movement Speed ​​na bonus at bahagyang taasan ang Magic Power bonus.",
-        "sections": [
-          {
-            "name": "Holy Healing",
-            "slot": "Skill 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Bonus na Bilis ng Base Movement",
-                "before": "30%",
-                "after": "15%"
-              },
-              {
-                "label": null,
-                "before": "Gains 1% extra Movement Speed for every 20 Magic Power",
-                "after": "Gains 1% extra Movement Speed for every 15 Magic Power"
-              }
-            ]
-          }
-        ],
-        "slug": "rafaela"
-      },
-      {
-        "name": "Joy",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Ang na-optimize na Joy na may kagamitan sa pagbabawas ng cooldown ay naging medyo maikli ang kanyang cooldown sa huling bahagi ng laro.",
-        "sections": [
-          {
-            "name": "Meow, Rhythm of Joy!",
-            "slot": "Skill 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Cooldown",
-                "before": "6-4s",
-                "after": "6s at all levels"
-              }
-            ]
-          },
-          {
-            "name": "Ha, Electrifying Beats!",
-            "slot": "Ultimate",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Cooldown",
-                "before": "24-20s",
-                "after": "24s at all levels"
-              },
-              {
-                "label": "Minimum na Damage pagkatapos ng Pagkabulok",
-                "before": "55%",
-                "after": "40%"
-              }
-            ]
-          }
-        ],
-        "slug": "joy"
-      },
-      {
-        "name": "Mathilda",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Natutuwa kaming makitang muli si Mathilda sa pagkilos, ngunit ang pag-buff sa kanya ay tila medyo sobra at medyo na-nerf namin ang kanyang lakas.",
-        "sections": [
-          {
-            "name": "Guiding Wind",
-            "slot": "Skill 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Tagal ng Movement Speed ​​​​Boost ni Ally",
-                "before": "2.5s",
-                "after": "2s"
-              }
-            ]
-          },
-          {
-            "name": "Circling Eagle",
-            "slot": "Ultimate",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage na Damage",
-                "before": "60-70",
-                "after": "40-60"
-              },
-              {
-                "label": "Cooldown",
-                "before": "30s",
-                "after": "40s"
-              }
-            ]
-          }
-        ],
-        "slug": "mathilda"
-      },
-      {
-        "name": "Floryn",
-        "type": "buff",
-        "tag": null,
-        "intro": "Bahagyang nadagdagan ang damage ng Flower of Hope.",
-        "sections": [
-          {
-            "name": "Dew",
-            "slot": "Passive",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage ng Bulaklak ng Pag-asa",
-                "before": "60 + 30% Total Physical Attack + 30% Magic Power",
-                "after": "60 + 6% target Max HP"
-              }
-            ]
-          }
-        ],
-        "slug": "floryn"
-      },
-      {
-        "name": "Alucard",
-        "type": "nerf",
-        "tag": null,
-        "intro": "",
-        "sections": [
-          {
-            "name": "Whirling Smash",
-            "slot": "Skill 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Cooldown",
-                "before": "5-3s",
-                "after": "6-4s"
-              }
-            ]
-          }
-        ],
-        "slug": "alucard"
-      }
-    ],
-    "sections": [
-      {
-        "category": "items",
-        "title": "Kagamitan",
-        "entries": [
-          {
-            "name": "Twilight Armor",
-            "type": "adjust",
-            "tag": null,
-            "intro": "Gusto naming ma-block nito ang mataas na damage nang mas tumpak, sa halip na madaling ma-trigger sa susunod na laro. Nais din naming maging mas lumalaban ito sa mataas na damage pagkatapos ma-trigger.",
-            "sections": [
-              {
-                "name": "Natatanging Passive - Immortal",
-                "slot": null,
-                "type": null,
-                "tag": null,
-                "generic": true,
-                "changes": [
-                  {
-                    "text": "Kundisyon sa Pagti-trigger: Tumanggap ng higit sa 600 damage sa isang hit → Tumanggap ng higit sa 800 damage sa isang hit Threshold para sa Epekto ng Pagti-trigger: 150 → 300"
-                  }
-                ]
-              }
-            ],
-            "slug": "twilight-armor"
-          },
-          {
-            "name": "Lightning Truncheon",
-            "type": "buff",
-            "tag": null,
-            "intro": "Gusto naming bigyan ng magandang mobility ang ilang Mage sa pamamagitan ng pagpapahusay sa kagamitang ito, at alisin ang malakas na pagkakatali sa pagitan ng kagamitang ito at ng Clock of Destiny.",
-            "sections": [
-              {
-                "name": "Natatanging Passive - Resonate",
-                "slot": null,
-                "type": null,
-                "tag": null,
-                "generic": true,
-                "changes": [
-                  {
-                    "text": "Bagong Epekto: Kapag nagti-trigger ng damage, taasan ang Movement speed ng 20% ​​sa loob ng 2s."
-                  },
-                  {
-                    "label": "Damage",
-                    "before": "35% Mana - 450",
-                    "after": "100% Magic Power"
-                  }
-                ]
-              }
-            ],
-            "slug": "lightning-truncheon"
-          }
-        ],
-        "lines": []
-      },
-      {
-        "category": "system",
-        "title": "Iba pa",
-        "entries": [],
-        "lines": [
-          {
-            "text": "Na-optimize ang karanasan ng auto pursuit pagkatapos ng mga pagpatay.",
-            "level": 1,
-            "type": null
-          },
-          {
-            "text": "Na-optimize ang default na Battle Setup ng Lunox at mga paglalarawan ng skill",
-            "level": 1,
-            "type": null
-          }
-        ]
-      },
-      {
-        "category": "system",
-        "title": "Mga Pag-aayos ng Bug",
-        "entries": [],
-        "lines": [
-          {
-            "text": "Inayos ang bug kung saan minsan ang target ay hindi mailipat sa hero lock-on mode",
-            "level": 0,
-            "type": null
-          }
-        ]
-      }
-    ],
-    "balance": {
-      "buff": 6,
-      "nerf": 8,
-      "adjust": 4
-    }
-  },
-  "1.8.22": {
-    "version": "1.8.22",
-    "title": "Patch Notes 1.8.22 (Advanced Server)",
-    "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_1.8.22_(Advanced_Server)",
-    "date": "2023-09-23",
-    "dateSource": "notes",
-    "summary": "Joy rework, Lunox adjustments, at Selena Moskov Khaleed buff",
-    "designerNotes": [],
-    "newHeroes": [],
-    "heroes": [
-      {
-        "name": "Joy",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Mga pang-eksperimentong pagsasaayos: Nais naming gawing mas madali para sa mga kalaban ni Joy ang pakikitungo sa kanya, habang sa parehong oras ay ginagawang mas mahirap siyang maglaro. Ang kaaway ni Joy ay maaari na ngayong matakpan ang kanyang Skill 2 sa mga CC. Dapat nang maghanap si Joy ng tamang oras para pumasok sa laban. Ngunit mayroon pa rin siyang mga pagpipilian kung ang kanyang Skill 2 ay magambala.",
-        "sections": [
-          {
-            "name": "Meow, Rhythm of Joy!",
-            "slot": "Skill 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Inalis na Epekto: Immune upang makontrol ang mga epekto sa panahon ng Beat Time!."
-              },
-              {
-                "label": "Cooldown",
-                "before": "12-9s",
-                "after": "6-4s"
-              }
-            ]
-          },
-          {
-            "name": "Ha, Electrifying Beats!",
-            "slot": "Ultimate",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Magbubukas na ngayon ang kanyang Ultimate pagkatapos niyang i-cast ang kanyang Skill 2 sa beat nang isang beses, ngunit ang kanyang Ultimate damage ay umaangat pa rin sa bilang ng mga cast ng Skill 2 sa beat."
-              },
-              {
-                "text": "Ang kanyang Ultimate na may 4 na Skill 2 na cast sa beat ay ginagawang immune siya sa pagkontrol ng mga epekto sa panahon ng Ultimate."
-              },
-              {
-                "label": "Cooldown",
-                "before": "40-24s",
-                "after": "24-20s"
-              },
-              {
-                "label": "Damage",
-                "before": "150-270 +55% Total Magic Power",
-                "after": "135-245 +50% Total Magic Power"
-              },
-              {
-                "label": null,
-                "before": "Multiple skill hits on the same target will deal 20% less damage each time, down to 20%",
-                "after": "15% less damage each time, down to 55%."
-              }
-            ]
-          }
-        ],
-        "slug": "joy"
-      },
-      {
-        "name": "Lunox",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Napagpasyahan naming huwag magdagdag o mag-alis ng mga skill ni Lunox, ngunit pananatilihin namin ang mga pagsasaayos sa kanyang mga power stack at iba pang bahagi. Gayundin, babantayan natin ang mga pagsasaayos sa kanyang Passive na nagko-convert sa kanyang attribute. Ang mga sumusunod ay ang mga pagsasaayos na ginawa batay sa mga kakayahan na makukuha sa Opisyal na Server.",
-        "sections": [
-          {
-            "name": "Dreamland Twist",
-            "slot": "Passive",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Binago ang stack cap mula sa 2 Order o Chaos sa 1 bawat isa."
-              },
-              {
-                "text": "Bagong Epekto: Ang mga skill ni Lunox ay maaari na ngayong makinabang mula sa mga bonus ng Cooldown Reduction."
-              },
-              {
-                "text": "Revamped Effect: Batay sa anyo ni Lunox, ang kanyang Spell Vamp at Percentage Magic Penetration ay na-convert na ngayon sa isa't isa sa ratio na 1:1.25."
-              }
-            ]
-          },
-          {
-            "name": "Chaos Assault",
-            "slot": "Skill 2 (Chaos)",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Hindi na nagpapabagal sa mga kaaway ng 10%."
-              }
-            ]
-          },
-          {
-            "name": "Power of Chaos Darkening",
-            "slot": "Ultimate (Chaos)",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Wala nang mana ang kanyang Skill 2 sa kanyang Ultimate in Chaos form."
-              },
-              {
-                "text": "Idinagdag ang visual effect ng kanyang damage area pagkatapos niyang i-cast ang Ultimate."
-              },
-              {
-                "label": "Cooldown",
-                "before": "25-15s",
-                "after": "30-20s"
-              }
-            ]
-          }
-        ],
-        "slug": "lunox"
-      },
-      {
-        "name": "Selena",
-        "type": "buff",
-        "tag": null,
-        "intro": "Napagpasyahan naming ihinto ang pagsasaayos ng mga marka ni Selena at panatilihin lamang ang ilan sa mga pangunahing pag-optimize ng karanasan para sa mga sumusunod na pagsubok. Ang mga sumusunod ay ang mga pagsasaayos na ginawa batay sa mga kakayahan na makukuha sa Opisyal na Server.",
-        "sections": [
-          {
-            "name": "Abyssal Trap",
-            "slot": "Skill 1 (Elven)",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Bagong Epekto: Maaari na ngayong ilapat ang mga marka sa Minions."
-              },
-              {
-                "text": "Ang mga pagsasaayos ng damage sa mga target na hindi hero ay kapareho ng sa mga hero."
-              },
-              {
-                "text": "Bahagyang tumaas ang saklaw ng pagsabog."
-              },
-              {
-                "text": "Inayos ang isang isyu kung saan ang aktwal na mabagal na epekto ng unang strike ay hindi tumugma sa paglalarawan nito."
-              }
-            ]
-          },
-          {
-            "name": "Soul Eater",
-            "slot": "Skill 1 (Abyssal)",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Bagong Epekto: Ang pagtama sa isang markadong kaaway ay nagre-refresh na ngayon sa cooldown ng kanyang Skill 2 (Abyssal)."
-              },
-              {
-                "text": "Inalis ang halaga ng mana."
-              }
-            ]
-          },
-          {
-            "name": "Garotte",
-            "slot": "Skill 2 (Abyssal)",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Inalis ang halaga ng mana."
-              },
-              {
-                "label": "Cooldown",
-                "before": "5.5-3s (does not benefit from Cooldown Reduction)",
-                "after": "4.5s (does benefit from Cooldown Reduction)"
-              }
-            ]
-          }
-        ],
-        "slug": "selena"
-      },
-      {
-        "name": "Moskov",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Ang bagong epekto ng Ultimate ni Moskov ay nagbigay sa kanya ng mga bagong posibilidad, kaya't inaalam namin ang iba pang mga epekto ng kanyang Ultimate hit at umaasa na ang bagong epekto ay ginagamit nang mas madalas. Gusto rin naming makapag-teleport si Moskov nang direkta sa isang lokasyon gamit ang kanyang Ultimate sa halip na lumipat muli gamit ang Skill 1 para makuha ang Attack Speed ​​boost. Kaya't bibigyan namin ang kanyang Ultimate ng Attack Speed ​​na bonus, ngunit bahagyang i-nerf ang kanyang mga bonus sa Attack Speed ​​habang hindi niya ginagamit ang kanyang Ultimate.",
-        "sections": [
-          {
-            "name": "Abyss Walker",
-            "slot": "Skill 1",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Palakasin ang Attack speed",
-                "before": "1.15-1.5x",
-                "after": "1.15-1.4x"
-              }
-            ]
-          },
-          {
-            "name": "Spear of Destruction",
-            "slot": "Ultimate",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Bagong Epekto: Ang pangalawang strike ng kanyang Ultimate ay nagpapalakas na ngayon ng Attack Speed ​​tulad ng kanyang Skill 1."
-              },
-              {
-                "label": "Pinakamahabang Mabagal na Tagal na Posible",
-                "before": "5s",
-                "after": "3s"
-              },
-              {
-                "label": "Ultimate Cooldown",
-                "before": "55-45s",
-                "after": "46-40s"
-              },
-              {
-                "label": "Damage sa Base",
-                "before": "600-800",
-                "after": "500-700"
-              },
-              {
-                "label": "Tumagos sa Damage",
-                "before": "780-1040 + 130% Total Physical Attack",
-                "after": "550-770 + 110% Total Physical Attack"
-              }
-            ]
-          }
-        ],
-        "slug": "moskov"
-      },
-      {
-        "name": "Masha",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Pupunta kami sa mga nakaraang pagsasaayos sa Masha at pag-aayos ng kanyang gameplay sa mga sumusunod na patch. Ang mga skill ni Masha ay nababagay na ngayon sa bersyon ng Patch 1.8.18 Advanced Server.",
-        "sections": [],
-        "slug": "masha"
-      },
-      {
-        "name": "Alucard",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Batay sa feedback ng player, ino-optimize namin ang mga pagbabago sa Alucard at pinapanatili ang istilo ng paglalaro na nakasentro sa skill. Ang mga sumusunod ay ang mga pagsasaayos na ginawa batay sa mga kakayahan na makukuha sa Opisyal na Server.",
-        "sections": [
-          {
-            "name": "Pursuit",
-            "slot": "Passive",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Inalis na Epekto: Nagbibigay ng mas maraming damage kapag natamaan lamang ang isang hero."
-              }
-            ]
-          },
-          {
-            "name": "Whirling Smash",
-            "slot": "Skill 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage sa Base",
-                "before": "320-420",
-                "after": "320-520"
-              },
-              {
-                "label": "Cooldown",
-                "before": "5s at all levels",
-                "after": "5-3s"
-              }
-            ]
-          },
-          {
-            "name": "Fission Wave",
-            "slot": "Ultimate",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Hybrid Lifesteal mula sa Ultimate Upgrades",
-                "before": "5%-15%",
-                "after": "10%-30%"
-              },
-              {
-                "label": "Mabagal na Tagal",
-                "before": "4s",
-                "after": "6s"
-              },
-              {
-                "label": "Mabagal na Epekto",
-                "before": "50%",
-                "after": "30%"
-              },
-              {
-                "text": "Bagong Epekto: Ang kanyang Ultimate ay sumisipsip ng Hybrid Defense mula sa mga kalapit na hero ng kaaway."
-              },
-              {
-                "text": "Inalis na Epekto: Ang Kanyang Ultimate ay nagbibigay ng dagdag na Hybrid Lifesteal."
-              },
-              {
-                "text": "Inalis na Epekto: Nagbibigay ng karagdagang damage sa kanyang Passive sa mga target na hit."
-              }
-            ]
-          }
-        ],
-        "slug": "alucard"
-      },
-      {
-        "name": "Nana",
-        "type": "buff",
-        "tag": null,
-        "intro": "Bumalik ang mga pang-eksperimentong pagsasaayos. Ino-optimize namin ang lohika ng kanyang Skill 2 para magamit pa rin ito ng mga manlalaro para ipakita ang isang lugar at bilang isang hadlang sa kalsada.",
-        "sections": [
-          {
-            "name": "Molina Smooch",
-            "slot": "Skill 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Visual Optimizations: Na-update ang on-hit at explosion effect; nagdagdag ng range indicator."
-              },
-              {
-                "text": "Logic Optimizations: Ang mga kaaway na nababago pagkatapos ng direktang hit ay tatakas na ngayon sa direksyon ng skill, hindi palayo kay Nana."
-              },
-              {
-                "text": "Bagong Epekto: Kung hindi nababago ng skill ang isang hero ng kaaway, mananatili si Molina sa target na lokasyon sa loob ng 2s."
-              }
-            ]
-          }
-        ],
-        "slug": "nana"
-      },
-      {
-        "name": "Dyrroth",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Pupunta kami sa mga nakaraang pagsasaayos sa Dyrroth at pag-aayos ng kanyang gameplay sa mga sumusunod na patch.",
-        "sections": [
-          {
-            "name": "Burst Strike",
-            "slot": "Skill 1",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Bahagyang nabawasan ang base damage ng Skill 1."
-              }
-            ]
-          }
-        ],
-        "slug": "dyrroth"
-      },
-      {
-        "name": "Odette",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Na-optimize ang cooldown ng skill para bahagyang tumaas ang kanyang damage.",
-        "sections": [
-          {
-            "name": "Avian Authority",
-            "slot": "Skill 1",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Cooldown",
-                "before": "7s",
-                "after": "6-5s"
-              }
-            ]
-          },
-          {
-            "name": "Blue Nova",
-            "slot": "Skill 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Cooldown",
-                "before": "11-8.5s",
-                "after": "12-10s"
-              }
-            ]
-          }
-        ],
-        "slug": "odette"
-      },
-      {
-        "name": "Sun",
-        "type": "buff",
-        "tag": null,
-        "intro": "Ina-upgrade namin ang kalidad ng graphics ng Sun at dinadagdagan ang kanyang burst damage. Dahil hindi pa naa-upgrade ang kanyang mga skin nang naaayon, pansamantala naming inaalis ang mga ito",
-        "sections": [
-          {
-            "name": "Swift Exchange",
-            "slot": "Skill 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Bagong Epekto: Ang damage sa skill ay binibilang bilang Basic Attack damage at maaaring mag-trigger ng Attack Effect."
-              }
-            ]
-          }
-        ],
-        "slug": "sun"
-      },
-      {
-        "name": "Khaleed",
-        "type": "buff",
-        "tag": null,
-        "intro": "Ginagawa naming mas madaling gamitin ang mga skill ni Khaleed.",
-        "sections": [
-          {
-            "name": "Desert Tornado",
-            "slot": "Skill 1",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Ang skill ay maghahagis na ngayon ng 3 beses nang may target o hindi."
-              },
-              {
-                "text": "Bahagyang nadagdagan ang bilis ng dash."
-              }
-            ]
-          },
-          {
-            "name": "Quicksand Guard",
-            "slot": "Skill 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Pagbawas ng Damage",
-                "before": "50%-70%",
-                "after": "35%-50%"
-              }
-            ]
-          },
-          {
-            "name": "Raging Sandstorm",
-            "slot": "Ultimate",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Bahagyang tumaas ang bilis ng channeling."
-              }
-            ]
-          }
-        ],
-        "slug": "khaleed"
-      },
-      {
-        "name": "Arlott",
-        "type": "buff",
-        "tag": null,
-        "intro": "Ang mga kalaban ni Arlott ay mayroon na ngayong sapat na oras upang mag-react sa kanyang Ultimate pagkatapos naming taasan ang oras ng foreswing ng skill. Kaya ibinabalik namin ang natitirang mga nakaraang nerf.",
-        "sections": [
-          {
-            "name": "Vengeance (Arlott)",
-            "slot": "Skill 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage sa Base",
-                "before": "110-310",
-                "after": "135-335"
-              }
-            ]
-          },
-          {
-            "name": "Final Slash",
-            "slot": "Ultimate",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Cooldown",
-                "before": "30-24s",
-                "after": "24-18s"
-              }
-            ]
-          }
-        ],
-        "slug": "arlott"
-      }
-    ],
-    "sections": [
-      {
-        "category": "system",
-        "title": "Mga Pagsasaayos sa larangan ng digmaan",
-        "entries": [],
-        "lines": [
-          {
-            "text": "Bahagyang nadagdagan ang oras na kailangan para mawala ang isang kaaway pagkatapos makapasok sa bush.",
-            "level": 1,
-            "type": null
-          },
-          {
-            "text": "Tumaas na bilis ng pagliko ng mga hero.",
-            "level": 1,
-            "type": null
-          },
-          {
-            "text": "Maaari na ngayong maayos na ma-trigger ng Golden Staff ang Passive stack ni Yu Zhong.",
-            "level": 1,
-            "type": null
-          }
-        ]
-      },
-      {
-        "category": "system",
-        "title": "Mga Pag-aayos ng Bug",
-        "entries": [],
-        "lines": [
-          {
-            "text": "Inayos ang isang isyu kung saan ang Ultimate ni Dyrroth ay maaantala kapag natumba sa hangin.",
-            "level": 1,
-            "type": null
-          }
-        ]
-      }
-    ],
-    "balance": {
-      "buff": 5,
-      "nerf": 2,
-      "adjust": 5
     }
   }
 }

@@ -307,9 +307,9 @@
     "theme": {
       "label": "Theme",
       "auto": "Auto",
-      "light": "Light",
+      "light": "Clear",
       "dark": "Dark",
-      "cycle": "Theme: {current}. Switch to {next}"
+      "cycle": "Theme: {current}. Switch to theme {next}"
     }
   },
   "language": {
@@ -382,12 +382,12 @@
       "strengths": "Strengths",
       "weaknesses": "Weaknesses",
       "overviewTitle": "The essentials",
-      "overviewNote": "No one has written an analysis of {name} yet: this summary comes from ranked-game measurements.",
+      "overviewNote": "No one has written an analysis of {name} yet: this summary is taken from the ranked part measurements.",
       "analysisTranslated": "Analysis written in French and machine-translated.",
       "contribute": "Contribute to this analysis →",
       "overview": {
-        "matchups": "{name} struggles most against {weak} and fares best against {strong}.",
-        "matchupsWeak": "{name} struggles most against {weak}.",
+        "matchups": "{name} suffers most against {weak} and does best against {strong}.",
+        "matchupsWeak": "{name} suffers especially against {weak}.",
         "teammates": "Best teammates: {teammates}."
       },
       "countersIntro": "Calculated from the game's win rates: the gap in points shows how much {name}'s win rate changes against each opponent.",
@@ -496,7 +496,7 @@
     },
     "itemsList": {
       "search": "Search for an item, stat or passive",
-      "none": "No item matches these filters.",
+      "none": "No objects match these filters.",
       "account": "{n} items",
       "countOf": "of {total}",
       "price": "Price:",
@@ -584,7 +584,7 @@
       "all": "All news"
     },
     "tierList": {
-      "title": "MLBB tier list",
+      "title": "Tier list MLBB",
       "lead": "This ranking is not an opinion: it is calculated from the win and ban rates reported by the game, and recalculated at each sync.",
       "metaDescription": "Mobile Legends: Bang Bang tier list calculated from the win and ban rates reported by the game. Recalculated on every sync, no opinions.",
       "ogDescription": "Ranking calculated from the game's win and ban rates.",
@@ -684,7 +684,7 @@
     },
     "patchNotes": {
       "title": "Patch notes",
-      "heading": "MLBB patch notes",
+      "heading": "MLBB notes patch",
       "lead": "The content of recent updates is reproduced here, section by section. Older patches are still listed, with a link to their original page.",
       "metaDescription": "The {n} Mobile Legends: Bang Bang patches, with the details of recent updates readable on the site.",
       "ogDescription": "The game's {n} patches, with details of the most recent ones.",
@@ -1195,8 +1195,8 @@
         "title": "{name} MLBB: build, emblem, counters (tier {tier}, patch {v})",
         "titleNoTier": "{name} MLBB: build, emblem, counters (patch {v})",
         "titleShort": "{name}: build, emblem, counters (patch {v})",
-        "counters": "Best counters to {name} in {rank}: {counters}.",
-        "countersAll": "Best counters to {name}, all ranks combined: {counters}.",
+        "counters": "Best counters from {name} to {rank}: {counters}.",
+        "countersAll": "Best counters of {name}, all ranks combined: {counters}.",
         "build": "Most played build: {items}.",
         "buildEmblem": "Most played build: {items}, {emblem} emblem.",
         "rate": "{winRate} win rate, {tier} tier."
@@ -1209,7 +1209,7 @@
       },
       "heroes": {
         "title": "All {n} MLBB Heroes: Roles, Lanes & Tiers (Patch {v})",
-        "description": "The {n} heroes of Mobile Legends: Bang Bang with role, lane, tier and win rate (patch {v}, data from {date}). The strongest right now: {top}. Plus {skins} skins and {analyses} written analyses."
+        "description": "The {n} heroes of Mobile Legends: Bang Bang with role, lane, tier and victory rate (patch {v}, data from {date}). The strongest of the moment: {top}. Added to this are {skins} appearances and {analyses} written analyses."
       },
       "items": {
         "title": "All {n} MLBB Items: Stats, Recipes & Prices (Patch {v})",
@@ -1267,7 +1267,7 @@
         "description": "MLBB meta report for {date} (patch {v}): {first} tops the tier list and {banned} is the most banned hero ({ban}). This week's risers and fallers, tier changes, bans, picks and best heroes per lane."
       },
       "serverTime": {
-        "title": "MLBB server time: daily reset and countdowns",
+        "title": "MLBB server time: daily discount and countdown",
         "description": "Live Mobile Legends server time (UTC−8) with countdowns to the daily reset ({utc} UTC), the Monday weekly reset, the next StarLight and the season end, plus the local reset time in your country."
       },
       "ranks": {
@@ -1281,7 +1281,7 @@
       },
       "quiz": {
         "title": "MLBB Quiz: Daily Hero Guessing Game",
-        "description": "A daily Mobile Legends quiz: guess the hero from a skill, a skin or its lore, find the item and pick the higher win rate. Free, with a score to share."
+        "description": "Daily Mobile Legends Quiz: Guess the hero based on a spell, skin or story, find the item and the best win rate. Free."
       },
       "tierMaker": {
         "title": "MLBB Tier List Maker: Create & Share Your Tier List",
@@ -1296,16 +1296,16 @@
         "description": "{region}: {n} Mobile Legends: Bang Bang heroes, including {names}. Their stories, factions and the ties between them, drawn from their lore sheets."
       },
       "skinsCalendar": {
-        "title": "MLBB Skin Calendar: Every Skin by Release Date",
-        "description": "{n} Mobile Legends: Bang Bang skins released from {start} to {end}, month by month, with hero, rarity, series (Collector, StarLight, Epic, Legend…) and price. Latest in our data: {latest} ({date})."
+        "title": "MLBB Appearances Schedule: All Appearances by Release Date",
+        "description": "{n} appearances of Mobile Legends: Bang Bang releases from {start} to {end}, month by month, with heroes, rarity, series (Collector, StarLight, Epic, Legend…) and price. Most recent in our data: {latest} ({date})."
       },
       "calendarYear": {
-        "title": "MLBB skins released in {year}: the list month by month",
-        "description": "Mobile Legends: Bang Bang skins released in {year} ({n}), month by month, with rarity and price. Main series: {series}. Hero with the most skins: {hero}."
+        "title": "MLBB appearances released in {year}: the list month by month",
+        "description": "Mobile Legends: Bang Bang skins released in {year} ({n}), month by month, with rarity and price. Main series: {series}. Most served hero: {hero}."
       },
       "collection": {
         "title": "MLBB Collection Value Calculator (Diamonds)",
-        "description": "Tick the heroes and skins you own among {heroes} heroes and {skins} skins: see what they cost at the Mobile Legends: Bang Bang store price, in diamonds, by rarity and series. Free, no sign-up, saved in your browser."
+        "description": "Check the heroes and skins you own from {heroes} heroes and {skins} skins: see what they cost at the Mobile Legends: Bang Bang store price, in diamonds, by rarity and by series. Free, without registration, saved in your browser."
       },
       "events": {
         "title": "MLBB Events: StarLight, Collector and Skins of the Month",
@@ -1320,7 +1320,7 @@
       },
       "drawCalculator": {
         "title": "MLBB Draw Calculator: Diamonds and Odds",
-        "description": "How many diamonds for an MLBB event skin? Your odds for a given budget, the average number of draws with the guarantee, the 50, 90 and 99% thresholds and the curve. Free, in your browser, with sourced presets."
+        "description": "How many diamonds for an MLBB event appearance? Chances according to your budget, average number of draws with guarantee, thresholds of 50, 90 and 99% and curve. Free, in-browser, sourced presets."
       },
       "mlbbdle": {
         "title": "MLBBdle: daily Mobile Legends hero guessing game",
@@ -1365,7 +1365,7 @@
       },
       "accountValue": {
         "title": "MLBB account value estimator",
-        "description": "How much did your Mobile Legends collection cost? Copy your skins by Showcase category ({skins} skins in the catalog), check your collection points and get a ballpark figure in diamonds, USD, EUR, PHP, IDR and MYR, with the method shown."
+        "description": "How much did your Mobile Legends collection cost? Copy your appearances by Showcase category ({skins} catalog appearances), check your collection points and obtain an order of magnitude in diamonds, USD, EUR, PHP, IDR and MYR, with a displayed method."
       },
       "quizDuel": {
         "title": "Can you beat {score} on MLBB Quiz #{n}?",
@@ -2489,9 +2489,9 @@
         "allMonths": "All months",
         "yearLink": "Every skin released in {year}",
         "next": {
-          "title": "Keep exploring",
+          "title": "Go further",
           "heroes": "Heroes featured this month",
-          "heroLink": "{name} build",
+          "heroLink": "Build {name}",
           "related": "Related pages"
         }
       },
@@ -2907,12 +2907,12 @@
         "readVersion": "All notes for version {v}"
       },
       "archived": {
-        "title": "Advance Server notes archive",
-        "lead": "The Advance Server is Mobile Legends' test server. The community wiki stopped documenting it after version {v}: these pages keep the notes published until then, as an archive. For what is live today, see the current patch notes.",
-        "latest": "Last archived version",
+        "title": "Advance Server Notes Archives",
+        "lead": "The Advance Server is the test server for Mobile Legends. The community wiki no longer documents it since version {v}: these pages keep, in archives, the notes published until then. For what's in-game today, see the current patch notes.",
+        "latest": "Latest archived version",
         "current": "Current patch notes ({v})",
-        "seoTitle": "MLBB Advance Server archive: test notes up to {v}",
-        "seoDescription": "Archive of the notes from the Advance Server, Mobile Legends' test server, up to version {version}. The wiki no longer documents this server."
+        "seoTitle": "Advance Server MLBB archives: test scores up to {v}",
+        "seoDescription": "Archives of notes from Advance Server, the Mobile Legends test server, up to version {version}. The wiki no longer documents this server."
       }
     },
     "esports": {
@@ -5533,14 +5533,14 @@
     },
     "meta": {
       "title": "The meta of patch {version}",
-      "top5": "Patch top 5",
-      "topLabel": "No. {rank}, tier {tier}: {win} win rate, {ban} ban rate",
+      "top5": "Top 5 of the patch",
+      "topLabel": "No.{rank}, level {tier}: {win} victories, {ban} bans",
       "win": "Highest win rate",
       "moverRate": {
         "winRate": "Win",
         "banRate": "Ban"
       },
-      "rules": "rules patch {version}"
+      "rules": "dominates patch {version}"
     },
     "patch": {
       "lead": "{n} heroes changed on {date}, with the measured shift in their win rate since.",
@@ -5548,15 +5548,15 @@
       "newHero": "New hero: {name}",
       "metaReport": "Patch meta report",
       "word": "Patch",
-      "headline": "{n} heroes changed on {date}",
-      "mover": "Biggest move since the patch: {hero}"
+      "headline": "{n} heroes retouched on {date}",
+      "mover": "Biggest difference since the patch: {hero}"
     },
     "live": {
       "allEvents": "All events",
       "collector": "Collector skin",
       "skinAlt": "{skin}, a {hero} skin",
-      "skinOfHero": "Skin for {hero}",
-      "seeSkin": "See the skin"
+      "skinOfHero": "Appearance of {hero}",
+      "seeSkin": "See the appearance"
     },
     "daily": {
       "title": "Daily games",
@@ -5574,7 +5574,7 @@
       "noFall": "No hero is clearly falling this week."
     },
     "fact": "Patch {version} · {n} heroes measured on {date}",
-    "artCaption": "Artwork: {skin}",
+    "artCaption": "Image: {skin}",
     "jump": {
       "title": "Explore MLBBDex"
     }
@@ -5932,7 +5932,7 @@
           "ul": [
             "Tier list tiers: score = win rate + {weightBan} × ban rate. S+ from {tierSPlus} points, S from {tierS}, A from {tierA}, B from {tierB}, C below. The pick rate is not part of the score.",
             "The same computation is run again for each rank bracket (Epic, Legend, Mythic, Mythical Honor, Mythical Glory), for each lane and for each role.",
-            "Reliability: a win rate measured over few games is pulled toward 50% in proportion to its sample (the gap to 50% keeps the share pick / (pick + {reliability})). A hero picked in fewer than {reliability}% of games, or losing more than {gapFragile} points to this correction, stays ranked with its own figures, but is marked with an asterisk and placed after the reliably measured heroes of its tier. Within a tier, heroes follow the corrected score, and the No. 1 and podium spots only go to reliably measured heroes.",
+            "Reliability: a victory rate measured over a few games is reduced to around 50% in proportion to its sample (the difference at 50% keeps the selection part / (selection + {reliability})). A hero chosen in less than {reliability}% of games, or from whom this correction removes more than {gapFragile} points, remains ranked with its own numbers, but it is marked with an asterisk and placed after the reliably measured heroes of its tier. In a level, the order follows the corrected score, and No. 1 and the podium only go to heroes measured reliably.",
             "Trends: the seven-day change in win rate is only shown from a {notable}-point gap; below that, it is lost in rounding.",
             "Effect of a patch: for each changed hero, the average win rate over the {daysImpact} days after the patch, compared with the {daysImpact} days before it, leaving out the day itself. At least {minImpact} measured days are needed on each side; a gap under {thresholdImpact} points is shown in grey, as not significant.",
             "History: the API only serves the last thirty days. The site keeps every reading since {historyStart}, day by day over the last {dailyDays} days, then as weekly averages. The older weeks are never used to measure a patch's effect.",
@@ -6127,7 +6127,7 @@
       "unavailable": "The service is temporarily unavailable.",
       "wrongCode": "Incorrect or expired code.",
       "tooMany": "Too many attempts. Wait a few minutes, then try again.",
-      "tooManyAttempts": "Too many wrong codes. Request a new code to try again."
+      "tooManyAttempts": "Too many bad codes. Request a new code to try again."
     },
     "steps": "Connection steps",
     "step1": "Your ID",
@@ -6193,7 +6193,7 @@
       "iosInstall": "On iPhone and iPad, install the site first: Share, then “Add to Home Screen”. Then open it from its icon to turn on notifications.",
       "error": "That didn't work. Try again in a moment.",
       "life": "To do this, the server keeps this browser's notification address and your list of favorites until you turn it off.",
-      "privacyLink": "Read our privacy policy"
+      "privacyLink": "Read the privacy policy"
     }
   },
   "skinAvailability": {
@@ -6872,7 +6872,7 @@
   "consent": {
     "title": "Audience measurement cookies",
     "text": "With your consent, MLBBDex sets cookies to see how many visitors come back. Measurement is done with Matomo, installed on the site's own server: no ads, no third-party tracking, no data sold. If you refuse, it carries on anonymously, without cookies.",
-    "more": "Read our privacy policy",
+    "more": "Read the privacy policy",
     "accept": "Accept",
     "refuse": "Reject",
     "keep": "Keep my current choice",
@@ -6975,12 +6975,12 @@
     "tool": "Free tool",
     "game": "Game of the day",
     "toolsKicker": "Free tools",
-    "heroesCount": "heroes",
+    "heroesCount": "hero",
     "regions": "regions",
     "sources": "sources",
     "modesCount": "{n} game modes",
     "ranksCount": "{n} ranks",
-    "duelEdge": "win-rate points for {hero} in the matchup"
+    "duelEdge": "winrate points for {hero} in the duel"
   },
   "visualStatus": {
     "provisional": "Provisional",
@@ -7018,8 +7018,8 @@
     "history": {
       "link": "{hero}'s history"
     },
-    "manifesto": "{days} days of rates kept, {heroes} heroes measured every day, {languages} languages, free and ad-free.",
-    "manifestoShort": "{heroes} heroes measured every day, {languages} languages, free and ad-free."
+    "manifesto": "{days} days of rates kept, {heroes} heroes measured every day, {languages} languages, free and without advertising.",
+    "manifestoShort": "{heroes} heroes measured every day, {languages} languages, free and without advertising."
   },
   "shareImage": {
     "button": "Share as image",
@@ -7216,12 +7216,12 @@
   },
   "support": {
     "footer": "Support MLBBDex",
-    "menuDesc": "A donation keeps the site free",
+    "menuDesc": "A donation to keep the site free",
     "title": "Support the project",
-    "body": "MLBBDex is made by one person, in their spare time. A donation helps pay for the server, the domain name and the hours spent keeping the data up to date.",
-    "free": "The site stays free and ad-free, whether you give or not.",
-    "cardTitle": "Dex runs thanks to you ☕",
-    "cardBody": "MLBBDex is free and ad-free. A small donation helps pay for the server and the domain.",
-    "later": "Maybe later"
+    "body": "MLBBDex is made by a single person, in their free time. A donation helps pay for the server, domain name and hours spent keeping the data up to date.",
+    "free": "The site remains free and without advertising, whether you donate or not.",
+    "cardTitle": "Dex is running thanks to you ☕",
+    "cardBody": "MLBBDex is free and ad-free. A small donation helps pay for the server and domain.",
+    "later": "Later"
   }
 }

@@ -306,10 +306,10 @@
     "methodology": "Metode dan sumber",
     "theme": {
       "label": "Tema",
-      "auto": "Otomatis",
-      "light": "Terang",
+      "auto": "Mobil",
+      "light": "Jernih",
       "dark": "Gelap",
-      "cycle": "Tema: {current}. Ganti ke {next}"
+      "cycle": "Tema: {current}. Beralih ke tema {next}"
     }
   },
   "language": {
@@ -381,14 +381,14 @@
       },
       "strengths": "Kekuatan",
       "weaknesses": "Kelemahan",
-      "overviewTitle": "Intinya",
-      "overviewNote": "Belum ada yang menulis analisis {name}: ringkasan ini berasal dari pengukuran di pertandingan ranked.",
+      "overviewTitle": "Yang penting",
+      "overviewNote": "Belum ada yang menulis analisis {name}: ringkasan ini diambil dari pengukuran bagian yang diperingkat.",
       "analysisTranslated": "Analisis ditulis dalam bahasa Prancis dan diterjemahkan secara otomatis.",
       "contribute": "Berkontribusi pada analisis ini →",
       "overview": {
-        "matchups": "{name} paling kesulitan melawan {weak} dan paling unggul melawan {strong}.",
-        "matchupsWeak": "{name} paling kesulitan melawan {weak}.",
-        "teammates": "Rekan setim terbaik: {teammates}."
+        "matchups": "{name} paling menderita dibandingkan {weak} dan paling baik melawan {strong}.",
+        "matchupsWeak": "{name} terutama menderita terhadap {weak}.",
+        "teammates": "Rekan satu tim terbaik: {teammates}."
       },
       "countersIntro": "Dihitung dari win rate permainan: penyebaran poin menunjukkan seberapa besar win rate {name} bervariasi terhadap setiap lawan.",
       "countersRef": "Win rate dasar: {rate}%.",
@@ -684,7 +684,7 @@
     },
     "patchNotes": {
       "title": "Patch notes",
-      "heading": "Patch notes MLBB",
+      "heading": "Patch catatan MLBB",
       "lead": "Konten pembaruan terkini disertakan di sini, bagian demi bagian. Patch lama tetap terdaftar, dengan tautan ke halaman aslinya.",
       "metaDescription": "Patch {n} Mobile Legends: Bang Bang, dengan detail pembaruan terkini, dapat dilihat di situs.",
       "ogDescription": "{n} patch permainan, dengan detail yang terbaru.",
@@ -695,7 +695,7 @@
       "older": "Patch lama tidak disertakan secara penuh: kontennya akan mewakili beberapa megabyte untuk versi yang tidak lagi dimainkan oleh siapa pun.",
       "officialDescription": "Pembaruan Mobile Legends: Bang Bang {version} catatan resmi: hero baru, penyesuaian, dan perubahan item.",
       "officialShare": "Patch notes {version}.",
-      "analysisLink": "Baca analisis kami untuk patch {v}",
+      "analysisLink": "Baca analisis kami tentang patch {v}",
       "official": "Catatan resmi",
       "nSections": "{n} bagian",
       "all": "Semua patch notes",
@@ -1192,14 +1192,14 @@
     },
     "seo": {
       "hero": {
-        "title": "Build, Emblem & Counter {name} MLBB (Tier {tier}, Patch {v})",
-        "titleNoTier": "Build, Emblem & Counter {name} MLBB (Patch {v})",
+        "title": "{name} MLBB: build, emblem, counter (tingkat {tier}, patch {v})",
+        "titleNoTier": "{name} MLBB: build, emblem, counter (patch {v})",
         "titleShort": "Build, Emblem & Counter {name} (Patch {v})",
-        "counters": "Counter terbaik untuk {name} di rank {rank}: {counters}.",
-        "countersAll": "Counter terbaik untuk {name} di semua rank: {counters}.",
+        "counters": "Counter terbaik dari {name} hingga {rank}: {counters}.",
+        "countersAll": "Counter terbaik {name}, semua peringkat digabungkan: {counters}.",
         "build": "Build yang paling banyak dimainkan: {items}.",
         "buildEmblem": "Build yang paling banyak dimainkan: {items}, emblem {emblem}.",
-        "rate": "Win rate {winRate}, tier {tier}."
+        "rate": "{winRate} kemenangan, level {tier}."
       },
       "tierList": {
         "title": "Tier List MLBB {month}: Peringkat Hero (Patch {v})",
@@ -1281,7 +1281,7 @@
       },
       "quiz": {
         "title": "Kuis MLBB: Tebak Hero Setiap Hari",
-        "description": "Kuis harian Mobile Legends: tebak hero dari skill, skin, atau ceritanya, temukan item-nya, dan pilih win rate tertinggi. Gratis, bagikan skormu."
+        "description": "Kuis Harian Mobile Legends: Tebak hero berdasarkan spell, skin atau story, temukan item dan win rate terbaik. Bebas."
       },
       "tierMaker": {
         "title": "Tier List Maker MLBB: Buat & Bagikan Tier List Anda",
@@ -2489,9 +2489,9 @@
         "allMonths": "Setiap bulan",
         "yearLink": "Semua skin dirilis pada {year}",
         "next": {
-          "title": "Jelajahi lebih lanjut",
-          "heroes": "Hero unggulan bulan ini",
-          "heroLink": "Build {name}",
+          "title": "Baca juga",
+          "heroes": "Hero ditampilkan bulan ini",
+          "heroLink": "Bangun {name}",
           "related": "Halaman terkait"
         }
       },
@@ -2907,12 +2907,12 @@
         "readVersion": "Semua catatan versi {v}"
       },
       "archived": {
-        "title": "Arsip catatan Advance Server",
-        "lead": "Advance Server adalah server uji coba Mobile Legends. Wiki komunitas berhenti mendokumentasikannya setelah versi {v}: halaman ini menyimpan catatan yang terbit sampai saat itu sebagai arsip. Untuk yang berlaku di game sekarang, lihat patch notes terbaru.",
-        "latest": "Versi terakhir yang diarsipkan",
-        "current": "Patch notes terbaru ({v})",
-        "seoTitle": "Arsip Advance Server MLBB: catatan uji coba sampai {v}",
-        "seoDescription": "Arsip catatan Advance Server, server uji coba Mobile Legends, sampai versi {version}. Wiki tidak lagi mendokumentasikan server ini."
+        "title": "Arsip Catatan Advanced Server",
+        "lead": "Advance Server merupakan server uji coba Mobile Legends. Wiki komunitas tidak lagi mendokumentasikannya sejak versi {v}: halaman-halaman ini menyimpan, dalam arsip, catatan yang diterbitkan hingga saat itu. Untuk mengetahui apa yang ada dalam game hari ini, lihat catatan tempelan saat ini.",
+        "latest": "Versi arsip terbaru",
+        "current": "Patch notes saat ini ({v})",
+        "seoTitle": "Arsip MLBB Server Lanjutan: skor tes hingga {v}",
+        "seoDescription": "Arsip catatan dari Advance Server, server uji coba Mobile Legends, hingga versi {version}. Wiki tidak lagi mendokumentasikan server ini."
       }
     },
     "esports": {
@@ -5533,14 +5533,14 @@
     },
     "meta": {
       "title": "Meta patch {version}",
-      "top5": "Top 5 patch",
-      "topLabel": "No. {rank}, tier {tier}: win rate {win}, ban rate {ban}",
+      "top5": "5 teratas dari patch",
+      "topLabel": "No.{rank}, level {tier}: {win} kemenangan, {ban} ban",
       "win": "Win rate tertinggi",
       "moverRate": {
         "winRate": "Win",
         "banRate": "Ban"
       },
-      "rules": "menguasai patch {version}"
+      "rules": "mendominasi patch {version}"
     },
     "patch": {
       "lead": "{n} hero diubah pada {date}, dengan selisih win rate yang terukur sejak itu.",
@@ -5548,20 +5548,20 @@
       "newHero": "Hero baru: {name}",
       "metaReport": "Laporan meta patch",
       "word": "Patch",
-      "headline": "{n} hero diubah pada {date}",
-      "mover": "Perubahan terbesar sejak patch: {hero}"
+      "headline": "{n} hero diretouch pada {date}",
+      "mover": "Perbedaan terbesar sejak patch: {hero}"
     },
     "live": {
       "allEvents": "Semua event",
       "collector": "Skin Collector",
       "skinAlt": "{skin}, skin {hero}",
-      "skinOfHero": "Skin {hero}",
-      "seeSkin": "Lihat skin"
+      "skinOfHero": "Penampilan {hero}",
+      "seeSkin": "Lihat penampilannya"
     },
     "daily": {
       "title": "Game harian",
       "lead": "Ronde baru setiap hari, sama untuk semua pemain.",
-      "playDle": "Main MLBBdle",
+      "playDle": "Mainkan MLBBdle",
       "playQuiz": "Mulai kuis hari ini"
     },
     "readNotes": "Baca catatannya",
@@ -5574,9 +5574,9 @@
       "noFall": "Tidak ada hero yang mengambil langkah mundur minggu ini."
     },
     "fact": "Patch {version} · {n} hero diukur pada {date}",
-    "artCaption": "Ilustrasi: {skin}",
+    "artCaption": "Gambar: {skin}",
     "jump": {
-      "title": "Jelajahi MLBBDex"
+      "title": "Jelajahi MLBBdex"
     }
   },
   "categories": {
@@ -5932,7 +5932,7 @@
           "ul": [
             "Level tier list: skor = win rate + {weightBan} × ban rate. S+ dari {tierSPlus} poin, S dari {tierS}, A dari {tierA}, B dari {tierB}, C di bawah. Tingkat seleksi tidak masuk ke dalam skor.",
             "Perhitungan yang sama diulangi untuk setiap irisan peringkat (Epic, Legend, Mythical, Mythical Honor, Mythical Glory), untuk setiap lane, dan untuk setiap peran.",
-            "Keandalan: win rate yang diukur dari sedikit permainan ditarik ke arah 50% sesuai ukuran sampelnya (selisih dari 50% tinggal sebesar pick / (pick + {reliability})). Hero yang dipilih di kurang dari {reliability}% permainan, atau kehilangan lebih dari {gapFragile} poin karena koreksi ini, tetap diberi peringkat dengan angkanya sendiri, tetapi diberi tanda bintang dan ditempatkan setelah hero yang terukur dengan andal di tier yang sama. Di dalam satu tier, urutan mengikuti skor terkoreksi, dan posisi No. 1 serta podium hanya untuk hero yang terukur dengan andal.",
+            "Keandalan: win rate yang diukur dalam beberapa permainan dikurangi menjadi sekitar 50% secara proporsional dengan sampelnya (perbedaan sebesar 50% mempertahankan bagian pemilihan / (pilihan + {reliability})). Hero yang dipilih dalam waktu kurang dari {reliability}% permainan, atau yang koreksi ini menghilangkan lebih dari {gapFragile} poin, tetap diberi peringkat dengan nomornya sendiri, namun ditandai dengan tanda bintang dan ditempatkan setelah hero yang diukur secara andal pada tingkatannya. Dalam suatu level, urutannya mengikuti skor yang dikoreksi, dan No. 1 serta podium hanya diberikan kepada hero yang diukur secara andal.",
             "Tren: evolusi win rate selama tujuh hari hanya ditampilkan dari selisih {notable} poin; di bawahnya menyatu dengan pembulatan.",
             "Efek patch: untuk setiap hero yang dimodifikasi, win rate rata-rata {daysImpact} hari setelah patch, dibandingkan dengan {daysImpact} hari sebelumnya, tidak termasuk hari itu sendiri. Dibutuhkan setidaknya {minImpact} hari diukur pada setiap sisi; perbedaan kurang dari {thresholdImpact} poin ditampilkan dalam warna abu-abu, karena tidak signifikan.",
             "Riwayat: API hanya digunakan selama tiga puluh hari terakhir. Situs ini menyimpan setiap bacaan sejak {historyStart}, hari demi hari selama {dailyDays} hari terakhir, lalu rata-rata per minggu. Minggu-minggu lama tidak digunakan untuk mengukur efek patch.",
@@ -6126,8 +6126,8 @@
       "unknown": "Tidak ada akun yang cocok dengan nama pengguna dan server ini.",
       "unavailable": "Layanan ini untuk sementara tidak tersedia.",
       "wrongCode": "Kode salah atau kedaluwarsa.",
-      "tooMany": "Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi.",
-      "tooManyAttempts": "Terlalu banyak kode salah. Minta kode baru untuk mencoba lagi."
+      "tooMany": "Terlalu banyak upaya. Tunggu beberapa menit, lalu coba lagi.",
+      "tooManyAttempts": "Terlalu banyak kode buruk. Minta kode baru untuk mencoba lagi."
     },
     "steps": "Langkah-langkah koneksi",
     "step1": "tanda pengenal Anda",
@@ -6965,7 +6965,7 @@
     "builtBy": "Di build {heroes}",
     "minutes": "{n} menit membaca",
     "skinsCount": "skin",
-    "buildsCount": "build dibagikan",
+    "buildsCount": "build bersama",
     "latestSkin": "Rilisan terbaru: {skin} ({hero})",
     "starlight": "StarLight bulan ini: {skin} ({hero})",
     "games": "pertandingan dianalisis",
@@ -6979,8 +6979,8 @@
     "regions": "wilayah",
     "sources": "sumber",
     "modesCount": "{n} mode permainan",
-    "ranksCount": "{n} rank",
-    "duelEdge": "poin win rate untuk {hero} dalam duel"
+    "ranksCount": "{n} peringkat",
+    "duelEdge": "poin winrate untuk {hero} dalam duel"
   },
   "visualStatus": {
     "provisional": "Sementara",
@@ -7018,7 +7018,7 @@
     "history": {
       "link": "Sejarah {hero}"
     },
-    "manifesto": "{days} hari data rate tersimpan, {heroes} hero diukur setiap hari, {languages} bahasa, gratis dan tanpa iklan.",
+    "manifesto": "{days} hari tarif dipertahankan, {heroes} hero diukur setiap hari, {languages} bahasa, gratis dan tanpa iklan.",
     "manifestoShort": "{heroes} hero diukur setiap hari, {languages} bahasa, gratis dan tanpa iklan."
   },
   "shareImage": {
@@ -7215,13 +7215,13 @@
     }
   },
   "support": {
-    "footer": "Dukung MLBBDex",
-    "menuDesc": "Donasi agar situs tetap gratis",
+    "footer": "Mendukung MLBBdex",
+    "menuDesc": "Sumbangan untuk menjaga situs ini tetap gratis",
     "title": "Dukung proyek ini",
-    "body": "MLBBDex dibuat oleh satu orang, di waktu luangnya. Donasi membantu membayar server, nama domain, dan waktu yang dihabiskan untuk menjaga data tetap terbaru.",
-    "free": "Situs ini tetap gratis dan tanpa iklan, baik kamu berdonasi atau tidak.",
-    "cardTitle": "Dex bisa jalan berkat kalian ☕",
-    "cardBody": "MLBBDex gratis dan tanpa iklan. Donasi kecil membantu membayar server dan domain.",
-    "later": "Nanti saja"
+    "body": "MLBBDex dibuat oleh satu orang, di waktu luangnya. Donasi membantu membayar server, nama domain, dan jam yang dihabiskan untuk memperbarui data.",
+    "free": "Situs ini tetap gratis dan tanpa iklan, baik Anda berdonasi atau tidak.",
+    "cardTitle": "Dex berjalan berkat Anda ☕",
+    "cardBody": "MLBBDex gratis dan bebas iklan. Sumbangan kecil membantu membayar server dan domain.",
+    "later": "Nanti"
   }
 }

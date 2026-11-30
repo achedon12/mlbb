@@ -1,4 +1,388 @@
 {
+  "2.2.32": {
+    "version": "2.2.32",
+    "title": "Patch Notes 2.2.32 (Advanced Server)",
+    "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.32_(Advanced_Server)",
+    "toc": [
+      {
+        "level": 2,
+        "title": "I. Penyesuaian Hero",
+        "anchor": "i-hero-adjustments"
+      },
+      {
+        "level": 2,
+        "title": "II. Penyesuaian Medan Perang",
+        "anchor": "ii-battlefield-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Gatotkaca Peningkatan Permainan",
+        "anchor": "a-gatotkaca-gameplay-improvements"
+      },
+      {
+        "level": 2,
+        "title": "III. Penyesuaian Sistem",
+        "anchor": "iii-system-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Antarmuka Utama - Pembaruan Hero Unggulan",
+        "anchor": "a-main-interface-featured-hero-update"
+      },
+      {
+        "level": 3,
+        "title": "B. Optimasi Kejelasan Antarmuka Utama",
+        "anchor": "b-main-interface-clarity-optimizations"
+      },
+      {
+        "level": 3,
+        "title": "C. Wallpaper Hero",
+        "anchor": "c-hero-wallpapers"
+      },
+      {
+        "level": 3,
+        "title": "D. Pertempuran Emote Favorit",
+        "anchor": "d-battle-emote-favorites"
+      },
+      {
+        "level": 2,
+        "title": "IV. Mode Game/Penyesuaian Mode",
+        "anchor": "iv-game-modes-mode-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Mode Bang Bang",
+        "anchor": "a-bang-bang-mode"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<dl><dd><i>Halaman ini berisi catatan patch yang dirilis di Server Lanjutan.</i></dd></dl>\n\n<p><br>\nAn update for <i><a href=\"https://mobilelegends.fandom.com/wiki/Mobile_Legends:_Bang_Bang\" title=\"Mobile Legends: Bang Bang\" rel=\"noreferrer nofollow\" target=\"_blank\">Mobile Legends: Bang Bang</a></i> has been released on the Advanced Server for the month of November, year 2026. This includes adjustments for several heroes, gameplay improvements for <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Gatotkaca\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Gatotkaca\" title=\"Gatotkaca\" rel=\"noreferrer nofollow\" target=\"_blank\">Gatotkaca</a></span></span>, system optimizations, and changes to the Bang Bang Mode.\n</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. Penyesuaian Hero",
+        "html": "",
+        "role": "adjustments"
+      },
+      {
+        "anchor": "ii-battlefield-adjustments",
+        "title": "II. Penyesuaian Medan Perang",
+        "html": "<h3 id=\"a-gatotkaca-gameplay-improvements\"><span>A. Gatotkaca Peningkatan Permainan</span></h3>\n<dl><dd>Kami memperhatikan bahwa menjaga area pendaratan tetap terlihat jauh lebih penting daripada melacak posisi <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Gatotkaca\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Gatotkaca\" title=\"Gatotkaca\" rel=\"noreferrer nofollow\" target=\"_blank\">Gatotkaca</a></span></span> selama Ultimate-nya. Saat dia mulai mengeluarkan Ultimate-nya, kamera kini tetap berada di area pendaratan dan tidak kembali ke arahnya. Hal ini membuat seluruh area pendaratan terlihat di seluruh pemeran.</dd></dl>",
+        "role": null
+      },
+      {
+        "anchor": "iii-system-adjustments",
+        "title": "III. Penyesuaian Sistem",
+        "html": "<h3 id=\"a-main-interface-featured-hero-update\"><span>A. Antarmuka Utama - Pembaruan Hero Unggulan</span></h3>\n<ul><li>Memperbarui layar utama untuk menampilkan hero baru <span data-param><span data-width=\"20\"><span typeof=\"mw:Error mw:File\"><a href=\"https://mobilelegends.fandom.com/wiki/Special:Upload?wpDestFile=Hero1341-icon.png\" title=\"File:Hero1341-icon.png\" rel=\"noreferrer nofollow\" target=\"_blank\"><span data-width=\"20\">Dori</span></a></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Dori\" title=\"Dori\" rel=\"noreferrer nofollow\" target=\"_blank\">Dori</a></span></span> menggunakan fitur tampilan video baru.</li></ul>\n<h3 id=\"b-main-interface-clarity-optimizations\"><span>B. Optimasi Kejelasan Antarmuka Utama</span></h3>\n<ul><li>Untuk menjaga antarmuka utama tetap bersih dan jernih, pintasan [Kelola Sumber Daya] akan disembunyikan setelah semua sumber daya tambahan diunduh. Halaman tersebut masih dapat diakses melalui Pengaturan &gt; Kelola Sumber Daya.</li></ul>\n<h3 id=\"c-hero-wallpapers\"><span>C. Wallpaper Hero</span></h3>\n<ul><li>Buka latar belakang tampilan hero mana pun. Ketuk [Wallpaper] di sudut kiri bawah untuk menelusuri karya seni hero dan skin resolusi tinggi. Simpan ke perangkat Anda dengan satu ketukan dan atur hero favorit Anda sebagai wallpaper ponsel Anda.</li></ul>\n<h3 id=\"d-battle-emote-favorites\"><span>D. Pertempuran Emote Favorit</span></h3>\n<ul><li>Menambahkan Favorit Battle Emote. Anda sekarang dapat memfavoritkan Battle Emote untuk menyematkannya ke daftar teratas di Persiapan &gt; Battle Emote atau pemilih Battle Emote mana pun.</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "iv-game-modes-mode-adjustments",
+        "title": "IV. Mode Game/Penyesuaian Mode",
+        "html": "<h3 id=\"a-bang-bang-mode\"><span>A. Mode Bang Bang</span></h3>\n<p><b>[Bang Bang: Penyesuaian Draft Skill]</b>\n</p>\n<ul><li>1. Menghapus pembatasan pada Ultimate <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Yu Zhong\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Yu_Zhong\" title=\"Yu Zhong\" rel=\"noreferrer nofollow\" target=\"_blank\">Yu Zhong</a></span></span> <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Sora\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Sora\" title=\"Sora\" rel=\"noreferrer nofollow\" target=\"_blank\">Sora</a></span></span> Ultimate aktif.</li>\n<li>2. Menonaktifkan Ultimate dari <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Aldous\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Aldous\" title=\"Aldous\" rel=\"noreferrer nofollow\" target=\"_blank\">Aldous</a></span></span>, <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Classic Zilong\"></span></span></span> <span><span title=\"Classic Zilong (page does not exist)\" data-uncrawlable-url=\"L3dpa2kvQ2xhc3NpY19aaWxvbmc/YWN0aW9uPWVkaXQmcmVkbGluaz0x\">Klasik Zilong</span></span></span>, <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Lylia\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Lylia\" title=\"Lylia\" rel=\"noreferrer nofollow\" target=\"_blank\">Lylia</a></span></span>, dan <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Argus\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Argus\" title=\"Argus\" rel=\"noreferrer nofollow\" target=\"_blank\">Argus</a></span></span> sementara <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Zhask\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Zhask\" title=\"Zhask\" rel=\"noreferrer nofollow\" target=\"_blank\">Zhask</a></span></span> atau <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Angela\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Angela\" title=\"Angela\" rel=\"noreferrer nofollow\" target=\"_blank\">Angela</a></span></span> dipasang melalui Ultimate-nya. Hal ini mencegah ketukan yang tidak disengaja agar tidak menyia-nyiakan Ultimate-nya. Memindahkan tombol skill yang dipilih <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Hirara\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Hirara\" title=\"Hirara\" rel=\"noreferrer nofollow\" target=\"_blank\">Hirara</a></span></span> sehingga tidak ada lagi tumpang tindih dengan tombol skill pemain itu sendiri.</li>\n<li>3. Juga dinonaktifkan <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Layla\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Layla\" title=\"Layla\" rel=\"noreferrer nofollow\" target=\"_blank\">Layla</a></span></span> dan <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Aurora\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Aurora\" title=\"Aurora\" rel=\"noreferrer nofollow\" target=\"_blank\">Aurora</a></span></span> Ultimate sementara <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Yu Zhong\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Yu_Zhong\" title=\"Yu Zhong\" rel=\"noreferrer nofollow\" target=\"_blank\">Yu Zhong</a></span></span> Ultimate aktif.</li>\n<li>4. Juga menonaktifkan Ultimate <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Xavier\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Xavier\" title=\"Xavier\" rel=\"noreferrer nofollow\" target=\"_blank\">Xavier</a></span></span> <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Balmond\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Balmond\" title=\"Balmond\" rel=\"noreferrer nofollow\" target=\"_blank\">Balmond</a></span></span> Skill 2 aktif.</li></ul>\n<p><b>[Penyesuaian Lainnya]</b>\n</p>\n<ul><li>1. Penyesuaian Atribut Mode Umum: Mengurangi cooldown Regen secara signifikan.</li>\n<li>2. Atribut Umum untuk Skill Draft Buff: Kecepatan Gerakan dasar meningkat secara signifikan.</li>\n<li>3. Sekarang Anda dapat menyelesaikan tugas acara 5VS5 dalam Mode Bang Bang.</li></ul>\n―Mobile Legends: Bang Bang",
+        "role": null
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Ixia",
+        "type": "buff",
+        "intro": "",
+        "sections": [],
+        "slug": "ixia"
+      },
+      {
+        "name": "Ixia",
+        "type": "buff",
+        "intro": "Ixia tidak dapat bergerak selama Ultimate-nya, yang membatasi nilai peningkatan Kecepatan Gerakan Skill 1. Hal ini juga membuat pemain kurang tertarik untuk membeli Boots untuknya. Oleh karena itu, kami menjadikan Kecepatan Gerakan lebih berharga baginya. Penggemar skill 3",
+        "sections": [
+          {
+            "name": "Atribut",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "text": "Efek Baru: Saat dalam status Rentetan Penuh, Ixia mengubah setiap 2 poin Kecepatan Gerakan ekstra menjadi 1% Kecepatan Serangan. Dia bisa memperoleh Kecepatan Serangan hingga 100% dengan cara ini."
+              },
+              {
+                "text": "Efek yang Dihapus: Mengubah setiap 1% Crit Chance menjadi 3 Serangan Fisik."
+              },
+              {
+                "text": "Efek yang Dihapus: Mengubah setiap 1% Crit Damage menjadi 2 Serangan Fisik."
+              },
+              {
+                "label": "Damage Dasbor",
+                "before": "300 (+110% Total Physical Attack)",
+                "after": "300 (+ 25 x Hero Level) (+ 80% Total Physical Attack) (only the Physical Attack Bonus portion can Crit)."
+              },
+              {
+                "text": "Efek Baru: Menimbulkan 125% damage dasbor pada creep."
+              },
+              {
+                "text": "Efek Baru: Menimbulkan 150% damage ekstra pada minion."
+              }
+            ]
+          }
+        ],
+        "slug": "ixia"
+      },
+      {
+        "name": "Popol and Kupa",
+        "type": "nerf",
+        "intro": "Sedikit mengurangi kekuatan Popol and Kupa sebagai Jungler. Nerf pasif",
+        "sections": [
+          {
+            "name": "Atribut",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Damage Ekstra Kupa pada Creep",
+                "before": "77 + 3 x Hero Level",
+                "after": "70"
+              },
+              {
+                "label": "Kecepatan Serangan yang Diperoleh per Mark Stack",
+                "before": "6%-10%",
+                "after": "6%"
+              },
+              {
+                "label": "Kecepatan Gerakan Ekstra",
+                "before": "250-400",
+                "after": "250-355"
+              }
+            ]
+          }
+        ],
+        "slug": "popol-and-kupa"
+      },
+      {
+        "name": "Atlas",
+        "type": "nerf",
+        "intro": "Mengembalikan sebagian peningkatan sebelumnya pada daya tahan Atlas. Nerf pasif",
+        "sections": [
+          {
+            "name": "Atribut",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Pertahanan Fisik & Sihir Diperoleh Selama Nafas Dingin",
+                "before": "25 (+0.8% Extra HP)",
+                "after": "20 (+0.7% Extra HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "atlas"
+      },
+      {
+        "name": "Dori",
+        "type": "adjust",
+        "intro": "Mengembalikan cooldown Skill 2 dan menghilangkan peningkatan Kecepatan Gerakannya. Skill 2 menyesuaikan",
+        "sections": [
+          {
+            "name": "Atribut",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Pendinginan",
+                "before": "4.5s",
+                "after": "3.5s"
+              },
+              {
+                "text": "Menghapus peningkatan Kecepatan Gerakan yang diperoleh setelah mencapai target."
+              }
+            ]
+          }
+        ],
+        "slug": "dori"
+      }
+    ],
+    "balance": {
+      "buff": 2,
+      "nerf": 2,
+      "adjust": 1
+    },
+    "date": "2026-11-29",
+    "source": "fandom",
+    "liquipedia": null
+  },
+  "2.2.30": {
+    "version": "2.2.30",
+    "title": "Patch Notes 2.2.30 (Advanced Server)",
+    "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.30_(Advanced_Server)",
+    "toc": [
+      {
+        "level": 2,
+        "title": "I. Penyesuaian Hero",
+        "anchor": "i-hero-adjustments"
+      },
+      {
+        "level": 2,
+        "title": "II. Penyesuaian Medan Perang",
+        "anchor": "ii-battlefield-adjustment"
+      },
+      {
+        "level": 3,
+        "title": "A. Tes Efek Medan Perang",
+        "anchor": "a-battlefield-effect-test"
+      },
+      {
+        "level": 3,
+        "title": "B. Optimasi Kontrol",
+        "anchor": "b-control-optimizations"
+      },
+      {
+        "level": 2,
+        "title": "III. Mode Game/Penyesuaian Mode",
+        "anchor": "iii-game-modes-mode-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Mode Bang Bang",
+        "anchor": "a-bang-bang-mode"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<dl><dd><i>Halaman ini berisi catatan patch yang dirilis di Server Lanjutan.</i></dd></dl>\n\n<p><br>\n</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. Penyesuaian Hero",
+        "html": "",
+        "role": "adjustments"
+      },
+      {
+        "anchor": "ii-battlefield-adjustment",
+        "title": "II. Penyesuaian Medan Perang",
+        "html": "<h3 id=\"a-battlefield-effect-test\"><span>A. Uji Efek Medan Perang</span></h3>\n<p><b>[Lentera Bersinar]</b>\n</p>\n<dl><dd>Menambahkan dua buff baru untuk Pembawa Lentera:</dd></dl>\n<ul><li>1. Respawn Cepat: Waktu respawn berkurang secara signifikan untuk kematian pertama di setiap ronde.</li>\n<li>2. Bounty Ekstra: Pembunuhan Minion, Pembunuhan Creep, dan Pembunuhan atau Bantuan Hero musuh akan memberikan Emas tambahan dalam jumlah besar.</li></ul>\n<dl><dd>Gunakan Lentera Emas untuk keuntungan lebih besar dalam pertempuran!</dd></dl>\n<p><i>Catatan: Mode ini sedang diuji dan akan tersedia dari waktu ke waktu selama periode pengujian. Silakan lihat informasi dalam game untuk ketersediaan sebenarnya. Terima kasih atas pengertian Anda!</i>\n</p>\n<h3 id=\"b-control-optimizations\"><span>B. Optimasi Kontrol</span></h3>\n<ul><li>1. Mengaktifkan indikator arah bidik untuk beberapa hero, meskipun Basic Attack Smart Targeting dinonaktifkan. Tahan dan tarik Basic Attack untuk menampilkannya.</li>\n<li>2. Menambahkan opsi offset kamera tetap untuk menjaga medan perang tetap terlihat pada arah yang dipilih. Ini akan mengurangi kebutuhan untuk menyeret layar berulang kali.</li>\n<li>3. Ketuk tombol kamera kecil untuk mengimbangi kamera sesuai arah pergerakan hero. Ketuk lagi untuk masuk kembali.</li>\n<li>4. Tahan tombol kamera kecil untuk membuka roda arah. Seret untuk memilih arah offset kamera, lalu lepaskan untuk menguncinya.</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "iii-game-modes-mode-adjustments",
+        "title": "III. Mode Game/Penyesuaian Mode",
+        "html": "<h3 id=\"a-bang-bang-mode\"><span>A. Mode Bang Bang</span></h3>\n<dl><dd>Pemain yang terhormat, untuk memberi Anda pengalaman 5VS5 yang lebih beragam dan serba cepat, kami berencana meluncurkan [Mode Bang Bang] baru pada 30/10.</dd></dl>\n<p><b>[Panduan Mode Bang Bang]</b>\n</p>\n<dl><dd>Selamat datang di Mode Bang Bang! Ini adalah mode 5VS5 yang bergerak cepat tanpa batasan pada pemilihan peran. Gold dan EXP dari creep dan minion diberikan secara penuh kepada maksimal 2 pemain dalam jangkauan. Pada menit ke-8, kedua tim memanggil Golem, dan semua pemain dikurung di area kecil di Mid Lane. Kalahkan Golem musuh untuk memenangkan pertandingan-dan pertarungan tim terakhir! Mode Bang Bang akan menampilkan varian gameplay yang berbeda seiring berjalannya waktu. Varian saat ini akan ditampilkan di titik masuk mode. Kita akan mulai dengan Bang Bang Overdrive, Bang Bang Skill Draft, dan Bang Bang Physique. Varian ini akan dirotasi setiap 3 hari sekali.</dd></dl>\n<p><b>[Panduan Overdrive Bang Bang]</b>\n</p>\n<dl><dd>Di Bang Bang Overdrive, semua pemain memulai dengan peningkatan Pengurangan Cooldown dan Kecepatan Serangan, dengan batas yang lebih tinggi untuk keduanya. Batas level dan Peralatan juga ditingkatkan. Setelah pembunuhan pertama, satu pemain acak mendapatkan Overdrive Core selama 1 menit setiap menitnya! Overdrive Core semakin meningkatkan Pengurangan Cooldown, Kecepatan Serangan, dan batas masing-masing! Setelah 6 menit, semua pemain mendapatkan Overdrive Core untuk aksi nonstop!</dd></dl>\n<p><b>[Panduan Draft Skill Bang Bang]</b>\n</p>\n<dl><dd>Para hero belajar satu sama lain di medan perang! Dalam Skill Draft Bang Bang, hero mendapatkan 1 skill dari hero lain pada menit 1, 4, dan 7. Skill diperoleh melalui campuran undian acak dan pilihan pemain. Gabungkan skill yang menyenangkan dan kuat untuk menciptakan hero unik dengan potensi tak terbatas! Tingkat skill yang diperoleh meningkat setiap putaran!</dd></dl>\n<p><b>[Panduan Fisik Bang Bang]</b>\n</p>\n<dl><dd>Kencangkan tubuh Anda dan tumbuh semakin kuat! Di Bang Bang Physique, terus selesaikan tugas yang Anda pilih di awal pertandingan untuk mendapatkan Ramuan Fisik. Minumlah untuk pertumbuhan status tanpa batas!</dd></dl>\n―Mobile Legends: Bang Bang",
+        "role": null
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Atlas",
+        "type": "buff",
+        "intro": "Kami sebelumnya mengurangi kemampuan pengendalian massa Atlas. Kali ini, kami meningkatkan daya tahannya secara moderat untuk membantunya menyerap damage setelah terlibat. Penggemar pasif:",
+        "sections": [
+          {
+            "name": "Atribut",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Pertahanan Fisik & Sihir diperoleh selama Nafas Dingin",
+                "before": "20 (+0.5% Extra HP)",
+                "after": "25 (+0.8% Extra HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "atlas"
+      },
+      {
+        "name": "Aldous",
+        "type": "buff",
+        "intro": "Cooldown Skill 2 sedikit berkurang. Penggemar skill 2:",
+        "sections": [
+          {
+            "name": "Atribut",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Pendinginan",
+                "before": "9.5s",
+                "after": "8s"
+              }
+            ]
+          }
+        ],
+        "slug": "aldous"
+      },
+      {
+        "name": "Dori",
+        "type": "nerf",
+        "intro": "Sedikit meningkatkan cooldown skill kontrol. Nerf skill 1:",
+        "sections": [
+          {
+            "name": "Atribut",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Pendinginan",
+                "before": "12-10s",
+                "after": "14-10s"
+              },
+              {
+                "label": "Pendinginan",
+                "before": "12-10s",
+                "after": "14-10s"
+              }
+            ]
+          }
+        ],
+        "slug": "dori"
+      },
+      {
+        "name": "Masha",
+        "type": "nerf",
+        "intro": "Peningkatan skill Masha membuat Luka lebih mudah dipicu, dan cakarnya lebih sering menyerang. Sebagai kompensasinya, kami sedikit mengurangi damage Luka dan Regen HP miliknya. Nerf pasif:",
+        "sections": [
+          {
+            "name": "Atribut",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Damage Pasif",
+                "before": "Extra Physical Damage equal to 3%",
+                "after": "2% of Max HP"
+              },
+              {
+                "label": "Regen HP Pasif",
+                "before": "4-10% Max HP",
+                "after": "3-6% Max HP"
+              },
+              {
+                "label": "Damage",
+                "before": "120-240 (+ 80% Extra Physical Attack)",
+                "after": "60-240 (+40% Extra Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "masha"
+      }
+    ],
+    "balance": {
+      "buff": 2,
+      "nerf": 2,
+      "adjust": 0
+    },
+    "date": "2026-11-29",
+    "source": "fandom",
+    "liquipedia": null
+  },
   "2.2.23": {
     "version": "2.2.23",
     "title": "Patch Notes 2.2.23",

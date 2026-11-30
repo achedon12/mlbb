@@ -1,4 +1,388 @@
 {
+  "2.2.32": {
+    "version": "2.2.32",
+    "title": "Patch Notes 2.2.32 (Advanced Server)",
+    "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.32_(Advanced_Server)",
+    "toc": [
+      {
+        "level": 2,
+        "title": "I. Изменения героев",
+        "anchor": "i-hero-adjustments"
+      },
+      {
+        "level": 2,
+        "title": "II. Изменения на поле боя",
+        "anchor": "ii-battlefield-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Gatotkaca Улучшения игрового процесса",
+        "anchor": "a-gatotkaca-gameplay-improvements"
+      },
+      {
+        "level": 2,
+        "title": "III. Системные настройки",
+        "anchor": "iii-system-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Главный интерфейс — Обновление избранного героя",
+        "anchor": "a-main-interface-featured-hero-update"
+      },
+      {
+        "level": 3,
+        "title": "B. Оптимизация ясности основного интерфейса",
+        "anchor": "b-main-interface-clarity-optimizations"
+      },
+      {
+        "level": 3,
+        "title": "C. Обои героев",
+        "anchor": "c-hero-wallpapers"
+      },
+      {
+        "level": 3,
+        "title": "D. Избранные боевые эмоции",
+        "anchor": "d-battle-emote-favorites"
+      },
+      {
+        "level": 2,
+        "title": "IV. Игровые режимы/настройки режима",
+        "anchor": "iv-game-modes-mode-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Режим «Банг-Банг»",
+        "anchor": "a-bang-bang-mode"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<dl><dd><i>Эта страница содержит примечания к обновлениям, выпущенным на расширенном сервере.</i></dd></dl>\n\n<p><br>\nОбновление для <i><a href=\"https://mobilelegends.fandom.com/wiki/Mobile_Legends:_Bang_Bang\" title=\"Mobile Legends: Bang Bang\" rel=\"noreferrer nofollow\" target=\"_blank\">Mobile Legends: Bang Bang</a></i> выпущено на Advanced Server в ноябре 2026 года. Оно включает в себя корректировки нескольких героев, улучшения игрового процесса для <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Gatotkaca\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Gatotkaca\" title=\"Gatotkaca\" rel=\"noreferrer nofollow\" target=\"_blank\">Gatotkaca</a></span></span>, оптимизация системы и изменения в режиме Bang Bang.\n</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. Изменения героев",
+        "html": "",
+        "role": "adjustments"
+      },
+      {
+        "anchor": "ii-battlefield-adjustments",
+        "title": "II. Изменения на поле боя",
+        "html": "<h3 id=\"a-gatotkaca-gameplay-improvements\"><span>A. Gatotkaca Улучшения игрового процесса</span></h3>\n<dl><dd>Мы заметили, что держать зону приземления в поле зрения гораздо важнее, чем отслеживать положение <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Gatotkaca\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Gatotkaca\" title=\"Gatotkaca\" rel=\"noreferrer nofollow\" target=\"_blank\">Gatotkaca</a></span></span> во время его Ultimate. Как только он начинает использовать свой Ultimate, камера теперь остается на месте приземления, а не возвращается к нему. Благодаря этому вся зона приземления остается видимой на протяжении всего заброса.</dd></dl>",
+        "role": null
+      },
+      {
+        "anchor": "iii-system-adjustments",
+        "title": "III. Системные настройки",
+        "html": "<h3 id=\"a-main-interface-featured-hero-update\"><span>A. Основной интерфейс — Обновление избранного героя</span></h3>\n<ul><li>На главном экране обновлен новый герой <span data-param><span data-width=\"20\"><span typeof=\"mw:Error mw:File\"><a href=\"https://mobilelegends.fandom.com/wiki/Special:Upload?wpDestFile=Hero1341-icon.png\" title=\"File:Hero1341-icon.png\" rel=\"noreferrer nofollow\" target=\"_blank\"><span data-width=\"20\">Дори</span></a></span></span>. <span><a href=\"https://mobilelegends.fandom.com/wiki/Dori\" title=\"Dori\" rel=\"noreferrer nofollow\" target=\"_blank\">Дори</a></span></span> с помощью новой функции отображения видео.</li></ul>\n<h3 id=\"b-main-interface-clarity-optimizations\"><span>B. Оптимизация ясности основного интерфейса</span></h3>\n<ul><li>Чтобы основной интерфейс был чистым и понятным, ярлык [Управление ресурсами] будет скрыт после загрузки всех дополнительных ресурсов. Страница по-прежнему будет доступна через «Настройки» &gt; «Управление ресурсами».</li></ul>\n<h3 id=\"c-hero-wallpapers\"><span>C. Обои героев</span></h3>\n<ul><li>Перейдите на фон дисплея любого героя. Нажмите [Обои] в левом нижнем углу, чтобы просмотреть изображения героев и скинов в высоком разрешении. Сохраните его на свое устройство одним касанием и установите любимого героя в качестве обоев телефона.</li></ul>\n<h3 id=\"d-battle-emote-favorites\"><span>D. Избранные боевые эмоции</span></h3>\n<ul><li>Добавлены избранные боевые эмоции. Теперь вы можете добавить боевые эмоции в избранное и закрепить их вверху списка в разделе «Подготовка» &gt; «Боевые эмоции» или в любом другом средстве выбора боевых эмоций.</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "iv-game-modes-mode-adjustments",
+        "title": "IV. Игровые режимы/настройки режима",
+        "html": "<h3 id=\"a-bang-bang-mode\"><span>A. Режим Bang Bang</span></h3>\n<p><b>[Bang Bang: корректировки драфта навыков]</b>\n</p>\n<ul><li>1. Убрано ограничение на <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Yu Zhong\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Yu_Zhong\" title=\"Yu Zhong\" rel=\"noreferrer nofollow\" target=\"_blank\">Yu Zhong</a></span></span> в то время как Ультимейт <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Sora\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Sora\" title=\"Sora\" rel=\"noreferrer nofollow\" target=\"_blank\">Sora</a></span></span> активен.</li>\n<li>2. Отключены ульты <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Aldous\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Aldous\" title=\"Aldous\" rel=\"noreferrer nofollow\" target=\"_blank\">Aldous</a></span></span>, <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Classic Zilong\"></span></span></span> <span><span title=\"Classic Zilong (page does not exist)\" data-uncrawlable-url=\"L3dpa2kvQ2xhc3NpY19aaWxvbmc/YWN0aW9uPWVkaXQmcmVkbGluaz0x\">Классический Zilong</span></span></span>, <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Lylia\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Lylia\" title=\"Lylia\" rel=\"noreferrer nofollow\" target=\"_blank\">Lylia</a></span></span>, и <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Argus\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Argus\" title=\"Argus\" rel=\"noreferrer nofollow\" target=\"_blank\">Argus</a></span></span> в то время как <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Zhask\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Zhask\" title=\"Zhask\" rel=\"noreferrer nofollow\" target=\"_blank\">Zhask</a></span></span> или <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Angela\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Angela\" title=\"Angela\" rel=\"noreferrer nofollow\" target=\"_blank\">Angela</a></span></span> прикрепляется через их Ultimate. Это предотвращает потерю ультимейтов при случайных нажатиях. Кнопка выбранного навыка <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Hirara\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Hirara\" title=\"Hirara\" rel=\"noreferrer nofollow\" target=\"_blank\">Hirara</a></span></span> больше не существует. перекрывается с собственными кнопками навыков игрока.</li>\n<li>3. Также отключены <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Layla\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Layla\" title=\"Layla\" rel=\"noreferrer nofollow\" target=\"_blank\">Layla</a></span></span> и <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Aurora\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Aurora\" title=\"Aurora\" rel=\"noreferrer nofollow\" target=\"_blank\">Aurora</a></span></span> в то время как Ультимейт <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Yu Zhong\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Yu_Zhong\" title=\"Yu Zhong\" rel=\"noreferrer nofollow\" target=\"_blank\">Yu Zhong</a></span></span> активен.</li>\n<li>4. Также отключен ультимейт <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Xavier\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Xavier\" title=\"Xavier\" rel=\"noreferrer nofollow\" target=\"_blank\">Xavier</a></span></span>, пока У <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Balmond\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Balmond\" title=\"Balmond\" rel=\"noreferrer nofollow\" target=\"_blank\">Balmond</a></span></span> активен второй навык.</li></ul>\n<p><b>[Другие корректировки]</b>\n</p>\n<ul><li>1. Изменение атрибутов общего режима: значительно уменьшено время восстановления Регена.</li>\n<li>2. Общие характеристики усилений навыков: Значительно увеличена базовая скорость передвижения.</li>\n<li>3. Теперь вы можете выполнять задания событий 5VS5 в режиме Bang Bang.</li></ul>\n―Mobile Legends: Bang Bang",
+        "role": null
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Ixia",
+        "type": "buff",
+        "intro": "",
+        "sections": [],
+        "slug": "ixia"
+      },
+      {
+        "name": "Ixia",
+        "type": "buff",
+        "intro": "Ixia не может двигаться во время своего ультимейта, что ограничивает значение повышения скорости движения навыка 1. Это также сделало игроков менее склонными покупать для нее Boots. Поэтому мы сделали для нее более ценной скорость передвижения. Усиление навыка 3",
+        "sections": [
+          {
+            "name": "Атрибуты",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "text": "Новый эффект: в состоянии «Полный залп» Ixia конвертирует каждые 2 очка дополнительной скорости движения в 1% скорости атаки. Таким образом она может увеличить скорость атаки до 100%."
+              },
+              {
+                "text": "Удаленный эффект: конвертирует каждый 1% шанса критического удара в 3 физические атаки."
+              },
+              {
+                "text": "Удаленный эффект: конвертирует каждый 1% критического урона в 2 физические атаки."
+              },
+              {
+                "label": "Урон от рывка",
+                "before": "300 (+110% Total Physical Attack)",
+                "after": "300 (+ 25 x Hero Level) (+ 80% Total Physical Attack) (only the Physical Attack Bonus portion can Crit)."
+              },
+              {
+                "text": "Новый эффект: наносит 125% урона крипам."
+              },
+              {
+                "text": "Новый эффект: наносит миньонам на 150% больше урона."
+              }
+            ]
+          }
+        ],
+        "slug": "ixia"
+      },
+      {
+        "name": "Popol and Kupa",
+        "type": "nerf",
+        "intro": "Немного уменьшена сила Popol and Kupa как лесника. Пассивное ослабление",
+        "sections": [
+          {
+            "name": "Атрибуты",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Дополнительный урон Купы по крипам",
+                "before": "77 + 3 x Hero Level",
+                "after": "70"
+              },
+              {
+                "label": "Скорость атаки, получаемая за каждый стек меток",
+                "before": "6%-10%",
+                "after": "6%"
+              },
+              {
+                "label": "Дополнительная скорость передвижения",
+                "before": "250-400",
+                "after": "250-355"
+              }
+            ]
+          }
+        ],
+        "slug": "popol-and-kupa"
+      },
+      {
+        "name": "Atlas",
+        "type": "nerf",
+        "intro": "Частично отменено предыдущее увеличение прочности Atlas. Пассивное ослабление",
+        "sections": [
+          {
+            "name": "Атрибуты",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Физическая и магическая защита, полученная во время холодного дыхания",
+                "before": "25 (+0.8% Extra HP)",
+                "after": "20 (+0.7% Extra HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "atlas"
+      },
+      {
+        "name": "Dori",
+        "type": "adjust",
+        "intro": "Отменено время восстановления навыка 2 и удалено повышение скорости передвижения. Навык 2 корректировка",
+        "sections": [
+          {
+            "name": "Атрибуты",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Остывать",
+                "before": "4.5s",
+                "after": "3.5s"
+              },
+              {
+                "text": "Удален бонус к скорости движения, получаемый после попадания в цель."
+              }
+            ]
+          }
+        ],
+        "slug": "dori"
+      }
+    ],
+    "balance": {
+      "buff": 2,
+      "nerf": 2,
+      "adjust": 1
+    },
+    "date": "2026-11-29",
+    "source": "fandom",
+    "liquipedia": null
+  },
+  "2.2.30": {
+    "version": "2.2.30",
+    "title": "Patch Notes 2.2.30 (Advanced Server)",
+    "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.30_(Advanced_Server)",
+    "toc": [
+      {
+        "level": 2,
+        "title": "I. Изменения героев",
+        "anchor": "i-hero-adjustments"
+      },
+      {
+        "level": 2,
+        "title": "II. Настройка поля боя",
+        "anchor": "ii-battlefield-adjustment"
+      },
+      {
+        "level": 3,
+        "title": "A. Тест на эффект поля боя",
+        "anchor": "a-battlefield-effect-test"
+      },
+      {
+        "level": 3,
+        "title": "B. Оптимизация управления",
+        "anchor": "b-control-optimizations"
+      },
+      {
+        "level": 2,
+        "title": "III. Игровые режимы/настройки режима",
+        "anchor": "iii-game-modes-mode-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Режим «Банг-Банг»",
+        "anchor": "a-bang-bang-mode"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<dl><dd><i>Эта страница содержит примечания к обновлениям, выпущенным на расширенном сервере.</i></dd></dl>\n\n<p><br>\n</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. Изменения героев",
+        "html": "",
+        "role": "adjustments"
+      },
+      {
+        "anchor": "ii-battlefield-adjustment",
+        "title": "II. Настройка поля боя",
+        "html": "<h3 id=\"a-battlefield-effect-test\"><span>A. Тест на эффект поля боя</span></h3>\n<p><b>[Светящийся фонарь]</b>\n</p>\n<dl><dd>Добавлены два новых усиления для Носителя Фонаря:</dd></dl>\n<ul><li>1. Быстрое возрождение: время возрождения значительно сокращается при первой смерти в каждом раунде.</li>\n<li>2. Дополнительная награда: убийства миньонов, убийства крипов, а также убийства или помощь вражеским героям дают значительное дополнительное золото.</li></ul>\n<dl><dd>Используйте Золотой Фонарь, чтобы получить большее преимущество в бою!</dd></dl>\n<p><i>Примечание: этот режим в настоящее время тестируется и будет доступен время от времени в течение периода тестирования. Пожалуйста, обратитесь к внутриигровой информации, чтобы узнать о ее фактической доступности. Спасибо за понимание!</i>\n</p>\n<h3 id=\"b-control-optimizations\"><span>B. Оптимизация управления</span></h3>\n<ul><li>1. Для некоторых героев включен индикатор направленного прицеливания, даже если интеллектуальное прицеливание базовой атаки отключено. Удерживайте и перетащите базовую атаку, чтобы отобразить ее.</li>\n<li>2. Добавлена ​​опция фиксированного смещения камеры, позволяющая сохранять поле боя в выбранном направлении. Это должно уменьшить необходимость многократного перетаскивания экрана.</li>\n<li>3. Нажмите маленькую кнопку камеры, чтобы сместить камеру в направлении движения героя. Нажмите еще раз, чтобы отцентрировать.</li>\n<li>4. Удерживайте маленькую кнопку камеры, чтобы открыть колесо направления. Перетащите, чтобы выбрать направление смещения камеры, затем отпустите, чтобы зафиксировать его.</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "iii-game-modes-mode-adjustments",
+        "title": "III. Игровые режимы/настройки режима",
+        "html": "<h3 id=\"a-bang-bang-mode\"><span>A. Режим Bang Bang</span></h3>\n<dl><dd>Дорогой игрок, чтобы предоставить вам более разнообразный и динамичный опыт игры 5VS5, мы планируем запустить новый [режим Bang Bang] 30 октября.</dd></dl>\n<p><b>[Гайд по режиму Bang Bang]</b>\n</p>\n<dl><dd>Добро пожаловать в режим Bang Bang! Это динамичный режим 5VS5 без ограничений по выбору ролей. Золото и опыт от крипов и миньонов полностью предоставляются двум игрокам в радиусе действия. На 8-й минуте обе команды вызывают Голема, и все игроки оказываются в небольшой зоне на Мид-лейне. Победите вражеского Голема, чтобы выиграть матч и финальный командный бой! В режиме Bang Bang со временем будут появляться разные варианты игрового процесса. Текущий вариант будет показан в точке входа в режим. Мы начнем с Bang Bang Overdrive, Bang Bang Skill Draft и Bang Bang Physique. Эти варианты будут меняться каждые 3 дня.</dd></dl>\n<p><b>[Гайд по перегрузке Bang Bang]</b>\n</p>\n<dl><dd>В Bang Bang Overdrive все игроки начинают с увеличенным сокращением времени восстановления и скоростью атаки, а также с более высокими максимальными значениями для обоих. Максимальные уровни и снаряжение также увеличены. После первого убийства один случайный игрок получает Overdrive Core на 1 минуту каждую минуту! Ядро Overdrive еще больше увеличивает сокращение времени восстановления, скорость атаки и соответствующие ограничения! Через 6 минут все игроки получают Overdrive Core для непрерывного действия!</dd></dl>\n<p><b>[Гайд по проекту навыков Bang Bang]</b>\n</p>\n<dl><dd>Герои учатся друг у друга на поле боя! В «Bang Bang Skill Draft» герои получают 1 навык от другого героя на 1, 4 и 7 минуте. Навыки приобретаются путем случайного розыгрыша и выбора игрока. Объедините веселье и мощные навыки, чтобы создать единственного в своем роде героя с безграничным потенциалом! Уровень полученных навыков увеличивается с каждым раундом!</dd></dl>\n<p><b>[Гайд по телосложению Bang Bang]</b>\n</p>\n<dl><dd>Закаляйте свое тело и становитесь еще сильнее! В Bang Bang Physique продолжайте выполнять задание, которое вы выбрали в начале матча, чтобы заработать зелья телосложения. Выпейте их для неограниченного роста характеристик!</dd></dl>\n―Mobile Legends: Bang Bang",
+        "role": null
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Atlas",
+        "type": "buff",
+        "intro": "Ранее мы уменьшили возможности Atlas по контролю толпы. На этот раз мы немного увеличили его прочность, чтобы помочь ему поглощать урон после боя. Пассивный бафф:",
+        "sections": [
+          {
+            "name": "Атрибуты",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Физическая и магическая защита, полученная во время действия Холодного дыхания.",
+                "before": "20 (+0.5% Extra HP)",
+                "after": "25 (+0.8% Extra HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "atlas"
+      },
+      {
+        "name": "Aldous",
+        "type": "buff",
+        "intro": "Немного уменьшено время восстановления навыка 2. Бафф навыка 2:",
+        "sections": [
+          {
+            "name": "Атрибуты",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Остывать",
+                "before": "9.5s",
+                "after": "8s"
+              }
+            ]
+          }
+        ],
+        "slug": "aldous"
+      },
+      {
+        "name": "Dori",
+        "type": "nerf",
+        "intro": "Немного увеличено время восстановления навыков контроля. Ослабление навыка 1:",
+        "sections": [
+          {
+            "name": "Атрибуты",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Остывать",
+                "before": "12-10s",
+                "after": "14-10s"
+              },
+              {
+                "label": "Остывать",
+                "before": "12-10s",
+                "after": "14-10s"
+              }
+            ]
+          }
+        ],
+        "slug": "dori"
+      },
+      {
+        "name": "Masha",
+        "type": "nerf",
+        "intro": "Улучшения навыков Masha облегчили срабатывание Раны, а ее удары когтями стали более частыми. Чтобы компенсировать это, мы немного уменьшили ее урон от ран и регенерацию здоровья. Пассивный нерф:",
+        "sections": [
+          {
+            "name": "Атрибуты",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Пассивный урон",
+                "before": "Extra Physical Damage equal to 3%",
+                "after": "2% of Max HP"
+              },
+              {
+                "label": "Пассивная регенерация HP",
+                "before": "4-10% Max HP",
+                "after": "3-6% Max HP"
+              },
+              {
+                "label": "Повреждать",
+                "before": "120-240 (+ 80% Extra Physical Attack)",
+                "after": "60-240 (+40% Extra Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "masha"
+      }
+    ],
+    "balance": {
+      "buff": 2,
+      "nerf": 2,
+      "adjust": 0
+    },
+    "date": "2026-11-29",
+    "source": "fandom",
+    "liquipedia": null
+  },
   "2.2.23": {
     "version": "2.2.23",
     "title": "Patch Notes 2.2.23",

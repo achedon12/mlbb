@@ -309,7 +309,7 @@
       "auto": "Auto",
       "light": "Claro",
       "dark": "Oscuro",
-      "cycle": "Tema: {current}. Cambiar a {next}"
+      "cycle": "Tema: {current}. Cambiar de tema {next}"
     }
   },
   "language": {
@@ -382,13 +382,13 @@
       "strengths": "Fortalezas",
       "weaknesses": "Debilidades",
       "overviewTitle": "Lo esencial",
-      "overviewNote": "Nadie ha escrito todavía un análisis de {name}: este resumen sale de las mediciones en partidas clasificatorias.",
+      "overviewNote": "Nadie ha escrito un análisis de {name} todavía: este resumen se ha tomado de las mediciones de las piezas clasificadas.",
       "analysisTranslated": "Análisis escrito en francés y traducido automáticamente.",
       "contribute": "Contribuir a este análisis →",
       "overview": {
-        "matchups": "{name} sufre sobre todo contra {weak} y rinde mejor contra {strong}.",
-        "matchupsWeak": "{name} sufre sobre todo contra {weak}.",
-        "teammates": "Mejores compañeros: {teammates}."
+        "matchups": "{name} sufre más contra {weak} y lo hace mejor contra {strong}.",
+        "matchupsWeak": "{name} sufre especialmente contra {weak}.",
+        "teammates": "Mejores compañeros de equipo: {teammates}."
       },
       "countersIntro": "Calculado a partir de las tasas de victorias del juego: la diferencia de puntos indica cuánto varía la tasa de victorias de {name} contra cada oponente.",
       "countersRef": "Tasa de victoria de referencia: {rate} %.",
@@ -584,7 +584,7 @@
       "all": "Todas las noticias"
     },
     "tierList": {
-      "title": "Tier list de MLBB",
+      "title": "Lista de niveles MLBB",
       "lead": "Esta clasificación no es una opinión: se calcula a partir de las tasas de victorias y prohibiciones reportadas por el juego, y se recalcula en cada sincronización.",
       "metaDescription": "Tier list de Mobile Legends: Bang Bang calculada a partir de las tasas de victoria y de baneo reportadas por el juego. Recalculada en cada sincronización, sin opiniones.",
       "ogDescription": "Clasificación calculada a partir de las tasas de victoria y de baneo del juego.",
@@ -684,7 +684,7 @@
     },
     "patchNotes": {
       "title": "Notas del parche",
-      "heading": "Notas del parche de MLBB",
+      "heading": "Parche de notas de MLBB",
       "lead": "El contenido de las actualizaciones recientes se recoge aquí, sección por sección. Los parches más antiguos siguen listados, con un enlace a su página original.",
       "metaDescription": "Los parches {n} de Mobile Legends: Bang Bang, con detalles de las actualizaciones recientes, se pueden ver en el sitio.",
       "ogDescription": "Los {n} parches del juego, con el detalle de los más recientes.",
@@ -1192,11 +1192,11 @@
     },
     "seo": {
       "hero": {
-        "title": "{name} MLBB: build, emblema, counters (tier {tier}, parche {v})",
-        "titleNoTier": "{name} MLBB: build, emblema, counters (parche {v})",
+        "title": "{name} MLBB: construcción, emblema, contadores (nivel {tier}, parche {v})",
+        "titleNoTier": "{name} MLBB: construcción, emblema, contadores (parche {v})",
         "titleShort": "{name}: build, emblema, counters (parche {v})",
-        "counters": "Mejores counters contra {name} en {rank}: {counters}.",
-        "countersAll": "Mejores counters contra {name}, en todos los rangos: {counters}.",
+        "counters": "Mejores contadores de {name} a {rank}: {counters}.",
+        "countersAll": "Mejores contadores de {name}, todos los rangos combinados: {counters}.",
         "build": "Build más usada: {items}.",
         "buildEmblem": "Build más usada: {items}, emblema {emblem}.",
         "rate": "Tasa de victoria del {winRate}, tier {tier}."
@@ -1281,7 +1281,7 @@
       },
       "quiz": {
         "title": "Quiz MLBB: adivina el héroe del día",
-        "description": "Quiz diario de Mobile Legends: adivina el héroe por una habilidad, un skin o su historia, encuentra el objeto y elige el mejor win rate. Gratis."
+        "description": "Prueba diaria de Mobile Legends: adivina el héroe según un hechizo, skin o historia, encuentra el elemento y la mejor tasa de victorias. Gratis."
       },
       "tierMaker": {
         "title": "Creador de tier list MLBB: crea y comparte la tuya",
@@ -2489,9 +2489,9 @@
         "allMonths": "Todos los meses",
         "yearLink": "Todos los skins lanzados en {year}",
         "next": {
-          "title": "Sigue explorando",
+          "title": "Para ir más allá",
           "heroes": "Héroes destacados este mes",
-          "heroLink": "Build de {name}",
+          "heroLink": "Construir {name}",
           "related": "Páginas relacionadas"
         }
       },
@@ -2907,12 +2907,12 @@
         "readVersion": "Todas las notas de la versión {v}"
       },
       "archived": {
-        "title": "Archivo de notas del Advance Server",
-        "lead": "El Advance Server es el servidor de pruebas de Mobile Legends. La wiki de la comunidad dejó de documentarlo tras la versión {v}: estas páginas guardan, como archivo, las notas publicadas hasta entonces. Para lo que está en el juego hoy, consulta las notas del parche actual.",
+        "title": "Archivos de notas avanzadas del servidor",
+        "lead": "Advance Server es el servidor de prueba de Mobile Legends. La wiki de la comunidad ya no lo documenta desde la versión {v}: estas páginas guardan, en archivos, las notas publicadas hasta entonces. Para conocer lo que hay en el juego hoy, consulta las notas del parche actual.",
         "latest": "Última versión archivada",
         "current": "Notas del parche actual ({v})",
-        "seoTitle": "Archivo del Advance Server de MLBB: notas hasta {v}",
-        "seoDescription": "Archivo de las notas del Advance Server, el servidor de pruebas de Mobile Legends, hasta la versión {version}. La wiki ya no documenta este servidor."
+        "seoTitle": "Archivos MLBB de Advance Server: puntuaciones de pruebas de hasta {v}",
+        "seoDescription": "Archivos de notas de Advance Server, el servidor de prueba de Mobile Legends, hasta la versión {version}. La wiki ya no documenta este servidor."
       }
     },
     "esports": {
@@ -5534,7 +5534,7 @@
     "meta": {
       "title": "El meta del parche {version}",
       "top5": "Top 5 del parche",
-      "topLabel": "N.º {rank}, tier {tier}: {win} de victorias, {ban} de baneos",
+      "topLabel": "No.{rank}, nivel {tier}: {win} victorias, {ban} prohibiciones",
       "win": "Mejor tasa de victoria",
       "moverRate": {
         "winRate": "Victoria",
@@ -5548,21 +5548,21 @@
       "newHero": "Nuevo héroe: {name}",
       "metaReport": "Informe del meta del parche",
       "word": "Parche",
-      "headline": "{n} héroes ajustados el {date}",
-      "mover": "Mayor cambio desde el parche: {hero}"
+      "headline": "{n} héroes retocados en {date}",
+      "mover": "Mayor diferencia desde el parche: {hero}"
     },
     "live": {
       "allEvents": "Todos los eventos",
       "collector": "Aspecto Collector",
       "skinAlt": "{skin}, aspecto de {hero}",
-      "skinOfHero": "Aspecto de {hero}",
-      "seeSkin": "Ver el aspecto"
+      "skinOfHero": "Aparición de {hero}",
+      "seeSkin": "ver la apariencia"
     },
     "daily": {
       "title": "Los juegos del día",
       "lead": "Una partida nueva cada día, la misma para todos los jugadores.",
-      "playDle": "Jugar a MLBBdle",
-      "playQuiz": "Empezar el quiz del día"
+      "playDle": "Jugar MLBBdle",
+      "playQuiz": "Comienza el cuestionario de hoy"
     },
     "readNotes": "Leer las notas",
     "trends": {
@@ -5573,8 +5573,8 @@
       "noRise": "Ningún héroe sube claramente esta semana.",
       "noFall": "Ningún héroe baja claramente esta semana."
     },
-    "fact": "Parche {version} · {n} héroes medidos el {date}",
-    "artCaption": "Ilustración: {skin}",
+    "fact": "Parche {version} · {n} héroes medidos en {date}",
+    "artCaption": "Imagen: {skin}",
     "jump": {
       "title": "Explorar MLBBDex"
     }
@@ -5932,7 +5932,7 @@
           "ul": [
             "Niveles de la lista de niveles: puntuación = tasa de victorias + {weightBan} × tasa de prohibición. S+ desde {tierSPlus} puntos, S desde {tierS}, A desde {tierA}, B desde {tierB}, C abajo. La tasa de selección no entra en la puntuación.",
             "El mismo cálculo se repite para cada segmento de rango (épico, leyenda, mítico, honor mítico, gloria mítica), para cada carril y para cada rol.",
-            "Fiabilidad: un porcentaje de victorias medido sobre pocas partidas se acerca al 50 % en proporción a su muestra (la diferencia con el 50 % conserva la parte selección / (selección + {reliability})). Un héroe elegido en menos del {reliability}% de las partidas, o al que esta corrección le quita más de {gapFragile} puntos, sigue clasificado con sus propias cifras, pero se marca con un asterisco y se coloca detrás de los héroes medidos de forma fiable de su nivel. Dentro de un nivel, el orden sigue la puntuación corregida, y el n.º 1 y el podio solo son para héroes medidos de forma fiable.",
+            "Fiabilidad: una tasa de victoria medida en unos pocos juegos se reduce a alrededor del 50% en proporción a su muestra (la diferencia al 50% mantiene la parte de selección / (selección + {reliability})). Un héroe elegido en menos del {reliability}% de los juegos, o al que esta corrección le quita más de {gapFragile} puntos, permanece clasificado con sus propios números, pero está marcado con un asterisco y se coloca después de los héroes medidos de manera confiable de su nivel. En un nivel, el orden sigue la puntuación corregida, y el número 1 y el podio sólo van para los héroes medidos de forma fiable.",
             "Tendencias: la evolución del índice de victorias durante siete días solo se muestra a partir de una diferencia de {notable} puntos; abajo, se fusiona con el redondeo.",
             "Efecto de un parche: para cada héroe modificado, la tasa de victoria promedio de los {daysImpact} días posteriores al parche, en comparación con la de los {daysImpact} días anteriores, excluyendo el día en sí. Se necesitan al menos {minImpact} días medidos en cada lado; una diferencia de menos de {thresholdImpact} puntos se muestra en gris, como no significativa.",
             "Historial: la API solo se utiliza durante los últimos treinta días. El sitio mantiene cada lectura desde {historyStart}, día a día durante los últimos {dailyDays} días, y luego en promedio por semana. Las semanas pasadas no se utilizan para medir el efecto de un parche.",
@@ -6126,8 +6126,8 @@
       "unknown": "Ninguna cuenta coincide con este ID y servidor.",
       "unavailable": "El servicio no está disponible en este momento.",
       "wrongCode": "Código incorrecto o caducado.",
-      "tooMany": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
-      "tooManyAttempts": "Demasiados códigos incorrectos. Solicita un código nuevo para volver a intentarlo."
+      "tooMany": "Demasiados intentos. Espere unos minutos y vuelva a intentarlo.",
+      "tooManyAttempts": "Demasiados códigos malos. Solicite un nuevo código para volver a intentarlo."
     },
     "steps": "Pasos de conexión",
     "step1": "Tu identificación",
@@ -6193,7 +6193,7 @@
       "iosInstall": "En iPhone y iPad, instala primero el sitio: Compartir y luego «Añadir a pantalla de inicio». Después ábrelo desde su icono para activar las notificaciones.",
       "error": "No funcionó. Inténtalo de nuevo en un momento.",
       "life": "Para ello, el servidor mantiene la dirección de notificación de este navegador y la lista de tus favoritos hasta que desactives las notificaciones.",
-      "privacyLink": "Leer la política de privacidad"
+      "privacyLink": "Lea la política de privacidad"
     }
   },
   "skinAvailability": {
@@ -6872,7 +6872,7 @@
   "consent": {
     "title": "Cookies de medición de audiencia",
     "text": "Con tu consentimiento, MLBBDex usa cookies para saber cuántos visitantes vuelven. La medición se hace con Matomo, instalado en el propio servidor del sitio: sin publicidad, sin rastreo de terceros, sin venta de datos. Si las rechazas, sigue de forma anónima, sin cookies.",
-    "more": "Leer la política de privacidad",
+    "more": "Lea la política de privacidad",
     "accept": "Aceptar",
     "refuse": "Rechazar",
     "keep": "Mantener mi elección actual",
@@ -6965,7 +6965,7 @@
     "builtBy": "En las builds de {heroes}",
     "minutes": "{n} min de lectura",
     "skinsCount": "skins",
-    "buildsCount": "builds compartidas",
+    "buildsCount": "compilaciones compartidas",
     "latestSkin": "Último lanzamiento: {skin} ({hero})",
     "starlight": "StarLight del mes: {skin} ({hero})",
     "games": "partidas analizadas",
@@ -6975,12 +6975,12 @@
     "tool": "herramienta gratuita",
     "game": "juego del dia",
     "toolsKicker": "Herramientas gratuitas",
-    "heroesCount": "héroes",
+    "heroesCount": "héroe",
     "regions": "regiones",
     "sources": "fuentes",
     "modesCount": "{n} modos de juego",
     "ranksCount": "{n} rangos",
-    "duelEdge": "puntos de tasa de victoria para {hero} en el duelo"
+    "duelEdge": "puntos winrate por {hero} en el duelo"
   },
   "visualStatus": {
     "provisional": "Provisional",
@@ -7018,8 +7018,8 @@
     "history": {
       "link": "Historia de {hero}"
     },
-    "manifesto": "{days} días de tasas guardadas, {heroes} héroes medidos cada día, {languages} idiomas, gratis y sin publicidad.",
-    "manifestoShort": "{heroes} héroes medidos cada día, {languages} idiomas, gratis y sin publicidad."
+    "manifesto": "{days} días de tarifas mantenidas, {heroes} héroes medidos todos los días, {languages} idiomas, gratis y sin publicidad.",
+    "manifestoShort": "{heroes} héroes medidos todos los días, {languages} idiomas, gratis y sin publicidad."
   },
   "shareImage": {
     "button": "Compartir en imagen",
@@ -7215,13 +7215,13 @@
     }
   },
   "support": {
-    "footer": "Apoyar MLBBDex",
-    "menuDesc": "Una donación mantiene el sitio gratis",
-    "title": "Apoyar el proyecto",
-    "body": "MLBBDex lo hace una sola persona, en su tiempo libre. Una donación ayuda a pagar el servidor, el dominio y las horas dedicadas a mantener los datos al día.",
-    "free": "El sitio sigue siendo gratuito y sin publicidad, dones o no.",
-    "cardTitle": "Dex funciona gracias a ti ☕",
-    "cardBody": "MLBBDex es gratis y sin anuncios. Una pequeña donación ayuda a pagar el servidor y el dominio.",
+    "footer": "SoporteMLBBDex",
+    "menuDesc": "Una donación para mantener el sitio gratuito.",
+    "title": "Apoya el proyecto",
+    "body": "MLBBDex lo realiza una sola persona, en su tiempo libre. Una donación ayuda a pagar el servidor, el nombre de dominio y las horas dedicadas a mantener los datos actualizados.",
+    "free": "El sitio sigue siendo gratuito y sin publicidad, hagas una donación o no.",
+    "cardTitle": "Dex está corriendo gracias a ti ☕",
+    "cardBody": "MLBBDex es gratuito y no tiene publicidad. Una pequeña donación ayuda a pagar el servidor y el dominio.",
     "later": "Más tarde"
   }
 }

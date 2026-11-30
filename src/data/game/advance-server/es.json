@@ -1,4 +1,521 @@
 {
+  "2.2.32": {
+    "version": "2.2.32",
+    "title": "Patch Notes 2.2.32 (Advanced Server)",
+    "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.32_(Advanced_Server)",
+    "date": "2026-11-29",
+    "dateSource": "wiki",
+    "summary": "Ajustes de héroe para 5 héroes, incluidas Natalia y Dori renovadas · Mejoras en la jugabilidad de Gatotkaca · Optimizaciones de la interfaz principal y del sistema · Ajustes en el borrador de habilidades del modo Bang Bang",
+    "designerNotes": [],
+    "newHeroes": [],
+    "heroes": [
+      {
+        "name": "Ixia",
+        "type": "buff",
+        "tag": null,
+        "intro": "Ixia no puede moverse durante su habilidad definitiva, lo que limita el valor del aumento de velocidad de movimiento de la habilidad 1. Esto también ha hecho que los jugadores estén menos dispuestos a comprarle botas. Por lo tanto, hemos hecho que la velocidad de movimiento sea más valiosa para ella.",
+        "sections": [
+          {
+            "name": "Habilidad 3",
+            "slot": null,
+            "type": "buff",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "text": "Nuevo efecto: mientras está en el estado de bombardeo total, Ixia convierte cada 2 puntos de velocidad de movimiento adicional en un 1 % de velocidad de ataque. De esta manera puede ganar hasta un 100% de velocidad de ataque."
+              }
+            ]
+          },
+          {
+            "name": "Pasivo",
+            "slot": null,
+            "type": "adjust",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "text": "Efecto eliminado: convierte cada 1% de probabilidad de crítico en 3 ataques físicos."
+              },
+              {
+                "text": "Efecto eliminado: convierte cada 1% de daño crítico en 2 ataques físicos."
+              },
+              {
+                "label": "Daño al tablero",
+                "before": "300 (+110% Total Physical Attack)",
+                "after": "300 (+ 25 x Hero Level) (+ 80% Total Physical Attack) (only the Physical Attack Bonus portion can Crit)."
+              },
+              {
+                "text": "Nuevo efecto: inflige un 125 % de daño de carrera a los creeps."
+              }
+            ]
+          },
+          {
+            "name": "Habilidad 1",
+            "slot": null,
+            "type": "buff",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "text": "Nuevo efecto: inflige un 150 % de daño adicional a los súbditos."
+              }
+            ]
+          }
+        ],
+        "slug": "ixia"
+      },
+      {
+        "name": "Popol and Kupa",
+        "type": "nerf",
+        "tag": null,
+        "intro": "Se redujo ligeramente la fuerza de Popol y Kupa como Jungler.",
+        "sections": [
+          {
+            "name": "Pasivo",
+            "slot": null,
+            "type": "nerf",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "label": "El daño adicional de Kupa a los creeps",
+                "before": "77 + 3 x Hero Level",
+                "after": "70"
+              }
+            ]
+          },
+          {
+            "name": "Habilidad 1",
+            "slot": null,
+            "type": "nerf",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "label": "Velocidad de ataque obtenida por acumulación de marcas",
+                "before": "6%-10%",
+                "after": "6%"
+              }
+            ]
+          },
+          {
+            "name": "Habilidad 2",
+            "slot": null,
+            "type": "nerf",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "label": "Velocidad de movimiento adicional",
+                "before": "250-400",
+                "after": "250-355"
+              }
+            ]
+          }
+        ],
+        "slug": "popol-and-kupa"
+      },
+      {
+        "name": "Atlas",
+        "type": "nerf",
+        "tag": null,
+        "intro": "Se revirtió parcialmente el aumento anterior a la durabilidad de Atlas.",
+        "sections": [
+          {
+            "name": "Pasivo",
+            "slot": null,
+            "type": "nerf",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "label": "Defensa física y mágica obtenida durante el aliento helado",
+                "before": "25 (+0.8% Extra HP)",
+                "after": "20 (+0.7% Extra HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "atlas"
+      },
+      {
+        "name": "Dori",
+        "type": "adjust",
+        "tag": null,
+        "intro": "Se revirtió el tiempo de reutilización de la habilidad 2 y se eliminó su aumento de velocidad de movimiento.",
+        "sections": [
+          {
+            "name": "Habilidad 2",
+            "slot": null,
+            "type": "adjust",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "label": "Enfriarse",
+                "before": "4.5s",
+                "after": "3.5s"
+              },
+              {
+                "text": "Se eliminó el aumento de velocidad de movimiento obtenido después de alcanzar un objetivo."
+              }
+            ]
+          }
+        ],
+        "slug": "dori"
+      }
+    ],
+    "sections": [
+      {
+        "category": "system",
+        "title": "A. Mejoras en el juego de Gatotkaca",
+        "entries": [],
+        "lines": [
+          {
+            "text": "Hemos notado que mantener a la vista el área de aterrizaje es mucho más importante que rastrear la posición de Gatotkaca durante su Ultimate. Una vez que comienza a lanzar su Ultimate, la cámara ahora permanece en el área de aterrizaje en lugar de regresar a él. Esto mantiene visible toda el área de aterrizaje durante todo el yeso.",
+            "level": 0,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "A. Interfaz principal: actualización de héroe destacado",
+        "entries": [],
+        "lines": [
+          {
+            "text": "Se actualizó la pantalla principal para presentar a la nueva heroína Dori usando la nueva función de visualización de video.",
+            "level": 1,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "B. Optimizaciones de claridad de la interfaz principal",
+        "entries": [],
+        "lines": [
+          {
+            "text": "Para mantener la interfaz principal limpia y clara, el acceso directo [Administrar recursos] se ocultará una vez que se descarguen todos los recursos adicionales. Aún se podrá acceder a la página a través de Configuración > Administrar recursos.",
+            "level": 1,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "Fondos de pantalla de héroes",
+        "entries": [],
+        "lines": [
+          {
+            "text": "Ve al fondo de pantalla de cualquier héroe. Toca [Fondo de pantalla] en la esquina inferior izquierda para explorar ilustraciones de héroes y skins en alta resolución. Guárdalo en tu dispositivo con un toque y configura a tu héroe favorito como fondo de pantalla de tu teléfono.",
+            "level": 1,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "A. Modo Bang Bang",
+        "entries": [],
+        "lines": [
+          {
+            "text": "[Bang Bang: Ajustes en el borrador de habilidades]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "1. Se eliminó la restricción en Yu Zhong's Ultimate mientras Sora's Ultimate está activo.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "2. Se deshabilitaron los Ultimates de Aldous, Classic Zilong, Lylia y Argus mientras Zhask o Angela están conectados a través de su Ultimate. Esto evita que los toques accidentales desperdicien sus Ultimates. Se movió el botón de habilidad seleccionado de Hirara para que ya no se superponga con los botones de habilidad del propio jugador.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "3. También deshabilitó los Ultimates de Layla y Aurora mientras el Ultimate de Yu Zhong está activo.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "4. También deshabilitó Xavier's Ultimate mientras Balmond's Skill 2 está activa.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "[Otros ajustes]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "1. Ajuste de atributos del modo general: se redujo considerablemente el tiempo de reutilización de Regen.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "2. Atributos generales para las mejoras de selección de habilidades: Velocidad de movimiento base muy aumentada.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "3. Ahora puede completar tareas de eventos 5VS5 en el modo Bang Bang.",
+            "level": 1,
+            "type": null
+          }
+        ]
+      }
+    ],
+    "balance": {
+      "buff": 1,
+      "nerf": 2,
+      "adjust": 1
+    }
+  },
+  "2.2.30": {
+    "version": "2.2.30",
+    "title": "Patch Notes 2.2.30 (Advanced Server)",
+    "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.30_(Advanced_Server)",
+    "date": "2026-11-29",
+    "dateSource": "wiki",
+    "summary": "Ajustes de héroe para 5 héroes, incluidos los renovados Natalia, Atlas y Aldous · Prueba de efecto de campo de batalla: Linterna resplandeciente · Optimizaciones de control · Se introduce el nuevo modo Bang Bang",
+    "designerNotes": [],
+    "newHeroes": [],
+    "heroes": [
+      {
+        "name": "Atlas",
+        "type": "buff",
+        "tag": null,
+        "intro": "Anteriormente redujimos las capacidades de control de multitudes de Atlas. Esta vez, hemos aumentado moderadamente su durabilidad para ayudarlo a absorber el daño después de atacar. Pasivo:",
+        "sections": [
+          {
+            "name": null,
+            "slot": null,
+            "type": null,
+            "tag": null,
+            "generic": false,
+            "changes": [
+              {
+                "label": "Defensa física y mágica obtenida durante Aliento Frígido",
+                "before": "20 (+0.5% Extra HP)",
+                "after": "25 (+0.8% Extra HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "atlas"
+      },
+      {
+        "name": "Aldous",
+        "type": "buff",
+        "tag": null,
+        "intro": "Se redujo ligeramente el tiempo de reutilización de la Habilidad 2. Habilidad 2:",
+        "sections": [
+          {
+            "name": null,
+            "slot": null,
+            "type": null,
+            "tag": null,
+            "generic": false,
+            "changes": [
+              {
+                "label": "Enfriarse",
+                "before": "9.5s",
+                "after": "8s"
+              }
+            ]
+          }
+        ],
+        "slug": "aldous"
+      },
+      {
+        "name": "Dori",
+        "type": "nerf",
+        "tag": null,
+        "intro": "Aumentó ligeramente los tiempos de reutilización de las habilidades de control. Habilidad 1:",
+        "sections": [
+          {
+            "name": null,
+            "slot": null,
+            "type": null,
+            "tag": null,
+            "generic": false,
+            "changes": [
+              {
+                "label": "Enfriarse",
+                "before": "12-10s",
+                "after": "14-10s"
+              },
+              {
+                "label": "Enfriarse",
+                "before": "12-10s",
+                "after": "14-10s"
+              }
+            ]
+          }
+        ],
+        "slug": "dori"
+      },
+      {
+        "name": "Masha",
+        "type": "nerf",
+        "tag": null,
+        "intro": "Las mejoras en las habilidades de Masha hicieron que Herida fuera más fácil de activar y que sus golpes de garra fueran más frecuentes. Para compensar, hemos reducido ligeramente su daño por heridas y su regeneración de HP. Pasivo:",
+        "sections": [
+          {
+            "name": null,
+            "slot": null,
+            "type": null,
+            "tag": null,
+            "generic": false,
+            "changes": [
+              {
+                "label": "Daño pasivo",
+                "before": "Extra Physical Damage equal to 3%",
+                "after": "2% of Max HP"
+              },
+              {
+                "label": "Regeneración pasiva de HP",
+                "before": "4-10% Max HP",
+                "after": "3-6% Max HP"
+              },
+              {
+                "label": "Daño",
+                "before": "120-240 (+ 80% Extra Physical Attack)",
+                "after": "60-240 (+40% Extra Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "masha"
+      }
+    ],
+    "sections": [
+      {
+        "category": "system",
+        "title": "A. Prueba de efecto de campo de batalla",
+        "entries": [],
+        "lines": [
+          {
+            "text": "[Linterna resplandeciente]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "Se agregaron dos nuevos beneficios para Lantern Bearer:",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "1. Reaparición rápida: el tiempo de reaparición se reduce considerablemente durante la primera muerte en cada ronda.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "2. Recompensa adicional: las muertes de súbditos, las muertes de creeps y las muertes o asistencias de héroes enemigos otorgan oro adicional sustancial.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "¡Empuña la Linterna Dorada para obtener una mayor ventaja en la batalla!",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "Nota: Este modo se está probando actualmente y estará disponible de vez en cuando durante el período de prueba. Consulta la información del juego para conocer su disponibilidad real. ¡Gracias por su comprensión!",
+            "level": 0,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "B. Optimizaciones de control",
+        "entries": [],
+        "lines": [
+          {
+            "text": "1. Se habilitó un indicador de puntería direccional para algunos héroes, incluso con la puntería inteligente de ataque básico desactivada. Mantén presionado y arrastra Ataque básico para mostrarlo.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "2. Se agregó una opción de desplazamiento de cámara fija para mantener el campo de batalla a la vista en una dirección elegida. Esto debería reducir la necesidad de arrastrar repetidamente la pantalla.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "3. Toque el botón pequeño de la cámara para desplazar la cámara en la dirección del movimiento del héroe. Toque nuevamente para volver a centrar.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "4. Mantenga presionado el botón pequeño de la cámara para abrir la rueda direccional. Arrastre para elegir la dirección de desplazamiento de la cámara y luego suéltelo para bloquearla.",
+            "level": 1,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "A. Modo Bang Bang",
+        "entries": [],
+        "lines": [
+          {
+            "text": "Estimado jugador, para brindarle una experiencia 5VS5 más diversa y acelerada, planeamos lanzar el nuevo [Modo Bang Bang] el 30/10.",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "[Guía del modo Bang Bang]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "¡Bienvenido al modo Bang Bang! Este es un modo 5VS5 de ritmo rápido sin restricciones en la selección de roles. El oro y la EXP de creeps y minions se otorgan en su totalidad a hasta 2 jugadores dentro del alcance. En el minuto 8, ambos equipos invocan un Golem y todos los jugadores están confinados en un área pequeña en Mid Lane. Derrota al Golem enemigo para ganar el partido y la pelea final en equipo. El modo Bang Bang presentará diferentes variantes de juego a lo largo del tiempo. La variante actual se mostrará en el punto de entrada del modo. Comenzaremos con Bang Bang Overdrive, Bang Bang Skill Draft y Bang Bang Physique. Estas variantes rotarán cada 3 días.",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "[Guía de sobremarcha de Bang Bang]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "En Bang Bang Overdrive, todos los jugadores comienzan con una mayor reducción de tiempo de reutilización y velocidad de ataque, con límites más altos para ambos. Los límites de nivel y equipo también aumentan. ¡Después de la primera muerte, un jugador aleatorio obtiene Overdrive Core durante 1 minuto cada minuto! ¡El Overdrive Core aumenta aún más su reducción de tiempo de reutilización, velocidad de ataque y límites respectivos! ¡Después de 6 minutos, todos los jugadores obtienen Overdrive Core para una acción sin parar!",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "[Guía preliminar de habilidades de Bang Bang]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "¡Los héroes aprenden unos de otros en todo el campo de batalla! En Bang Bang Skill Draft, los héroes obtienen 1 habilidad de otro héroe a los 1, 4 y 7 minutos. Las habilidades se obtienen mediante una combinación de sorteos aleatorios y elección del jugador. ¡Combina habilidades divertidas y poderosas para crear un héroe único con un potencial ilimitado! ¡El nivel de habilidad adquirido aumenta en cada ronda!",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "[Guía del físico Bang Bang]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "¡Templa tu cuerpo y hazte cada vez más fuerte! En Bang Bang Physique, sigue completando la tarea que elegiste al comienzo del partido para ganar pociones físicas. ¡Bébalos para un crecimiento ilimitado de estadísticas!",
+            "level": 0,
+            "type": null
+          }
+        ]
+      }
+    ],
+    "balance": {
+      "buff": 2,
+      "nerf": 2,
+      "adjust": 0
+    }
+  },
   "1.8.92": {
     "version": "1.8.92",
     "title": "Patch Notes 1.8.92 (Advanced Server)",
@@ -15291,1459 +15808,6 @@
       "buff": 13,
       "nerf": 13,
       "adjust": 1
-    }
-  },
-  "1.8.24": {
-    "version": "1.8.24",
-    "title": "Patch Notes 1.8.24 (Advanced Server)",
-    "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_1.8.24_(Advanced_Server)",
-    "date": "2023-09-27",
-    "dateSource": "notes",
-    "summary": "Renovación de Aurora, experimentos de Argus YSS y Balmond, y nerf de Selena Moskov",
-    "designerNotes": [],
-    "newHeroes": [
-      {
-        "title": "Héroe renovado: Oráculo de Hielo - Aurora",
-        "slug": "aurora",
-        "kind": "revamp"
-      }
-    ],
-    "heroes": [
-      {
-        "name": "Argus",
-        "type": "buff",
-        "tag": null,
-        "intro": "Ajustes experimentales: la jugabilidad actual de Argus es demasiado insulsa. Su Ultimate parece ser tanto ofensivo como defensivo, pero de hecho, es difícil lograr el efecto deseado. El daño maldito de la espada meteórica constituye gran parte de su fuerza, pero no coincide con su estilo de enviar spam con ataques básicos. Así que decidimos rediseñar el conjunto de habilidades y la experiencia de combate de Argus.",
-        "sections": [
-          {
-            "name": "Warmonger",
-            "slot": "Pasivo",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Daño físico adicional",
-                "before": "155 + 100% Total Physical Attack",
-                "after": "100% Total Physical Attack"
-              },
-              {
-                "text": "Nuevo efecto: el ataque adicional ignora el 50 % de la defensa física del objetivo."
-              },
-              {
-                "text": "La lógica de recarga de habilidades de Malice Energy se ha ajustado de recargar según el daño infligido a recargar cada segundo y en cada ataque básico (el golpe crítico otorga recarga adicional)."
-              }
-            ]
-          },
-          {
-            "name": "Demonic Grip",
-            "slot": "Habilidad 1",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Se redujo ligeramente la distancia del tablero cuando se usó nuevamente"
-              },
-              {
-                "text": "Aumentó la velocidad del tablero cuando se usó nuevamente."
-              }
-            ]
-          },
-          {
-            "name": "Meteoric Sword",
-            "slot": "Habilidad 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Nuevo efecto: el daño de la espada meteórica ahora cuenta como daño de ataque básico y puede activar el efecto de ataque."
-              },
-              {
-                "text": "Nuevo efecto: el intervalo de ataque de la espada meteórica ahora se acorta a medida que aumenta la velocidad de ataque."
-              },
-              {
-                "text": "Nuevo efecto: el ataque básico de Argus contra un objetivo maldito otorgará el doble de velocidad de carga de energía maliciosa."
-              },
-              {
-                "text": "Efecto eliminado: La maldición ya no causa daño."
-              }
-            ]
-          },
-          {
-            "name": "Eternal Evil",
-            "slot": "Último",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Nuevo efecto: Argus aumenta pasivamente la velocidad de carga de Malice Energy."
-              },
-              {
-                "text": "Efecto eliminado: Argus gana permanentemente 10-30 de ataque físico."
-              }
-            ]
-          }
-        ],
-        "slug": "argus"
-      },
-      {
-        "name": "Yi Sun-shin",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Ajuste experimental: reelaboramos la pasiva de Yi Sun-shin para aclarar el propósito de su ataque básico. El daño de las flechas de su Habilidad 2 también se ha incrementado considerablemente para crear la experiencia de que Yi Sun-shin puede destruir al enemigo con un solo ataque después de golpearlo con un disparo completamente cargado.",
-        "sections": [
-          {
-            "name": "Heavenly Vow",
-            "slot": "Pasivo",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Efecto renovado: el ataque básico del arco largo agregará cicatrices de batalla al objetivo, hasta 4 acumulaciones. El ataque básico de la guja puede consumir todas las cicatrices de batalla del objetivo y aumentar el daño de ese ataque básico."
-              }
-            ]
-          },
-          {
-            "name": "Traceless",
-            "slot": "Habilidad 1",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Reducción de CD renovada: cada acumulación de cicatrices de batalla consumida reduce el tiempo de reutilización de esta habilidad en 1 s."
-              }
-            ]
-          },
-          {
-            "name": "Blood Floods",
-            "slot": "Habilidad 2",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Se eliminó la barra para la habilidad 2."
-              },
-              {
-                "label": "Daño de flecha",
-                "before": "240-240 + 80% Total Physical Attack",
-                "after": "240-390 + 80%-130% Total Physical Attack"
-              },
-              {
-                "text": "Esta habilidad puede agregar cicatrices de batalla al objetivo y la cantidad de acumulaciones agregadas aumentará con el tiempo de carga."
-              }
-            ]
-          },
-          {
-            "name": "Mountain Shocker",
-            "slot": "Último",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Esta habilidad puede agregar cicatrices de batalla al objetivo."
-              }
-            ]
-          }
-        ],
-        "slug": "yi-sun-shin"
-      },
-      {
-        "name": "Chang'e",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Queremos que Chang'e pueda causar un buen daño sin acumulaciones altas de pasiva y mejorar su capacidad para ralentizar a los enemigos al mismo tiempo.",
-        "sections": [
-          {
-            "name": "Trouble Maker",
-            "slot": "Pasivo",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Se eliminó el efecto de aumento de daño, ralentiza al objetivo en un 1% por cada acumulación, hasta un 20%."
-              }
-            ]
-          },
-          {
-            "name": "Starmoon Shockwave",
-            "slot": "Habilidad 1",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Daño",
-                "before": "300-450 + 120% Magic Power",
-                "after": "350-500 + 130% Magic Power"
-              },
-              {
-                "label": "Efecto lento",
-                "before": "20%",
-                "after": "10%"
-              }
-            ]
-          },
-          {
-            "name": "Crescent Moon",
-            "slot": "Habilidad 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Bonificación de ataque físico adicional",
-                "before": "15%",
-                "after": "35%"
-              }
-            ]
-          },
-          {
-            "name": "Meteor Shower",
-            "slot": "Último",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Daño",
-                "before": "50-80 + 30% Magic Power",
-                "after": "60-90 + 33% Magic Power"
-              }
-            ]
-          }
-        ],
-        "slug": "chang-e"
-      },
-      {
-        "name": "Balmond",
-        "type": "buff",
-        "tag": null,
-        "intro": "Ajuste del experimento: experiencia de control optimizada. Queremos que los combos de Balmond sean más suaves. Este ajuste también optimiza el problema de que Balmond a menudo falla su Ultimate a corta distancia.",
-        "sections": [
-          {
-            "name": "Cyclone Sweep",
-            "slot": "Habilidad 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Nuevo efecto: el barrido del ciclón no será interrumpido por las habilidades de control (podría ser interrumpido por el efecto aéreo)"
-              },
-              {
-                "text": "Nuevo efecto: obtienes un 20 % de bonificación de velocidad de movimiento durante el lanzamiento de la habilidad."
-              },
-              {
-                "label": "Daño básico",
-                "before": "50-200 + 50% Total Physical Attack",
-                "after": "25-100 + 25% Total Physical Attack, double the hit rate (Total Damage remains unchanged)."
-              }
-            ]
-          },
-          {
-            "name": "Lethal Counter",
-            "slot": "Último",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Mayor rango de habilidades y efectos visuales optimizados."
-              },
-              {
-                "text": "Nuevo efecto: la habilidad no puede ser interrumpida por efectos de control."
-              }
-            ]
-          }
-        ],
-        "slug": "balmond"
-      },
-      {
-        "name": "Moskov",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Dado que el teletransporte del Ultimate de Moskov le otorga un micropotencial extremadamente poderoso, debilitamos su daño Ultimate para equilibrar las cosas. También optimizamos su control de ataque básico y al mismo tiempo debilitamos el poder de algunas otras partes.",
-        "sections": [
-          {
-            "name": "Atributos",
-            "slot": null,
-            "type": "nerf",
-            "tag": null,
-            "generic": true,
-            "changes": [
-              {
-                "label": "Crecimiento del ataque físico",
-                "before": "15.5",
-                "after": "12.5"
-              },
-              {
-                "label": "Crecimiento de HP",
-                "before": "143",
-                "after": "128"
-              }
-            ]
-          },
-          {
-            "name": "Basic Attack",
-            "slot": null,
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Se redujo ligeramente el tiempo de avance de su ataque básico para hacerlo más suave."
-              }
-            ]
-          },
-          {
-            "name": "Abyss Walker",
-            "slot": "Habilidad 1",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Bonificación de velocidad de ataque",
-                "before": "1.15-1.4",
-                "after": "1.15-1.35"
-              }
-            ]
-          },
-          {
-            "name": "Spear of Destruction",
-            "slot": "Último",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Daño básico",
-                "before": "500-700",
-                "after": "340-500"
-              },
-              {
-                "text": "Se redujo el daño de penetración a 1,1 veces el daño base."
-              }
-            ]
-          }
-        ],
-        "slug": "moskov"
-      },
-      {
-        "name": "Vale",
-        "type": "buff",
-        "tag": null,
-        "intro": "Optimización: ¡los efectos de las habilidades de Vale se han actualizado por completo! Los efectos generales están más en línea con la jugabilidad actual.",
-        "sections": [
-          {
-            "name": "Windblow",
-            "slot": "Habilidad 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Duración restante del torbellino",
-                "before": "2s",
-                "after": "1.6s (total damage remains unchanged)"
-              }
-            ]
-          },
-          {
-            "name": "Windstorm",
-            "slot": "Último",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Nuevo efecto: mientras dure la tormenta de viento, seguirá causando pequeñas cantidades de daño a los enemigos dentro del alcance."
-              },
-              {
-                "label": "Duración de la tormenta de viento",
-                "before": "2s",
-                "after": "1.6s"
-              }
-            ]
-          }
-        ],
-        "slug": "vale"
-      },
-      {
-        "name": "Aldous",
-        "type": "buff",
-        "tag": null,
-        "intro": "Después del último ajuste, descubrimos que la velocidad de creación de pilas de Aldous ha mejorado significativamente. Pero también notamos que los jugadores querían que fuera más poderoso al final del juego. Entonces decidimos hacer algunos cambios.",
-        "sections": [
-          {
-            "name": "Contract Soul Steal",
-            "slot": "Habilidad 1",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Límite superior de robo de alma",
-                "before": "500",
-                "after": "800"
-              }
-            ]
-          },
-          {
-            "name": "Contract Chase Fate",
-            "slot": "Último",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Daño",
-                "before": "400-600 + 10% of target's Max HP",
-                "after": "250-400 + 8% of target's Max HP"
-              }
-            ]
-          }
-        ],
-        "slug": "aldous"
-      },
-      {
-        "name": "Masha",
-        "type": "buff",
-        "tag": null,
-        "intro": "Descubrimos que la Habilidad 1 de Masha es demasiado fuerte, lo que hace que sea extremadamente poderosa en la mitad del juego que al final del juego. Este ajuste transfiere algunos de los atributos de velocidad de ataque de las habilidades al crecimiento normal y reduce ligeramente el tiempo de reutilización de la habilidad 1 al principio del juego.",
-        "sections": [
-          {
-            "name": "Attributes",
-            "slot": null,
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Velocidad de ataque básica",
-                "before": "95%",
-                "after": "103%"
-              },
-              {
-                "label": "Crecimiento/nivel de velocidad de ataque",
-                "before": "0",
-                "after": "3%"
-              }
-            ]
-          },
-          {
-            "name": "Wild Power",
-            "slot": "Habilidad 1",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Aumento de la velocidad de ataque",
-                "before": "50%-100%",
-                "after": "50%"
-              },
-              {
-                "label": "Enfriarse",
-                "before": "12-9s",
-                "after": "10s"
-              }
-            ]
-          }
-        ],
-        "slug": "masha"
-      },
-      {
-        "name": "Khaleed",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Los cambios de la semana pasada hicieron que el aumento de daño en la habilidad 1 de Khaleed ya no fuera necesario. Así que decidimos eliminar este efecto y mejorar ligeramente su capacidad para despejar carriles en la mitad o el final del juego.",
-        "sections": [
-          {
-            "name": "Desert Tornado",
-            "slot": "Habilidad 1",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Daño básico",
-                "before": "180-480 + 125% Physical Attack",
-                "after": "200-525 + 135% Physical Attack"
-              },
-              {
-                "label": "Efecto eliminado",
-                "before": "15% damage increase per hit Damage on Minions: 50%",
-                "after": "50%-75%"
-              }
-            ]
-          }
-        ],
-        "slug": "khaleed"
-      },
-      {
-        "name": "Selena",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Se redujo ligeramente su fuerza después de que la hicimos más fácil de jugar y optimizamos las descripciones de sus habilidades.",
-        "sections": [
-          {
-            "name": "Symbiosis",
-            "slot": "Pasivo",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Los ataques básicos en forma abisal ya no detonarán la marca abisal."
-              },
-              {
-                "label": "Aumento de velocidad de movimiento",
-                "before": "30%-45%",
-                "after": "20%-50%"
-              },
-              {
-                "label": "Enfriarse",
-                "before": "4.5s",
-                "after": "5s"
-              }
-            ]
-          }
-        ],
-        "slug": "selena"
-      },
-      {
-        "name": "Dyrroth",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Dyrroth ha sido equilibrado después de varios ajustes. Esta vez decidimos mejorar su daño pero debilitar su tiempo de reutilización, para que Dyrroth tenga una mejor experiencia al lanzar habilidades mientras mantiene su fuerza general.",
-        "sections": [
-          {
-            "name": "Wrath of the Abyss",
-            "slot": "Pasivo",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Daño básico",
-                "before": "120% Total Physical Attack",
-                "after": "130% Total Physical Attack"
-              }
-            ]
-          },
-          {
-            "name": "Burst Strike",
-            "slot": "Habilidad 1",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Aumentó ligeramente el tiempo de reutilización de la habilidad."
-              }
-            ]
-          },
-          {
-            "name": "Spectre Step",
-            "slot": "Habilidad 2",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Daño y CD ligeramente aumentados"
-              }
-            ]
-          }
-        ],
-        "slug": "dyrroth"
-      },
-      {
-        "name": "Ixia",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Se redujo el potencial de daño de Ixia a mitad del juego.",
-        "sections": [
-          {
-            "name": "Atributos",
-            "slot": null,
-            "type": "nerf",
-            "tag": null,
-            "generic": true,
-            "changes": [
-              {
-                "label": "Crecimiento del ataque físico",
-                "before": "10",
-                "after": "7"
-              }
-            ]
-          },
-          {
-            "name": "Siphon Starlium",
-            "slot": "Pasivo",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Se eliminó el crecimiento del daño \"Siphon Starlium\" de la mejora de nivel del héroe."
-              }
-            ]
-          }
-        ],
-        "slug": "ixia"
-      },
-      {
-        "name": "Ixia",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Se redujo el potencial de daño de Ixia a mitad del juego.",
-        "sections": [
-          {
-            "name": "Atributos",
-            "slot": null,
-            "type": "nerf",
-            "tag": null,
-            "generic": true,
-            "changes": [
-              {
-                "label": "Crecimiento del ataque físico",
-                "before": "10",
-                "after": "7"
-              }
-            ]
-          },
-          {
-            "name": "Siphon Starlium",
-            "slot": "Pasivo",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Se eliminó el crecimiento del daño \"Siphon Starlium\" de la mejora de nivel del héroe."
-              }
-            ]
-          }
-        ],
-        "slug": "ixia"
-      },
-      {
-        "name": "Rafaela",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Después de que Rafaela tiene inmunidad lenta, su propio efecto adicional de velocidad de movimiento es demasiado alto. Decidimos disminuir la bonificación de velocidad de movimiento básica y aumentar ligeramente la bonificación de poder mágico.",
-        "sections": [
-          {
-            "name": "Holy Healing",
-            "slot": "Habilidad 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Bonificación de velocidad de movimiento base",
-                "before": "30%",
-                "after": "15%"
-              },
-              {
-                "label": null,
-                "before": "Gains 1% extra Movement Speed for every 20 Magic Power",
-                "after": "Gains 1% extra Movement Speed for every 15 Magic Power"
-              }
-            ]
-          }
-        ],
-        "slug": "rafaela"
-      },
-      {
-        "name": "Joy",
-        "type": "nerf",
-        "tag": null,
-        "intro": "La Joy optimizada con equipo de reducción de tiempo de reutilización hizo que su tiempo de reutilización fuera demasiado corto al final del juego.",
-        "sections": [
-          {
-            "name": "Meow, Rhythm of Joy!",
-            "slot": "Habilidad 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Enfriarse",
-                "before": "6-4s",
-                "after": "6s at all levels"
-              }
-            ]
-          },
-          {
-            "name": "Ha, Electrifying Beats!",
-            "slot": "Último",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Enfriarse",
-                "before": "24-20s",
-                "after": "24s at all levels"
-              },
-              {
-                "label": "Daño mínimo después de la descomposición",
-                "before": "55%",
-                "after": "40%"
-              }
-            ]
-          }
-        ],
-        "slug": "joy"
-      },
-      {
-        "name": "Mathilda",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Estamos felices de ver a Mathilda nuevamente en acción, pero mejorarla parece demasiado y estamos debilitando ligeramente su fuerza.",
-        "sections": [
-          {
-            "name": "Guiding Wind",
-            "slot": "Habilidad 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Duración del aumento de velocidad de movimiento del aliado",
-                "before": "2.5s",
-                "after": "2s"
-              }
-            ]
-          },
-          {
-            "name": "Circling Eagle",
-            "slot": "Último",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Daño de brizna",
-                "before": "60-70",
-                "after": "40-60"
-              },
-              {
-                "label": "Enfriarse",
-                "before": "30s",
-                "after": "40s"
-              }
-            ]
-          }
-        ],
-        "slug": "mathilda"
-      },
-      {
-        "name": "Floryn",
-        "type": "buff",
-        "tag": null,
-        "intro": "Daño ligeramente aumentado de Flor de la Esperanza.",
-        "sections": [
-          {
-            "name": "Dew",
-            "slot": "Pasivo",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Daño de la flor de la esperanza",
-                "before": "60 + 30% Total Physical Attack + 30% Magic Power",
-                "after": "60 + 6% target Max HP"
-              }
-            ]
-          }
-        ],
-        "slug": "floryn"
-      },
-      {
-        "name": "Alucard",
-        "type": "nerf",
-        "tag": null,
-        "intro": "",
-        "sections": [
-          {
-            "name": "Whirling Smash",
-            "slot": "Habilidad 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Enfriarse",
-                "before": "5-3s",
-                "after": "6-4s"
-              }
-            ]
-          }
-        ],
-        "slug": "alucard"
-      }
-    ],
-    "sections": [
-      {
-        "category": "items",
-        "title": "Equipo",
-        "entries": [
-          {
-            "name": "Twilight Armor",
-            "type": "adjust",
-            "tag": null,
-            "intro": "Queremos que pueda bloquear un daño elevado con mayor precisión, en lugar de que se active fácilmente en el juego posterior. También queremos que sea más resistente a grandes daños después de activarse.",
-            "sections": [
-              {
-                "name": "Pasiva única: inmortal",
-                "slot": null,
-                "type": null,
-                "tag": null,
-                "generic": true,
-                "changes": [
-                  {
-                    "text": "Condición desencadenante: recibir más de 600 daños con un solo golpe → recibir más de 800 daños con un solo golpe Umbral para el efecto desencadenante: 150 → 300"
-                  }
-                ]
-              }
-            ],
-            "slug": "twilight-armor"
-          },
-          {
-            "name": "Lightning Truncheon",
-            "type": "buff",
-            "tag": null,
-            "intro": "Queremos darles a algunos magos buena movilidad mejorando este equipo y eliminar el fuerte vínculo entre este equipo y el Reloj del Destino.",
-            "sections": [
-              {
-                "name": "Pasiva única - Resonate",
-                "slot": null,
-                "type": null,
-                "tag": null,
-                "generic": true,
-                "changes": [
-                  {
-                    "text": "Nuevo efecto: al activar el daño, aumenta la velocidad de movimiento en un 20 % durante 2 s."
-                  },
-                  {
-                    "label": "Daño",
-                    "before": "35% Mana - 450",
-                    "after": "100% Magic Power"
-                  }
-                ]
-              }
-            ],
-            "slug": "lightning-truncheon"
-          }
-        ],
-        "lines": []
-      },
-      {
-        "category": "system",
-        "title": "Otro",
-        "entries": [],
-        "lines": [
-          {
-            "text": "Se optimizó la experiencia de persecución automática después de las muertes.",
-            "level": 1,
-            "type": null
-          },
-          {
-            "text": "Se optimizó la configuración de batalla predeterminada de Lunox y las descripciones de habilidades.",
-            "level": 1,
-            "type": null
-          }
-        ]
-      },
-      {
-        "category": "system",
-        "title": "Corrección de errores",
-        "entries": [],
-        "lines": [
-          {
-            "text": "Se corrigió el error por el cual a veces el objetivo no se podía cambiar en el modo de bloqueo de héroe.",
-            "level": 0,
-            "type": null
-          }
-        ]
-      }
-    ],
-    "balance": {
-      "buff": 6,
-      "nerf": 8,
-      "adjust": 4
-    }
-  },
-  "1.8.22": {
-    "version": "1.8.22",
-    "title": "Patch Notes 1.8.22 (Advanced Server)",
-    "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_1.8.22_(Advanced_Server)",
-    "date": "2023-09-23",
-    "dateSource": "notes",
-    "summary": "Reelaboración de Joy, ajustes de Lunox y mejora de Selena Moskov Khaleed",
-    "designerNotes": [],
-    "newHeroes": [],
-    "heroes": [
-      {
-        "name": "Joy",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Ajustes experimentales: queríamos que a los oponentes de Joy les resultara más fácil lidiar con ella y, al mismo tiempo, hacerla menos difícil de jugar. El enemigo de Joy ahora puede interrumpir su Habilidad 2 con CC. Joy ahora debería buscar el momento adecuado para entrar en la pelea. Pero todavía tiene opciones si se interrumpe su Habilidad 2.",
-        "sections": [
-          {
-            "name": "Meow, Rhythm of Joy!",
-            "slot": "Habilidad 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Efecto eliminado: ¡Inmune a los efectos de control durante Beat Time!."
-              },
-              {
-                "label": "Enfriarse",
-                "before": "12-9s",
-                "after": "6-4s"
-              }
-            ]
-          },
-          {
-            "name": "Ha, Electrifying Beats!",
-            "slot": "Último",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Su habilidad definitiva ahora se desbloquea después de lanzar su habilidad 2 al ritmo una vez, pero su daño definitivo aún aumenta con la cantidad de lanzamientos de la habilidad 2 al ritmo."
-              },
-              {
-                "text": "Su Ultimate con 4 lanzamientos de Skill 2 al ritmo la hace inmune a los efectos de control durante el Ultimate."
-              },
-              {
-                "label": "Enfriarse",
-                "before": "40-24s",
-                "after": "24-20s"
-              },
-              {
-                "label": "Daño",
-                "before": "150-270 +55% Total Magic Power",
-                "after": "135-245 +50% Total Magic Power"
-              },
-              {
-                "label": null,
-                "before": "Multiple skill hits on the same target will deal 20% less damage each time, down to 20%",
-                "after": "15% less damage each time, down to 55%."
-              }
-            ]
-          }
-        ],
-        "slug": "joy"
-      },
-      {
-        "name": "Lunox",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Hemos decidido no agregar ni eliminar las habilidades de Lunox, pero mantendremos los ajustes a sus acumulaciones de poder y otras partes. Además, estaremos atentos a los ajustes a su Pasiva que convierte su atributo. Los siguientes son los ajustes realizados según las habilidades disponibles en el Servidor Oficial.",
-        "sections": [
-          {
-            "name": "Dreamland Twist",
-            "slot": "Pasivo",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Se cambió el límite de pila de 2 Orden o Caos a 1 cada uno."
-              },
-              {
-                "text": "Nuevo efecto: las habilidades de Lunox ahora pueden beneficiarse de las bonificaciones de reducción de tiempo de reutilización."
-              },
-              {
-                "text": "Efecto renovado: según la forma de Lunox, su aumento de hechizos y su porcentaje de penetración mágica ahora se convierten entre sí en una proporción de 1:1,25."
-              }
-            ]
-          },
-          {
-            "name": "Chaos Assault",
-            "slot": "Habilidad 2 (Caos)",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Ya no ralentiza a los enemigos en un 10%."
-              }
-            ]
-          },
-          {
-            "name": "Power of Chaos Darkening",
-            "slot": "Último (Caos)",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Su habilidad 2 ya no cuesta maná durante su habilidad definitiva en forma Caos."
-              },
-              {
-                "text": "Se agregaron los efectos visuales de su área de daño después de lanzar el Ultimate."
-              },
-              {
-                "label": "Enfriarse",
-                "before": "25-15s",
-                "after": "30-20s"
-              }
-            ]
-          }
-        ],
-        "slug": "lunox"
-      },
-      {
-        "name": "Selena",
-        "type": "buff",
-        "tag": null,
-        "intro": "Hemos decidido dejar de ajustar las calificaciones de Selena y solo conservar algunas de las optimizaciones básicas de la experiencia para las siguientes pruebas. Los siguientes son los ajustes realizados según las habilidades disponibles en el Servidor Oficial.",
-        "sections": [
-          {
-            "name": "Abyssal Trap",
-            "slot": "Habilidad 1 (élfico)",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Nuevo efecto: ahora se pueden aplicar marcas a los Minions."
-              },
-              {
-                "text": "Los ajustes de daño a objetivos que no son héroes son los mismos que a los héroes."
-              },
-              {
-                "text": "Aumentó ligeramente el alcance de la explosión."
-              },
-              {
-                "text": "Se solucionó un problema por el cual el efecto lento real del primer golpe no coincidía con su descripción."
-              }
-            ]
-          },
-          {
-            "name": "Soul Eater",
-            "slot": "Habilidad 1 (Abisal)",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Nuevo efecto: Golpear a un enemigo marcado ahora actualiza el tiempo de reutilización de su Habilidad 2 (Abisal)."
-              },
-              {
-                "text": "Se eliminó el costo de maná."
-              }
-            ]
-          },
-          {
-            "name": "Garotte",
-            "slot": "Habilidad 2 (Abisal)",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Se eliminó el costo de maná."
-              },
-              {
-                "label": "Enfriarse",
-                "before": "5.5-3s (does not benefit from Cooldown Reduction)",
-                "after": "4.5s (does benefit from Cooldown Reduction)"
-              }
-            ]
-          }
-        ],
-        "slug": "selena"
-      },
-      {
-        "name": "Moskov",
-        "type": "nerf",
-        "tag": null,
-        "intro": "El nuevo efecto de su golpe definitivo le ha brindado nuevas posibilidades, por lo que estamos debilitando los otros efectos de su golpe definitivo y esperamos que el nuevo efecto se use con más frecuencia. También queremos que Moskov pueda teletransportarse directamente a una ubicación con su habilidad definitiva en lugar de tener que moverse nuevamente con la habilidad 1 para obtener el aumento de velocidad de ataque. Así que le daremos a su definitiva una bonificación de velocidad de ataque, pero reduciremos ligeramente sus bonificaciones de velocidad de ataque mientras no esté usando su definitiva.",
-        "sections": [
-          {
-            "name": "Abyss Walker",
-            "slot": "Habilidad 1",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Aumento de velocidad de ataque",
-                "before": "1.15-1.5x",
-                "after": "1.15-1.4x"
-              }
-            ]
-          },
-          {
-            "name": "Spear of Destruction",
-            "slot": "Último",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Nuevo efecto: el segundo golpe de su habilidad definitiva ahora aumenta la velocidad de ataque como su habilidad 1."
-              },
-              {
-                "label": "La mayor duración lenta posible",
-                "before": "5s",
-                "after": "3s"
-              },
-              {
-                "label": "Enfriamiento definitivo",
-                "before": "55-45s",
-                "after": "46-40s"
-              },
-              {
-                "label": "Daño básico",
-                "before": "600-800",
-                "after": "500-700"
-              },
-              {
-                "label": "Penetrar daño",
-                "before": "780-1040 + 130% Total Physical Attack",
-                "after": "550-770 + 110% Total Physical Attack"
-              }
-            ]
-          }
-        ],
-        "slug": "moskov"
-      },
-      {
-        "name": "Masha",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Continuaremos con los ajustes anteriores a Masha y perfeccionaremos su juego en los siguientes parches. Las habilidades de Masha ahora están ajustadas a la versión del parche 1.8.18 Advanced Server.",
-        "sections": [],
-        "slug": "masha"
-      },
-      {
-        "name": "Alucard",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Según los comentarios de los jugadores, estamos optimizando los cambios en Alucard y manteniendo el estilo de juego centrado en las habilidades. Los siguientes son los ajustes realizados según las habilidades disponibles en el Servidor Oficial.",
-        "sections": [
-          {
-            "name": "Pursuit",
-            "slot": "Pasivo",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Efecto eliminado: inflige más daño al golpear a un solo héroe."
-              }
-            ]
-          },
-          {
-            "name": "Whirling Smash",
-            "slot": "Habilidad 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Daño básico",
-                "before": "320-420",
-                "after": "320-520"
-              },
-              {
-                "label": "Enfriarse",
-                "before": "5s at all levels",
-                "after": "5-3s"
-              }
-            ]
-          },
-          {
-            "name": "Fission Wave",
-            "slot": "Último",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Robo de vida híbrido de las actualizaciones definitivas",
-                "before": "5%-15%",
-                "after": "10%-30%"
-              },
-              {
-                "label": "Duración lenta",
-                "before": "4s",
-                "after": "6s"
-              },
-              {
-                "label": "Efecto lento",
-                "before": "50%",
-                "after": "30%"
-              },
-              {
-                "text": "Nuevo efecto: Su habilidad definitiva absorbe la defensa híbrida de los héroes enemigos cercanos."
-              },
-              {
-                "text": "Efecto eliminado: Su habilidad definitiva otorga robo de vida híbrido adicional."
-              },
-              {
-                "text": "Efecto eliminado: Inflige daño adicional con su Pasiva a los objetivos golpeados."
-              }
-            ]
-          }
-        ],
-        "slug": "alucard"
-      },
-      {
-        "name": "Nana",
-        "type": "buff",
-        "tag": null,
-        "intro": "Los ajustes experimentales regresaron. Estamos optimizando la lógica de su habilidad 2 para que los jugadores aún puedan usarla para revelar un área y como obstáculo.",
-        "sections": [
-          {
-            "name": "Molina Smooch",
-            "slot": "Habilidad 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Optimizaciones visuales: se actualizaron los efectos de impacto y explosión; Se agregó un indicador de rango."
-              },
-              {
-                "text": "Optimizaciones lógicas: los enemigos que se transforman después de un golpe directo ahora huirán en la dirección de la habilidad, no lejos de Nana."
-              },
-              {
-                "text": "Nuevo efecto: si la habilidad no transforma a un héroe enemigo, Molina permanece en la ubicación objetivo durante 2 segundos."
-              }
-            ]
-          }
-        ],
-        "slug": "nana"
-      },
-      {
-        "name": "Dyrroth",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Continuaremos con los ajustes anteriores a Dyrroth y perfeccionaremos su jugabilidad en los siguientes parches.",
-        "sections": [
-          {
-            "name": "Burst Strike",
-            "slot": "Habilidad 1",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Se redujo ligeramente el daño base de la Habilidad 1."
-              }
-            ]
-          }
-        ],
-        "slug": "dyrroth"
-      },
-      {
-        "name": "Odette",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Optimicé el tiempo de reutilización de la habilidad para aumentar ligeramente su daño.",
-        "sections": [
-          {
-            "name": "Avian Authority",
-            "slot": "Habilidad 1",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Enfriarse",
-                "before": "7s",
-                "after": "6-5s"
-              }
-            ]
-          },
-          {
-            "name": "Blue Nova",
-            "slot": "Habilidad 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Enfriarse",
-                "before": "11-8.5s",
-                "after": "12-10s"
-              }
-            ]
-          }
-        ],
-        "slug": "odette"
-      },
-      {
-        "name": "Sun",
-        "type": "buff",
-        "tag": null,
-        "intro": "Estamos mejorando la calidad de los gráficos de Sun y aumentando su daño explosivo. Dado que sus skins aún no se han actualizado en consecuencia, los eliminaremos temporalmente.",
-        "sections": [
-          {
-            "name": "Swift Exchange",
-            "slot": "Habilidad 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Nuevo efecto: el daño de la habilidad cuenta como daño de ataque básico y puede activar el efecto de ataque."
-              }
-            ]
-          }
-        ],
-        "slug": "sun"
-      },
-      {
-        "name": "Khaleed",
-        "type": "buff",
-        "tag": null,
-        "intro": "Estamos haciendo que las habilidades de Khaleed sean más fáciles de usar.",
-        "sections": [
-          {
-            "name": "Desert Tornado",
-            "slot": "Habilidad 1",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "La habilidad ahora se lanzará 3 veces con o sin alcanzar un objetivo."
-              },
-              {
-                "text": "Aumentó ligeramente la velocidad del tablero."
-              }
-            ]
-          },
-          {
-            "name": "Quicksand Guard",
-            "slot": "Habilidad 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Reducción de daños",
-                "before": "50%-70%",
-                "after": "35%-50%"
-              }
-            ]
-          },
-          {
-            "name": "Raging Sandstorm",
-            "slot": "Último",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Velocidad de canalización ligeramente aumentada."
-              }
-            ]
-          }
-        ],
-        "slug": "khaleed"
-      },
-      {
-        "name": "Arlott",
-        "type": "buff",
-        "tag": null,
-        "intro": "Los oponentes de Arlott ahora tienen tiempo suficiente para reaccionar a su habilidad definitiva después de que aumentamos el tiempo de anticipación de la habilidad. Así que estamos revirtiendo el resto de los nerfs anteriores.",
-        "sections": [
-          {
-            "name": "Vengeance (Arlott)",
-            "slot": "Habilidad 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Daño básico",
-                "before": "110-310",
-                "after": "135-335"
-              }
-            ]
-          },
-          {
-            "name": "Final Slash",
-            "slot": "Último",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Enfriarse",
-                "before": "30-24s",
-                "after": "24-18s"
-              }
-            ]
-          }
-        ],
-        "slug": "arlott"
-      }
-    ],
-    "sections": [
-      {
-        "category": "system",
-        "title": "Ajustes del campo de batalla",
-        "entries": [],
-        "lines": [
-          {
-            "text": "Se ha aumentado ligeramente el tiempo que tarda un enemigo en desaparecer después de entrar en el monte.",
-            "level": 1,
-            "type": null
-          },
-          {
-            "text": "Mayor velocidad de giro de los héroes.",
-            "level": 1,
-            "type": null
-          },
-          {
-            "text": "El Bastón Dorado ahora puede activar correctamente las acumulaciones pasivas de Yu Zhong.",
-            "level": 1,
-            "type": null
-          }
-        ]
-      },
-      {
-        "category": "system",
-        "title": "Corrección de errores",
-        "entries": [],
-        "lines": [
-          {
-            "text": "Se solucionó un problema por el cual Dyrroth's Ultimate se interrumpía cuando era lanzado al aire.",
-            "level": 1,
-            "type": null
-          }
-        ]
-      }
-    ],
-    "balance": {
-      "buff": 5,
-      "nerf": 2,
-      "adjust": 5
     }
   }
 }

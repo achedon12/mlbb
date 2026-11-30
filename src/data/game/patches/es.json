@@ -1,4 +1,388 @@
 {
+  "2.2.32": {
+    "version": "2.2.32",
+    "title": "Patch Notes 2.2.32 (Advanced Server)",
+    "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.32_(Advanced_Server)",
+    "toc": [
+      {
+        "level": 2,
+        "title": "I. Ajustes de héroe",
+        "anchor": "i-hero-adjustments"
+      },
+      {
+        "level": 2,
+        "title": "II. Ajustes del campo de batalla",
+        "anchor": "ii-battlefield-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Gatotkaca Mejoras en el juego",
+        "anchor": "a-gatotkaca-gameplay-improvements"
+      },
+      {
+        "level": 2,
+        "title": "III. Ajustes del sistema",
+        "anchor": "iii-system-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Interfaz principal: actualización de héroe destacado",
+        "anchor": "a-main-interface-featured-hero-update"
+      },
+      {
+        "level": 3,
+        "title": "B. Optimizaciones de claridad de la interfaz principal",
+        "anchor": "b-main-interface-clarity-optimizations"
+      },
+      {
+        "level": 3,
+        "title": "C. Fondos de pantalla de héroes",
+        "anchor": "c-hero-wallpapers"
+      },
+      {
+        "level": 3,
+        "title": "D. Favoritos de gestos de batalla",
+        "anchor": "d-battle-emote-favorites"
+      },
+      {
+        "level": 2,
+        "title": "IV. Modos de juego/Ajustes de modo",
+        "anchor": "iv-game-modes-mode-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Modo Bang Bang",
+        "anchor": "a-bang-bang-mode"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<dl><dd><i>Esta página contiene notas de parche publicadas en Advanced Server.</i></dd></dl>\n\n<p><br>\nSe lanzó una actualización para <i><a href=\"https://mobilelegends.fandom.com/wiki/Mobile_Legends:_Bang_Bang\" title=\"Mobile Legends: Bang Bang\" rel=\"noreferrer nofollow\" target=\"_blank\">Mobile Legends: Bang Bang</a></i> en el servidor avanzado para el mes de noviembre del año 2026. Esto incluye ajustes para varios héroes, mejoras en el juego para <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Gatotkaca\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Gatotkaca\" title=\"Gatotkaca\" rel=\"noreferrer nofollow\" target=\"_blank\">Gatotkaca</a></span></span>, optimizaciones del sistema y cambios en el modo Bang Bang.\n</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. Ajustes de héroe",
+        "html": "",
+        "role": "adjustments"
+      },
+      {
+        "anchor": "ii-battlefield-adjustments",
+        "title": "II. Ajustes del campo de batalla",
+        "html": "<h3 id=\"a-gatotkaca-gameplay-improvements\"><span>A. Gatotkaca Mejoras en el juego</span></h3>\n<dl><dd>Hemos notado que mantener el área de aterrizaje a la vista es mucho más importante que rastrear la posición de <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Gatotkaca\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Gatotkaca\" title=\"Gatotkaca\" rel=\"noreferrer nofollow\" target=\"_blank\">Gatotkaca</a></span></span> durante su Último. Una vez que comienza a lanzar su Ultimate, la cámara ahora permanece en el área de aterrizaje en lugar de regresar a él. Esto mantiene visible toda el área de aterrizaje durante todo el yeso.</dd></dl>",
+        "role": null
+      },
+      {
+        "anchor": "iii-system-adjustments",
+        "title": "III. Ajustes del sistema",
+        "html": "<h3 id=\"a-main-interface-featured-hero-update\"><span>A. Interfaz principal: actualización de héroe destacado</span></h3>\n<ul><li>Se actualizó la pantalla principal para presentar al nuevo héroe <span data-param><span data-width=\"20\"><span typeof=\"mw:Error mw:File\"><a href=\"https://mobilelegends.fandom.com/wiki/Special:Upload?wpDestFile=Hero1341-icon.png\" title=\"File:Hero1341-icon.png\" rel=\"noreferrer nofollow\" target=\"_blank\"><span data-width=\"20\">Dori</span></a></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Dori\" title=\"Dori\" rel=\"noreferrer nofollow\" target=\"_blank\">Dori</a></span></span> usando la nueva función de visualización de video.</li></ul>\n<h3 id=\"b-main-interface-clarity-optimizations\"><span>B. Optimizaciones de claridad de la interfaz principal</span></h3>\n<ul><li>Para mantener la interfaz principal limpia y clara, el acceso directo [Administrar recursos] se ocultará una vez que se descarguen todos los recursos adicionales. Aún se podrá acceder a la página a través de Configuración &gt; Administrar recursos.</li></ul>\n<h3 id=\"c-hero-wallpapers\"><span>C. Fondos de pantalla de héroes</span></h3>\n<ul><li>Ve al fondo de pantalla de cualquier héroe. Toca [Fondo de pantalla] en la esquina inferior izquierda para explorar ilustraciones de héroes y skins en alta resolución. Guárdalo en tu dispositivo con un toque y configura a tu héroe favorito como fondo de pantalla de tu teléfono.</li></ul>\n<h3 id=\"d-battle-emote-favorites\"><span>D. Favoritos de gestos de batalla</span></h3>\n<ul><li>Se agregaron favoritos de gestos de batalla. Ahora puedes marcar los gestos de batalla como favoritos para fijarlos en la parte superior de la lista en Preparación &gt; Gestos de batalla o cualquier selector de gestos de batalla.</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "iv-game-modes-mode-adjustments",
+        "title": "IV. Modos de juego/Ajustes de modo",
+        "html": "<h3 id=\"a-bang-bang-mode\"><span>A. Modo Bang Bang</span></h3>\n<p><b>[Bang Bang: Ajustes en el borrador de habilidades]</b>\n</p>\n<ul><li>1. Se eliminó la restricción en <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Yu Zhong\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Yu_Zhong\" title=\"Yu Zhong\" rel=\"noreferrer nofollow\" target=\"_blank\">Yu Zhong</a></span></span>'s Ultimate mientras <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Sora\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Sora\" title=\"Sora\" rel=\"noreferrer nofollow\" target=\"_blank\">Sora</a></span></span> está activo.</li>\n<li>2. Deshabilitado los últimos de <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Aldous\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Aldous\" title=\"Aldous\" rel=\"noreferrer nofollow\" target=\"_blank\">Aldous</a></span></span>, <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Classic Zilong\"></span></span></span> <span><span title=\"Classic Zilong (page does not exist)\" data-uncrawlable-url=\"L3dpa2kvQ2xhc3NpY19aaWxvbmc/YWN0aW9uPWVkaXQmcmVkbGluaz0x\">Clásico Zilong</span></span></span>, <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Lylia\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Lylia\" title=\"Lylia\" rel=\"noreferrer nofollow\" target=\"_blank\">Lylia</a></span></span>, y <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Argus\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Argus\" title=\"Argus\" rel=\"noreferrer nofollow\" target=\"_blank\">Argus</a></span></span> mientras <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Zhask\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Zhask\" title=\"Zhask\" rel=\"noreferrer nofollow\" target=\"_blank\">Zhask</a></span></span> o <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Angela\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Angela\" title=\"Angela\" rel=\"noreferrer nofollow\" target=\"_blank\">Angela</a></span></span> se adjunta a través de su Ultimate. Esto evita que los toques accidentales desperdicien sus Ultimates. Se movió el botón de habilidad seleccionado de <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Hirara\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Hirara\" title=\"Hirara\" rel=\"noreferrer nofollow\" target=\"_blank\">Hirara</a></span></span> para que ya no aparezca. se superpone con los botones de habilidad del propio jugador.</li>\n<li>3. También deshabilitado <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Layla\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Layla\" title=\"Layla\" rel=\"noreferrer nofollow\" target=\"_blank\">Layla</a></span></span>'s y <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Aurora\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Aurora\" title=\"Aurora\" rel=\"noreferrer nofollow\" target=\"_blank\">Aurora</a></span></span> mientras <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Yu Zhong\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Yu_Zhong\" title=\"Yu Zhong\" rel=\"noreferrer nofollow\" target=\"_blank\">Yu Zhong</a></span></span> está activo.</li>\n<li>4. También deshabilitado <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Xavier\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Xavier\" title=\"Xavier\" rel=\"noreferrer nofollow\" target=\"_blank\">Xavier</a></span></span>'s Ultimate mientras La habilidad 2 de <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Balmond\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Balmond\" title=\"Balmond\" rel=\"noreferrer nofollow\" target=\"_blank\">Balmond</a></span></span> está activa.</li></ul>\n<p><b>[Otros ajustes]</b>\n</p>\n<ul><li>1. Ajuste de atributos del modo general: se redujo considerablemente el tiempo de reutilización de Regen.</li>\n<li>2. Atributos generales para las mejoras de selección de habilidades: Velocidad de movimiento base muy aumentada.</li>\n<li>3. Ahora puede completar tareas de eventos 5VS5 en el modo Bang Bang.</li></ul>\n―Mobile Legends: Bang Bang",
+        "role": null
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Ixia",
+        "type": "buff",
+        "intro": "",
+        "sections": [],
+        "slug": "ixia"
+      },
+      {
+        "name": "Ixia",
+        "type": "buff",
+        "intro": "Ixia no puede moverse durante su habilidad definitiva, lo que limita el valor del aumento de velocidad de movimiento de la habilidad 1. Esto también ha hecho que los jugadores estén menos dispuestos a comprarle Boots. Por lo tanto, hemos hecho que la velocidad de movimiento sea más valiosa para ella. Mejora de la habilidad 3",
+        "sections": [
+          {
+            "name": "Atributos",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "text": "Nuevo efecto: mientras estás en el estado de bombardeo total, Ixia convierte cada 2 puntos de velocidad de movimiento adicional en un 1 % de velocidad de ataque. De esta manera puede ganar hasta un 100% de velocidad de ataque."
+              },
+              {
+                "text": "Efecto eliminado: convierte cada 1% de probabilidad de crítico en 3 ataques físicos."
+              },
+              {
+                "text": "Efecto eliminado: convierte cada 1% de daño crítico en 2 ataques físicos."
+              },
+              {
+                "label": "Daño al tablero",
+                "before": "300 (+110% Total Physical Attack)",
+                "after": "300 (+ 25 x Hero Level) (+ 80% Total Physical Attack) (only the Physical Attack Bonus portion can Crit)."
+              },
+              {
+                "text": "Nuevo efecto: inflige un 125 % de daño de carrera a los creeps."
+              },
+              {
+                "text": "Nuevo efecto: inflige un 150 % de daño adicional a los súbditos."
+              }
+            ]
+          }
+        ],
+        "slug": "ixia"
+      },
+      {
+        "name": "Popol and Kupa",
+        "type": "nerf",
+        "intro": "Ligeramente reducida la fuerza de Popol and Kupa como Jungler. Nervio pasivo",
+        "sections": [
+          {
+            "name": "Atributos",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "El daño adicional de Kupa a los creeps",
+                "before": "77 + 3 x Hero Level",
+                "after": "70"
+              },
+              {
+                "label": "Velocidad de ataque obtenida por acumulación de marcas",
+                "before": "6%-10%",
+                "after": "6%"
+              },
+              {
+                "label": "Velocidad de movimiento adicional",
+                "before": "250-400",
+                "after": "250-355"
+              }
+            ]
+          }
+        ],
+        "slug": "popol-and-kupa"
+      },
+      {
+        "name": "Atlas",
+        "type": "nerf",
+        "intro": "Se revirtió parcialmente el aumento anterior a la durabilidad de Atlas. Nervio pasivo",
+        "sections": [
+          {
+            "name": "Atributos",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Defensa física y mágica obtenida durante el aliento helado",
+                "before": "25 (+0.8% Extra HP)",
+                "after": "20 (+0.7% Extra HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "atlas"
+      },
+      {
+        "name": "Dori",
+        "type": "adjust",
+        "intro": "Se revirtió el tiempo de reutilización de la habilidad 2 y se eliminó su aumento de velocidad de movimiento. Ajuste de habilidad 2",
+        "sections": [
+          {
+            "name": "Atributos",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Enfriarse",
+                "before": "4.5s",
+                "after": "3.5s"
+              },
+              {
+                "text": "Se eliminó el aumento de velocidad de movimiento obtenido después de alcanzar un objetivo."
+              }
+            ]
+          }
+        ],
+        "slug": "dori"
+      }
+    ],
+    "balance": {
+      "buff": 2,
+      "nerf": 2,
+      "adjust": 1
+    },
+    "date": "2026-11-29",
+    "source": "fandom",
+    "liquipedia": null
+  },
+  "2.2.30": {
+    "version": "2.2.30",
+    "title": "Patch Notes 2.2.30 (Advanced Server)",
+    "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.30_(Advanced_Server)",
+    "toc": [
+      {
+        "level": 2,
+        "title": "I. Ajustes de héroe",
+        "anchor": "i-hero-adjustments"
+      },
+      {
+        "level": 2,
+        "title": "II. Ajuste del campo de batalla",
+        "anchor": "ii-battlefield-adjustment"
+      },
+      {
+        "level": 3,
+        "title": "A. Prueba de efecto de campo de batalla",
+        "anchor": "a-battlefield-effect-test"
+      },
+      {
+        "level": 3,
+        "title": "B. Optimizaciones de control",
+        "anchor": "b-control-optimizations"
+      },
+      {
+        "level": 2,
+        "title": "III. Modos de juego/Ajustes de modo",
+        "anchor": "iii-game-modes-mode-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Modo Bang Bang",
+        "anchor": "a-bang-bang-mode"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<dl><dd><i>Esta página contiene notas de parche publicadas en Advanced Server.</i></dd></dl>\n\n<p><br>\n</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. Ajustes de héroe",
+        "html": "",
+        "role": "adjustments"
+      },
+      {
+        "anchor": "ii-battlefield-adjustment",
+        "title": "II. Ajuste del campo de batalla",
+        "html": "<h3 id=\"a-battlefield-effect-test\"><span>A. Prueba de efecto de campo de batalla</span></h3>\n<p><b>[Linterna resplandeciente]</b>\n</p>\n<dl><dd>Se agregaron dos nuevos beneficios para Lantern Bearer:</dd></dl>\n<ul><li>1. Reaparición rápida: el tiempo de reaparición se reduce considerablemente durante la primera muerte en cada ronda.</li>\n<li>2. Recompensa adicional: las muertes de súbditos, las muertes de creeps y las muertes o asistencias de héroes enemigos otorgan oro adicional sustancial.</li></ul>\n<dl><dd>¡Empuña la Linterna Dorada para obtener una mayor ventaja en la batalla!</dd></dl>\n<p><i>Nota: Este modo se está probando actualmente y estará disponible de vez en cuando durante el período de prueba. Consulta la información del juego para conocer su disponibilidad real. ¡Gracias por su comprensión!</i>\n</p>\n<h3 id=\"b-control-optimizations\"><span>B. Optimizaciones de control</span></h3>\n<ul><li>1. Se habilitó un indicador de puntería direccional para algunos héroes, incluso con la puntería inteligente de ataque básico desactivada. Mantén presionado y arrastra Ataque básico para mostrarlo.</li>\n<li>2. Se agregó una opción de desplazamiento de cámara fija para mantener el campo de batalla a la vista en una dirección elegida. Esto debería reducir la necesidad de arrastrar repetidamente la pantalla.</li>\n<li>3. Toque el botón pequeño de la cámara para desplazar la cámara en la dirección del movimiento del héroe. Toque nuevamente para volver a centrar.</li>\n<li>4. Mantenga presionado el botón pequeño de la cámara para abrir la rueda direccional. Arrastre para elegir la dirección de desplazamiento de la cámara y luego suéltelo para bloquearla.</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "iii-game-modes-mode-adjustments",
+        "title": "III. Modos de juego/Ajustes de modo",
+        "html": "<h3 id=\"a-bang-bang-mode\"><span>A. Modo Bang Bang</span></h3>\n<dl><dd>Estimado jugador, para brindarle una experiencia 5VS5 más diversa y acelerada, planeamos lanzar el nuevo [Modo Bang Bang] el 30/10.</dd></dl>\n<p><b>[Guía del modo Bang Bang]</b>\n</p>\n<dl><dd>¡Bienvenido al modo Bang Bang! Este es un modo 5VS5 de ritmo rápido sin restricciones en la selección de roles. El oro y la EXP de creeps y minions se otorgan en su totalidad a hasta 2 jugadores dentro del alcance. En el minuto 8, ambos equipos invocan un Golem y todos los jugadores están confinados en un área pequeña en Mid Lane. Derrota al Golem enemigo para ganar el partido y la pelea final en equipo. El modo Bang Bang presentará diferentes variantes de juego a lo largo del tiempo. La variante actual se mostrará en el punto de entrada del modo. Comenzaremos con Bang Bang Overdrive, Bang Bang Skill Draft y Bang Bang Physique. Estas variantes rotarán cada 3 días.</dd></dl>\n<p><b>[Guía de Bang Bang Overdrive]</b>\n</p>\n<dl><dd>En Bang Bang Overdrive, todos los jugadores comienzan con una mayor reducción de tiempo de reutilización y velocidad de ataque, con límites más altos para ambos. Los límites de nivel y equipo también aumentan. ¡Después de la primera muerte, un jugador aleatorio obtiene Overdrive Core durante 1 minuto cada minuto! ¡El Overdrive Core aumenta aún más su reducción de tiempo de reutilización, velocidad de ataque y límites respectivos! ¡Después de 6 minutos, todos los jugadores obtienen Overdrive Core para una acción sin parar!</dd></dl>\n<p><b>[Guía preliminar de habilidades Bang Bang]</b>\n</p>\n<dl><dd>¡Los héroes aprenden unos de otros en todo el campo de batalla! En Bang Bang Skill Draft, los héroes obtienen 1 habilidad de otro héroe a los 1, 4 y 7 minutos. Las habilidades se obtienen mediante una combinación de sorteos aleatorios y elección del jugador. ¡Combina habilidades divertidas y poderosas para crear un héroe único con un potencial ilimitado! ¡El nivel de habilidad adquirido aumenta en cada ronda!</dd></dl>\n<p><b>[Guía física de Bang Bang]</b>\n</p>\n<dl><dd>¡Templa tu cuerpo y hazte cada vez más fuerte! En Bang Bang Physique, sigue completando la tarea que elegiste al comienzo del partido para ganar pociones físicas. ¡Bébalos para un crecimiento ilimitado de estadísticas!</dd></dl>\n―Mobile Legends: Bang Bang",
+        "role": null
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Atlas",
+        "type": "buff",
+        "intro": "Anteriormente redujimos las capacidades de control de multitudes de Atlas. Esta vez, hemos aumentado moderadamente su durabilidad para ayudarlo a absorber el daño después de atacar. Mejora pasiva:",
+        "sections": [
+          {
+            "name": "Atributos",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Defensa física y mágica obtenida durante Aliento Frígido",
+                "before": "20 (+0.5% Extra HP)",
+                "after": "25 (+0.8% Extra HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "atlas"
+      },
+      {
+        "name": "Aldous",
+        "type": "buff",
+        "intro": "Se redujo ligeramente el tiempo de reutilización de la Habilidad 2. Mejora de la habilidad 2:",
+        "sections": [
+          {
+            "name": "Atributos",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Enfriarse",
+                "before": "9.5s",
+                "after": "8s"
+              }
+            ]
+          }
+        ],
+        "slug": "aldous"
+      },
+      {
+        "name": "Dori",
+        "type": "nerf",
+        "intro": "Aumentó ligeramente los tiempos de reutilización de las habilidades de control. Debilitación de la habilidad 1:",
+        "sections": [
+          {
+            "name": "Atributos",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Enfriarse",
+                "before": "12-10s",
+                "after": "14-10s"
+              },
+              {
+                "label": "Enfriarse",
+                "before": "12-10s",
+                "after": "14-10s"
+              }
+            ]
+          }
+        ],
+        "slug": "dori"
+      },
+      {
+        "name": "Masha",
+        "type": "nerf",
+        "intro": "Las mejoras en las habilidades de Masha hicieron que Herida fuera más fácil de activar y que sus golpes de garra fueran más frecuentes. Para compensar, hemos reducido ligeramente su daño por heridas y su regeneración de HP. Nervio pasivo:",
+        "sections": [
+          {
+            "name": "Atributos",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Daño pasivo",
+                "before": "Extra Physical Damage equal to 3%",
+                "after": "2% of Max HP"
+              },
+              {
+                "label": "Regeneración pasiva de HP",
+                "before": "4-10% Max HP",
+                "after": "3-6% Max HP"
+              },
+              {
+                "label": "Daño",
+                "before": "120-240 (+ 80% Extra Physical Attack)",
+                "after": "60-240 (+40% Extra Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "masha"
+      }
+    ],
+    "balance": {
+      "buff": 2,
+      "nerf": 2,
+      "adjust": 0
+    },
+    "date": "2026-11-29",
+    "source": "fandom",
+    "liquipedia": null
+  },
   "2.2.23": {
     "version": "2.2.23",
     "title": "Patch Notes 2.2.23",

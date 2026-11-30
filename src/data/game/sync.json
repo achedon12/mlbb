@@ -1,13 +1,13 @@
 {
-  "date": "2026-11-23T13:45:27.713Z",
+  "date": "2026-11-30T14:26:36.568Z",
   "source": "https://mobilelegends.fandom.com",
   "heroes": 133,
   "skins": 1091,
   "items": 102,
-  "patches": 340,
+  "patches": 342,
   "rankings": 133,
-  "counters": 133,
-  "builds": 132,
+  "counters": 74,
+  "builds": 129,
   "sources": [
     "https://mobilelegends.fandom.com",
     "https://liquipedia.net/mobilelegends",

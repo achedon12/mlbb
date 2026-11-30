@@ -1,4 +1,388 @@
 {
+  "2.2.32": {
+    "version": "2.2.32",
+    "title": "Patch Notes 2.2.32 (Advanced Server)",
+    "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.32_(Advanced_Server)",
+    "toc": [
+      {
+        "level": 2,
+        "title": "I. การปรับเปลี่ยนฮีโร่",
+        "anchor": "i-hero-adjustments"
+      },
+      {
+        "level": 2,
+        "title": "II. การปรับเปลี่ยนสนามรบ",
+        "anchor": "ii-battlefield-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Gatotkaca การปรับปรุงการเล่นเกม",
+        "anchor": "a-gatotkaca-gameplay-improvements"
+      },
+      {
+        "level": 2,
+        "title": "III. การปรับระบบ",
+        "anchor": "iii-system-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. อินเทอร์เฟซหลัก - อัปเดตฮีโร่เด่น",
+        "anchor": "a-main-interface-featured-hero-update"
+      },
+      {
+        "level": 3,
+        "title": "B. การเพิ่มประสิทธิภาพความชัดเจนของอินเทอร์เฟซหลัก",
+        "anchor": "b-main-interface-clarity-optimizations"
+      },
+      {
+        "level": 3,
+        "title": "C. วอลเปเปอร์ฮีโร่",
+        "anchor": "c-hero-wallpapers"
+      },
+      {
+        "level": 3,
+        "title": "D. รายการโปรดอีโมตการต่อสู้",
+        "anchor": "d-battle-emote-favorites"
+      },
+      {
+        "level": 2,
+        "title": "IV. โหมดเกม/การปรับโหมด",
+        "anchor": "iv-game-modes-mode-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. โหมดปังปัง",
+        "anchor": "a-bang-bang-mode"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<dl><dd><i>หน้านี้ประกอบด้วยบันทึกการแก้ไขที่เผยแพร่บน Advance Server</i></dd></dl>\n\n<p><br>\nการอัปเดตสำหรับ <i><a href=\"https://mobilelegends.fandom.com/wiki/Mobile_Legends:_Bang_Bang\" title=\"Mobile Legends: Bang Bang\" rel=\"noreferrer nofollow\" target=\"_blank\">Mobile Legends: Bang Bang</a></i> ได้รับการเผยแพร่บน Advance Server สำหรับเดือนพฤศจิกายน ปี 2026 ซึ่งรวมถึงการปรับเปลี่ยนฮีโร่หลายตัว การปรับปรุงการเล่นเกมสำหรับ <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Gatotkaca\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Gatotkaca\" title=\"Gatotkaca\" rel=\"noreferrer nofollow\" target=\"_blank\">Gatotkaca</a></span></span> การปรับปรุงระบบ และการเปลี่ยนแปลงโหมด Bang Bang\n</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. การปรับเปลี่ยนฮีโร่",
+        "html": "",
+        "role": "adjustments"
+      },
+      {
+        "anchor": "ii-battlefield-adjustments",
+        "title": "II. การปรับเปลี่ยนสนามรบ",
+        "html": "<h3 id=\"a-gatotkaca-gameplay-improvements\"><span>A. Gatotkaca การปรับปรุงการเล่นเกม</span></h3>\n<dl><dd>เราสังเกตเห็นว่าการรักษาพื้นที่ลงจอดให้อยู่ในสายตานั้นสำคัญกว่าการติดตามตำแหน่งของ <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Gatotkaca\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Gatotkaca\" title=\"Gatotkaca\" rel=\"noreferrer nofollow\" target=\"_blank\">Gatotkaca</a></span></span> ระหว่าง สุดยอดของเขา เมื่อเขาเริ่มร่ายท่าไม้ตาย ตอนนี้กล้องจะอยู่ที่พื้นที่ลงจอดแทนที่จะกลับมาหาเขา ซึ่งจะทำให้พื้นที่ลงจอดทั้งหมดมองเห็นได้ตลอดการร่าย</dd></dl>",
+        "role": null
+      },
+      {
+        "anchor": "iii-system-adjustments",
+        "title": "III. การปรับระบบ",
+        "html": "<h3 id=\"a-main-interface-featured-hero-update\"><span>A. อินเทอร์เฟซหลัก - อัปเดตฮีโร่เด่น</span></h3>\n<ul><li>อัปเดตหน้าจอหลักให้มีฮีโร่ใหม่ <span data-param><span data-width=\"20\"><span typeof=\"mw:Error mw:File\"><a href=\"https://mobilelegends.fandom.com/wiki/Special:Upload?wpDestFile=Hero1341-icon.png\" title=\"File:Hero1341-icon.png\" rel=\"noreferrer nofollow\" target=\"_blank\"><span data-width=\"20\">Dori</span></a></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Dori\" title=\"Dori\" rel=\"noreferrer nofollow\" target=\"_blank\">Dori</a></span></span> โดยใช้คุณสมบัติการแสดงวิดีโอใหม่</li></ul>\n<h3 id=\"b-main-interface-clarity-optimizations\"><span>B. การเพิ่มประสิทธิภาพความชัดเจนของอินเทอร์เฟซหลัก</span></h3>\n<ul><li>เพื่อให้อินเทอร์เฟซหลักสะอาดและชัดเจน ทางลัด [จัดการทรัพยากร] จะถูกซ่อนไว้เมื่อมีการดาวน์โหลดทรัพยากรเพิ่มเติมทั้งหมด หน้านี้จะยังคงสามารถเข้าถึงได้ผ่านการตั้งค่า &gt; จัดการทรัพยากร</li></ul>\n<h3 id=\"c-hero-wallpapers\"><span>C. วอลเปเปอร์ฮีโร่</span></h3>\n<ul><li>ไปที่พื้นหลังการแสดงผลของฮีโร่คนใดก็ได้ แตะ [วอลเปเปอร์] ที่มุมซ้ายล่างเพื่อเรียกดูอาร์ตเวิร์กสกินและฮีโร่ที่มีความละเอียดสูง บันทึกลงในอุปกรณ์ของคุณด้วยการแตะเพียงครั้งเดียวและตั้งค่าฮีโร่ที่คุณชื่นชอบเป็นวอลเปเปอร์ในโทรศัพท์ของคุณ</li></ul>\n<h3 id=\"d-battle-emote-favorites\"><span>D. อีโมติคอนการต่อสู้สุดโปรด</span></h3>\n<ul><li>เพิ่มรายการโปรด Battle Emote ตอนนี้คุณสามารถใช้ Battle Emotes ที่ชื่นชอบเพื่อตรึงไว้ที่ด้านบนสุดของรายการได้ใน การจัดเตรียม &gt; Battle Emotes หรือเครื่องมือเลือก Battle Emote ใดๆ</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "iv-game-modes-mode-adjustments",
+        "title": "IV. โหมดเกม/การปรับโหมด",
+        "html": "<h3 id=\"a-bang-bang-mode\"><span>A. โหมดปังปัง</span></h3>\n<p><b>[ปังปัง: ปรับร่างสกิล]</b>\n</p>\n<ul><li>1. ลบข้อจำกัดของ <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Yu Zhong\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Yu_Zhong\" title=\"Yu Zhong\" rel=\"noreferrer nofollow\" target=\"_blank\">Yu Zhong</a></span></span>'s Ultimate ในขณะที่ <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Sora\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Sora\" title=\"Sora\" rel=\"noreferrer nofollow\" target=\"_blank\">Sora</a></span></span>'s Ultimate เปิดใช้งานอยู่</li>\n<li>2. ปิดการใช้งานอัลติเมทของ <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Aldous\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Aldous\" title=\"Aldous\" rel=\"noreferrer nofollow\" target=\"_blank\">Aldous</a></span></span>, <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Classic Zilong\"></span></span></span> <span><span title=\"Classic Zilong (page does not exist)\" data-uncrawlable-url=\"L3dpa2kvQ2xhc3NpY19aaWxvbmc/YWN0aW9uPWVkaXQmcmVkbGluaz0x\">คลาสสิก Zilong</span></span></span>, <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Lylia\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Lylia\" title=\"Lylia\" rel=\"noreferrer nofollow\" target=\"_blank\">Lylia</a></span></span> และ <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Argus\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Argus\" title=\"Argus\" rel=\"noreferrer nofollow\" target=\"_blank\">Argus</a></span></span> ในขณะที่ <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Zhask\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Zhask\" title=\"Zhask\" rel=\"noreferrer nofollow\" target=\"_blank\">Zhask</a></span></span> หรือ <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Angela\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Angela\" title=\"Angela\" rel=\"noreferrer nofollow\" target=\"_blank\">Angela</a></span></span> ถูกแนบมาผ่านทางท่าไม้ตายของพวกเขา วิธีนี้จะช่วยป้องกันไม่ให้การแตะโดยไม่ตั้งใจทำให้สูญเสียอัลติเมท ย้ายปุ่มสกิลที่เลือกของ <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Hirara\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Hirara\" title=\"Hirara\" rel=\"noreferrer nofollow\" target=\"_blank\">Hirara</a></span></span> ได้แล้ว ซ้อนทับกับปุ่มสกิลของผู้เล่นเอง</li>\n<li>3. ปิดการใช้งานด้วย <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Layla\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Layla\" title=\"Layla\" rel=\"noreferrer nofollow\" target=\"_blank\">Layla</a></span></span>'s และ <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Aurora\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Aurora\" title=\"Aurora\" rel=\"noreferrer nofollow\" target=\"_blank\">Aurora</a></span></span>'s Ultimates ในขณะที่ <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Yu Zhong\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Yu_Zhong\" title=\"Yu Zhong\" rel=\"noreferrer nofollow\" target=\"_blank\">Yu Zhong</a></span></span>'s Ultimate เปิดใช้งานอยู่</li>\n<li>4. ปิดการใช้งาน <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Xavier\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Xavier\" title=\"Xavier\" rel=\"noreferrer nofollow\" target=\"_blank\">Xavier</a></span></span> ของ Ultimate ในขณะที่ <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Balmond\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Balmond\" title=\"Balmond\" rel=\"noreferrer nofollow\" target=\"_blank\">Balmond</a></span></span> สกิล 2 เปิดใช้งานอยู่</li></ul>\n<p><b>[การปรับปรุงอื่นๆ]</b>\n</p>\n<ul><li>1. การปรับคุณสมบัติของโหมดทั่วไป: ลดคูลดาวน์ของ Regen ลงอย่างมาก</li>\n<li>2. คุณสมบัติทั่วไปสำหรับบัฟแบบร่างสกิล: เพิ่มความเร็วการเคลื่อนที่พื้นฐานอย่างมาก</li>\n<li>3. ตอนนี้คุณสามารถทำภารกิจกิจกรรม 5VS5 ในโหมด Bang Bang ได้แล้ว</li></ul>\n―Mobile Legends: Bang Bang",
+        "role": null
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Ixia",
+        "type": "buff",
+        "intro": "",
+        "sections": [],
+        "slug": "ixia"
+      },
+      {
+        "name": "Ixia",
+        "type": "buff",
+        "intro": "Ixia ไม่สามารถเคลื่อนที่ได้ในระหว่างท่าไม้ตายของเธอ ซึ่งจะจำกัดค่าของการเพิ่มความเร็วในการเคลื่อนที่ของสกิล 1 สิ่งนี้ยังทำให้ผู้เล่นไม่อยากซื้อ Boots ให้เธอน้อยลง ดังนั้นเราจึงทำให้ความเร็วในการเคลื่อนที่มีค่ามากขึ้นสำหรับเธอ บัฟสกิล 3",
+        "sections": [
+          {
+            "name": "คุณสมบัติ",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "text": "เอฟเฟกต์ใหม่: ขณะที่อยู่ในสถานะ Full Barrage Ixia จะแปลงความเร็วเคลื่อนที่เพิ่มเติมทุกๆ 2 แต้มเป็นความเร็วโจมตี 1% เธอสามารถรับความเร็วโจมตีได้สูงสุดถึง 100% ด้วยวิธีนี้"
+              },
+              {
+                "text": "เอฟเฟกต์ที่ถูกลบออก: แปลงโอกาสคริติคอลทุกๆ 1% เป็นการโจมตีกายภาพ 3 ครั้ง"
+              },
+              {
+                "text": "เอฟเฟกต์ที่ถูกลบออก: แปลงความเสียหายคริติคอลทุกๆ 1% เป็นการโจมตีกายภาพ 2 ครั้ง"
+              },
+              {
+                "label": "แดชดาเมจ",
+                "before": "300 (+110% Total Physical Attack)",
+                "after": "300 (+ 25 x Hero Level) (+ 80% Total Physical Attack) (only the Physical Attack Bonus portion can Crit)."
+              },
+              {
+                "text": "เอฟเฟกต์ใหม่: สร้างความเสียหายจากการพุ่ง 125% ต่อครีป"
+              },
+              {
+                "text": "เอฟเฟกต์ใหม่: สร้างความเสียหายเพิ่มเติม 150% แก่มินเนี่ยน"
+              }
+            ]
+          }
+        ],
+        "slug": "ixia"
+      },
+      {
+        "name": "Popol and Kupa",
+        "type": "nerf",
+        "intro": "ลดความแข็งแกร่งของ Popol and Kupa เล็กน้อยในฐานะ Jungler เนิร์ฟแบบพาสซีฟ",
+        "sections": [
+          {
+            "name": "คุณสมบัติ",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "ความเสียหายเพิ่มเติมของ Kupa ต่อครีป",
+                "before": "77 + 3 x Hero Level",
+                "after": "70"
+              },
+              {
+                "label": "ความเร็วโจมตีที่ได้รับต่อ Mark Stack",
+                "before": "6%-10%",
+                "after": "6%"
+              },
+              {
+                "label": "ความเร็วในการเคลื่อนที่พิเศษ",
+                "before": "250-400",
+                "after": "250-355"
+              }
+            ]
+          }
+        ],
+        "slug": "popol-and-kupa"
+      },
+      {
+        "name": "Atlas",
+        "type": "nerf",
+        "intro": "คืนค่าการเพิ่มขึ้นก่อนหน้านี้เป็นความทนทานของ Atlas บางส่วน เนิร์ฟแบบพาสซีฟ",
+        "sections": [
+          {
+            "name": "คุณสมบัติ",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "การป้องกันกายภาพและเวทย์มนตร์ได้รับระหว่างลมหายใจเยือกแข็ง",
+                "before": "25 (+0.8% Extra HP)",
+                "after": "20 (+0.7% Extra HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "atlas"
+      },
+      {
+        "name": "Dori",
+        "type": "adjust",
+        "intro": "คืนคูลดาวน์ของสกิล 2 และนำการเพิ่มความเร็วในการเคลื่อนที่ออก สกิลที่ 2 ปรับ",
+        "sections": [
+          {
+            "name": "คุณสมบัติ",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "คูลดาวน์",
+                "before": "4.5s",
+                "after": "3.5s"
+              },
+              {
+                "text": "นำการเพิ่มความเร็วในการเคลื่อนที่ที่ได้รับหลังจากโจมตีเป้าหมายออก"
+              }
+            ]
+          }
+        ],
+        "slug": "dori"
+      }
+    ],
+    "balance": {
+      "buff": 2,
+      "nerf": 2,
+      "adjust": 1
+    },
+    "date": "2026-11-29",
+    "source": "fandom",
+    "liquipedia": null
+  },
+  "2.2.30": {
+    "version": "2.2.30",
+    "title": "Patch Notes 2.2.30 (Advanced Server)",
+    "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.30_(Advanced_Server)",
+    "toc": [
+      {
+        "level": 2,
+        "title": "I. การปรับเปลี่ยนฮีโร่",
+        "anchor": "i-hero-adjustments"
+      },
+      {
+        "level": 2,
+        "title": "II. การปรับสนามรบ",
+        "anchor": "ii-battlefield-adjustment"
+      },
+      {
+        "level": 3,
+        "title": "A. การทดสอบเอฟเฟกต์สนามรบ",
+        "anchor": "a-battlefield-effect-test"
+      },
+      {
+        "level": 3,
+        "title": "B. การเพิ่มประสิทธิภาพการควบคุม",
+        "anchor": "b-control-optimizations"
+      },
+      {
+        "level": 2,
+        "title": "III. โหมดเกม/การปรับโหมด",
+        "anchor": "iii-game-modes-mode-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. โหมดปังปัง",
+        "anchor": "a-bang-bang-mode"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<dl><dd><i>หน้านี้ประกอบด้วยบันทึกการแก้ไขที่เผยแพร่บน Advance Server</i></dd></dl>\n\n<p><br>\n</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. การปรับเปลี่ยนฮีโร่",
+        "html": "",
+        "role": "adjustments"
+      },
+      {
+        "anchor": "ii-battlefield-adjustment",
+        "title": "II. การปรับสนามรบ",
+        "html": "<h3 id=\"a-battlefield-effect-test\"><span>A. การทดสอบเอฟเฟกต์สนามรบ</span></h3>\n<p><b>[โคมเรืองแสง]</b>\n</p>\n<dl><dd>เพิ่มบัฟใหม่สองอย่างสำหรับผู้ถือโคมไฟ:</dd></dl>\n<ul><li>1. เกิดใหม่อย่างรวดเร็ว: เวลาเกิดใหม่จะลดลงอย่างมากสำหรับการตายครั้งแรกในแต่ละรอบ</li>\n<li>2. เงินรางวัลเพิ่มเติม: การฆ่ามินเนี่ยน การฆ่าครีป และการสังหารหรือช่วยเหลือฮีโร่ของศัตรู จะให้ทองพิเศษจำนวนมาก</li></ul>\n<dl><dd>ถือโคมทองเพื่อความได้เปรียบในการต่อสู้!</dd></dl>\n<p><i>หมายเหตุ: โหมดนี้อยู่ระหว่างการทดสอบและจะพร้อมใช้งานเป็นครั้งคราวในช่วงระยะเวลาการทดสอบ โปรดดูข้อมูลในเกมเพื่อดูความพร้อมใช้งานจริง ขอบคุณสำหรับความเข้าใจของคุณ!</i>\n</p>\n<h3 id=\"b-control-optimizations\"><span>B. การเพิ่มประสิทธิภาพการควบคุม</span></h3>\n<ul><li>1. เปิดใช้งานตัวบ่งชี้การเล็งทิศทางสำหรับฮีโร่บางตัว แม้ว่าจะปิดการใช้งานการกำหนดเป้าหมายอัจฉริยะของการโจมตีพื้นฐานก็ตาม กดค้างและลาก Basic Attack เพื่อแสดง</li>\n<li>2. เพิ่มตัวเลือกการชดเชยกล้องคงที่เพื่อให้สนามรบอยู่ในทิศทางที่เลือก ซึ่งจะช่วยลดความจำเป็นในการลากหน้าจอซ้ำๆ</li>\n<li>3. แตะปุ่มกล้องขนาดเล็กเพื่อชดเชยกล้องในทิศทางการเคลื่อนไหวของฮีโร่ แตะอีกครั้งเพื่อล่าสุด</li>\n<li>4. กดปุ่มกล้องขนาดเล็กค้างไว้เพื่อเปิดวงล้อบังคับทิศทาง ลากเพื่อเลือกทิศทางออฟเซ็ตของกล้อง จากนั้นปล่อยเพื่อล็อคเข้า</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "iii-game-modes-mode-adjustments",
+        "title": "III. โหมดเกม/การปรับโหมด",
+        "html": "<h3 id=\"a-bang-bang-mode\"><span>A. โหมดปังปัง</span></h3>\n<dl><dd>ถึงผู้เล่น เพื่อมอบประสบการณ์ 5VS5 ที่หลากหลายและรวดเร็วยิ่งขึ้นให้กับคุณ เราวางแผนที่จะเปิดตัว [โหมด Bang Bang] ใหม่ในวันที่ 30/10/2563</dd></dl>\n<p><b>[คำแนะนำโหมดปังปัง]</b>\n</p>\n<dl><dd>ยินดีต้อนรับสู่โหมด Bang Bang! นี่คือโหมด 5VS5 ที่รวดเร็วโดยไม่มีข้อจำกัดในการเลือกบทบาท ทองและ EXP จากครีปและมินเนี่ยนจะมอบให้เต็มจำนวนแก่ผู้เล่นสูงสุด 2 คนภายในระยะ เมื่อถึงนาทีที่ 8 ทั้งสองทีมจะเรียกโกเลมออกมา และผู้เล่นทุกคนจะถูกจำกัดให้อยู่ในพื้นที่เล็กๆ ในมิดเลน เอาชนะโกเลมศัตรูเพื่อชนะการแข่งขันและทีมไฟต์สุดท้าย! โหมด Bang Bang จะมีรูปแบบการเล่นที่แตกต่างกันออกไปเมื่อเวลาผ่านไป รูปแบบปัจจุบันจะแสดงที่จุดเริ่มต้นของโหมด เราจะเริ่มต้นด้วย Bang Bang Overdrive, Bang Bang Skill Draft และ Bang Bang Physique รูปแบบเหล่านี้จะหมุนเวียนทุกๆ 3 วัน</dd></dl>\n<p><b>[คู่มือโอเวอร์ไดรฟ์ปังปัง]</b>\n</p>\n<dl><dd>ใน Bang Bang Overdrive ผู้เล่นทุกคนจะเริ่มต้นด้วยการลดคูลดาวน์และความเร็วในการโจมตีที่เพิ่มขึ้น โดยมีขีดจำกัดที่สูงกว่าสำหรับทั้งคู่ ระดับและอุปกรณ์สูงสุดก็เพิ่มขึ้นเช่นกัน หลังจากการสังหารครั้งแรก ผู้เล่นสุ่มหนึ่งคนจะได้รับ Overdrive Core เป็นเวลา 1 นาทีในแต่ละนาที! Overdrive Core จะเพิ่มการลดคูลดาวน์ ความเร็วการโจมตี และแคปตามลำดับเพิ่มเติม! หลังจากผ่านไป 6 นาที ผู้เล่นทุกคนจะได้รับ Overdrive Core เพื่อแอ็คชั่นที่ไม่หยุดยั้ง!</dd></dl>\n<p><b>[คู่มือร่างสกิลปังปัง]</b>\n</p>\n<dl><dd>ฮีโร่กำลังเรียนรู้จากกันและกันในสนามรบ! ในแบบร่างสกิล Bang Bang ฮีโร่จะได้รับ 1 สกิลจากฮีโร่ตัวอื่นในเวลา 1, 4 และ 7 นาที สกิลต่างๆ จะได้รับจากการสุ่มจับรางวัลและตัวเลือกของผู้เล่น รวมสกิลที่สนุกสนานและทรงพลังเพื่อสร้างฮีโร่ที่ไม่ซ้ำใครที่มีศักยภาพไร้ขีดจำกัด! ระดับสกิลของสกิลที่ได้รับเพิ่มขึ้นในแต่ละรอบ!</dd></dl>\n<p><b>[คู่มือกายภาพปังปัง]</b>\n</p>\n<dl><dd>ฝึกฝนร่างกายของคุณและแข็งแกร่งขึ้นเรื่อย ๆ ! ใน Bang Bang Physique ให้ทำภารกิจที่คุณเลือกเมื่อเริ่มแมตช์ให้สำเร็จเพื่อรับ Physique Potions ดื่มเพื่อเพิ่มสถิติไม่จำกัด!</dd></dl>\n―Mobile Legends: Bang Bang",
+        "role": null
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Atlas",
+        "type": "buff",
+        "intro": "ก่อนหน้านี้เราได้ลดความสามารถในการควบคุมฝูงชนของ Atlas ลง ครั้งนี้ เราได้เพิ่มความทนทานของเขาปานกลางเพื่อช่วยให้เขาดูดซับความเสียหายหลังจากปะทะ บัฟติดตัว:",
+        "sections": [
+          {
+            "name": "คุณสมบัติ",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "พลังป้องกันกายภาพและเวทมนตร์ที่ได้รับระหว่างลมหายใจเยือกแข็ง",
+                "before": "20 (+0.5% Extra HP)",
+                "after": "25 (+0.8% Extra HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "atlas"
+      },
+      {
+        "name": "Aldous",
+        "type": "buff",
+        "intro": "ลดคูลดาวน์ของสกิล 2 ลงเล็กน้อย บัฟสกิล 2:",
+        "sections": [
+          {
+            "name": "คุณสมบัติ",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "คูลดาวน์",
+                "before": "9.5s",
+                "after": "8s"
+              }
+            ]
+          }
+        ],
+        "slug": "aldous"
+      },
+      {
+        "name": "Dori",
+        "type": "nerf",
+        "intro": "เพิ่มคูลดาวน์ของสกิลการควบคุมเล็กน้อย เนิร์ฟสกิล 1:",
+        "sections": [
+          {
+            "name": "คุณสมบัติ",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "คูลดาวน์",
+                "before": "12-10s",
+                "after": "14-10s"
+              },
+              {
+                "label": "คูลดาวน์",
+                "before": "12-10s",
+                "after": "14-10s"
+              }
+            ]
+          }
+        ],
+        "slug": "dori"
+      },
+      {
+        "name": "Masha",
+        "type": "nerf",
+        "intro": "การปรับปรุงสกิลของ Masha ทำให้เรียกใช้บาดแผลได้ง่ายขึ้น และกรงเล็บของเธอก็ฟาดบ่อยขึ้น เพื่อชดเชย เราได้ลดความเสียหายของบาดแผลและอัตราฟื้นฟู HP ของเธอลงเล็กน้อย เนิร์ฟแบบพาสซีฟ:",
+        "sections": [
+          {
+            "name": "คุณสมบัติ",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "ความเสียหายแบบพาสซีฟ",
+                "before": "Extra Physical Damage equal to 3%",
+                "after": "2% of Max HP"
+              },
+              {
+                "label": "อัตราฟื้นฟู HP แบบพาสซีฟ",
+                "before": "4-10% Max HP",
+                "after": "3-6% Max HP"
+              },
+              {
+                "label": "ความเสียหาย",
+                "before": "120-240 (+ 80% Extra Physical Attack)",
+                "after": "60-240 (+40% Extra Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "masha"
+      }
+    ],
+    "balance": {
+      "buff": 2,
+      "nerf": 2,
+      "adjust": 0
+    },
+    "date": "2026-11-29",
+    "source": "fandom",
+    "liquipedia": null
+  },
   "2.2.23": {
     "version": "2.2.23",
     "title": "Patch Notes 2.2.23",

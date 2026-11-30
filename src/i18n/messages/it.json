@@ -308,8 +308,8 @@
       "label": "Tema",
       "auto": "Auto",
       "light": "Chiaro",
-      "dark": "Scuro",
-      "cycle": "Tema: {current}. Passa a {next}"
+      "dark": "Buio",
+      "cycle": "Tema: {current}. Passa al tema {next}"
     }
   },
   "language": {
@@ -382,11 +382,11 @@
       "strengths": "Punti di forza",
       "weaknesses": "Punti deboli",
       "overviewTitle": "L'essenziale",
-      "overviewNote": "Nessuno ha ancora scritto un'analisi di {name}: questo riepilogo viene dalle misurazioni delle partite classificate.",
+      "overviewNote": "Nessuno ha ancora scritto un'analisi di {name}: questo riepilogo è tratto dalle misurazioni delle parti classificate.",
       "analysisTranslated": "Analisi scritta in francese e tradotta automaticamente.",
       "contribute": "Contribuisci a questa analisi →",
       "overview": {
-        "matchups": "{name} soffre soprattutto contro {weak} e se la cava meglio contro {strong}.",
+        "matchups": "{name} soffre di più contro {weak} e fa meglio contro {strong}.",
         "matchupsWeak": "{name} soffre soprattutto contro {weak}.",
         "teammates": "Migliori compagni di squadra: {teammates}."
       },
@@ -584,7 +584,7 @@
       "all": "Tutte le notizie"
     },
     "tierList": {
-      "title": "Tier list di MLBB",
+      "title": "Elenco livelli MLBB",
       "lead": "Questa classifica non è un'opinione: viene calcolata in base ai tassi di vincita e ban riportati dal gioco, e viene ricalcolata ad ogni sincronizzazione.",
       "metaDescription": "Tier list di Mobile Legends: Bang Bang calcolata dalle percentuali di vittoria e di ban fornite dal gioco. Ricalcolata a ogni sincronizzazione, senza opinioni.",
       "ogDescription": "Classifica calcolata dalle percentuali di vittoria e di ban del gioco.",
@@ -633,7 +633,7 @@
       },
       "titleLane": "Tier list {lane}: i migliori eroi",
       "titleRole": "Tier list {role}: i migliori {plural}",
-      "headingPatch": "{title} — patch {v}",
+      "headingPatch": "{title} — toppa {v}",
       "leadLane": "I {n} eroi che si giocano in {lane}, classificati con la stessa regola della tier list generale: tassi di vittoria e di ban, tutti i ranghi insieme.",
       "leadRole": "I {n} {plural} del gioco, ruolo principale o secondario, classificati con la stessa regola della tier list generale: tassi di vittoria e di ban, tutti i ranghi insieme.",
       "filterNote": "Classifica su tutti i ranghi. Le liste per rango riuniscono invece tutte le lane e tutti i ruoli.",
@@ -684,7 +684,7 @@
     },
     "patchNotes": {
       "title": "Patch notes",
-      "heading": "Patch notes di MLBB",
+      "heading": "Patch per le note MLBB",
       "lead": "Il contenuto degli aggiornamenti recenti è riportato qui, sezione per sezione. Le patch più vecchie restano elencate, con un link alla loro pagina originale.",
       "metaDescription": "Le patch {n} di Mobile Legends: Bang Bang, con i dettagli degli aggiornamenti recenti, possono essere visualizzate sul sito.",
       "ogDescription": "Le {n} patch del gioco, con i dettagli delle più recenti.",
@@ -1192,11 +1192,11 @@
     },
     "seo": {
       "hero": {
-        "title": "{name} MLBB: build, emblema, counter (tier {tier}, patch {v})",
-        "titleNoTier": "{name} MLBB: build, emblema, counter (patch {v})",
+        "title": "{name} MLBB: build, emblema, contatori (livello {tier}, patch {v})",
+        "titleNoTier": "{name} MLBB: build, emblema, contatori (patch {v})",
         "titleShort": "{name}: build, emblema, counter (patch {v})",
-        "counters": "Migliori counter contro {name} in {rank}: {counters}.",
-        "countersAll": "Migliori counter contro {name}, in tutti i rank: {counters}.",
+        "counters": "Migliori contatori da {name} a {rank}: {counters}.",
+        "countersAll": "Migliori counter di {name}, tutti i gradi combinati: {counters}.",
         "build": "Build più giocata: {items}.",
         "buildEmblem": "Build più giocata: {items}, emblema {emblem}.",
         "rate": "Tasso di vittoria {winRate}, tier {tier}."
@@ -1281,7 +1281,7 @@
       },
       "quiz": {
         "title": "Quiz MLBB: indovina l'eroe del giorno",
-        "description": "Quiz quotidiano di Mobile Legends: indovina l'eroe da un'abilità, una skin o la sua storia, trova l'oggetto e scegli il win rate più alto. Gratis."
+        "description": "Quiz quotidiano sulle Mobile Legends: indovina l'eroe in base a un incantesimo, una skin o una storia, trova l'oggetto e la migliore percentuale di vincita. Gratuito."
       },
       "tierMaker": {
         "title": "Creatore di tier list MLBB: crea e condividi la tua",
@@ -2489,9 +2489,9 @@
         "allMonths": "Tutti i mesi",
         "yearLink": "Tutte le skin uscite nel {year}",
         "next": {
-          "title": "Continua a esplorare",
-          "heroes": "Gli eroi in primo piano questo mese",
-          "heroLink": "Build di {name}",
+          "title": "Per saperne di più",
+          "heroes": "Gli eroi presenti questo mese",
+          "heroLink": "Costruisci {name}",
           "related": "Pagine correlate"
         }
       },
@@ -2907,12 +2907,12 @@
         "readVersion": "Tutte le note della versione {v}"
       },
       "archived": {
-        "title": "Archivio delle note dell'Advance Server",
-        "lead": "L'Advance Server è il server di prova di Mobile Legends. La wiki della community ha smesso di documentarlo dopo la versione {v}: queste pagine conservano, come archivio, le note pubblicate fino ad allora. Per ciò che è in gioco oggi, consulta le note della patch attuale.",
+        "title": "Archivi delle note di Advance Server",
+        "lead": "L'Advance Server è il server di prova per Mobile Legends. La wiki della comunità non lo documenta più dalla versione {v}: queste pagine conservano, in archivio, le note pubblicate fino ad allora. Per cosa c'è nel gioco oggi, consulta le note sulla patch corrente.",
         "latest": "Ultima versione archiviata",
-        "current": "Note della patch attuale ({v})",
-        "seoTitle": "Archivio Advance Server MLBB: note di prova fino a {v}",
-        "seoDescription": "Archivio delle note dell'Advance Server, il server di prova di Mobile Legends, fino alla versione {version}. La wiki non documenta più questo server."
+        "current": "Note sulla patch attuale ({v})",
+        "seoTitle": "Archivi MLBB di Advance Server: punteggi dei test fino a {v}",
+        "seoDescription": "Archivi di note da Advance Server, il server di prova di Mobile Legends, fino alla versione {version}. Il wiki non documenta più questo server."
       }
     },
     "esports": {
@@ -5533,8 +5533,8 @@
     },
     "meta": {
       "title": "Il meta della patch {version}",
-      "top5": "Top 5 della patch",
-      "topLabel": "N. {rank}, tier {tier}: {win} di vittorie, {ban} di ban",
+      "top5": "I primi 5 della patch",
+      "topLabel": "N.{rank}, livello {tier}: {win} vittorie, {ban} divieti",
       "win": "Miglior tasso di vittoria",
       "moverRate": {
         "winRate": "Vittoria",
@@ -5548,21 +5548,21 @@
       "newHero": "Nuovo eroe: {name}",
       "metaReport": "Report meta della patch",
       "word": "Patch",
-      "headline": "{n} eroi modificati il {date}",
-      "mover": "Variazione più grande dalla patch: {hero}"
+      "headline": "{n} eroi ritoccati su {date}",
+      "mover": "La differenza più grande dalla patch: {hero}"
     },
     "live": {
       "allEvents": "Tutti gli eventi",
       "collector": "Skin Collector",
       "skinAlt": "{skin}, skin di {hero}",
-      "skinOfHero": "Skin di {hero}",
-      "seeSkin": "Vedi la skin"
+      "skinOfHero": "Aspetto di {hero}",
+      "seeSkin": "Guarda l'aspetto"
     },
     "daily": {
       "title": "I giochi del giorno",
       "lead": "Una nuova partita ogni giorno, la stessa per tutti i giocatori.",
       "playDle": "Gioca a MLBBdle",
-      "playQuiz": "Inizia il quiz del giorno"
+      "playQuiz": "Inizia il quiz di oggi"
     },
     "readNotes": "Leggi le note",
     "trends": {
@@ -5573,8 +5573,8 @@
       "noRise": "Nessun eroe è in netta crescita questa settimana.",
       "noFall": "Nessun eroe è in netto calo questa settimana."
     },
-    "fact": "Patch {version} · {n} eroi misurati il {date}",
-    "artCaption": "Illustrazione: {skin}",
+    "fact": "Patch {version} · {n} eroi misurati su {date}",
+    "artCaption": "Immagine: {skin}",
     "jump": {
       "title": "Esplora MLBBDex"
     }
@@ -5932,7 +5932,7 @@
           "ul": [
             "Livelli dell'elenco dei livelli: punteggio = tasso di vincita + {weightBan} × tasso di ban. S+ da {tierSPlus} punti, S da {tierS}, A da {tierA}, B da {tierB}, C sotto. Il tasso di selezione non entra nel punteggio.",
             "Lo stesso calcolo viene ripetuto per ogni fetta di rango (Epico, Leggenda, Mitico, Onore Mitico, Gloria Mitica), per ogni corsia e per ogni ruolo.",
-            "Affidabilità: un tasso di vittoria misurato su poche partite viene riportato verso il 50% in proporzione al suo campione (lo scarto dal 50% conserva la quota scelta / (scelta + {reliability})). Un eroe scelto in meno del {reliability}% delle partite, o a cui questa correzione toglie più di {gapFragile} punti, resta in classifica con i propri numeri, ma è contrassegnato da un asterisco e messo dopo gli eroi misurati in modo affidabile del suo livello. All'interno di un livello l'ordine segue il punteggio corretto, e il n. 1 e il podio vanno solo a eroi misurati in modo affidabile.",
+            "Affidabilità: un tasso di vittoria misurato su poche partite si riduce a circa il 50% in proporzione al suo campione (la differenza al 50% mantiene la parte di selezione / (selezione + {reliability})). Un eroe scelto in meno del {reliability}% delle partite, o al quale questa correzione rimuove più di {gapFragile} punti, rimane classificato con i propri numeri, ma è contrassegnato con un asterisco e posizionato dopo gli eroi misurati in modo affidabile del suo livello. In un livello l'ordine segue il punteggio corretto e il numero 1 e il podio vanno solo agli eroi misurati in modo affidabile.",
             "Tendenze: l'evoluzione del tasso di vittoria su sette giorni viene visualizzata solo a partire da {notable} punti di differenza; sotto, si fonde con l'arrotondamento.",
             "Effetto di una patch: per ogni eroe modificato, il tasso di vittoria medio dei {daysImpact} giorni successivi alla patch, rispetto a quello dei {daysImpact} giorni precedenti, escluso il giorno stesso. Occorrono almeno {minImpact} giorni misurati su ciascun lato; una differenza inferiore a {thresholdImpact} punti viene visualizzata in grigio, in quanto non significativa.",
             "Cronologia: l'API viene utilizzata solo negli ultimi trenta giorni. Il sito conserva ogni lettura dal {historyStart}, giorno per giorno negli ultimi {dailyDays} giorni, quindi in media a settimana. Le vecchie settimane non vengono utilizzate per misurare l'effetto di un cerotto.",
@@ -6126,7 +6126,7 @@
       "unknown": "Nessun account corrisponde a questo ID e server.",
       "unavailable": "Il servizio è momentaneamente non disponibile.",
       "wrongCode": "Codice errato o scaduto.",
-      "tooMany": "Troppi tentativi. Aspetta qualche minuto, poi riprova.",
+      "tooMany": "Troppi tentativi. Attendi qualche minuto, quindi riprova.",
       "tooManyAttempts": "Troppi codici errati. Richiedi un nuovo codice per riprovare."
     },
     "steps": "Passaggi di connessione",
@@ -6975,12 +6975,12 @@
     "tool": "Strumento gratuito",
     "game": "Gioco del giorno",
     "toolsKicker": "Strumenti gratuiti",
-    "heroesCount": "eroi",
+    "heroesCount": "eroe",
     "regions": "regioni",
     "sources": "fonti",
     "modesCount": "{n} modalità di gioco",
-    "ranksCount": "{n} gradi",
-    "duelEdge": "punti di win rate per {hero} nello scontro"
+    "ranksCount": "{n} ranghi",
+    "duelEdge": "punti winrate per {hero} nel duello"
   },
   "visualStatus": {
     "provisional": "Provvisorio",
@@ -7018,8 +7018,8 @@
     "history": {
       "link": "Storia di {hero}"
     },
-    "manifesto": "{days} giorni di tassi conservati, {heroes} eroi misurati ogni giorno, {languages} lingue, gratis e senza pubblicità.",
-    "manifestoShort": "{heroes} eroi misurati ogni giorno, {languages} lingue, gratis e senza pubblicità."
+    "manifesto": "{days} giorni di tariffe mantenute, {heroes} eroi misurati ogni giorno, {languages} lingue, gratuite e senza pubblicità.",
+    "manifestoShort": "{heroes} eroi misurati ogni giorno, {languages} lingue, gratuiti e senza pubblicità."
   },
   "shareImage": {
     "button": "Condividi nell'immagine",
@@ -7215,13 +7215,13 @@
     }
   },
   "support": {
-    "footer": "Sostieni MLBBDex",
-    "menuDesc": "Una donazione per tenere il sito gratuito",
+    "footer": "Supporta MLBBDex",
+    "menuDesc": "Una donazione per mantenere il sito gratuito",
     "title": "Sostieni il progetto",
-    "body": "MLBBDex è fatto da una sola persona, nel tempo libero. Una donazione aiuta a pagare il server, il dominio e le ore spese a tenere aggiornati i dati.",
-    "free": "Il sito resta gratuito e senza pubblicità, che tu doni o no.",
-    "cardTitle": "Dex va avanti grazie a voi ☕",
+    "body": "MLBBDex è realizzato da una sola persona, nel tempo libero. Una donazione aiuta a pagare il server, il nome di dominio e le ore spese per mantenere aggiornati i dati.",
+    "free": "Il sito rimane gratuito e senza pubblicità, che tu faccia una donazione o meno.",
+    "cardTitle": "Dex sta scappando grazie a te ☕",
     "cardBody": "MLBBDex è gratuito e senza pubblicità. Una piccola donazione aiuta a pagare il server e il dominio.",
-    "later": "Più tardi"
+    "later": "Dopo"
   }
 }

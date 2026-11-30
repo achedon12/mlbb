@@ -1,4 +1,388 @@
 {
+  "2.2.32": {
+    "version": "2.2.32",
+    "title": "Patch Notes 2.2.32 (Advanced Server)",
+    "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.32_(Advanced_Server)",
+    "toc": [
+      {
+        "level": 2,
+        "title": "I. Mga Pagsasaayos ng Hero",
+        "anchor": "i-hero-adjustments"
+      },
+      {
+        "level": 2,
+        "title": "II. Mga Pagsasaayos sa larangan ng digmaan",
+        "anchor": "ii-battlefield-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Gatotkaca Mga Pagpapahusay sa Gameplay",
+        "anchor": "a-gatotkaca-gameplay-improvements"
+      },
+      {
+        "level": 2,
+        "title": "III. Mga Pagsasaayos ng System",
+        "anchor": "iii-system-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Pangunahing Interface - Itinatampok na Hero Update",
+        "anchor": "a-main-interface-featured-hero-update"
+      },
+      {
+        "level": 3,
+        "title": "B. Pangunahing Interface Clarity Optimizations",
+        "anchor": "b-main-interface-clarity-optimizations"
+      },
+      {
+        "level": 3,
+        "title": "C. Mga Wallpaper ng Hero",
+        "anchor": "c-hero-wallpapers"
+      },
+      {
+        "level": 3,
+        "title": "D. Mga Paborito sa Battle Emote",
+        "anchor": "d-battle-emote-favorites"
+      },
+      {
+        "level": 2,
+        "title": "IV. Mga Mode ng Laro/Pagsasaayos ng Mode",
+        "anchor": "iv-game-modes-mode-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Bang Bang Mode",
+        "anchor": "a-bang-bang-mode"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<dl><dd><i>Ang page na ito ay naglalaman ng mga patch notes na inilabas sa Advanced Server.</i></dd></dl>\n\n<p><br>\nIsang update para sa <i><a href=\"https://mobilelegends.fandom.com/wiki/Mobile_Legends:_Bang_Bang\" title=\"Mobile Legends: Bang Bang\" rel=\"noreferrer nofollow\" target=\"_blank\">Mobile Legends: Bang Bang</a></i> ay inilabas sa Advanced Server para sa buwan ng Nobyembre, taong 2026. Kabilang dito ang mga pagsasaayos para sa ilang mga hero, mga pagpapahusay ng gameplay para sa <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Gatotkaca\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Gatotkaca\" title=\"Gatotkaca\" rel=\"noreferrer nofollow\" target=\"_blank\">Gatotkaca</a></span></span>, mga pag-optimize ng system, at mga pagbabago sa Bang Bang Mode.\n</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. Mga Pagsasaayos ng Hero",
+        "html": "",
+        "role": "adjustments"
+      },
+      {
+        "anchor": "ii-battlefield-adjustments",
+        "title": "II. Mga Pagsasaayos sa larangan ng digmaan",
+        "html": "<h3 id=\"a-gatotkaca-gameplay-improvements\"><span>A. Gatotkaca Mga Pagpapahusay sa Gameplay</span></h3>\n<dl><dd>Napansin namin na ang pagpapanatiling nakikita ang landing area ay mas mahalaga kaysa sa pagsubaybay <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Gatotkaca\"></span></span></span> Ang posisyon ni <span><a href=\"https://mobilelegends.fandom.com/wiki/Gatotkaca\" title=\"Gatotkaca\" rel=\"noreferrer nofollow\" target=\"_blank\">Gatotkaca</a></span></span> sa panahon ng kanyang Ultimate. Kapag sinimulan na niyang i-cast ang kanyang Ultimate, nananatili na ngayon ang camera sa landing area sa halip na bumalik sa kanya. Pinapanatili nitong nakikita ang buong landing area sa buong cast.</dd></dl>",
+        "role": null
+      },
+      {
+        "anchor": "iii-system-adjustments",
+        "title": "III. Mga Pagsasaayos ng System",
+        "html": "<h3 id=\"a-main-interface-featured-hero-update\"><span>A. Pangunahing Interface - Itinatampok na Hero Update</span></h3>\n<ul><li>Na-update ang pangunahing screen upang itampok ang bagong hero <span data-param><span data-width=\"20\"><span typeof=\"mw:Error mw:File\"><a href=\"https://mobilelegends.fandom.com/wiki/Special:Upload?wpDestFile=Hero1341-icon.png\" title=\"File:Hero1341-icon.png\" rel=\"noreferrer nofollow\" target=\"_blank\"><span data-width=\"20\">Dori</span></a></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Dori\" title=\"Dori\" rel=\"noreferrer nofollow\" target=\"_blank\">Dori</a></span></span> gamit ang bagong feature ng video display.</li></ul>\n<h3 id=\"b-main-interface-clarity-optimizations\"><span>B. Pangunahing Interface Clarity Optimizations</span></h3>\n<ul><li>Upang panatilihing malinis at malinaw ang pangunahing interface, itatago ang shortcut ng [Manage Resources] kapag na-download na ang lahat ng karagdagang mapagkukunan. Maa-access pa rin ang page sa pamamagitan ng Mga Setting &gt; Pamahalaan ang Mga Mapagkukunan.</li></ul>\n<h3 id=\"c-hero-wallpapers\"><span>C. Hero Wallpaper</span></h3>\n<ul><li>Pumunta sa background ng display ng sinumang hero. I-tap ang [Wallpaper] sa ibabang kaliwang sulok para mag-browse ng high-resolution na hero at skin artwork. I-save ito sa iyong device sa isang tap at itakda ang iyong paboritong hero bilang wallpaper ng iyong telepono.</li></ul>\n<h3 id=\"d-battle-emote-favorites\"><span>D. Mga Paborito sa Battle Emote</span></h3>\n<ul><li>Nagdagdag ng Mga Paborito sa Battle Emote. Maaari mo na ngayong paborito ang Battle Emote para i-pin ang mga ito sa tuktok ng listahan sa Preparation &gt; Battle Emotes o anumang Battle Emote picker.</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "iv-game-modes-mode-adjustments",
+        "title": "IV. Mga Mode ng Laro/Pagsasaayos ng Mode",
+        "html": "<h3 id=\"a-bang-bang-mode\"><span>A. Bang Bang Mode</span></h3>\n<p><b>[Bang Bang: Mga Pagsasaayos ng Skill Draft]</b>\n</p>\n<ul><li>1. Inalis ang paghihigpit sa <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Yu Zhong\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Yu_Zhong\" title=\"Yu Zhong\" rel=\"noreferrer nofollow\" target=\"_blank\">Yu Zhong</a></span></span>Ang Ultimate habang <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Sora\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Sora\" title=\"Sora\" rel=\"noreferrer nofollow\" target=\"_blank\">Sora</a></span></span>Aktibo ang Ultimate ni.</li>\n<li>2. Hindi pinagana ang Ultimates ng <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Aldous\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Aldous\" title=\"Aldous\" rel=\"noreferrer nofollow\" target=\"_blank\">Aldous</a></span></span>, <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Classic Zilong\"></span></span></span> <span><span title=\"Classic Zilong (page does not exist)\" data-uncrawlable-url=\"L3dpa2kvQ2xhc3NpY19aaWxvbmc/YWN0aW9uPWVkaXQmcmVkbGluaz0x\">Classic Zilong</span></span></span>, <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Lylia\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Lylia\" title=\"Lylia\" rel=\"noreferrer nofollow\" target=\"_blank\">Lylia</a></span></span>, at <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Argus\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Argus\" title=\"Argus\" rel=\"noreferrer nofollow\" target=\"_blank\">Argus</a></span></span> habang <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Zhask\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Zhask\" title=\"Zhask\" rel=\"noreferrer nofollow\" target=\"_blank\">Zhask</a></span></span> o <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Angela\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Angela\" title=\"Angela\" rel=\"noreferrer nofollow\" target=\"_blank\">Angela</a></span></span> ay naka-attach sa pamamagitan ng kanilang Ultimate. Pinipigilan nito ang mga hindi sinasadyang pag-tap sa pag-aaksaya ng kanilang mga Ultimate. Inilipat <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Hirara\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Hirara\" title=\"Hirara\" rel=\"noreferrer nofollow\" target=\"_blank\">Hirara</a></span></span>piniling pindutan ng skill upang hindi na ito magkakapatong sa mga pindutan ng sariling skill ng manlalaro.</li>\n<li>3. May kapansanan din <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Layla\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Layla\" title=\"Layla\" rel=\"noreferrer nofollow\" target=\"_blank\">Layla</a></span></span>ni at <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Aurora\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Aurora\" title=\"Aurora\" rel=\"noreferrer nofollow\" target=\"_blank\">Aurora</a></span></span>'s Ultimates habang <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Yu Zhong\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Yu_Zhong\" title=\"Yu Zhong\" rel=\"noreferrer nofollow\" target=\"_blank\">Yu Zhong</a></span></span>Aktibo ang Ultimate ni.</li>\n<li>4. May kapansanan din <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Xavier\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Xavier\" title=\"Xavier\" rel=\"noreferrer nofollow\" target=\"_blank\">Xavier</a></span></span>Ang Ultimate habang <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Balmond\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Balmond\" title=\"Balmond\" rel=\"noreferrer nofollow\" target=\"_blank\">Balmond</a></span></span>Aktibo ang Skill 2 ni.</li></ul>\n<p><b>[Iba pang Pagsasaayos]</b>\n</p>\n<ul><li>1. General Mode Attribute Adjustment: Lubos na nabawasan ang cooldown ni Regen.</li>\n<li>2. Mga Pangkalahatang Katangian para sa Mga Mahilig sa Draft ng Skill: Lubos na tumaas ang base na Movement speed.</li>\n<li>3. Maaari mo na ngayong kumpletuhin ang 5VS5 na mga gawain sa kaganapan sa Bang Bang Mode.</li></ul>\n―Mobile Legends: Bang Bang",
+        "role": null
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Ixia",
+        "type": "buff",
+        "intro": "",
+        "sections": [],
+        "slug": "ixia"
+      },
+      {
+        "name": "Ixia",
+        "type": "buff",
+        "intro": "Hindi makagalaw si Ixia sa panahon ng kanyang Ultimate, na naglilimita sa halaga ng boost ng Movement Speed ​​ng Skill 1. Dahil dito, hindi gaanong nahilig ang mga manlalaro na bumili ng Boots para sa kanya. Kaya naman ginawa naming mas mahalaga sa kanya ang Movement Speed. Skill 3 buff",
+        "sections": [
+          {
+            "name": "Mga Katangian",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "text": "Bagong Epekto: Habang nasa Full Barrage state, kino-convert ng Ixia ang bawat 2 puntos ng dagdag na Movement speed sa 1% na Attack speed. Maaari siyang makakuha ng hanggang 100% na Attack speed sa ganitong paraan."
+              },
+              {
+                "text": "Inalis na Epekto: Kino-convert ang bawat 1% Crit Chance sa 3 Pisikal na Pag-atake."
+              },
+              {
+                "text": "Inalis na Epekto: Kino-convert ang bawat 1% Crit Damage sa 2 Pisikal na Pag-atake."
+              },
+              {
+                "label": "Damage ng Dash",
+                "before": "300 (+110% Total Physical Attack)",
+                "after": "300 (+ 25 x Hero Level) (+ 80% Total Physical Attack) (only the Physical Attack Bonus portion can Crit)."
+              },
+              {
+                "text": "Bagong Epekto: Nagbibigay ng 125% dash damage sa creeps."
+              },
+              {
+                "text": "Bagong Epekto: Nagdudulot ng 150% dagdag na damage sa mga minions."
+              }
+            ]
+          }
+        ],
+        "slug": "ixia"
+      },
+      {
+        "name": "Popol and Kupa",
+        "type": "nerf",
+        "intro": "Bahagyang nabawasan ang lakas ni Popol and Kupa bilang Jungler. Passive nerf",
+        "sections": [
+          {
+            "name": "Mga Katangian",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Ang Karagdagang Damage ni Kupa sa Mga Kilabot",
+                "before": "77 + 3 x Hero Level",
+                "after": "70"
+              },
+              {
+                "label": "Nakuha ang Attack speed sa bawat Mark Stack",
+                "before": "6%-10%",
+                "after": "6%"
+              },
+              {
+                "label": "Dagdag Movement speed",
+                "before": "250-400",
+                "after": "250-355"
+              }
+            ]
+          }
+        ],
+        "slug": "popol-and-kupa"
+      },
+      {
+        "name": "Atlas",
+        "type": "nerf",
+        "intro": "Bahagyang ibinalik ang nakaraang pagtaas sa tibay ng Atlas. Passive nerf",
+        "sections": [
+          {
+            "name": "Mga Katangian",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Nakuha ang Physical at Magic Defense Habang Malamig na Hininga",
+                "before": "25 (+0.8% Extra HP)",
+                "after": "20 (+0.7% Extra HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "atlas"
+      },
+      {
+        "name": "Dori",
+        "type": "adjust",
+        "intro": "Ibinalik ang cooldown ng Skill 2 at inalis ang Movement Speed ​​boost nito. Skill 2 adjust",
+        "sections": [
+          {
+            "name": "Mga Katangian",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Cooldown",
+                "before": "4.5s",
+                "after": "3.5s"
+              },
+              {
+                "text": "Inalis ang Movement Speed ​​boost na nakuha pagkatapos matamaan ang isang target."
+              }
+            ]
+          }
+        ],
+        "slug": "dori"
+      }
+    ],
+    "balance": {
+      "buff": 2,
+      "nerf": 2,
+      "adjust": 1
+    },
+    "date": "2026-11-29",
+    "source": "fandom",
+    "liquipedia": null
+  },
+  "2.2.30": {
+    "version": "2.2.30",
+    "title": "Patch Notes 2.2.30 (Advanced Server)",
+    "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.30_(Advanced_Server)",
+    "toc": [
+      {
+        "level": 2,
+        "title": "I. Mga Pagsasaayos ng Hero",
+        "anchor": "i-hero-adjustments"
+      },
+      {
+        "level": 2,
+        "title": "II. Pagsasaayos ng Battlefield",
+        "anchor": "ii-battlefield-adjustment"
+      },
+      {
+        "level": 3,
+        "title": "A. Pagsubok sa Epekto ng Battlefield",
+        "anchor": "a-battlefield-effect-test"
+      },
+      {
+        "level": 3,
+        "title": "B. Kontrolin ang Mga Pag-optimize",
+        "anchor": "b-control-optimizations"
+      },
+      {
+        "level": 2,
+        "title": "III. Mga Mode ng Laro/Pagsasaayos ng Mode",
+        "anchor": "iii-game-modes-mode-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "A. Bang Bang Mode",
+        "anchor": "a-bang-bang-mode"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<dl><dd><i>Ang page na ito ay naglalaman ng mga patch notes na inilabas sa Advanced Server.</i></dd></dl>\n\n<p><br>\n</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. Mga Pagsasaayos ng Hero",
+        "html": "",
+        "role": "adjustments"
+      },
+      {
+        "anchor": "ii-battlefield-adjustment",
+        "title": "II. Pagsasaayos ng Battlefield",
+        "html": "<h3 id=\"a-battlefield-effect-test\"><span>A. Battlefield Effect Test</span></h3>\n<p><b>[Makinang na Lantern]</b>\n</p>\n<dl><dd>Nagdagdag ng dalawang bagong buff para sa Lantern Bearer:</dd></dl>\n<ul><li>1. Mabilis na Respawn: Ang oras ng Respawn ay lubhang nababawasan para sa unang kamatayan sa bawat round.</li>\n<li>2. Extra Bounty: Minion kills, creep kills, at enemy hero kills or assists magbigay ng malaking extra Gold.</li></ul>\n<dl><dd>Gamitin ang Golden Lantern para sa mas malaking kalamangan sa labanan!</dd></dl>\n<p><i>Tandaan: Ang mode na ito ay kasalukuyang sinusubok at magiging available paminsan-minsan sa panahon ng pagsubok. Mangyaring sumangguni sa in-game na impormasyon para sa aktwal na kakayahang magamit nito. Salamat sa iyong pag-unawa!</i>\n</p>\n<h3 id=\"b-control-optimizations\"><span>B. Control Optimizations</span></h3>\n<ul><li>1. Nag-enable ng directional aiming indicator para sa ilang hero, kahit na naka-disable ang Basic Attack Smart Targeting. I-hold at i-drag ang Basic Attack para ipakita ito.</li>\n<li>2. Nagdagdag ng opsyon na nakapirming offset ng camera upang panatilihing nakikita ang larangan ng digmaan sa isang piniling direksyon. Dapat nitong bawasan ang pangangailangan na paulit-ulit na i-drag ang screen.</li>\n<li>3. I-tap ang maliit na button ng camera upang i-offset ang camera sa direksyon ng paggalaw ng hero. I-tap muli upang mas kamakailan.</li>\n<li>4. Pindutin ang pindutan ng maliit na camera upang buksan ang direksyon ng gulong. I-drag upang piliin ang direksyon ng offset ng camera, pagkatapos ay bitawan upang i-lock ito.</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "iii-game-modes-mode-adjustments",
+        "title": "III. Mga Mode ng Laro/Pagsasaayos ng Mode",
+        "html": "<h3 id=\"a-bang-bang-mode\"><span>A. Bang Bang Mode</span></h3>\n<dl><dd>Minamahal na Manlalaro, para bigyan ka ng mas magkakaibang at mabilis na karanasan sa 5VS5, plano naming ilunsad ang bagong [Bang Bang Mode] sa 10/30.</dd></dl>\n<p><b>[Bang Bang Mode Guide]</b>\n</p>\n<dl><dd>Maligayang pagdating sa Bang Bang Mode! Ito ay isang mabilis na 5VS5 mode na walang mga paghihigpit sa pagpili ng tungkulin. Ang ginto at EXP mula sa mga creep at minions ay ibinibigay nang buo sa hanggang 2 manlalaro na nasa loob ng saklaw. Sa 8 minutong marka, ang parehong mga koponan ay nagpatawag ng isang Golem, at lahat ng mga manlalaro ay nakakulong sa isang maliit na lugar sa Mid Lane. Talunin ang kalaban na si Golem para manalo sa laban-at ang huling teamfight! Magtatampok ang Bang Bang Mode ng iba't ibang variant ng gameplay sa paglipas ng panahon. Ang kasalukuyang variant ay ipapakita sa entry point ng mode. Magsisimula tayo sa Bang Bang Overdrive, Bang Bang Skill Draft, at Bang Bang Physique. Ang mga variant na ito ay iikot bawat 3 araw.</dd></dl>\n<p><b>[Bang Bang Overdrive Guide]</b>\n</p>\n<dl><dd>Sa Bang Bang Overdrive, lahat ng manlalaro ay nagsisimula sa pinataas na Cooldown Reduction at Attack Speed, na may mas mataas na cap para sa dalawa. Ang mga takip ng antas at kagamitan ay tumaas din. Pagkatapos ng unang pagpatay, isang random na manlalaro ang nakakakuha ng Overdrive Core sa loob ng 1 minuto bawat minuto! Ang Overdrive Core ay lalong nagpapataas ng kanilang Cooldown Reduction, Attack Speed, at kani-kanilang caps! Pagkatapos ng 6 na minuto, lahat ng manlalaro ay makakakuha ng Overdrive Core para sa walang tigil na pagkilos!</dd></dl>\n<p><b>[Bang Bang Skill Draft Guide]</b>\n</p>\n<dl><dd>Ang mga hero ay natututo sa isa't isa sa buong larangan ng digmaan! Sa Bang Bang Skill Draft, ang mga hero ay nakakakuha ng 1 skill mula sa isa pang hero sa 1, 4, at 7 minuto. Ang mga skill ay nakukuha sa pamamagitan ng isang halo ng mga random na draw at pagpili ng manlalaro. Pagsamahin ang masaya at makapangyarihang mga skill upang lumikha ng isang one-of-a-kind na hero na may walang limitasyong potensyal! Ang antas ng skill ng mga kasanayang nakuha ay tumataas sa bawat pag-ikot!</dd></dl>\n<p><b>[Bang Bang Physique Guide]</b>\n</p>\n<dl><dd>Lambingin ang iyong katawan at lalong lumakas! Sa Bang Bang Physique, patuloy na kumpletuhin ang napili mong gawain sa simula ng laban para makakuha ng Physique Potions. Inumin ang mga ito para sa walang limitasyong paglago ng istatistika!</dd></dl>\n―Mobile Legends: Bang Bang",
+        "role": null
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Atlas",
+        "type": "buff",
+        "intro": "Dati naming binawasan ang mga kakayahan ng crowd control ng Atlas. Sa pagkakataong ito, katamtaman naming pinataas ang kanyang tibay upang matulungan siyang makatanggap ng damage pagkatapos makipag-ugnayan. Passive buff:",
+        "sections": [
+          {
+            "name": "Mga Katangian",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Nakuha ang Physical at Magic Defense sa panahon ng Frigid Breath",
+                "before": "20 (+0.5% Extra HP)",
+                "after": "25 (+0.8% Extra HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "atlas"
+      },
+      {
+        "name": "Aldous",
+        "type": "buff",
+        "intro": "Bahagyang nabawasan ang cooldown ng Skill 2. Skill 2 buff:",
+        "sections": [
+          {
+            "name": "Mga Katangian",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Cooldown",
+                "before": "9.5s",
+                "after": "8s"
+              }
+            ]
+          }
+        ],
+        "slug": "aldous"
+      },
+      {
+        "name": "Dori",
+        "type": "nerf",
+        "intro": "Bahagyang nadagdagan ang mga cooldown ng mga skill sa pagkontrol. Skill 1 nerf:",
+        "sections": [
+          {
+            "name": "Mga Katangian",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Cooldown",
+                "before": "12-10s",
+                "after": "14-10s"
+              },
+              {
+                "label": "Cooldown",
+                "before": "12-10s",
+                "after": "14-10s"
+              }
+            ]
+          }
+        ],
+        "slug": "dori"
+      },
+      {
+        "name": "Masha",
+        "type": "nerf",
+        "intro": "Dahil sa mga pagpapahusay ng skill ni Masha, mas madaling ma-trigger ang Sugat, at mas madalas ang pagtama ng kanyang kuko. Para makabawi, bahagyang nabawasan namin ang damage niya sa Sugat at HP Regen. Passive nerf:",
+        "sections": [
+          {
+            "name": "Mga Katangian",
+            "category": null,
+            "type": null,
+            "changes": [
+              {
+                "label": "Passive Damage",
+                "before": "Extra Physical Damage equal to 3%",
+                "after": "2% of Max HP"
+              },
+              {
+                "label": "Passive HP Regen",
+                "before": "4-10% Max HP",
+                "after": "3-6% Max HP"
+              },
+              {
+                "label": "Damage",
+                "before": "120-240 (+ 80% Extra Physical Attack)",
+                "after": "60-240 (+40% Extra Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "masha"
+      }
+    ],
+    "balance": {
+      "buff": 2,
+      "nerf": 2,
+      "adjust": 0
+    },
+    "date": "2026-11-29",
+    "source": "fandom",
+    "liquipedia": null
+  },
   "2.2.23": {
     "version": "2.2.23",
     "title": "Patch Notes 2.2.23",

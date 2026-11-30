@@ -1,4 +1,521 @@
 {
+  "2.2.32": {
+    "version": "2.2.32",
+    "title": "Patch Notes 2.2.32 (Advanced Server)",
+    "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.32_(Advanced_Server)",
+    "date": "2026-11-29",
+    "dateSource": "wiki",
+    "summary": "Penyesuaian Hero untuk 5 hero, termasuk Revamp Natalia dan Dori · Peningkatan Gameplay Gatotkaca · Optimasi Antarmuka Utama dan Sistem · Penyesuaian Draft Skill Mode Bang Bang",
+    "designerNotes": [],
+    "newHeroes": [],
+    "heroes": [
+      {
+        "name": "Ixia",
+        "type": "buff",
+        "tag": null,
+        "intro": "Ixia tidak bisa bergerak selama Ultimate-nya, yang membatasi nilai peningkatan Kecepatan Gerakan Skill 1. Hal ini juga membuat pemain kurang tertarik untuk membelikan Boots untuknya. Oleh karena itu, kami menjadikan Kecepatan Gerakan lebih berharga baginya.",
+        "sections": [
+          {
+            "name": "Skill 3",
+            "slot": null,
+            "type": "buff",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "text": "Efek Baru: Saat dalam kondisi Full Barrage, Ixia mengubah setiap 2 poin tambahan Movement Speed ​​menjadi 1% Attack Speed. Dia bisa memperoleh Kecepatan Serangan hingga 100% dengan cara ini."
+              }
+            ]
+          },
+          {
+            "name": "Pasif",
+            "slot": null,
+            "type": "adjust",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "text": "Efek yang Dihapus: Mengubah setiap 1% Crit Chance menjadi 3 Serangan Fisik."
+              },
+              {
+                "text": "Efek yang Dihapus: Mengubah setiap 1% Crit Damage menjadi 2 Serangan Fisik."
+              },
+              {
+                "label": "Damage Dasbor",
+                "before": "300 (+110% Total Physical Attack)",
+                "after": "300 (+ 25 x Hero Level) (+ 80% Total Physical Attack) (only the Physical Attack Bonus portion can Crit)."
+              },
+              {
+                "text": "Efek Baru: Menimbulkan 125% damage dasbor pada creep."
+              }
+            ]
+          },
+          {
+            "name": "Skill 1",
+            "slot": null,
+            "type": "buff",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "text": "Efek Baru: Menimbulkan 150% damage ekstra pada minion."
+              }
+            ]
+          }
+        ],
+        "slug": "ixia"
+      },
+      {
+        "name": "Popol and Kupa",
+        "type": "nerf",
+        "tag": null,
+        "intro": "Sedikit mengurangi kekuatan Popol dan Kupa sebagai Jungler.",
+        "sections": [
+          {
+            "name": "Pasif",
+            "slot": null,
+            "type": "nerf",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "label": "Damage Ekstra Kupa pada Creep",
+                "before": "77 + 3 x Hero Level",
+                "after": "70"
+              }
+            ]
+          },
+          {
+            "name": "Skill 1",
+            "slot": null,
+            "type": "nerf",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "label": "Kecepatan Serangan yang Diperoleh per Mark Stack",
+                "before": "6%-10%",
+                "after": "6%"
+              }
+            ]
+          },
+          {
+            "name": "Skill 2",
+            "slot": null,
+            "type": "nerf",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "label": "Kecepatan Gerakan Ekstra",
+                "before": "250-400",
+                "after": "250-355"
+              }
+            ]
+          }
+        ],
+        "slug": "popol-and-kupa"
+      },
+      {
+        "name": "Atlas",
+        "type": "nerf",
+        "tag": null,
+        "intro": "Mengembalikan sebagian peningkatan daya tahan Atlas sebelumnya.",
+        "sections": [
+          {
+            "name": "Pasif",
+            "slot": null,
+            "type": "nerf",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "label": "Pertahanan Fisik & Sihir Diperoleh Selama Nafas Dingin",
+                "before": "25 (+0.8% Extra HP)",
+                "after": "20 (+0.7% Extra HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "atlas"
+      },
+      {
+        "name": "Dori",
+        "type": "adjust",
+        "tag": null,
+        "intro": "Mengembalikan cooldown Skill 2 dan menghilangkan peningkatan Kecepatan Gerakannya.",
+        "sections": [
+          {
+            "name": "Skill 2",
+            "slot": null,
+            "type": "adjust",
+            "tag": null,
+            "generic": true,
+            "changes": [
+              {
+                "label": "Pendinginan",
+                "before": "4.5s",
+                "after": "3.5s"
+              },
+              {
+                "text": "Menghapus peningkatan Kecepatan Gerakan yang diperoleh setelah mencapai target."
+              }
+            ]
+          }
+        ],
+        "slug": "dori"
+      }
+    ],
+    "sections": [
+      {
+        "category": "system",
+        "title": "A. Peningkatan Gameplay Gatotkaca",
+        "entries": [],
+        "lines": [
+          {
+            "text": "Kami menyadari bahwa menjaga area pendaratan tetap terlihat jauh lebih penting dibandingkan melacak posisi Gatotkaca saat menggunakan Ultimate-nya. Saat dia mulai mengeluarkan Ultimate-nya, kamera kini tetap berada di area pendaratan dan tidak kembali ke arahnya. Hal ini membuat seluruh area pendaratan terlihat di seluruh pemeran.",
+            "level": 0,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "A. Antarmuka Utama - Pembaruan Hero Unggulan",
+        "entries": [],
+        "lines": [
+          {
+            "text": "Memperbarui layar utama untuk menampilkan hero baru Dori menggunakan fitur tampilan video baru.",
+            "level": 1,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "B. Optimasi Kejelasan Antarmuka Utama",
+        "entries": [],
+        "lines": [
+          {
+            "text": "Untuk menjaga antarmuka utama tetap bersih dan jernih, pintasan [Kelola Sumber Daya] akan disembunyikan setelah semua sumber daya tambahan diunduh. Halaman tersebut masih dapat diakses melalui Pengaturan > Kelola Sumber Daya.",
+            "level": 1,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "Wallpaper Hero",
+        "entries": [],
+        "lines": [
+          {
+            "text": "Buka latar belakang tampilan hero mana pun. Ketuk [Wallpaper] di sudut kiri bawah untuk menelusuri karya seni hero dan skin resolusi tinggi. Simpan ke perangkat Anda dengan satu ketukan dan atur hero favorit Anda sebagai wallpaper ponsel Anda.",
+            "level": 1,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "A. Mode Bang Bang",
+        "entries": [],
+        "lines": [
+          {
+            "text": "[Bang Bang: Penyesuaian Draft Skill]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "1. Menghapus batasan pada Ultimate Yu Zhong saat Ultimate Sora aktif.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "2. Menonaktifkan Ultimate Aldous, Classic Zilong, Lylia, dan Argus saat Zhask atau Angela terpasang melalui Ultimate mereka. Hal ini mencegah ketukan yang tidak disengaja agar tidak menyia-nyiakan Ultimate-nya. Memindahkan tombol skill pilihan Hirara sehingga tidak lagi tumpang tindih dengan tombol skill milik pemain.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "3. Juga menonaktifkan Ultimate Layla dan Aurora saat Ultimate Yu Zhong aktif.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "4. Juga menonaktifkan Ultimate Xavier saat Skill 2 Balmond aktif.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "[Penyesuaian Lainnya]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "1. Penyesuaian Atribut Mode Umum: Mengurangi cooldown Regen secara signifikan.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "2. Atribut Umum untuk Skill Draft Buff: Kecepatan Gerakan dasar meningkat secara signifikan.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "3. Sekarang Anda dapat menyelesaikan tugas acara 5VS5 dalam Mode Bang Bang.",
+            "level": 1,
+            "type": null
+          }
+        ]
+      }
+    ],
+    "balance": {
+      "buff": 1,
+      "nerf": 2,
+      "adjust": 1
+    }
+  },
+  "2.2.30": {
+    "version": "2.2.30",
+    "title": "Patch Notes 2.2.30 (Advanced Server)",
+    "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.30_(Advanced_Server)",
+    "date": "2026-11-29",
+    "dateSource": "wiki",
+    "summary": "Penyesuaian Hero untuk 5 hero, termasuk Revamp Natalia, Atlas, dan Aldous · Uji Efek Medan Perang: Glowing Lantern · Optimasi Kontrol · Mode Bang Bang Baru diperkenalkan",
+    "designerNotes": [],
+    "newHeroes": [],
+    "heroes": [
+      {
+        "name": "Atlas",
+        "type": "buff",
+        "tag": null,
+        "intro": "Kami sebelumnya mengurangi kemampuan pengendalian massa Atlas. Kali ini, kami meningkatkan daya tahannya secara moderat untuk membantunya menyerap damage setelah terlibat. Pasif:",
+        "sections": [
+          {
+            "name": null,
+            "slot": null,
+            "type": null,
+            "tag": null,
+            "generic": false,
+            "changes": [
+              {
+                "label": "Pertahanan Fisik & Sihir diperoleh selama Nafas Dingin",
+                "before": "20 (+0.5% Extra HP)",
+                "after": "25 (+0.8% Extra HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "atlas"
+      },
+      {
+        "name": "Aldous",
+        "type": "buff",
+        "tag": null,
+        "intro": "Cooldown Skill 2 sedikit berkurang. Skill 2:",
+        "sections": [
+          {
+            "name": null,
+            "slot": null,
+            "type": null,
+            "tag": null,
+            "generic": false,
+            "changes": [
+              {
+                "label": "Pendinginan",
+                "before": "9.5s",
+                "after": "8s"
+              }
+            ]
+          }
+        ],
+        "slug": "aldous"
+      },
+      {
+        "name": "Dori",
+        "type": "nerf",
+        "tag": null,
+        "intro": "Sedikit meningkatkan cooldown skill kontrol. Skill 1:",
+        "sections": [
+          {
+            "name": null,
+            "slot": null,
+            "type": null,
+            "tag": null,
+            "generic": false,
+            "changes": [
+              {
+                "label": "Pendinginan",
+                "before": "12-10s",
+                "after": "14-10s"
+              },
+              {
+                "label": "Pendinginan",
+                "before": "12-10s",
+                "after": "14-10s"
+              }
+            ]
+          }
+        ],
+        "slug": "dori"
+      },
+      {
+        "name": "Masha",
+        "type": "nerf",
+        "tag": null,
+        "intro": "Peningkatan skill Masha membuat Luka lebih mudah dipicu, dan cakarnya lebih sering menyerang. Sebagai kompensasinya, kami sedikit mengurangi damage Luka dan Regen HP miliknya. Pasif:",
+        "sections": [
+          {
+            "name": null,
+            "slot": null,
+            "type": null,
+            "tag": null,
+            "generic": false,
+            "changes": [
+              {
+                "label": "Damage Pasif",
+                "before": "Extra Physical Damage equal to 3%",
+                "after": "2% of Max HP"
+              },
+              {
+                "label": "Regen HP Pasif",
+                "before": "4-10% Max HP",
+                "after": "3-6% Max HP"
+              },
+              {
+                "label": "Damage",
+                "before": "120-240 (+ 80% Extra Physical Attack)",
+                "after": "60-240 (+40% Extra Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "masha"
+      }
+    ],
+    "sections": [
+      {
+        "category": "system",
+        "title": "A. Tes Efek Medan Perang",
+        "entries": [],
+        "lines": [
+          {
+            "text": "[Lentera Bersinar]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "Menambahkan dua buff baru untuk Pembawa Lentera:",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "1. Respawn Cepat: Waktu respawn berkurang secara signifikan untuk kematian pertama di setiap ronde.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "2. Bounty Ekstra: Pembunuhan Minion, Pembunuhan Creep, dan Pembunuhan atau Bantuan Hero musuh akan memberikan Emas tambahan dalam jumlah besar.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "Gunakan Lentera Emas untuk keuntungan lebih besar dalam pertempuran!",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "Catatan: Mode ini sedang diuji dan akan tersedia dari waktu ke waktu selama periode pengujian. Silakan lihat informasi dalam game untuk ketersediaan sebenarnya. Terima kasih atas pengertian Anda!",
+            "level": 0,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "B. Optimasi Kontrol",
+        "entries": [],
+        "lines": [
+          {
+            "text": "1. Mengaktifkan indikator arah bidik untuk beberapa hero, meskipun Basic Attack Smart Targeting dinonaktifkan. Tahan dan tarik Basic Attack untuk menampilkannya.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "2. Menambahkan opsi offset kamera tetap untuk menjaga medan perang tetap terlihat pada arah yang dipilih. Ini akan mengurangi kebutuhan untuk menyeret layar berulang kali.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "3. Ketuk tombol kamera kecil untuk mengimbangi kamera sesuai arah pergerakan hero. Ketuk lagi untuk masuk kembali.",
+            "level": 1,
+            "type": null
+          },
+          {
+            "text": "4. Tahan tombol kamera kecil untuk membuka roda arah. Seret untuk memilih arah offset kamera, lalu lepaskan untuk menguncinya.",
+            "level": 1,
+            "type": null
+          }
+        ]
+      },
+      {
+        "category": "system",
+        "title": "A. Mode Bang Bang",
+        "entries": [],
+        "lines": [
+          {
+            "text": "Pemain yang terhormat, untuk memberi Anda pengalaman 5VS5 yang lebih beragam dan serba cepat, kami berencana meluncurkan [Mode Bang Bang] baru pada 30/10.",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "[Panduan Mode Bang Bang]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "Selamat datang di Mode Bang Bang! Ini adalah mode 5VS5 yang bergerak cepat tanpa batasan pada pemilihan peran. Gold dan EXP dari creep dan minion diberikan secara penuh kepada maksimal 2 pemain dalam jangkauan. Pada menit ke-8, kedua tim memanggil Golem, dan semua pemain dikurung di area kecil di Mid Lane. Kalahkan Golem musuh untuk memenangkan pertandingan-dan pertarungan tim terakhir! Mode Bang Bang akan menampilkan varian gameplay yang berbeda seiring berjalannya waktu. Varian saat ini akan ditampilkan di titik masuk mode. Kita akan mulai dengan Bang Bang Overdrive, Bang Bang Skill Draft, dan Bang Bang Physique. Varian ini akan dirotasi setiap 3 hari sekali.",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "[Panduan Overdrive Bang Bang]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "Di Bang Bang Overdrive, semua pemain memulai dengan peningkatan Pengurangan Cooldown dan Kecepatan Serangan, dengan batas yang lebih tinggi untuk keduanya. Batas level dan Peralatan juga ditingkatkan. Setelah pembunuhan pertama, satu pemain acak mendapatkan Overdrive Core selama 1 menit setiap menitnya! Overdrive Core semakin meningkatkan Pengurangan Cooldown, Kecepatan Serangan, dan batas masing-masing! Setelah 6 menit, semua pemain mendapatkan Overdrive Core untuk aksi nonstop!",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "[Panduan Draft Skill Bang Bang]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "Para hero belajar satu sama lain di medan perang! Dalam Skill Draft Bang Bang, hero mendapatkan 1 skill dari hero lain pada menit 1, 4, dan 7. Skill diperoleh melalui campuran undian acak dan pilihan pemain. Gabungkan skill yang menyenangkan dan kuat untuk menciptakan hero unik dengan potensi tak terbatas! Tingkat skill yang diperoleh meningkat setiap putaran!",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "[Panduan Fisik Bang Bang]",
+            "level": 0,
+            "type": null
+          },
+          {
+            "text": "Kencangkan tubuh Anda dan tumbuh semakin kuat! Di Bang Bang Physique, terus selesaikan tugas yang Anda pilih di awal pertandingan untuk mendapatkan Ramuan Fisik. Minumlah untuk pertumbuhan status tanpa batas!",
+            "level": 0,
+            "type": null
+          }
+        ]
+      }
+    ],
+    "balance": {
+      "buff": 2,
+      "nerf": 2,
+      "adjust": 0
+    }
+  },
   "1.8.92": {
     "version": "1.8.92",
     "title": "Patch Notes 1.8.92 (Advanced Server)",
@@ -15291,1459 +15808,6 @@
       "buff": 13,
       "nerf": 13,
       "adjust": 1
-    }
-  },
-  "1.8.24": {
-    "version": "1.8.24",
-    "title": "Patch Notes 1.8.24 (Advanced Server)",
-    "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_1.8.24_(Advanced_Server)",
-    "date": "2023-09-27",
-    "dateSource": "notes",
-    "summary": "Aurora revamp, eksperimen Argus YSS dan Balmond, serta nerf Selena Moskov",
-    "designerNotes": [],
-    "newHeroes": [
-      {
-        "title": "Hero yang Dirombak: Frost Oracle - Aurora",
-        "slug": "aurora",
-        "kind": "revamp"
-      }
-    ],
-    "heroes": [
-      {
-        "name": "Argus",
-        "type": "buff",
-        "tag": null,
-        "intro": "Penyesuaian Eksperimental: Gameplay Argus saat ini agak terlalu hambar. Ultimate-nya terlihat menyerang dan bertahan, namun nyatanya, sulit untuk mencapai efek yang diinginkan. Damage Kutukan Pedang Meteorik merupakan kekuatan terbesarnya, namun tidak sesuai dengan gayanya dalam melakukan serangan dasar. Jadi kami memutuskan untuk mendesain ulang keahlian dan pengalaman bertempur Argus.",
-        "sections": [
-          {
-            "name": "Warmonger",
-            "slot": "Pasif",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage Fisik Ekstra",
-                "before": "155 + 100% Total Physical Attack",
-                "after": "100% Total Physical Attack"
-              },
-              {
-                "text": "Efek Baru: Serangan Ekstra mengabaikan 50% Pertahanan Fisik target."
-              },
-              {
-                "text": "Logika Skill Recharge dari Malice Energy telah disesuaikan dari cooldown berdasarkan damage yang diberikan, menjadi cooldown setiap detik dan setiap Basic Attack (pukulan kritis memberikan cooldown ekstra)."
-              }
-            ]
-          },
-          {
-            "name": "Demonic Grip",
-            "slot": "Skill 1",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Sedikit mengurangi jarak dash saat digunakan kembali"
-              },
-              {
-                "text": "Meningkatkan kecepatan dasbor saat digunakan kembali"
-              }
-            ]
-          },
-          {
-            "name": "Meteoric Sword",
-            "slot": "Skill 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Efek Baru: Damage Pedang Meteorik sekarang dihitung sebagai damage Serangan Dasar dan dapat memicu Efek Serangan."
-              },
-              {
-                "text": "Efek Baru: Interval serangan Pedang Meteorik kini semakin pendek seiring dengan peningkatan Kecepatan Serangan."
-              },
-              {
-                "text": "Efek Baru: Serangan Dasar Argus terhadap target terkutuk akan memberikan kecepatan pengisian Energi Malice dua kali lipat."
-              },
-              {
-                "text": "Efek yang Dihapus: Kutukan tidak lagi menimbulkan damage."
-              }
-            ]
-          },
-          {
-            "name": "Eternal Evil",
-            "slot": "Terakhir",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Efek Baru: Argus secara pasif meningkatkan kecepatan pengisian Malice Energy."
-              },
-              {
-                "text": "Efek yang Dihapus: Argus memperoleh 10-30 Serangan Fisik secara permanen."
-              }
-            ]
-          }
-        ],
-        "slug": "argus"
-      },
-      {
-        "name": "Yi Sun-shin",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Penyesuaian eksperimental: Kami mengerjakan ulang Pasif Yi Sun-shin untuk membuat tujuan Basic Attack-nya lebih jelas. Damage panah pada Skill 2 miliknya juga telah ditingkatkan secara signifikan untuk menciptakan pengalaman dimana Yi Sun-shin dapat menghancurkan musuh dengan satu serangan setelah mengenai mereka dengan tembakan terisi penuh.",
-        "sections": [
-          {
-            "name": "Heavenly Vow",
-            "slot": "Pasif",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Efek Revamp: Basic Attack busur besar akan menambah Battle Scars pada target, hingga 4 tumpukan. Basic Attack glaive dapat menghabiskan seluruh Battle Scar pada target dan meningkatkan damage dari Basic Attack tersebut."
-              }
-            ]
-          },
-          {
-            "name": "Traceless",
-            "slot": "Skill 1",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Pengurangan CD yang Dirubah: Setiap tumpukan Battle Scars yang dikonsumsi mengurangi cooldown skill ini sebanyak 1 detik."
-              }
-            ]
-          },
-          {
-            "name": "Blood Floods",
-            "slot": "Skill 2",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Menghapus tebasan untuk Skill 2"
-              },
-              {
-                "label": "Damage Panah",
-                "before": "240-240 + 80% Total Physical Attack",
-                "after": "240-390 + 80%-130% Total Physical Attack"
-              },
-              {
-                "text": "Skill ini dapat menambahkan Battle Scars pada target, dan jumlah stack yang ditambahkan akan bertambah seiring dengan waktu pengisian."
-              }
-            ]
-          },
-          {
-            "name": "Mountain Shocker",
-            "slot": "Terakhir",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Skill ini dapat menambah Battle Scars pada target."
-              }
-            ]
-          }
-        ],
-        "slug": "yi-sun-shin"
-      },
-      {
-        "name": "Chang'e",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Kami ingin Chang'e dapat memberikan damage yang bagus tanpa tumpukan pasif yang tinggi, dan meningkatkan kemampuannya untuk memperlambat musuh pada saat yang bersamaan.",
-        "sections": [
-          {
-            "name": "Trouble Maker",
-            "slot": "Pasif",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Menghapus efek peningkatan damage, memperlambat target sebesar 1% untuk setiap tumpukan, hingga 20%."
-              }
-            ]
-          },
-          {
-            "name": "Starmoon Shockwave",
-            "slot": "Skill 1",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage",
-                "before": "300-450 + 120% Magic Power",
-                "after": "350-500 + 130% Magic Power"
-              },
-              {
-                "label": "Efek Lambat",
-                "before": "20%",
-                "after": "10%"
-              }
-            ]
-          },
-          {
-            "name": "Crescent Moon",
-            "slot": "Skill 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Bonus Serangan Fisik Ekstra",
-                "before": "15%",
-                "after": "35%"
-              }
-            ]
-          },
-          {
-            "name": "Meteor Shower",
-            "slot": "Terakhir",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage",
-                "before": "50-80 + 30% Magic Power",
-                "after": "60-90 + 33% Magic Power"
-              }
-            ]
-          }
-        ],
-        "slug": "chang-e"
-      },
-      {
-        "name": "Balmond",
-        "type": "buff",
-        "tag": null,
-        "intro": "Penyesuaian eksperimen: Pengalaman kontrol yang dioptimalkan. Kami ingin kombo Balmond lebih halus. Penyesuaian ini juga mengoptimalkan masalah Balmond yang sering meleset dari Ultimate-nya dalam jarak dekat.",
-        "sections": [
-          {
-            "name": "Cyclone Sweep",
-            "slot": "Skill 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Efek Baru: Sapuan siklon tidak akan terganggu oleh kemampuan kontrol (dapat terganggu oleh efek udara)"
-              },
-              {
-                "text": "Efek Baru: Mendapatkan 20% bonus Kecepatan Gerakan selama penggunaan skill."
-              },
-              {
-                "label": "Damage Dasar",
-                "before": "50-200 + 50% Total Physical Attack",
-                "after": "25-100 + 25% Total Physical Attack, double the hit rate (Total Damage remains unchanged)."
-              }
-            ]
-          },
-          {
-            "name": "Lethal Counter",
-            "slot": "Terakhir",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Peningkatan jangkauan skill dan efek visual yang dioptimalkan"
-              },
-              {
-                "text": "Efek Baru: Skill tidak dapat diganggu oleh efek kontrol."
-              }
-            ]
-          }
-        ],
-        "slug": "balmond"
-      },
-      {
-        "name": "Moskov",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Karena teleportasi dari Ultimate Moskov memberinya potensi mikro yang sangat kuat, kami melakukan nerf terhadap damage Ultimate-nya untuk menyeimbangkan keadaan. Kami juga mengoptimalkan kontrol Basic Attack-nya sambil melakukan nerf pada kekuatan beberapa bagian lainnya.",
-        "sections": [
-          {
-            "name": "Atribut",
-            "slot": null,
-            "type": "nerf",
-            "tag": null,
-            "generic": true,
-            "changes": [
-              {
-                "label": "Pertumbuhan Serangan Fisik",
-                "before": "15.5",
-                "after": "12.5"
-              },
-              {
-                "label": "Pertumbuhan HP",
-                "before": "143",
-                "after": "128"
-              }
-            ]
-          },
-          {
-            "name": "Basic Attack",
-            "slot": null,
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Sedikit mempersingkat waktu serangan Basic Attack-nya agar lebih lancar."
-              }
-            ]
-          },
-          {
-            "name": "Abyss Walker",
-            "slot": "Skill 1",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Bonus Kecepatan Serangan",
-                "before": "1.15-1.4",
-                "after": "1.15-1.35"
-              }
-            ]
-          },
-          {
-            "name": "Spear of Destruction",
-            "slot": "Terakhir",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage Dasar",
-                "before": "500-700",
-                "after": "340-500"
-              },
-              {
-                "text": "Mengurangi Damage Penetrasi menjadi 1,1 kali Damage Dasar."
-              }
-            ]
-          }
-        ],
-        "slug": "moskov"
-      },
-      {
-        "name": "Vale",
-        "type": "buff",
-        "tag": null,
-        "intro": "Optimasi: Efek skill Vale telah ditingkatkan sepenuhnya! Efek keseluruhannya lebih sesuai dengan gameplay saat ini.",
-        "sections": [
-          {
-            "name": "Windblow",
-            "slot": "Skill 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Durasi angin puyuh yang tersisa",
-                "before": "2s",
-                "after": "1.6s (total damage remains unchanged)"
-              }
-            ]
-          },
-          {
-            "name": "Windstorm",
-            "slot": "Terakhir",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Efek Baru: Selama Badai Angin berlangsung, ia akan terus menimbulkan sejumlah kecil damage pada musuh dalam jangkauannya."
-              },
-              {
-                "label": "Durasi Badai Angin",
-                "before": "2s",
-                "after": "1.6s"
-              }
-            ]
-          }
-        ],
-        "slug": "vale"
-      },
-      {
-        "name": "Aldous",
-        "type": "buff",
-        "tag": null,
-        "intro": "Setelah penyesuaian terakhir, kami menemukan bahwa kecepatan pembuatan tumpukan Aldous telah meningkat secara signifikan. Namun kami juga memperhatikan bahwa para pemain ingin dia menjadi lebih kuat di akhir permainan. Jadi kami memutuskan untuk melakukan beberapa perubahan.",
-        "sections": [
-          {
-            "name": "Contract Soul Steal",
-            "slot": "Skill 1",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Batas Atas Pencurian Jiwa",
-                "before": "500",
-                "after": "800"
-              }
-            ]
-          },
-          {
-            "name": "Contract Chase Fate",
-            "slot": "Terakhir",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage",
-                "before": "400-600 + 10% of target's Max HP",
-                "after": "250-400 + 8% of target's Max HP"
-              }
-            ]
-          }
-        ],
-        "slug": "aldous"
-      },
-      {
-        "name": "Masha",
-        "type": "buff",
-        "tag": null,
-        "intro": "Kami menemukan bahwa Skill 1 Masha terlalu kuat, menyebabkan dia menjadi sangat kuat di pertengahan permainan dibandingkan di akhir permainan. Penyesuaian ini memindahkan sebagian atribut Attack Speed ​​dari skill ke pertumbuhan normal, dan sedikit mengurangi cooldown Skill 1 di early game.",
-        "sections": [
-          {
-            "name": "Attributes",
-            "slot": null,
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Kecepatan Serangan Dasar",
-                "before": "95%",
-                "after": "103%"
-              },
-              {
-                "label": "Pertumbuhan/Level Kecepatan Serangan",
-                "before": "0",
-                "after": "3%"
-              }
-            ]
-          },
-          {
-            "name": "Wild Power",
-            "slot": "Skill 1",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Peningkatan Kecepatan Serangan",
-                "before": "50%-100%",
-                "after": "50%"
-              },
-              {
-                "label": "Pendinginan",
-                "before": "12-9s",
-                "after": "10s"
-              }
-            ]
-          }
-        ],
-        "slug": "masha"
-      },
-      {
-        "name": "Khaleed",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Perubahan minggu lalu membuat peningkatan damage pada Skill 1 Khaleed tidak diperlukan lagi. Jadi kami memutuskan untuk menghilangkan efek ini dan sedikit meningkatkan kemampuannya dalam membersihkan lane di pertengahan hingga akhir permainan.",
-        "sections": [
-          {
-            "name": "Desert Tornado",
-            "slot": "Skill 1",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage Dasar",
-                "before": "180-480 + 125% Physical Attack",
-                "after": "200-525 + 135% Physical Attack"
-              },
-              {
-                "label": "Efek yang Dihapus",
-                "before": "15% damage increase per hit Damage on Minions: 50%",
-                "after": "50%-75%"
-              }
-            ]
-          }
-        ],
-        "slug": "khaleed"
-      },
-      {
-        "name": "Selena",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Sedikit mengurangi kekuatannya setelah kami membuatnya lebih mudah dimainkan, dan mengoptimalkan deskripsi keahliannya",
-        "sections": [
-          {
-            "name": "Symbiosis",
-            "slot": "Pasif",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Basic Attack dalam bentuk Abyssal tidak akan lagi meledakkan Abyssal Mark."
-              },
-              {
-                "label": "Peningkatan Kecepatan Gerakan",
-                "before": "30%-45%",
-                "after": "20%-50%"
-              },
-              {
-                "label": "Pendinginan",
-                "before": "4.5s",
-                "after": "5s"
-              }
-            ]
-          }
-        ],
-        "slug": "selena"
-      },
-      {
-        "name": "Dyrroth",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Dyrroth telah diseimbangkan setelah beberapa kali penyesuaian. Kali ini kami memutuskan untuk memberikan buff pada damagenya namun melakukan nerf pada cooldownnya, sehingga Dyrroth memiliki pengalaman yang lebih baik saat mengeluarkan skill sambil mempertahankan kekuatannya secara keseluruhan.",
-        "sections": [
-          {
-            "name": "Wrath of the Abyss",
-            "slot": "Pasif",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage Dasar",
-                "before": "120% Total Physical Attack",
-                "after": "130% Total Physical Attack"
-              }
-            ]
-          },
-          {
-            "name": "Burst Strike",
-            "slot": "Skill 1",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Sedikit meningkatkan cooldown skill."
-              }
-            ]
-          },
-          {
-            "name": "Spectre Step",
-            "slot": "Skill 2",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Sedikit peningkatan Damage dan CD"
-              }
-            ]
-          }
-        ],
-        "slug": "dyrroth"
-      },
-      {
-        "name": "Ixia",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Mengurangi potensi damage Ixia di pertengahan akhir game.",
-        "sections": [
-          {
-            "name": "Atribut",
-            "slot": null,
-            "type": "nerf",
-            "tag": null,
-            "generic": true,
-            "changes": [
-              {
-                "label": "Pertumbuhan Serangan Fisik",
-                "before": "10",
-                "after": "7"
-              }
-            ]
-          },
-          {
-            "name": "Siphon Starlium",
-            "slot": "Pasif",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Menghapus pertumbuhan damage \"Siphon Starlium\" dari peningkatan level hero."
-              }
-            ]
-          }
-        ],
-        "slug": "ixia"
-      },
-      {
-        "name": "Ixia",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Mengurangi potensi damage Ixia di pertengahan akhir game.",
-        "sections": [
-          {
-            "name": "Atribut",
-            "slot": null,
-            "type": "nerf",
-            "tag": null,
-            "generic": true,
-            "changes": [
-              {
-                "label": "Pertumbuhan Serangan Fisik",
-                "before": "10",
-                "after": "7"
-              }
-            ]
-          },
-          {
-            "name": "Siphon Starlium",
-            "slot": "Pasif",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Menghapus pertumbuhan damage \"Siphon Starlium\" dari peningkatan level hero."
-              }
-            ]
-          }
-        ],
-        "slug": "ixia"
-      },
-      {
-        "name": "Rafaela",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Setelah Rafaela memiliki imunitas lambat, efek bonus Movement Speed ​​miliknya agak terlalu tinggi. Kami memutuskan untuk mengurangi bonus Kecepatan Gerakan dasar dan sedikit meningkatkan bonus Kekuatan Sihir.",
-        "sections": [
-          {
-            "name": "Holy Healing",
-            "slot": "Skill 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Bonus Kecepatan Gerakan Dasar",
-                "before": "30%",
-                "after": "15%"
-              },
-              {
-                "label": null,
-                "before": "Gains 1% extra Movement Speed for every 20 Magic Power",
-                "after": "Gains 1% extra Movement Speed for every 15 Magic Power"
-              }
-            ]
-          }
-        ],
-        "slug": "rafaela"
-      },
-      {
-        "name": "Joy",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Joy yang dioptimalkan dengan perlengkapan pengurangan cooldown membuat cooldownnya agak terlalu singkat di late game.",
-        "sections": [
-          {
-            "name": "Meow, Rhythm of Joy!",
-            "slot": "Skill 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Pendinginan",
-                "before": "6-4s",
-                "after": "6s at all levels"
-              }
-            ]
-          },
-          {
-            "name": "Ha, Electrifying Beats!",
-            "slot": "Terakhir",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Pendinginan",
-                "before": "24-20s",
-                "after": "24s at all levels"
-              },
-              {
-                "label": "Damage Minimum setelah Pembusukan",
-                "before": "55%",
-                "after": "40%"
-              }
-            ]
-          }
-        ],
-        "slug": "joy"
-      },
-      {
-        "name": "Mathilda",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Kami senang melihat Mathilda kembali beraksi, tetapi mem-buffnya sepertinya terlalu berlebihan dan kami sedikit mengurangi kekuatannya.",
-        "sections": [
-          {
-            "name": "Guiding Wind",
-            "slot": "Skill 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Durasi Peningkatan Kecepatan Gerakan Sekutu",
-                "before": "2.5s",
-                "after": "2s"
-              }
-            ]
-          },
-          {
-            "name": "Circling Eagle",
-            "slot": "Terakhir",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage Gumpalan",
-                "before": "60-70",
-                "after": "40-60"
-              },
-              {
-                "label": "Pendinginan",
-                "before": "30s",
-                "after": "40s"
-              }
-            ]
-          }
-        ],
-        "slug": "mathilda"
-      },
-      {
-        "name": "Floryn",
-        "type": "buff",
-        "tag": null,
-        "intro": "Sedikit meningkatkan damage Flower of Hope.",
-        "sections": [
-          {
-            "name": "Dew",
-            "slot": "Pasif",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage Bunga Harapan",
-                "before": "60 + 30% Total Physical Attack + 30% Magic Power",
-                "after": "60 + 6% target Max HP"
-              }
-            ]
-          }
-        ],
-        "slug": "floryn"
-      },
-      {
-        "name": "Alucard",
-        "type": "nerf",
-        "tag": null,
-        "intro": "",
-        "sections": [
-          {
-            "name": "Whirling Smash",
-            "slot": "Skill 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Pendinginan",
-                "before": "5-3s",
-                "after": "6-4s"
-              }
-            ]
-          }
-        ],
-        "slug": "alucard"
-      }
-    ],
-    "sections": [
-      {
-        "category": "items",
-        "title": "Peralatan",
-        "entries": [
-          {
-            "name": "Twilight Armor",
-            "type": "adjust",
-            "tag": null,
-            "intro": "Kami ingin ia bisa memblokir damage tinggi dengan lebih akurat, daripada mudah terpicu di late game. Kami juga ingin lebih tahan terhadap damage tinggi setelah dipicu.",
-            "sections": [
-              {
-                "name": "Pasif Unik - Immortal",
-                "slot": null,
-                "type": null,
-                "tag": null,
-                "generic": true,
-                "changes": [
-                  {
-                    "text": "Kondisi Pemicu: Menerima lebih dari 600 damage dengan satu pukulan → Menerima lebih dari 800 damage dengan satu pukulan. Ambang Batas untuk Efek Pemicu: 150 → 300"
-                  }
-                ]
-              }
-            ],
-            "slug": "twilight-armor"
-          },
-          {
-            "name": "Lightning Truncheon",
-            "type": "buff",
-            "tag": null,
-            "intro": "Kami ingin memberikan mobilitas yang baik kepada beberapa Mage dengan meningkatkan peralatan ini, dan menghilangkan ikatan kuat antara peralatan ini dan Jam Takdir.",
-            "sections": [
-              {
-                "name": "Pasif Unik - Resonate",
-                "slot": null,
-                "type": null,
-                "tag": null,
-                "generic": true,
-                "changes": [
-                  {
-                    "text": "Efek Baru: Saat memicu damage, tingkatkan Kecepatan Gerakan sebesar 20% selama 2 detik."
-                  },
-                  {
-                    "label": "Damage",
-                    "before": "35% Mana - 450",
-                    "after": "100% Magic Power"
-                  }
-                ]
-              }
-            ],
-            "slug": "lightning-truncheon"
-          }
-        ],
-        "lines": []
-      },
-      {
-        "category": "system",
-        "title": "Lainnya",
-        "entries": [],
-        "lines": [
-          {
-            "text": "Mengoptimalkan pengalaman pengejaran otomatis setelah pembunuhan.",
-            "level": 1,
-            "type": null
-          },
-          {
-            "text": "Mengoptimalkan Pengaturan Pertempuran dan deskripsi skill default Lunox",
-            "level": 1,
-            "type": null
-          }
-        ]
-      },
-      {
-        "category": "system",
-        "title": "Perbaikan Bug",
-        "entries": [],
-        "lines": [
-          {
-            "text": "Memperbaiki bug di mana terkadang target tidak dapat dialihkan dalam mode penguncian hero",
-            "level": 0,
-            "type": null
-          }
-        ]
-      }
-    ],
-    "balance": {
-      "buff": 6,
-      "nerf": 8,
-      "adjust": 4
-    }
-  },
-  "1.8.22": {
-    "version": "1.8.22",
-    "title": "Patch Notes 1.8.22 (Advanced Server)",
-    "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_1.8.22_(Advanced_Server)",
-    "date": "2023-09-23",
-    "dateSource": "notes",
-    "summary": "Joy rework, penyesuaian Lunox, dan buff Selena Moskov Khaleed",
-    "designerNotes": [],
-    "newHeroes": [],
-    "heroes": [
-      {
-        "name": "Joy",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Penyesuaian eksperimental: Kami ingin mempermudah lawan Joy untuk menghadapinya, sekaligus membuatnya lebih mudah untuk dimainkan. Musuh Joy sekarang dapat mengganggu Skill 2 miliknya dengan CC. Joy sekarang harus mencari waktu yang tepat untuk memasuki pertarungan. Tapi dia masih punya pilihan jika Skill 2 miliknya terganggu.",
-        "sections": [
-          {
-            "name": "Meow, Rhythm of Joy!",
-            "slot": "Skill 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Efek yang Dihapus: Kebal terhadap kontrol efek selama Beat Time!."
-              },
-              {
-                "label": "Pendinginan",
-                "before": "12-9s",
-                "after": "6-4s"
-              }
-            ]
-          },
-          {
-            "name": "Ha, Electrifying Beats!",
-            "slot": "Terakhir",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Skill Ultimate-nya kini terbuka setelah dia menggunakan Skill 2-nya satu kali, namun damage Ultimate-nya masih berskala seiring dengan jumlah Skill 2 yang digunakan dalam satu ketukan."
-              },
-              {
-                "text": "Ultimate-nya dengan 4 Skill 2 yang dikeluarkan secara bersamaan membuatnya kebal terhadap efek kontrol saat Ultimate."
-              },
-              {
-                "label": "Pendinginan",
-                "before": "40-24s",
-                "after": "24-20s"
-              },
-              {
-                "label": "Damage",
-                "before": "150-270 +55% Total Magic Power",
-                "after": "135-245 +50% Total Magic Power"
-              },
-              {
-                "label": null,
-                "before": "Multiple skill hits on the same target will deal 20% less damage each time, down to 20%",
-                "after": "15% less damage each time, down to 55%."
-              }
-            ]
-          }
-        ],
-        "slug": "joy"
-      },
-      {
-        "name": "Lunox",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Kami memutuskan untuk tidak menambah atau menghapus skill Lunox, namun kami akan tetap melakukan penyesuaian pada power stack dan bagian lainnya. Selain itu, kami juga akan mengawasi penyesuaian pada Pasifnya yang mengubah atributnya. Berikut penyesuaian yang dilakukan berdasarkan skill yang ada di Official Server.",
-        "sections": [
-          {
-            "name": "Dreamland Twist",
-            "slot": "Pasif",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Mengubah batas tumpukan dari 2 Urutan atau Kekacauan menjadi masing-masing 1."
-              },
-              {
-                "text": "Efek Baru: Skill Lunox kini dapat memanfaatkan bonus Cooldown Reduction."
-              },
-              {
-                "text": "Efek yang Dirubah: Berdasarkan bentuk Lunox, Spell Vamp dan Persentase Penetrasi Sihirnya kini dikonversi satu sama lain dengan rasio 1:1,25."
-              }
-            ]
-          },
-          {
-            "name": "Chaos Assault",
-            "slot": "Skill 2 (Kekacauan)",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Tidak lagi memperlambat musuh sebesar 10%."
-              }
-            ]
-          },
-          {
-            "name": "Power of Chaos Darkening",
-            "slot": "Pamungkas (Kekacauan)",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Skill 2 miliknya tidak lagi memerlukan mana selama Ultimate-nya dalam bentuk Chaos."
-              },
-              {
-                "text": "Menambahkan efek visual pada area damagenya setelah dia mengeluarkan Ultimate."
-              },
-              {
-                "label": "Pendinginan",
-                "before": "25-15s",
-                "after": "30-20s"
-              }
-            ]
-          }
-        ],
-        "slug": "lunox"
-      },
-      {
-        "name": "Selena",
-        "type": "buff",
-        "tag": null,
-        "intro": "Kami memutuskan untuk berhenti menyesuaikan nilai Selena dan hanya mempertahankan beberapa pengoptimalan pengalaman dasar untuk tes berikut. Berikut penyesuaian yang dilakukan berdasarkan skill yang ada di Official Server.",
-        "sections": [
-          {
-            "name": "Abyssal Trap",
-            "slot": "Skill 1 (Peri)",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Efek Baru: Tanda kini dapat diterapkan pada Minion."
-              },
-              {
-                "text": "Penyesuaian damage pada target non-hero sama dengan penyesuaian pada hero."
-              },
-              {
-                "text": "Sedikit meningkatkan jangkauan ledakan."
-              },
-              {
-                "text": "Memperbaiki masalah dimana efek lambat sebenarnya dari serangan pertama tidak sesuai dengan deskripsinya."
-              }
-            ]
-          },
-          {
-            "name": "Soul Eater",
-            "slot": "Skill 1 (Abyssal)",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Efek Baru: Menyerang musuh yang ditandai kini menyegarkan cooldown Skill 2 (Abyssal) miliknya."
-              },
-              {
-                "text": "Menghapus biaya mana."
-              }
-            ]
-          },
-          {
-            "name": "Garotte",
-            "slot": "Skill 2 (Abyssal)",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Menghapus biaya mana."
-              },
-              {
-                "label": "Pendinginan",
-                "before": "5.5-3s (does not benefit from Cooldown Reduction)",
-                "after": "4.5s (does benefit from Cooldown Reduction)"
-              }
-            ]
-          }
-        ],
-        "slug": "selena"
-      },
-      {
-        "name": "Moskov",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Efek baru dari Ultimate Moskov memberinya kemungkinan baru, jadi kami melakukan nerf pada efek lain dari serangan Ultimate-nya dan berharap efek baru tersebut lebih sering digunakan. Kami juga ingin Moskov bisa langsung melakukan teleport ke suatu lokasi dengan Ultimate-nya daripada harus berpindah tempat lagi dengan Skill 1 untuk mendapatkan peningkatan Attack Speed. Jadi kami akan memberikan bonus Kecepatan Serangan pada Ultimatenya, namun sedikit memberikan nerf pada bonus Kecepatan Serangannya saat dia tidak menggunakan Ultimate-nya.",
-        "sections": [
-          {
-            "name": "Abyss Walker",
-            "slot": "Skill 1",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Peningkatan Kecepatan Serangan",
-                "before": "1.15-1.5x",
-                "after": "1.15-1.4x"
-              }
-            ]
-          },
-          {
-            "name": "Spear of Destruction",
-            "slot": "Terakhir",
-            "type": "adjust",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Efek Baru: Serangan kedua dari Ultimate-nya kini meningkatkan Kecepatan Serangan seperti Skill 1-nya."
-              },
-              {
-                "label": "Durasi Lambat Terlama yang Mungkin",
-                "before": "5s",
-                "after": "3s"
-              },
-              {
-                "label": "Pendinginan Tertinggi",
-                "before": "55-45s",
-                "after": "46-40s"
-              },
-              {
-                "label": "Damage Dasar",
-                "before": "600-800",
-                "after": "500-700"
-              },
-              {
-                "label": "Menembus Damage",
-                "before": "780-1040 + 130% Total Physical Attack",
-                "after": "550-770 + 110% Total Physical Attack"
-              }
-            ]
-          }
-        ],
-        "slug": "moskov"
-      },
-      {
-        "name": "Masha",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Kami akan melakukan penyesuaian sebelumnya pada Masha dan menyempurnakan gameplaynya di patch berikutnya. Skill yang dimiliki Masha kini disesuaikan dengan versi Advanced Server Patch 1.8.18.",
-        "sections": [],
-        "slug": "masha"
-      },
-      {
-        "name": "Alucard",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Berdasarkan masukan pemain, kami mengoptimalkan perubahan pada Alucard dan mempertahankan gaya bermain yang berpusat pada skill. Berikut penyesuaian yang dilakukan berdasarkan skill yang ada di Official Server.",
-        "sections": [
-          {
-            "name": "Pursuit",
-            "slot": "Pasif",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Efek yang Dihapus: Menimbulkan damage lebih besar ketika mengenai satu hero saja."
-              }
-            ]
-          },
-          {
-            "name": "Whirling Smash",
-            "slot": "Skill 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage Dasar",
-                "before": "320-420",
-                "after": "320-520"
-              },
-              {
-                "label": "Pendinginan",
-                "before": "5s at all levels",
-                "after": "5-3s"
-              }
-            ]
-          },
-          {
-            "name": "Fission Wave",
-            "slot": "Terakhir",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Lifesteal Hibrida dari Peningkatan Ultimate",
-                "before": "5%-15%",
-                "after": "10%-30%"
-              },
-              {
-                "label": "Durasi Lambat",
-                "before": "4s",
-                "after": "6s"
-              },
-              {
-                "label": "Efek Lambat",
-                "before": "50%",
-                "after": "30%"
-              },
-              {
-                "text": "Efek Baru: Ultimate-nya menyerap Hybrid Defense dari hero musuh di sekitar."
-              },
-              {
-                "text": "Efek yang Dihapus: Skill Ultimate-nya memberikan tambahan Hybrid Lifesteal."
-              },
-              {
-                "text": "Efek yang Dihapus: Memberikan damage tambahan dengan pasifnya pada target yang terkena."
-              }
-            ]
-          }
-        ],
-        "slug": "alucard"
-      },
-      {
-        "name": "Nana",
-        "type": "buff",
-        "tag": null,
-        "intro": "Penyesuaian eksperimental kembali. Kami mengoptimalkan logika Skill 2-nya sehingga pemain masih dapat menggunakannya untuk mengungkap suatu area dan sebagai penghalang jalan.",
-        "sections": [
-          {
-            "name": "Molina Smooch",
-            "slot": "Skill 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Optimasi Visual: Memperbarui efek serangan dan ledakan; menambahkan indikator jangkauan."
-              },
-              {
-                "text": "Optimasi Logika: Musuh yang berubah setelah serangan langsung kini akan lari ke arah skill tersebut, bukan menjauh dari Nana."
-              },
-              {
-                "text": "Efek Baru: Jika skill tidak mengubah hero musuh, Molina tetap berada di lokasi target selama 2 detik."
-              }
-            ]
-          }
-        ],
-        "slug": "nana"
-      },
-      {
-        "name": "Dyrroth",
-        "type": "nerf",
-        "tag": null,
-        "intro": "Kami akan melakukan penyesuaian sebelumnya pada Dyrroth dan menyempurnakan gameplaynya di patch berikutnya.",
-        "sections": [
-          {
-            "name": "Burst Strike",
-            "slot": "Skill 1",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Sedikit mengurangi base damage dari Skill 1."
-              }
-            ]
-          }
-        ],
-        "slug": "dyrroth"
-      },
-      {
-        "name": "Odette",
-        "type": "adjust",
-        "tag": null,
-        "intro": "Mengoptimalkan cooldown skill untuk sedikit meningkatkan damage-nya.",
-        "sections": [
-          {
-            "name": "Avian Authority",
-            "slot": "Skill 1",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Pendinginan",
-                "before": "7s",
-                "after": "6-5s"
-              }
-            ]
-          },
-          {
-            "name": "Blue Nova",
-            "slot": "Skill 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Pendinginan",
-                "before": "11-8.5s",
-                "after": "12-10s"
-              }
-            ]
-          }
-        ],
-        "slug": "odette"
-      },
-      {
-        "name": "Sun",
-        "type": "buff",
-        "tag": null,
-        "intro": "Kami meningkatkan kualitas grafis Sun dan meningkatkan damage burst-nya. Karena skinnya belum ditingkatkan, kami menghapusnya untuk sementara",
-        "sections": [
-          {
-            "name": "Swift Exchange",
-            "slot": "Skill 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Efek Baru: Damage skill dihitung sebagai damage Serangan Dasar dan dapat memicu Efek Serangan."
-              }
-            ]
-          }
-        ],
-        "slug": "sun"
-      },
-      {
-        "name": "Khaleed",
-        "type": "buff",
-        "tag": null,
-        "intro": "Kami membuat skill Khaleed lebih mudah digunakan.",
-        "sections": [
-          {
-            "name": "Desert Tornado",
-            "slot": "Skill 1",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Skill sekarang akan dikeluarkan 3 kali dengan atau tanpa mengenai target."
-              },
-              {
-                "text": "Sedikit meningkatkan kecepatan dasbor."
-              }
-            ]
-          },
-          {
-            "name": "Quicksand Guard",
-            "slot": "Skill 2",
-            "type": "nerf",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Pengurangan Damage",
-                "before": "50%-70%",
-                "after": "35%-50%"
-              }
-            ]
-          },
-          {
-            "name": "Raging Sandstorm",
-            "slot": "Terakhir",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "text": "Kecepatan penyaluran sedikit meningkat."
-              }
-            ]
-          }
-        ],
-        "slug": "khaleed"
-      },
-      {
-        "name": "Arlott",
-        "type": "buff",
-        "tag": null,
-        "intro": "Lawan Arlott sekarang mempunyai cukup waktu untuk bereaksi terhadap Ultimate-nya setelah kami meningkatkan waktu awal skill. Jadi kami mengembalikan sisa nerf sebelumnya.",
-        "sections": [
-          {
-            "name": "Vengeance (Arlott)",
-            "slot": "Skill 2",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Damage Dasar",
-                "before": "110-310",
-                "after": "135-335"
-              }
-            ]
-          },
-          {
-            "name": "Final Slash",
-            "slot": "Terakhir",
-            "type": "buff",
-            "tag": null,
-            "generic": false,
-            "changes": [
-              {
-                "label": "Pendinginan",
-                "before": "30-24s",
-                "after": "24-18s"
-              }
-            ]
-          }
-        ],
-        "slug": "arlott"
-      }
-    ],
-    "sections": [
-      {
-        "category": "system",
-        "title": "Penyesuaian Medan Perang",
-        "entries": [],
-        "lines": [
-          {
-            "text": "Sedikit meningkatkan waktu yang dibutuhkan musuh untuk menghilang setelah memasuki semak-semak.",
-            "level": 1,
-            "type": null
-          },
-          {
-            "text": "Meningkatkan kecepatan giliran hero.",
-            "level": 1,
-            "type": null
-          },
-          {
-            "text": "Golden Staff sekarang dapat memicu tumpukan Pasif Yu Zhong dengan benar.",
-            "level": 1,
-            "type": null
-          }
-        ]
-      },
-      {
-        "category": "system",
-        "title": "Perbaikan Bug",
-        "entries": [],
-        "lines": [
-          {
-            "text": "Memperbaiki masalah di mana Ultimate Dyrroth akan terganggu saat terlempar ke udara.",
-            "level": 1,
-            "type": null
-          }
-        ]
-      }
-    ],
-    "balance": {
-      "buff": 5,
-      "nerf": 2,
-      "adjust": 5
     }
   }
 }

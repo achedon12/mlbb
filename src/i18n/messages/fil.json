@@ -307,9 +307,9 @@
     "theme": {
       "label": "Tema",
       "auto": "Auto",
-      "light": "Maliwanag",
+      "light": "Maaliwalas",
       "dark": "Madilim",
-      "cycle": "Tema: {current}. Lumipat sa {next}"
+      "cycle": "Tema: {current}. Lumipat sa tema {next}"
     }
   },
   "language": {
@@ -381,14 +381,14 @@
       },
       "strengths": "Mga lakas",
       "weaknesses": "Mga kahinaan",
-      "overviewTitle": "Ang mahalaga",
-      "overviewNote": "Wala pang sumusulat ng pagsusuri tungkol kay {name}: galing ang buod na ito sa mga sukat sa ranked na laro.",
+      "overviewTitle": "Ang mga mahahalaga",
+      "overviewNote": "Wala pang nagsulat ng pagsusuri ng {name}: ang buod na ito ay kinuha mula sa mga nakararanggo na sukat ng bahagi.",
       "analysisTranslated": "Isinulat ang analysis sa French at isinalin nang awtomatiko.",
       "contribute": "Mag-ambag sa analysis na ito →",
       "overview": {
-        "matchups": "Pinakanahihirapan si {name} laban kina {weak} at pinakamalakas laban kina {strong}.",
-        "matchupsWeak": "Pinakanahihirapan si {name} laban kina {weak}.",
-        "teammates": "Pinakamahusay na kakampi: {teammates}."
+        "matchups": "Ang {name} ay higit na nagdurusa laban sa {weak} at pinakamahusay na nagagawa laban sa {strong}.",
+        "matchupsWeak": "{name} naghihirap lalo na laban sa {weak}.",
+        "teammates": "Pinakamahusay na mga kakampi: {teammates}."
       },
       "countersIntro": "Batay sa in-game win rate: ipinapakita ng pagitan sa points kung gaano gumagalaw ang win rate ni {name} laban sa bawat kalaban.",
       "countersRef": "Baseline na win rate: {rate}%.",
@@ -496,7 +496,7 @@
     },
     "itemsList": {
       "search": "Maghanap ng item, stat o passive",
-      "none": "Walang item na tugma sa mga filter na ito.",
+      "none": "Walang bagay na tumutugma sa mga filter na ito.",
       "account": "{n} item",
       "countOf": "sa {total}",
       "price": "Presyo:",
@@ -584,7 +584,7 @@
       "all": "Lahat ng balita"
     },
     "tierList": {
-      "title": "MLBB tier list",
+      "title": "Tier list MLBB",
       "lead": "Hindi opinyon ang ranking na ito: kinukuwenta ito mula sa win at ban rate na iniulat ng laro, at kusang nire-rebuild sa bawat sync.",
       "metaDescription": "Tier list ng Mobile Legends: Bang Bang na kinukuwenta mula sa win at ban rate na iniulat ng laro. Kinukuwenta ulit sa bawat sync, walang opinyon.",
       "ogDescription": "Ranking na kinuwenta mula sa win at ban rate ng laro.",
@@ -684,7 +684,7 @@
     },
     "patchNotes": {
       "title": "Patch notes",
-      "heading": "MLBB patch notes",
+      "heading": "MLBB notes patch",
       "lead": "Kinopya rito ang laman ng mga kamakailang update, section by section. Nakalista pa rin ang mga mas lumang patch, may link sa orihinal nilang page.",
       "metaDescription": "Ang {n} patch ng Mobile Legends: Bang Bang. Mababasa mismo rito ang detalye ng mga kamakailang update, nang hindi umaalis sa site.",
       "ogDescription": "Ang {n} patch ng laro, kasama ang detalye ng mga pinakabago.",
@@ -695,7 +695,7 @@
       "older": "Hindi buong kinopya ang mga mas lumang patch — ilang megabyte ang aabutin ng laman nila para sa mga bersyong wala nang naglalaro.",
       "officialDescription": "Official notes ng update {version} ng Mobile Legends: Bang Bang: mga bagong hero, adjustment at pagbabago sa item.",
       "officialShare": "Notes ng update {version}.",
-      "analysisLink": "Basahin ang aming analysis ng patch {v}",
+      "analysisLink": "Basahin ang aming pagsusuri sa patch {v}",
       "official": "Official notes",
       "nSections": "{n} section",
       "all": "Lahat ng patch notes",
@@ -1192,11 +1192,11 @@
     },
     "seo": {
       "hero": {
-        "title": "{name} MLBB Build, Emblem at Counter ({tier} Tier, Patch {v})",
-        "titleNoTier": "{name} MLBB Build, Emblem at Counter (Patch {v})",
+        "title": "{name} MLBB: build, emblem, counter (tier {tier}, patch {v})",
+        "titleNoTier": "{name} MLBB: build, emblem, counter (patch {v})",
         "titleShort": "{name} Build, Emblem at Counter (Patch {v})",
-        "counters": "Pinakamahusay na counter laban kay {name} sa {rank}: {counters}.",
-        "countersAll": "Pinakamahusay na counter laban kay {name} sa lahat ng rank: {counters}.",
+        "counters": "Pinakamahusay na mga counter mula {name} hanggang {rank}: {counters}.",
+        "countersAll": "Pinakamahusay na mga counter ng {name}, pinagsama ang lahat ng ranggo: {counters}.",
         "build": "Pinakamadalas gamiting build: {items}.",
         "buildEmblem": "Pinakamadalas gamiting build: {items}, {emblem} emblem.",
         "rate": "{winRate} win rate, {tier} tier."
@@ -1281,7 +1281,7 @@
       },
       "quiz": {
         "title": "MLBB Quiz: Daily Hero Guessing Game",
-        "description": "Araw-araw na Mobile Legends quiz: hulaan ang hero mula sa skill, skin o kuwento niya, hanapin ang item at piliin ang mas mataas na win rate. Libre."
+        "description": "Pang-araw-araw na Pagsusulit sa Mobile Legends: Hulaan ang hero batay sa isang spell, skin o kuwento, hanapin ang item at ang pinakamahusay na win rate. Libre."
       },
       "tierMaker": {
         "title": "MLBB Tier List Maker: Gumawa at Mag-share ng Tier List Mo",
@@ -2489,10 +2489,10 @@
         "allMonths": "Lahat ng buwan",
         "yearLink": "Bawat skin na inilabas noong {year}",
         "next": {
-          "title": "Mag-explore pa",
-          "heroes": "Mga hero na tampok ngayong buwan",
-          "heroLink": "Build ni {name}",
-          "related": "Mga kaugnay na page"
+          "title": "Para sa higit pa",
+          "heroes": "Mga hero na itinampok ngayong buwan",
+          "heroLink": "Buuin {name}",
+          "related": "Mga kaugnay na pahina"
         }
       },
       "entry": {
@@ -2907,12 +2907,12 @@
         "readVersion": "Lahat ng notes ng version {v}"
       },
       "archived": {
-        "title": "Archive ng mga tala ng Advance Server",
-        "lead": "Ang Advance Server ang test server ng Mobile Legends. Tumigil na ang community wiki sa pagdodokumento nito pagkatapos ng version {v}: iniingatan ng mga page na ito, bilang archive, ang mga talang nailathala hanggang noon. Para sa kung ano ang nasa laro ngayon, tingnan ang kasalukuyang patch notes.",
-        "latest": "Huling na-archive na version",
-        "current": "Kasalukuyang patch notes ({v})",
-        "seoTitle": "MLBB Advance Server archive: mga test note hanggang {v}",
-        "seoDescription": "Archive ng mga tala ng Advance Server, ang test server ng Mobile Legends, hanggang version {version}. Hindi na ito dinodokumento ng wiki."
+        "title": "Mga Advance Server Notes Archives",
+        "lead": "Ang Advance Server ay ang test server para sa Mobile Legends. Hindi na ito idodokumento ng wiki ng komunidad mula noong bersyon {v}: pinapanatili ng mga pahinang ito, sa mga archive, ang mga tala na nai-publish hanggang noon. Para sa kung ano ang in-game ngayon, tingnan ang kasalukuyang mga patch notes.",
+        "latest": "Pinakabagong naka-archive na bersyon",
+        "current": "Kasalukuyang mga tala sa patch ({v})",
+        "seoTitle": "Mga archive ng Advance Server MLBB: mga marka ng pagsusulit hanggang {v}",
+        "seoDescription": "Mga archive ng mga tala mula sa Advance Server, ang Mobile Legends test server, hanggang sa bersyon {version}. Hindi na idodokumento ng wiki ang server na ito."
       }
     },
     "esports": {
@@ -5533,14 +5533,14 @@
     },
     "meta": {
       "title": "Ang meta ng patch {version}",
-      "top5": "Top 5 ng patch",
-      "topLabel": "No. {rank}, tier {tier}: {win} win rate, {ban} ban rate",
+      "top5": "Nangungunang 5 ng patch",
+      "topLabel": "Hindi.{rank}, antas {tier}: {win} mga tagumpay, {ban} ban",
       "win": "Pinakamataas na win rate",
       "moverRate": {
         "winRate": "Win",
         "banRate": "Ban"
       },
-      "rules": "ang nangunguna sa patch {version}"
+      "rules": "nangingibabaw ang patch {version}"
     },
     "patch": {
       "lead": "{n} hero ang binago noong {date}, kasama ang nasukat na pagbabago sa kanilang win rate mula noon.",
@@ -5548,21 +5548,21 @@
       "newHero": "Bagong hero: {name}",
       "metaReport": "Patch meta report",
       "word": "Patch",
-      "headline": "{n} hero ang binago noong {date}",
-      "mover": "Pinakamalaking galaw mula sa patch: {hero}"
+      "headline": "{n} mga hero na niretoke sa {date}",
+      "mover": "Pinakamalaking pagkakaiba mula noong patch: {hero}"
     },
     "live": {
       "allEvents": "Lahat ng event",
       "collector": "Collector skin",
       "skinAlt": "{skin}, isang skin ni {hero}",
-      "skinOfHero": "Skin ni {hero}",
-      "seeSkin": "Tingnan ang skin"
+      "skinOfHero": "Hitsura ng {hero}",
+      "seeSkin": "Tingnan ang hitsura"
     },
     "daily": {
       "title": "Mga daily game",
       "lead": "Bagong round araw-araw, pareho para sa bawat player.",
-      "playDle": "Laruin ang MLBBdle",
-      "playQuiz": "Simulan ang quiz ngayon"
+      "playDle": "Maglaro ng MLBBdle",
+      "playQuiz": "Simulan ang pagsusulit ngayong araw"
     },
     "readNotes": "Basahin ang patch notes",
     "trends": {
@@ -5573,10 +5573,10 @@
       "noRise": "Walang hero na malinaw na umaangat ngayong linggo.",
       "noFall": "Walang hero na malinaw na bumababa ngayong linggo."
     },
-    "fact": "Patch {version} · {n} hero na nasukat noong {date}",
+    "fact": "Patch {version} · {n} hero na sinusukat sa {date}",
     "artCaption": "Larawan: {skin}",
     "jump": {
-      "title": "Galugarin ang MLBBDex"
+      "title": "I-explore ang MLBBEx"
     }
   },
   "categories": {
@@ -5932,7 +5932,7 @@
           "ul": [
             "Mga antas ng tier list: score = win rate + {weightBan} × ban rate. S+ mula sa {tierSPlus} puntos, S mula sa {tierS}, A mula sa {tierA}, B mula sa {tierB}, C sa ibaba. Ang pick rate ay hindi pumapasok sa marka.",
             "Ang parehong pagkalkula ay inuulit para sa bawat rank slice (Epic, Legend, Mythical, Mythical Honor, Mythical Glory), para sa bawat lane at para sa bawat role.",
-            "Pagiging maaasahan: ang win rate na nasukat sa kaunting laro ay inilalapit sa 50% ayon sa laki ng sample nito (ang agwat sa 50% ay nananatili sa bahaging pick / (pick + {reliability})). Ang hero na pinili sa mas mababa sa {reliability}% ng mga laro, o nababawasan ng higit sa {gapFragile} puntos dahil sa pagwawastong ito, ay nananatiling niraranggo kasama ang sarili niyang mga numero, pero may asterisk at inilalagay pagkatapos ng mga hero na maaasahan ang sukat sa parehong tier. Sa loob ng isang tier, sinusunod ang naitamang score, at ang No. 1 at ang podium ay para lamang sa mga hero na maaasahan ang sukat.",
+            "Pagiging maaasahan: ang win rate na sinusukat sa ilang laro ay nababawasan sa humigit-kumulang 50% na proporsyon sa sample nito (ang pagkakaiba sa 50% ay nagpapanatili sa bahagi ng pagpili / (pagpili + {reliability})). Ang isang hero na pinili sa mas mababa sa {reliability}% ng mga laro, o kung saan ang pagwawasto na ito ay nag-aalis ng higit sa {gapFragile} puntos, ay nananatiling naka-rank sa sarili nitong mga numero, ngunit ito ay minarkahan ng asterisk at inilalagay pagkatapos ng mapagkakatiwalaang sinusukat na hero ng tier nito. Sa isang antas, ang pagkakasunud-sunod ay sumusunod sa naitama na marka, at ang No. 1 at ang podium ay napupunta lamang sa mga bayaning nasusukat nang mapagkakatiwalaan.",
             "Mga Trend: ang ebolusyon ng win rate sa loob ng pitong araw ay ipinapakita lamang mula sa {notable} point difference; sa ibaba, sumasama ito sa pag-ikot.",
             "Epekto ng isang patch: para sa bawat binagong hero, ang average na win rate ng {daysImpact} araw pagkatapos ng patch, kumpara sa {daysImpact} araw bago ito, hindi kasama ang araw mismo. Ito ay tumatagal ng hindi bababa sa {minImpact} araw na sinusukat sa bawat panig; isang pagkakaiba na mas mababa sa {thresholdImpact} punto ay ipinapakita sa kulay abo, bilang hindi makabuluhan.",
             "History: Ginagamit lang ang API sa huling tatlumpung araw. Pinapanatili ng site ang bawat pagbabasa mula noong {historyStart}, araw-araw sa nakalipas na {dailyDays} araw, pagkatapos ay sa average bawat linggo. Ang mga lumang linggo ay hindi ginagamit upang sukatin ang epekto ng isang patch.",
@@ -6126,8 +6126,8 @@
       "unknown": "Walang account na tugma sa ID at server na ito.",
       "unavailable": "Pansamantalang hindi available ang serbisyo.",
       "wrongCode": "Mali o expired na ang code.",
-      "tooMany": "Masyadong maraming pagsubok. Maghintay ng ilang minuto, saka subukan ulit.",
-      "tooManyAttempts": "Masyadong maraming maling code. Humingi ng bagong code para subukan ulit."
+      "tooMany": "Masyadong maraming pagtatangka. Maghintay ng ilang minuto, pagkatapos ay subukang muli.",
+      "tooManyAttempts": "Masyadong maraming masamang code. Humiling ng bagong code upang subukang muli."
     },
     "steps": "Mga hakbang sa koneksyon",
     "step1": "Iyong ID",
@@ -6965,7 +6965,7 @@
     "builtBy": "Sa mga build ni {heroes}",
     "minutes": "{n} min basahin",
     "skinsCount": "skin",
-    "buildsCount": "naibahaging build",
+    "buildsCount": "nakabahaging mga build",
     "latestSkin": "Pinakabagong labas: {skin} ({hero})",
     "starlight": "StarLight ng buwan: {skin} ({hero})",
     "games": "larong nasuri",
@@ -6976,11 +6976,11 @@
     "game": "Laro ng araw",
     "toolsKicker": "Libreng mga tool",
     "heroesCount": "hero",
-    "regions": "rehiyon",
-    "sources": "pinagmulan",
-    "modesCount": "{n} game mode",
-    "ranksCount": "{n} rank",
-    "duelEdge": "puntos ng win rate para kay {hero} sa tapatan"
+    "regions": "mga rehiyon",
+    "sources": "pinagmumulan",
+    "modesCount": "{n} mga mode ng laro",
+    "ranksCount": "{n} ranggo",
+    "duelEdge": "winrate points para sa {hero} sa duel"
   },
   "visualStatus": {
     "provisional": "Pansamantala",
@@ -7018,8 +7018,8 @@
     "history": {
       "link": "Kasaysayan ng {hero}"
     },
-    "manifesto": "{days} araw ng mga rate na itinago, {heroes} hero na sinusukat araw-araw, {languages} wika, libre at walang ads.",
-    "manifestoShort": "{heroes} hero na sinusukat araw-araw, {languages} wika, libre at walang ads."
+    "manifesto": "{days} araw ng mga rate na pinananatili, {heroes} hero na sinusukat araw-araw, {languages} wika, libre at walang advertising.",
+    "manifestoShort": "{heroes} hero na sinusukat araw-araw, {languages} wika, libre at walang advertising."
   },
   "shareImage": {
     "button": "Ibahagi sa larawan",
@@ -7215,13 +7215,13 @@
     }
   },
   "support": {
-    "footer": "Suportahan ang MLBBDex",
-    "menuDesc": "Donasyon para manatiling libre ang site",
+    "footer": "Suportahan ang MLBBEx",
+    "menuDesc": "Isang donasyon upang mapanatiling libre ang site",
     "title": "Suportahan ang proyekto",
-    "body": "Isang tao lang ang gumagawa ng MLBBDex, sa kanyang libreng oras. Nakakatulong ang donasyon sa pagbayad ng server, ng domain at ng mga oras na ginugugol para panatilihing updated ang data.",
-    "free": "Mananatiling libre at walang ads ang site, mag-donate ka man o hindi.",
-    "cardTitle": "Tumatakbo si Dex dahil sa inyo ☕",
-    "cardBody": "Libre at walang ads ang MLBBDex. Nakakatulong ang maliit na donasyon sa pagbayad ng server at domain.",
-    "later": "Mamaya na"
+    "body": "Ang MLBBDex ay ginawa ng isang solong tao, sa kanilang libreng oras. Ang isang donasyon ay tumutulong sa pagbabayad para sa server, domain name at mga oras na ginugol sa pagpapanatiling napapanahon ang data.",
+    "free": "Ang site ay nananatiling libre at walang advertising, mag-donate ka man o hindi.",
+    "cardTitle": "Tumatakbo si Dex salamat sa iyo ☕",
+    "cardBody": "Ang MLBBEx ay libre at walang ad. Ang isang maliit na donasyon ay nakakatulong sa pagbabayad para sa server at domain.",
+    "later": "Mamaya"
   }
 }

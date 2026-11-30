@@ -1,7 +1,524 @@
 {
   "source": "https://mobilelegends.fandom.com/wiki/Advanced_Server",
-  "syncedAt": "2026-11-19",
+  "syncedAt": "2026-11-30",
   "versions": [
+    {
+      "version": "2.2.32",
+      "title": "Patch Notes 2.2.32 (Advanced Server)",
+      "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.32_(Advanced_Server)",
+      "date": "2026-11-29",
+      "dateSource": "wiki",
+      "summary": "Hero Adjustments for 5 heroes, including Revamped Natalia and Dori · Gatotkaca Gameplay Improvements · Main Interface and System Optimizations · Bang Bang Mode Skill Draft Adjustments",
+      "designerNotes": [],
+      "newHeroes": [],
+      "heroes": [
+        {
+          "name": "Ixia",
+          "type": "buff",
+          "tag": null,
+          "intro": "Ixia cannot move during her Ultimate, which limits the value of Skill 1's Movement Speed boost. This has also made players less inclined to buy Boots for her. We've therefore made Movement Speed more valuable to her.",
+          "sections": [
+            {
+              "name": "Skill 3",
+              "slot": null,
+              "type": "buff",
+              "tag": null,
+              "generic": true,
+              "changes": [
+                {
+                  "text": "New Effect: While in the Full Barrage state, Ixia converts every 2 points of extra Movement Speed into 1% Attack Speed. She can gain up to 100% Attack Speed this way."
+                }
+              ]
+            },
+            {
+              "name": "Passive",
+              "slot": null,
+              "type": "adjust",
+              "tag": null,
+              "generic": true,
+              "changes": [
+                {
+                  "text": "Removed Effect: Converts every 1% Crit Chance into 3 Physical Attack."
+                },
+                {
+                  "text": "Removed Effect: Converts every 1% Crit Damage into 2 Physical Attack."
+                },
+                {
+                  "label": "Dash Damage",
+                  "before": "300 (+110% Total Physical Attack)",
+                  "after": "300 (+ 25 x Hero Level) (+ 80% Total Physical Attack) (only the Physical Attack Bonus portion can Crit)."
+                },
+                {
+                  "text": "New Effect: Deals 125% dash damage to creeps."
+                }
+              ]
+            },
+            {
+              "name": "Skill 1",
+              "slot": null,
+              "type": "buff",
+              "tag": null,
+              "generic": true,
+              "changes": [
+                {
+                  "text": "New Effect: Deals 150% extra damage to minions."
+                }
+              ]
+            }
+          ],
+          "slug": "ixia"
+        },
+        {
+          "name": "Popol and Kupa",
+          "type": "nerf",
+          "tag": null,
+          "intro": "Slightly reduced Popol and Kupa's strength as a Jungler.",
+          "sections": [
+            {
+              "name": "Passive",
+              "slot": null,
+              "type": "nerf",
+              "tag": null,
+              "generic": true,
+              "changes": [
+                {
+                  "label": "Kupa's Extra Damage to Creeps",
+                  "before": "77 + 3 x Hero Level",
+                  "after": "70"
+                }
+              ]
+            },
+            {
+              "name": "Skill 1",
+              "slot": null,
+              "type": "nerf",
+              "tag": null,
+              "generic": true,
+              "changes": [
+                {
+                  "label": "Attack Speed Gained per Mark Stack",
+                  "before": "6%-10%",
+                  "after": "6%"
+                }
+              ]
+            },
+            {
+              "name": "Skill 2",
+              "slot": null,
+              "type": "nerf",
+              "tag": null,
+              "generic": true,
+              "changes": [
+                {
+                  "label": "Extra Movement Speed",
+                  "before": "250-400",
+                  "after": "250-355"
+                }
+              ]
+            }
+          ],
+          "slug": "popol-and-kupa"
+        },
+        {
+          "name": "Atlas",
+          "type": "nerf",
+          "tag": null,
+          "intro": "Partially reverted the previous increase to Atlas's durability.",
+          "sections": [
+            {
+              "name": "Passive",
+              "slot": null,
+              "type": "nerf",
+              "tag": null,
+              "generic": true,
+              "changes": [
+                {
+                  "label": "Physical & Magic Defense Gained During Frigid Breath",
+                  "before": "25 (+0.8% Extra HP)",
+                  "after": "20 (+0.7% Extra HP)"
+                }
+              ]
+            }
+          ],
+          "slug": "atlas"
+        },
+        {
+          "name": "Dori",
+          "type": "adjust",
+          "tag": null,
+          "intro": "Reverted Skill 2's cooldown and removed its Movement Speed boost.",
+          "sections": [
+            {
+              "name": "Skill 2",
+              "slot": null,
+              "type": "adjust",
+              "tag": null,
+              "generic": true,
+              "changes": [
+                {
+                  "label": "Cooldown",
+                  "before": "4.5s",
+                  "after": "3.5s"
+                },
+                {
+                  "text": "Removed the Movement Speed boost gained after hitting a target."
+                }
+              ]
+            }
+          ],
+          "slug": "dori"
+        }
+      ],
+      "sections": [
+        {
+          "category": "system",
+          "title": "A. Gatotkaca Gameplay Improvements",
+          "entries": [],
+          "lines": [
+            {
+              "text": "We've noticed that keeping the landing area in view is far more important than tracking Gatotkaca's position during his Ultimate. Once he begins casting his Ultimate, the camera now stays on the landing area instead of returning to him. This keeps the entire landing area visible throughout the cast.",
+              "level": 0,
+              "type": null
+            }
+          ]
+        },
+        {
+          "category": "system",
+          "title": "A. Main Interface - Featured Hero Update",
+          "entries": [],
+          "lines": [
+            {
+              "text": "Updated the main screen to feature the new hero Dori using the new video display feature.",
+              "level": 1,
+              "type": null
+            }
+          ]
+        },
+        {
+          "category": "system",
+          "title": "B. Main Interface Clarity Optimizations",
+          "entries": [],
+          "lines": [
+            {
+              "text": "To keep the main interface clean and clear, the [Manage Resources] shortcut will be hidden once all additional resources are downloaded. The page will still be accessible via Settings > Manage Resources.",
+              "level": 1,
+              "type": null
+            }
+          ]
+        },
+        {
+          "category": "system",
+          "title": "Hero Wallpapers",
+          "entries": [],
+          "lines": [
+            {
+              "text": "Go to any hero's display background. Tap [Wallpaper] in the bottom-left corner to browse high-resolution hero and skin artwork. Save it to your device with one tap and set your favorite hero as your phone wallpaper.",
+              "level": 1,
+              "type": null
+            }
+          ]
+        },
+        {
+          "category": "system",
+          "title": "A. Bang Bang Mode",
+          "entries": [],
+          "lines": [
+            {
+              "text": "[Bang Bang: Skill Draft Adjustments]",
+              "level": 0,
+              "type": null
+            },
+            {
+              "text": "1. Removed the restriction on Yu Zhong's Ultimate while Sora's Ultimate is active.",
+              "level": 1,
+              "type": null
+            },
+            {
+              "text": "2. Disabled the Ultimates of Aldous, Classic Zilong, Lylia, and Argus while Zhask or Angela is attached via their Ultimate. This prevents accidental taps from wasting their Ultimates. Moved Hirara's selected skill button so it no longer overlaps with the player's own skill buttons.",
+              "level": 1,
+              "type": null
+            },
+            {
+              "text": "3. Also disabled Layla's and Aurora's Ultimates while Yu Zhong's Ultimate is active.",
+              "level": 1,
+              "type": null
+            },
+            {
+              "text": "4. Also disabled Xavier's Ultimate while Balmond's Skill 2 is active.",
+              "level": 1,
+              "type": null
+            },
+            {
+              "text": "[Other Adjustments]",
+              "level": 0,
+              "type": null
+            },
+            {
+              "text": "1. General Mode Attribute Adjustment: Greatly reduced Regen's cooldown.",
+              "level": 1,
+              "type": null
+            },
+            {
+              "text": "2. General Attributes for Skill Draft Buffs: Greatly increased base Movement Speed.",
+              "level": 1,
+              "type": null
+            },
+            {
+              "text": "3. You can now complete 5VS5 event tasks in Bang Bang Mode.",
+              "level": 1,
+              "type": null
+            }
+          ]
+        }
+      ],
+      "balance": {
+        "buff": 1,
+        "nerf": 2,
+        "adjust": 1
+      }
+    },
+    {
+      "version": "2.2.30",
+      "title": "Patch Notes 2.2.30 (Advanced Server)",
+      "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.30_(Advanced_Server)",
+      "date": "2026-11-29",
+      "dateSource": "wiki",
+      "summary": "Hero Adjustments for 5 heroes, including Revamped Natalia, Atlas, and Aldous · Battlefield Effect Test: Glowing Lantern · Control Optimizations · New Bang Bang Mode introduced",
+      "designerNotes": [],
+      "newHeroes": [],
+      "heroes": [
+        {
+          "name": "Atlas",
+          "type": "buff",
+          "tag": null,
+          "intro": "We previously reduced Atlas's crowd control capabilities. This time, we've moderately increased his durability to help him absorb damage after engaging. Passive:",
+          "sections": [
+            {
+              "name": null,
+              "slot": null,
+              "type": null,
+              "tag": null,
+              "generic": false,
+              "changes": [
+                {
+                  "label": "Physical & Magic Defense gained during Frigid Breath",
+                  "before": "20 (+0.5% Extra HP)",
+                  "after": "25 (+0.8% Extra HP)"
+                }
+              ]
+            }
+          ],
+          "slug": "atlas"
+        },
+        {
+          "name": "Aldous",
+          "type": "buff",
+          "tag": null,
+          "intro": "Slightly reduced Skill 2's cooldown. Skill 2:",
+          "sections": [
+            {
+              "name": null,
+              "slot": null,
+              "type": null,
+              "tag": null,
+              "generic": false,
+              "changes": [
+                {
+                  "label": "Cooldown",
+                  "before": "9.5s",
+                  "after": "8s"
+                }
+              ]
+            }
+          ],
+          "slug": "aldous"
+        },
+        {
+          "name": "Dori",
+          "type": "nerf",
+          "tag": null,
+          "intro": "Slightly increased the cooldowns of control skills. Skill 1:",
+          "sections": [
+            {
+              "name": null,
+              "slot": null,
+              "type": null,
+              "tag": null,
+              "generic": false,
+              "changes": [
+                {
+                  "label": "Cooldown",
+                  "before": "12-10s",
+                  "after": "14-10s"
+                },
+                {
+                  "label": "Cooldown",
+                  "before": "12-10s",
+                  "after": "14-10s"
+                }
+              ]
+            }
+          ],
+          "slug": "dori"
+        },
+        {
+          "name": "Masha",
+          "type": "nerf",
+          "tag": null,
+          "intro": "Masha's skill improvements made Wound easier to trigger, and her claw strikes more frequent. To compensate, we've slightly reduced her Wound damage and HP Regen. Passive:",
+          "sections": [
+            {
+              "name": null,
+              "slot": null,
+              "type": null,
+              "tag": null,
+              "generic": false,
+              "changes": [
+                {
+                  "label": "Passive Damage",
+                  "before": "Extra Physical Damage equal to 3%",
+                  "after": "2% of Max HP"
+                },
+                {
+                  "label": "Passive HP Regen",
+                  "before": "4-10% Max HP",
+                  "after": "3-6% Max HP"
+                },
+                {
+                  "label": "Damage",
+                  "before": "120-240 (+ 80% Extra Physical Attack)",
+                  "after": "60-240 (+40% Extra Physical Attack)"
+                }
+              ]
+            }
+          ],
+          "slug": "masha"
+        }
+      ],
+      "sections": [
+        {
+          "category": "system",
+          "title": "A. Battlefield Effect Test",
+          "entries": [],
+          "lines": [
+            {
+              "text": "[Glowing Lantern]",
+              "level": 0,
+              "type": null
+            },
+            {
+              "text": "Added two new buffs for the Lantern Bearer:",
+              "level": 0,
+              "type": null
+            },
+            {
+              "text": "1. Quick Respawn: Respawn time is greatly reduced for the first death each round.",
+              "level": 1,
+              "type": null
+            },
+            {
+              "text": "2. Extra Bounty: Minion kills, creep kills, and enemy hero kills or assists grant substantial extra Gold.",
+              "level": 1,
+              "type": null
+            },
+            {
+              "text": "Wield the Golden Lantern for a greater advantage in battle!",
+              "level": 0,
+              "type": null
+            },
+            {
+              "text": "Note: This mode is currently being tested and will be available from time to time during the testing period. Please refer to the in-game information for its actual availability. Thank you for your understanding!",
+              "level": 0,
+              "type": null
+            }
+          ]
+        },
+        {
+          "category": "system",
+          "title": "B. Control Optimizations",
+          "entries": [],
+          "lines": [
+            {
+              "text": "1. Enabled a directional aiming indicator for some heroes, even with Basic Attack Smart Targeting disabled. Hold and drag Basic Attack to display it.",
+              "level": 1,
+              "type": null
+            },
+            {
+              "text": "2. Added a fixed camera offset option to keep the battlefield in view in a chosen direction. This should reduce the need to repeatedly drag the screen.",
+              "level": 1,
+              "type": null
+            },
+            {
+              "text": "3. Tap the small camera button to offset the camera in the hero's movement direction. Tap again to recenter.",
+              "level": 1,
+              "type": null
+            },
+            {
+              "text": "4. Hold the small camera button to open the direction wheel. Drag to choose the camera offset direction, then release to lock it in.",
+              "level": 1,
+              "type": null
+            }
+          ]
+        },
+        {
+          "category": "system",
+          "title": "A. Bang Bang Mode",
+          "entries": [],
+          "lines": [
+            {
+              "text": "Dear Player, to bring you a more diverse and fast-paced 5VS5 experience, we plan to launch the new [Bang Bang Mode] on 10/30.",
+              "level": 0,
+              "type": null
+            },
+            {
+              "text": "[Bang Bang Mode Guide]",
+              "level": 0,
+              "type": null
+            },
+            {
+              "text": "Welcome to Bang Bang Mode! This is a fast-paced 5VS5 mode with no restrictions on role selection. Gold and EXP from creeps and minions are granted in full to up to 2 players within range. At the 8-minute mark, both teams summon a Golem, and all players are confined to a small area in Mid Lane. Defeat the enemy Golem to win the match-and the final team fight! Bang Bang Mode will feature different gameplay variants over time. The current variant will be shown at the mode's entry point. We'll start with Bang Bang Overdrive, Bang Bang Skill Draft, and Bang Bang Physique. These variants will rotate every 3 days.",
+              "level": 0,
+              "type": null
+            },
+            {
+              "text": "[Bang Bang Overdrive Guide]",
+              "level": 0,
+              "type": null
+            },
+            {
+              "text": "In Bang Bang Overdrive, all players start with increased Cooldown Reduction and Attack Speed, with higher caps for both. The level and Equipment caps are also increased. After the first kill, one random player gains Overdrive Core for 1 minute each minute! The Overdrive Core further increases their Cooldown Reduction, Attack Speed, and respective caps! After 6 minutes, all players gain Overdrive Core for nonstop action!",
+              "level": 0,
+              "type": null
+            },
+            {
+              "text": "[Bang Bang Skill Draft Guide]",
+              "level": 0,
+              "type": null
+            },
+            {
+              "text": "Heroes are learning from one another across the battlefield! In Bang Bang Skill Draft, heroes gain 1 skill from another hero at 1, 4, and 7 minutes. Skills are gained through a mix of random draws and player choice. Combine fun and powerful skills to create a one-of-a-kind hero with limitless potential! The skill level of skills gained increases each round!",
+              "level": 0,
+              "type": null
+            },
+            {
+              "text": "[Bang Bang Physique Guide]",
+              "level": 0,
+              "type": null
+            },
+            {
+              "text": "Temper your body and grow ever stronger! In Bang Bang Physique, keep completing the task you chose at the start of the match to earn Physique Potions. Drink them for unlimited stat growth!",
+              "level": 0,
+              "type": null
+            }
+          ]
+        }
+      ],
+      "balance": {
+        "buff": 2,
+        "nerf": 2,
+        "adjust": 0
+      }
+    },
     {
       "version": "1.8.92",
       "title": "Patch Notes 1.8.92 (Advanced Server)",
@@ -15295,1462 +15812,19 @@
         "nerf": 13,
         "adjust": 1
       }
-    },
+    }
+  ],
+  "archive": [
     {
       "version": "1.8.24",
       "title": "Patch Notes 1.8.24 (Advanced Server)",
-      "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_1.8.24_(Advanced_Server)",
-      "date": "2023-09-27",
-      "dateSource": "notes",
-      "summary": "Aurora revamp, Argus YSS and Balmond experiments, and Selena Moskov nerf",
-      "designerNotes": [],
-      "newHeroes": [
-        {
-          "title": "Revamped Hero: Frost Oracle - Aurora",
-          "slug": "aurora",
-          "kind": "revamp"
-        }
-      ],
-      "heroes": [
-        {
-          "name": "Argus",
-          "type": "buff",
-          "tag": null,
-          "intro": "Experimental Adjustments: Argus's current gameplay is a bit too bland. His Ultimate seems to be both offensive and defensive, but in fact, it's difficult to achieve the desired effect. The Curse Damage of Meteoric Sword constitutes a lot of his strength, but it doesn't match his style of spamming Basic Attack. So we decided to redesign Argus's skill set and combat experience.",
-          "sections": [
-            {
-              "name": "Warmonger",
-              "slot": "Passive",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Extra Physical Damage",
-                  "before": "155 + 100% Total Physical Attack",
-                  "after": "100% Total Physical Attack"
-                },
-                {
-                  "text": "New Effect: Extra Attack ignores 50% of the target's Physical Defense."
-                },
-                {
-                  "text": "The Skill Recharge logic of the Malice Energy has been adjusted from recharging based on the damage dealt, to recharging every second and on every Basic Attack (critical hit grants extra recharge)."
-                }
-              ]
-            },
-            {
-              "name": "Demonic Grip",
-              "slot": "Skill 1",
-              "type": "adjust",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Slightly reduced the dash distance when used again"
-                },
-                {
-                  "text": "Increased the dash speed when used again"
-                }
-              ]
-            },
-            {
-              "name": "Meteoric Sword",
-              "slot": "Skill 2",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "New Effect: The Meteoric Sword damage now counts as Basic Attack damage and can trigger Attack Effect."
-                },
-                {
-                  "text": "New Effect: The Meteoric Sword's attack interval now shortens as the Attack Speed increases."
-                },
-                {
-                  "text": "New Effect: Argus' Basic Attack against a cursed target will grant double Malice Energy charging speed."
-                },
-                {
-                  "text": "Removed Effect: Curse no longer deals damage."
-                }
-              ]
-            },
-            {
-              "name": "Eternal Evil",
-              "slot": "Ultimate",
-              "type": "adjust",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "New Effect: Argus passively increases the charging speed of the Malice Energy."
-                },
-                {
-                  "text": "Removed Effect: Argus permanently gains 10-30 Physical Attack."
-                }
-              ]
-            }
-          ],
-          "slug": "argus"
-        },
-        {
-          "name": "Yi Sun-shin",
-          "type": "adjust",
-          "tag": null,
-          "intro": "Experimental adjustment: We reworked Yi Sun-shin's Passive to make his Basic Attack purpose clearer. The arrow damage of his Skill 2 has also been greatly increased to create the experience that Yi Sun-shin can destroy the enemy with a single attack after hitting them with a fully charged shot.",
-          "sections": [
-            {
-              "name": "Heavenly Vow",
-              "slot": "Passive",
-              "type": "adjust",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Revamped Effect: The longbow's Basic Attack will add Battle Scars to the target, up to 4 stacks. The glaive's Basic Attack can consume all the Battle Scars on the target and increase the damage of that Basic Attack."
-                }
-              ]
-            },
-            {
-              "name": "Traceless",
-              "slot": "Skill 1",
-              "type": "adjust",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Revamped CD Reduction: Each Battle Scars stack consumed reduces this skill's cooldown by 1s."
-                }
-              ]
-            },
-            {
-              "name": "Blood Floods",
-              "slot": "Skill 2",
-              "type": "adjust",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Removed the slash for Skill 2"
-                },
-                {
-                  "label": "Arrow Damage",
-                  "before": "240-240 + 80% Total Physical Attack",
-                  "after": "240-390 + 80%-130% Total Physical Attack"
-                },
-                {
-                  "text": "This skill can add Battle Scars to the target, and the number of stacks added will increase with the charging time."
-                }
-              ]
-            },
-            {
-              "name": "Mountain Shocker",
-              "slot": "Ultimate",
-              "type": "adjust",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "This skill can add Battle Scars to the target."
-                }
-              ]
-            }
-          ],
-          "slug": "yi-sun-shin"
-        },
-        {
-          "name": "Chang'e",
-          "type": "adjust",
-          "tag": null,
-          "intro": "We want Chang'e to be able to deal good damage without high Passive stacks, and enhance her ability to slow the enemies at the same time.",
-          "sections": [
-            {
-              "name": "Trouble Maker",
-              "slot": "Passive",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Removed the damage increase effect, slows down the target by 1% for each stack, up to 20%."
-                }
-              ]
-            },
-            {
-              "name": "Starmoon Shockwave",
-              "slot": "Skill 1",
-              "type": "adjust",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Damage",
-                  "before": "300-450 + 120% Magic Power",
-                  "after": "350-500 + 130% Magic Power"
-                },
-                {
-                  "label": "Slow Effect",
-                  "before": "20%",
-                  "after": "10%"
-                }
-              ]
-            },
-            {
-              "name": "Crescent Moon",
-              "slot": "Skill 2",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Extra Physical Attack Bonus",
-                  "before": "15%",
-                  "after": "35%"
-                }
-              ]
-            },
-            {
-              "name": "Meteor Shower",
-              "slot": "Ultimate",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Damage",
-                  "before": "50-80 + 30% Magic Power",
-                  "after": "60-90 + 33% Magic Power"
-                }
-              ]
-            }
-          ],
-          "slug": "chang-e"
-        },
-        {
-          "name": "Balmond",
-          "type": "buff",
-          "tag": null,
-          "intro": "Experiment adjustment: Optimized control experience. We want Balmond's combos to be smoother. This adjustment also optimizes the problem that Balmond often misses his Ultimate at close range.",
-          "sections": [
-            {
-              "name": "Cyclone Sweep",
-              "slot": "Skill 2",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "New Effect: Cyclone sweep will not be interrupted by control abilities (it could be interrupted by airborne effect)"
-                },
-                {
-                  "text": "New Effect: Gain 20% Movement Speed bonus during skill cast."
-                },
-                {
-                  "label": "Base Damage",
-                  "before": "50-200 + 50% Total Physical Attack",
-                  "after": "25-100 + 25% Total Physical Attack, double the hit rate (Total Damage remains unchanged)."
-                }
-              ]
-            },
-            {
-              "name": "Lethal Counter",
-              "slot": "Ultimate",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Increased skill range and optimized visual effects"
-                },
-                {
-                  "text": "New Effect: The skill cannot be interrupted by control effects."
-                }
-              ]
-            }
-          ],
-          "slug": "balmond"
-        },
-        {
-          "name": "Moskov",
-          "type": "nerf",
-          "tag": null,
-          "intro": "Since the teleport from Moskov's Ultimate gives him an extremely powerful micro potential, we nerfed his Ultimate damage to balance things out. We also optimized his Basic Attack control while nerfing the power of some other parts.",
-          "sections": [
-            {
-              "name": "Attributes",
-              "slot": null,
-              "type": "nerf",
-              "tag": null,
-              "generic": true,
-              "changes": [
-                {
-                  "label": "Physical Attack Growth",
-                  "before": "15.5",
-                  "after": "12.5"
-                },
-                {
-                  "label": "HP Growth",
-                  "before": "143",
-                  "after": "128"
-                }
-              ]
-            },
-            {
-              "name": "Basic Attack",
-              "slot": null,
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Slightly shortened his Basic Attack's foreswing time to make it smoother."
-                }
-              ]
-            },
-            {
-              "name": "Abyss Walker",
-              "slot": "Skill 1",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Attack Speed Bonus",
-                  "before": "1.15-1.4",
-                  "after": "1.15-1.35"
-                }
-              ]
-            },
-            {
-              "name": "Spear of Destruction",
-              "slot": "Ultimate",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Base Damage",
-                  "before": "500-700",
-                  "after": "340-500"
-                },
-                {
-                  "text": "Reduced Penetrate Damage to 1.1 times Base Damage."
-                }
-              ]
-            }
-          ],
-          "slug": "moskov"
-        },
-        {
-          "name": "Vale",
-          "type": "buff",
-          "tag": null,
-          "intro": "Optimization: Vale's skill effects have been fully upgraded! The overall effects are more in line with the current gameplay.",
-          "sections": [
-            {
-              "name": "Windblow",
-              "slot": "Skill 2",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Remaining whirlwind duration",
-                  "before": "2s",
-                  "after": "1.6s (total damage remains unchanged)"
-                }
-              ]
-            },
-            {
-              "name": "Windstorm",
-              "slot": "Ultimate",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "New Effect: While the Windstorm lasts, it will continue to deal small amounts of damage to enemies within the range."
-                },
-                {
-                  "label": "Windstorm Duration",
-                  "before": "2s",
-                  "after": "1.6s"
-                }
-              ]
-            }
-          ],
-          "slug": "vale"
-        },
-        {
-          "name": "Aldous",
-          "type": "buff",
-          "tag": null,
-          "intro": "After the last adjustment, we found that Aldous' stack building speed has been significantly improved. But we also noticed that players wanted him to be more powerful in the late game. So we decided to make some changes.",
-          "sections": [
-            {
-              "name": "Contract Soul Steal",
-              "slot": "Skill 1",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Soul Steal Upper Limit",
-                  "before": "500",
-                  "after": "800"
-                }
-              ]
-            },
-            {
-              "name": "Contract Chase Fate",
-              "slot": "Ultimate",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Damage",
-                  "before": "400-600 + 10% of target's Max HP",
-                  "after": "250-400 + 8% of target's Max HP"
-                }
-              ]
-            }
-          ],
-          "slug": "aldous"
-        },
-        {
-          "name": "Masha",
-          "type": "buff",
-          "tag": null,
-          "intro": "We found that Masha's Skill 1 is too strong, causing her to be extremely powerful in the mid-game than in the late-game. This adjustment transfers some of the Attack Speed attributes from skills to normal growth, and slightly reduces the cooldown of Skill 1 in the early game.",
-          "sections": [
-            {
-              "name": "Attributes",
-              "slot": null,
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Basic Attack Speed",
-                  "before": "95%",
-                  "after": "103%"
-                },
-                {
-                  "label": "Attack Speed Growth/Level",
-                  "before": "0",
-                  "after": "3%"
-                }
-              ]
-            },
-            {
-              "name": "Wild Power",
-              "slot": "Skill 1",
-              "type": "adjust",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Attack Speed Increase",
-                  "before": "50%-100%",
-                  "after": "50%"
-                },
-                {
-                  "label": "Cooldown",
-                  "before": "12-9s",
-                  "after": "10s"
-                }
-              ]
-            }
-          ],
-          "slug": "masha"
-        },
-        {
-          "name": "Khaleed",
-          "type": "adjust",
-          "tag": null,
-          "intro": "Last week's changes made the damage increase to Khaleed's Skill 1 no longer necessary. So we decided to remove this effect and slightly enhance his ability to clear lanes in the mid-to-late game.",
-          "sections": [
-            {
-              "name": "Desert Tornado",
-              "slot": "Skill 1",
-              "type": "adjust",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Base Damage",
-                  "before": "180-480 + 125% Physical Attack",
-                  "after": "200-525 + 135% Physical Attack"
-                },
-                {
-                  "label": "Removed Effect",
-                  "before": "15% damage increase per hit Damage on Minions: 50%",
-                  "after": "50%-75%"
-                }
-              ]
-            }
-          ],
-          "slug": "khaleed"
-        },
-        {
-          "name": "Selena",
-          "type": "nerf",
-          "tag": null,
-          "intro": "Slightly reduced her strength after we made her easier to play, and optimized her skill descriptions",
-          "sections": [
-            {
-              "name": "Symbiosis",
-              "slot": "Passive",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Basic Attacks under Abyssal form will no longer detonate the Abyssal Mark."
-                },
-                {
-                  "label": "Movement Speed Boost",
-                  "before": "30%-45%",
-                  "after": "20%-50%"
-                },
-                {
-                  "label": "Cooldown",
-                  "before": "4.5s",
-                  "after": "5s"
-                }
-              ]
-            }
-          ],
-          "slug": "selena"
-        },
-        {
-          "name": "Dyrroth",
-          "type": "adjust",
-          "tag": null,
-          "intro": "Dyrroth has been balanced after several adjustments. This time we decided to buff his damage but nerf his cooldown, so that Dyrroth has a better experience when casting skills while maintaining his overall strength.",
-          "sections": [
-            {
-              "name": "Wrath of the Abyss",
-              "slot": "Passive",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Base Damage",
-                  "before": "120% Total Physical Attack",
-                  "after": "130% Total Physical Attack"
-                }
-              ]
-            },
-            {
-              "name": "Burst Strike",
-              "slot": "Skill 1",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Slightly increased the skill cooldown."
-                }
-              ]
-            },
-            {
-              "name": "Spectre Step",
-              "slot": "Skill 2",
-              "type": "adjust",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Slightly increased Damage and CD"
-                }
-              ]
-            }
-          ],
-          "slug": "dyrroth"
-        },
-        {
-          "name": "Ixia",
-          "type": "nerf",
-          "tag": null,
-          "intro": "Decreased Ixia's mid-late game damage potential.",
-          "sections": [
-            {
-              "name": "Attributes",
-              "slot": null,
-              "type": "nerf",
-              "tag": null,
-              "generic": true,
-              "changes": [
-                {
-                  "label": "Physical Attack Growth",
-                  "before": "10",
-                  "after": "7"
-                }
-              ]
-            },
-            {
-              "name": "Siphon Starlium",
-              "slot": "Passive",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Removed the \"Siphon Starlium\" damage growth from the hero's level upgrade."
-                }
-              ]
-            }
-          ],
-          "slug": "ixia"
-        },
-        {
-          "name": "Ixia",
-          "type": "nerf",
-          "tag": null,
-          "intro": "Decreased Ixia's mid-late game damage potential.",
-          "sections": [
-            {
-              "name": "Attributes",
-              "slot": null,
-              "type": "nerf",
-              "tag": null,
-              "generic": true,
-              "changes": [
-                {
-                  "label": "Physical Attack Growth",
-                  "before": "10",
-                  "after": "7"
-                }
-              ]
-            },
-            {
-              "name": "Siphon Starlium",
-              "slot": "Passive",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Removed the \"Siphon Starlium\" damage growth from the hero's level upgrade."
-                }
-              ]
-            }
-          ],
-          "slug": "ixia"
-        },
-        {
-          "name": "Rafaela",
-          "type": "nerf",
-          "tag": null,
-          "intro": "After Rafaela has the slow immunity, her own Movement Speed bonus effect is a bit too high. We decided to decrease the base Movement Speed bonus and increase the Magic Power bonus slightly.",
-          "sections": [
-            {
-              "name": "Holy Healing",
-              "slot": "Skill 2",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Base Movement Speed Bonus",
-                  "before": "30%",
-                  "after": "15%"
-                },
-                {
-                  "label": null,
-                  "before": "Gains 1% extra Movement Speed for every 20 Magic Power",
-                  "after": "Gains 1% extra Movement Speed for every 15 Magic Power"
-                }
-              ]
-            }
-          ],
-          "slug": "rafaela"
-        },
-        {
-          "name": "Joy",
-          "type": "nerf",
-          "tag": null,
-          "intro": "The optimized Joy with cooldown reduction equipment made her cooldown a bit too short in the late game.",
-          "sections": [
-            {
-              "name": "Meow, Rhythm of Joy!",
-              "slot": "Skill 2",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Cooldown",
-                  "before": "6-4s",
-                  "after": "6s at all levels"
-                }
-              ]
-            },
-            {
-              "name": "Ha, Electrifying Beats!",
-              "slot": "Ultimate",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Cooldown",
-                  "before": "24-20s",
-                  "after": "24s at all levels"
-                },
-                {
-                  "label": "Minimum Damage after Decay",
-                  "before": "55%",
-                  "after": "40%"
-                }
-              ]
-            }
-          ],
-          "slug": "joy"
-        },
-        {
-          "name": "Mathilda",
-          "type": "nerf",
-          "tag": null,
-          "intro": "We're happy to see Mathilda back in action, but buffing her seems a bit too much and we're nerfing her strength slightly.",
-          "sections": [
-            {
-              "name": "Guiding Wind",
-              "slot": "Skill 2",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Duration of Ally's Movement Speed Boost",
-                  "before": "2.5s",
-                  "after": "2s"
-                }
-              ]
-            },
-            {
-              "name": "Circling Eagle",
-              "slot": "Ultimate",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Wisp Damage",
-                  "before": "60-70",
-                  "after": "40-60"
-                },
-                {
-                  "label": "Cooldown",
-                  "before": "30s",
-                  "after": "40s"
-                }
-              ]
-            }
-          ],
-          "slug": "mathilda"
-        },
-        {
-          "name": "Floryn",
-          "type": "buff",
-          "tag": null,
-          "intro": "Slightly increased Flower of Hope's damage.",
-          "sections": [
-            {
-              "name": "Dew",
-              "slot": "Passive",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Flower of Hope Damage",
-                  "before": "60 + 30% Total Physical Attack + 30% Magic Power",
-                  "after": "60 + 6% target Max HP"
-                }
-              ]
-            }
-          ],
-          "slug": "floryn"
-        },
-        {
-          "name": "Alucard",
-          "type": "nerf",
-          "tag": null,
-          "intro": "",
-          "sections": [
-            {
-              "name": "Whirling Smash",
-              "slot": "Skill 2",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Cooldown",
-                  "before": "5-3s",
-                  "after": "6-4s"
-                }
-              ]
-            }
-          ],
-          "slug": "alucard"
-        }
-      ],
-      "sections": [
-        {
-          "category": "items",
-          "title": "Equipment",
-          "entries": [
-            {
-              "name": "Twilight Armor",
-              "type": "adjust",
-              "tag": null,
-              "intro": "We want it to be able to block high damage more accurately, rather than being easily triggered in the later game. We also want it to be more resistant to high damage after being triggered.",
-              "sections": [
-                {
-                  "name": "Unique Passive - Immortal",
-                  "slot": null,
-                  "type": null,
-                  "tag": null,
-                  "generic": true,
-                  "changes": [
-                    {
-                      "text": "Triggering Condition: Taking more than 600 damage with a single hit → Taking more than 800 damage with a single hit Threshold for Triggering Effect: 150 → 300"
-                    }
-                  ]
-                }
-              ],
-              "slug": "twilight-armor"
-            },
-            {
-              "name": "Lightning Truncheon",
-              "type": "buff",
-              "tag": null,
-              "intro": "We want to give some Mages good mobility by enhancing this equipment, and remove the strong binding between this equipment and the Clock of Destiny.",
-              "sections": [
-                {
-                  "name": "Unique Passive - Resonate",
-                  "slot": null,
-                  "type": null,
-                  "tag": null,
-                  "generic": true,
-                  "changes": [
-                    {
-                      "text": "New Effect: When triggering the damage, increase Movement Speed by 20% for 2s."
-                    },
-                    {
-                      "label": "Damage",
-                      "before": "35% Mana - 450",
-                      "after": "100% Magic Power"
-                    }
-                  ]
-                }
-              ],
-              "slug": "lightning-truncheon"
-            }
-          ],
-          "lines": []
-        },
-        {
-          "category": "system",
-          "title": "Other",
-          "entries": [],
-          "lines": [
-            {
-              "text": "Optimized the experience of auto pursuit after kills.",
-              "level": 1,
-              "type": null
-            },
-            {
-              "text": "Optimized Lunox's default Battle Setup and skill descriptions",
-              "level": 1,
-              "type": null
-            }
-          ]
-        },
-        {
-          "category": "system",
-          "title": "Bug Fixes",
-          "entries": [],
-          "lines": [
-            {
-              "text": "Fixed the bug where sometimes the target could not be switched in hero lock-on mode",
-              "level": 0,
-              "type": null
-            }
-          ]
-        }
-      ],
-      "balance": {
-        "buff": 6,
-        "nerf": 8,
-        "adjust": 4
-      }
+      "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_1.8.24_(Advanced_Server)"
     },
     {
       "version": "1.8.22",
       "title": "Patch Notes 1.8.22 (Advanced Server)",
-      "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_1.8.22_(Advanced_Server)",
-      "date": "2023-09-23",
-      "dateSource": "notes",
-      "summary": "Joy rework, Lunox adjustments, and Selena Moskov Khaleed buff",
-      "designerNotes": [],
-      "newHeroes": [],
-      "heroes": [
-        {
-          "name": "Joy",
-          "type": "adjust",
-          "tag": null,
-          "intro": "Experimental adjustments: We wanted to make it easier for Joy's opponents to deal with her, while at the same time making her less difficult to play. Joy's enemy can now interrupt her Skill 2 with CCs. Joy should now look for the right time to enter the fight. But she still has options if her Skill 2 is interrupted.",
-          "sections": [
-            {
-              "name": "Meow, Rhythm of Joy!",
-              "slot": "Skill 2",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Removed Effect: Immune to control effects during Beat Time!."
-                },
-                {
-                  "label": "Cooldown",
-                  "before": "12-9s",
-                  "after": "6-4s"
-                }
-              ]
-            },
-            {
-              "name": "Ha, Electrifying Beats!",
-              "slot": "Ultimate",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Her Ultimate now unlocks after she casts her Skill 2 on beat once, but her Ultimate damage still scales with the number of Skill 2 casts on beat."
-                },
-                {
-                  "text": "Her Ultimate with 4 Skill 2 casts on beat makes her immune to control effects during the Ultimate."
-                },
-                {
-                  "label": "Cooldown",
-                  "before": "40-24s",
-                  "after": "24-20s"
-                },
-                {
-                  "label": "Damage",
-                  "before": "150-270 +55% Total Magic Power",
-                  "after": "135-245 +50% Total Magic Power"
-                },
-                {
-                  "label": null,
-                  "before": "Multiple skill hits on the same target will deal 20% less damage each time, down to 20%",
-                  "after": "15% less damage each time, down to 55%."
-                }
-              ]
-            }
-          ],
-          "slug": "joy"
-        },
-        {
-          "name": "Lunox",
-          "type": "adjust",
-          "tag": null,
-          "intro": "We've decided not to add or remove Lunox's skills, but we'll keep the adjustments to her power stacks and other parts. Also, we'll keep an eye on the adjustments to her Passive that converts her attribute. The following are the adjustments made based on the skills available on the Official Server.",
-          "sections": [
-            {
-              "name": "Dreamland Twist",
-              "slot": "Passive",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Changed the stack cap from 2 Order or Chaos to 1 each."
-                },
-                {
-                  "text": "New Effect: Lunox's skills can now benefit from the Cooldown Reduction bonuses."
-                },
-                {
-                  "text": "Revamped Effect: Based on Lunox's form, her Spell Vamp and Percentage Magic Penetration are now converted to one another at the ratio of 1:1.25."
-                }
-              ]
-            },
-            {
-              "name": "Chaos Assault",
-              "slot": "Skill 2 (Chaos)",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "No longer slows enemies by 10%."
-                }
-              ]
-            },
-            {
-              "name": "Power of Chaos Darkening",
-              "slot": "Ultimate (Chaos)",
-              "type": "adjust",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Her Skill 2 no longer costs mana during her Ultimate in Chaos form."
-                },
-                {
-                  "text": "Added the visual effects of her damage area after she casts the Ultimate."
-                },
-                {
-                  "label": "Cooldown",
-                  "before": "25-15s",
-                  "after": "30-20s"
-                }
-              ]
-            }
-          ],
-          "slug": "lunox"
-        },
-        {
-          "name": "Selena",
-          "type": "buff",
-          "tag": null,
-          "intro": "We've decided to stop adjusting Selena's marks and only keep some of the basic experience optimizations for the following tests. The following are the adjustments made based on the skills available on the Official Server.",
-          "sections": [
-            {
-              "name": "Abyssal Trap",
-              "slot": "Skill 1 (Elven)",
-              "type": "adjust",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "New Effect: Marks can now be applied to Minions."
-                },
-                {
-                  "text": "Damage adjustments to non-hero targets are the same as to heroes."
-                },
-                {
-                  "text": "Slightly increased the explosion range."
-                },
-                {
-                  "text": "Fixed an issue where the actual slow effect of the first strike did not match its description."
-                }
-              ]
-            },
-            {
-              "name": "Soul Eater",
-              "slot": "Skill 1 (Abyssal)",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "New Effect: Hitting a marked enemy now refreshes the cooldown of her Skill 2 (Abyssal)."
-                },
-                {
-                  "text": "Removed the mana cost."
-                }
-              ]
-            },
-            {
-              "name": "Garotte",
-              "slot": "Skill 2 (Abyssal)",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Removed the mana cost."
-                },
-                {
-                  "label": "Cooldown",
-                  "before": "5.5-3s (does not benefit from Cooldown Reduction)",
-                  "after": "4.5s (does benefit from Cooldown Reduction)"
-                }
-              ]
-            }
-          ],
-          "slug": "selena"
-        },
-        {
-          "name": "Moskov",
-          "type": "nerf",
-          "tag": null,
-          "intro": "The new effect of Moskov's Ultimate has given him new possibilities, so we're nerfing the other effects of his Ultimate hit and hoping that the new effect is used more often. We also want Moskov to be able to teleport directly to a location with his Ultimate instead of having to move again with Skill 1 to get the Attack Speed boost. So we'll give his Ultimate an Attack Speed bonus, but slightly nerf his Attack Speed bonuses while he's not using his Ultimate.",
-          "sections": [
-            {
-              "name": "Abyss Walker",
-              "slot": "Skill 1",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Attack Speed Boost",
-                  "before": "1.15-1.5x",
-                  "after": "1.15-1.4x"
-                }
-              ]
-            },
-            {
-              "name": "Spear of Destruction",
-              "slot": "Ultimate",
-              "type": "adjust",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "New Effect: The second strike of his Ultimate now boosts Attack Speed like his Skill 1."
-                },
-                {
-                  "label": "Longest Slow Duration Possible",
-                  "before": "5s",
-                  "after": "3s"
-                },
-                {
-                  "label": "Ultimate Cooldown",
-                  "before": "55-45s",
-                  "after": "46-40s"
-                },
-                {
-                  "label": "Base Damage",
-                  "before": "600-800",
-                  "after": "500-700"
-                },
-                {
-                  "label": "Penetrate Damage",
-                  "before": "780-1040 + 130% Total Physical Attack",
-                  "after": "550-770 + 110% Total Physical Attack"
-                }
-              ]
-            }
-          ],
-          "slug": "moskov"
-        },
-        {
-          "name": "Masha",
-          "type": "adjust",
-          "tag": null,
-          "intro": "We're going with the previous adjustments to Masha and fine-tuning her gameplay in following patches. Masha's skills are now adjusted to the Patch 1.8.18 Advanced Server version.",
-          "sections": [],
-          "slug": "masha"
-        },
-        {
-          "name": "Alucard",
-          "type": "adjust",
-          "tag": null,
-          "intro": "Based on player feedback, we're optimizing the changes to Alucard and keeping the skill-centric play style. The following are the adjustments made based on the skills available on the Official Server.",
-          "sections": [
-            {
-              "name": "Pursuit",
-              "slot": "Passive",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Removed Effect: Deals more damage when hitting only one hero."
-                }
-              ]
-            },
-            {
-              "name": "Whirling Smash",
-              "slot": "Skill 2",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Base Damage",
-                  "before": "320-420",
-                  "after": "320-520"
-                },
-                {
-                  "label": "Cooldown",
-                  "before": "5s at all levels",
-                  "after": "5-3s"
-                }
-              ]
-            },
-            {
-              "name": "Fission Wave",
-              "slot": "Ultimate",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Hybrid Lifesteal from Ultimate Upgrades",
-                  "before": "5%-15%",
-                  "after": "10%-30%"
-                },
-                {
-                  "label": "Slow Duration",
-                  "before": "4s",
-                  "after": "6s"
-                },
-                {
-                  "label": "Slow Effect",
-                  "before": "50%",
-                  "after": "30%"
-                },
-                {
-                  "text": "New Effect: His Ultimate absorbs Hybrid Defense from nearby enemy heroes."
-                },
-                {
-                  "text": "Removed Effect: His Ultimate grants extra Hybrid Lifesteal."
-                },
-                {
-                  "text": "Removed Effect: Deals extra damage with his Passive to targets hit."
-                }
-              ]
-            }
-          ],
-          "slug": "alucard"
-        },
-        {
-          "name": "Nana",
-          "type": "buff",
-          "tag": null,
-          "intro": "The experimental adjustments returned. We're optimizing the logic of her Skill 2 so that players can still use it to reveal an area and as a roadblock.",
-          "sections": [
-            {
-              "name": "Molina Smooch",
-              "slot": "Skill 2",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Visual Optimizations: Updated the on-hit and explosion effects; added a range indicator."
-                },
-                {
-                  "text": "Logic Optimizations: Enemies that are transformed after a direct hit will now flee in the direction of the skill, not away from Nana."
-                },
-                {
-                  "text": "New Effect: If the skill doesn't transform an enemy hero, Molina remains on the target location for 2s."
-                }
-              ]
-            }
-          ],
-          "slug": "nana"
-        },
-        {
-          "name": "Dyrroth",
-          "type": "nerf",
-          "tag": null,
-          "intro": "We're going with the previous adjustments to Dyrroth and fine-tuning his gameplay in following patches.",
-          "sections": [
-            {
-              "name": "Burst Strike",
-              "slot": "Skill 1",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Slightly reduced the base damage of Skill 1."
-                }
-              ]
-            }
-          ],
-          "slug": "dyrroth"
-        },
-        {
-          "name": "Odette",
-          "type": "adjust",
-          "tag": null,
-          "intro": "Optimized the skill cooldown to slightly increase her damage.",
-          "sections": [
-            {
-              "name": "Avian Authority",
-              "slot": "Skill 1",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Cooldown",
-                  "before": "7s",
-                  "after": "6-5s"
-                }
-              ]
-            },
-            {
-              "name": "Blue Nova",
-              "slot": "Skill 2",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Cooldown",
-                  "before": "11-8.5s",
-                  "after": "12-10s"
-                }
-              ]
-            }
-          ],
-          "slug": "odette"
-        },
-        {
-          "name": "Sun",
-          "type": "buff",
-          "tag": null,
-          "intro": "We're upgrading Sun's graphics quality and increasing his burst damage. Since his skins aren't upgraded accordingly yet, we're removing them temporarily",
-          "sections": [
-            {
-              "name": "Swift Exchange",
-              "slot": "Skill 2",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "New Effect: The skill damage counts as Basic Attack damage and can trigger the Attack Effect."
-                }
-              ]
-            }
-          ],
-          "slug": "sun"
-        },
-        {
-          "name": "Khaleed",
-          "type": "buff",
-          "tag": null,
-          "intro": "We're making Khaleed's skills easier to use.",
-          "sections": [
-            {
-              "name": "Desert Tornado",
-              "slot": "Skill 1",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "The skill will now cast 3 times with or without hitting a target."
-                },
-                {
-                  "text": "Slightly increased the dash speed."
-                }
-              ]
-            },
-            {
-              "name": "Quicksand Guard",
-              "slot": "Skill 2",
-              "type": "nerf",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Damage Reduction",
-                  "before": "50%-70%",
-                  "after": "35%-50%"
-                }
-              ]
-            },
-            {
-              "name": "Raging Sandstorm",
-              "slot": "Ultimate",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "text": "Slightly increased channeling speed."
-                }
-              ]
-            }
-          ],
-          "slug": "khaleed"
-        },
-        {
-          "name": "Arlott",
-          "type": "buff",
-          "tag": null,
-          "intro": "Arlott's opponents now have enough time to react to his Ultimate after we increased the skill's foreswing time. So we are reverting the rest of the previous nerfs.",
-          "sections": [
-            {
-              "name": "Vengeance (Arlott)",
-              "slot": "Skill 2",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Base Damage",
-                  "before": "110-310",
-                  "after": "135-335"
-                }
-              ]
-            },
-            {
-              "name": "Final Slash",
-              "slot": "Ultimate",
-              "type": "buff",
-              "tag": null,
-              "generic": false,
-              "changes": [
-                {
-                  "label": "Cooldown",
-                  "before": "30-24s",
-                  "after": "24-18s"
-                }
-              ]
-            }
-          ],
-          "slug": "arlott"
-        }
-      ],
-      "sections": [
-        {
-          "category": "system",
-          "title": "Battlefield Adjustments",
-          "entries": [],
-          "lines": [
-            {
-              "text": "Slightly increased the time it takes for an enemy to disappear after entering the bush.",
-              "level": 1,
-              "type": null
-            },
-            {
-              "text": "Increased heroes' turn speed.",
-              "level": 1,
-              "type": null
-            },
-            {
-              "text": "Golden Staff can now properly trigger Yu Zhong's Passive stacks.",
-              "level": 1,
-              "type": null
-            }
-          ]
-        },
-        {
-          "category": "system",
-          "title": "Bug Fixes",
-          "entries": [],
-          "lines": [
-            {
-              "text": "Fixed an issue where Dyrroth's Ultimate would be interrupted when knocked airborne.",
-              "level": 1,
-              "type": null
-            }
-          ]
-        }
-      ],
-      "balance": {
-        "buff": 5,
-        "nerf": 2,
-        "adjust": 5
-      }
-    }
-  ],
-  "archive": [
+      "url": "https://mobilelegends.fandom.com/wiki/Patch_Notes_1.8.22_(Advanced_Server)"
+    },
     {
       "version": "1.8.20",
       "title": "Patch Notes 1.8.20 (Advanced Server)",
