@@ -7629,8 +7629,8 @@
   },
   "public/visuels/heros/cyclops/portrait.webp": {
     "file": "File:Hero331-portrait.png",
-    "sha1": "8a61b2e94bf44ccd417550ec3f9704b374533e42",
-    "timestamp": "2024-10-21T14:14:15Z",
+    "sha1": "5c0982955b30bd752ec9e3cc6a44bad1f8e6f946",
+    "timestamp": "2026-12-02T18:35:46Z",
     "width": 240,
     "height": 390
   },
@@ -7643,8 +7643,8 @@
   },
   "public/visuels/heros/cyclops/skins/331-starsoul-magician.webp": {
     "file": "File:Hero331-portrait.png",
-    "sha1": "8a61b2e94bf44ccd417550ec3f9704b374533e42",
-    "timestamp": "2024-10-21T14:14:15Z",
+    "sha1": "5c0982955b30bd752ec9e3cc6a44bad1f8e6f946",
+    "timestamp": "2026-12-02T18:35:46Z",
     "width": 240,
     "height": 390
   },
@@ -17203,8 +17203,8 @@
   },
   "public/visuels/heros/popol-and-kupa/icone.webp": {
     "file": "File:Hero941-icon.png",
-    "sha1": "c6634890337ad27036d959d23b18afa6de50fceb",
-    "timestamp": "2024-10-21T15:31:17Z",
+    "sha1": "ea5f06f5e170f93491e4b578990d05bf24341e3a",
+    "timestamp": "2026-12-02T18:57:37Z",
     "width": 128,
     "height": 128
   },
@@ -17259,15 +17259,15 @@
   },
   "public/visuels/heros/popol-and-kupa/portrait.webp": {
     "file": "File:Hero941-portrait.png",
-    "sha1": "53b4559d5124c9143eedd5051d05d307f980d2c7",
-    "timestamp": "2024-10-21T14:29:32Z",
+    "sha1": "f2e87223c9c317173b2739ab30c2630480f3862d",
+    "timestamp": "2026-12-02T18:54:44Z",
     "width": 240,
     "height": 390
   },
   "public/visuels/heros/popol-and-kupa/skins/941-icefield-companions.webp": {
     "file": "File:Hero941-portrait.png",
-    "sha1": "53b4559d5124c9143eedd5051d05d307f980d2c7",
-    "timestamp": "2024-10-21T14:29:32Z",
+    "sha1": "f2e87223c9c317173b2739ab30c2630480f3862d",
+    "timestamp": "2026-12-02T18:54:44Z",
     "width": 240,
     "height": 390
   },
@@ -18405,6 +18405,13 @@
     "width": 128,
     "height": 128
   },
+  "public/visuels/heros/suyou/illustrations/frostblade-duelist.webp": {
+    "file": "File:Suyou (Frostblade Duelist).jpg",
+    "sha1": "75f2e1301cd762df7b995118adb56f870dcc659c",
+    "timestamp": "2026-12-03T01:32:55Z",
+    "width": 1780,
+    "height": 1000
+  },
   "public/visuels/heros/suyou/illustrations/mask-of-the-immortal.webp": {
     "file": "File:Suyou (Mask of the Immortal).jpg",
     "sha1": "246d70c523789491acd739989e7274c0da0551a8",
@@ -18451,6 +18458,13 @@
     "file": "File:Hero1263-portrait.png",
     "sha1": "11b4f8cad46fdbde9c024cf00d6dd94911e8acdc",
     "timestamp": "2025-04-11T10:14:50Z",
+    "width": 240,
+    "height": 390
+  },
+  "public/visuels/heros/suyou/skins/1265-frostblade-duelist.webp": {
+    "file": "File:Hero1265-portrait.png",
+    "sha1": "021a61896ba9310be3eb458e30eb44de528627e7",
+    "timestamp": "2026-09-24T03:44:18Z",
     "width": 240,
     "height": 390
   },

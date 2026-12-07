@@ -1618,7 +1618,8 @@
       "skins": {
         "1261": "/visuels/heros/suyou/skins/1261-mask-of-the-immortal.webp",
         "1262": "/visuels/heros/suyou/skins/1262-venerated-vigilance.webp",
-        "1263": "/visuels/heros/suyou/skins/1263-sasuke-uchiha.webp"
+        "1263": "/visuels/heros/suyou/skins/1263-sasuke-uchiha.webp",
+        "1265": "/visuels/heros/suyou/skins/1265-frostblade-duelist.webp"
       }
     },
     "terizla": {
@@ -3044,7 +3045,8 @@
     "suyou": {
       "Mask of the Immortal": "/visuels/heros/suyou/illustrations/mask-of-the-immortal.webp",
       "Venerated Vigilance": "/visuels/heros/suyou/illustrations/venerated-vigilance.webp",
-      "Sasuke Uchiha": "/visuels/heros/suyou/illustrations/sasuke-uchiha.webp"
+      "Sasuke Uchiha": "/visuels/heros/suyou/illustrations/sasuke-uchiha.webp",
+      "Frostblade Duelist": "/visuels/heros/suyou/illustrations/frostblade-duelist.webp"
     },
     "terizla": {
       "Abyss Guard": "/visuels/heros/terizla/illustrations/abyss-guard.webp",

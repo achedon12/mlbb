@@ -11108,6 +11108,16 @@
       "label": "Naruto",
       "price": {},
       "released": true
+    },
+    {
+      "id": "1265",
+      "name": "Frostblade Duelist",
+      "release": "2026-12",
+      "availability": null,
+      "rarity": null,
+      "label": "StarLight",
+      "price": {},
+      "released": true
     }
   ],
   "terizla": [
