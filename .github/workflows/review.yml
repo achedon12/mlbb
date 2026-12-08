@@ -4,14 +4,14 @@ name: Review
 # requested". Marked "Ready for review" again, it loses that label and gets
 # "ready for review".
 #
-# The review event only has a read token on a pull request from a fork: for
-# those, adding the "changes requested" label by hand does the same. Using
-# pull_request_target is safe here: no code from the pull request is checked
-# out or run, gh only edits its labels.
+# On a pull request from a fork both events only get a read token (GitHub now
+# blocks pull_request_target on public repositories by default): there the
+# label edits are skipped and the owner moves the labels by hand. Nothing
+# from the pull request is checked out or run, gh only edits its labels.
 on:
   pull_request_review:
     types: [submitted]
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
+  pull_request:
     types: [labeled, ready_for_review]
 
 permissions: {}
@@ -21,7 +21,7 @@ jobs:
     name: Back to draft
     if: >-
       (github.event_name == 'pull_request_review' && github.event.review.state == 'changes_requested') ||
-      (github.event_name == 'pull_request_target' && github.event.action == 'labeled' && github.event.label.name == 'changes requested')
+      (github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'changes requested')
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
@@ -39,7 +39,7 @@ jobs:
 
   ready-for-review:
     name: Back to review
-    if: github.event_name == 'pull_request_target' && github.event.action == 'ready_for_review'
+    if: github.event_name == 'pull_request' && github.event.action == 'ready_for_review'
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
