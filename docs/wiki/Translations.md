@@ -42,9 +42,10 @@ produce the named languages, for example when adding one: a language can be
 translated before it is added to `LOCALES`.
 
 Every script caches its sentences (`scripts/translations-messages.json` for the
-interface, `scripts/translations-data.json` for data and articles; keyed by
-language and text, committed): a sentence already translated never goes back
-over the network.
+interface, `scripts/translations-data/<target>.json` for data and articles,
+one file per target language so that none nears GitHub's size limits; keyed
+by language and text, committed): a sentence already translated never goes
+back over the network.
 
 ## Language codes
 

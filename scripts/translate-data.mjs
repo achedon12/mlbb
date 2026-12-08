@@ -5,7 +5,7 @@
  * wiki and the game (stories, skills, modes, items, patches, combos), French
  * for what the site writes itself (tier notes, hero analyses). The other site
  * languages are derived from it, never from one another. Everything is cached
- * (`scripts/translations-data.json`, key source+target+text): a sentence
+ * (`scripts/translations-data/<target>.json`, key source+target+text): a sentence
  * already translated never goes back over the network, and a sentence the
  * sync rewrote (a cleanup fix, a wiki edit) is a new key, so it is translated
  * again. This script only runs by hand or in CI; the application translates
@@ -19,6 +19,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { pause, translateBatch } from "./translation-google.mjs";
 import { patchesRebuild } from "./patch-translation.mjs";
 import { existsSync } from "node:fs";
+import { loadCache, saveCache } from "./translation-cache.mjs";
 import { argsWithoutLocale, targetLocales } from "./locales.mjs";
 import { applyGlossary, nameRules, restoreNames } from "./translation-glossary.mjs";
 import { forgetUntranslated, polishFrench } from "./translation-fr-polish.mjs";
@@ -40,10 +41,8 @@ import {
   restoreEffectNames,
 } from "./translation-official-names.mjs";
 
-const CACHE = "scripts/translations-data.json";
-
-const cache = existsSync(CACHE) ? JSON.parse(await readFile(CACHE, "utf8")) : {};
-const save = () => writeFile(CACHE, JSON.stringify(cache, null, 0) + "\n");
+const cache = await loadCache();
+const save = () => saveCache(cache);
 
 /**
  * Batches of at most ten texts, also capped in length: everything goes in the URL,
