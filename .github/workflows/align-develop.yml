@@ -68,7 +68,7 @@ jobs:
           if ! git rebase -q origin/main; then
             while git rev-parse -q --verify REBASE_HEAD > /dev/null; do
               conflicts=$(git diff --name-only --diff-filter=U)
-              others=$(printf '%s\n' "$conflicts" | grep -vE '^(src/data/|public/visuels/|scripts/[^/]+\.json$)' || true)
+              others=$(printf '%s\n' "$conflicts" | grep -vE '^(src/data/|public/visuels/|scripts/([^/]+|translations-data/[^/]+)\.json$)' || true)
               if [ -z "$conflicts" ] || [ -n "$others" ]; then
                 git rebase --abort
                 echo "::error::develop's commits conflict with main: rebase develop onto main by hand."

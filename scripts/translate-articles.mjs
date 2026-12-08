@@ -10,14 +10,14 @@
 import { readFile, writeFile, readdir, mkdir } from "node:fs/promises";
 import { pause, translateBatch } from "./translation-google.mjs";
 import { existsSync } from "node:fs";
+import { loadCache, saveCache } from "./translation-cache.mjs";
 import { targetLocales } from "./locales.mjs";
 import { applyGlossary, nameRules, restoreNames } from "./translation-glossary.mjs";
 import { isHandWritten } from "./handwritten.mjs";
 
 // Every site language but French; `--locale id` narrows the run to the named ones.
 const TARGETS = targetLocales("fr");
-const CACHE = "scripts/translations-data.json";
-const cache = existsSync(CACHE) ? JSON.parse(await readFile(CACHE, "utf8")) : {};
+const cache = await loadCache();
 
 const PROTECTED = String.fromCharCode(0xe000);
 
@@ -170,7 +170,7 @@ for (const tl of TARGETS) {
       const bodyTranslated = await translateBody(body, tl);
       await writeFile(target, `---\n${header}\n---\n${bodyTranslated}`);
     }
-    await writeFile(CACHE, JSON.stringify(cache, null, 0) + "\n");
+    await saveCache(cache);
     console.log(`content/${tl}/${section}`);
   }
 }
