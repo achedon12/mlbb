@@ -7,9 +7,8 @@
  * `scripts/translations-data/<target>.json`, so that no file comes near
  * GitHub's size limits as the data grows. Each file keeps its keys in the
  * order they were added (new ones at the end), one line of JSON, so that a run
- * only changes the files of the languages it translated. Keys of an older
- * `target|text` format, which nothing reads any more, are kept apart in
- * `_legacy.json`.
+ * only changes the files of the languages it translated. A key with no
+ * language of its own would go to `_legacy.json`; there is none any more.
  */
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
