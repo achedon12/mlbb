@@ -1602,6 +1602,97 @@
       }
     ]
   },
+  "khaleed": {
+    "summary": "Fighter berkeliaran dan EXP Lane yang meluncur melintasi pasir, memikat musuh sambil berputar, dan menyerbu ke dalam badai yang membuat mereka pingsan, tidak terpengaruh oleh kontrol.",
+    "analysis": "Khaleed maju untuk menyerang: saat dia bergerak, dia mengumpulkan kekuatan gurun, dan setelah pengukurnya penuh, dia meluncur di atas pasir, menambah kecepatan dan serangan dasar berikutnya memberikan damage dan memperlambat target. Skill 1 miliknya membuatnya memutar pedangnya untuk memberikan damage pada musuh di sekitarnya dan menarik mereka ke arahnya; itu berantai hingga tiga kali berturut-turut, dengan lebih sedikit damage pada minion dan creep. Skill 2 miliknya menutupinya dengan pasir hisap: hingga empat detik, dia memulihkan HP tergantung pada HP yang hilang dan kekuatan gurun, mengurangi damage yang diderita, dan memperlambat musuh di sekitarnya; kontrol mengganggunya. Skill pamungkasnya membuatnya menyerang dalam badai pasir menuju area target, kebal terhadap kontrol, menyeret musuh di lanenya; setibanya di sana, ia menyentuh tanah, memberikan damage dan melumpuhkan musuh di area tersebut, dan mengisi gauge-nya.\n\nWin rate terukurnya berada di atas rata-rata dari Epic ke Mythic Honor, dua puluh teratas di Mythic, yang meningkat selama tiga puluh hari terakhir, kemudian sedikit di bawah rata-rata di Mythic Glory. Dia termasuk hero yang paling jarang dimainkan dan paling jarang di-ban. Ini sangat kuat dalam permainan pendek, kemudian menurun seiring bertambahnya waktu, di bawah rata-rata setelah menit kedelapan belas. Patch 2.1.88 mengurangi damage skill 1-nya di awal dan pertengahan game, serta memperpendek cooldown skill 2-nya. Pengukuran tersebut membuatnya kesulitan melawan Phoveus, Fredrinn, Joy, Lesley, dan Lunox, dan nyaman melawan Yin, Helcurt, Hanabi, Johnson, dan Zilong; mitra terukur terbaiknya adalah Saber dan Silvanna.",
+    "skills": [
+      "Dia mengumpulkan kekuatan gurun saat dia bergerak; setelah pengukurnya penuh, dia meluncur di atas pasir, menambah kecepatan dan serangan dasar berikutnya memberikan damage dan memperlambat target.",
+      "Berputar untuk memberikan damage pada musuh di sekitarnya dan menarik mereka ke arahnya, hingga tiga kali berturut-turut; lebih sedikit damage pada minion dan creep.",
+      "Pasir hisap hingga empat detik: Dia memulihkan HP sesuai dengan jumlah yang hilang, mengurangi damage yang diterima, dan memperlambat musuh di sekitarnya. Kontrol mengganggunya.",
+      "Menyerang badai pasir menuju area target, kebal terhadap kontrol, menyeret musuh di lanenya; setibanya di sana, dia memberikan damage dan membuat stun musuh di area tersebut dan mengisi pengukur Kekuatan Gurunnya."
+    ],
+    "strengths": [
+      "Di antara dua puluh win rate terbaik yang diukur di Mythic",
+      "Skill 1 yang menarik musuh, tiga kali berturut-turut",
+      "Tidak terpengaruh oleh kontrol saat mengisi daya ultimatnya",
+      "Sangat kuat dalam permainan pendek menurut ukuran"
+    ],
+    "weaknesses": [
+      "Performa diukur di bawah rata-rata setelah menit kedelapan belas",
+      "Skill 2 yang memeriksa interupsi",
+      "Dalam kesulitan melawan Phoveus, Fredrinn dan Joy menurut pengukuran"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "Build yang paling sering dimainkan saat roam, dan hal yang sama di EXP Lane: Thunder Belt memberikan HP, ketahanan dan kecepatan, serta damage mentah setiap empat detik di sekitar target pada serangan dasar, Dominance Ice ketahanan yang meningkat seiring dengan jumlah musuh di sekitar dan mengurangi penyembuhan dan perisai mereka, dan Chastise Pauldron mengurangi kecepatan serangan dari mereka yang memukulnya. Hal ini terkait dengan emblem tank, talent Concussive Blast dan spell Revitalize."
+      },
+      {
+        "name": "Berkeliaran Flicker",
+        "context": "Item yang sama dengan Flicker bukannya Revitalize: hampir juga dimainkan dalam jelajah, karena win rate diukur sedikit lebih rendah, dan ini adalah versi yang paling banyak dimainkan di EXP Lane."
+      }
+    ]
+  },
+  "leomord": {
+    "summary": "Fighter hutan yang menerkam sasaran dengan menunggang kuda: ultimatnya memanggil Barbiel dan memberinya serangkaian skill baru dan serangan area bergerak.",
+    "analysis": "Leomord mengubah permainan sekali di atas sadel. Serangan dasar dan skillnya memenuhi standar; penuh, serangan dasar berikutnya menghasilkan serangan kritis dan menyembuhkannya. Jika tidak, serangan dasarnya tidak bisa menjadi kritis, dan peluang serangan kritisnya menjadi damage kritis. Skill 1 miliknya disalurkan dengan cara memperlambat musuh di depannya, kemudian ia memberikan tusukan yang damagenya meningkat seiring dengan durasi channeling, lebih kuat pada creep, kecuali Turtle dan Lord, dan yang memberikan efek slow; dia bisa memicunya lebih awal dengan menyusun kembali skillnya. Skill 2 miliknya membuatnya melakukan charge ke satu arah, memberikan damage dan memperlambat musuh yang dilewatinya. Ultimate memanggil Barbiel, yang berlari ke arahnya, mendorong ke belakang dan melukai musuh di jalannya; jika dia bergabung dengannya, Leomord menaiki pelana selama sepuluh detik: serangkaian skill baru, serangan bergerak dasar yang mengenai suatu area, kecepatan, resistensi, dan ukuran yang terisi lebih cepat.\n\nWin rate terukurnya berada di kisaran rata-rata: sedikit lebih tinggi di Epic, Honor, dan Mythic Glory, sedikit lebih rendah di Legend dan Mythic. Jarang dimainkan dan jarang dilarang, tidak ada perbedaan besar tergantung lamanya permainan. Patch 2.1.88 mengurangi damage skill 1-nya pada creep, sehingga kecepatan pembersihan hutannya di awal permainan, serta resistensi yang diberikan oleh ultimatnya di pertengahan dan akhir permainan. Pengukuran tersebut menempatkannya dalam kesulitan melawan Valir, Melissa, Karrie, Zhuxin dan Hanzo, dan nyaman melawan Lolita, Saber, Belerick, Roger dan Eudora; partner terbaiknya, tentu saja, adalah Joy, lalu Floryn.",
+    "skills": [
+      "Serangan dan skillnya memenuhi standar; penuh, serangan dasar berikutnya menghasilkan serangan kritis dan menyembuhkannya. Peluang serangan kritisnya menjadi damage kritis; saat menunggang kuda, pengukur terisi lebih cepat.",
+      "Menyalurkan dengan memperlambat musuh di depannya, lalu tusukan yang damagenya meningkat seiring penyaluran, lebih kuat pada creep, dan yang melambat. Diputar ulang: langsung mengenai.",
+      "Menyerang ke satu arah, memberikan damage dan memperlambat musuh di lanenya.",
+      "Barbiel berlari ke arahnya, mendorong ke belakang dan melukai musuh di jalannya; jika dia bergabung dengannya, Leomord akan melakukan mount selama sepuluh detik: skill baru, serangan area bergerak dasar, kecepatan, dan resistensi."
+    ],
+    "strengths": [
+      "Serangkaian skill baru dan serangan area bergerak dengan menunggang kuda",
+      "Serangan kritis yang menyembuhkannya",
+      "Secara signifikan lebih kuat bersama Joy menurut pengukuran",
+      "Nyaman melawan Lolita, Saber dan Belerick menurut ukuran"
+    ],
+    "weaknesses": [
+      "Ultimate yang hanya menempatkannya di pelana jika Barbiel bergabung dengannya",
+      "Pembukaan hutan melambat pada patch 2.1.88",
+      "Sedikit di bawah rata-rata di Legend dan Mythic",
+      "Dalam kesulitan melawan Valir, Melissa dan Karrie sesuai dengan ukuran"
+    ],
+    "builds": [
+      {
+        "name": "Hutan",
+        "context": "Build yang paling sering dimainkan di hutan, sejauh ini: War Axe mengakumulasi serangan fisik dalam pertempuran hingga damage mentah, Brute Force Breastplate memberikan HP, pertahanan, dan kecepatan saat memberikan damage, dan Endless Battle menambahkan damage mentah dan penyembuhan pada serangan dasar yang mengikuti suatu skill. Hal ini terkait dengan Emblem Assassin, Talent Killing Spree, dan Spell Retribution."
+      }
+    ]
+  },
+  "lapu-lapu": {
+    "summary": "Fighter EXP Lane dengan dua bilah yang melecehkan dengan bumerang dan melindungi dirinya dengan perisai di setiap pengukur keberanian penuh; skill pamungkasnya menempatkan dia dalam posisi pedang raksasa.",
+    "analysis": "Lapu-Lapu memperkuat dirinya dengan menyerang: setiap pukulan memberinya berkah keberanian, setengahnya dari yang bukan hero. Setelah pengukurnya penuh, serangan dasar berikutnya atau skill 1-nya diperkuat dan memberinya perisai: serangan dasar yang diperkuat membuatnya melompat ke sasaran, skill 1 yang diperkuat melambat. Skill 1-nya meluncurkan dua bumerang yang memberikan damage ke musuh secara bolak-balik, pukulan kedua pada target yang sama menjadi kurang kuat. Skill 2 yang dimilikinya membuatnya melompat ke satu arah dan memberikan damage kepada musuh yang dilewatinya. Ultimatenya membuatnya melompat ke area yang ditargetkan dengan menyatukan kedua bilahnya: dia memberikan damage dan memperlambat musuh saat mendarat, lalu menghabiskan sepuluh detik dalam pose pedang raksasa, dengan resistensi, semua skillnya diperkuat, serangan dasar yang lebih kuat, dan pengukur keberanian yang terisi lebih cepat. Yang terakhir tidak dapat diganggu.\n\nWin rate terukurnya berada di bawah rata-rata di setiap peringkat, menurun di Legend dan Mythic selama tiga puluh hari terakhir. Jarang dimainkan dan jarang dilarang. Ini kuat dalam permainan pendek, di atas rata-rata sebelum menit kedua belas, kemudian turun drastis seiring bertambahnya waktu. Patch 2.1.40a memperpanjang cooldown ultimatnya, untuk mempertahankan kekuatan posturnya sekaligus mengurangi frekuensinya. Pengukuran tersebut menempatkannya dalam kesulitan melawan Esmeralda, Claude, Harith, Zhuxin dan Lunox, dan nyaman melawan Silvanna, Popol dan Kupa, Hanabi, Vale dan Argus; partner terukur terbaiknya adalah Thamuz dan Sun.",
+    "skills": [
+      "Setiap pukulan mengisi ukuran keberaniannya; penuh, serangan dasar berikutnya atau skill 1 nya diperkuat dan memberinya perisai. Basic Attack yang diperkuat akan membuatnya melompat ke sasaran, Skill 1 yang diperkuat akan melambat.",
+      "Dua bumerang yang memberikan damage pada musuh saat keluar dan kembali; pukulan kedua pada target yang sama kurang kuat.",
+      "Lompatan ke arah yang dituju yang memberikan damage pada musuh di lanenya.",
+      "Lompatan ke area target yang terasa sakit dan melambat saat mendarat, lalu sepuluh detik dalam postur pedang raksasa: resistensi, skill yang diperkuat, serangan dasar yang lebih kuat. Tidak dapat diganggu."
+    ],
+    "strengths": [
+      "Sebuah perisai untuk setiap Pengukur Keberanian penuh",
+      "Postur pamungkas yang memperkuat semua skill Anda",
+      "Sebuah ultimat yang tidak dapat diganggu",
+      "Nyaman menghadap Silvanna menurut ukuran"
+    ],
+    "weaknesses": [
+      "Win rate diukur di bawah rata-rata di setiap peringkat",
+      "Performa diukur menurun setelah menit kedua belas",
+      "Ultimate cooldown yang diperpanjang di patch 2.1.40a",
+      "Kesulitan melawan Esmeralda, Claude dan Harith menurut ukuran"
+    ],
+    "builds": [
+      {
+        "name": "EXP Lane",
+        "context": "Build yang paling sering dimainkan di EXP Lane: War Axe mengakumulasi serangan fisik dalam pertempuran hingga damage mentah, Hunter Strike mempercepatnya setelah beberapa serangan pada target yang sama, dan Queen's Wings memberikan HP, spell lifesteal, dan pengurangan damage saat HP-nya turun rendah. Hal ini terkait dengan emblem fighter, bakat Brave Smite dan spell Flicker."
+      },
+      {
+        "name": "Tahan EXP Lane",
+        "context": "Oracle alih-alih Hunter Strike, untuk memperkuat perisai dan penyembuhan yang diterima, termasuk pasifnya: jarang dimainkan, untuk win rate terukur yang lebih tinggi."
+      }
+    ]
+  },
   "kagura": {
     "summary": "Mage Dua Keadaan: Keahliannya berubah sepenuhnya tergantung pada apakah dia memegang atau menurunkan payungnya.",
     "analysis": "Kagura memiliki delapan skill dalam latihan untuk tiga pukulan. Setiap spell memiliki versi dengan payung dan versi tanpa payung, dan mengetahui keadaan Anda saat ini adalah hal utama bagi sang hero. Kombo khasnya adalah pengiriman payung, pemulihannya yang membuat stun di sekitarnya, lalu ultimatnya untuk mendorong kembali.\n\nDia juga salah satu mage langka yang mampu keluar dari posisi buruk sendirian karena skill 2-nya membebaskannya dari semua efek negatifnya dengan membuatnya melompat. Sebagai imbalannya, kesalahan status membuat dia tidak memiliki mobilitas di tengah-tengah tim lawan.",
@@ -2120,6 +2211,212 @@
       {
         "name": "Mid Lane, Sky Piercer",
         "context": "Sky Piercer dan Holy Crystal menggantikan Divine Glaive dan Winter Crown, dengan bakat Lethal Ignition: dimainkan setengahnya, tetapi dengan win rate terukur yang jauh lebih tinggi."
+      }
+    ]
+  },
+  "luo-yi": {
+    "summary": "Mage Mid Lane yang menunjukkan tanda Yin dan Yang dan membuat mereka bereaksi satu sama lain untuk membuat stun dan mendekatkan musuh, dan yang memindahkan timnya dari satu ujung peta ke ujung lainnya.",
+    "analysis": "Luo Yi bermain dengan dua tanda yang berlawanan. Keahliannya menimbulkan tanda Yin atau Yang, yang berlangsung beberapa detik; ketika dua tanda yang berlawanan cukup dekat, mereka memicu reaksi Yin-Yang yang merusak musuh yang ditandai, membuat mereka pingsan sejenak, dan menarik mereka ke arah satu sama lain. Setiap tanda baru yang ditempatkan pada musuh yang sudah ditandai memberinya perisai, kumulatif tiga kali lipat, dan akselerasi yang memudar. Skill 1 miliknya memproyeksikan energi dalam pola kipas pada musuh pertama yang terkena serangan dan orang di belakangnya, dan menandai hero yang terkena serangan; ia menyimpan hingga empat muatan, mendapatkan kembali satu muatan pada setiap reaksi, dan mengubah keadaan dengan setiap lemparan. Skill 2-nya menyebabkan api Yang atau air Yin muncul di area yang ditargetkan: terasa sakit dan melambat secara signifikan dalam sekejap, kemudian bertahan selama beberapa detik untuk melukai musuh di sekitar dan juga dapat bereaksi dengan tanda sebaliknya. Ultimatenya mengurangi cooldownnya menjadi pasif; diaktifkan, itu menciptakan lingkaran teleportasi di sekitarnya dan menandai tujuan yang jauh, di mana hero sekutu yang tersisa dalam lingkaran dikirim setelah tiga detik.\n\nWin rate terukurnya berada di bawah rata-rata di setiap peringkat, tanpa perbedaan besar tergantung pada lamanya permainan, sedikit lebih baik dalam permainan panjang. Dia adalah salah satu hero yang paling jarang dimainkan dan hampir tidak pernah dilarang. Di Mythic, win ratenya sedikit meningkat selama tiga puluh hari terakhir. Patch 2.1.61 merevisi distribusi damagenya, memperkuat skill 1 untuk membersihkan gelombang, dan mengurangi biaya mana dari skillnya. Pengukuran tersebut menempatkannya dalam kesulitan melawan Lolita, Benedetta, Joy, Novaria dan Beatrix, dan nyaman melawan Estes, Uranus, Baxia, Fredrinn dan Faramis; mitra terukur terbaiknya adalah Zhuxin dan Cyclops.",
+    "skills": [
+      "Keahliannya menunjukkan tanda-tanda Yin atau Yang; dua tanda berlawanan dalam jarak dekat memicu reaksi yang merusak musuh yang ditandai, membuat mereka pingsan sesaat, dan menarik mereka ke arah satu sama lain. Setiap tanda baru pada musuh yang ditandai memberinya perisai, kumulatif tiga kali, dan percepatan.",
+      "Gelombang energi berbentuk kipas yang memberikan damage pada musuh pertama yang terkena serangan dan orang di belakangnya, serta menandai hero yang terkena serangan. Hingga empat muatan, satu lagi untuk setiap reaksi Yin-Yang; mengubah keadaan dengan setiap lemparan.",
+      "Api Yang atau air Yin di area yang ditargetkan: melukai dan memperlambat secara signifikan dalam sekejap, lalu bertahan selama beberapa detik untuk melukai musuh di sekitar. Dapat bereaksi dengan tanda sebaliknya; mengubah keadaan dengan setiap lemparan.",
+      "Pasif: mengurangi cooldownnya. Diaktifkan: lingkaran teleportasi di sekelilingnya dan tujuan yang jauh; setelah tiga detik, hero sekutu yang tersisa di lingkaran dikirim ke sana."
+    ],
+    "strengths": [
+      "Teleportasi tim jarak jauh",
+      "Reaksi yang membuat stun dan mendekatkan musuh",
+      "Biaya skill 1 untuk melecehkan",
+      "Nyaman menghadapi Estes, Uranus dan Baxia menurut ukuran"
+    ],
+    "weaknesses": [
+      "Win rate diukur di bawah rata-rata di setiap peringkat",
+      "Reaksi yang memerlukan pergantian kedua tanda tersebut",
+      "Pusing yang sangat singkat",
+      "Dalam kesulitan melawan Lolita, Benedetta dan Joy sesuai pengukuran"
+    ],
+    "builds": [
+      {
+        "name": "Mid Lane",
+        "context": "Build yang paling banyak dimainkan di Mid Lane, sejauh ini: Sky Piercer mengeksekusi hero yang terjatuh sangat rendah, Enchanted Talisman memberikan pengurangan cooldown dan regenerasi mana, dan Glowing Wand membakar target dan mengurangi penyembuhan dan perisai mereka. Hal ini terkait dengan emblem mage, talent Lethal Ignition dan spell Flicker."
+      },
+      {
+        "name": "Penetrasi Mid Lane",
+        "context": "Genius Wand daripada Glowing Wand, untuk mengurangi pertahanan sihir hero yang terkena dampak: bermain lebih sedikit, untuk win rate terukur yang sedikit lebih tinggi."
+      }
+    ]
+  },
+  "gord": {
+    "summary": "Mage Mid Lane tanpa mobilitas, yang memberikan stun dengan sebuah bola, menempatkan medan energi dan menyapu area dengan sinar panjang yang dapat disesuaikan.",
+    "analysis": "Gord menyerang dari jarak jauh dan tidak banyak bergerak: tidak ada satu pun skill yang menggerakkannya. Pasifnya memberikan konsistensi: setelah empat skill jarak dekat mengenai target yang sama, skill berikutnya menambahkan damage mentah dan memperlambatnya, kumulatif dua kali. Skill 1 miliknya meluncurkan sebuah bola yang memantul dan meledak pada serangan pertama musuh: bola tersebut memberikan damage pada musuh di area tersebut, membuat mereka stun dan mengungkapkan posisi mereka dalam sekejap. Skill 2 miliknya menciptakan medan energi di area yang ditargetkan, yang secara terus menerus memberikan damage kepada musuh yang tertinggal di dalam. Ultimatenya menyebarkan pancaran energi yang memberikan damage pada musuh yang terkena beberapa kali per detik, dan arahnya dikoreksi dengan joystick saat menembak.\n\nWin rate terukurnya berada di atas rata-rata di setiap peringkat, di antara tiga puluh peringkat terbaik dalam permainan, untuk larangan rendah. Dia lebih baik dalam permainan pendek: pada titik tertingginya sebelum menit kedua belas, win ratenya kemudian turun seiring dengan bertambahnya waktu permainan, tanpa turun di bawah rata-rata. Patch 2.1.95 mengurangi damage di early dan mid game, pada pasif dan ultinya. Pengukuran tersebut menempatkannya dalam kesulitan melawan Natalia, Ling, Helcurt, Benedetta dan Fanny, dan nyaman melawan Barats, Fredrinn, Phoveus, Lolita dan Alice; mitra terukur terbaiknya adalah Cyclops dan Hilda.",
+    "skills": [
+      "Setelah empat skill jarak dekat mengenai target yang sama, skill berikutnya akan memberikan damage nyata tambahan dan memperlambatnya, ditumpuk dua kali.",
+      "Sebuah bola yang memantul dan meledak pada serangan musuh pertama: memberikan damage pada musuh di area tersebut, membuat mereka stun dan mengungkapkan posisinya sejenak.",
+      "Medan energi di area yang ditargetkan, yang terus menerus memberikan damage kepada musuh yang tersisa di dalamnya.",
+      "Sinar energi yang memberikan damage pada musuh beberapa kali per detik; arahnya dikoreksi dengan joystick."
+    ],
+    "strengths": [
+      "Di atas rata-rata di setiap peringkat menurut pengukuran",
+      "Stun yang mengungkap lokasi musuh",
+      "Sinar yang dapat disesuaikan yang menyakitkan terus menerus",
+      "Nyaman melawan Barats, Fredrinn dan Phoveus menurut ukuran"
+    ],
+    "weaknesses": [
+      "Tidak ada skill untuk bergerak",
+      "Hasil diukur menurun seiring dengan memanjangnya permainan",
+      "Kesulitan melawan Natalia, Ling dan Helcurt menurut pengukuran"
+    ],
+    "builds": [
+      {
+        "name": "Mid Lane",
+        "context": "Build yang paling sering dimainkan di Mid Lane: Glowing Wand membakar target dan mengurangi penyembuhan dan perisainya, Sky Piercer mengeksekusi hero yang terjatuh sangat rendah, dan Wishing Lantern menghukum target dengan HP yang banyak. Hal ini terkait dengan emblem mage, talent Impure Rage dan spell Flicker."
+      },
+      {
+        "name": "Perlambatan Mid Lane",
+        "context": "Ice Queen Wand menggantikan Wishing Lantern, yang memperlambat hero yang terkena skillnya, dengan Common Emblem: dimainkan hampir sama baiknya, untuk win rate terukur yang lebih tinggi."
+      }
+    ]
+  },
+  "valentina": {
+    "summary": "Mage Mid Lane yang mencuri ulti hero musuh untuk menggantikannya, dan memperoleh pengalaman dan HP dengan memberikan damage pada hero.",
+    "analysis": "Valentina hidup di atas orang lain. Miliknya memperlambat hero musuh untuk sesaat dan memungkinkan dia meluncurkan ultimat hero ini: dia kemudian mengambil bentuk dasar dan tipe serangannya selama beberapa detik, skillnya sendiri tetap sama, dan ultimat yang dicuri memiliki levelnya sendiri dan waktu cooldown yang lebih lama daripada aslinya. Pasifnya akan memberikan tambahan exp setiap kali memberikan damage pada hero musuh, dan mengubah sebagian damage tersebut menjadi HP jika hero tersebut tidak memiliki level yang lebih tinggi dari miliknya. Skill 1 miliknya sakit, memberikan efek slow dan menandai hero yang terkena serangan; hero yang ditandai disentuh lagi merasa ketakutan sesaat. Keahlian 2nya membuatnya melompat, menembakkan tiga proyektil bayangan ke musuh di dekatnya, dan memulai kembali satu kali; setiap proyektil yang mengenainya akan mengurangi cooldown skill 1 miliknya.\n\nAngka terukurnya termasuk yang terendah dalam permainan: terakhir di Epic dan Legend, kedua dari belakang di Mythic, dia tetap di bawah rata-rata di setiap peringkat dan berapa pun durasi permainannya. Jarang dimainkan dan hampir tidak pernah dilarang. Patch 2.1.61 memperkuat skill 1-nya, untuk fase lane dan pembersihan gelombang, serta mengurangi damage proyektil dari skill 2-nya. Pengukuran tersebut menempatkannya dalam kesulitan melawan Phoveus, Saber, Johnson, Alice dan Silvanna, dan nyaman melawan Carmilla, Atlas, Lolita, X.Borg dan Lukas; mitra terukur terbaiknya, sejauh ini, adalah Zhuxin dan Yve.",
+    "skills": [
+      "Pengalaman ekstra setiap kali dia memberikan damage pada hero musuh; jika hero ini tidak memiliki level yang lebih tinggi dari miliknya, sebagian damagenya menjadi HP untuknya.",
+      "Memukul, memperlambat, dan menandai hero yang terkena; hero yang ditandai disentuh lagi merasa ketakutan sesaat.",
+      "Lompatan yang menembakkan tiga proyektil bayangan ke musuh di sekitar, disusun kembali satu kali; setiap proyektil yang mengenainya akan mengurangi cooldown skill 1 miliknya.",
+      "Memperlambat hero musuh sejenak dan mencuri ultinya: dengan melemparkannya, ia akan mengubah bentuk dan tipe serangan dasarnya selama beberapa detik. Ultimate yang dicuri memiliki levelnya sendiri dan waktu cooldown yang lebih lama dari aslinya."
+    ],
+    "strengths": [
+      "Melemparkan ultimat hero musuh",
+      "Dapatkan pengalaman dan HP dengan memberikan damage pada hero",
+      "Secara signifikan lebih kuat bersama Zhuxin dan Yve menurut pengukuran",
+      "Nyaman melawan Carmilla, Atlas dan Lolita menurut ukuran"
+    ],
+    "weaknesses": [
+      "Di antara win rate terendah yang diukur di setiap peringkat",
+      "Sebuah ultimat yang sepadan dengan nilai hero target.",
+      "Berjuang melawan Phoveus, Saber dan Johnson sesuai pengukuran"
+    ],
+    "builds": [
+      {
+        "name": "Mid Lane",
+        "context": "Build yang paling sering dimainkan di Mid Lane: Glowing Wand membakar target dan mengurangi penyembuhan dan perisainya, Lightning Truncheon menggemakan skill damage area, dan Divine Glaive menembus pertahanan sihir semakin tinggi. Hal ini terkait dengan emblem mage, talent Impure Rage dan spell Flicker."
+      }
+    ]
+  },
+  "chang-e": {
+    "summary": "Mage Mid Lane yang melecehkan dari jauh, melambat sedikit di setiap pukulan dan melindungi dirinya di bawah perisai bulan sabitnya.",
+    "analysis": "Chang'e melemahkan targetnya dari jarak jauh. Setiap serangannya meninggalkan bekas yang memperlambat musuh sedikit lagi, hingga mencapai batas tertinggi. Skill 1 yang dimilikinya mengirimkan bola energi yang memberikan damage dan memperlambat musuh yang dilewatinya. Skill 2 miliknya memanggil Crescent Moon: sebuah perisai yang tersisa hingga hancur, sedikit akselerasi, dan akselerasi yang lebih kuat dengan setiap skill yang diluncurkan; Serangan dasarnya akan memberikan damage sihir tambahan, dan setiap serangan damage sihir akan mengurangi cooldown skill. Selama masih ada, sabit akan menggandakan skill lainnya: empat bola lagi, kurang kuat, dengan skill 1, dan meteor tambahan selama ultimat. Ultimatenya akan mempercepatnya selama empat detik, di mana ia menembakkan hujan meteor ke arah yang dituju, masing-masing memberikan damage pada musuh pertama yang terkena, dengan damage ganda pada minion dan creep.\n\nWin ratenya yang terukur berada di atas rata-rata di Epic, rata-rata di Legend, lalu turun seiring Anda naik level, jauh di bawah rata-rata di Mythic Glory. Cukup sering dimainkan mulai dari Epic hingga Mythical dan jarang sekali dibanned. Ini lemah dalam permainan pendek dan lebih baik seiring bertambahnya waktu, di atas rata-rata setelah menit kedelapan belas. Patch 2.1.61 mengurangi biaya mana dari skillnya dan merevisi statistik dasarnya. Pengukuran tersebut jelas menempatkannya dalam kesulitan melawan Lolita, kemudian melawan Zhuxin, Gloo, Esmeralda dan Claude, dan nyaman melawan Diggie, Gatotkaca, Balmond, X.Borg dan Martis; mitra terukur terbaiknya adalah Harley dan Jawhead.",
+    "skills": [
+      "Setiap serangannya meninggalkan bekas yang memperlambat musuh sedikit lagi, hingga mencapai batas tertinggi.",
+      "Bola energi yang memberikan damage dan memperlambat musuh di lanenya; dengan Bulan Sabit, empat bola lagi, kurang kuat.",
+      "Perisai yang tersisa hingga hancur, peningkatan pada setiap skill yang diluncurkan, dan serangan dasar yang menghasilkan damage sihir tambahan. Setiap serangan damage sihir mengurangi cooldownnya.",
+      "Akselerasi empat detik dan hujan meteor ke arah yang dituju, masing-masing memberikan damage pada serangan musuh pertama; damage dua kali lipat pada minion dan creep. Bulan Sabit juga memiliki beberapa."
+    ],
+    "strengths": [
+      "Sebuah perisai yang tetap ada sampai rusak",
+      "Bidikan yang semakin melambat setiap saat",
+      "Hasil diukur meningkat seiring dengan memanjangnya permainan",
+      "Di atas rata-rata di Epic menurut pengukuran"
+    ],
+    "weaknesses": [
+      "Lemah dalam permainan di bawah enam belas menit",
+      "Jauh di bawah rata-rata di Mythic Glory",
+      "Jelas dalam kesulitan melawan Lolita menurut pengukurannya"
+    ],
+    "builds": [
+      {
+        "name": "Mid Lane",
+        "context": "Build yang paling sering dimainkan di Mid Lane: Lightning Truncheon menggemakan skill damage area, Glowing Wand membakar target dan mengurangi penyembuhan dan perisai mereka, dan Divine Glaive menembus pertahanan sihir semakin tinggi. Hal ini terkait dengan emblem mage, talent Impure Rage dan spell Flicker."
+      },
+      {
+        "name": "Eksekusi Mid Lane",
+        "context": "Sky Piercer alih-alih Lightning Truncheon, untuk mengeksekusi hero yang terjatuh sangat rendah: build kedua yang paling banyak dimainkan, untuk win rate diukur sedikit lebih rendah."
+      }
+    ]
+  },
+  "lylia": {
+    "summary": "Mage Mid Lane yang menaburkan energi bayangan dan meledakkannya dengan Gloom, dan ultimatnya membutuhkan waktu empat detik mundur.",
+    "analysis": "Lylia mempersiapkan tanah lalu meledakkan semuanya. Skill 2-nya, dengan charge, memadatkan energi bayangan pada area yang ditargetkan: terasa sakit dan melambat secara signifikan dalam sekejap. Skill 1 miliknya mengirimkan Gloom dengan gelombang kejut yang memberikan damage dan memperlambat musuh dalam barisan; Jika Gloom menyentuh energi bayangan, dia akan melahapnya dan menyebabkannya meledak pada musuh di dekatnya. Setiap energi yang dikonsumsi meningkatkan Gloom hingga lima kali lipat: ledakan menghasilkan lebih banyak damage dan pasifnya mempercepat Lylia lebih banyak. Saat Gloom mengenai hero musuh, cooldown energinya akan meningkat. Skill pamungkasnya membawanya kembali ke keadaannya empat detik yang lalu, dengan HP dan mana yang dia miliki saat itu, ditambah sebagian dari HP maksimumnya, dan mempercepatnya dalam sekejap.\n\nWin rate terukurnya sedikit di atas rata-rata dari Epic ke Mythic, kemudian turun di bawah di Honor dan Mythic Glory. Ini semakin sering dimainkan selama tiga puluh hari terakhir, dengan larangan yang rendah namun sedikit meningkat. Lebih baik dalam permainan pendek: di atas rata-rata sebelum menit kedua belas, di bawah rata-rata setelahnya. Patch 2.1.61 mengurangi biaya mana dari skill 1 dan 2. Pengukuran tersebut menempatkannya dalam kesulitan melawan Joy, Mathilda, Kaja, Rafaela dan Bruno, dan nyaman melawan Johnson, Baxia, Alpha, Hanabi dan Grock; mitra terukur terbaiknya adalah Zhuxin dan Valentina.",
+    "skills": [
+      "Kesuraman mempercepatnya; setiap energi bayangan yang dikonsumsinya meningkatkannya, hingga lima kali lipat, meningkatkan akselerasi dan damage ledakan.",
+      "Gloom diluncurkan dengan gelombang kejut yang memberikan damage dan memperlambat musuh dalam barisan; jika menyentuh energi bayangan, ia melahapnya dan menyebabkannya meledak.",
+      "Energi bayangan di area yang ditargetkan, yang terasa sakit dan melambat secara signifikan dalam sekejap; dimakan oleh Gloom, itu meledak pada musuh di dekatnya. Bekerja sebagai charge, yang kembali lebih cepat saat Gloom mengenai hero.",
+      "Mengembalikannya ke tempatnya empat detik yang lalu, dengan HP dan mana saat ini, ditambah sebagian dari HP maksimumnya, dan mempercepatnya dalam sekejap."
+    ],
+    "strengths": [
+      "Ultimate yang mengembalikannya ke HP sebelumnya",
+      "Ledakan yang semakin keras seiring dengan peningkatan Gloom",
+      "Di atas rata-rata sebelum menit kedua belas menurut pengukuran",
+      "Nyaman melawan Johnson, Baxia dan Alpha menurut ukuran"
+    ],
+    "weaknesses": [
+      "Di bawah rata-rata dalam Kehormatan dan Kemuliaan Mitos",
+      "Performa diukur di bawah rata-rata setelah menit kedua belas",
+      "Dalam kesulitan melawan Joy, Mathilda dan Kaja sesuai takarannya"
+    ],
+    "builds": [
+      {
+        "name": "Mid Lane",
+        "context": "Build yang paling banyak dimainkan di Mid Lane, dengan trio yang sama di posisi kedua dan ketiga, hanya spellnya yang berubah: Enchanted Talisman memberikan pengurangan cooldown dan regenerasi mana, Glowing Wand membakar target dan mengurangi penyembuhan dan perisainya, dan Wishing Lantern menghukum target dengan HP yang banyak. Hal ini terkait dengan emblem mage, talent Lethal Ignition dan spell Purify."
+      }
+    ]
+  },
+  "harith": {
+    "summary": "Mage Gold Lane yang melakukan lompatan di bawah perisai, yang kesalahannya mengurangi cooldown, dan yang mencuri lebih banyak nyawa, semakin banyak musuh yang ada di sekitarnya.",
+    "analysis": "Harith hidup dengan lompatannya. Skill 2 miliknya membuatnya melompat, memberinya perisai yang dapat ditumpuk sebanyak tiga kali, dan memperkuat serangan dasar berikutnya yang akan memberikan damage sihir dan memperlambat; menyentuh musuh secara signifikan mengurangi cooldown skill. Keahlian 1-nya menciptakan duplikat dirinya dari jarak jauh: keduanya masing-masing mengirimkan gelombang ke arah yang lain, yang memberikan damage pada musuh di lanenya, dan gelombang tersebut meledak ketika mereka bertemu; itu memberikan lebih banyak damage pada creep. Ultimatenya akan membuka rift yang langsung mengurangi cooldown skill 2-nya dan secara terus-menerus memberikan efek slow kepada hero musuh yang ada di dalamnya; setiap lompatan ke dalam celah akan semakin mengurangi cooldown skill 1 dan 2 miliknya, dan dia mendapatkan ketahanan. Pasifnya memberinya lifesteal hybrid untuk setiap hero musuh di dekatnya, hingga lima.\n\nWin rate terukurnya berada di bawah rata-rata di setiap peringkat, terendah di Mythic. Dia termasuk hero yang paling jarang dimainkan dan paling jarang di-ban. Dia berada dalam kondisi terbaiknya sebelum menit kedua belas, tanpa mencapai rata-rata, lalu menurun. Patch 2.1.67 merevisi kurva kekuatannya dengan menjaga permainan awal tetap kuat, untuk juga membuka hutan bagi mereka: lebih banyak damage pada creep dan serangan yang diperkuat lebih kuat. Pengukuran tersebut jelas menempatkannya dalam kesulitan melawan Phoveus, kemudian melawan Edith, Alucard, Minsitthar dan Karrie, dan nyaman melawan Lolita, Yve, Johnson, Suyou dan Kagura; mitra terukur terbaiknya adalah marksman, dengan Beatrix dan Clint memimpin.",
+    "skills": [
+      "Lifesteal hybrid untuk setiap hero musuh di sekitar, hingga lima.",
+      "Duplikatnya dari jarak jauh: masing-masing mengirimkan gelombang ke arah yang lain, yang merusak musuh di lanenya, dan keduanya meledak saat bertemu. Lebih banyak damage pada creep.",
+      "Lompatan, perisai yang ditumpuk tiga kali, dan serangan dasar yang diperkuat yang menghasilkan damage sihir dan memperlambat. Memukul musuh secara signifikan mengurangi cooldown; serangan yang diperkuat kurang kuat pada menara.",
+      "Cacat yang langsung mengurangi cooldown skill 2 miliknya dan secara terus-menerus memperlambat hero musuh di dalamnya; setiap lompatan ke dalam semakin mengurangi cooldown skill 1 dan 2. Dia mendapatkan ketahanan."
+    ],
+    "strengths": [
+      "Lompatan berulang berkat pengurangan cooldown",
+      "Perisai kumulatif dengan setiap lompatan",
+      "Pencurian nyawa yang bertambah seiring dengan jumlah musuh di sekitar",
+      "Nyaman melawan Lolita, Yve dan Johnson menurut ukuran"
+    ],
+    "weaknesses": [
+      "Win rate diukur di bawah rata-rata di setiap peringkat",
+      "Performa diukur menurun setelah menit kedua belas",
+      "Jelas kesulitan melawan Phoveus menurut pengukuran"
+    ],
+    "builds": [
+      {
+        "name": "Gold Lane",
+        "context": "Build yang paling banyak dimainkan di lane Gold, sejauh ini: Starlium Scythe menambahkan damage mentah dan memperlambat serangan dasar yang mengikuti skill, Feather of Heaven damage sihir pada setiap serangan dasar, dan Holy Crystal meningkatkan kekuatan sihirnya secara signifikan. Hal ini terkait dengan emblem mage, talent Impure Rage dan spell Purify."
+      }
+    ]
+  },
+  "yve": {
+    "summary": "Mage Mid Lane yang mengontrol bidang bintang yang luas selama beberapa detik, dan skillnya melindunginya di bawah perisai.",
+    "analysis": "Anda mengendalikan area yang luas dari jauh. Pasifnya memberikannya shield setiap kali skillnya memberikan damage ke hero musuh, maksimal tiga. Skill 1 miliknya, dengan short recharge, akan meledakkan energi pada area yang ditargetkan dan mempercepatnya jika mengenai, setengahnya pada musuh yang bukan hero. Skill 2 miliknya memunculkan kristal yang memberikan damage kepada musuh di dekatnya; dimulai ulang, itu membuatnya menembakkan sinar ke arah yang diinginkan selama beberapa detik, yang menyakitkan dan melambat, sedikit lebih banyak dengan setiap pukulan pada target yang sama. Ultimatenya menciptakan bidang bintang yang berlangsung selama lima belas detik: dengan menyentuh layar, ia mengenai suatu area, dengan menggeser, ia menarik garis yang menyakitkan terus menerus dan melambat, hingga dua puluh kali. Musuh yang masuk atau keluar lapangan tidak dapat bergerak sesaat, masing-masing satu kali. Selama waktu ini, bidang tersebut tidak dapat dipindahkan, dan bidang tersebut tetap ada meskipun dikontrol, kecuali dihapus.\n\nWin ratenya yang terukur berada di atas rata-rata di setiap peringkat, termasuk lima belas teratas di Epic, yang telah meningkat secara signifikan selama tiga puluh hari terakhir. Namun, dia adalah salah satu hero yang paling jarang dimainkan dan paling jarang dilarang dalam permainan. Dia sangat kuat dalam permainan pendek, kemudian turun dan berada di bawah rata-rata setelah menit keempat belas. Patch 2.1.61 mengurangi perlambatannya, memperkuat perisai pasifnya, dan mengerjakan ulang kamera pamungkasnya. Pengukuran tersebut jelas menempatkannya dalam posisi nyaman saat melawan Lolita, kemudian melawan Barats, X.Borg, Hylos dan Akai, dan dalam kesulitan melawan Fanny, Freya, Harith, Ixia, dan Hayabusa; Mitra terukur terbaiknya sejauh ini adalah Zhuxin dan Valentina.",
+    "skills": [
+      "Sebuah perisai setiap kali skillnya memberikan damage pada hero musuh, maksimal tiga.",
+      "Ledakan energi di area sasaran; memukul musuh akan mempercepatnya, setengahnya jika itu bukan hero. Cooldown sebentar.",
+      "Kristal yang memberikan damage pada musuh di sekitar. Diluncurkan kembali: ia menembakkan sinar ke arah yang diinginkan selama beberapa detik, yang menimbulkan rasa sakit dan melambat, lebih lama lagi dengan setiap pukulan pada target yang sama.",
+      "Bidang bintang lima belas detik: dia mengenai suatu area di sana dengan menyentuh layar, atau menggambar garis yang menyakitkan dan melambat dengan menggeser, hingga dua puluh kali. Musuh yang masuk atau keluar tidak bisa bergerak sejenak; itu tidak dapat dipindahkan selama ini."
+    ],
+    "strengths": [
+      "Di atas rata-rata di setiap peringkat menurut pengukuran",
+      "Ultimate area yang bertahan dan tidak bergerak saat masuk dan keluar",
+      "Perisai untuk setiap skill yang mempengaruhi hero",
+      "Jelas nyaman menghadapi Lolita menurut ukuran"
+    ],
+    "weaknesses": [
+      "Performa diukur di bawah rata-rata setelah menit keempat belas",
+      "Perlambatan berkurang di patch 2.1.61",
+      "Dalam kesulitan melawan Fanny, Freya dan Harith sesuai dengan ukuran"
+    ],
+    "builds": [
+      {
+        "name": "Mid Lane",
+        "context": "Build yang paling sering dimainkan di Mid Lane: Glowing Wand membakar target dan mengurangi penyembuhan dan perisainya, Genius Wand mengurangi pertahanan sihir hero yang terkena serangan, dan Brute Force Breastplate memberikan HP dan pertahanan, serta mengurangi durasi kontrol yang dialami setelah muatannya penuh. Hal ini terkait dengan emblem umum, bakat Impure Rage dan spell Flicker."
+      },
+      {
+        "name": "Damage Mid Lane",
+        "context": "Wishing Lantern bukannya Brute Force Breastplate, untuk menghukum target dengan banyak HP: dimainkan lebih sedikit, untuk win rate terukur yang sedikit lebih tinggi."
       }
     ]
   },
@@ -2645,6 +2942,70 @@
       }
     ]
   },
+  "wanwan": {
+    "summary": "Marksman Gold Lane yang melompat mengejar setiap anak panah, mengenai titik lemah targetnya dan hanya dapat melancarkan serangan pamungkasnya, tak tersentuh, setelah semua titik tersebut tercapai.",
+    "analysis": "Wan Wan menembak dan bergerak terus-menerus: setelah setiap panah serangan dasarnya, dia dapat melakukan lompatan kecil, bahkan lebih cepat lagi jika kecepatan serangan yang dimilikinya semakin besar. Serangannya mengungkap titik lemah dan posisi serangan para hero; Menekan titik lemah akan memberikan tambahan true damage dan meningkatkan damage serangan berikutnya pada target. Skill 1-nya meluncurkan api yang berubah menjadi tiga belati berputar, yang kembali ke arahnya, memberikan damage dan memperlambat musuh di lanenya; Musuh yang terkena belati dua kali tidak dapat bergerak selama beberapa saat. Skill 2 miliknya menghilangkan semua efek negatifnya dan menembakkan jarum ke segala arah. Ultimate hanya diluncurkan pada hero yang semua titik lemahnya telah terkena: ia bangkit, tidak dapat disentuh dan dipercepat, dan memberinya teka-teki dengan panah; jika target mati, ia beralih ke hero lain dalam jangkauan, memperoleh kecepatan serangan dan memperluas ulti, hingga tiga kali. Panah-panah ini dihitung sebagai serangan dasar.\n\nWin rate terukurnya berada di bawah rata-rata di setiap peringkat, dan dia termasuk hero yang paling jarang dimainkan dan paling jarang dilarang. Ini sangat lemah dalam permainan pendek, kemudian semakin kuat seiring dengan panjangnya, di atas rata-rata setelah menit kedelapan belas. Patch 2.1.67 memperkuat fase lanenya: damage yang lebih besar untuk belati pada skill 1, namun konsumsi mana yang lebih tinggi untuk skill 2. Pengukuran tersebut jelas menempatkannya dalam kesulitan melawan Phoveus, kemudian melawan Lunox, Faramis, Bruno dan Cyclops, dan jelas merasa nyaman melawan Yin dan Ixia, kemudian melawan Atlas, Gloo dan Guinevere; mitra terukur terbaiknya adalah Harith dan Angela.",
+    "skills": [
+      "Serangannya mengungkap titik lemah dan posisi serangan para hero; mengenai titik lemah akan menimbulkan damage nyata tambahan dan meningkatkan damage serangan berikutnya. Lompatan kecil setelah setiap panah, lebih cepat dengan kecepatan serangan.",
+      "Menelan api yang berubah menjadi tiga belati, yang kembali padanya, memberikan damage dan memperlambat musuh di lanenya; terkena dua kali, musuh tidak dapat bergerak sesaat.",
+      "Menghapus semua efek negatif dan menembakkan jarum ke segala arah, memberikan damage pada musuh yang terkena.",
+      "Hanya pada hero yang semua titik lemahnya telah tersentuh: tak tersentuh dan dipercepat, dia membuat teka-teki dengan panah; jika target mati, ia beralih ke hero lain dalam jangkauan dan memperluas ultinya, hingga tiga kali."
+    ],
+    "strengths": [
+      "Hilangkan semua efek negatifnya dengan skill 2 yang dimilikinya",
+      "Tak tersentuh selama ultimatnya",
+      "Lompatan kecil setelah setiap panah",
+      "Jelas nyaman melawan Yin dan Ixia menurut pengukuran"
+    ],
+    "weaknesses": [
+      "Win rate diukur di bawah rata-rata di setiap peringkat",
+      "Sangat lemah dalam permainan pendek",
+      "Ultimate yang mengharuskan mengenai semua titik lemah target",
+      "Jelas kesulitan melawan Phoveus menurut pengukuran"
+    ],
+    "builds": [
+      {
+        "name": "Gold Lane",
+        "context": "Build yang paling sering dimainkan di lane Gold: Corrosion Scythe memperlambat dan mempercepat setiap serangan dasar, Windtalker menambahkan gerakan AoE reguler, Sky Piercer mengeksekusi hero yang terjatuh dengan sangat rendah, dan Demon Hunter Sword menambahkan damage berdasarkan HP target saat ini dan satu penyembuhan per serangan. Hal ini terkait dengan emblem marksman, bakat Weakness Finder dan spell Inspire."
+      },
+      {
+        "name": "Ulasan Gold Lane",
+        "context": "Rose Gold Meteor dan Haas' Claws setelah dua item pertama yang sama, untuk lifesteal, sebuah perisai ketika HP seseorang turun sedikit dan serangan kritis: setengah dari jumlah permainan, untuk win rate terukur yang jauh lebih tinggi."
+      }
+    ]
+  },
+  "kimmy": {
+    "summary": "Marksman damage sihir yang terus-menerus menyemprotkan air tanpa berhenti bergerak, terbang melewati tembok dan menarik hero musuh ke tengah medan kekuatannya.",
+    "analysis": "Kimmy menembak sambil bergerak: senjatanya menghasilkan damage sihir, dia dapat bergerak ke satu arah dan membidik ke arah lain, dan tidak pernah berhenti bergerak untuk menembak, tetapi tidak mengunci target mana pun. Menyentuh musuh akan mengisi pengukur Starlium miliknya; penuh, itu memperkuat serangan dasarnya, yang melewati target. Itu tidak mendapatkan keuntungan dari kecepatan serangan, diubah menjadi kekuatan magis. Skill 1 miliknya membuatnya terbang menjauh dengan jetpacknya: dia menghilangkan slow dan menjadi kebal terhadap slow tersebut, melewati dinding, mendapatkan akselerasi kuat yang memudar, dan menembakkan empat proyektil yang memberikan damage dan memperlambat musuh di dekatnya. Skill 2 miliknya menembakkan sinar yang memberikan damage dan melumpuhkan musuh yang dilewatinya. Ultimatenya menembakkan pulsa yang meledak dan menciptakan medan gaya yang melambat; sedetik kemudian, medannya semakin mengecil, menarik hero musuh ke tengahnya, memberikan damage kepada mereka sesuai dengan HP maksimumnya dan memperlambat mereka lagi.\n\nWin rate terukurnya berada di bawah rata-rata di setiap peringkat dan berapa pun durasi permainannya, terendah di Mythic. Permainan ini tetap dimainkan secara adil, namun semakin berkurang selama tiga puluh hari terakhir. Patch 2.1.61 hanya mempengaruhi statistik dasarnya, untuk menyelaraskannya dengan statistik mage. Pengukuran tersebut menempatkannya dalam kesulitan melawan Karina, Lolita, Fanny, Natalia dan Arlott, dan nyaman melawan Sun, Atlas, Hylos, Uranus dan Hanzo; mitra terukur terbaiknya adalah Estes dan Valentina.",
+    "skills": [
+      "Menembakkan damage sihir sambil bergerak, tanpa bisa mengunci target. Menyentuh musuh akan mengisi pengukur Starlium miliknya; penuh, serangan dasarnya diperkuat dan melewati target. Kecepatan serangan tambahannya menjadi kekuatan magis.",
+      "Terbang menjauh: Menghilangkan perlambatan dan menjadi kebal terhadapnya, melewati tembok dan memperoleh akselerasi yang kuat. Menembakkan empat proyektil yang memberikan damage dan memperlambat musuh di sekitar.",
+      "Sinar yang merusak dan melumpuhkan musuh di lanenya; setiap serangan hero akan memenuhi gauge Starliumnya.",
+      "Denyut nadi yang meledak dan menciptakan medan gaya yang melambat; sedetik kemudian, ia mengencangkan, menarik hero musuh ke tengahnya, memberikan damage kepada mereka berdasarkan HP maksimumnya dan memperlambat mereka."
+    ],
+    "strengths": [
+      "Tembak tanpa berhenti bergerak",
+      "Skill 1 yang menembus dinding dan mengabaikan slowdown",
+      "Ultimate yang menarik hero dan memberikan damage berdasarkan maksimum HP mereka",
+      "Nyaman melawan Sun, Atlas dan Hylos menurut ukuran"
+    ],
+    "weaknesses": [
+      "Win rate diukur di bawah rata-rata di setiap peringkat",
+      "Tidak ada target yang terkunci: setiap tembakan diarahkan",
+      "Jangan memanfaatkan kecepatan serangan",
+      "Dalam kesulitan melawan Karina, Lolita dan Fanny sesuai takarannya"
+    ],
+    "builds": [
+      {
+        "name": "Gold Lane",
+        "context": "Build yang paling banyak dimainkan di lane Gold, yang juga ditemukan di Mid Lane: Feather of Heaven menambahkan damage sihir pada setiap serangan dasar, dengan lifesteal, Sky Piercer mengeksekusi hero yang terjatuh sangat rendah, dan Concentrated Energy mengumpulkan kekuatan sihir dengan memberikan damage sihir. Hal ini terkait dengan emblem mage, talent Weakness Finder dan spell Purify."
+      },
+      {
+        "name": "Mid Lane",
+        "context": "Build yang paling banyak dimainkan di Mid Lane: Divine Glaive daripada Concentrated Energy, yang semakin tinggi akan menembus pertahanan sihir. Di Gold Lane, lebih sedikit dimainkan dan lebih sedikit kemenangan."
+      }
+    ]
+  },
   "estes": {
     "summary": "Penyembuhan paling kasar dalam game: ultimatnya meregenerasi seluruh tim selama beberapa detik.",
     "analysis": "Estes tidak melakukan apa pun selain menyembuhkan, tetapi dia melakukannya dengan volume yang tidak dapat dicapai oleh dukungan lain. Dalam pertarungan berkepanjangan untuk mencapai suatu tujuan, skill ultimatnya dapat meniadakan damage berkelanjutan senilai seluruh komposisi.\n\nIni juga menjadikannya hero yang paling bergantung pada konteks di seluruh permainan. Melawan tim yang membeli pengurangan penyembuhan, atau memiliki inisiasi yang mampu mengeluarkannya terlebih dahulu, dia menjadi hampir tidak berguna. Itu hanya memberikan perlambatan area, sedikit damage dan tidak ada mobilitas: jika tidak menyembuhkan, itu tidak ada.",
@@ -2925,6 +3286,97 @@
       {
         "name": "Berkeliaran, Dominance Ice",
         "context": "Dominance Ice bukannya Guardian Helmet, untuk resistensi dan pengurangan penyembuhan dan perisai musuh di sekitar: hampir sama, untuk win rate yang diukur sedikit lebih rendah."
+      }
+    ]
+  },
+  "faramis": {
+    "summary": "Support dan mage yang melintasi tembok untuk menandai dan kemudian menarik hero musuh. Ultimate-nya menyebabkan sekutunya masuk ke dalam kondisi hantu, diikuti dengan kebangkitan singkat.",
+    "analysis": "Faramis memakan jiwa. Saat keahliannya merusak hero atau pemanggilan musuh, mereka meninggalkan pecahan jiwa; dengan mengumpulkannya, dia memulihkan HP dan memperoleh kekuatan magis kumulatif, dan setelah mati dia mengkonsumsinya untuk mengurangi waktu kemunculannya kembali. Skill 1 miliknya membuatnya menghabiskan beberapa detik dalam bayangan: ia memperoleh akselerasi dan resistensi yang kuat, melintasi tembok, serta melukai dan menandai hero musuh yang disentuhnya; ketika keluar dari bayangan, lebih cepat jika dia memulai kembali skillnya, dia menarik semua hero yang ditandai ke arahnya dan memberikan damage lagi kepada mereka. Skill 2 miliknya, dengan charge singkat, akan terasa sakit dengan pola kipas di depannya, lalu energinya memantul ke musuh di dekatnya. Ultimatenya mengubah sekelilingnya menjadi dunia kematian selama enam detik: hero sekutu di dalamnya, termasuk dirinya sendiri, menjadi hantu, dengan tambahan HP dan akselerasi; ketika keadaan ini hilang, mereka membersihkan diri dari efek negatifnya dan memasuki keadaan kebangkitan sebentar. Meninggalkan dunia akan mengakhiri kondisi hantu.\n\nWin ratenya yang terukur berada di bawah rata-rata dari Epic hingga Mythic Honor, kemudian di atas rata-rata di Mythic Glory, dan dia termasuk hero yang paling sedikit dimainkan di setiap peringkat. Ini menjadi lebih baik seiring berjalannya permainan. Di Epic, win ratenya menurun selama tiga puluh hari terakhir. Patch 2.1.61 memvariasikan cooldown ultinya tergantung pada waktu permainan dan meningkatkan biaya mana dari skill 1 dan 2. Pengukuran tersebut jelas menempatkannya dalam kesulitan melawan Estes, kemudian melawan Edith, Angela, Alice dan Julian, dan jelas merasa nyaman melawan Gloo, lalu melawan Wan Wan, Sun, Chip dan Ling; mitra terukur terbaiknya adalah Chip dan Kaja.",
+    "skills": [
+      "Keahliannya meninggalkan pecahan jiwa pada hero dan panggilan musuh yang terluka; mengambilnya akan memulihkan HP dan memberinya kekuatan magis, yang dapat diakumulasikan. Saat dia mati, mereka mengurangi waktu respawnnya.",
+      "Beberapa detik dalam bayang-bayang: akselerasi kuat, hambatan, melintasi dinding; itu memberikan damage dan menandai hero musuh yang terkena serangannya. Dengan keluar dari bayang-bayang, atau dengan melakukan reroll, dia menarik hero yang ditandai ke arahnya dan memberikan damage pada mereka.",
+      "Luka dalam pola kipas di depannya, lalu energinya memantul kembali ke musuh di dekatnya. Cooldown sebentar.",
+      "Alam Kematian Enam Detik: Hero sekutu di dalamnya, termasuk dirinya, menjadi hantu, dengan tambahan HP dan akselerasi. Ketika keadaan ini hilang, mereka membersihkan diri dari efek negatifnya dan memasuki keadaan kebangkitan sebentar."
+    ],
+    "strengths": [
+      "Ultimate yang melindungi semua sekutu yang tersisa di zonanya",
+      "Berjalan menembus tembok dan menarik hero yang ditandai",
+      "Hasil diukur meningkat seiring dengan memanjangnya permainan",
+      "Jelas nyaman melawan Gloo menurut ukuran"
+    ],
+    "weaknesses": [
+      "Di antara hero yang paling jarang dimainkan di setiap rank",
+      "Di Bawah Rata-Rata dari Epic hingga Mythic Honor",
+      "Ultimate yang hanya melindungi sekutu yang tersisa di zonanya",
+      "Jelas kesulitan melawan Estes menurut pengukuran"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "Build yang paling sering dimainkan saat roam: Glowing Wand membakar target dan mengurangi penyembuhan dan perisainya, Holy Crystal meningkatkan kekuatan sihirnya secara signifikan, dan Blood Wings memberikan perisai yang dapat beregenerasi di luar pertempuran. Hal ini terkait dengan Emblem Assassin, Talent Impure Rage, dan Spell Flicker."
+      },
+      {
+        "name": "Mid Lane",
+        "context": "Build yang paling sering dimainkan di Mid Lane: Glowing Wand, Lightning Truncheon yang menggemakan skill damage area, dan Genius Wand yang mengurangi pertahanan sihir hero yang terkena dampak, dengan emblem mage, untuk win rate terukur yang tinggi."
+      }
+    ]
+  },
+  "lolita": {
+    "summary": "Dukungan jelajah yang memantulkan proyektil di belakang perisainya, melindungi sekutunya dengan setiap skill dan memberikan efek stun dalam waktu lama dengan pukulan palu bermuatan.",
+    "analysis": "Lolita melindungi dengan bergerak maju. Pasifnya secara teratur memberinya perisai, lebih sering saat level ultimatnya naik, dan setiap skill yang dia keluarkan juga melindungi hero sekutu di dekatnya, ditumpuk tiga kali. Skill 1 miliknya membuatnya terburu-buru; serangan dasar berikutnya akan melemparkannya ke sasaran, menimbulkan damage dan stun dalam sekejap, dengan damage ganda pada minion. Keahlian 2-nya membuatnya mengangkat perisainya selama beberapa detik: perisai itu memantulkan semua serangan jarak jauh dasar dan semua proyektil yang datang dari depan, hingga pecah setelah damage yang cukup, dan kontrol yang kuat menghentikannya. Skill pamungkasnya mengisi daya hingga dua detik, sangat memperlambat musuh yang tersebar di depannya, lalu menghantam tanah dengan palunya: semakin lama muatannya, semakin kuat damage dan setrumnya. Dia dapat melakukan reroll ultimat untuk menyerang lebih awal.\n\nWin rate terukurnya termasuk yang terbaik dalam game: sepuluh besar di Legend, Mythic, dan Mythic Honor, dan di atas rata-rata di setiap peringkat. Namun, dia adalah salah satu hero wanita yang paling sedikit dimainkan, dan hampir tidak pernah dilarang. Itu tetap di atas rata-rata terlepas dari durasi permainan, sedikit kurang kuat setelah menit kedelapan belas. Patch 2.1.40 menjadikan perlindungan pasifnya lebih sering dilakukan pada pertengahan dan akhir permainan serta meningkatkan damage dan perlambatan dari skill pamungkasnya, namun menghilangkan perisai yang biasa dia berikan kepada sekutunya dari keahliannya. Pengukuran tersebut menempatkannya dengan jelas nyaman melawan Cyclops, kemudian melawan Edith, Chang'e, Bane dan Harley, dan jelas dalam kesulitan melawan Zhuxin dan Yve, kemudian melawan Kadita, Esmeralda dan Aurora; mitra terukur terbaiknya adalah Saber dan Kalea.",
+    "skills": [
+      "Secara teratur menjadi perisai untuknya, lebih sering saat level tertingginya naik; Setiap skill yang diluncurkan juga melindungi hero sekutu di dekatnya. Akumulasi tiga kali.",
+      "Terburu-buru ke depan; serangan dasar berikutnya melemparkannya ke sasaran, menimbulkan damage dan memingsankannya sejenak. Damage ganda pada minion.",
+      "Angkat perisai Anda selama beberapa detik dan pantulkan serangan jarak jauh dasar dan proyektil yang datang dari depan; itu rusak setelah damage yang cukup, dan kontrol yang kuat menghentikannya.",
+      "Charge hingga dua detik yang sangat memperlambat musuh yang menyebar di depannya, lalu pukulan palu yang damage dan stunnya meningkat seiring dengan charge. Dapat diputar ulang untuk menyerang lebih cepat."
+    ],
+    "strengths": [
+      "Di antara sepuluh win rate teratas yang diukur dalam Legend, Mythic, dan Mythic Honor",
+      "Mencerminkan serangan jarak jauh dan proyektil",
+      "Ultimate yang memberikan efek stun dalam waktu lama setelah diisi",
+      "Jelas nyaman melawan Cyclops menurut pengukuran"
+    ],
+    "weaknesses": [
+      "Referral yang hanya melindungi satu pihak saja",
+      "Ultimate untuk mengisi daya untuk membuat stun dalam waktu lama",
+      "Jelas kesulitan melawan Zhuxin dan Yve menurut pengukuran"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "Build yang paling sering dimainkan saat roam: Flask of the Oasis melindungi sekutu yang terjatuh dengan perisai lalu mengurangi cooldownnya, Chastise Pauldron mengurangi kecepatan serangan orang yang memukulnya, dan Guardian Helmet menghasilkan banyak HP dan regenerasi. Hal ini terkait dengan emblem tank, talent Focusing Mark dan spell Revitalize."
+      },
+      {
+        "name": "Dukungan jelajah",
+        "context": "Flask of the Oasis dengan Dominance Ice dan Radiant Armor, emblem dukungan dan bakat Concussive Blast: dimainkan lebih sedikit, untuk win rate terukur yang lebih tinggi."
+      }
+    ]
+  },
+  "chip": {
+    "summary": "Roam support yang membuka portal untuk membawa timnya menemui hero musuh, melindungi dirinya dengan memukul musuh dan memakan chip untuk menyembuhkan dirinya sendiri.",
+    "analysis": "Chip menggerakkan timnya. Ultimate menempatkan portal utama pada hero musuh: itu menyakitinya dan memperlambatnya sejenak, kemudian, setelah beberapa saat, menyakitinya lebih keras dan melumpuhkannya. Pada saat yang sama, portal penghubung muncul di dekat hero sekutu yang jauh dan di belakang markas sekutu; selama beberapa detik, hero dari kedua tim dapat menggunakannya untuk mencapai portal utama, dan sekutu yang melakukannya mendapatkan kecepatan dan perisai. Bertahan selama dua detik di portal utama akan mengembalikan Anda ke portal awal. Skill 1-nya, dengan cooldown singkat, menyentuh tanah: melukai sesuai dengan HP maksimum target dan menandai musuh yang terkena; Menyentuh seorang hero memberinya perisai yang lebih besar untuk setiap hero tambahan, dan serangan dasar berikutnya, dari jarak jauh, meledakkan tanda musuh di dekatnya untuk memberikan damage dan membuat mereka pingsan. Skill 2 miliknya meluncurkannya dengan kecepatan penuh selama beberapa detik, dan serangan dasar berikutnya menyebabkan dia menyerang musuh, yang terkena efek knockback sedikit. Di luar pertempuran, pasifnya membuatnya memakan chip, dan setiap paket yang selesai memberinya VP sesuai dengan jumlah yang hilang.\n\nWin ratenya yang terukur berada di bawah rata-rata di setiap peringkat dan berapa pun durasi permainannya, dan dia termasuk di antara hero yang paling sedikit dimainkan. Di Epic, win ratenya menurun selama tiga puluh hari terakhir. Patch 2.1.88 meningkatkan HP miliknya, agar sejajar dengan hero roam lainnya. Pengukuran tersebut menempatkannya dalam kesulitan melawan Alice, Baxia, Carmilla, Marcel dan Faramis, dan nyaman melawan Helcurt, Selena, Mathilda, Rafaela dan Franco; partner terbaiknya, tentu saja, adalah Floryn, lalu Carmilla, dan Odette.",
+    "skills": [
+      "Di luar pertempuran, dia makan keripik; setiap paket yang selesai memberinya kembali VP sesuai dengan yang hilang.",
+      "Menabrak tanah: memberikan luka sesuai dengan maksimum HP target dan menandai musuh yang terkena; sebuah perisai jika mengenai seorang hero, lebih besar untuk setiap hero lainnya. Serangan dasar berikutnya, dari jarak jauh, meledakkan tanda yang menimbulkan damage dan membuat pingsan.",
+      "Beberapa detik dengan kecepatan penuh; Serangan dasar berikutnya menyebabkan dia menyerang musuh, memberikan damage dan memukul mundur mereka sedikit.",
+      "Portal utama pada hero musuh, yang memberikan damage padanya, memperlambatnya dan kemudian melumpuhkannya; menghubungkan portal di dekat sekutu yang jauh dan di belakang pangkalan mengarah ke sana. Sekutu yang menggunakannya mendapatkan akselerasi dan perisai; musuh juga bisa meminjamnya."
+    ],
+    "strengths": [
+      "Ultimate yang membawa seluruh tim pada hero musuh",
+      "Perisai yang bertambah seiring dengan jumlah hero yang terkena",
+      "Memulihkan HP di luar pertempuran",
+      "Secara signifikan lebih kuat bersama Floryn menurut pengukuran"
+    ],
+    "weaknesses": [
+      "Win rate diukur di bawah rata-rata di setiap peringkat",
+      "Portal yang juga bisa digunakan musuh",
+      "Termasuk hero yang paling sedikit dimainkan",
+      "Dalam kesulitan melawan Alice, Baxia dan Carmilla menurut pengukuran"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "Build yang paling banyak dimainkan dalam roam, sejauh ini: Fleeting Time mengurangi cooldown ulti dengan setiap eliminasi atau bantuan, Chastise Pauldron mengurangi kecepatan serangan bagi mereka yang memukulnya, dan Antique Cuirass mengurangi damage fisik bagi mereka yang memukulnya dengan kemampuan. Hal ini terkait dengan emblem dukungan, bakat Concussive Blast dan spell Flicker."
       }
     ]
   },
@@ -3340,6 +3792,128 @@
       {
         "name": "Hutan, Antique Cuirass",
         "context": "Antique Cuirass bukannya Cursed Helmet, melawan damage fisik: hampir juga dimainkan di semua peringkat, paling sering dimainkan dari Legend hingga Mythical Honor, dengan win rate yang diukur sedikit lebih rendah."
+      }
+    ]
+  },
+  "uranus": {
+    "summary": "EXP lane tank dengan damage sihir yang semakin banyak diperlukan regenerasi, dan ultimatnya membebaskannya dari perlambatan.",
+    "analysis": "Uranus memakan pukulan yang diterimanya: setiap serangan yang diterima memberinya muatan Radiance, hingga dua puluh, dan dia memulihkan HP secara berkala, semakin banyak muatan yang dimilikinya. Skill 1 miliknya, dengan cooldown singkat, memutar dua bilah energi di sekelilingnya yang memberikan damage dan memperlambat musuh, dengan damage yang meningkat seiring dengan serangannya. Skill 2 miliknya membuatnya bergegas menuju area yang ditargetkan: dia memberikan damage pada musuh di jalan dan saat tiba, memperlambat mereka, dan menutupi dirinya dengan perisai yang meledak pada akhirnya atau ketika rusak, memberikan damage pada musuh di dekatnya. Ultimatenya menghilangkan slow, memulihkan HP, memberinya boost kuat yang memudarkan dan lima tumpukan Radiance sekaligus, serta meningkatkan perisai dan regenerasi yang diterimanya selama delapan detik.\n\nWin ratenya yang terukur berada di atas rata-rata di Epic dan Legend, rata-rata di Mythic, lalu di bawah di Honor dan Mythic Glory. Jarang dimainkan dan jarang dilarang. Ini sangat kuat dalam permainan pendek, kemudian turun seiring bertambahnya waktu, di bawah rata-rata setelah menit keenam belas. Patch 2.2.23 membuat damage area dari serangan dasarnya menjadi magis. Pengukuran tersebut menempatkannya dalam kesulitan melawan Dyrroth, Aldous, Karrie, Estes dan Angela, dan nyaman melawan Gatotkaca, Yin, Argus, Zhask dan Yi Sun-shin; mitra terukur terbaiknya adalah Angela dan Bane.",
+    "skills": [
+      "Setiap serangan yang diderita memberinya biaya, hingga dua puluh; dia memulihkan HP secara berkala, terutama semakin banyak muatan yang dimilikinya.",
+      "Dua bilah energi yang berputar di sekelilingnya, memberikan damage dan memperlambat musuh; damage meningkat dengan biaya Radiance-nya. Cooldown sebentar.",
+      "Terburu-buru menuju area target, memberikan damage dan memperlambat musuh, dan menutupi diri Anda dengan perisai yang meledak di akhir atau ketika rusak, memberikan damage pada musuh di sekitar.",
+      "Menghilangkan perlambatan, memulihkan HP, mempercepatnya secara signifikan dan memberinya lima muatan Radiance; Selama delapan detik, perisai dan regenerasi yang diterimanya meningkat."
+    ],
+    "strengths": [
+      "Regenerasi yang tumbuh seiring penyerapannya",
+      "Ultimate yang menghilangkannya dari perlambatan dan mempercepatnya secara signifikan",
+      "Sangat kuat dalam permainan pendek menurut ukuran",
+      "Nyaman melawan Gatotkaca, Yin dan Argus menurut ukuran"
+    ],
+    "weaknesses": [
+      "Performa diukur di bawah rata-rata setelah menit keenam belas",
+      "Di bawah rata-rata dalam Kehormatan dan Kemuliaan Mitos",
+      "Kesulitan melawan Dyrroth, Aldous dan Karrie menurut pengukuran"
+    ],
+    "builds": [
+      {
+        "name": "EXP Lane",
+        "context": "Build yang paling sering dimainkan di EXP Lane: Oracle memperkuat penyembuhan dan perisai yang diterima, Dominance Ice memberikan resistensi yang meningkat seiring dengan jumlah musuh di sekitar dan mengurangi penyembuhan dan perisai mereka, dan Chastise Pauldron mengurangi kecepatan serangan mereka yang memukulnya. Hal ini terkait dengan emblem umum, bakat Concussive Blast dan spell Revitalize."
+      },
+      {
+        "name": "EXP Lane Thunder Belt",
+        "context": "Thunder Belt bukannya Chastise Pauldron, untuk damage mentah di sekitar target setiap empat detik pada serangan dasar: hampir sama baiknya untuk dimainkan, untuk win rate terukur yang sedikit lebih tinggi."
+      }
+    ]
+  },
+  "gatotkaca": {
+    "summary": "Tank roaming dan EXP Lane yang mengejek musuh, melompat ke arah mereka untuk melemparkan mereka ke udara, dan memperoleh pertahanan saat kehilangan HP.",
+    "analysis": "Gatotkaca menguangkan uang untuk menyerang. Pasifnya memberinya pertahanan fisik sesuai dengan HP yang hilang, dan mengamuk saat menerima damage; melampaui ambang batas, serangan dasar berikutnya menghabiskan seluruh kemarahannya untuk menimbulkan damage tambahan dan memulihkan HP. Skill 1 miliknya menyentuh tanah dan menciptakan zona retakan yang memberikan damage, lalu memberikan damage setiap detik dan memperlambat musuh yang tertinggal di dalam. Keahliannya 2 menyalurkan dan kemudian meluncurkannya ke depan dengan teriakan yang memprovokasi musuh di lanenya, terpaksa menyerangnya; Durasi dan jarak ejekan meningkat seiring waktu saluran, dan membatalkannya akan memulihkan setengah dari sisa cooldown. Ultimatenya membuatnya melompat ke area yang ditargetkan: memberikan damage pada musuh di sekitar dan melemparkan mereka ke udara, lebih lama di tengah, sementara mereka yang berada di tepi tertarik ke tengah. Kamera mengikuti area yang ditargetkan tanpa memberikan penglihatan.\n\nWin rate terukurnya termasuk yang terendah di game Legend hingga Mythic Glory, dan di bawah rata-rata di Epic, namun ia tetap menjadi salah satu hero yang paling banyak dimainkan. Ini sangat lemah dalam permainan pendek dan lebih baik seiring bertambahnya waktu, tanpa mencapai rata-rata. Patch 2.1.88 meningkatkan HP dan pertahanan fisik dasar, untuk kelangsungan hidupnya di awal dan pertengahan permainan, dan server lanjutan sedang menguji di patch 2.2.32 kamera yang tetap berada di zona pendaratan selama ultimatnya. Pengukuran tersebut menempatkannya dalam kesulitan melawan X.Borg, Lesley, Uranus, Aldous dan Mathilda, dan nyaman melawan Odette, Saber, Miya, Zilong dan Argus; mitra terukur terbaiknya adalah Angela dan Floryn.",
+    "skills": [
+      "Pertahanan fisik bergantung pada HP yang hilang, dan kemarahan saat menerima damage; melampaui ambang batas, serangan dasar berikutnya menghabiskan seluruh kemarahannya untuk menimbulkan damage tambahan dan memulihkan HP.",
+      "Menabrak tanah dan menciptakan zona retakan yang memberikan damage, lalu memberikan damage setiap detik dan memperlambat musuh yang tertinggal di dalam.",
+      "Channels sendiri kemudian melemparkannya ke depan, memprovokasi musuh di lanenya, memaksa untuk menyerangnya; durasi dan jarak meningkat dengan pipa. Membatalkannya akan mengembalikan setengah dari sisa cooldown.",
+      "Lompatan ke area yang ditargetkan yang memberikan damage pada musuh di sekitar dan melemparkan mereka ke udara, lebih lama di tengah; yang di pinggir ditarik ke tengah."
+    ],
+    "strengths": [
+      "Sebuah ejekan yang memaksa musuh untuk menyerangnya",
+      "Ultimate area yang terlempar ke udara dan menarik musuh dari tepinya",
+      "Lebih tahan saat dia kehilangan HP",
+      "Nyaman melawan Odette, Saber dan Miya menurut ukuran"
+    ],
+    "weaknesses": [
+      "Di antara win rate terendah diukur dari Legend hingga Mythic Glory",
+      "Sangat lemah dalam permainan kurang dari empat belas menit",
+      "Dalam kesulitan melawan X.Borg, Lesley dan Uranus menurut pengukuran"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "Build yang paling sering dimainkan saat roam: Dominance Ice memberikan resistensi yang meningkat seiring dengan jumlah musuh di sekitar dan mengurangi penyembuhan dan perisai mereka, Antique Cuirass mengurangi damage fisik bagi mereka yang menyentuhnya dengan skill, dan Radiant Armor banyak HP dan pertahanan sihir yang meningkat jika terkena damage sihir. Hal ini terkait dengan emblem tank, talent Concussive Blast dan spell Revitalize."
+      },
+      {
+        "name": "Keajaiban EXP Lane",
+        "context": "Build yang paling sering dimainkan di EXP Lane berfokus pada damage: Concentrated Energy mengumpulkan kekuatan sihir dengan memberikan damage sihir, Queen's Wings memberikan HP, spell lifesteal dan pengurangan damage ketika HP-nya turun sedikit, dan Sky Piercer mengeksekusi hero yang sudah jatuh sangat rendah. Hal ini terkait dengan emblem mage, talent Impure Rage dan spell Vengeance."
+      }
+    ]
+  },
+  "grock": {
+    "summary": "Tank berkeliaran yang menggunakan tembok: pukulannya menghancurkan musuh melawan rintangan, temboknya membawa mereka kembali ke arahnya dan muatannya meledak ke medan.",
+    "analysis": "Grock bermain-main dengan dekorasinya. Pasifnya secara teratur memberikannya perisai berdasarkan HP maksimumnya dan memperkuat serangan dasar berikutnya, yang memberikan damage berdasarkan HP maksimum target; Di dekat tembok, pasif ini akan kembali lebih cepat, dan selama perisai bertahan, pertahanan fisiknya akan meningkat. Skillnya tidak dapat diganggu. Skill 1 miliknya menyerang di depannya: musuh yang bersandar pada rintangan terlempar ke sana, terlempar ke udara dan menerima damage sesuai dengan HP maksimalnya; tanpa hambatan, ia hanya terdorong mundur sedikit. Skill 2 miliknya menyebabkan dinding batu muncul, setelah beberapa saat, yang memberikan damage dan melemparkan musuh ke arahnya, dan dia dapat menghilang lebih cepat. Yang terakhir membuatnya menyerang ke depan, kebal terhadap kendali; jika menyentuh tanah, ia akan memicu ledakan yang melesat ke udara dan menimbulkan damage parah pada musuh di dekatnya, dan jika tidak mengenai apa pun, setengah dari cooldownnya akan dikembalikan padanya.\n\nWin ratenya yang diukur berada di bawah rata-rata di setiap peringkat, untuk larangan yang lebih tinggi daripada pick ratenya. Ini lemah dalam permainan pendek dan lebih baik seiring bertambahnya waktu, tanpa mencapai rata-rata. Patch 2.1.88 mengurangi HP dasar tetapi meningkatkan perkembangan pertahanan fisiknya: kurang solid di awal permainan, lebih banyak di akhir permainan. Pengukuran tersebut menempatkannya dalam kesulitan melawan Alice, Esmeralda, Kaja, Marcel dan Angela, dan nyaman melawan Johnson, Baxia, Layla, Yin dan Akai; mitra terukur terbaiknya adalah Saber dan Silvanna.",
+    "skills": [
+      "Secara teratur, perisai sesuai dengan HP maksimumnya dan serangan dasar yang diperkuat yang memberikan damage sesuai dengan HP maksimum target; kembali lebih cepat di dekat dinding. Skillnya tidak dapat diganggu.",
+      "Serangan di depannya: musuh yang bersandar pada rintangan terlempar ke sana, terlempar ke udara dan menerima damage sesuai dengan HP maksimumnya; tanpa hambatan, ia hanya terdorong mundur sedikit.",
+      "Setelah beberapa saat, dinding batu akan merusak dan melemparkan musuh ke arahnya. Restart: Membuat tembok menghilang lebih cepat.",
+      "Membebankan biaya ke depan, tidak responsif terhadap kontrol; terhadap medan, ledakan yang terlempar ke udara dan melukai musuh di dekatnya. Tanpa medan yang terpengaruh, setengah dari cooldown akan dikembalikan."
+    ],
+    "strengths": [
+      "Skill yang tidak dapat diganggu",
+      "Dinding batu yang menarik musuh ke arahnya",
+      "Tidak terpengaruh oleh kontrol saat mengisi daya ultimatnya",
+      "Nyaman melawan Johnson, Baxia dan Layla menurut ukuran"
+    ],
+    "weaknesses": [
+      "Win rate diukur di bawah rata-rata di setiap peringkat",
+      "Tembakan yang banyak hilang tanpa ada tembok di dekatnya",
+      "Lemah dalam permainan pendek",
+      "Berjuang melawan Alice, Esmeralda dan Kaja sesuai ukuran"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "Build yang paling sering dimainkan saat roam: Thunder Belt memberikan HP, resistensi dan kecepatan, dan setiap empat detik damage mentah di sekitar target pada serangan dasar, Dominance Ice resistensi yang meningkat seiring dengan jumlah musuh di sekitar dan mengurangi penyembuhan dan perisai mereka, dan Antique Cuirass mengurangi damage fisik bagi mereka yang memukulnya dengan skill. Hal ini terkait dengan emblem tank, talent Concussive Blast dan spell Flicker."
+      },
+      {
+        "name": "Berkeliaran Blade Armor",
+        "context": "Blade Armor menggantikan Antique Cuirass, yang mengembalikan sebagian damage dari serangan dasar yang diderita: lebih sedikit dimainkan, untuk win rate terukur yang sedikit lebih tinggi."
+      }
+    ]
+  },
+  "johnson": {
+    "summary": "Tank jelajah yang berubah menjadi mobil, mengambil sekutu dan meledak ke hero musuh untuk membuat mereka pingsan; damagenya meningkat seiring dengan pertahanan fisiknya.",
+    "analysis": "Johnson menyerang dengan pertahanannya: damage langsung dari kunci pas dan mobilnya meningkat seiring dengan pertahanan fisiknya. Pasifnya akan memberikannya sebuah shield ketika HP-nya turun di bawah ambang batas, dengan waktu cooldown yang lama. Skill 1 miliknya melemparkan kuncinya ke area yang ditargetkan: memberikan damage pada musuh yang dilewatinya dan menyebabkan efek stun kepada orang-orang di sekitar titik tumbukan. Skill 2 yang dimilikinya membuatnya mengangkat perisainya, yang secara terus menerus memberikan damage kepada musuh di depannya, memperlambat mereka dan mengurangi pertahanan sihir mereka, kumulatif sebanyak tiga kali; dia bisa menyerang dan menggunakan keahliannya selama ini. Ultimatenya meningkatkan pertahanan fisiknya sebagai pasif; diaktifkan, itu mengubahnya menjadi mobil, yang dapat dikendarai oleh hero sekutu. Saat bersentuhan dengan hero musuh, mobil akan meledak: memberikan damage dan membuat stun musuh di dekatnya, terlebih lagi jika sudah dikendarai, dan meninggalkan zona listrik yang memberikan damage dan memperlambat. Mengeluarkan skill pamungkas akan mengungkapkan lokasinya kepada musuh selama tiga detik.\n\nWin rate terukurnya berada di atas rata-rata di Epic, Legend, dan Mythic, sekitar rata-rata di Mythic Honor, dan di bawah rata-rata di Mythic Glory. Dia dimainkan cukup sering dan dilarang lebih sering daripada kebanyakan hero, dengan larangan meningkat di Mythic dan Mythic Honor selama tiga puluh hari terakhir. Ini lemah dalam permainan pendek dan lebih baik lagi, di atas rata-rata setelah menit keempat belas. Patch 2.1.88 meningkatkan pertahanan fisik dasar, untuk bertahan hidup di awal dan pertengahan permainan. Pengukuran tersebut jelas menempatkannya dalam kesulitan melawan Gloo, kemudian melawan Marcel, Atlas, Alice dan Belerick, dan nyaman melawan Layla, Zilong, Saber, Valentina dan Yin; mitra terukur terbaiknya adalah Silvanna dan Chang'e.",
+    "skills": [
+      "Sebuah perisai ketika HPnya turun di bawah ambang batas; cooldown yang lama.",
+      "Kuncinya, dilemparkan ke area yang ditargetkan, memberikan damage pada musuh di lanenya dan membuat stun orang-orang di sekitar titik tumbukan; damage berdasarkan pertahanan fisiknya.",
+      "Meningkatkan perisainya, yang terus menerus memberikan damage pada musuh di depannya, memperlambat mereka dan mengurangi pertahanan sihir mereka, terakumulasi tiga kali. Dia dapat menyerang dan mengeluarkan keahliannya selama ini.",
+      "Pasif: lebih banyak pertahanan fisik. Diaktifkan: Berubah menjadi mobil, yang dapat dikendarai oleh sekutu; saat bersentuhan dengan hero musuh, ia akan meledak, memberikan damage dan stun pada musuh di sekitar dan meninggalkan area beraliran listrik yang memperlambat. Mengungkapkan lokasinya kepada musuh."
+    ],
+    "strengths": [
+      "Di atas rata-rata dalam Epic, Legend, dan Mythic berdasarkan metrik",
+      "Ambil sekutu di mobilnya",
+      "Damage yang meningkat seiring dengan pertahanan fisiknya",
+      "Di atas rata-rata setelah menit keempat belas"
+    ],
+    "weaknesses": [
+      "Lemah dalam permainan di bawah empat belas menit",
+      "Posisinya terungkap saat dia mengeluarkan jurus pamungkasnya",
+      "Di bawah rata-rata dalam Mythic Glory",
+      "Jelas kesulitan melawan Gloo menurut ukuran"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "Build yang paling sering dimainkan saat roam, dan sama dengan talent lainnya, berada di urutan kedua: Dominance Ice memberikan resistensi yang meningkat seiring dengan jumlah musuh di sekitar dan mengurangi penyembuhan dan perisai mereka, Antique Cuirass mengurangi damage fisik dari mereka yang memukulnya dengan skill, dan Blade Armor banyak pertahanan fisik dan mengembalikan sebagian damage dari serangan dasar. Hal ini terkait dengan emblem tank, talent Concussive Blast dan spell Sprint."
       }
     ]
   }

@@ -1107,7 +1107,7 @@
       "Comfortable against Phoveus and Freya according to measurements"
     ],
     "weaknesses": [
-      "Yield measured decreasing as the game lengthens",
+      "Measured performance decreasing as the game goes on",
       "A passive limited to one explosion every six seconds per target",
       "In difficulty against Natalia, Yin and Aulus according to the measures"
     ],
@@ -1188,7 +1188,7 @@
       "Among the ten best win rates measured in Epic",
       "An ultimate that deals damage based on the target's maximum HP",
       "Healing and enhanced attack in the bushes",
-      "Measured performance increasing as the game lengthens"
+      "Measured performance rising as the game goes on"
     ],
     "weaknesses": [
       "Banned in more than one game out of three in Legend and Mythic",
@@ -1223,7 +1223,7 @@
       "Comfortable against Phoveus according to measurements"
     ],
     "weaknesses": [
-      "Yield measured decreasing as the game lengthens",
+      "Measured performance decreasing as the game goes on",
       "A single hard crowd control: the ultimate's knock-up",
       "Clearly in difficulty against Lolita, then against Nolan and Helcurt according to the measurements"
     ],
@@ -1576,18 +1576,18 @@
     ]
   },
   "jawhead": {
-    "summary": "EXP lane or roam fighter that throws its targets: its skill 2 gives it a shield then launches the closest unit, enemy or ally, and its ultimate charges an enemy hero, stunning them.",
-    "analysis": "Jawhead weakens what it hits: whenever it damages an enemy hero or monster, its passive places a charge, up to six, that increases all damage taken by the target. Its skill 1 launches up to twelve missiles at randomly chosen nearby enemies for five seconds. Its skill 2 speeds it up and gives it a shield; when recast, it grabs the nearest unit, preferably a hero, and throws it at the targeted area, briefly damaging and stunning enemies upon arrival. An ally can be launched like this, without taking damage. The ultimate sends it charging at an enemy hero, which it damages and briefly stuns, while pushing back and damaging surrounding enemies as well; it is immune to control effects while charging.\n\nIts measured numbers are low: below average win rate at each rank, among the lowest in Epic, for few picks and bans. Its win rate varies little with the duration of the game, only close to average between the fourteenth and sixteenth minutes. Its builds are very dispersed: in EXP lane, the most played across all ranks, with Blade of the Heptaseas, Hunter Strike and Malefic Roar, has a good measured win rate; in roam, where it is played with the support emblem and defensive items, its results are average. The measurements place it clearly in difficulty against Sun, then against Esmeralda, Lolita, Gloo and Popol and Kupa, and slightly at ease against Arlott, Nolan, Saber, Granger and Helcurt; its best measured partners are Lolita and Sun.",
+    "summary": "EXP lane or roam fighter who throws his targets: his skill 2 gives him a shield, then launches the closest unit, enemy or ally, and his ultimate charges at an enemy hero, stunning them.",
+    "analysis": "Jawhead weakens what he hits: whenever he damages an enemy hero or monster, his passive places a charge, up to six, that increases all damage taken by the target. His skill 1 launches up to twelve missiles at randomly chosen nearby enemies for five seconds. His skill 2 speeds him up and gives him a shield; when recast, he grabs the nearest unit, preferably a hero, and throws it at the targeted area, briefly damaging and stunning enemies on arrival. An ally can be thrown this way without taking damage. His ultimate sends him charging at an enemy hero, whom he damages and briefly stuns, while also knocking back and damaging the surrounding enemies; he is immune to crowd control while charging.\n\nHis measured numbers are low: a below-average win rate at every rank, among the lowest in Epic, with few picks and bans. His win rate varies little with game length, only close to average between the fourteenth and sixteenth minutes. His builds are very scattered: in EXP lane, the most played across all ranks, with Blade of the Heptaseas, Hunter Strike and Malefic Roar, has a good measured win rate; in roam, where he is played with the Support Emblem and defensive items, his results are average. The measurements place him clearly in difficulty against Sun, then against Esmeralda, Lolita, Gloo and Popol and Kupa, and slightly at ease against Arlott, Nolan, Saber, Granger and Helcurt; his best measured partners are Lolita and Sun.",
     "skills": [
-      "Each time it damages an enemy hero or monster, it places a charge, up to six, which increases all damage taken by the target.",
+      "Each time he damages an enemy hero or monster, he places a charge, up to six, which increases all damage taken by the target.",
       "Launches up to twelve missiles at random nearby enemies for five seconds.",
-      "Jawhead speeds up and gains a shield. Recast, it launches the nearest unit, preferably a hero, into the targeted area, and briefly damages and stuns enemies upon arrival; a thrown ally does not take damage.",
-      "Rush towards an enemy hero, damaging and briefly stunning them; surrounding enemies are knocked back and take the same damage. Immune to control effects while charging."
+      "Jawhead speeds up and gains a shield. When recast, he throws the nearest unit, preferably a hero, at the targeted area, briefly damaging and stunning enemies on arrival; a thrown ally takes no damage.",
+      "Charges at an enemy hero, damaging and briefly stunning them; surrounding enemies are knocked back and take the same damage. Immune to crowd control while charging."
     ],
     "strengths": [
-      "Cast an ally as an enemy with skill 2",
+      "Throws an ally as well as an enemy with his skill 2",
       "An ultimate immune to control effects that stuns its target",
-      "Charges that increase the damage of the entire team on its target",
+      "Charges that increase the whole team's damage on his target",
       "Slightly comfortable against Arlott, Nolan and Saber according to measurements"
     ],
     "weaknesses": [
@@ -1599,6 +1599,97 @@
       {
         "name": "EXP lane",
         "context": "The most played build in EXP lane at all ranks, in widely dispersed choices: Blade of the Heptaseas strengthens and slows down the first basic attack after a few seconds out of combat, Hunter Strike provides attack, penetration and recharge reduction, and Malefic Roar physical penetration. It is associated with the Assassin Emblem, Talent Lethal Ignition, and Spell Flicker."
+      }
+    ]
+  },
+  "khaleed": {
+    "summary": "Roam and EXP lane fighter who glides on sand, pulls enemies in by spinning and charges on a sandstorm that stuns them, immune to crowd control.",
+    "analysis": "Khaleed moves in to strike: as he moves, he builds up Desert Power, and once the gauge is full, he glides on sand, gains speed and his next basic attack damages and slows the target. His skill 1 makes him whirl his scimitar to damage the enemies around him and pull them towards him; it can be chained up to three times in a row, with less damage to minions and creeps. His skill 2 surrounds him with quicksand: for up to four seconds, he recovers HP based on the HP he has lost and Desert Power, reduces the damage he takes, and slows the enemies around him; crowd control interrupts it. His ultimate makes him charge on a sandstorm to the targeted area, immune to crowd control, carrying along the enemies in his path; on arrival, he smashes the ground, damages and stuns the enemies in the area, and fills his gauge.\n\nHis measured win rate is above average from Epic to Mythic Honor, in the top twenty in Mythic, where it has risen over the last thirty days, then just below average in Mythic Glory. He is among the least played and least banned heroes. He is very strong in short games, then declines as they get longer, below average after the eighteenth minute. Patch 2.1.88 reduced his skill 1's damage in the early and mid game, and shortened his skill 2's cooldown. The measurements place him in difficulty against Phoveus, Fredrinn, Joy, Lesley and Lunox, and at ease against Yin, Helcurt, Hanabi, Johnson and Zilong; his best measured partners are Saber and Silvanna.",
+    "skills": [
+      "He builds up Desert Power as he moves; once the gauge is full, he glides on sand, gains speed and his next basic attack damages and slows the target.",
+      "Spins to damage the enemies around him and pull them towards him, up to three times in a row; less damage to minions and creeps.",
+      "Up to four seconds of quicksand: he recovers HP based on the HP he has lost, reduces the damage he takes and slows the enemies around him. Crowd control interrupts it.",
+      "Charges on a sandstorm to the targeted area, immune to crowd control, carrying along the enemies in his path; on arrival, he damages and stuns the enemies in the area and fills his Desert Power gauge."
+    ],
+    "strengths": [
+      "Among the twenty best measured win rates in Mythic",
+      "A skill 1 that pulls enemies in, three times in a row",
+      "Immune to crowd control while charging with his ultimate",
+      "Very strong in short games according to measurements"
+    ],
+    "weaknesses": [
+      "Performance measured below average after the eighteenth minute",
+      "A skill 2 that crowd control interrupts",
+      "In difficulty against Phoveus, Fredrinn and Joy according to measurements"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "The most played build in roam, and the same in EXP lane: Thunder Belt provides HP, resistances and speed, and every four seconds true damage around the target on a basic attack, Dominance Ice resistances that grow with the number of nearby enemies, and reduces their healing and shields, and Chastise Pauldron reduces the attack speed of those who hit him. It is paired with the Tank Emblem, the talent Concussive Blast and the spell Revitalize."
+      },
+      {
+        "name": "Roam Flicker",
+        "context": "The same items with Flicker instead of Revitalize: almost as played in roam, for a slightly lower measured win rate, and it is the most played version in EXP lane."
+      }
+    ]
+  },
+  "leomord": {
+    "summary": "Jungle fighter who swoops down on his targets on horseback: his ultimate summons Barbiel and gives him a new set of skills and area attacks on the move.",
+    "analysis": "Leomord plays a different game once mounted. His basic attacks and skills fill a gauge; when it is full, his next basic attack deals a critical hit and heals him. His basic attacks cannot crit otherwise, and his crit chance becomes crit damage. His skill 1 is channeled while slowing the enemies in front of him, then he delivers a thrust whose damage grows with the channel time, stronger against creeps, except the Turtle and the Lord, and which slows; he can trigger it early by recasting the skill. His skill 2 makes him charge in a direction, damaging and slowing the enemies in his path. His ultimate summons Barbiel, who rushes to him, knocking back and damaging the enemies in its path; if it reaches him, Leomord mounts for ten seconds: a new set of skills, basic attacks on the move that hit an area, speed, resistances, and a gauge that fills much faster.\n\nHis measured win rate is around average: slightly above in Epic, Mythic Honor and Mythic Glory, slightly below in Legend and Mythic. He is rarely played and rarely banned, with no big difference depending on game length. Patch 2.1.88 reduced his skill 1's damage to creeps, and with it his early jungle clearing speed, as well as the resistances his ultimate gives him in the mid and late game. The measurements place him in difficulty against Valir, Melissa, Karrie, Zhuxin and Hanzo, and at ease against Lolita, Saber, Belerick, Roger and Eudora; his best measured partner is clearly Joy, then Floryn.",
+    "skills": [
+      "His attacks and skills fill a gauge; when it is full, his next basic attack deals a critical hit and heals him. His crit chance becomes crit damage; when mounted, the gauge fills much faster.",
+      "Channeled while slowing the enemies in front of him, then a thrust whose damage grows with the channel time, stronger against creeps, and which slows. Recast: strikes at once.",
+      "Charges in a direction, damaging and slowing the enemies in his path.",
+      "Barbiel rushes to him, knocking back and damaging the enemies in its path; if it reaches him, Leomord mounts for ten seconds: new skills, area basic attacks on the move, speed and resistances."
+    ],
+    "strengths": [
+      "A new set of skills and area attacks on the move when mounted",
+      "A critical attack that heals him",
+      "Significantly stronger alongside Joy according to measurements",
+      "Comfortable against Lolita, Saber and Belerick according to measurements"
+    ],
+    "weaknesses": [
+      "An ultimate that only mounts him if Barbiel reaches him",
+      "Jungle clearing slowed by patch 2.1.88",
+      "A little below average in Legend and Mythic",
+      "In difficulty against Valir, Melissa and Karrie according to measurements"
+    ],
+    "builds": [
+      {
+        "name": "Jungle",
+        "context": "The most played build in the jungle, by far: War Axe builds up physical attack in combat up to true damage, Brute Force Breastplate provides HP, defense and speed when dealing damage, and Endless Battle adds true damage and a heal to the basic attack after a skill. It is paired with the Assassin Emblem, the talent Killing Spree and the spell Retribution."
+      }
+    ]
+  },
+  "lapu-lapu": {
+    "summary": "EXP lane fighter with two blades who harasses with a boomerang and protects himself with a shield at each full bravery gauge; his ultimate puts him into giant sword stance.",
+    "analysis": "Lapu-Lapu grows stronger by striking: each hit gives him Bravery Blessing, half as much on non-heroes. Once the gauge is full, his next basic attack or skill 1 is enhanced and gives him a shield: the enhanced basic attack makes him dash to the target, the enhanced skill 1 slows. His skill 1 throws two boomerangs that damage enemies on the way out and back, the second hit on the same target being weaker. His skill 2 makes him dash in a direction, damaging the enemies in his path. His ultimate makes him leap onto the targeted area while combining his two blades: he damages and slows enemies on landing, then spends ten seconds in the Great Sword stance, with resistances, all his skills enhanced, stronger basic attacks and a Bravery gauge that fills much faster. The ultimate cannot be interrupted.\n\nHis measured win rate is below average at every rank, declining in Legend and Mythic over the last thirty days. He is rarely played and rarely banned. He is strong in short games, above average before the twelfth minute, then drops sharply as they get longer. Patch 2.1.40a lengthened his ultimate's cooldown, to keep the power of his stance while making it less frequent. The measurements place him in difficulty against Esmeralda, Claude, Harith, Zhuxin and Lunox, and at ease against Silvanna, Popol and Kupa, Hanabi, Vale and Argus; his best measured partners are Thamuz and Sun.",
+    "skills": [
+      "Each hit fills his Bravery gauge; when it is full, his next basic attack or skill 1 is enhanced and gives him a shield. The enhanced basic attack makes him dash to the target, the enhanced skill 1 slows.",
+      "Two boomerangs that damage enemies on the way out and back; the second hit on the same target is weaker.",
+      "A dash in the targeted direction that damages the enemies in his path.",
+      "A leap onto the targeted area that damages and slows on landing, then ten seconds in the Great Sword stance: resistances, enhanced skills, stronger basic attacks. Cannot be interrupted."
+    ],
+    "strengths": [
+      "A shield for each full Bravery Gauge",
+      "An ultimate stance that enhances all his skills",
+      "An ultimate that cannot be interrupted",
+      "Comfortable facing Silvanna according to measurements"
+    ],
+    "weaknesses": [
+      "Win rate measured below average at each rank",
+      "Performance measured decreasing after the twelfth minute",
+      "An ultimate whose cooldown was lengthened in patch 2.1.40a",
+      "In difficulty against Esmeralda, Claude and Harith according to measurements"
+    ],
+    "builds": [
+      {
+        "name": "EXP lane",
+        "context": "The most played build in EXP lane: War Axe builds up physical attack in combat up to true damage, Hunter Strike speeds him up after several hits on the same target, and Queen's Wings provides HP, spell vamp and damage reduction when his HP drops low. It is paired with the Fighter Emblem, the talent Brave Smite and the spell Flicker."
+      },
+      {
+        "name": "Sturdy EXP lane",
+        "context": "Oracle instead of Hunter Strike, to strengthen the shields and healing he receives, including his passive's: played less, for a higher measured win rate."
       }
     ]
   },
@@ -2123,6 +2214,212 @@
       }
     ]
   },
+  "luo-yi": {
+    "summary": "Mid lane mage who places Yin and Yang sigils and makes them react with each other to stun enemies and pull them together, and who teleports her team from one end of the map to the other.",
+    "analysis": "Luo Yi plays on two opposite sigils. Her skills place Yin or Yang sigils, which last a few seconds; when two opposite sigils are close enough, they trigger a Yin-Yang reaction that damages the marked enemies, stuns them for a moment and pulls them towards each other. Each new sigil placed on an already marked enemy gives her a shield, stacking three times, and a speed boost that fades. Her skill 1 projects energy in a fan onto the first enemy hit and those behind them, and marks the heroes hit; it stores up to four charges, regains one with each reaction, and changes state with each cast. Her skill 2 summons Yang fire or Yin water on the targeted area: it damages and strongly slows for a moment, then stays a few seconds to damage nearby enemies, and can also react with an opposite sigil. Her ultimate passively reduces her cooldowns; when activated, it creates a teleport circle around her and marks a distant destination, where the allied heroes still in the circle are sent after three seconds.\n\nHer measured win rate is below average at every rank, with no big difference depending on game length, slightly better in long games. She is among the least played heroes and is almost never banned. In Mythic, her win rate has risen slightly over the last thirty days. Patch 2.1.61 reworked the distribution of her damage, strengthening her skill 1 to clear waves, and reduced the mana cost of her skills. The measurements place her in difficulty against Lolita, Benedetta, Joy, Novaria and Beatrix, and at ease against Estes, Uranus, Baxia, Fredrinn and Faramis; her best measured partners are Zhuxin and Cyclops.",
+    "skills": [
+      "Her skills place Yin or Yang sigils; two opposite sigils close to each other trigger a reaction that damages the marked enemies, stuns them for a moment and pulls them towards each other. Each new sigil on a marked enemy gives her a shield, stacking three times, and a speed boost.",
+      "A fan-shaped wave of energy that damages the first enemy hit and those behind them, and marks the heroes hit. Up to four charges, one more with each Yin-Yang reaction; changes state with each cast.",
+      "Yang fire or Yin water on the targeted area: damages and strongly slows for a moment, then stays a few seconds to damage nearby enemies. Can react with an opposite sigil; changes state with each cast.",
+      "Passive: reduces her cooldowns. Active: a teleport circle around her and a distant destination; after three seconds, the allied heroes still in the circle are sent there."
+    ],
+    "strengths": [
+      "A long distance team teleport",
+      "Reactions that stun and bring enemies closer",
+      "A charge-based skill 1 for poking",
+      "Comfortable facing Estes, Uranus and Baxia according to measurements"
+    ],
+    "weaknesses": [
+      "Win rate measured below average at each rank",
+      "Reactions that require alternating the two sigils",
+      "A very brief stun",
+      "In difficulty against Lolita, Benedetta and Joy according to the measurements"
+    ],
+    "builds": [
+      {
+        "name": "Mid Lane",
+        "context": "The most played build in Mid lane, by far: Sky Piercer executes a hero who has fallen very low, Enchanted Talisman provides cooldown reduction and mana regeneration, and Glowing Wand burns targets and reduces their healing and shields. It is paired with the Mage Emblem, the talent Lethal Ignition and the spell Flicker."
+      },
+      {
+        "name": "Mid lane penetration",
+        "context": "Genius Wand instead of Glowing Wand, to reduce the magic defense of the heroes hit: played less, for a slightly higher measured win rate."
+      }
+    ]
+  },
+  "gord": {
+    "summary": "Mid lane mage with no mobility, who stuns with an orb, places an energy field and sweeps the area with a long adjustable beam.",
+    "analysis": "Gord hits from a distance and barely moves: none of his skills move him. His passive rewards consistency: after four skill hits in quick succession on the same target, his next skill deals extra true damage and slows it, stacking twice. His skill 1 launches an orb that bounces and explodes on the first enemy hit: it damages enemies in the area, stuns them and reveals their position for a moment. His skill 2 creates an energy field on the targeted area, which continuously damages enemies that stay inside. His ultimate fires an energy beam that damages the enemies hit several times per second, and whose direction can be adjusted with the joystick while he fires.\n\nHis measured win rate is above average at every rank, among the best thirty in the game, for a low ban. He is better in short games: at his highest before the twelfth minute, his victory rate then drops as the game lengthens, without falling below average. Patch 2.1.95 reduced his damage in the early and mid-game, on his passive and his ultimate. The measurements place him in difficulty against Natalia, Ling, Helcurt, Benedetta and Fanny, and at ease against Barats, Fredrinn, Phoveus, Lolita and Alice; his best measured partners are Cyclops and Hilda.",
+    "skills": [
+      "After four skill hits in quick succession on the same target, his next skill deals extra true damage to it and slows it, stacking twice.",
+      "An orb that bounces and explodes on the first enemy hit: damages enemies in the area, stunning them and revealing their position for a moment.",
+      "An energy field on the targeted area, which continuously damages enemies remaining inside.",
+      "An energy beam that damages the enemies hit several times per second; its direction can be adjusted with the joystick."
+    ],
+    "strengths": [
+      "Above average at every rank according to measurements",
+      "A stun that reveals the location of enemies",
+      "An adjustable beam that deals continuous damage",
+      "Comfortable against Barats, Fredrinn and Phoveus according to measurements"
+    ],
+    "weaknesses": [
+      "No skill to move around",
+      "Measured performance decreasing as the game goes on",
+      "In difficulty against Natalia, Ling and Helcurt according to measurements"
+    ],
+    "builds": [
+      {
+        "name": "Mid Lane",
+        "context": "The most played build in Mid lane: Glowing Wand burns targets and reduces their healing and shields, Sky Piercer executes a hero who has fallen very low, and Wishing Lantern punishes targets with a lot of HP. It is associated with the mage emblem, the talent Impure Rage and the spell Flicker."
+      },
+      {
+        "name": "Mid lane slow",
+        "context": "Ice Queen Wand in place of Wishing Lantern, which slows the heroes hit by his skills, with the Common Emblem: almost as played, for a higher measured win rate."
+      }
+    ]
+  },
+  "valentina": {
+    "summary": "Mid lane mage who steals an enemy hero's ultimate to cast it herself, and gains experience and HP by damaging heroes.",
+    "analysis": "Valentina lives off other heroes' ultimates. Hers slows an enemy hero for a moment and lets her cast that hero's ultimate: she then takes on that hero's form and basic attack type for a few seconds, while her own skills stay the same, and the stolen ultimate has her own level and a longer cooldown than the original. Her passive gives her extra experience each time she damages an enemy hero, and converts part of the damage into HP if that hero is not a higher level than her. Her skill 1 damages, slows and marks the heroes hit; a marked hero hit again is terrified for a moment. Her skill 2 makes her dash while firing three shadow bolts at nearby enemies, and can be recast once; each bolt that hits reduces the cooldown of her skill 1.\n\nHer measured numbers are among the lowest in the game: last in Epic and Legend, second to last in Mythic, she stays below average at every rank and whatever the game length. She is rarely played and almost never banned. Patch 2.1.61 strengthened her skill 1, for her laning phase and wave clearing, and reduced the damage of her skill 2's bolts. The measurements place her in difficulty against Phoveus, Saber, Johnson, Alice and Silvanna, and at ease against Carmilla, Atlas, Lolita, X.Borg and Lukas; her best measured partners are, by far, Zhuxin and Yve.",
+    "skills": [
+      "Extra experience every time she damages an enemy hero; if that hero is not a higher level than her, part of the damage becomes HP for her.",
+      "Damages, slows and marks the heroes hit; a marked hero hit again is terrified for a moment.",
+      "A dash that fires three shadow bolts at nearby enemies, can be recast once; each bolt that hits reduces the cooldown of her skill 1.",
+      "Slows an enemy hero for a moment and steals their ultimate: when she casts it, she takes on that hero's form and basic attack type for a few seconds. The stolen ultimate has her own level and a longer cooldown than the original."
+    ],
+    "strengths": [
+      "Casts an enemy hero's ultimate",
+      "Gains experience and HP by damaging heroes",
+      "Significantly stronger alongside Zhuxin and Yve according to measurements",
+      "Comfortable against Carmilla, Atlas and Lolita according to measurements"
+    ],
+    "weaknesses": [
+      "Among the lowest win rates measured at each rank",
+      "An ultimate only as good as the targeted hero's",
+      "In difficulty against Phoveus, Saber and Johnson according to measurements"
+    ],
+    "builds": [
+      {
+        "name": "Mid Lane",
+        "context": "The most played build in Mid lane: Glowing Wand burns targets and reduces their healing and shields, Lightning Truncheon makes a skill echo as area damage, and Divine Glaive penetrates magic defense more the higher it is. It is paired with the Mage Emblem, the talent Impure Rage and the spell Flicker."
+      }
+    ]
+  },
+  "chang-e": {
+    "summary": "Mid lane mage who pokes from afar, slows a little more with each hit and protects herself under the shield of her Crescent Moon.",
+    "analysis": "Chang'e wears her targets down from a distance. Each of her hits leaves a mark that slows the enemy a little more, up to a cap. Her skill 1 sends an energy sphere that damages and slows enemies in its path. Her skill 2 summons the Crescent Moon: a shield that stays until it is broken, a slight speed boost, and a stronger boost with each skill she casts; her basic attacks deal extra magic damage, and each instance of magic damage reduces the skill's cooldown. While it is there, the Crescent Moon doubles her other skills: four more, weaker spheres with skill 1, and extra meteors during the ultimate. Her ultimate speeds her up for four seconds, during which she fires a shower of meteors in the aimed direction, each damaging the first enemy hit, with double damage to minions and creeps.\n\nHer measured win rate is above average in Epic, average in Legend, then drops as the ranks go up, well below average in Mythic Glory. She is played fairly often from Epic to Mythic and rarely banned. She is weak in short games and better as they get longer, above average after the eighteenth minute. Patch 2.1.61 reduced the mana cost of her skills and revised her base stats. The measurements place her clearly in difficulty against Lolita, then against Zhuxin, Gloo, Esmeralda and Claude, and at ease against Diggie, Gatotkaca, Balmond, X.Borg and Martis; her best measured partners are Harley and Jawhead.",
+    "skills": [
+      "Each of her hits leaves a mark that slows the enemy a little more, up to a cap.",
+      "An energy sphere that damages and slows enemies in its path; with the Crescent Moon, four more, weaker spheres.",
+      "A shield that stays until it is broken, a speed boost with each skill cast and basic attacks that deal extra magic damage. Each instance of magic damage reduces its cooldown.",
+      "Four seconds of speed and a shower of meteors in the aimed direction, each damaging the first enemy hit; double damage to minions and creeps. The Crescent Moon fires some too."
+    ],
+    "strengths": [
+      "A shield that stays until it is broken",
+      "Hits that slow a little more each time",
+      "Measured performance rising as the game goes on",
+      "Above average in Epic according to measurements"
+    ],
+    "weaknesses": [
+      "Weak in games under sixteen minutes",
+      "Well below average in Mythic Glory",
+      "Clearly in difficulty against Lolita according to the measurements"
+    ],
+    "builds": [
+      {
+        "name": "Mid Lane",
+        "context": "The most played build in Mid lane: Lightning Truncheon makes a skill echo as area damage, Glowing Wand burns targets and reduces their healing and shields, and Divine Glaive penetrates magic defense more the higher it is. It is paired with the Mage Emblem, the talent Impure Rage and the spell Flicker."
+      },
+      {
+        "name": "Mid lane execution",
+        "context": "Sky Piercer instead of Lightning Truncheon, to execute a hero who has fallen very low: the second most played build, for a slightly lower measured win rate."
+      }
+    ]
+  },
+  "lylia": {
+    "summary": "Mid lane mage who scatters Shadow Energy and detonates it with Gloom, and whose ultimate takes her back four seconds in time.",
+    "analysis": "Lylia sets the ground up, then blows everything up. Her skill 2, which works with charges, condenses Shadow Energy on the targeted area: it damages and strongly slows for a moment. Her skill 1 sends Gloom with a shockwave that damages and slows enemies in a line; if Gloom touches Shadow Energy, he devours it and makes it explode on nearby enemies. Each Shadow Energy devoured upgrades Gloom, up to five times: the explosions deal more damage and the passive speeds Lylia up more. When Gloom hits an enemy hero, her Shadow Energy charges come back faster. Her ultimate takes her back to where she was four seconds earlier, with the HP and mana she had then, plus a share of her max HP, and speeds her up for a moment.\n\nHer measured win rate is slightly above average from Epic to Mythic, then drops below it in Mythic Honor and Mythic Glory. She has been played more and more over the last thirty days, with a low but slightly rising ban rate. She is better in short games: above average before the twelfth minute, below average afterwards. Patch 2.1.61 reduced the mana cost of her skills 1 and 2. The measurements place her in difficulty against Joy, Mathilda, Kaja, Rafaela and Bruno, and at ease against Johnson, Baxia, Alpha, Hanabi and Grock; her best measured partners are Zhuxin and Valentina.",
+    "skills": [
+      "Gloom speeds her up; each Shadow Energy he devours upgrades him, up to five times, increasing the speed boost and the explosions' damage.",
+      "Gloom sets off with a shockwave that damages and slows enemies in a line; if he touches Shadow Energy, he devours it and makes it explode.",
+      "Shadow Energy on the targeted area, which damages and strongly slows for a moment; devoured by Gloom, it explodes on nearby enemies. Works with charges, which come back faster when Gloom hits a hero.",
+      "Takes her back to where she was four seconds earlier, with the HP and mana she had then, plus a share of her max HP, and speeds her up for a moment."
+    ],
+    "strengths": [
+      "An ultimate that takes her back in time with her earlier HP",
+      "Explosions that grow stronger as Gloom is upgraded",
+      "Above average before the twelfth minute according to measurements",
+      "Comfortable against Johnson, Baxia and Alpha according to measurements"
+    ],
+    "weaknesses": [
+      "Below average in Mythic Honor and Mythic Glory",
+      "Performance measured below average after the twelfth minute",
+      "In difficulty against Joy, Mathilda and Kaja according to measurements"
+    ],
+    "builds": [
+      {
+        "name": "Mid Lane",
+        "context": "The most played build in Mid lane, with the same three items in second and third place, only the spell changing: Enchanted Talisman provides cooldown reduction and mana regeneration, Glowing Wand burns targets and reduces their healing and shields, and Wishing Lantern punishes targets with a lot of HP. It is paired with the Mage Emblem, the talent Lethal Ignition and the spell Purify."
+      }
+    ]
+  },
+  "harith": {
+    "summary": "Gold lane mage who chains dashes under a shield, whose rift reduces his cooldowns, and who gains more lifesteal the more enemies are around him.",
+    "analysis": "Harith lives by his dashes. His skill 2 makes him dash, gives him a shield that stacks three times and empowers his next basic attack, which deals magic damage and slows; hitting an enemy greatly reduces the skill's cooldown. His skill 1 creates a phantom of himself at a distance: each sends a wave towards the other, damaging enemies in its path, and the waves explode when they meet; it deals more damage to creeps. His ultimate opens a rift that immediately reduces the cooldown of his skill 2 and continuously slows the enemy heroes inside; each dash into the rift further reduces the cooldowns of his skills 1 and 2, and he gains resilience there. His passive gives him hybrid lifesteal for each nearby enemy hero, up to five.\n\nHis measured win rate is below average at every rank, lowest in Mythic. He is among the least played and least banned heroes. He is at his best before the twelfth minute, without reaching average, then declines. Patch 2.1.67 reworked his power curve while keeping his early game strong, so that he can also play in the jungle: more damage to creeps and a stronger empowered attack. The measurements place him clearly in difficulty against Phoveus, then against Edith, Alucard, Minsitthar and Karrie, and at ease against Lolita, Yve, Johnson, Suyou and Kagura; his best measured partners are marksmen, led by Beatrix and Clint.",
+    "skills": [
+      "Hybrid lifesteal for each nearby enemy hero, up to five.",
+      "A phantom of himself at a distance: each sends a wave towards the other, damaging enemies in its path, and both explode when they meet. More damage to creeps.",
+      "A dash, a shield that stacks three times, and an empowered basic attack that deals magic damage and slows. Hitting an enemy greatly reduces the cooldown; the empowered attack is weaker against turrets.",
+      "A rift that immediately reduces the cooldown of his skill 2 and continuously slows the enemy heroes inside; each dash into it further reduces the cooldowns of his skills 1 and 2. He gains resilience there."
+    ],
+    "strengths": [
+      "Repeated dashes thanks to cooldown reductions",
+      "A shield that stacks with each dash",
+      "Lifesteal that grows with the number of nearby enemies",
+      "Comfortable against Lolita, Yve and Johnson according to measurements"
+    ],
+    "weaknesses": [
+      "Win rate measured below average at each rank",
+      "Performance measured decreasing after the twelfth minute",
+      "Clearly in difficulty against Phoveus according to measurements"
+    ],
+    "builds": [
+      {
+        "name": "Gold Lane",
+        "context": "The most played build in Gold lane, by far: Starlium Scythe adds true damage and a slow to the basic attack after a skill, Feather of Heaven magic damage to each basic attack, and Holy Crystal greatly increases his magic power. It is paired with the Mage Emblem, the talent Impure Rage and the spell Purify."
+      }
+    ]
+  },
+  "yve": {
+    "summary": "Mid lane mage who controls a large star field for many seconds, and whose skills protect her with shields.",
+    "analysis": "Yve controls a large area from afar. Her passive gives her a shield every time her skills damage an enemy hero, up to three. Her skill 1, on a short cooldown, detonates energy on the targeted area and speeds her up if it hits, half as much on an enemy that is not a hero. Her skill 2 summons a crystal that damages nearby enemies; when recast, it makes the crystal fire a beam in the chosen direction for a few seconds, which damages and slows, a little more with each hit on the same target. Her ultimate creates a star field that lasts fifteen seconds: tapping the screen strikes an area, swiping draws a line that deals continuous damage and slows, up to twenty times. Enemies who enter or leave the field are immobilized for a moment, once each. Meanwhile, she cannot be displaced, and the field remains even if she is crowd-controlled, except by suppression.\n\nHer measured win rate is above average at every rank, among the top fifteen in Epic, where it has risen sharply over the last thirty days. Yet she is one of the least played heroes and the least banned in the game. She is very strong in short games, then drops below average after the fourteenth minute. Patch 2.1.61 reduced her slows, strengthened her passive shield and reworked the camera of her ultimate. The measurements place her clearly at ease against Lolita, then against Barats, X.Borg, Hylos and Akai, and in difficulty against Fanny, Freya, Harith, Ixia and Hayabusa; her best measured partners are, by far, Zhuxin and Valentina.",
+    "skills": [
+      "A shield every time her skills damage an enemy hero, up to three.",
+      "An energy explosion on the targeted area; hitting an enemy speeds her up, half as much if it is not a hero. Short cooldown.",
+      "A crystal that damages nearby enemies. Recast: it fires a beam in the chosen direction for a few seconds, which damages and slows, a little more with each hit on the same target.",
+      "A fifteen-second star field: she strikes an area by tapping the screen, or draws a line that damages and slows by swiping, up to twenty times. Enemies who enter or leave it are immobilized for a moment; she cannot be displaced meanwhile."
+    ],
+    "strengths": [
+      "Above average at every rank according to measurements",
+      "An area ultimate that lasts and immobilizes on entry and exit",
+      "Shields with each skill that hits a hero",
+      "Clearly comfortable facing Lolita according to measurements"
+    ],
+    "weaknesses": [
+      "Performance measured below average after the fourteenth minute",
+      "Slows reduced in patch 2.1.61",
+      "In difficulty against Fanny, Freya and Harith according to measurements"
+    ],
+    "builds": [
+      {
+        "name": "Mid Lane",
+        "context": "The most played build in Mid lane: Glowing Wand burns targets and reduces their healing and shields, Genius Wand reduces the magic defense of the heroes hit, and Brute Force Breastplate provides HP and defense, and reduces the duration of crowd control taken once its stacks are full. It is paired with the Common Emblem, the talent Impure Rage and the spell Flicker."
+      },
+      {
+        "name": "Mid lane damage",
+        "context": "Wishing Lantern instead of Brute Force Breastplate, to punish targets with a lot of HP: played less, for a slightly higher measured win rate."
+      }
+    ]
+  },
   "granger": {
     "summary": "Magazine Shooter: His damage comes from his skills, not his attack speed.",
     "analysis": "Granger is not built like a classic shooter. His skill 1 fires six bullets, the last of which is always critical, and his passive converts the recharge reduction into a physical attack, which makes attack speed almost useless on him: you buy attack damage and penetration.\n\nThis gives it a very early peak of power, exploitable in the jungle from the first object. His fragility remains that of a shooter, aggravated by the lack of control, apart from the brief slowdown of his ultimate: poorly positioned, he only has his skill 2 and the rolls of his ultimate to hope to escape.",
@@ -2315,7 +2612,7 @@
     ],
     "builds": [
       {
-        "name": "Gold lane review",
+        "name": "Gold lane crit",
         "context": "The most played build in Gold lane: Windtalker and Haas' Claws provide attack speed and critical chance to multiply basic attacks that send shards, Haas' Claws lifesteal, and Sky Piercer executes a hero who has fallen very low. It is associated with the fighter emblem and the talent Weakness Finder."
       },
       {
@@ -2346,7 +2643,7 @@
     ],
     "builds": [
       {
-        "name": "Gold lane review",
+        "name": "Gold lane crit",
         "context": "The most played build in Gold lane: Haas' Claws and Berserker's Fury focus on the critical, which his passive fuels, Haas' Claws adds lifesteal and Malefic Gun physical penetration and range. The three most played versions share these items; the one with the fighter emblem with Flicker displays the best measured win rate."
       }
     ]
@@ -2373,7 +2670,7 @@
     ],
     "builds": [
       {
-        "name": "Gold lane review",
+        "name": "Gold lane crit",
         "context": "The most played build in Gold lane, by far: Windtalker provides attack speed, critical and movement speed, Berserker's Fury critical damage, Haas' Claws lifesteal and attack speed on critical. It is associated with the Assassin Emblem, Talent Quantum Charge, and Spell Flicker."
       }
     ]
@@ -2458,7 +2755,7 @@
     ],
     "builds": [
       {
-        "name": "Gold lane review",
+        "name": "Gold lane crit",
         "context": "The most played build in Gold lane, by far: Windtalker provides attack speed, crit chance and movement speed, Haas' Claws lifesteal and attack speed on crits, and Berserker's Fury crit damage. It is paired with the Assassin Emblem, the Quantum Charge talent and the Sprint spell, with a very high measured win rate."
       },
       {
@@ -2645,6 +2942,70 @@
       }
     ]
   },
+  "wanwan": {
+    "summary": "Gold lane marksman who dashes after each arrow, hits her targets' weaknesses and can only cast her ultimate, untargetable, once all of them have been hit.",
+    "analysis": "Wanwan shoots and moves constantly: after each arrow of her basic attacks, she can make a short dash, faster the more attack speed she has. Her attacks expose the weaknesses and position of the heroes hit; hitting a weakness deals extra true damage and increases the damage of her following attacks on the target. Her skill 1 throws a Fire Swallow that turns into three spinning daggers, which fly back to her, damaging and slowing enemies in their path; an enemy hit twice by the daggers is immobilized for a moment. Her skill 2 removes all her debuffs and shoots needles in all directions. Her ultimate can only be cast on a hero whose weaknesses have all been hit: she leaps into the air, untargetable and faster, and riddles the target with arrows; if the target dies, she switches to another hero in range, gains attack speed and extends the ultimate, up to three times. These arrows count as basic attacks.\n\nHer measured win rate is below average at every rank, and she is among the least played and least banned heroes. She is very weak in short games, then stronger and stronger as they get longer, above average after the eighteenth minute. Patch 2.1.67 strengthened her laning phase: more damage for the daggers of her skill 1, but a higher mana cost for her skill 2. The measurements place her clearly in difficulty against Phoveus, then against Lunox, Faramis, Bruno and Cyclops, and clearly at ease against Yin and Ixia, then against Atlas, Gloo and Guinevere; her best measured partners are Harith and Angela.",
+    "skills": [
+      "Her attacks expose the weaknesses and position of the heroes hit; hitting a weakness deals extra true damage and increases the damage of her following attacks. A short dash after each arrow, faster with attack speed.",
+      "A Fire Swallow that turns into three daggers, which fly back to her, damaging and slowing enemies on their way; an enemy hit twice is immobilized for a moment.",
+      "Removes all her debuffs and shoots needles in all directions, damaging the enemies hit.",
+      "Only on a hero whose weaknesses have all been hit: untargetable and faster, she riddles the target with arrows; if the target dies, she switches to another hero in range and extends the ultimate, up to three times."
+    ],
+    "strengths": [
+      "Removes all her debuffs with her skill 2",
+      "Untargetable during her ultimate",
+      "A short dash after each arrow",
+      "Clearly comfortable against Yin and Ixia according to measurements"
+    ],
+    "weaknesses": [
+      "Win rate measured below average at each rank",
+      "Very weak in short games",
+      "An ultimate that requires hitting all of the target's weaknesses",
+      "Clearly in difficulty against Phoveus according to measurements"
+    ],
+    "builds": [
+      {
+        "name": "Gold Lane",
+        "context": "The most played build in Gold lane: Corrosion Scythe slows and grants attack speed with each basic attack, Windtalker adds a regular area hit, Sky Piercer executes a hero who has fallen very low, and Demon Hunter Sword adds damage based on the target's current HP and a heal on each attack. It is paired with the Marksman Emblem, the talent Weakness Finder and the spell Inspire."
+      },
+      {
+        "name": "Gold lane crit",
+        "context": "Rose Gold Meteor and Haas' Claws after the same first two items, for lifesteal, a shield when her HP drops low, and critical hits: played half as much, for a clearly higher measured win rate."
+      }
+    ]
+  },
+  "kimmy": {
+    "summary": "Magic damage marksman who sprays continuously without ever stopping, flies over walls and pulls enemy heroes into the center of her force field.",
+    "analysis": "Kimmy shoots on the move: her spray gun deals magic damage, she can move in one direction and aim in another, and never stops moving to fire, but she cannot lock onto a target. Hitting enemies fills her Starlium gauge; when it is full, it empowers her basic attacks, which pierce through targets. She does not benefit from attack speed, which is converted into magic power. Her skill 1 makes her take off with her jetpack: she removes slows and becomes immune to them, passes through walls, gains a strong speed boost that fades, and fires four bolts that damage and slow nearby enemies. Her skill 2 fires a beam that damages and immobilizes enemies in its path. Her ultimate fires a pulse that explodes and creates a force field that slows; a second later, the field contracts, pulls enemy heroes to its center, deals damage based on their max HP and slows them again.\n\nHer measured win rate is below average at every rank and whatever the game length, lowest in Mythic. She is still played fairly often, but less and less over the last thirty days. Patch 2.1.61 only changed her base stats, to align them with those of mages. The measurements place her in difficulty against Karina, Lolita, Fanny, Natalia and Arlott, and at ease against Sun, Atlas, Hylos, Uranus and Hanzo; her best measured partners are Estes and Valentina.",
+    "skills": [
+      "Deals magic damage while moving, without being able to lock onto a target. Hitting enemies fills her Starlium gauge; when it is full, her basic attacks are empowered and pierce through targets. Her extra attack speed becomes magic power.",
+      "Takes off: removes slows and becomes immune to them, passes through walls and gains a strong speed boost. Fires four bolts that damage and slow nearby enemies.",
+      "A beam that damages and immobilizes enemies in its path; each hero hit fills her Starlium gauge.",
+      "A pulse that explodes and creates a force field that slows; a second later, it contracts, pulls enemy heroes to its center, deals damage based on their max HP and slows them."
+    ],
+    "strengths": [
+      "Shoots without ever stopping",
+      "A skill 1 that passes through walls and ignores slows",
+      "An ultimate that pulls heroes in and deals damage based on their max HP",
+      "Comfortable against Sun, Atlas and Hylos according to measurements"
+    ],
+    "weaknesses": [
+      "Win rate measured below average at each rank",
+      "No locked target: every shot is aimed",
+      "Does not benefit from attack speed",
+      "In difficulty against Karina, Lolita and Fanny according to measurements"
+    ],
+    "builds": [
+      {
+        "name": "Gold Lane",
+        "context": "The most played build in Gold lane, also found in Mid lane: Feather of Heaven adds magic damage to each basic attack, with lifesteal, Sky Piercer executes a hero who has fallen very low, and Concentrated Energy builds up magic power by dealing magic damage. It is paired with the Mage Emblem, the talent Weakness Finder and the spell Purify."
+      },
+      {
+        "name": "Mid Lane",
+        "context": "The most played build in Mid lane: Divine Glaive instead of Concentrated Energy, which penetrates magic defense more the higher it is. In Gold lane, it is played less and wins less."
+      }
+    ]
+  },
   "estes": {
     "summary": "The crudest heal in the game: its ultimate regenerates the entire team for several seconds.",
     "analysis": "Estes does nothing but heal, but he does it at a volume that no other support reaches. In a prolonged fight around an objective, his ultimate can negate an entire composition's worth of sustained damage.\n\nThis also makes him the most context-dependent hero in the entire game. Against a team that buys healing reduction, or has an initiation capable of removing him first, he becomes almost useless. It only provides area slowdown, little damage and no mobility: if it doesn't heal, it doesn't exist.",
@@ -2821,7 +3182,7 @@
     ],
     "weaknesses": [
       "Banned in more than two out of three games in Mythic Glory",
-      "Yield measured decreasing as the game lengthens",
+      "Measured performance decreasing as the game goes on",
       "Struggling against Floryn, Angela and Lesley according to measurements"
     ],
     "builds": [
@@ -2925,6 +3286,97 @@
       {
         "name": "Roam, Dominance Ice",
         "context": "Dominance Ice instead of Guardian Helmet, for resistances and a reduction in the healing and shields of nearby enemies: almost as well, for a win rate measured a little lower."
+      }
+    ]
+  },
+  "faramis": {
+    "summary": "Support and mage who passes through walls to mark and then pull enemy heroes. His ultimate turns his allies into specters, followed by a brief resurrection.",
+    "analysis": "Faramis feeds on souls. When his skills damage an enemy hero or summon, they leave Soul Fragments; by absorbing them, he recovers HP and gains magic power, which stacks, and on death he consumes them to reduce his respawn time. His skill 1 puts him in the Shadow state for a few seconds: he gains a strong speed boost and resistances, passes through walls, and damages and marks the enemy heroes he touches; when he leaves the Shadow state, earlier if he recasts the skill, he pulls all the marked heroes towards him and damages them again. His skill 2, on a short cooldown, deals damage in a fan in front of him, then the energy bounces to nearby enemies. His ultimate turns his surroundings into the Nether Realm for six seconds: the allied heroes inside, himself included, enter the Specter state, with extra HP and a speed boost; when this state breaks, they cleanse their debuffs and briefly enter a resurrection state. Leaving the realm ends the Specter state.\n\nHis measured win rate is below average from Epic to Mythic Honor, then above average in Mythic Glory, and he is among the least played heroes at every rank. He gets better as the game goes on. In Epic, his win rate has dropped over the last thirty days. Patch 2.1.61 made his ultimate's cooldown vary with the stage of the game and increased the mana cost of his skills 1 and 2. The measurements place him clearly in difficulty against Estes, then against Edith, Angela, Alice and Julian, and clearly at ease against Gloo, then against Wanwan, Sun, Chip and Ling; his best measured partners are Chip and Kaja.",
+    "skills": [
+      "His skills leave Soul Fragments on the enemy heroes and summons they damage; absorbing them restores HP and gives him magic power, which stacks. When he dies, they reduce his respawn time.",
+      "A few seconds in the Shadow state: strong speed boost, resistances, passing through walls; he damages and marks the enemy heroes he touches. When he leaves the Shadow state, or recasts, he pulls the marked heroes towards him and damages them.",
+      "Damages in a fan in front of him, then the energy bounces to nearby enemies. Short cooldown.",
+      "A six-second Nether Realm: the allied heroes inside, himself included, enter the Specter state, with extra HP and a speed boost. When this state breaks, they cleanse their debuffs and briefly enter a resurrection state."
+    ],
+    "strengths": [
+      "An ultimate that protects every ally staying in its area",
+      "Passes through walls and pulls marked heroes",
+      "Measured performance rising as the game goes on",
+      "Clearly comfortable against Gloo according to measurements"
+    ],
+    "weaknesses": [
+      "Among the least played heroes at each rank",
+      "Below average from Epic to Mythic Honor",
+      "An ultimate that only protects allies staying in its area",
+      "Clearly in difficulty against Estes according to measurements"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "The most played build in roam: Glowing Wand burns targets and reduces their healing and shields, Holy Crystal greatly increases his magic power, and Blood Wings provides a shield that regenerates out of combat. It is paired with the Assassin Emblem, the talent Impure Rage and the spell Flicker."
+      },
+      {
+        "name": "Mid Lane",
+        "context": "The most played build in Mid lane: Glowing Wand, Lightning Truncheon, which makes a skill echo as area damage, and Genius Wand, which reduces the magic defense of the heroes hit, with the Mage Emblem, for a high measured win rate."
+      }
+    ]
+  },
+  "lolita": {
+    "summary": "Roam support who reflects projectiles behind her shield, protects her allies with each skill and stuns for a long time with a charged hammer blow.",
+    "analysis": "Lolita protects while moving forward. Her passive regularly gives her a shield, more often as her ultimate levels up, and each skill she casts also shields nearby allied heroes, stacking three times. Her skill 1 makes her dash; her next basic attack sends her onto the target, damaging and briefly stunning it, with double damage to minions. Her skill 2 makes her raise her shield for a few seconds: it reflects all ranged basic attacks and projectiles coming from the front, until it breaks after enough damage, and strong crowd control interrupts it. Her ultimate charges for up to two seconds, strongly slowing the enemies in a fan in front of her, then she slams the ground with her hammer: the longer the charge, the stronger the damage and the stun. She can recast the ultimate to strike earlier.\n\nHer measured win rate is among the best in the game: top ten in Legend, Mythic and Mythic Honor, and above average at every rank. Yet she is among the least played heroes, and almost never banned. She stays above average whatever the game length, a little weaker after the eighteenth minute. Patch 2.1.40 made her passive shield more frequent in the mid and late game and strengthened her ultimate's damage and slow, but removed the shield she regularly gave her allies outside of her skills. The measurements place her clearly at ease against Cyclops, then against Edith, Chang'e, Bane and Harley, and clearly in difficulty against Zhuxin and Yve, then against Kadita, Esmeralda and Aurora; her best measured partners are Saber and Kalea.",
+    "skills": [
+      "Regularly, a shield for herself, more often as her ultimate levels up; each skill she casts also shields nearby allied heroes. Stacks three times.",
+      "Dashes forward; her next basic attack sends her onto the target, damaging and briefly stunning it. Double damage to minions.",
+      "Raises her shield for a few seconds and reflects ranged basic attacks and projectiles coming from the front; it breaks after enough damage, and strong crowd control interrupts it.",
+      "A charge of up to two seconds that strongly slows the enemies in a fan in front of her, then a hammer blow whose damage and stun grow with the charge. Can be recast to strike earlier."
+    ],
+    "strengths": [
+      "Among the top ten win rates measured in Legend, Mythic, and Mythic Honor",
+      "Reflects ranged attacks and projectiles",
+      "An ultimate that stuns for a long time once charged",
+      "Clearly comfortable against Cyclops according to measurements"
+    ],
+    "weaknesses": [
+      "A reflection that only protects one side",
+      "An ultimate that must be charged to stun for long",
+      "Clearly in difficulty against Zhuxin and Yve according to the measurements"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "The most played build in roam: Flask of the Oasis shields an ally who drops low and then reduces her cooldowns, Chastise Pauldron reduces the attack speed of those who hit her, and Guardian Helmet provides a lot of HP and regeneration. It is paired with the Tank Emblem, the talent Focusing Mark and the spell Revitalize."
+      },
+      {
+        "name": "Roam support",
+        "context": "Flask of the Oasis with Dominance Ice and Radiant Armor, the Support Emblem and the talent Concussive Blast: played less, for a higher measured win rate."
+      }
+    ]
+  },
+  "chip": {
+    "summary": "Roam support who opens portals to bring his team to an enemy hero, protects himself by hitting enemies and snacks on chips to heal himself.",
+    "analysis": "Chip moves his team around. His ultimate drops a Main Portal on an enemy hero: it damages and briefly slows them, then, after a delay, damages them harder and immobilizes them. At the same time, Connecting Portals appear near distant allied heroes and behind the allied base; for a few seconds, heroes from both teams can use them to reach the Main Portal, and allies who do gain a speed boost and a shield. Standing two seconds on the Main Portal sends a hero back to the portal they came from. His skill 1, on a short cooldown, rams the ground: it deals damage based on the target's max HP and marks the enemies hit; hitting a hero gives him a shield, bigger for each additional hero, and his next basic attack, ranged, detonates the marks of nearby enemies to damage and stun them. His skill 2 sends him at full speed for a few seconds, and his next basic attack makes him charge at the enemy, who is knocked back slightly. Out of combat, his passive makes him eat potato chips, and each finished bag restores HP based on the HP he has lost.\n\nHis measured win rate is below average at every rank and whatever the game length, and he is among the least played heroes. In Epic, his win rate has dropped over the last thirty days. Patch 2.1.88 increased his HP, to bring him in line with the other roam heroes. The measurements place him in difficulty against Alice, Baxia, Carmilla, Marcel and Faramis, and at ease against Helcurt, Selena, Mathilda, Rafaela and Franco; his best measured partner is clearly Floryn, then Carmilla and Odette.",
+    "skills": [
+      "Out of combat, he eats potato chips; each finished bag restores HP based on the HP he has lost.",
+      "Rams the ground: deals damage based on the target's max HP and marks the enemies hit; a shield if he hits a hero, bigger for each additional hero. His next basic attack, ranged, detonates the marks to damage and stun.",
+      "A few seconds at full speed; his next basic attack makes him charge at the enemy, damaging them and knocking them back slightly.",
+      "A Main Portal on an enemy hero, which damages them, slows them and then immobilizes them; Connecting Portals near distant allies and behind the base lead to it. Allies who use them gain a speed boost and a shield; enemies can use them too."
+    ],
+    "strengths": [
+      "An ultimate that brings the whole team onto an enemy hero",
+      "A shield that grows with the number of heroes hit",
+      "Recovers HP outside of combat",
+      "Significantly stronger alongside Floryn according to measurements"
+    ],
+    "weaknesses": [
+      "Win rate measured below average at each rank",
+      "Portals that enemies can also use",
+      "Among the least played heroes",
+      "In difficulty against Alice, Baxia and Carmilla according to measurements"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "The most played build in roam, by far: Fleeting Time reduces the ultimate's cooldown with each kill or assist, Chastise Pauldron reduces the attack speed of those who hit him, and Antique Cuirass reduces the physical damage of those who hit him with a skill. It is paired with the Support Emblem, the talent Concussive Blast and the spell Flicker."
       }
     ]
   },
@@ -3209,7 +3661,7 @@
     ],
     "weaknesses": [
       "Among the lowest measured win rates, lowest in Mythic Glory",
-      "Yield measured decreasing as the game lengthens",
+      "Measured performance decreasing as the game goes on",
       "In difficulty against Lunox, Dyrroth and Natan according to measurements"
     ],
     "builds": [
@@ -3239,7 +3691,7 @@
       "Comfortable against Harith, Silvanna and Alice according to measurements"
     ],
     "weaknesses": [
-      "Yield measured decreasing as the game lengthens",
+      "Measured performance decreasing as the game goes on",
       "Rarely played",
       "Clearly in difficulty against Lolita according to the measurements"
     ],
@@ -3340,6 +3792,128 @@
       {
         "name": "Jungle, Antique Cuirass",
         "context": "Antique Cuirass instead of Cursed Helmet, against physical damage: almost also played across all ranks, the most played from Legend to Mythical Honor, for a win rate measured a little lower."
+      }
+    ]
+  },
+  "uranus": {
+    "summary": "EXP lane tank with magic damage who regenerates more the more he takes, and whose ultimate frees him from slows.",
+    "analysis": "Uranus feeds on the hits he takes: each attack he suffers gives him a stack of Radiance, up to twenty, and he recovers HP at regular intervals, more the more stacks he has. His skill 1, on a short cooldown, spins two energy blades around him that damage and slow enemies, with damage that grows with his stacks. His skill 2 makes him charge to the targeted area: he damages enemies on the way and on arrival, slows them, and covers himself with a shield that explodes at the end or when it breaks, damaging nearby enemies. His ultimate removes his slows, restores some HP, gives him a strong speed boost that fades and five stacks of Radiance at once, and increases the shields and regeneration he receives for eight seconds.\n\nHis measured win rate is above average in Epic and Legend, average in Mythic, then below average in Mythic Honor and Mythic Glory. He is rarely played and rarely banned. He is very strong in short games, then declines as they get longer, below average after the sixteenth minute. Patch 2.2.23 made the area damage of his basic attacks magic damage. The measurements place him in difficulty against Dyrroth, Aldous, Karrie, Estes and Angela, and at ease against Gatotkaca, Yin, Argus, Zhask and Yi Sun-shin; his best measured partners are Angela and Bane.",
+    "skills": [
+      "Each attack he takes gives him a stack, up to twenty; he recovers HP at regular intervals, more the more stacks he has.",
+      "Two energy blades that spin around him, damaging and slowing enemies; their damage grows with his Radiance stacks. Short cooldown.",
+      "Charges to the targeted area, damaging and slowing enemies, and covers himself with a shield that explodes at the end or when it breaks, damaging nearby enemies.",
+      "Removes his slows, restores some HP, gives him a strong speed boost and five stacks of Radiance; for eight seconds, the shields and regeneration he receives are increased."
+    ],
+    "strengths": [
+      "Regeneration that grows as he takes hits",
+      "An ultimate that frees him from slows and gives him a strong speed boost",
+      "Very strong in short games according to measurements",
+      "Comfortable against Gatotkaca, Yin and Argus according to measurements"
+    ],
+    "weaknesses": [
+      "Performance measured below average after the sixteenth minute",
+      "Below average in Mythic Honor and Mythic Glory",
+      "In difficulty against Dyrroth, Aldous and Karrie according to measurements"
+    ],
+    "builds": [
+      {
+        "name": "EXP lane",
+        "context": "The most played build in EXP lane: Oracle strengthens the healing and shields he receives, Dominance Ice provides resistances that grow with the number of nearby enemies and reduces their healing and shields, and Chastise Pauldron reduces the attack speed of those who hit him. It is paired with the Common Emblem, the talent Concussive Blast and the spell Revitalize."
+      },
+      {
+        "name": "EXP lane Thunder Belt",
+        "context": "Thunder Belt instead of Chastise Pauldron, for true damage around the target every four seconds on a basic attack: almost as played, for a slightly higher measured win rate."
+      }
+    ]
+  },
+  "gatotkaca": {
+    "summary": "Roam and EXP lane tank who taunts enemies, leaps onto them to knock them airborne, and gains defense as he loses HP.",
+    "analysis": "Gatotkaca takes hits to strike back. His passive gives him physical defense based on the HP he has lost, and rage as he takes damage; past a threshold, his next basic attack consumes all his rage to deal extra damage and restore HP. His skill 1 slams the ground and creates a shattered zone that deals damage, then damages every second and slows the enemies that stay inside. His skill 2 is channeled, then sends him forward with a battle cry that taunts the enemies in his path, forcing them to attack him; the taunt duration and the distance grow with the channel time, and canceling it refunds half of the remaining cooldown. His ultimate makes him leap onto the targeted area: he damages nearby enemies and knocks them airborne, longer at the center, while those at the edge are pulled to the center. The camera follows the targeted area without granting vision.\n\nHis measured win rate is among the lowest in the game from Legend to Mythic Glory, and below average in Epic, where he is nevertheless among the most played heroes. He is very weak in short games and better as they get longer, without reaching average. Patch 2.1.88 increased his base HP and physical defense, for his survival in the early and mid game, and the advanced server is testing in patch 2.2.32 a camera that stays on the landing area during his ultimate. The measurements place him in difficulty against X.Borg, Lesley, Uranus, Aldous and Mathilda, and at ease against Odette, Saber, Miya, Zilong and Argus; his best measured partners are Angela and Floryn.",
+    "skills": [
+      "Physical defense based on lost HP, and rage as he takes damage; past a threshold, his next basic attack consumes all his rage to deal extra damage and restore HP.",
+      "Hits the ground and creates a fractured zone that damages, then damages every second and slows enemies left inside.",
+      "Channeled, then sends him forward, taunting the enemies in his path and forcing them to attack him; duration and distance grow with the channel time. Canceling it refunds half of the remaining cooldown.",
+      "A leap onto the targeted area that damages nearby enemies and knocks them airborne, longer at the center; those at the edge are pulled to the center."
+    ],
+    "strengths": [
+      "A taunt that forces enemies to attack him",
+      "An area ultimate that knocks airborne and pulls in enemies from the edge",
+      "Tougher as he loses HP",
+      "Comfortable against Odette, Saber and Miya according to measurements"
+    ],
+    "weaknesses": [
+      "Among the lowest win rates measured from Legend to Mythic Glory",
+      "Very weak in games under fourteen minutes",
+      "In difficulty against X.Borg, Lesley and Uranus according to measurements"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "The most played build in roam: Dominance Ice provides resistances that grow with the number of nearby enemies and reduces their healing and shields, Antique Cuirass reduces the physical damage of those who hit him with a skill, and Radiant Armor provides a lot of HP and magic defense that grows under magic damage. It is paired with the Tank Emblem, the talent Concussive Blast and the spell Revitalize."
+      },
+      {
+        "name": "Magic EXP lane",
+        "context": "The most played build in EXP lane focuses on damage: Concentrated Energy builds up magic power by dealing magic damage, Queen's Wings provides HP, spell vamp and damage reduction when his HP drops low, and Sky Piercer executes a hero who has fallen very low. It is paired with the Mage Emblem, the talent Impure Rage and the spell Vengeance."
+      }
+    ]
+  },
+  "grock": {
+    "summary": "Roam tank who uses walls: his strikes slam enemies into obstacles, his wall knocks them back towards him and his charge explodes against terrain.",
+    "analysis": "Grock plays with the terrain. His passive regularly gives him a shield based on his max HP and empowers his next basic attack, which deals damage based on the target's max HP; near a wall, this passive comes back much faster, and while the shield holds, his physical defense increases. His skills cannot be interrupted. His skill 1 strikes in front of him: an enemy with an obstacle behind them is slammed into it, knocked airborne and takes damage based on their max HP; without an obstacle, they are only slightly knocked back. His skill 2 raises a stone wall after a short delay, which damages enemies and knocks them towards him, and which he can remove early. His ultimate makes him charge forward, immune to crowd control; if he hits terrain, he triggers an explosion that knocks nearby enemies airborne and deals heavy damage, and if he hits nothing, half of the cooldown is refunded.\n\nHis measured win rate is below average at every rank, with a ban rate higher than his pick rate. He is weak in short games and better as they get longer, without reaching average. Patch 2.1.88 reduced his base HP but increased his physical defense growth: less sturdy early in the game, sturdier late. The measurements place him in difficulty against Alice, Esmeralda, Kaja, Marcel and Angela, and at ease against Johnson, Baxia, Layla, Yin and Akai; his best measured partners are Saber and Silvanna.",
+    "skills": [
+      "Regularly, a shield based on his max HP and an empowered basic attack that deals damage based on the target's max HP; comes back much faster near a wall. His skills cannot be interrupted.",
+      "A strike in front of him: an enemy with an obstacle behind them is slammed into it, knocked airborne and takes damage based on their max HP; without an obstacle, they are only slightly knocked back.",
+      "After a short delay, a stone wall that damages enemies and knocks them towards him. Recast: removes the wall early.",
+      "Charges forward, immune to crowd control; against terrain, an explosion that knocks nearby enemies airborne and deals heavy damage. If no terrain is hit, half of the cooldown is refunded."
+    ],
+    "strengths": [
+      "Skills that cannot be interrupted",
+      "A stone wall that brings enemies back towards him",
+      "Immune to crowd control while charging with his ultimate",
+      "Comfortable against Johnson, Baxia and Layla according to measurements"
+    ],
+    "weaknesses": [
+      "Win rate measured below average at each rank",
+      "Strikes that lose a lot without a wall nearby",
+      "Weak in short games",
+      "In difficulty against Alice, Esmeralda and Kaja according to measurements"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "The most played build in roam: Thunder Belt provides HP, resistances and speed, and every four seconds true damage around the target on a basic attack, Dominance Ice resistances that grow with the number of nearby enemies, and reduces their healing and shields, and Antique Cuirass reduces the physical damage of those who hit him with a skill. It is paired with the Tank Emblem, the talent Concussive Blast and the spell Flicker."
+      },
+      {
+        "name": "Roam Blade Armor",
+        "context": "Blade Armor in place of Antique Cuirass, which reflects part of the damage from basic attacks taken: played less, for a slightly higher measured win rate."
+      }
+    ]
+  },
+  "johnson": {
+    "summary": "Roam tank who turns into a car, carries an ally and explodes on an enemy hero to stun them; his damage grows with his physical defense.",
+    "analysis": "Johnson hits with his defense: the direct damage of his wrench and his car grows with his physical defense. His passive gives him a shield when his HP drops below a threshold, on a long cooldown. His skill 1 throws his wrench at the targeted area: it damages enemies in its path and stuns those around the landing point. His skill 2 makes him raise his shield, which continuously damages the enemies in front of him, slows them and reduces their magic defense, stacking three times; he can attack and cast his skills meanwhile. His ultimate passively increases his physical defense; when activated, it turns him into a car that an allied hero can ride in. On contact with an enemy hero, the car explodes: it damages and stuns nearby enemies, longer the longer he has driven, and leaves an electrified zone that damages and slows. Casting the ultimate reveals his position to enemies for three seconds.\n\nHis measured win rate is above average in Epic, Legend and Mythic, around average in Mythic Honor, and below average in Mythic Glory. He is played fairly often and banned more often than most heroes, with a ban rate rising in Mythic and Mythic Honor over the last thirty days. He is weak in short games and better afterwards, above average after the fourteenth minute. Patch 2.1.88 increased his base physical defense, for his survival in the early and mid game. The measurements place him clearly in difficulty against Gloo, then against Marcel, Atlas, Alice and Belerick, and at ease against Layla, Zilong, Saber, Valentina and Yin; his best measured partners are Silvanna and Chang'e.",
+    "skills": [
+      "A shield when his HP drops below a threshold; long cooldown.",
+      "His wrench, thrown at the targeted area, damages enemies in its path and stuns those around the landing point; damage based on his physical defense.",
+      "Raises his shield, which continuously damages the enemies in front of him, slows them and reduces their magic defense, stacking three times. He can attack and cast his skills meanwhile.",
+      "Passive: more physical defense. Active: turns into a car that an ally can ride in; on contact with an enemy hero, it explodes, damages and stuns nearby enemies and leaves an electrified zone that slows. Reveals his position to enemies."
+    ],
+    "strengths": [
+      "Above average in Epic, Legend and Mythic according to measurements",
+      "Carries an ally in his car",
+      "Damage that grows with his physical defense",
+      "Above average after the fourteenth minute"
+    ],
+    "weaknesses": [
+      "Weak in games under fourteen minutes",
+      "His position is revealed when he casts the ultimate",
+      "Below average in Mythic Glory",
+      "Clearly in difficulty against Gloo according to measurements"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "The most played build in roam, and the same with other talents comes second: Dominance Ice provides resistances that grow with the number of nearby enemies and reduces their healing and shields, Antique Cuirass reduces the physical damage of those who hit him with a skill, and Blade Armor provides a lot of physical defense and reflects part of the damage from basic attacks. It is paired with the Tank Emblem, the talent Concussive Blast and the spell Sprint."
       }
     ]
   }
