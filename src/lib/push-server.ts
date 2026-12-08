@@ -1,7 +1,7 @@
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { join } from "node:path";
-import webpush from "web-push";
+import { sendNotification } from "web-push";
 import { LOCALES, type Locale } from "@/i18n/config";
 import { createT } from "@/i18n/translations";
 import { clientAddress } from "@/lib/client-address";
@@ -239,7 +239,7 @@ export type Sender = (subscription: StoredSubscription, load: string, topic: str
 
 export function senderWebPush(config: PushConfig): Sender {
   return async (subscription, load, topic) => {
-    await webpush.sendNotification(
+    await sendNotification(
       { endpoint: subscription.endpoint, keys: subscription.cles },
       load,
       {
