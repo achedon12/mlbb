@@ -469,8 +469,6 @@
       "glance": {
         "title": "En bref",
         "win": "Victoire",
-        "pick": "Sélection",
-        "ban": "Ban",
         "build": "Build le plus joué",
         "emblem": "Emblème",
         "buildWin": "{rate} % de victoire",
@@ -7186,6 +7184,16 @@
     "play": "Jouer",
     "continue": "Continuer"
   },
+  "dailyNext": {
+    "label": "Jeu du jour suivant",
+    "quiz": "Le quiz du jour n'est pas encore joué",
+    "mlbbdle": "Le MLBBdle du jour n'est pas encore joué",
+    "mlbbdleOne": "Encore une énigme MLBBdle aujourd'hui",
+    "allDone": "Tous les jeux du jour sont faits. À demain !",
+    "streak": "{n} jours d'affilée sur les jeux du jour",
+    "playQuiz": "Jouer au quiz",
+    "playMlbbdle": "Jouer au MLBBdle"
+  },
   "comeback": {
     "title": "Depuis votre dernière visite, le {date}",
     "patch": "Patch {version} sorti",
@@ -7222,6 +7230,8 @@
     "free": "Le site reste gratuit et sans publicité, que tu donnes ou non.",
     "cardTitle": "Dex tourne grâce à vous ☕",
     "cardBody": "MLBBDex est gratuit et sans pub. Un petit don aide à payer le serveur et le domaine.",
+    "afterMlbbdle": "Trouvé ! MLBBDex est gratuit et sans pub : un café aide à le garder comme ça.",
+    "afterQuiz": "Quiz bouclé ! MLBBDex est gratuit et sans pub : un café aide à le garder comme ça.",
     "later": "Plus tard"
   }
 }
