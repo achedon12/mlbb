@@ -105,7 +105,7 @@ export function SkinCard({ name, href, hero: heroes, heroHref, image, color, rar
         {provisional && <ProvisionalBadge {...provisional} className="absolute right-1.5 top-1.5" />}
         {/* Everything on the art, nothing under it: the name, the hero, the facts. */}
         <div className="absolute inset-x-0 bottom-0 px-1.5 pb-2 sm:px-2">
-          <p aria-hidden className="display-caps line-clamp-2 text-[0.85rem] font-extrabold leading-[0.95] text-chalk-100 transition-colors group-hover:text-gold-300 sm:text-[0.95rem]">
+          <p aria-hidden className="display-caps line-clamp-2 pr-[0.1em] text-[0.85rem] font-extrabold leading-[0.95] text-chalk-100 transition-colors group-hover:text-gold-300 sm:text-[0.95rem]">
             {name}
           </p>
           <Link
