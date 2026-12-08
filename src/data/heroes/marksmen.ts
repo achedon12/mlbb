@@ -569,4 +569,263 @@ export const marksmen: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "ixia",
+    summary:
+      "Tireuse de Gold lane dont les attaques chargées frappent tous les ennemis devant elle et la soignent ; son ultime couvre un large éventail.",
+    analysis:
+      "Ixia charge ses cibles : ses attaques et compétences posent des charges de Starlium, et une attaque de base sur un ennemi qui en porte deux devient une Siphon Starlium, qui frappe tous les ennemis devant elle à portée d'attaque et la soigne des dégâts infligés, beaucoup moins sur les cibles qui ne sont pas des héros. Ses attaques de base ne profitent en revanche d'aucun vol de vie. Sa compétence 1 tire deux rayons au sol, deux fois plus forts sur un ennemi touché par les deux, et l'accélère quand elle touche un héros. Sa compétence 2 repousse les ennemis proches, puis les attire vers la ligne centrale de la zone. L'ultime la fait entrer pendant quatre secondes dans un état où ses attaques et compétences couvrent un large éventail devant elle, mais rien au-dehors ; ses attaques touchent jusqu'à six ennemis et la Siphon Starlium part avec chacune d'elles. Elle ne peut pas se déplacer pendant l'ultime, d'après les notes de patch.\n\n" +
+      "Son taux de victoire mesuré est dans la moyenne, mais dépend fortement de la durée de partie : très élevé dans les parties de moins de douze minutes, il baisse à chaque tranche et devient faible au-delà de la seizième. Le serveur avancé teste au patch 2.2.32 un renforcement de l'ultime, qui convertirait sa vitesse de déplacement supplémentaire en vitesse d'attaque. Les mesures la placent nettement à l'aise face à Estes, puis face à Lolita, Floryn, Cyclops et Yve, et en difficulté face à Wanwan, Natalia, Hanzo, Yin et Kadita ; ses meilleurs partenaires mesurés, et de loin, sont Diggie et Harith.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Siphon Starlium",
+        description:
+          "Ses attaques et compétences posent des charges ; une attaque de base sur un ennemi à deux charges devient une frappe qui touche tous les ennemis devant elle à portée et la soigne des dégâts infligés, beaucoup moins hors héros. Cette frappe ne peut pas être critique, et ses attaques de base ne profitent d'aucun vol de vie.",
+      },
+      {
+        type: "Skill 1",
+        name: "Dual Beam",
+        description:
+          "Deux rayons au sol dans la direction visée ; un ennemi touché par les deux subit le double des dégâts. Toucher un héros l'accélère deux secondes. Sa recharge est très courte.",
+      },
+      {
+        type: "Skill 2",
+        name: "Star Helix",
+        description:
+          "Lance une cartouche d'énergie qui repousse les ennemis proches, puis, après un court délai, attire ceux de la zone vers sa ligne centrale et les blesse : de quoi les regrouper devant elle.",
+      },
+      {
+        type: "Ultimate",
+        name: "Full Barrage",
+        description:
+          "Pendant quatre secondes, ses attaques et compétences couvrent un large éventail devant elle, mais rien au-dehors. Ses attaques de base touchent jusqu'à six ennemis, héros d'abord, et la frappe chargée part avec chacune d'elles.",
+      },
+    ],
+    strengths: [
+      "Des attaques chargées qui frappent plusieurs ennemis et la soignent",
+      "Un ultime qui touche jusqu'à six ennemis par attaque",
+      "Taux de victoire mesuré très élevé dans les parties de moins de douze minutes",
+      "Nettement à l'aise face à Estes selon les mesures",
+    ],
+    weaknesses: [
+      "Immobile pendant son ultime",
+      "Rendement mesuré faible au-delà de la seizième minute",
+      "En difficulté face à Wanwan, Natalia et Hanzo selon les mesures",
+    ],
+    strongAgainst: ["estes", "lolita", "floryn", "cyclops", "yve"],
+    weakAgainst: ["wanwan", "natalia", "hanzo", "yin", "kadita"],
+    builds: [
+      {
+        name: "Gold lane",
+        context:
+          "Le build le plus joué en Gold lane : Sea Halberd réduit les soins et boucliers des cibles et frappe plus fort les héros à beaucoup de PV, Corrosion Scythe ralentit et renforce chaque attaque de base, et Sky Piercer exécute un héros tombé très bas ; la version la plus jouée y ajoute Malefic Gun, pour la pénétration physique et la portée. Les trois versions les plus jouées partagent ces objets, l'emblème de tireur, le talent War Cry et le sort Flicker.",
+        items: ["Sea Halberd", "Corrosion Scythe", "Sky Piercer", "Malefic Gun"],
+        emblem: "Emblème de tireur",
+        talent: "War Cry",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "clint",
+    summary:
+      "Tireur de Gold lane qui enchaîne compétence et attaque perçante, avec un filet qui immobilise et des grenades en charges : très fort tôt, beaucoup moins ensuite.",
+    analysis:
+      "Clint alterne compétences et attaques : après chaque compétence, sa prochaine attaque de base dans les quatre secondes traverse une ligne d'ennemis, déclenche les effets d'attaque et peut être critique. Sa compétence 1 tire cinq balles en éventail, moins fortes sur un ennemi touché par plusieurs. Sa compétence 2 lance un filet qui immobilise le premier ennemi touché tandis que Clint recule d'un bond, et sa recharge est réduite s'il touche. L'ultime lance des grenades qui explosent sur le premier ennemi touché et le ralentissent brièvement ; il en accumule jusqu'à trois, une toutes les dix secondes.\n\n" +
+      "Son rendement dépend très fortement de la durée de partie : son taux de victoire mesuré est très élevé dans les parties de moins de douze minutes, puis s'effondre et devient faible entre la seizième et la vingtième. Il progresse aussi avec le rang, faible en Épique et dans la moyenne en Gloire mythique, pour un bannissement presque nul. Son meilleur partenaire mesuré, et de loin, est Harith. Les mesures le placent en difficulté face à Fanny, Alice, Harith, Saber et Gloo, et à l'aise face à Lolita et Karina.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Double Shot",
+        description:
+          "Après chaque compétence, sa prochaine attaque de base dans les quatre secondes traverse une ligne d'ennemis ; elle déclenche les effets d'attaque et peut être critique.",
+      },
+      {
+        type: "Skill 1",
+        name: "Quick Draw",
+        description:
+          "Tire cinq balles en éventail ; un ennemi touché par plusieurs balles subit moins de dégâts de chacune après la première. Son principal outil de dégâts en lane.",
+      },
+      {
+        type: "Skill 2",
+        name: "Trapping Recoil",
+        description:
+          "Lance un filet qui blesse et immobilise le premier ennemi touché, pendant que Clint recule d'un petit bond. Toucher réduit nettement sa recharge.",
+      },
+      {
+        type: "Ultimate",
+        name: "Grenade Bombardment",
+        description:
+          "Une grenade qui explose sur le premier ennemi touché et le ralentit brièvement. Clint en accumule jusqu'à trois, une toutes les dix secondes.",
+      },
+    ],
+    strengths: [
+      "Taux de victoire mesuré très élevé dans les parties de moins de douze minutes",
+      "Un filet qui immobilise et sert de recul",
+      "Jusqu'à trois grenades en réserve",
+      "Très fort en duo avec Harith selon les mesures",
+    ],
+    weaknesses: [
+      "Rendement mesuré faible entre la seizième et la vingtième minute",
+      "Taux de victoire mesuré faible en Épique",
+      "En difficulté face à Fanny, Alice et Harith selon les mesures",
+    ],
+    strongAgainst: ["lolita", "karina", "baxia", "lunox", "belerick"],
+    weakAgainst: ["fanny", "alice", "harith", "saber", "gloo"],
+    builds: [
+      {
+        name: "Gold lane",
+        context:
+          "Le build le plus joué en Gold lane, de peu : Hunter Strike apporte attaque physique et réduction de recharge, Endless Battle des dégâts bruts et un soin sur l'attaque qui suit une compétence, ce que son passif exploite, et Malefic Gun la pénétration physique et de la portée. Il est associé à l'emblème d'assassin, au talent Quantum Charge et au sort Flicker.",
+        items: ["Hunter Strike", "Endless Battle", "Malefic Gun"],
+        emblem: "Emblème d'assassin",
+        talent: "Quantum Charge",
+        spell: "Flicker",
+      },
+      {
+        name: "Gold lane exécution",
+        context:
+          "Sky Piercer à la place de Hunter Strike, pour exécuter un héros tombé très bas : presque aussi joué, pour un taux de victoire mesuré nettement plus élevé.",
+        items: ["Endless Battle", "Sky Piercer", "Malefic Gun"],
+        emblem: "Emblème d'assassin",
+        talent: "Quantum Charge",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "irithel",
+    summary:
+      "Tireuse montée sur son lion Leo : elle tire en se déplaçant, et son ultime renforce ses carreaux pour frapper autour de la cible.",
+    analysis:
+      "Irithel tire en se déplaçant, portée par Leo. Chaque attaque de base lance deux carreaux, qui ne reprennent qu'une partie des effets d'attaque ; se déplacer accumule le Jungle Heart, qui ajoute un carreau à la prochaine attaque. Sa compétence 1 fait pleuvoir des flèches sur une zone et réduit l'armure physique des ennemis touchés. Sa compétence 2 est un rugissement de Leo qui blesse et ralentit les ennemis autour. L'ultime fait bondir Leo dans la direction choisie et renforce l'arbalète pendant dix secondes : vitesse de déplacement, Jungle Heart plus rapide, et des carreaux lourds qui blessent la cible et ses voisins.\n\n" +
+      "Elle a le quinzième taux de victoire mesuré de tous les héros, pour un bannissement presque nul et une sélection faible. Il progresse avec le rang : dans la moyenne en Épique, parmi les dix meilleurs en Honneur mythique. Il reste élevé jusqu'à la dix-huitième minute, puis baisse jusqu'à la moyenne dans les parties de plus de vingt minutes. Le patch 2.1.67 a réduit ses PV en fin de partie, augmenté son attaque physique et la cadence de sa compétence 1. Les mesures la placent en difficulté face à Brody, Saber, Eudora, Bruno et Miya, et à l'aise face à Wanwan, Yin, Beatrix, Benedetta et X.Borg.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Jungle Heart",
+        description:
+          "Tire en se déplaçant. Chaque attaque de base lance deux carreaux, qui ne reprennent qu'une partie des effets d'attaque ; se déplacer accumule une charge qui ajoute un carreau à la prochaine attaque.",
+      },
+      {
+        type: "Skill 1",
+        name: "Strafe",
+        description:
+          "Une volée de flèches sur la zone visée, qui blesse les ennemis et réduit leur armure physique pendant trois secondes.",
+      },
+      {
+        type: "Skill 2",
+        name: "Force of The Queen",
+        description:
+          "Leo rugit, blesse les ennemis autour et les ralentit deux secondes : de quoi décrocher ou retenir une cible.",
+      },
+      {
+        type: "Ultimate",
+        name: "Heavy Crossbow",
+        description:
+          "Leo bondit dans la direction choisie et l'arbalète est renforcée pendant dix secondes : vitesse de déplacement, charge du passif plus rapide, et des carreaux lourds qui blessent la cible et les unités proches.",
+      },
+    ],
+    strengths: [
+      "Parmi les quinze meilleurs taux de victoire mesurés",
+      "Tire en se déplaçant",
+      "Un ultime qui fait bondir et frappe en zone",
+      "Rarement bannie",
+    ],
+    weaknesses: [
+      "Rendement mesuré en baisse au-delà de la dix-huitième minute",
+      "Dans la moyenne seulement en Épique selon les mesures",
+      "En difficulté face à Brody, Saber et Eudora selon les mesures",
+    ],
+    strongAgainst: ["wanwan", "yin", "beatrix", "benedetta", "x-borg"],
+    weakAgainst: ["brody", "saber", "eudora", "bruno", "miya"],
+    builds: [
+      {
+        name: "Gold lane critique",
+        context:
+          "Le build le plus joué en Gold lane, de loin : Windtalker apporte vitesse d'attaque, critique et vitesse de déplacement, Haas' Claws le vol de vie et de la vitesse d'attaque sur critique, et Berserker's Fury les dégâts critiques. Il est associé à l'emblème d'assassin, au talent Quantum Charge et au sort Sprint, avec un taux de victoire mesuré très élevé.",
+        items: ["Windtalker", "Haas' Claws", "Berserker's Fury"],
+        emblem: "Emblème d'assassin",
+        talent: "Quantum Charge",
+        spell: "Sprint",
+      },
+      {
+        name: "Gold lane Purify",
+        context:
+          "Les mêmes objets avec Purify à la place de Sprint, pour se libérer d'un contrôle : le deuxième build le plus joué, pour un taux de victoire mesuré presque identique.",
+        items: ["Windtalker", "Haas' Claws", "Berserker's Fury"],
+        emblem: "Emblème d'assassin",
+        talent: "Quantum Charge",
+        spell: "Purify",
+      },
+    ],
+  },
+  {
+    slug: "popol-and-kupa",
+    summary:
+      "Tireur accompagné de son loup Kupa, qu'il peut monter pour se déplacer et ranimer s'il tombe ; son ultime transforme Kupa en loup alpha.",
+    analysis:
+      "Popol combat avec Kupa, qui reprend ses attributs et les effets de son équipement, se régénère hors combat et inflige des dégâts bruts supplémentaires aux monstres ; si Kupa tombe, Popol peut prier quelques secondes pour le ranimer. Sa compétence 1 lance une lance sur la cible et envoie Kupa la mordre, ce qui la ralentit presque totalement un instant ; tant que la cible est marquée, leurs attaques de base leur donnent vitesse d'attaque et vitesse de déplacement. Sa compétence 2 rappelle Kupa, protège Popol d'un bouclier et lui permet de monter sur son loup pour se déplacer très vite pendant que Kupa récupère des PV. L'ultime les met en rage neuf secondes et transforme Kupa en loup alpha : sa morsure projette alors les ennemis de la zone en l'air, et le bouclier de la compétence 2 est plus fort.\n\n" +
+      "Le patch 2.2.23 l'a refondu, avec cette monture et des pièges renforcés. Son taux de victoire mesuré est au-dessus de la moyenne, monte sur les trente derniers jours et reste élevé quelle que soit la durée de partie, au plus haut entre la dix-huitième et la vingtième minute ; il est meilleur aux premiers rangs qu'en Gloire mythique. Le serveur avancé teste au patch 2.2.32 un affaiblissement en jungle. Les mesures le placent en difficulté face à Atlas, Marcel, Carmilla, Sora et Alice, et à l'aise face à Jawhead, Lolita, Chang'e, Lesley et Harley.",
+    skills: [
+      {
+        type: "Passive",
+        name: "We Are Friends",
+        description:
+          "Kupa reprend les attributs de Popol et les effets de son équipement, se régénère après quelques secondes sans subir de dégâts et inflige des dégâts bruts supplémentaires aux monstres. S'il tombe, Popol peut prier quelques secondes pour le ranimer.",
+      },
+      {
+        type: "Skill 1",
+        name: "Bite 'em, Kupa!",
+        description:
+          "Une lance sur la cible, puis une morsure de Kupa qui la ralentit presque totalement un instant. Tant que la cible est marquée, leurs attaques de base leur donnent vitesse d'attaque et de déplacement. En loup alpha, Kupa frappe la zone et projette les ennemis en l'air.",
+      },
+      {
+        type: "Skill 2",
+        name: "Kupa, Help!",
+        description:
+          "Rappelle Kupa et protège Popol d'un bouclier ; il peut ensuite le monter un court instant pour se déplacer très vite, pendant que Kupa récupère des PV. En loup alpha, le bouclier est plus fort et Kupa récupère tous ses PV.",
+      },
+      {
+        type: "Ultimate",
+        name: "We Are Angry!",
+        description:
+          "Popol et Kupa entrent en rage pendant neuf secondes, et Kupa se transforme en loup alpha, ce qui renforce leurs compétences.",
+      },
+    ],
+    strengths: [
+      "Un loup qui se régénère et que Popol peut ranimer",
+      "Une monture pour poursuivre ou fuir",
+      "Taux de victoire mesuré au-dessus de la moyenne quelle que soit la durée de partie",
+      "Rarement banni",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré plus bas en Gloire mythique",
+      "Un affaiblissement en jungle testé sur le serveur avancé",
+      "En difficulté face à Atlas, Marcel et Carmilla selon les mesures",
+    ],
+    strongAgainst: ["jawhead", "lolita", "chang-e", "lesley", "harley"],
+    weakAgainst: ["atlas", "marcel", "carmilla", "sora", "alice"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle : Sea Halberd réduit les soins et boucliers des cibles, Windtalker apporte vitesse d'attaque, critique et vitesse de déplacement, et Rose Gold Meteor du vol de vie et un bouclier quand ses PV tombent bas. Il est associé à l'emblème de tireur, au talent War Cry et au sort Retribution.",
+        items: ["Sea Halberd", "Windtalker", "Rose Gold Meteor"],
+        emblem: "Emblème de tireur",
+        talent: "War Cry",
+        spell: "Retribution",
+      },
+      {
+        name: "Gold lane",
+        context:
+          "En Gold lane, le build le plus joué mise sur les effets d'attaque : Golden Staff les déclenche plusieurs fois, Corrosion Scythe ralentit à chaque attaque de base et Demon Hunter Sword ajoute des dégâts selon les PV actuels de la cible et un soin par attaque.",
+        items: ["Golden Staff", "Corrosion Scythe", "Demon Hunter Sword"],
+        emblem: "Emblème de tireur",
+        talent: "Focusing Mark",
+        spell: "Flicker",
+      },
+    ],
+  },
 ];

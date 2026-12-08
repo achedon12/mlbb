@@ -985,4 +985,262 @@ export const fighters: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "zilong",
+    summary:
+      "Combattant à la lance qui enchaîne les coups multiples de son passif, et dont l'ultime le libère des ralentissements pour courir après sa cible.",
+    analysis:
+      "Zilong frappe vite et souvent : après trois instances de dégâts, attaques ou compétences, sa prochaine attaque de base touche trois fois et le soigne à chaque coup, et toutes ses frappes infligent un peu plus sur une cible sous la moitié de ses PV. Sa compétence 1 fait passer la cible par-dessus lui ; sa compétence 2 le fait fondre sur un ennemi en réduisant brièvement son armure physique, et sa recharge est réinitialisée à chaque élimination. L'ultime retire les ralentissements qu'il subit et lui donne, pendant quelques secondes, vitesse de déplacement, vitesse d'attaque et immunité aux ralentissements ; son passif se déclenche alors toutes les deux attaques au lieu de trois.\n\n" +
+      "Ses chiffres mesurés sont parmi les plus bas du jeu, avec un taux de victoire au plus bas en Gloire mythique. Il est beaucoup plus joué aux premiers rangs : parmi les dix héros les plus sélectionnés en Épique, nettement moins en Gloire mythique. Son rendement dépend nettement de la durée de partie : très faible dans les parties de moins de douze minutes, il remonte à chaque tranche et revient à la moyenne au-delà de la vingtième. Les mesures le placent en difficulté face à Johnson, Karina, Tigreal, Gatotkaca et Atlas, et à l'aise face à X.Borg, Diggie et Cici ; ses meilleurs partenaires mesurés sont Gloo et Belerick.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Dragon Flurry",
+        description:
+          "Après trois instances de dégâts, attaques ou compétences, sa prochaine attaque de base touche trois fois et le soigne à chaque coup. Contre une cible sous la moitié de ses PV, ses attaques et compétences infligent des dégâts supplémentaires.",
+      },
+      {
+        type: "Skill 1",
+        name: "Spear Flip",
+        description:
+          "Fait passer l'ennemi ciblé par-dessus sa tête en le blessant : de quoi le ramener du bon côté de la mêlée.",
+      },
+      {
+        type: "Skill 2",
+        name: "Spear Strike",
+        description:
+          "Fond sur l'ennemi ciblé, le blesse et réduit son armure physique pendant deux secondes. Sa recharge est réinitialisée chaque fois que Zilong élimine un ennemi.",
+      },
+      {
+        type: "Ultimate",
+        name: "Supreme Warrior",
+        description:
+          "Retire les ralentissements qu'il subit et lui donne, pendant quelques secondes, vitesse de déplacement, vitesse d'attaque et immunité aux ralentissements ; son passif se déclenche alors toutes les deux attaques.",
+      },
+    ],
+    strengths: [
+      "Un ultime qui retire et empêche les ralentissements",
+      "Une compétence 2 réinitialisée à chaque élimination",
+      "Un soin à chaque coup du passif",
+      "Taux de victoire mesuré dans la moyenne au-delà de la vingtième minute",
+    ],
+    weaknesses: [
+      "L'un des taux de victoire mesurés les plus bas du jeu, au plus bas en Gloire mythique",
+      "Très faible dans les parties courtes selon les mesures",
+      "En difficulté face à Johnson, Karina et Tigreal selon les mesures",
+    ],
+    strongAgainst: ["x-borg", "diggie", "cici", "fanny", "xavier"],
+    weakAgainst: ["johnson", "karina", "tigreal", "gatotkaca", "atlas"],
+    builds: [
+      {
+        name: "EXP lane critique",
+        context:
+          "Le build le plus joué en EXP lane : Windtalker, Haas' Claws et Berserker's Fury misent sur la vitesse d'attaque et le critique, Haas' Claws ajoute le vol de vie. Il est associé à l'emblème d'assassin, au talent Killing Spree et au sort Inspire.",
+        items: ["Windtalker", "Haas' Claws", "Berserker's Fury"],
+        emblem: "Emblème d'assassin",
+        talent: "Killing Spree",
+        spell: "Inspire",
+      },
+      {
+        name: "EXP lane combattant",
+        context:
+          "Corrosion Scythe ralentit à chaque attaque de base, Sky Piercer exécute un héros tombé très bas et Rose Gold Meteor ajoute vol de vie et un bouclier quand ses PV tombent bas, avec l'emblème de combattant : moins joué, pour un taux de victoire mesuré un peu plus élevé.",
+        items: ["Corrosion Scythe", "Sky Piercer", "Rose Gold Meteor"],
+        emblem: "Emblème de combattant",
+        talent: "Killing Spree",
+        spell: "Inspire",
+      },
+    ],
+  },
+  {
+    slug: "thamuz",
+    summary:
+      "Combattant aux faux de lave qui ralentit et ramène ses cibles ; son ultime lui donne PV, vitesse d'attaque et soin à chaque coup.",
+    analysis:
+      "Thamuz lance ses faux pour retenir ses cibles. Sa compétence 1 les envoie vers l'avant : elles blessent le premier héros touché, ralentissent les ennemis autour d'elles, puis reviennent en entraînant les ennemis sur leur trajet vers lui ; sans ses faux, il court plus vite, et la première attaque après les avoir récupérées ralentit la cible. Son passif donne à ses attaques de base une chance, qui grandit avec sa rage, de faire jaillir de la lave sous la cible pour des dégâts bruts. Sa compétence 2 le fait sauter sur une zone en ralentissant les ennemis à l'atterrissage, et rappelle ses faux en réinitialisant la compétence 1. L'ultime crée autour de lui une zone de lave pendant neuf secondes : il gagne des PV maximum, se soigne d'autant, attaque beaucoup plus vite et récupère des PV à chaque coup.\n\n" +
+      "Il est surtout joué aux premiers rangs : parmi les dix héros les plus sélectionnés en Épique, beaucoup moins en Gloire mythique. Son taux de victoire mesuré est sous la moyenne et progresse avec la durée de partie, faible avant la douzième minute et dans la moyenne au-delà de la vingtième. Les mesures le placent nettement en difficulté face à Cici, puis face à Valir, Benedetta, Karrie et Wanwan, et à l'aise face à Alucard et Alice ; ses meilleurs partenaires mesurés sont Yu Zhong et Lapu-Lapu.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Grand Lord Lava",
+        description:
+          "Ses attaques de base ont une chance, qui grandit avec sa rage, de faire jaillir de la lave sous la cible pour des dégâts bruts. Sans ses faux, il court plus vite ; une fois récupérées, sa prochaine attaque ralentit la cible et fait jaillir la lave à coup sûr.",
+      },
+      {
+        type: "Skill 1",
+        name: "Molten Scythes",
+        description:
+          "Lance ses faux, qui blessent le premier héros touché, puis ralentissent et blessent les ennemis autour d'elles. Elles reviennent ensuite vers lui en entraînant les ennemis sur leur trajet ; il peut aussi aller les chercher ou les rappeler.",
+      },
+      {
+        type: "Skill 2",
+        name: "Chasm Trample",
+        description:
+          "Saute sur une zone, blesse et ralentit les ennemis à l'atterrissage. Si ses faux sont encore en vol, elles reviennent et la recharge de la compétence 1 est remise à zéro.",
+      },
+      {
+        type: "Ultimate",
+        name: "Cauterant Inferno",
+        description:
+          "Crache la lave autour de lui et crée une zone brûlante pendant neuf secondes. Il gagne des PV maximum et se soigne d'autant, attaque beaucoup plus vite et récupère des PV chaque fois que ses attaques ou ses faux infligent des dégâts.",
+      },
+    ],
+    strengths: [
+      "Des faux qui ralentissent et ramènent les ennemis",
+      "Un ultime qui donne PV, vitesse d'attaque et soin à chaque coup",
+      "Des dégâts bruts sur ses attaques de base",
+      "Taux de victoire mesuré en hausse avec la durée de partie",
+    ],
+    weaknesses: [
+      "Faible dans les parties de moins de douze minutes selon les mesures",
+      "Taux de victoire mesuré sous la moyenne",
+      "Nettement en difficulté face à Cici, puis face à Valir et Benedetta selon les mesures",
+    ],
+    strongAgainst: ["alucard", "alice", "faramis", "odette", "saber"],
+    weakAgainst: ["cici", "valir", "benedetta", "karrie", "wanwan"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle : Corrosion Scythe ralentit et renforce chaque attaque de base, War Axe ajoute PV et dégâts bruts dans les combats qui durent, et Oracle des PV, des résistances et des soins reçus renforcés, dont ceux de son ultime. Il est associé à l'emblème de combattant, au talent Temporal Reign et au sort Retribution.",
+        items: ["Corrosion Scythe", "War Axe", "Oracle"],
+        emblem: "Emblème de combattant",
+        talent: "Temporal Reign",
+        spell: "Retribution",
+      },
+      {
+        name: "EXP lane",
+        context:
+          "Les mêmes objets en EXP lane, avec Vengeance à la place de Retribution : le build le plus joué sur cette ligne, pour un taux de victoire mesuré un peu plus bas qu'en jungle.",
+        items: ["Corrosion Scythe", "War Axe", "Oracle"],
+        emblem: "Emblème de combattant",
+        talent: "Temporal Reign",
+        spell: "Vengeance",
+      },
+    ],
+  },
+  {
+    slug: "minsitthar",
+    summary:
+      "Combattant de contrôle qui harponne et ramène les héros, et dont l'ultime enferme les ennemis dans un champ où ils ne peuvent plus utiliser de compétence de déplacement.",
+    analysis:
+      "Minsitthar empile sur ses cibles la Mark of the King avec ses attaques et ses compétences ; à cinq marques, sa prochaine attaque les fait exploser, inflige des dégâts selon ses PV maximum, étourdit la cible et le soigne, une fois toutes les six secondes par cible. Sa compétence 1 projette sa lance, ralentit les ennemis touchés et étourdit brièvement les héros touchés par la pointe, puis la ramène en tirant les héros vers lui. Sa compétence 2, à recharge très courte, ralentit très fortement les ennemis devant lui et le met en phalange : moins de dégâts subis de face et des attaques de base qui frappent une zone. L'ultime le fait charger et dresse autour de lui un champ gardé par quatre soldats : les ennemis à l'intérieur sont ralentis et ne peuvent plus utiliser de compétence de déplacement.\n\n" +
+      "Ses chiffres mesurés sont bons et réguliers : taux de victoire au-dessus de la moyenne à chaque rang, au plus haut en Épique, pour un bannissement faible. Il est plus fort tôt : son taux de victoire baisse à chaque tranche de durée et revient près de la moyenne au-delà de la vingtième minute. Le patch 2.1.90 a réduit la recharge de son ultime en début et milieu de partie et augmenté ses dégâts en fin de partie. Les mesures le placent à l'aise face à Phoveus et Freya, et en difficulté face à Natalia, Yin, Aulus, Yu Zhong et Karina.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Mark of the King",
+        description:
+          "Ses attaques et compétences posent une marque, jusqu'à cinq. À cinq, sa prochaine attaque les fait exploser : dégâts selon ses PV maximum, étourdissement de la cible et soin pour lui, une fois toutes les six secondes par cible.",
+      },
+      {
+        type: "Skill 1",
+        name: "Spear of Glory",
+        description:
+          "Projette sa lance : les ennemis touchés sont blessés et ralentis, les héros touchés par la pointe brièvement étourdis. Il la ramène ensuite en blessant tout le trajet et tire les héros vers lui, d'autant plus longtemps étourdis qu'ils viennent de loin.",
+      },
+      {
+        type: "Skill 2",
+        name: "Shield Assault",
+        description:
+          "Libère la force de son bouclier devant lui, ralentit très fortement les ennemis touchés et le met en phalange : moins de dégâts subis de face et des attaques de base qui frappent une zone. Sa recharge est très courte.",
+      },
+      {
+        type: "Ultimate",
+        name: "King's Calling",
+        description:
+          "Charge et appelle quatre gardes royaux qui forment un champ autour de lui et attaquent les ennemis à l'intérieur. Ceux-ci sont ralentis et ne peuvent plus utiliser de compétence de déplacement.",
+      },
+    ],
+    strengths: [
+      "Un ultime qui interdit les compétences de déplacement",
+      "Une lance qui ramène les héros",
+      "Taux de victoire mesuré au-dessus de la moyenne à chaque rang",
+      "À l'aise face à Phoveus et Freya selon les mesures",
+    ],
+    weaknesses: [
+      "Rendement mesuré en baisse à mesure que la partie s'allonge",
+      "Un passif limité à une explosion toutes les six secondes par cible",
+      "En difficulté face à Natalia, Yin et Aulus selon les mesures",
+    ],
+    strongAgainst: ["phoveus", "freya", "martis", "karrie", "harith"],
+    weakAgainst: ["natalia", "yin", "aulus", "yu-zhong", "karina"],
+    builds: [
+      {
+        name: "EXP lane",
+        context:
+          "Le build le plus joué en EXP lane : Corrosion Scythe ralentit et renforce chaque attaque de base, Demon Hunter Sword ajoute des dégâts selon les PV actuels de la cible et un soin par attaque, et Golden Staff déclenche plusieurs fois les effets d'attaque. Il est associé à l'emblème de tireur, au talent Weakness Finder et au sort Flicker.",
+        items: ["Corrosion Scythe", "Demon Hunter Sword", "Golden Staff"],
+        emblem: "Emblème de tireur",
+        talent: "Weakness Finder",
+        spell: "Flicker",
+      },
+      {
+        name: "EXP lane combattant",
+        context:
+          "Les mêmes objets avec l'emblème de combattant : un peu moins joué, pour un taux de victoire mesuré proche.",
+        items: ["Corrosion Scythe", "Demon Hunter Sword", "Golden Staff"],
+        emblem: "Emblème de combattant",
+        talent: "Weakness Finder",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "x-borg",
+    summary:
+      "Combattant en armure de feu dont les compétences infligent des dégâts bruts aux ennemis en surchauffe, et dont l'ultime finit par une explosion.",
+    analysis:
+      "X.Borg combat derrière son armure, dotée de plus de PV que lui, qui absorbe tous les dégâts tant qu'elle tient ; détruite, il roule dans la direction choisie, invulnérable pendant la roulade, puis la récupère quand son énergie est pleine. Ses attaques mettent les ennemis en surchauffe : ses compétences leur infligent alors des dégâts bruts, et les dégâts qu'il leur inflige font tomber des réserves qui réparent son armure. Sa compétence 1 crache le feu devant lui en plusieurs coups ; sa compétence 2 lance cinq pieux qui reviennent en ramenant ennemis et réserves vers lui. L'ultime le fait charger en tournoyant et en ralentissant les ennemis touchés, puis son armure explose pour des dégâts bruts selon les PV maximum des cibles ; l'explosion retire les contrôles qu'il subit.\n\n" +
+      "Ses chiffres mesurés sont dans la moyenne, meilleurs en Légende qu'en Gloire mythique. Il est plus fort tôt : au-dessus de la moyenne dans les parties de moins de douze minutes, en dessous au-delà de la seizième. Les mesures le placent nettement à l'aise face aux combattants et tanks robustes, Baxia, Barats, Terizla, Phoveus et Martis, et en difficulté face à Mathilda, Benedetta, Helcurt, Ling et Floryn.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Firaga Armor",
+        description:
+          "Son armure absorbe tous les dégâts tant qu'elle tient. Détruite, il roule dans la direction choisie, invulnérable pendant la roulade, et la récupère quand son énergie est pleine. Ses attaques mettent les ennemis en surchauffe : ils laissent tomber des réserves qui réparent l'armure, et ses compétences leur infligent des dégâts bruts.",
+      },
+      {
+        type: "Skill 1",
+        name: "Fire Missiles",
+        description:
+          "Crache le feu devant lui en plusieurs coups pendant deux secondes. Sans armure, la zone devient plus étroite et plus longue, pour moins de dégâts.",
+      },
+      {
+        type: "Skill 2",
+        name: "Fire Stake",
+        description:
+          "Lance cinq pieux qu'il rappelle peu après : ils blessent et ramènent vers lui les ennemis et les réserves sur leur trajet. Sans armure, ils portent plus loin et plus serrés.",
+      },
+      {
+        type: "Ultimate",
+        name: "Last Insanity",
+        description:
+          "Charge en tournoyant et en crachant le feu, ralentit les ennemis touchés et s'arrête sur le premier héros, qu'il ralentit davantage. Après trois secondes, ou plus tôt s'il relance, l'armure explose pour des dégâts bruts selon les PV maximum des cibles et retire les contrôles qu'il subit. Inutilisable sans armure.",
+      },
+    ],
+    strengths: [
+      "Des dégâts bruts sur les ennemis en surchauffe",
+      "Une armure qui absorbe les dégâts, et une roulade invulnérable",
+      "Nettement à l'aise face à Baxia, Barats et Terizla selon les mesures",
+    ],
+    weaknesses: [
+      "Un ultime inutilisable sans armure",
+      "Rendement mesuré en baisse après la douzième minute",
+      "En difficulté face à Mathilda, Benedetta et Helcurt selon les mesures",
+    ],
+    strongAgainst: ["baxia", "barats", "terizla", "phoveus", "martis"],
+    weakAgainst: ["mathilda", "benedetta", "helcurt", "ling", "floryn"],
+    builds: [
+      {
+        name: "EXP lane",
+        context:
+          "Le build le plus joué en EXP lane : War Axe apporte PV, réduction de recharge et dégâts bruts dans les combats qui durent, Dominance Ice des résistances et une réduction des soins et boucliers des ennemis proches, et Brute Force Breastplate PV, armure et vitesse en combat. Il est associé à l'emblème de tank, au talent Impure Rage et au sort Flicker.",
+        items: ["War Axe", "Dominance Ice", "Brute Force Breastplate"],
+        emblem: "Emblème de tank",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+    ],
+  },
 ];
