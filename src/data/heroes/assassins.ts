@@ -826,4 +826,269 @@ export const assassins: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "hanzo",
+    summary:
+      "Assassin de jungle qui quitte son corps pendant l'ultime : son esprit Hanekage combat à sa place pendant que son corps reste invulnérable, mais perdre Hanekage coûte cher.",
+    analysis:
+      "Hanzo prépare ses cibles : ses attaques de base et ses compétences posent des charges de Dark Ninjutsu, jusqu'à cinq, et sa compétence 1 ne peut viser qu'une cible qui les porte toutes. Sur un monstre, il le dévore et récupère peu à peu une part de ses PV ; sur un héros, la Tortue ou le Seigneur, il inflige des dégâts physiques, se soigne et récupère une bonne part de la recharge. Sa compétence 2 le fait foncer en laissant devant lui une brume qui blesse plusieurs fois les ennemis, comme des attaques de base, les ralentit et l'accélère. L'ultime envoie Hanekage au combat : l'esprit traverse les obstacles, gagne vitesse de déplacement et vitesse d'attaque et consomme de l'énergie chaque seconde, qu'il regagne avec les éliminations proches et ses attaques sur les héros, la Tortue et le Seigneur, pendant que le corps de Hanzo est invulnérable. Relancer l'ultime ramène l'esprit, qui rend des PV au corps ; si Hanekage est tué, Hanzo est ralenti et révélé six secondes, et la recharge double.\n\n" +
+      "Ses chiffres mesurés sont proches de la moyenne à chaque rang, pour un taux de sélection parmi les plus bas du jeu. Il est faible dans les parties de moins de douze minutes, au-dessus de la moyenne entre la douzième et la vingtième, puis revient dans la moyenne. Le patch 2.1.95a a fait dépendre ses soins de son attaque physique, pour réduire l'intérêt des builds à moitié tanks ; ses deux builds les plus joués restent l'un offensif, l'autre avec Thunder Belt et Brute Force Breastplate. Les mesures le placent nettement en difficulté face à Natalia, puis face à Ling, Sun, Aldous et Hirara, et à l'aise face à Diggie, Ixia, Franco, Balmond et Alpha ; ses meilleurs partenaires mesurés sont Angela et Hilda.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Ame no Habakiri",
+        description:
+          "Ses attaques de base et ses compétences posent des charges de Dark Ninjutsu, jusqu'à cinq. Sa compétence 1 ne peut viser qu'une cible qui porte les cinq.",
+      },
+      {
+        type: "Skill 1",
+        name: "Ninjutsu: Demon Feast",
+        description:
+          "Sur un monstre, Hanzo le dévore et récupère peu à peu une part de ses PV. Sur un héros, la Tortue ou le Seigneur, il inflige des dégâts physiques, se soigne et récupère une bonne part de la recharge.",
+      },
+      {
+        type: "Skill 2",
+        name: "Ninjutsu: Dark Mist",
+        description:
+          "Fonce dans la direction visée en laissant une brume qui blesse plusieurs fois les ennemis, comme des attaques de base qui ne peuvent pas être critiques, les ralentit et accélère Hanzo.",
+      },
+      {
+        type: "Ultimate",
+        name: "Kinjutsu: Pinnacle Ninja",
+        description:
+          "Hanekage part au combat, traverse les obstacles et gagne vitesse de déplacement et vitesse d'attaque, en consommant de l'énergie regagnée par les éliminations et les attaques sur les héros, la Tortue et le Seigneur ; le corps de Hanzo est invulnérable. Relancé, l'esprit revient et rend des PV ; s'il est tué, Hanzo est ralenti, révélé, et la recharge double.",
+      },
+    ],
+    strengths: [
+      "Un corps invulnérable pendant que Hanekage combat",
+      "Une compétence 1 qui frappe et soigne, utilisable sur la Tortue et le Seigneur",
+      "Au-dessus de la moyenne entre la douzième et la vingtième minute",
+      "À l'aise face à Diggie, Ixia et Franco selon les mesures",
+    ],
+    weaknesses: [
+      "Ralenti, révélé et privé plus longtemps de son ultime si Hanekage est tué",
+      "Faible dans les parties de moins de douze minutes",
+      "Nettement en difficulté face à Natalia selon les mesures",
+    ],
+    strongAgainst: ["diggie", "ixia", "franco", "balmond", "alpha"],
+    weakAgainst: ["natalia", "ling", "sun", "aldous", "hirara"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle tous rangs confondus, de peu : Sky Piercer apporte attaque, vitesse et une exécution des héros tombés très bas, Golden Staff de la vitesse d'attaque et des attaques qui déclenchent plusieurs fois leurs effets, et Corrosion Scythe des dégâts et un ralentissement sur chaque attaque de base. Il est associé à l'emblème de soutien, au talent War Cry et au sort Retribution.",
+        items: ["Sky Piercer", "Golden Staff", "Corrosion Scythe"],
+        emblem: "Emblème de soutien",
+        talent: "War Cry",
+        spell: "Retribution",
+      },
+      {
+        name: "Jungle robuste",
+        context:
+          "Thunder Belt et Brute Force Breastplate à la place de Sky Piercer et Corrosion Scythe, pour des PV, des résistances et des dégâts bruts toutes les quatre secondes : presque aussi joué, le plus joué en Gloire mythique, pour un taux de victoire mesuré équivalent.",
+        items: ["Thunder Belt", "Golden Staff", "Brute Force Breastplate"],
+        emblem: "Emblème de soutien",
+        talent: "Concussive Blast",
+        spell: "Retribution",
+      },
+    ],
+  },
+  {
+    slug: "julian",
+    summary:
+      "Assassin de jungle sans véritable ultime : après deux compétences différentes, la troisième est renforcée, et chaque compétence rend ses attaques de base magiques pendant deux secondes.",
+    analysis:
+      "Julian n'a que trois compétences, à la même recharge, et c'est leur ordre qui compte : après en avoir lancé deux différentes, la troisième est renforcée, puis toutes repartent en recharge. Après chaque compétence, ses attaques de base pendant deux secondes infligent des dégâts magiques et attirent la cible vers lui, et chaque compétence qui touche un héros lui donne du vol de vie hybride, cumulable trois fois. Sa compétence 1 lance une faux qui blesse et ralentit les ennemis sur sa trajectoire, et disparaît sur le premier ennemi qui n'est pas un sbire. Sa compétence 2 le fait foncer derrière une épée volante qui blesse les ennemis sur son passage. Sa troisième compétence, Chain, abat des chaînes sur une zone qui, après un court délai, blessent et immobilisent les ennemis.\n\n" +
+      "Son taux de victoire mesuré est dans la moyenne, mais dépend très fortement de la durée de partie : très élevé dans les parties de moins de douze minutes, il baisse jusqu'à la quatorzième puis reste un peu sous la moyenne. Il est plus joué aux premiers rangs, sa sélection baissant à chaque rang de l'Épique à la Gloire mythique, et meilleur en Épique qu'en Gloire mythique, où il passe sous la moyenne ; il est rarement banni. Son dernier changement, au patch 1.9.47, a allongé la portée de Chain pour faciliter l'enchaînement compétence 2, Chain, compétence 1. Les mesures le placent à l'aise face à Faramis, Esmeralda, Alice, Phoveus et X.Borg, et légèrement en difficulté face à Guinevere, Minsitthar, Tigreal, Beatrix et Kimmy ; ses meilleurs partenaires mesurés sont Sora et Benedetta.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Smith's Legacy",
+        description:
+          "Après deux compétences différentes, la troisième est renforcée, puis toutes repartent en recharge. Après chaque compétence, ses attaques de base infligent des dégâts magiques et attirent la cible pendant deux secondes ; ses compétences qui touchent un héros lui donnent du vol de vie hybride.",
+      },
+      {
+        type: "Skill 1",
+        name: "Scythe",
+        description:
+          "Une faux volante qui blesse et ralentit les ennemis sur sa trajectoire, et disparaît sur le premier ennemi qui n'est pas un sbire.",
+      },
+      {
+        type: "Skill 2",
+        name: "Sword",
+        description: "Julian fonce dans la direction visée derrière une épée volante qui blesse les ennemis sur son passage.",
+      },
+      {
+        type: "Ultimate",
+        name: "Chain",
+        description:
+          "Sa troisième compétence, à la place d'un ultime : des chaînes s'abattent sur la zone visée et, après un court délai, blessent et immobilisent les ennemis touchés.",
+      },
+    ],
+    strengths: [
+      "Taux de victoire mesuré très élevé dans les parties de moins de douze minutes",
+      "Une compétence renforcée après deux compétences différentes",
+      "Des attaques de base magiques qui attirent la cible après chaque compétence",
+      "Aucun adversaire ne le met nettement en difficulté selon les mesures",
+    ],
+    weaknesses: [
+      "Un peu sous la moyenne après la quatorzième minute",
+      "Taux de victoire mesuré sous la moyenne en Gloire mythique",
+      "Toutes ses compétences en recharge après la compétence renforcée",
+    ],
+    strongAgainst: ["faramis", "esmeralda", "alice", "phoveus", "x-borg"],
+    weakAgainst: ["guinevere", "minsitthar", "tigreal", "beatrix", "kimmy"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "De loin le build le plus joué en jungle, dans plus d'un tiers des parties mesurées à cette position : Feather of Heaven ajoute des dégâts magiques à chaque attaque de base, avec vitesse d'attaque et vol de vie, Concentrated Energy accumule de la puissance magique en infligeant des dégâts magiques, et Windtalker fait toucher périodiquement jusqu'à trois ennemis à une attaque de base. Il est associé à l'emblème de mage, au talent Lethal Ignition et au sort Retribution.",
+        items: ["Feather of Heaven", "Concentrated Energy", "Windtalker"],
+        emblem: "Emblème de mage",
+        talent: "Lethal Ignition",
+        spell: "Retribution",
+      },
+      {
+        name: "EXP lane",
+        context: "Les trois mêmes objets en EXP lane, avec le sort Inspire : c'est la version la plus jouée à cette position.",
+        items: ["Feather of Heaven", "Concentrated Energy", "Windtalker"],
+        emblem: "Emblème de mage",
+        talent: "Lethal Ignition",
+        spell: "Inspire",
+      },
+    ],
+  },
+  {
+    slug: "harley",
+    summary:
+      "Assassin mage à distance qui joue en jungle : des cartes en rafale, un chapeau pour revenir sur ses pas et un anneau de feu qui ajoute à l'explosion une part des dégâts subis par sa cible.",
+    analysis:
+      "Harley use ses cibles : ses attaques de base, qui infligent des dégâts magiques, et ses compétences réduisent la défense magique de l'ennemi touché et augmentent sa propre vitesse d'attaque, jusqu'à dix fois. Sa compétence 1 lance trois vagues de cartes ; une même cible touchée plus de trois fois subit ensuite des dégâts réduits. Sa compétence 2 le téléporte en laissant un chapeau à son point de départ et l'accélère ; relancée, elle le ramène au chapeau. L'ultime pose un anneau de feu sur un héros ennemi, qui le blesse et le ralentit ; pendant quatre secondes, frapper l'anneau blesse la cible, puis il explose en ajoutant une part des dégâts qu'elle a subis entre-temps.\n\n" +
+      "Ses chiffres mesurés sont faibles : taux de victoire sous la moyenne à chaque rang, parmi les plus bas de l'Épique à l'Honneur mythique, alors qu'il est assez joué et surtout banni en Épique et en Légende. Il est meilleur dans les parties courtes, au-dessus de la moyenne avant la quatorzième minute, sous la moyenne après la seizième. Les patchs 2.1.67a et 2.1.88 l'ont affaibli, avec des cartes moins fortes puis une compétence 2 plus longue à recharger et plus coûteuse. Son build le plus joué en jungle a un taux de victoire mesuré correct, mais le même en Mid lane, bien moins joué, est nettement plus faible. Les mesures le placent en difficulté face à Lolita, Sun, Roger, Hilda et Gloo, et à l'aise face à Joy, Alice, Valir, Melissa et Suyou ; ses meilleurs partenaires mesurés sont Zhask et Lylia.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Magic Master",
+        description:
+          "Ses attaques de base infligent des dégâts magiques. Ses attaques et compétences réduisent la défense magique de l'ennemi touché et augmentent sa vitesse d'attaque, jusqu'à dix fois.",
+      },
+      {
+        type: "Skill 1",
+        name: "Poker Trick",
+        description:
+          "Trois vagues de cartes ; une même cible touchée plus de trois fois subit des dégâts réduits sur les cartes suivantes.",
+      },
+      {
+        type: "Skill 2",
+        name: "Space Escape",
+        description:
+          "Téléporte Harley dans la direction voulue en laissant un chapeau à son point de départ, et l'accélère. Relancée, le ramène au chapeau.",
+      },
+      {
+        type: "Ultimate",
+        name: "Deadly Magic",
+        description:
+          "Un anneau de feu sur un héros ennemi, qui le blesse et le ralentit. Pendant quatre secondes, frapper l'anneau blesse la cible ; il explose ensuite en ajoutant une part des dégâts subis entre-temps.",
+      },
+    ],
+    strengths: [
+      "Une compétence 2 qui le téléporte et le ramène à son chapeau",
+      "Un ultime qui ajoute une part des dégâts subis par sa cible",
+      "Au-dessus de la moyenne dans les parties de moins de quatorze minutes",
+      "À l'aise face à Joy, Alice et Valir selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré sous la moyenne à chaque rang",
+      "Affaibli aux patchs 2.1.67a et 2.1.88",
+      "En difficulté face à Lolita, Sun et Roger selon les mesures",
+    ],
+    strongAgainst: ["joy", "alice", "valir", "melissa", "suyou"],
+    weakAgainst: ["lolita", "sun", "roger", "hilda", "gloo"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle : Concentrated Energy accumule de la puissance magique en infligeant des dégâts magiques, Sky Piercer apporte attaque, vitesse et une exécution des héros tombés très bas, et Brute Force Breastplate des PV, des résistances et de l'attaque cumulée en combat. Il est associé à l'emblème d'assassin, au talent Impure Rage et au sort Retribution.",
+        items: ["Concentrated Energy", "Sky Piercer", "Brute Force Breastplate"],
+        emblem: "Emblème d'assassin",
+        talent: "Impure Rage",
+        spell: "Retribution",
+      },
+      {
+        name: "Jungle magique",
+        context:
+          "Genius Wand, Concentrated Energy et Glowing Wand : moins joué, pour un taux de victoire mesuré un peu plus élevé. Genius Wand réduit la défense magique des héros touchés, Glowing Wand les brûle et réduit leurs soins et boucliers.",
+        items: ["Genius Wand", "Concentrated Energy", "Glowing Wand"],
+        emblem: "Emblème d'assassin",
+        talent: "Impure Rage",
+        spell: "Retribution",
+      },
+    ],
+  },
+  {
+    slug: "natalia",
+    summary:
+      "Assassin qui guette dans les buissons : camouflée, elle surgit derrière sa cible et la réduit au silence, et sa bombe fumigène la met hors de portée des attaques de base.",
+    analysis:
+      "Natalia attaque depuis les buissons : après une seconde dans un buisson sans subir de dégâts, elle se camoufle et accélère, et sa prochaine attaque de base la téléporte derrière sa cible, la blesse et la réduit brièvement au silence. Ses coups critiques sont moins forts que la normale, ses dégâts sur les monstres plus élevés. Sa compétence 1 la fait foncer en blessant les ennemis sur son passage, et peut être relancée si elle touche. Sa compétence 2 lâche une bombe fumigène qui ralentit les ennemis dans la fumée, pendant que Natalia ne peut plus être touchée par leurs attaques de base. L'ultime lui donne passivement des chances de coup critique ; lancé, il la place aussitôt dans l'état d'Assassin Instinct, sans buisson, avec deux charges dont la recharge baisse quand elle tue des monstres.\n\n" +
+      "Son taux de victoire mesuré est au-dessus de la moyenne à chaque rang et monte très fortement avec la durée de partie : faible avant la douzième minute, il devient très élevé après la seizième. Elle est peu jouée. Le serveur avancé teste aux patchs 2.2.30 et 2.2.32 une refonte de Natalia. Les mesures la placent nettement à l'aise face à Ling, Hanzo et Xavier, puis face à Nolan et Minsitthar, et nettement en difficulté face à Cyclops, Mathilda et Karina, puis face à Paquito et Saber ; ses meilleurs partenaires mesurés sont Floryn, Khufra et Hylos.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Assassin Instinct",
+        description:
+          "Après une seconde dans un buisson sans subir de dégâts, elle se camoufle et accélère ; sa prochaine attaque de base la téléporte derrière la cible, la blesse et la réduit brièvement au silence. Coups critiques moins forts, dégâts accrus sur les monstres.",
+      },
+      {
+        type: "Skill 1",
+        name: "Claw Dash",
+        description: "Fonce en blessant les ennemis sur son passage ; peut être relancée dans les cinq secondes si elle touche.",
+      },
+      {
+        type: "Skill 2",
+        name: "Smoke Bomb",
+        description:
+          "Une bombe fumigène qui ralentit les ennemis dans la fumée ; pendant quatre secondes, Natalia ne peut pas être touchée par les attaques de base ennemies.",
+      },
+      {
+        type: "Ultimate",
+        name: "The Hunt",
+        description:
+          "Passif : des chances de coup critique. Actif : la place aussitôt dans l'état d'Assassin Instinct, sans buisson. Deux charges, dont la recharge baisse quand elle tue des monstres.",
+      },
+    ],
+    strengths: [
+      "Un camouflage dans les buissons qui la téléporte derrière sa cible",
+      "Une compétence 2 qui la protège des attaques de base",
+      "Taux de victoire mesuré très élevé après la seizième minute",
+      "Nettement à l'aise face à Ling, Hanzo et Xavier selon les mesures",
+    ],
+    weaknesses: [
+      "Faible dans les parties de moins de douze minutes",
+      "Des coups critiques moins forts que la normale",
+      "Nettement en difficulté face à Cyclops, Mathilda et Karina selon les mesures",
+    ],
+    strongAgainst: ["ling", "hanzo", "xavier", "nolan", "minsitthar"],
+    weakAgainst: ["cyclops", "mathilda", "karina", "paquito", "saber"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle : Blade of the Heptaseas apporte attaque et PV et renforce l'attaque qui suit cinq secondes sans combat, qui blesse davantage et ralentit, Berserker's Fury des coups critiques qui infligent en plus des dégâts bruts, et Malefic Roar une forte pénétration physique. Il est associé à l'emblème d'assassin, au talent Lethal Ignition et au sort Retribution.",
+        items: ["Blade of the Heptaseas", "Berserker's Fury", "Malefic Roar"],
+        emblem: "Emblème d'assassin",
+        talent: "Lethal Ignition",
+        spell: "Retribution",
+      },
+      {
+        name: "Roam",
+        context:
+          "Les mêmes objets en roam, avec le sort Execute : mesuré seulement en Gloire mythique, où c'est le build le plus joué à cette position.",
+        items: ["Blade of the Heptaseas", "Berserker's Fury", "Malefic Roar"],
+        emblem: "Emblème d'assassin",
+        talent: "Lethal Ignition",
+        spell: "Execute",
+      },
+    ],
+  },
 ];
