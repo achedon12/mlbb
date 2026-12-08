@@ -535,4 +535,204 @@ export const tanks: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "gloo",
+    summary:
+      "Tank gluant qui ralentit à chaque compétence, immobilise par ses explosions et finit par se coller à un héros pour lui renvoyer une partie des dégâts subis.",
+    analysis:
+      "Gloo colle à ses cibles. Chaque compétence qui touche pose une charge de Sticky, jusqu'à cinq, qui ralentit l'ennemi et réduit les dégâts qu'il inflige à Gloo. Sa compétence 1 frappe le sol et y laisse un Goo qui explose au bout de trois secondes en blessant et en immobilisant les ennemis proches ; toucher le Goo le fait exploser aussitôt et réinitialise la recharge, et l'explosion le soigne, davantage si elle touche un héros. Sa compétence 2 le divise en Goos qui blessent et immobilisent en éventail, puis blessent tout ce qu'il touche pendant quatre secondes ; si elle atteint un Goo, il fonce vers lui en entraînant les ennemis sur son passage. L'ultime ne se débloque que sur un héros portant cinq charges : Gloo s'y colle jusqu'à neuf secondes, récupère une part de ses PV et lui transfère une grande part des dégâts qu'il subit.\n\n" +
+      "Il compte parmi les héros les plus bannis, dans plus d'une partie sur trois, et dans plus de quatre sur dix en Mythique et en Honneur mythique ; son taux de victoire mesuré est parmi les dix meilleurs en Légende et en Mythique, plus proche de la moyenne en Gloire mythique. Il reste au-dessus de la moyenne quelle que soit la durée de partie. Le patch 2.2.23 l'a affaibli : immobilisation de la compétence 1 plus courte, explosion moins forte et part des dégâts transférée par l'ultime réduite. Les mesures le placent en difficulté face à Faramis, Moskov, Natan, Lunox et Alice, et à l'aise face à Aamon, Johnson et Jawhead ; ses meilleurs partenaires mesurés sont Zilong et Aldous.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Stick, Stick",
+        description:
+          "Chaque compétence qui touche pose une charge de Sticky, jusqu'à cinq : l'ennemi est ralenti, et chaque charge réduit les dégâts qu'il inflige à Gloo.",
+      },
+      {
+        type: "Skill 1",
+        name: "Slam, Slam",
+        description:
+          "Frappe le sol et y laisse un Goo qui explose au bout de trois secondes, blesse et immobilise les ennemis proches. Le toucher le fait exploser aussitôt et réinitialise la recharge ; l'explosion le soigne, deux fois plus sur un héros.",
+      },
+      {
+        type: "Skill 2",
+        name: "Spread, Spread",
+        description:
+          "Se divise en Goos qui blessent et immobilisent les ennemis en éventail, puis blesse tout ce qu'il touche pendant quatre secondes. Si un Goo est touché, Gloo fonce vers lui en entraînant les ennemis sur son passage.",
+      },
+      {
+        type: "Ultimate",
+        name: "Grab, Grab",
+        description:
+          "Disponible quand un héros ennemi porte cinq charges. Gloo s'y colle jusqu'à neuf secondes, récupère une part de ses PV, l'attaque et lui transfère une grande part des dégâts qu'il subit, hors tourelles. Si l'hôte meurt, la recharge tombe à cinq secondes.",
+      },
+    ],
+    strengths: [
+      "Deux immobilisations, sur la compétence 1 et la compétence 2",
+      "Un ultime qui renvoie à l'hôte une part des dégâts subis",
+      "Parmi les dix meilleurs taux de victoire mesurés en Légende et en Mythique",
+      "Au-dessus de la moyenne quelle que soit la durée de partie",
+    ],
+    weaknesses: [
+      "Banni dans plus d'une partie sur trois",
+      "Un ultime qui ne se débloque qu'à cinq charges sur un héros",
+      "En difficulté face à Faramis, Moskov et Natan selon les mesures",
+    ],
+    strongAgainst: ["aamon", "johnson", "jawhead", "nana", "chang-e"],
+    weakAgainst: ["faramis", "moskov", "natan", "lunox", "alice"],
+    builds: [
+      {
+        name: "Roam",
+        context:
+          "Le build le plus joué en roam, et le même en EXP lane : Cursed Helmet apporte beaucoup de PV et brûle les ennemis proches, Glowing Wand brûle les cibles et réduit leurs soins et boucliers, et Oracle renforce les soins reçus, dont ceux de sa compétence 1. Il est associé à l'emblème commun, au talent Brave Smite et au sort Flameshot.",
+        items: ["Cursed Helmet", "Glowing Wand", "Oracle"],
+        emblem: "All",
+        talent: "Brave Smite",
+        spell: "Flameshot",
+      },
+      {
+        name: "Roam Flicker",
+        context:
+          "Les mêmes objets avec Flicker à la place de Flameshot : moins joué, pour un taux de victoire mesuré un peu plus élevé, en roam comme en EXP lane.",
+        items: ["Cursed Helmet", "Glowing Wand", "Oracle"],
+        emblem: "All",
+        talent: "Brave Smite",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "esmeralda",
+    summary:
+      "Tank mage de l'EXP lane qui vole les boucliers des ennemis proches, ignore les leurs et inflige à la fois des dégâts physiques et magiques.",
+    analysis:
+      "Esmeralda manie deux armes : Stardust inflige des dégâts physiques, Frostmoon des dégâts magiques, et chacune de ses attaques de base combine les deux. Ses dégâts ignorent les boucliers, et son propre bouclier se convertit peu à peu en PV. Sa compétence 1 lui donne un bouclier et une accélération qui décroît, et transforme peu à peu les boucliers des ennemis proches en bouclier pour elle, jusqu'à la moitié de ses PV maximum. Sa compétence 2, à recharge très courte, blesse les ennemis autour d'elle ; chaque héros touché est ralenti et raccourcit la recharge de son bouclier. L'ultime se charge pour porter plus loin ; relancé, elle frappe la zone visée, s'y téléporte et immobilise les ennemis.\n\n" +
+      "Ses chiffres mesurés sont parmi les plus faibles du jeu, sous la moyenne à chaque rang et au plus bas en Gloire mythique. Elle est meilleure tôt : dans la moyenne avant la douzième minute, son taux de victoire baisse ensuite à chaque tranche de durée. Le patch 2.1.90 l'a renforcée en début et milieu de partie, avec plus de PV, d'armure et de bouclier. Les mesures la placent nettement à l'aise face à Lolita et Mathilda, puis face à Marcel, Aldous et Jawhead, et en difficulté face à Lunox, Dyrroth, Natan, Karrie et Fredrinn.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Starmoon Casket",
+        description:
+          "Chacune de ses attaques de base inflige des dégâts physiques et magiques. Ses dégâts ignorent les boucliers, et son propre bouclier se convertit peu à peu en PV.",
+      },
+      {
+        type: "Skill 1",
+        name: "Frostmoon Shield",
+        description:
+          "Lui donne un bouclier et une accélération qui décroît vite, et transforme peu à peu les boucliers des ennemis proches en bouclier pour elle, jusqu'à la moitié de ses PV maximum.",
+      },
+      {
+        type: "Skill 2",
+        name: "Stardust Dance",
+        description:
+          "Blesse les ennemis autour d'elle avec ses deux armes. Chaque héros touché réduit nettement la recharge de sa compétence 1 et est ralenti : à relancer sans cesse, sa recharge est très courte.",
+      },
+      {
+        type: "Ultimate",
+        name: "Falling Starmoon",
+        description:
+          "Se charge pour porter plus loin. Relancé, frappe la zone visée, s'y téléporte, frappe à nouveau et immobilise les ennemis de la zone.",
+      },
+    ],
+    strengths: [
+      "Des dégâts qui ignorent les boucliers",
+      "Vole les boucliers des ennemis proches",
+      "Nettement à l'aise face à Lolita et Mathilda selon les mesures",
+    ],
+    weaknesses: [
+      "Parmi les taux de victoire mesurés les plus faibles, au plus bas en Gloire mythique",
+      "Rendement mesuré en baisse à mesure que la partie s'allonge",
+      "En difficulté face à Lunox, Dyrroth et Natan selon les mesures",
+    ],
+    strongAgainst: ["lolita", "mathilda", "marcel", "aldous", "jawhead"],
+    weakAgainst: ["lunox", "dyrroth", "natan", "karrie", "fredrinn"],
+    builds: [
+      {
+        name: "EXP lane",
+        context:
+          "Le build le plus joué en EXP lane : Enchanted Talisman apporte puissance magique, réduction de recharge et régénération de mana, Oracle renforce les boucliers et soins reçus, dont les siens, et Dominance Ice des résistances et une réduction des soins et boucliers des ennemis proches. Il est associé à l'emblème de soutien, au talent Impure Rage et au sort Vengeance.",
+        items: ["Enchanted Talisman", "Oracle", "Dominance Ice"],
+        emblem: "Emblème de soutien",
+        talent: "Impure Rage",
+        spell: "Vengeance",
+      },
+      {
+        name: "EXP lane Sprint",
+        context:
+          "Les mêmes objets avec Sprint à la place de Vengeance : moins joué, pour un taux de victoire mesuré plus élevé.",
+        items: ["Enchanted Talisman", "Oracle", "Dominance Ice"],
+        emblem: "Emblème de soutien",
+        talent: "Impure Rage",
+        spell: "Sprint",
+      },
+    ],
+  },
+  {
+    slug: "edith",
+    summary:
+      "Tank pilotant le golem Phylax, qui projette les ennemis en l'air, puis s'en éjecte avec l'ultime pour combattre en tireuse.",
+    analysis:
+      "Edith joue en deux temps. Dans Phylax, elle engage : sa compétence 1, après un court délai, assène un coup qui projette en l'air les ennemis touchés et ne peut être interrompu que par une suppression ; sa compétence 2 fait charger Phylax, qui s'arrête sur le premier héros touché et le jette par-dessus son épaule. Après chaque compétence, ses attaques de base déclenchent quelques secondes des éclairs en chaîne sur plusieurs ennemis, avec des dégâts selon leurs PV maximum. Pendant ce temps, elle accumule de la colère en infligeant et en subissant des dégâts. L'ultime l'éjecte de Phylax en repoussant les ennemis proches : elle vole quelques secondes, attaque à distance, et gagne un bouclier, de la vitesse d'attaque et du vol de vie hybride d'autant plus forts que sa colère était haute.\n\n" +
+      "Elle est rarement jouée et presque jamais bannie, pour un taux de victoire mesuré parmi les vingt meilleurs du jeu, au-dessus de la moyenne à chaque rang. Elle est surtout forte tôt : son taux de victoire est au plus haut dans les parties de moins de douze minutes et baisse ensuite jusqu'à la moyenne au-delà de la vingtième. Le patch 2.2.16 lui permet de traverser les murs en s'éjectant de Phylax et d'accumuler de la colère par ses compétences. Les mesures la placent nettement en difficulté face à Lolita, puis face à Beatrix, Karina, Sun et Barats, et à l'aise face à Harith, Silvanna, Alice, Faramis et Odette.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Overload",
+        description:
+          "Après chaque compétence, ses attaques de base déclenchent pendant trois secondes des éclairs en chaîne sur plusieurs ennemis, avec des dégâts magiques selon leurs PV maximum.",
+      },
+      {
+        type: "Skill 1",
+        name: "Earth Shatter",
+        description:
+          "Après un court délai, Phylax assène un coup dans la direction visée qui blesse et projette en l'air les ennemis touchés. Seule une suppression peut l'interrompre.",
+      },
+      {
+        type: "Skill 2",
+        name: "Onward",
+        description:
+          "Phylax charge et blesse les ennemis sur son trajet ; s'il heurte un héros, il s'arrête et le jette par-dessus son épaule.",
+      },
+      {
+        type: "Ultimate",
+        name: "Primal Wrath",
+        description:
+          "Dans Phylax, Edith accumule de la colère en infligeant et en subissant des dégâts. Lancé, l'ultime l'éjecte en repoussant les ennemis proches : elle vole quelques secondes, attaque à distance et gagne un bouclier, de la vitesse d'attaque et du vol de vie hybride selon sa colère.",
+      },
+    ],
+    strengths: [
+      "Taux de victoire mesuré au-dessus de la moyenne à chaque rang",
+      "Un coup qui projette en l'air, que seule une suppression interrompt",
+      "Passe de tank à tireuse avec l'ultime",
+      "À l'aise face à Harith, Silvanna et Alice selon les mesures",
+    ],
+    weaknesses: [
+      "Rendement mesuré en baisse à mesure que la partie s'allonge",
+      "Rarement jouée",
+      "Nettement en difficulté face à Lolita selon les mesures",
+    ],
+    strongAgainst: ["harith", "silvanna", "alice", "faramis", "odette"],
+    weakAgainst: ["lolita", "beatrix", "karina", "sun", "barats"],
+    builds: [
+      {
+        name: "EXP lane",
+        context:
+          "Le build le plus joué en EXP lane : Dominance Ice apporte des résistances et réduit les soins et boucliers des ennemis proches, Feather of Heaven ajoute des dégâts magiques à chaque attaque de base, et Radiant Armor beaucoup de PV et de résistance magique. Il est associé à l'emblème de tank, au talent Killing Spree et au sort Inspire, avec un taux de victoire mesuré très élevé.",
+        items: ["Dominance Ice", "Feather of Heaven", "Radiant Armor"],
+        emblem: "Emblème de tank",
+        talent: "Killing Spree",
+        spell: "Inspire",
+      },
+      {
+        name: "EXP lane War Cry",
+        context:
+          "Les mêmes objets avec le talent War Cry : les deux versions suivantes les plus jouées, pour un taux de victoire mesuré proche.",
+        items: ["Dominance Ice", "Radiant Armor", "Feather of Heaven"],
+        emblem: "Emblème de tank",
+        talent: "War Cry",
+        spell: "Inspire",
+      },
+    ],
+  },
 ];
