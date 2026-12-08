@@ -390,7 +390,8 @@ test.describe("what the site does itself, and where it comes from", () => {
     expect(proofs).toBeGreaterThanOrEqual(3);
     expect(proofs).toBeLessThanOrEqual(4);
     await expect(why.getByRole("link", { name: /^les statistiques/i })).toHaveAttribute("href", /\/fr\/statistics$/);
-    await expect(why.getByRole("link", { name: /^l'historique de /i })).toHaveAttribute("href", /\/fr\/heroes\/[a-z-]+#stats$/);
+    // The leading hero changes with the data: "de" elides before a vowel ("L'historique d'Obsidia").
+    await expect(why.getByRole("link", { name: /^l'historique d(e |')/i })).toHaveAttribute("href", /\/fr\/heroes\/[a-z-]+#stats$/);
     await expect(why).toContainText(/gratuit/i);
     await expect(why.getByRole("link", { name: /m[ée]thode et sources/i }).first()).toHaveAttribute("href", /\/fr\/methodology$/);
     // Live figures, never a placeholder.
