@@ -569,4 +569,195 @@ export const mages: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "xavier",
+    summary:
+      "Mage de Mid lane qui fait rebondir ses tirs sur sa barrière mystique, et dont la transcendance raccourcit fortement toutes ses recharges.",
+    analysis:
+      "Xavier enchaîne ses compétences pour entrer en transcendance. Chaque compétence qui touche un héros l'accélère un instant et lui donne une charge ; à trois charges, sa compétence suivante déclenche la transcendance, qui réduit nettement les recharges de ses compétences 1 et 2 et très fortement celle de son ultime, et que chaque compétence qui touche prolonge. Sa compétence 1 tire une balle mystique qui traverse les ennemis et porte plus loin à chaque ennemi ou barrière touchés. Sa compétence 2 dresse une barrière qui ralentit les ennemis qui la touchent et accélère les alliés ; touchée par ses autres compétences, elle s'étend en un champ qui blesse et immobilise les ennemis à l'intérieur. L'ultime est un long rayon qui blesse tous les ennemis traversés et le fait entrer directement en transcendance.\n\n" +
+      "Il est très joué, parmi les dix héros les plus sélectionnés, et son taux de victoire mesuré est au-dessus de la moyenne. Les deux montent avec le rang : sous la moyenne en Épique, il compte en Gloire mythique parmi les vingt meilleurs taux de victoire et y est le troisième héros le plus sélectionné. Il est surtout fort tôt, avec un taux de victoire très élevé dans les parties de moins de douze minutes. Le patch 2.2.23 l'a renforcé : la vitesse donnée par son passif est plus forte et décroît plus lentement, et les dégâts de sa compétence 2 passent tous sur le champ, qui frappe deux fois plus fort. Les mesures le placent nettement en difficulté face à Natalia, puis face à Lolita, Helcurt, Aldous et Angela ; ses meilleurs partenaires mesurés sont Zhuxin et Valentina.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Transcendence",
+        description:
+          "Chaque compétence qui touche un héros l'accélère un instant et lui donne une charge. À trois charges, sa compétence suivante déclenche la transcendance : recharges des compétences 1 et 2 nettement réduites, celle de l'ultime très fortement, pendant cinq secondes prolongées à chaque compétence qui touche.",
+      },
+      {
+        type: "Skill 1",
+        name: "Infinite Extension",
+        description:
+          "Une balle mystique qui traverse et blesse les ennemis ; sa portée augmente chaque fois qu'elle touche un ennemi ou sa barrière, jusqu'à cinq fois.",
+      },
+      {
+        type: "Skill 2",
+        name: "Mystic Field",
+        description:
+          "Une barrière de cinq secondes qui ralentit les ennemis qui la touchent et accélère les alliés. Touchée par ses autres compétences, elle s'étend en un champ qui blesse et immobilise les ennemis à l'intérieur.",
+      },
+      {
+        type: "Ultimate",
+        name: "Dawning Light",
+        description:
+          "Un long rayon qui blesse tous les ennemis sur sa trajectoire ; le lancer le fait entrer directement en transcendance et en relance la durée.",
+      },
+    ],
+    strengths: [
+      "Des recharges très courtes en transcendance",
+      "Une barrière qui ralentit, puis un champ qui immobilise",
+      "Troisième héros le plus sélectionné en Gloire mythique",
+      "Taux de victoire mesuré très élevé dans les parties courtes",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré sous la moyenne en Épique",
+      "Un champ qui demande de toucher la barrière avec ses autres compétences",
+      "Nettement en difficulté face à Natalia selon les mesures",
+    ],
+    strongAgainst: ["belerick", "atlas", "barats", "uranus", "gloo"],
+    weakAgainst: ["natalia", "lolita", "helcurt", "aldous", "angela"],
+    builds: [
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane : Enchanted Talisman apporte réduction de recharge et régénération de mana, Glowing Wand brûle les cibles et réduit leurs soins et boucliers, et Lightning Truncheon fait résonner une compétence toutes les six secondes en dégâts de zone. Il est associé à l'emblème de mage, au talent Impure Rage et au sort Flicker, avec un taux de victoire mesuré très élevé.",
+        items: ["Enchanted Talisman", "Glowing Wand", "Lightning Truncheon"],
+        emblem: "Emblème de mage",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+      {
+        name: "Mid lane pénétration",
+        context:
+          "Genius Wand réduit la résistance magique des cibles et Sky Piercer exécute un héros tombé très bas, avec l'emblème d'assassin : le deuxième build le plus joué, pour un taux de victoire mesuré nettement plus bas.",
+        items: ["Genius Wand", "Sky Piercer", "Lightning Truncheon"],
+        emblem: "Emblème d'assassin",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "aurora",
+    summary:
+      "Mage de glace qui gèle les ennemis par zones, d'autant plus longtemps qu'elle a de puissance magique, et qui survit une fois à un coup fatal.",
+    analysis:
+      "Aurora contrôle par zones. Sa compétence 1, à recharge courte, fait tomber une météorite qui blesse et ralentit, suivie de grêlons. Sa compétence 2 souffle en éventail puis crée au bout une zone gelée qui blesse et gèle les ennemis, plus longtemps à mesure que sa puissance magique augmente. L'ultime trace un chemin de givre qui ralentit très fortement, puis grandit en un glacier qui éclate, blesse tous les ennemis de la zone et les gèle, là encore plus longtemps avec sa puissance magique. Son passif la sauve une fois toutes les deux minutes et demie : un coup fatal la gèle, invulnérable, le temps de récupérer une partie de ses PV. Ses gels touchent aussi les tourelles.\n\n" +
+      "Ses chiffres mesurés sont sous la moyenne à chaque rang, sans grand écart selon la durée de partie. Elle est surtout jouée aux premiers rangs, et de moins en moins à mesure qu'on monte, pour un bannissement presque nul. Le patch 2.1.88 a réduit les recharges de ses compétences 1 et 2 en début et milieu de partie. Les mesures la placent nettement à l'aise face à Lolita, puis face à Odette, Saber, Estes et Eudora, et légèrement en difficulté face à Benedetta, Yin, Yve, Belerick et Atlas ; ses meilleurs partenaires mesurés sont Kaja et Cyclops.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Pride of Ice",
+        description:
+          "Un coup fatal la gèle un instant : invulnérable, elle récupère une partie de ses PV. L'effet revient toutes les deux minutes et demie. Ses gels touchent aussi les tourelles.",
+      },
+      {
+        type: "Skill 1",
+        name: "Hailstone Blast",
+        description:
+          "Une météorite de glace qui blesse et ralentit les ennemis sur la zone visée, suivie de cinq grêlons. Sa recharge est courte : c'est son outil de harcèlement.",
+      },
+      {
+        type: "Skill 2",
+        name: "Frosty Breeze",
+        description:
+          "Un souffle en éventail qui blesse les ennemis touchés et crée au bout une zone gelée, qui blesse et gèle les ennemis à l'intérieur ; le gel dure plus longtemps avec sa puissance magique.",
+      },
+      {
+        type: "Ultimate",
+        name: "Frigid Glacier",
+        description:
+          "Un chemin de givre qui blesse et ralentit très fortement, puis grandit en un glacier qui éclate : il blesse tous les ennemis de la zone et les gèle, plus longtemps avec sa puissance magique.",
+      },
+    ],
+    strengths: [
+      "Des gels de zone qui durent plus longtemps avec la puissance magique",
+      "Survit une fois à un coup fatal",
+      "Nettement à l'aise face à Lolita selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré sous la moyenne à chaque rang",
+      "Ni bond ni téléportation pour se dégager",
+      "Un passif qui ne revient que toutes les deux minutes et demie",
+    ],
+    strongAgainst: ["lolita", "odette", "saber", "estes", "eudora"],
+    weakAgainst: ["benedetta", "yin", "yve", "belerick", "atlas"],
+    builds: [
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane : Glowing Wand brûle les cibles et réduit leurs soins et boucliers, Lightning Truncheon fait résonner une compétence en dégâts de zone, et Wishing Lantern punit les cibles à beaucoup de PV. Il est associé à l'emblème de mage, au talent Impure Rage et au sort Flicker.",
+        items: ["Glowing Wand", "Lightning Truncheon", "Wishing Lantern"],
+        emblem: "Emblème de mage",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "lunox",
+    summary:
+      "Mage qui alterne puissance de l'Ordre et puissance du Chaos : soin et invulnérabilité d'un côté, dégâts selon les PV maximum et bond de l'autre.",
+    analysis:
+      "Lunox bascule entre deux puissances selon la dernière compétence lancée, et ses compétences 1 et 2 partagent une même recharge très courte. Sa compétence 1 fait pleuvoir la lumière des étoiles sur les ennemis proches, qui revient la soigner, deux fois plus sur un héros ; elle lui donne la puissance de l'Ordre et, par son passif, du vol de vie des sorts. Sa compétence 2 lance l'énergie du Chaos sur une cible, avec des dégâts qui comptent un pourcentage de ses PV maximum ; elle donne la puissance du Chaos et de la pénétration magique. L'ultime dépend de la puissance dominante : côté Ordre, elle devient invulnérable et blesse les ennemis proches ; côté Chaos, elle bondit et réduit fortement la recharge de sa compétence 2 pendant un court instant.\n\n" +
+      "Son taux de victoire mesuré est au-dessus de la moyenne, et elle est de plus en plus jouée à mesure que le rang monte, peu en Épique et bien davantage en Gloire mythique. Elle est meilleure dans les parties longues : dans la moyenne avant la douzième minute, nettement au-dessus après la quatorzième. Le patch 2.2.23 l'a renforcée : son passif donne désormais ses bonus dès la bascule, sa compétence 2 frappe plus fort en début de partie, et le bond de l'ultime part plus vite. Les mesures la placent à l'aise face à Gloo, Wanwan, Kaja, Karina et Esmeralda, et en difficulté face à Saber, Argus, Fredrinn, Guinevere et Ruby ; ses meilleurs partenaires mesurés sont Zhuxin et Chip.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Dreamland Twist",
+        description:
+          "La puissance de l'Ordre lui donne du vol de vie des sorts, celle du Chaos de la pénétration magique.",
+      },
+      {
+        type: "Skill 1",
+        name: "Starlight Pulse",
+        description:
+          "Fait pleuvoir la lumière des étoiles sur les ennemis proches ; elle revient la soigner, deux fois plus sur un héros. Donne la puissance de l'Ordre et partage sa recharge très courte avec la compétence 2.",
+      },
+      {
+        type: "Skill 2",
+        name: "Chaos Assault",
+        description:
+          "Lance l'énergie du Chaos sur un ennemi, pour des dégâts qui comptent un pourcentage de ses PV maximum. Donne la puissance du Chaos et partage sa recharge très courte avec la compétence 1.",
+      },
+      {
+        type: "Ultimate",
+        name: "Order & Chaos",
+        description:
+          "Côté Ordre, la rend invulnérable et blesse en continu les ennemis proches. Côté Chaos, la fait bondir dans la direction choisie et réduit fortement la recharge de sa compétence 2 pendant un court instant.",
+      },
+    ],
+    strengths: [
+      "Un ultime qui rend invulnérable ou fait bondir, selon la puissance",
+      "Des dégâts selon les PV maximum de la cible",
+      "Taux de victoire mesuré en hausse dans les parties longues",
+      "À l'aise face à Gloo, Wanwan et Kaja selon les mesures",
+    ],
+    weaknesses: [
+      "Dans la moyenne seulement avant la douzième minute selon les mesures",
+      "Deux compétences sur une même recharge : il faut choisir",
+      "En difficulté face à Saber, Argus et Fredrinn selon les mesures",
+    ],
+    strongAgainst: ["gloo", "wanwan", "kaja", "karina", "esmeralda"],
+    weakAgainst: ["saber", "argus", "fredrinn", "guinevere", "ruby"],
+    builds: [
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane : Sky Piercer exécute un héros tombé très bas, Glowing Wand brûle les cibles et réduit leurs soins et boucliers, et Divine Glaive apporte une forte pénétration magique. Il est associé à l'emblème d'assassin, au talent Impure Rage et au sort Flicker.",
+        items: ["Sky Piercer", "Glowing Wand", "Divine Glaive"],
+        emblem: "Emblème d'assassin",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+      {
+        name: "Mid lane mage",
+        context:
+          "Les mêmes objets avec l'emblème de mage : nettement moins joué, pour le meilleur taux de victoire mesuré des trois versions les plus jouées.",
+        items: ["Sky Piercer", "Glowing Wand", "Divine Glaive"],
+        emblem: "Emblème de mage",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+    ],
+  },
 ];

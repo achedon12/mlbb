@@ -508,4 +508,322 @@ export const assassins: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "hirara",
+    summary:
+      "Assassin de jungle à deux éventails : deux compétences seulement, qu'elle combine en les faisant glisser l'une sur l'autre. L'héroïne la plus bannie du jeu.",
+    analysis:
+      "Hirara n'a que deux compétences, une par éventail. Meisen-e lui permet jusqu'à deux bonds dirigés au joystick qui blessent les ennemis traversés ; Kaerazu frappe une zone en éventail, puis frappe à nouveau l'emplacement visé après un court délai, pour le double des dégâts initiaux. Faire glisser une compétence sur l'autre lance une compétence combinée, qui consomme une de ses deux charges d'énergie ; ces charges se rechargent au rythme de Meisen-e. Elle n'inflige qu'une partie de ses dégâts aux sbires.\n\n" +
+      "C'est l'héroïne la plus bannie de tout le jeu : dans les deux tiers des parties tous rangs confondus, et dans plus de quatre parties sur cinq en Gloire mythique, alors qu'elle n'est bannie qu'une fois sur dix en Épique. Son taux de victoire mesuré reste pourtant dans la moyenne, meilleur dans les parties de moins de douze minutes qu'au-delà de la seizième. Le patch 2.2.16a a allongé la recharge de Meisen-e et augmenté les dégâts de Kaerazu en milieu et fin de partie. Les mesures la placent en difficulté face à Saber, Phoveus, Bruno, Fanny et Valentina ; son meilleur partenaire mesuré, et de loin, est Angela.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Twin Fans: Ukifune",
+        description:
+          "Ses deux compétences sont ses deux éventails. En faire glisser une sur l'autre lance une compétence combinée, qui consomme une de ses deux charges d'énergie ; une charge revient au rythme de la recharge de Meisen-e. Ses dégâts contre les sbires sont fortement réduits, un peu moins à chaque niveau.",
+      },
+      {
+        type: "Skill 1",
+        name: "Meisen-e",
+        description:
+          "Jusqu'à deux bonds dirigés au joystick, le premier dans la direction où elle regarde, qui blessent les ennemis traversés : son engagement et sa fuite.",
+      },
+      {
+        type: "Skill 2",
+        name: "Kaerazu",
+        description:
+          "Frappe les ennemis dans une zone en éventail, puis, après un court délai, frappe à nouveau l'emplacement visé pour le double des dégâts initiaux. Sa recharge est courte.",
+      },
+    ],
+    strengths: [
+      "Deux bonds pour entrer et ressortir",
+      "Une seconde frappe de Kaerazu deux fois plus forte que la première",
+      "Plus efficace dans les parties courtes selon les mesures",
+      "Très forte en duo avec Angela selon les mesures",
+    ],
+    weaknesses: [
+      "Bannie dans plus de quatre parties sur cinq en Gloire mythique",
+      "Des dégâts très réduits contre les sbires",
+      "En difficulté face à Saber, Phoveus et Bruno selon les mesures",
+    ],
+    strongAgainst: ["karina", "hanzo", "x-borg", "yin", "sun"],
+    weakAgainst: ["saber", "phoveus", "bruno", "fanny", "valentina"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle : Hunter Strike apporte attaque physique et réduction de recharge, Sky Piercer exécute un héros tombé très bas et War Axe ajoute PV et dégâts bruts dans les combats qui durent. Il est associé à l'emblème d'assassin, au talent Impure Rage et au sort Retribution.",
+        items: ["Hunter Strike", "Sky Piercer", "War Axe"],
+        emblem: "Emblème d'assassin",
+        talent: "Impure Rage",
+        spell: "Retribution",
+      },
+      {
+        name: "Jungle Killing Spree",
+        context:
+          "Les mêmes objets avec le talent Killing Spree, qui soigne et accélère après une élimination : moins joué, pour un taux de victoire mesuré un peu plus élevé.",
+        items: ["Hunter Strike", "Sky Piercer", "War Axe"],
+        emblem: "Emblème d'assassin",
+        talent: "Killing Spree",
+        spell: "Retribution",
+      },
+    ],
+  },
+  {
+    slug: "suyou",
+    summary:
+      "Assassin de jungle à deux formes : chaque compétence, touchée ou maintenue, le fait passer de la vitesse de la forme mortelle à la résistance de la forme immortelle.",
+    analysis:
+      "Chaque compétence de Suyou se lance de deux façons. Touchée, elle le met en forme mortelle, plus rapide et qui attaque plus vite ; maintenue, elle le met en forme immortelle, qui renforce ses attaques de base et réduit les dégâts physiques subis, d'autant plus qu'il a d'attaque physique supplémentaire. Sa compétence 1 lance son arme et le fait apparaître à son point d'arrivée pour une seconde entaille, ou, maintenue, le fait charger jusqu'au premier héros touché pour étourdir la zone devant lui. Sa compétence 2 balaie en éventail avec des dégâts qui montent avec les PV perdus de la cible, ou, maintenue, enchaîne trois coups dont le dernier le soigne. L'ultime le fait glisser en arrière en ralentissant les ennemis, ou, maintenu, tire une flèche dont la portée grandit avec la durée de maintien.\n\n" +
+      "Il est très joué : sixième taux de sélection de tous les héros, et le plus sélectionné de tous en Gloire mythique, avec une sélection et un bannissement en hausse sur les trente derniers jours. Son taux de victoire mesuré est pourtant sous la moyenne et baisse à mesure que le rang monte. Il est surtout fort tôt : au-dessus de la moyenne dans les parties de moins de douze minutes, en dessous au-delà de la quatorzième. Le patch 2.1.88 a réduit les dégâts de sa compétence 2. Les mesures le placent en difficulté face à Harith, Harley, Joy, Gusion et Natan.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Transient Immortal",
+        description:
+          "Toucher une compétence le met en forme mortelle : vitesse de déplacement accrue et attaques de base plus rapprochées. La maintenir le met en forme immortelle : attaques de base renforcées et dégâts physiques subis réduits, davantage avec son attaque physique supplémentaire.",
+      },
+      {
+        type: "Skill 1",
+        name: "Blade Surge",
+        description:
+          "Touchée : lance son arme, apparaît à son point d'arrivée et frappe dans l'autre sens. Maintenue : charge d'autant plus loin qu'elle est maintenue, s'arrête sur le premier héros touché et étourdit les ennemis dans une zone devant lui ; la charge ne peut pas être interrompue.",
+      },
+      {
+        type: "Skill 2",
+        name: "Soul Sever",
+        description:
+          "Touchée : un balayage en éventail dont les dégâts augmentent avec les PV perdus de la cible, pour achever. Maintenue : trois entailles en éventail, dont la dernière frappe plus fort et le soigne.",
+      },
+      {
+        type: "Ultimate",
+        name: "Evil Queller",
+        description:
+          "Touché : glisse en arrière en frappant devant lui et sur son trajet, et ralentit les ennemis touchés. Maintenu : tire une flèche sur le premier héros touché, dont la portée grandit avec la durée de maintien ; le tir ne peut pas être interrompu.",
+      },
+    ],
+    strengths: [
+      "Chaque compétence a deux usages, mobilité ou résistance",
+      "Un étourdissement sur la charge maintenue de la compétence 1",
+      "Au-dessus de la moyenne dans les parties de moins de douze minutes selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré sous la moyenne, et plus bas à mesure que le rang monte",
+      "Rendement mesuré en baisse dans les parties longues",
+      "En difficulté face à Harith, Harley et Joy selon les mesures",
+    ],
+    strongAgainst: ["natalia", "sun", "x-borg", "lapu-lapu", "balmond"],
+    weakAgainst: ["harith", "harley", "joy", "gusion", "natan"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle : Hunter Strike apporte attaque physique et réduction de recharge, War Axe PV et dégâts bruts dans les combats qui durent, et Queen's Wings réduit les dégâts subis quand ses PV sont bas. Il est associé à l'emblème d'assassin, au talent Impure Rage et au sort Retribution.",
+        items: ["Hunter Strike", "War Axe", "Queen's Wings"],
+        emblem: "Emblème d'assassin",
+        talent: "Impure Rage",
+        spell: "Retribution",
+      },
+      {
+        name: "Jungle offensive",
+        context:
+          "Sky Piercer à la place de Queen's Wings, pour exécuter un héros tombé très bas : moins joué, pour un taux de victoire mesuré plus élevé.",
+        items: ["Hunter Strike", "Sky Piercer", "War Axe"],
+        emblem: "Emblème d'assassin",
+        talent: "Impure Rage",
+        spell: "Retribution",
+      },
+    ],
+  },
+  {
+    slug: "hayabusa",
+    summary:
+      "Ninja de jungle qui marque ses cibles, se téléporte sur ses ombres et finit par une série de frappes qui visent d'abord les ennemis marqués.",
+    analysis:
+      "Hayabusa construit ses dégâts sur la durée d'un combat. Chacune de ses attaques pose une Shadow Mark, jusqu'à quatre, qui augmente ses dégâts contre l'ennemi marqué. Sa compétence 1, à recharge très courte, lance trois shurikens qui reviennent et ralentissent les ennemis touchés, et lui donne en permanence un peu de vol de vie des sorts. Sa compétence 2 le fait bondir en lâchant quatre ombres qui s'accrochent au premier héros touché ; relancée, elle le téléporte sur l'une d'elles. L'ultime enchaîne six frappes sur les ennemis de la zone, en visant d'abord ceux qui portent une marque, qu'il consomme pour des dégâts supplémentaires.\n\n" +
+      "Ses chiffres mesurés sont sous la moyenne à chaque rang, sans grand écart selon la durée de partie : son taux de victoire est au plus bas entre la quatorzième et la seizième minute, et au plus haut dans les parties de plus de vingt minutes. Le patch 2.1.95a a augmenté les dégâts de sa compétence 1 et élargi ses ombres, mais réduit les dégâts de son ultime. Son meilleur partenaire mesuré est Joy. Les mesures le placent en difficulté face à Fredrinn, Saber, Cyclops, Yin et Obsidia.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Ninjutsu: Trace of Shadow",
+        description:
+          "Chacune de ses attaques pose une marque sur l'ennemi touché, jusqu'à quatre ; chaque marque augmente ses dégâts contre lui pendant quelques secondes.",
+      },
+      {
+        type: "Skill 1",
+        name: "Ninjutsu: Phantom Shuriken",
+        description:
+          "Lance trois shurikens qui reviennent vers lui, blessent et ralentissent les ennemis touchés ; un ennemi touché plusieurs fois subit beaucoup moins de dégâts. Lui donne en permanence un peu de vol de vie des sorts. Sa recharge est très courte.",
+      },
+      {
+        type: "Skill 2",
+        name: "Ninjutsu: Quad Shadow",
+        description:
+          "Bondit en libérant quatre ombres qui partent dans des directions différentes et s'accrochent au premier héros touché, qu'elles blessent et ralentissent. Relancée, le téléporte sur une ombre et réduit un peu la recharge de sa compétence 1.",
+      },
+      {
+        type: "Ultimate",
+        name: "Ougi: Shadow Kill",
+        description:
+          "Se fond dans l'ombre et enchaîne six frappes sur les ennemis de la zone, en visant d'abord ceux qui portent une marque ; chaque marque consommée ajoute des dégâts. L'ultime ne pose pas de marque.",
+      },
+    ],
+    strengths: [
+      "Une compétence 1 à recharge très courte qui ralentit",
+      "Des ombres sur lesquelles se téléporter pour entrer ou fuir",
+      "Un ultime qui vise d'abord les ennemis marqués",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré sous la moyenne à chaque rang",
+      "Des dégâts d'ultime réduits au patch 2.1.95a",
+      "En difficulté face à Fredrinn, Saber et Cyclops selon les mesures",
+    ],
+    strongAgainst: ["aamon", "yve", "x-borg", "nolan", "granger"],
+    weakAgainst: ["fredrinn", "saber", "cyclops", "yin", "obsidia"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle : Hunter Strike apporte attaque physique et réduction de recharge, War Axe PV et dégâts bruts dans les combats qui durent, et Malefic Roar de la pénétration physique contre les cibles bien protégées. Il est associé à l'emblème d'assassin, au talent War Cry et au sort Retribution.",
+        items: ["Hunter Strike", "War Axe", "Malefic Roar"],
+        emblem: "Emblème d'assassin",
+        talent: "War Cry",
+        spell: "Retribution",
+      },
+      {
+        name: "Jungle exécution",
+        context:
+          "Sky Piercer à la place de Malefic Roar, pour exécuter un héros tombé très bas : presque aussi joué, pour un taux de victoire mesuré nettement plus élevé.",
+        items: ["Hunter Strike", "Sky Piercer", "War Axe"],
+        emblem: "Emblème d'assassin",
+        talent: "War Cry",
+        spell: "Retribution",
+      },
+    ],
+  },
+  {
+    slug: "benedetta",
+    summary:
+      "Épéiste de l'EXP lane qui charge son intention d'épée en maintenant l'attaque, pare les dégâts et les contrôles, puis traverse les ennemis.",
+    analysis:
+      "Benedetta charge son intention d'épée en maintenant le bouton d'attaque, et la gagne aussi en infligeant des dégâts ; une fois la jauge pleine, relâcher le bouton la fait bondir en avant dans une entaille qui blesse tout le trajet. Sa compétence 1 la fait reculer en laissant une ombre qui frappe en éventail et ralentit fortement, pendant qu'elle repart à l'attaque, deux fois plus fort sur une cible touchée par l'ombre. Sa compétence 2 la met en garde un instant : insensible aux contrôles, elle bloque tous les dégâts, puis porte un coup d'estoc ; parer des dégâts remplit sa jauge, et parer un contrôle fait étourdir la cible par l'estoc. L'ultime la fait bondir, impossible à cibler pendant la course, puis fait exploser l'intention d'épée le long de son trajet, ce qui blesse et ralentit les ennemis.\n\n" +
+      "Elle est peu jouée et presque jamais bannie, pour un taux de victoire mesuré au-dessus de la moyenne, plus haut aux rangs Épique et Légende qu'en Gloire mythique. Elle est surtout redoutable tôt : son taux de victoire est au plus haut dans les parties de moins de douze minutes et redescend près de la moyenne au-delà de la quatorzième. Les mesures la placent à l'aise face à Alpha, X.Borg, Silvanna, Atlas et Ixia, et en difficulté face à Phoveus, Obsidia, Mathilda, Saber et Bruno ; son meilleur partenaire mesuré est Alice.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Elapsed Daytime",
+        description:
+          "Maintenir l'attaque charge son intention d'épée, qu'elle gagne aussi en infligeant des dégâts. Jauge pleine, relâcher le bouton la fait bondir dans une entaille qui blesse tous les ennemis traversés et compte comme une compétence.",
+      },
+      {
+        type: "Skill 1",
+        name: "Phantom Slash",
+        description:
+          "Recule en laissant une ombre qui frappe en éventail et ralentit fortement les ennemis, pendant qu'elle repart à l'attaque ; ses propres dégâts doublent sur une cible touchée par l'ombre.",
+      },
+      {
+        type: "Skill 2",
+        name: "An Eye for An Eye",
+        description:
+          "Une garde très courte : insensible aux contrôles, elle bloque les dégâts de toute source, puis porte un estoc. Parer des dégâts remplit son intention d'épée ; parer un contrôle fait étourdir la cible par l'estoc.",
+      },
+      {
+        type: "Ultimate",
+        name: "Alecto: Final Blow",
+        description:
+          "Bondit en avant, impossible à cibler pendant la course, puis tranche après un court délai : l'intention d'épée explose le long du trajet, blesse les ennemis pendant quelques secondes et les ralentit.",
+      },
+    ],
+    strengths: [
+      "Une garde qui bloque dégâts et contrôles",
+      "Impossible à cibler pendant la course de l'ultime",
+      "Taux de victoire mesuré au-dessus de la moyenne, surtout dans les parties courtes",
+      "Rarement bannie",
+    ],
+    weaknesses: [
+      "Rendement mesuré en baisse après la quatorzième minute",
+      "Une garde qui demande de bien anticiper",
+      "En difficulté face à Phoveus, Obsidia et Mathilda selon les mesures",
+    ],
+    strongAgainst: ["alpha", "x-borg", "silvanna", "atlas", "ixia"],
+    weakAgainst: ["phoveus", "obsidia", "mathilda", "saber", "bruno"],
+    builds: [
+      {
+        name: "EXP lane",
+        context:
+          "Ses builds ne sont mesurés qu'en Honneur mythique, et les trois plus joués partagent ces objets. Le plus joué : Blade of the Heptaseas renforce la première attaque de base portée après quelques secondes hors combat, Malefic Roar ajoute de la pénétration physique contre les cibles bien protégées, et Hunter Strike attaque physique et réduction de recharge. Il est associé à l'emblème de combattant, au talent Lethal Ignition et au sort Petrify.",
+        items: ["Blade of the Heptaseas", "Malefic Roar", "Hunter Strike"],
+        emblem: "Emblème de combattant",
+        talent: "Lethal Ignition",
+        spell: "Petrify",
+      },
+    ],
+  },
+  {
+    slug: "fanny",
+    summary:
+      "Assassin de jungle qui vole de mur en mur grâce à ses câbles, au prix d'une énergie à gérer : l'un des taux de victoire les plus bas du jeu.",
+    analysis:
+      "Fanny se déplace en lançant des câbles qui la tirent jusqu'au premier obstacle touché ; elle peut les relancer tant qu'elle a de l'énergie, chaque lancer successif coûtant un peu moins. En vol, elle inflige davantage de dégâts selon sa vitesse et marque les ennemis touchés ; ses compétences suivantes sur un héros marqué lui rendent de l'énergie. Sa compétence 1 la fait tournoyer en blessant les ennemis autour d'elle, et se lance d'elle-même quand elle percute un ennemi en vol, si son énergie le permet. L'ultime la fait bondir sur un héros ou un monstre, avec des dégâts qui augmentent pour chaque marque qu'il porte.\n\n" +
+      "Ses chiffres mesurés sont parmi les plus bas du jeu : avant-dernier taux de victoire de tous les héros, très bas à chaque rang. L'écart est le plus net dans les parties courtes, où son taux de victoire est très faible avant la douzième minute ; il remonte ensuite à chaque tranche de durée sans revenir à la moyenne. Les builds mesurés sont très dispersés, aucun ne dépasse une partie sur quarante. Les mesures la placent en difficulté face à Moskov, Bruno, Badang, Kalea et Franco, et à l'aise face à Yve, Gloo, Granger, Clint et Atlas.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Air Superiority",
+        description:
+          "En vol, elle inflige des dégâts supplémentaires selon sa vitesse et marque les ennemis touchés, jusqu'à deux marques. Ses compétences suivantes sur un héros marqué lui rendent de l'énergie, moins si elle touche plusieurs héros coup sur coup.",
+      },
+      {
+        type: "Skill 1",
+        name: "Tornado Strike",
+        description:
+          "Tournoie en blessant les ennemis autour d'elle. Sa recharge est courte, et elle se lance d'elle-même quand Fanny percute un ennemi en vol.",
+      },
+      {
+        type: "Skill 2",
+        name: "Steel Cable",
+        description:
+          "Un câble qui la tire jusqu'au premier obstacle touché. Relançable pendant deux secondes tant qu'elle a de l'énergie, chaque lancer successif coûtant un peu moins : tout son jeu repose sur l'enchaînement des câbles.",
+      },
+      {
+        type: "Ultimate",
+        name: "Cut Throat",
+        description:
+          "Bondit sur un héros ou un monstre ennemi et le frappe ; chaque marque portée par la cible augmente nettement les dégâts.",
+      },
+    ],
+    strengths: [
+      "Une mobilité qui ne dépend que de son énergie",
+      "Un ultime renforcé par chaque marque",
+      "À l'aise face à Yve, Gloo et Granger selon les mesures",
+    ],
+    weaknesses: [
+      "Avant-dernier taux de victoire mesuré de tous les héros",
+      "Très faible dans les parties courtes selon les mesures",
+      "Une énergie à gérer à chaque câble",
+      "En difficulté face à Moskov, Bruno et Badang selon les mesures",
+    ],
+    strongAgainst: ["yve", "gloo", "granger", "clint", "atlas"],
+    weakAgainst: ["moskov", "bruno", "badang", "kalea", "franco"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle, de peu : Blade of the Heptaseas renforce la première attaque de base portée après quelques secondes hors combat, Malefic Roar ajoute de la pénétration physique et Rose Gold Meteor un bouclier quand ses PV tombent bas. Il est associé à l'emblème d'assassin, au talent Lethal Ignition et au sort Retribution.",
+        items: ["Blade of the Heptaseas", "Malefic Roar", "Rose Gold Meteor"],
+        emblem: "Emblème d'assassin",
+        talent: "Lethal Ignition",
+        spell: "Retribution",
+      },
+      {
+        name: "Jungle exécution",
+        context:
+          "Sky Piercer à la place de Rose Gold Meteor, pour exécuter un héros tombé très bas : à peine moins joué, c'est la version au meilleur taux de victoire mesuré.",
+        items: ["Blade of the Heptaseas", "Sky Piercer", "Malefic Roar"],
+        emblem: "Emblème d'assassin",
+        talent: "Lethal Ignition",
+        spell: "Retribution",
+      },
+    ],
+  },
 ];

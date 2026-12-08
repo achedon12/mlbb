@@ -430,4 +430,71 @@ export const supports: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "kalea",
+    summary:
+      "Soutien combattante qui pose des zones d'eau et les absorbe pour renforcer ses attaques, projette les héros en l'air et les écrase d'un coup de queue.",
+    analysis:
+      "Kalea alterne compétences et attaques renforcées. Chaque compétence pose une zone d'eau au sol ; lancer une compétence à l'intérieur l'absorbe et renforce ses trois prochaines attaques de base : la première la fait bondir sur la cible, la deuxième enchaîne une rafale de coups qui la soigne, elle et l'allié proche le plus blessé, et la troisième frappe la zone autour de la cible d'un coup de queue et crée une nouvelle zone d'eau. Sa compétence 1, à recharge très courte, fait déferler une vague qui blesse et ralentit les ennemis proches. Sa compétence 2 la fait charger et percuter le premier héros rencontré, qu'elle projette en l'air ; si elle heurte un obstacle ou le bord d'une zone d'eau, elle s'élance en l'air et peut retomber sur la zone visée en projetant à nouveau les ennemis. L'ultime saisit un héros avec sa queue et l'écrase dans la direction choisie, insensible aux contrôles pendant l'action, en blessant la cible et ses voisins.\n\n" +
+      "Son taux de victoire mesuré est au-dessus de la moyenne, porté par la Gloire mythique : dans la moyenne aux autres rangs, elle y est nettement plus forte, et c'est là qu'elle est le plus souvent bannie, dans environ une partie sur sept. Elle est surtout forte dans les parties de moins de douze minutes. Les patchs 2.2.16 et 2.2.16a l'ont renforcée coup sur coup, pour qu'elle menace davantage seule. Ses meilleurs partenaires mesurés, avec des écarts très nets, sont Diggie, Floryn et Marcel. Les mesures la placent en difficulté face à Hanabi, Miya, Phoveus, Balmond et Tigreal.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Surge of Life",
+        description:
+          "Chaque compétence pose une zone d'eau ; lancer une compétence à l'intérieur l'absorbe et renforce ses trois prochaines attaques de base : un bond sur la cible, une rafale qui la soigne avec l'allié proche le plus blessé, puis un coup de queue en zone qui crée une nouvelle zone d'eau.",
+      },
+      {
+        type: "Skill 1",
+        name: "Wavebreaker",
+        description:
+          "Frappe le sol et fait déferler une vague qui blesse et ralentit les ennemis proches. Sa recharge est très courte : c'est ce qui pose et absorbe le plus souvent ses zones d'eau.",
+      },
+      {
+        type: "Skill 2",
+        name: "Tidal Strike",
+        description:
+          "Charge et percute le premier héros rencontré, qu'elle projette en l'air. En heurtant un obstacle ou le bord d'une zone d'eau, elle s'élance en l'air ; relancée, elle retombe sur la zone visée et projette à nouveau les ennemis.",
+      },
+      {
+        type: "Ultimate",
+        name: "Tsunami Slam",
+        description:
+          "Saisit un héros ennemi avec sa queue et l'écrase dans la direction choisie au joystick, insensible aux contrôles pendant l'action ; la chute blesse la cible et les ennemis proches.",
+      },
+    ],
+    strengths: [
+      "Une projection en l'air répétable avec la compétence 2",
+      "Un soin pour elle et l'allié le plus blessé",
+      "Taux de victoire mesuré nettement plus haut en Gloire mythique",
+      "De très bons duos mesurés avec Diggie, Floryn et Marcel",
+    ],
+    weaknesses: [
+      "Dans la moyenne seulement hors Gloire mythique selon les mesures",
+      "Rendement mesuré en baisse après la douzième minute",
+      "En difficulté face à Hanabi, Miya et Phoveus selon les mesures",
+    ],
+    strongAgainst: ["fanny", "yve", "mathilda", "valentina", "khufra"],
+    weakAgainst: ["hanabi", "miya", "phoveus", "balmond", "tigreal"],
+    builds: [
+      {
+        name: "Roam",
+        context:
+          "Le build le plus joué en roam : Fleeting Time réduit la recharge de l'ultime à chaque élimination ou assistance, Dominance Ice apporte des résistances et réduit les soins et boucliers des ennemis proches, et Oracle renforce les soins reçus, dont ceux de son passif. Il est associé à l'emblème de tank, au talent Concussive Blast et au sort Flicker.",
+        items: ["Fleeting Time", "Dominance Ice", "Oracle"],
+        emblem: "Emblème de tank",
+        talent: "Concussive Blast",
+        spell: "Flicker",
+      },
+      {
+        name: "Roam Oracle",
+        context:
+          "Les mêmes objets en commençant par Oracle : le deuxième build le plus joué, pour un taux de victoire mesuré nettement plus élevé.",
+        items: ["Oracle", "Dominance Ice", "Fleeting Time"],
+        emblem: "Emblème de tank",
+        talent: "Concussive Blast",
+        spell: "Flicker",
+      },
+    ],
+  },
 ];
