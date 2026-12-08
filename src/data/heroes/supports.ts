@@ -631,4 +631,198 @@ export const supports: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "faramis",
+    summary:
+      "Soutien et mage qui traverse les murs pour marquer puis attirer les héros ennemis. Son ultime fait passer ses alliés à l'état de spectre, suivi d'une brève résurrection.",
+    analysis:
+      "Faramis se nourrit des âmes. Quand ses compétences blessent un héros ou une invocation ennemie, elles laissent des fragments d'âme ; en les ramassant, il récupère des PV et gagne de la puissance magique, cumulable, et à sa mort il les consomme pour réduire son temps de réapparition. Sa compétence 1 le fait passer quelques secondes dans l'ombre : il gagne une forte accélération et des résistances, traverse les murs, et blesse et marque les héros ennemis qu'il touche ; en sortant de l'ombre, plus tôt s'il relance la compétence, il attire tous les héros marqués vers lui et les blesse de nouveau. Sa compétence 2, à recharge courte, blesse en éventail devant lui, puis l'énergie rebondit sur les ennemis proches. L'ultime transforme ses alentours en royaume des morts pendant six secondes : les héros alliés à l'intérieur, lui compris, passent à l'état de spectre, avec des PV et une accélération en plus ; quand cet état se brise, ils se purgent de leurs effets négatifs et entrent brièvement en état de résurrection. Quitter le royaume met fin à l'état de spectre.\n\n" +
+      "Son taux de victoire mesuré est sous la moyenne de l'Épique à l'Honneur mythique, puis au-dessus en Gloire mythique, et il est parmi les héros les moins joués à chaque rang. Il est meilleur à mesure que la partie s'allonge. En Épique, son taux de victoire baisse sur les trente derniers jours. Le patch 2.1.61 a fait varier la recharge de son ultime selon le moment de la partie et augmenté le coût en mana de ses compétences 1 et 2. Les mesures le placent nettement en difficulté face à Estes, puis face à Edith, Angela, Alice et Julian, et nettement à l'aise face à Gloo, puis face à Wanwan, Sun, Chip et Ling ; ses meilleurs partenaires mesurés sont Chip et Kaja.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Vicious Retrieval",
+        description:
+          "Ses compétences laissent des fragments d'âme sur les héros et invocations ennemis blessés ; les ramasser lui rend des PV et lui donne de la puissance magique, cumulable. À sa mort, ils réduisent son temps de réapparition.",
+      },
+      {
+        type: "Skill 1",
+        name: "Shadow Stampede",
+        description:
+          "Quelques secondes dans l'ombre : forte accélération, résistances, traversée des murs ; il blesse et marque les héros ennemis touchés. En sortant de l'ombre, ou en relançant, il attire les héros marqués vers lui et les blesse.",
+      },
+      {
+        type: "Skill 2",
+        name: "Ghost Bursters",
+        description:
+          "Blesse en éventail devant lui, puis l'énergie rebondit sur les ennemis proches. Recharge courte.",
+      },
+      {
+        type: "Ultimate",
+        name: "Nether Realm",
+        description:
+          "Un royaume des morts de six secondes : les héros alliés à l'intérieur, lui compris, passent à l'état de spectre, avec des PV et une accélération en plus. Quand cet état se brise, ils se purgent de leurs effets négatifs et entrent brièvement en état de résurrection.",
+      },
+    ],
+    strengths: [
+      "Un ultime qui protège tous les alliés restés dans sa zone",
+      "Traverse les murs et attire les héros marqués",
+      "Rendement mesuré en hausse à mesure que la partie s'allonge",
+      "Nettement à l'aise face à Gloo selon les mesures",
+    ],
+    weaknesses: [
+      "Parmi les héros les moins joués à chaque rang",
+      "Sous la moyenne de l'Épique à l'Honneur mythique",
+      "Un ultime qui ne protège que les alliés restés dans sa zone",
+      "Nettement en difficulté face à Estes selon les mesures",
+    ],
+    strongAgainst: ["gloo", "wanwan", "sun", "chip", "ling"],
+    weakAgainst: ["estes", "edith", "angela", "alice", "julian"],
+    builds: [
+      {
+        name: "Roam",
+        context:
+          "Le build le plus joué en roam : Glowing Wand brûle les cibles et réduit leurs soins et boucliers, Holy Crystal augmente fortement sa puissance magique, et Blood Wings apporte un bouclier qui se régénère hors combat. Il est associé à l'emblème d'assassin, au talent Impure Rage et au sort Flicker.",
+        items: ["Glowing Wand", "Holy Crystal", "Blood Wings"],
+        emblem: "Emblème d'assassin",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane : Glowing Wand, Lightning Truncheon qui fait résonner une compétence en dégâts de zone, et Genius Wand qui réduit la défense magique des héros touchés, avec l'emblème de mage, pour un taux de victoire mesuré élevé.",
+        items: ["Glowing Wand", "Lightning Truncheon", "Genius Wand"],
+        emblem: "Emblème de mage",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "lolita",
+    summary:
+      "Soutien de roam qui renvoie les projectiles derrière son bouclier, protège ses alliés à chaque compétence et étourdit longuement d'un coup de marteau chargé.",
+    analysis:
+      "Lolita protège en avançant. Son passif lui donne régulièrement un bouclier, plus souvent à mesure que son ultime monte de niveau, et chaque compétence qu'elle lance protège aussi les héros alliés proches, cumulable trois fois. Sa compétence 1 la fait foncer ; sa prochaine attaque de base la projette sur la cible, qu'elle blesse et étourdit un instant, avec des dégâts doublés sur les sbires. Sa compétence 2 lui fait lever son bouclier quelques secondes : il renvoie toutes les attaques de base à distance et tous les projectiles qui arrivent de face, jusqu'à se briser après assez de dégâts, et les contrôles forts l'interrompent. L'ultime se charge jusqu'à deux secondes en ralentissant fortement les ennemis en éventail devant elle, puis elle frappe le sol de son marteau : plus la charge a été longue, plus les dégâts et l'étourdissement sont forts. Elle peut relancer l'ultime pour frapper plus tôt.\n\n" +
+      "Son taux de victoire mesuré est parmi les meilleurs du jeu : parmi les dix premiers en Légende, en Mythique et en Honneur mythique, et au-dessus de la moyenne à chaque rang. Elle est pourtant parmi les héroïnes les moins jouées, et presque jamais bannie. Elle reste au-dessus de la moyenne quelle que soit la durée de partie, un peu moins forte après la dix-huitième minute. Le patch 2.1.40 a rendu le bouclier de son passif plus fréquent en milieu et fin de partie et renforcé les dégâts et le ralentissement de son ultime, mais retiré le bouclier qu'elle donnait régulièrement à ses alliés hors de ses compétences. Les mesures la placent nettement à l'aise face à Cyclops, puis face à Edith, Chang'e, Bane et Harley, et nettement en difficulté face à Zhuxin et Yve, puis face à Kadita, Esmeralda et Aurora ; ses meilleurs partenaires mesurés sont Saber et Kalea.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Noumenon Energy Core",
+        description:
+          "Régulièrement, un bouclier pour elle, plus souvent à mesure que son ultime monte de niveau ; chaque compétence lancée protège aussi les héros alliés proches. Cumulable trois fois.",
+      },
+      {
+        type: "Skill 1",
+        name: "Power Charge",
+        description:
+          "Fonce vers l'avant ; sa prochaine attaque de base la projette sur la cible, qu'elle blesse et étourdit un instant. Dégâts doublés sur les sbires.",
+      },
+      {
+        type: "Skill 2",
+        name: "Guardian's Reflection",
+        description:
+          "Lève son bouclier quelques secondes et renvoie les attaques de base à distance et les projectiles qui arrivent de face ; il se brise après assez de dégâts, et les contrôles forts l'interrompent.",
+      },
+      {
+        type: "Ultimate",
+        name: "Noumenon Blast",
+        description:
+          "Une charge jusqu'à deux secondes qui ralentit fortement les ennemis en éventail devant elle, puis un coup de marteau dont les dégâts et l'étourdissement montent avec la charge. Relançable pour frapper plus tôt.",
+      },
+    ],
+    strengths: [
+      "Parmi les dix meilleurs taux de victoire mesurés en Légende, en Mythique et en Honneur mythique",
+      "Renvoie les attaques à distance et les projectiles",
+      "Un ultime qui étourdit longuement une fois chargé",
+      "Nettement à l'aise face à Cyclops selon les mesures",
+    ],
+    weaknesses: [
+      "Un renvoi qui ne protège que d'un côté",
+      "Un ultime à charger pour étourdir longtemps",
+      "Nettement en difficulté face à Zhuxin et Yve selon les mesures",
+    ],
+    strongAgainst: ["cyclops", "edith", "chang-e", "bane", "harley"],
+    weakAgainst: ["zhuxin", "yve", "kadita", "esmeralda", "aurora"],
+    builds: [
+      {
+        name: "Roam",
+        context:
+          "Le build le plus joué en roam : Flask of the Oasis protège d'un bouclier un allié tombé bas et réduit alors ses recharges, Chastise Pauldron réduit la vitesse d'attaque de ceux qui la frappent, et Guardian Helmet apporte énormément de PV et de régénération. Il est associé à l'emblème de tank, au talent Focusing Mark et au sort Revitalize.",
+        items: ["Flask of the Oasis", "Chastise Pauldron", "Guardian Helmet"],
+        emblem: "Emblème de tank",
+        talent: "Focusing Mark",
+        spell: "Revitalize",
+      },
+      {
+        name: "Roam soutien",
+        context:
+          "Flask of the Oasis avec Dominance Ice et Radiant Armor, l'emblème de soutien et le talent Concussive Blast : moins joué, pour un taux de victoire mesuré plus élevé.",
+        items: ["Flask of the Oasis", "Dominance Ice", "Radiant Armor"],
+        emblem: "Emblème de soutien",
+        talent: "Concussive Blast",
+        spell: "Revitalize",
+      },
+    ],
+  },
+  {
+    slug: "chip",
+    summary:
+      "Soutien de roam qui ouvre des portails pour amener son équipe sur un héros ennemi, se protège en percutant les ennemis et grignote des chips pour se soigner.",
+    analysis:
+      "Chip déplace son équipe. L'ultime pose un portail principal sur un héros ennemi : il le blesse et le ralentit un instant, puis, après un délai, le blesse plus fort et l'immobilise. En même temps, des portails de liaison apparaissent près des héros alliés éloignés et derrière la base alliée ; pendant quelques secondes, les héros des deux équipes peuvent les emprunter pour rejoindre le portail principal, et les alliés qui le font gagnent une accélération et un bouclier. Rester deux secondes sur le portail principal renvoie au portail de départ. Sa compétence 1, à recharge courte, percute le sol : elle blesse selon les PV maximum de la cible et marque les ennemis touchés ; toucher un héros lui donne un bouclier, plus gros pour chaque héros de plus, et sa prochaine attaque de base, à distance, fait exploser les marques des ennemis proches pour les blesser et les étourdir. Sa compétence 2 le lance à pleine vitesse pendant quelques secondes, et sa prochaine attaque de base le fait charger sur l'ennemi, qui est légèrement repoussé. Hors combat, son passif lui fait manger des chips, et chaque paquet fini lui rend des PV selon ceux qu'il a perdus.\n\n" +
+      "Son taux de victoire mesuré est sous la moyenne à chaque rang et quelle que soit la durée de partie, et il compte parmi les héros les moins joués. En Épique, son taux de victoire baisse sur les trente derniers jours. Le patch 2.1.88 a augmenté ses PV, pour l'aligner sur les autres héros de roam. Les mesures le placent en difficulté face à Alice, Baxia, Carmilla, Marcel et Faramis, et à l'aise face à Helcurt, Selena, Mathilda, Rafaela et Franco ; ses meilleurs partenaires mesurés sont, nettement, Floryn, puis Carmilla et Odette.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Snack Time!",
+        description:
+          "Hors combat, il mange des chips ; chaque paquet fini lui rend des PV selon ceux qu'il a perdus.",
+      },
+      {
+        type: "Skill 1",
+        name: "Crash Course",
+        description:
+          "Percute le sol : blesse selon les PV maximum de la cible et marque les ennemis touchés ; un bouclier s'il touche un héros, plus gros pour chaque héros de plus. Sa prochaine attaque de base, à distance, fait exploser les marques pour blesser et étourdir.",
+      },
+      {
+        type: "Skill 2",
+        name: "Overtime",
+        description:
+          "Quelques secondes à pleine vitesse ; sa prochaine attaque de base le fait charger sur l'ennemi, qu'il blesse et repousse légèrement.",
+      },
+      {
+        type: "Ultimate",
+        name: "Shortcut",
+        description:
+          "Un portail principal sur un héros ennemi, qui le blesse, le ralentit puis l'immobilise ; des portails de liaison près des alliés éloignés et derrière la base y mènent. Les alliés qui les empruntent gagnent une accélération et un bouclier ; les ennemis peuvent aussi les emprunter.",
+      },
+    ],
+    strengths: [
+      "Un ultime qui amène toute l'équipe sur un héros ennemi",
+      "Un bouclier qui grandit avec le nombre de héros touchés",
+      "Récupère des PV hors combat",
+      "Nettement plus fort aux côtés de Floryn selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré sous la moyenne à chaque rang",
+      "Des portails que les ennemis peuvent aussi emprunter",
+      "Parmi les héros les moins joués",
+      "En difficulté face à Alice, Baxia et Carmilla selon les mesures",
+    ],
+    strongAgainst: ["helcurt", "selena", "mathilda", "rafaela", "franco"],
+    weakAgainst: ["alice", "baxia", "carmilla", "marcel", "faramis"],
+    builds: [
+      {
+        name: "Roam",
+        context:
+          "Le build le plus joué en roam, et de loin : Fleeting Time réduit la recharge de l'ultime à chaque élimination ou assistance, Chastise Pauldron réduit la vitesse d'attaque de ceux qui le frappent, et Antique Cuirass réduit les dégâts physiques de ceux qui le touchent avec une compétence. Il est associé à l'emblème de soutien, au talent Concussive Blast et au sort Flicker.",
+        items: ["Fleeting Time", "Chastise Pauldron", "Antique Cuirass"],
+        emblem: "Emblème de soutien",
+        talent: "Concussive Blast",
+        spell: "Flicker",
+      },
+    ],
+  },
 ];

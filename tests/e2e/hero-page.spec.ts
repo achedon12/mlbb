@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
+import { analyses } from "../../src/data/heroes";
 import { expect, test } from "./visitor";
 
 /**
@@ -76,8 +78,18 @@ test("the analysis tab shows the written analysis, strengths and weaknesses", as
   await expect(panel.getByRole("heading", { name: /faiblesses/i })).toBeVisible();
 });
 
+// Every hero has a written analysis today: this branch comes back with the
+// next new hero, before its analysis is written. The first one without an
+// analysis is read from the data, and the test waits for one to exist.
+const heroWithoutAnalysis = (() => {
+  const written = new Set(analyses.map((a) => a.slug));
+  const heroes: { slug: string; released?: boolean }[] = JSON.parse(readFileSync("src/data/game/heroes.json", "utf8"));
+  return heroes.find((h) => h.released !== false && !written.has(h.slug))?.slug ?? null;
+})();
+
 test("without a written analysis, the tab opens on the measured essentials", async ({ page }) => {
-  await page.goto("/fr/heroes/yve");
+  test.skip(!heroWithoutAnalysis, "every hero has a written analysis");
+  await page.goto(`/fr/heroes/${heroWithoutAnalysis}`);
   const panel = openPanel(page);
   await expect(panel.getByRole("heading", { name: /^l'essentiel$/i })).toBeVisible();
   await expect(panel).toContainText(/contré par/i);
