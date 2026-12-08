@@ -891,4 +891,443 @@ export const mages: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "luo-yi",
+    summary:
+      "Mage de Mid lane qui pose des signes du Yin et du Yang et les fait réagir entre eux pour étourdir et rapprocher les ennemis, et qui téléporte son équipe d'un bout à l'autre de la carte.",
+    analysis:
+      "Luo Yi joue sur deux signes opposés. Ses compétences posent des signes du Yin ou du Yang, qui durent quelques secondes ; quand deux signes opposés sont assez proches, ils déclenchent une réaction Yin-Yang qui blesse les ennemis marqués, les étourdit un instant et les attire l'un vers l'autre. Chaque nouveau signe posé sur un ennemi déjà marqué lui donne un bouclier, cumulable trois fois, et une accélération qui s'estompe. Sa compétence 1 projette l'énergie en éventail sur le premier ennemi touché et ceux qui sont derrière lui, et marque les héros touchés ; elle stocke jusqu'à quatre charges, en regagne une à chaque réaction, et change d'état à chaque lancer. Sa compétence 2 fait apparaître le feu du Yang ou l'eau du Yin sur la zone visée : elle blesse et ralentit fortement un instant, puis reste quelques secondes à blesser les ennemis proches et peut elle aussi réagir avec un signe opposé. L'ultime réduit ses recharges en passif ; activé, il crée autour d'elle un cercle de téléportation et marque une destination lointaine, où les héros alliés restés dans le cercle sont envoyés après trois secondes.\n\n" +
+      "Son taux de victoire mesuré est sous la moyenne à chaque rang, sans grand écart selon la durée de partie, un peu meilleur dans les parties longues. Elle compte parmi les héros les moins joués et n'est presque jamais bannie. En Mythique, son taux de victoire est en légère hausse sur les trente derniers jours. Le patch 2.1.61 a revu la répartition de ses dégâts, en renforçant sa compétence 1 pour nettoyer les vagues, et réduit le coût en mana de ses compétences. Les mesures la placent en difficulté face à Lolita, Benedetta, Joy, Novaria et Beatrix, et à l'aise face à Estes, Uranus, Baxia, Fredrinn et Faramis ; ses meilleurs partenaires mesurés sont Zhuxin et Cyclops.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Duality",
+        description:
+          "Ses compétences posent des signes du Yin ou du Yang ; deux signes opposés proches déclenchent une réaction qui blesse les ennemis marqués, les étourdit un instant et les attire l'un vers l'autre. Chaque nouveau signe sur un ennemi marqué lui donne un bouclier, cumulable trois fois, et une accélération.",
+      },
+      {
+        type: "Skill 1",
+        name: "Dispersion",
+        description:
+          "Une vague d'énergie en éventail qui blesse le premier ennemi touché et ceux derrière lui, et marque les héros touchés. Jusqu'à quatre charges, une de plus à chaque réaction Yin-Yang ; change d'état à chaque lancer.",
+      },
+      {
+        type: "Skill 2",
+        name: "Rotation",
+        description:
+          "Le feu du Yang ou l'eau du Yin sur la zone visée : blesse et ralentit fortement un instant, puis reste quelques secondes à blesser les ennemis proches. Peut réagir avec un signe opposé ; change d'état à chaque lancer.",
+      },
+      {
+        type: "Ultimate",
+        name: "Diversion",
+        description:
+          "Passif : réduit ses recharges. Activé : un cercle de téléportation autour d'elle et une destination lointaine ; après trois secondes, les héros alliés restés dans le cercle y sont envoyés.",
+      },
+    ],
+    strengths: [
+      "Une téléportation d'équipe sur une longue distance",
+      "Des réactions qui étourdissent et rapprochent les ennemis",
+      "Une compétence 1 à charges pour harceler",
+      "À l'aise face à Estes, Uranus et Baxia selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré sous la moyenne à chaque rang",
+      "Des réactions qui demandent d'alterner les deux signes",
+      "Un étourdissement très bref",
+      "En difficulté face à Lolita, Benedetta et Joy selon les mesures",
+    ],
+    strongAgainst: ["estes", "uranus", "baxia", "fredrinn", "faramis"],
+    weakAgainst: ["lolita", "benedetta", "joy", "novaria", "beatrix"],
+    builds: [
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane, et de loin : Sky Piercer exécute un héros tombé très bas, Enchanted Talisman apporte réduction de recharge et régénération de mana, et Glowing Wand brûle les cibles et réduit leurs soins et boucliers. Il est associé à l'emblème de mage, au talent Lethal Ignition et au sort Flicker.",
+        items: ["Sky Piercer", "Enchanted Talisman", "Glowing Wand"],
+        emblem: "Emblème de mage",
+        talent: "Lethal Ignition",
+        spell: "Flicker",
+      },
+      {
+        name: "Mid lane pénétration",
+        context:
+          "Genius Wand à la place de Glowing Wand, pour réduire la défense magique des héros touchés : moins joué, pour un taux de victoire mesuré un peu plus élevé.",
+        items: ["Sky Piercer", "Enchanted Talisman", "Genius Wand"],
+        emblem: "Emblème de mage",
+        talent: "Lethal Ignition",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "gord",
+    summary:
+      "Mage de Mid lane sans mobilité, qui étourdit d'un orbe, pose un champ d'énergie et balaie la zone d'un long rayon orientable.",
+    analysis:
+      "Gord frappe à distance et ne bouge pas beaucoup : aucune de ses compétences ne le déplace. Son passif récompense la constance : après quatre coups de compétence rapprochés sur une même cible, sa compétence suivante ajoute des dégâts bruts et la ralentit, deux fois cumulables. Sa compétence 1 lance un orbe qui rebondit et explose sur le premier ennemi touché : il blesse les ennemis de la zone, les étourdit et révèle leur position un instant. Sa compétence 2 crée un champ d'énergie sur la zone visée, qui blesse en continu les ennemis restés dedans. L'ultime déploie un rayon d'énergie qui blesse plusieurs fois par seconde les ennemis touchés, et dont la direction se corrige au joystick pendant qu'il tire.\n\n" +
+      "Son taux de victoire mesuré est au-dessus de la moyenne à chaque rang, parmi les trente meilleurs du jeu, pour un bannissement faible. Il est meilleur dans les parties courtes : au plus haut avant la douzième minute, son taux de victoire baisse ensuite à mesure que la partie s'allonge, sans passer sous la moyenne. Le patch 2.1.95 a réduit ses dégâts en début et milieu de partie, sur son passif et son ultime. Les mesures le placent en difficulté face à Natalia, Ling, Helcurt, Benedetta et Fanny, et à l'aise face à Barats, Fredrinn, Phoveus, Lolita et Alice ; ses meilleurs partenaires mesurés sont Cyclops et Hilda.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Mystic Favor",
+        description:
+          "Après quatre coups de compétence rapprochés sur une même cible, sa compétence suivante lui inflige des dégâts bruts supplémentaires et la ralentit, deux fois cumulables.",
+      },
+      {
+        type: "Skill 1",
+        name: "Mystic Projectile",
+        description:
+          "Un orbe qui rebondit et explose sur le premier ennemi touché : blesse les ennemis de la zone, les étourdit et révèle leur position un instant.",
+      },
+      {
+        type: "Skill 2",
+        name: "Mystic Injunction",
+        description: "Un champ d'énergie sur la zone visée, qui blesse en continu les ennemis restés à l'intérieur.",
+      },
+      {
+        type: "Ultimate",
+        name: "Mystic Gush",
+        description:
+          "Un rayon d'énergie qui blesse plusieurs fois par seconde les ennemis touchés ; sa direction se corrige au joystick.",
+      },
+    ],
+    strengths: [
+      "Au-dessus de la moyenne à chaque rang selon les mesures",
+      "Un étourdissement qui révèle la position des ennemis",
+      "Un rayon orientable qui blesse en continu",
+      "À l'aise face à Barats, Fredrinn et Phoveus selon les mesures",
+    ],
+    weaknesses: [
+      "Aucune compétence pour se déplacer",
+      "Rendement mesuré en baisse à mesure que la partie s'allonge",
+      "En difficulté face à Natalia, Ling et Helcurt selon les mesures",
+    ],
+    strongAgainst: ["barats", "fredrinn", "phoveus", "lolita", "alice"],
+    weakAgainst: ["natalia", "ling", "helcurt", "benedetta", "fanny"],
+    builds: [
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane : Glowing Wand brûle les cibles et réduit leurs soins et boucliers, Sky Piercer exécute un héros tombé très bas, et Wishing Lantern punit les cibles à beaucoup de PV. Il est associé à l'emblème de mage, au talent Impure Rage et au sort Flicker.",
+        items: ["Glowing Wand", "Sky Piercer", "Wishing Lantern"],
+        emblem: "Emblème de mage",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+      {
+        name: "Mid lane ralentissement",
+        context:
+          "Ice Queen Wand à la place de Wishing Lantern, qui ralentit les héros touchés par ses compétences, avec l'emblème commun : presque aussi joué, pour un taux de victoire mesuré plus élevé.",
+        items: ["Glowing Wand", "Sky Piercer", "Ice Queen Wand"],
+        emblem: "All",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "valentina",
+    summary:
+      "Mage de Mid lane qui vole l'ultime d'un héros ennemi pour le lancer à sa place, et qui gagne de l'expérience et des PV en blessant les héros.",
+    analysis:
+      "Valentina vit de l'ultime des autres. Le sien ralentit un instant un héros ennemi et lui permet de lancer l'ultime de ce héros : elle prend alors sa forme et son type d'attaque de base pendant quelques secondes, ses propres compétences restant les mêmes, et l'ultime volé a son niveau à elle et une recharge plus longue que celle de l'original. Son passif lui donne de l'expérience en plus chaque fois qu'elle blesse un héros ennemi, et convertit une partie des dégâts en PV si ce héros n'a pas un niveau plus élevé que le sien. Sa compétence 1 blesse, ralentit et marque les héros touchés ; un héros marqué touché de nouveau est terrifié un instant. Sa compétence 2 la fait bondir en tirant trois projectiles d'ombre sur les ennemis proches, et se relance une fois ; chaque projectile qui touche réduit la recharge de sa compétence 1.\n\n" +
+      "Ses chiffres mesurés sont parmi les plus faibles du jeu : dernière en Épique et en Légende, avant-dernière en Mythique, elle reste sous la moyenne à chaque rang et quelle que soit la durée de partie. Elle est très peu jouée et presque jamais bannie. Le patch 2.1.61 a renforcé sa compétence 1, pour sa phase de lane et le nettoyage des vagues, et réduit les dégâts des projectiles de sa compétence 2. Les mesures la placent en difficulté face à Phoveus, Saber, Johnson, Alice et Silvanna, et à l'aise face à Carmilla, Atlas, Lolita, X.Borg et Lukas ; ses meilleurs partenaires mesurés sont, et de loin, Zhuxin et Yve.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Primal Force",
+        description:
+          "De l'expérience en plus à chaque fois qu'elle blesse un héros ennemi ; si ce héros n'a pas un niveau plus élevé que le sien, une partie des dégâts devient des PV pour elle.",
+      },
+      {
+        type: "Skill 1",
+        name: "Shadow Strike",
+        description:
+          "Blesse, ralentit et marque les héros touchés ; un héros marqué touché de nouveau est terrifié un instant.",
+      },
+      {
+        type: "Skill 2",
+        name: "Arcane Shade",
+        description:
+          "Un bond qui tire trois projectiles d'ombre sur les ennemis proches, relançable une fois ; chaque projectile qui touche réduit la recharge de sa compétence 1.",
+      },
+      {
+        type: "Ultimate",
+        name: "I Am You",
+        description:
+          "Ralentit un instant un héros ennemi et lui vole son ultime : en le lançant, elle prend sa forme et son type d'attaque de base pendant quelques secondes. L'ultime volé a son niveau à elle et une recharge plus longue que l'original.",
+      },
+    ],
+    strengths: [
+      "Lance l'ultime d'un héros ennemi",
+      "Gagne de l'expérience et des PV en blessant les héros",
+      "Nettement plus forte aux côtés de Zhuxin et Yve selon les mesures",
+      "À l'aise face à Carmilla, Atlas et Lolita selon les mesures",
+    ],
+    weaknesses: [
+      "Parmi les plus faibles taux de victoire mesurés à chaque rang",
+      "Un ultime qui vaut ce que vaut celui du héros ciblé",
+      "En difficulté face à Phoveus, Saber et Johnson selon les mesures",
+    ],
+    strongAgainst: ["carmilla", "atlas", "lolita", "x-borg", "lukas"],
+    weakAgainst: ["phoveus", "saber", "johnson", "alice", "silvanna"],
+    builds: [
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane : Glowing Wand brûle les cibles et réduit leurs soins et boucliers, Lightning Truncheon fait résonner une compétence en dégâts de zone, et Divine Glaive perce d'autant plus la défense magique qu'elle est élevée. Il est associé à l'emblème de mage, au talent Impure Rage et au sort Flicker.",
+        items: ["Glowing Wand", "Lightning Truncheon", "Divine Glaive"],
+        emblem: "Emblème de mage",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "chang-e",
+    summary:
+      "Mage de Mid lane qui harcèle de loin, ralentit un peu plus à chaque coup et se protège sous le bouclier de son croissant de lune.",
+    analysis:
+      "Chang'e use ses cibles à distance. Chacun de ses coups pose une marque qui ralentit un peu plus l'ennemi, jusqu'à un plafond. Sa compétence 1 envoie une sphère d'énergie qui blesse et ralentit les ennemis sur sa trajectoire. Sa compétence 2 invoque le Croissant de lune : un bouclier qui reste tant qu'il n'est pas brisé, une légère accélération, et une accélération plus forte à chaque compétence lancée ; ses attaques de base infligent des dégâts magiques en plus, et chaque coup de dégâts magiques réduit la recharge de la compétence. Tant qu'il est là, le croissant double ses autres compétences : quatre sphères de plus, moins fortes, avec la compétence 1, et des météores en plus pendant l'ultime. L'ultime l'accélère quatre secondes, pendant lesquelles elle tire une pluie de météores dans la direction visée, chacun blessant le premier ennemi touché, avec des dégâts doublés sur les sbires et les creeps.\n\n" +
+      "Son taux de victoire mesuré est au-dessus de la moyenne en Épique, dans la moyenne en Légende, puis baisse à mesure qu'on monte, nettement sous la moyenne en Gloire mythique. Elle est assez jouée de l'Épique à la Mythique et peu bannie. Elle est faible dans les parties courtes et meilleure à mesure qu'elles s'allongent, au-dessus de la moyenne après la dix-huitième minute. Le patch 2.1.61 a réduit le coût en mana de ses compétences et revu ses statistiques de base. Les mesures la placent nettement en difficulté face à Lolita, puis face à Zhuxin, Gloo, Esmeralda et Claude, et à l'aise face à Diggie, Gatotkaca, Balmond, X.Borg et Martis ; ses meilleurs partenaires mesurés sont Harley et Jawhead.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Trouble Maker",
+        description: "Chacun de ses coups pose une marque qui ralentit un peu plus l'ennemi, jusqu'à un plafond.",
+      },
+      {
+        type: "Skill 1",
+        name: "Starmoon Shockwave",
+        description:
+          "Une sphère d'énergie qui blesse et ralentit les ennemis sur sa trajectoire ; avec le Croissant de lune, quatre sphères de plus, moins fortes.",
+      },
+      {
+        type: "Skill 2",
+        name: "Crescent Moon",
+        description:
+          "Un bouclier qui reste tant qu'il n'est pas brisé, une accélération à chaque compétence lancée et des attaques de base qui infligent des dégâts magiques en plus. Chaque coup de dégâts magiques réduit sa recharge.",
+      },
+      {
+        type: "Ultimate",
+        name: "Meteor Shower",
+        description:
+          "Quatre secondes d'accélération et une pluie de météores dans la direction visée, chacun blessant le premier ennemi touché ; dégâts doublés sur les sbires et les creeps. Le Croissant de lune en tire aussi.",
+      },
+    ],
+    strengths: [
+      "Un bouclier qui reste tant qu'il n'est pas brisé",
+      "Des coups qui ralentissent un peu plus à chaque fois",
+      "Rendement mesuré en hausse à mesure que la partie s'allonge",
+      "Au-dessus de la moyenne en Épique selon les mesures",
+    ],
+    weaknesses: [
+      "Faible dans les parties de moins de seize minutes",
+      "Nettement sous la moyenne en Gloire mythique",
+      "Nettement en difficulté face à Lolita selon les mesures",
+    ],
+    strongAgainst: ["diggie", "gatotkaca", "balmond", "x-borg", "martis"],
+    weakAgainst: ["lolita", "zhuxin", "gloo", "esmeralda", "claude"],
+    builds: [
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane : Lightning Truncheon fait résonner une compétence en dégâts de zone, Glowing Wand brûle les cibles et réduit leurs soins et boucliers, et Divine Glaive perce d'autant plus la défense magique qu'elle est élevée. Il est associé à l'emblème de mage, au talent Impure Rage et au sort Flicker.",
+        items: ["Lightning Truncheon", "Glowing Wand", "Divine Glaive"],
+        emblem: "Emblème de mage",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+      {
+        name: "Mid lane exécution",
+        context:
+          "Sky Piercer à la place de Lightning Truncheon, pour exécuter un héros tombé très bas : le deuxième build le plus joué, pour un taux de victoire mesuré un peu plus bas.",
+        items: ["Sky Piercer", "Glowing Wand", "Divine Glaive"],
+        emblem: "Emblème de mage",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "lylia",
+    summary:
+      "Mage de Mid lane qui sème de l'énergie d'ombre et la fait exploser avec Gloom, et que son ultime ramène quatre secondes en arrière.",
+    analysis:
+      "Lylia prépare le terrain puis fait tout exploser. Sa compétence 2, à charges, condense de l'énergie d'ombre sur la zone visée : elle blesse et ralentit fortement un instant. Sa compétence 1 envoie Gloom avec une onde de choc qui blesse et ralentit les ennemis en ligne ; si Gloom touche de l'énergie d'ombre, il la dévore et la fait exploser sur les ennemis proches. Chaque énergie dévorée améliore Gloom, jusqu'à cinq fois : les explosions font plus de dégâts et le passif accélère davantage Lylia. Quand Gloom touche un héros ennemi, la recharge des charges d'énergie avance. L'ultime la ramène là où elle se trouvait quatre secondes plus tôt, avec les PV et le mana qu'elle avait alors, plus une part de ses PV maximum, et l'accélère un instant.\n\n" +
+      "Son taux de victoire mesuré est un peu au-dessus de la moyenne de l'Épique à la Mythique, puis passe dessous en Honneur et en Gloire mythique. Elle est de plus en plus jouée sur les trente derniers jours, pour un bannissement faible mais en légère hausse. Elle est meilleure dans les parties courtes : au-dessus de la moyenne avant la douzième minute, en dessous ensuite. Le patch 2.1.61 a réduit le coût en mana de ses compétences 1 et 2. Les mesures la placent en difficulté face à Joy, Mathilda, Kaja, Rafaela et Bruno, et à l'aise face à Johnson, Baxia, Alpha, Hanabi et Grock ; ses meilleurs partenaires mesurés sont Zhuxin et Valentina.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Angry Gloom",
+        description:
+          "Gloom l'accélère ; chaque énergie d'ombre qu'il dévore l'améliore, jusqu'à cinq fois, ce qui augmente l'accélération et les dégâts des explosions.",
+      },
+      {
+        type: "Skill 1",
+        name: "Magic Shockwave",
+        description:
+          "Gloom part avec une onde de choc qui blesse et ralentit les ennemis en ligne ; s'il touche de l'énergie d'ombre, il la dévore et la fait exploser.",
+      },
+      {
+        type: "Skill 2",
+        name: "Shadow Energy",
+        description:
+          "De l'énergie d'ombre sur la zone visée, qui blesse et ralentit fortement un instant ; dévorée par Gloom, elle explose sur les ennemis proches. Fonctionne par charges, qui reviennent plus vite quand Gloom touche un héros.",
+      },
+      {
+        type: "Ultimate",
+        name: "Black Shoes",
+        description:
+          "La ramène là où elle était quatre secondes plus tôt, avec les PV et le mana qu'elle avait alors, plus une part de ses PV maximum, et l'accélère un instant.",
+      },
+    ],
+    strengths: [
+      "Un ultime qui la ramène en arrière avec ses PV d'alors",
+      "Des explosions de plus en plus fortes à mesure que Gloom s'améliore",
+      "Au-dessus de la moyenne avant la douzième minute selon les mesures",
+      "À l'aise face à Johnson, Baxia et Alpha selon les mesures",
+    ],
+    weaknesses: [
+      "Sous la moyenne en Honneur et en Gloire mythique",
+      "Rendement mesuré sous la moyenne après la douzième minute",
+      "En difficulté face à Joy, Mathilda et Kaja selon les mesures",
+    ],
+    strongAgainst: ["johnson", "baxia", "alpha", "hanabi", "grock"],
+    weakAgainst: ["joy", "mathilda", "kaja", "rafaela", "bruno"],
+    builds: [
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane, avec le même trio aux deuxième et troisième places, seul le sort changeant : Enchanted Talisman apporte réduction de recharge et régénération de mana, Glowing Wand brûle les cibles et réduit leurs soins et boucliers, et Wishing Lantern punit les cibles à beaucoup de PV. Il est associé à l'emblème de mage, au talent Lethal Ignition et au sort Purify.",
+        items: ["Enchanted Talisman", "Glowing Wand", "Wishing Lantern"],
+        emblem: "Emblème de mage",
+        talent: "Lethal Ignition",
+        spell: "Purify",
+      },
+    ],
+  },
+  {
+    slug: "harith",
+    summary:
+      "Mage de Gold lane qui enchaîne les bonds sous bouclier, dont la faille réduit les recharges, et qui vole d'autant plus de vie qu'il y a d'ennemis autour.",
+    analysis:
+      "Harith vit de ses bonds. Sa compétence 2 le fait bondir, lui donne un bouclier cumulable trois fois et renforce sa prochaine attaque de base, qui inflige des dégâts magiques et ralentit ; toucher un ennemi réduit nettement la recharge de la compétence. Sa compétence 1 crée un double de lui à distance : les deux envoient chacun une onde vers l'autre, qui blesse les ennemis sur son passage, et les ondes explosent en se rencontrant ; elle inflige plus de dégâts aux creeps. L'ultime ouvre une faille qui réduit d'emblée la recharge de sa compétence 2 et ralentit en continu les héros ennemis à l'intérieur ; chaque bond dans la faille réduit encore les recharges de ses compétences 1 et 2, et il y gagne de la résilience. Son passif lui donne du vol de vie hybride pour chaque héros ennemi proche, jusqu'à cinq.\n\n" +
+      "Son taux de victoire mesuré est sous la moyenne à chaque rang, au plus bas en Mythique. Il est parmi les héros les moins joués et les moins bannis. Il est à son meilleur avant la douzième minute, sans atteindre la moyenne, puis baisse. Le patch 2.1.67 a revu sa courbe de puissance en gardant ses débuts de partie forts, pour lui ouvrir aussi la jungle : plus de dégâts sur les creeps et une attaque renforcée plus forte. Les mesures le placent nettement en difficulté face à Phoveus, puis face à Edith, Alucard, Minsitthar et Karrie, et à l'aise face à Lolita, Yve, Johnson, Suyou et Kagura ; ses meilleurs partenaires mesurés sont des tireurs, Beatrix et Clint en tête.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Key Insight",
+        description: "Du vol de vie hybride pour chaque héros ennemi proche, jusqu'à cinq.",
+      },
+      {
+        type: "Skill 1",
+        name: "Synchro Fission",
+        description:
+          "Un double de lui à distance : chacun envoie une onde vers l'autre, qui blesse les ennemis sur son passage, et les deux explosent en se rencontrant. Plus de dégâts sur les creeps.",
+      },
+      {
+        type: "Skill 2",
+        name: "Chrono Dash",
+        description:
+          "Un bond, un bouclier cumulable trois fois et une attaque de base renforcée qui inflige des dégâts magiques et ralentit. Toucher un ennemi réduit nettement la recharge ; attaque renforcée moins forte sur les tourelles.",
+      },
+      {
+        type: "Ultimate",
+        name: "Zaman Force",
+        description:
+          "Une faille qui réduit d'emblée la recharge de sa compétence 2 et ralentit en continu les héros ennemis à l'intérieur ; chaque bond dedans réduit encore les recharges de ses compétences 1 et 2. Il y gagne de la résilience.",
+      },
+    ],
+    strengths: [
+      "Des bonds répétés grâce aux réductions de recharge",
+      "Un bouclier cumulable à chaque bond",
+      "Un vol de vie qui grandit avec le nombre d'ennemis proches",
+      "À l'aise face à Lolita, Yve et Johnson selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré sous la moyenne à chaque rang",
+      "Rendement mesuré en baisse après la douzième minute",
+      "Nettement en difficulté face à Phoveus selon les mesures",
+    ],
+    strongAgainst: ["lolita", "yve", "johnson", "suyou", "kagura"],
+    weakAgainst: ["phoveus", "edith", "alucard", "minsitthar", "karrie"],
+    builds: [
+      {
+        name: "Gold lane",
+        context:
+          "Le build le plus joué en Gold lane, et de très loin : Starlium Scythe ajoute des dégâts bruts et un ralentissement à l'attaque de base qui suit une compétence, Feather of Heaven des dégâts magiques à chaque attaque de base, et Holy Crystal augmente fortement sa puissance magique. Il est associé à l'emblème de mage, au talent Impure Rage et au sort Purify.",
+        items: ["Starlium Scythe", "Feather of Heaven", "Holy Crystal"],
+        emblem: "Emblème de mage",
+        talent: "Impure Rage",
+        spell: "Purify",
+      },
+    ],
+  },
+  {
+    slug: "yve",
+    summary:
+      "Mage de Mid lane qui contrôle un large champ d'étoiles pendant de longues secondes, et que ses compétences protègent sous des boucliers.",
+    analysis:
+      "Yve contrôle de loin une grande zone. Son passif lui donne un bouclier chaque fois que ses compétences blessent un héros ennemi, jusqu'à trois. Sa compétence 1, à recharge courte, fait exploser de l'énergie sur la zone visée et l'accélère si elle touche, moitié moins sur un ennemi qui n'est pas un héros. Sa compétence 2 fait apparaître un cristal qui blesse les ennemis proches ; relancée, elle lui fait tirer un rayon dans la direction voulue pendant quelques secondes, qui blesse et ralentit, un peu plus à chaque coup sur une même cible. L'ultime crée un champ d'étoiles qui dure quinze secondes : en touchant l'écran, elle frappe une zone, en glissant, elle trace une ligne qui blesse en continu et ralentit, jusqu'à vingt fois. Les ennemis qui entrent dans le champ ou en sortent sont immobilisés un instant, une fois chacun. Pendant ce temps, elle ne peut pas être déplacée, et le champ reste même si elle est contrôlée, sauf en cas de suppression.\n\n" +
+      "Son taux de victoire mesuré est au-dessus de la moyenne à chaque rang, parmi les quinze meilleurs en Épique, où il monte nettement sur les trente derniers jours. Elle est pourtant l'une des héroïnes les moins jouées et la moins bannie du jeu. Elle est très forte dans les parties courtes, puis baisse et passe sous la moyenne après la quatorzième minute. Le patch 2.1.61 a réduit ses ralentissements, renforcé le bouclier de son passif et retouché la caméra de son ultime. Les mesures la placent nettement à l'aise face à Lolita, puis face à Barats, X.Borg, Hylos et Akai, et en difficulté face à Fanny, Freya, Harith, Ixia et Hayabusa ; ses meilleurs partenaires mesurés sont, et de loin, Zhuxin et Valentina.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Galactic Power",
+        description: "Un bouclier chaque fois que ses compétences blessent un héros ennemi, jusqu'à trois.",
+      },
+      {
+        type: "Skill 1",
+        name: "Void Blast",
+        description:
+          "Une explosion d'énergie sur la zone visée ; toucher un ennemi l'accélère, moitié moins si ce n'est pas un héros. Recharge courte.",
+      },
+      {
+        type: "Skill 2",
+        name: "Void Crystal",
+        description:
+          "Un cristal qui blesse les ennemis proches. Relancée : il tire un rayon dans la direction voulue pendant quelques secondes, qui blesse et ralentit, un peu plus à chaque coup sur une même cible.",
+      },
+      {
+        type: "Ultimate",
+        name: "Real World Manipulation",
+        description:
+          "Un champ d'étoiles de quinze secondes : elle y frappe une zone en touchant l'écran, ou trace une ligne qui blesse et ralentit en glissant, jusqu'à vingt fois. Les ennemis qui y entrent ou en sortent sont immobilisés un instant ; elle ne peut pas être déplacée pendant ce temps.",
+      },
+    ],
+    strengths: [
+      "Au-dessus de la moyenne à chaque rang selon les mesures",
+      "Un ultime de zone qui dure et immobilise à l'entrée comme à la sortie",
+      "Des boucliers à chaque compétence qui touche un héros",
+      "Nettement à l'aise face à Lolita selon les mesures",
+    ],
+    weaknesses: [
+      "Rendement mesuré sous la moyenne après la quatorzième minute",
+      "Des ralentissements réduits au patch 2.1.61",
+      "En difficulté face à Fanny, Freya et Harith selon les mesures",
+    ],
+    strongAgainst: ["lolita", "barats", "x-borg", "hylos", "akai"],
+    weakAgainst: ["fanny", "freya", "harith", "ixia", "hayabusa"],
+    builds: [
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane : Glowing Wand brûle les cibles et réduit leurs soins et boucliers, Genius Wand réduit la défense magique des héros touchés, et Brute Force Breastplate apporte PV et défense, et réduit la durée des contrôles subis une fois ses charges pleines. Il est associé à l'emblème commun, au talent Impure Rage et au sort Flicker.",
+        items: ["Glowing Wand", "Genius Wand", "Brute Force Breastplate"],
+        emblem: "All",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+      {
+        name: "Mid lane dégâts",
+        context:
+          "Wishing Lantern à la place de Brute Force Breastplate, pour punir les cibles à beaucoup de PV : moins joué, pour un taux de victoire mesuré un peu plus élevé.",
+        items: ["Glowing Wand", "Genius Wand", "Wishing Lantern"],
+        emblem: "All",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+    ],
+  },
 ];

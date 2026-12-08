@@ -801,4 +801,264 @@ export const tanks: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "uranus",
+    summary:
+      "Tank d'EXP lane aux dégâts magiques qui se régénère d'autant plus qu'il encaisse, et dont l'ultime le libère des ralentissements.",
+    analysis:
+      "Uranus se nourrit des coups qu'il reçoit : chaque attaque subie lui donne une charge de Radiance, jusqu'à vingt, et il récupère des PV à intervalles réguliers, d'autant plus qu'il a de charges. Sa compétence 1, à recharge courte, fait tourner deux lames d'énergie autour de lui qui blessent et ralentissent les ennemis, avec des dégâts qui montent avec ses charges. Sa compétence 2 le fait foncer vers la zone visée : il blesse les ennemis sur le chemin et à l'arrivée, les ralentit, et se couvre d'un bouclier qui explose à la fin ou quand il est brisé, blessant les ennemis proches. L'ultime le débarrasse des ralentissements, lui rend des PV, lui donne une forte accélération qui s'estompe et cinq charges de Radiance d'un coup, et augmente pendant huit secondes les boucliers et la régénération qu'il reçoit.\n\n" +
+      "Son taux de victoire mesuré est au-dessus de la moyenne en Épique et en Légende, dans la moyenne en Mythique, puis en dessous en Honneur et en Gloire mythique. Il est peu joué et peu banni. Il est très fort dans les parties courtes, puis baisse à mesure qu'elles s'allongent, sous la moyenne après la seizième minute. Le patch 2.2.23 a rendu magiques les dégâts de zone de ses attaques de base. Les mesures le placent en difficulté face à Dyrroth, Aldous, Karrie, Estes et Angela, et à l'aise face à Gatotkaca, Yin, Argus, Zhask et Yi Sun-shin ; ses meilleurs partenaires mesurés sont Angela et Bane.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Radiance",
+        description:
+          "Chaque attaque subie lui donne une charge, jusqu'à vingt ; il récupère des PV à intervalles réguliers, d'autant plus qu'il a de charges.",
+      },
+      {
+        type: "Skill 1",
+        name: "Ionic Edge",
+        description:
+          "Deux lames d'énergie qui tournent autour de lui, blessent et ralentissent les ennemis ; les dégâts montent avec ses charges de Radiance. Recharge courte.",
+      },
+      {
+        type: "Skill 2",
+        name: "Transcendent Ward",
+        description:
+          "Fonce vers la zone visée en blessant et ralentissant les ennemis, et se couvre d'un bouclier qui explose à la fin ou quand il est brisé, blessant les ennemis proches.",
+      },
+      {
+        type: "Ultimate",
+        name: "Consecration",
+        description:
+          "Le débarrasse des ralentissements, lui rend des PV, l'accélère fortement et lui donne cinq charges de Radiance ; huit secondes durant, les boucliers et la régénération qu'il reçoit augmentent.",
+      },
+    ],
+    strengths: [
+      "Une régénération qui grandit à mesure qu'il encaisse",
+      "Un ultime qui le débarrasse des ralentissements et l'accélère fortement",
+      "Très fort dans les parties courtes selon les mesures",
+      "À l'aise face à Gatotkaca, Yin et Argus selon les mesures",
+    ],
+    weaknesses: [
+      "Rendement mesuré sous la moyenne après la seizième minute",
+      "Sous la moyenne en Honneur et en Gloire mythique",
+      "En difficulté face à Dyrroth, Aldous et Karrie selon les mesures",
+    ],
+    strongAgainst: ["gatotkaca", "yin", "argus", "zhask", "yi-sun-shin"],
+    weakAgainst: ["dyrroth", "aldous", "karrie", "estes", "angela"],
+    builds: [
+      {
+        name: "EXP lane",
+        context:
+          "Le build le plus joué en EXP lane : Oracle renforce les soins et boucliers reçus, Dominance Ice apporte des résistances qui montent avec le nombre d'ennemis proches et réduit leurs soins et boucliers, et Chastise Pauldron réduit la vitesse d'attaque de ceux qui le frappent. Il est associé à l'emblème commun, au talent Concussive Blast et au sort Revitalize.",
+        items: ["Oracle", "Dominance Ice", "Chastise Pauldron"],
+        emblem: "All",
+        talent: "Concussive Blast",
+        spell: "Revitalize",
+      },
+      {
+        name: "EXP lane Thunder Belt",
+        context:
+          "Thunder Belt à la place de Chastise Pauldron, pour des dégâts bruts autour de la cible toutes les quatre secondes sur une attaque de base : presque aussi joué, pour un taux de victoire mesuré un peu plus élevé.",
+        items: ["Thunder Belt", "Oracle", "Dominance Ice"],
+        emblem: "All",
+        talent: "Concussive Blast",
+        spell: "Revitalize",
+      },
+    ],
+  },
+  {
+    slug: "gatotkaca",
+    summary:
+      "Tank de roam et d'EXP lane qui provoque les ennemis, saute sur eux pour les projeter en l'air, et gagne en défense à mesure qu'il perd des PV.",
+    analysis:
+      "Gatotkaca encaisse pour frapper. Son passif lui donne de la défense physique selon les PV qu'il a perdus, et de la rage à mesure qu'il subit des dégâts ; au-delà d'un seuil, sa prochaine attaque de base consomme toute sa rage pour infliger des dégâts en plus et lui rendre des PV. Sa compétence 1 frappe le sol et crée une zone fracturée qui blesse, puis blesse chaque seconde et ralentit les ennemis restés dedans. Sa compétence 2 se canalise puis le lance en avant avec un cri qui provoque les ennemis sur son chemin, obligés de l'attaquer ; la durée de la provocation et la distance montent avec le temps de canalisation, et l'annuler rend la moitié de la recharge restante. L'ultime le fait sauter sur la zone visée : il blesse les ennemis proches et les projette en l'air, plus longtemps au centre, tandis que ceux du bord sont attirés au centre. La caméra suit la zone visée sans donner de vision.\n\n" +
+      "Son taux de victoire mesuré est parmi les plus bas du jeu de la Légende à la Gloire mythique, et sous la moyenne en Épique, où il compte pourtant parmi les héros les plus joués. Il est très faible dans les parties courtes et meilleur à mesure qu'elles s'allongent, sans atteindre la moyenne. Le patch 2.1.88 a augmenté ses PV et sa défense physique de base, pour sa survie en début et milieu de partie, et le serveur avancé teste au patch 2.2.32 une caméra qui reste sur la zone d'atterrissage pendant son ultime. Les mesures le placent en difficulté face à X.Borg, Lesley, Uranus, Aldous et Mathilda, et à l'aise face à Odette, Saber, Miya, Zilong et Argus ; ses meilleurs partenaires mesurés sont Angela et Floryn.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Steel Bones",
+        description:
+          "De la défense physique selon les PV perdus, et de la rage à mesure qu'il subit des dégâts ; au-delà d'un seuil, sa prochaine attaque de base consomme toute sa rage pour infliger des dégâts en plus et lui rendre des PV.",
+      },
+      {
+        type: "Skill 1",
+        name: "Blast Iron Fist",
+        description:
+          "Frappe le sol et crée une zone fracturée qui blesse, puis blesse chaque seconde et ralentit les ennemis restés dedans.",
+      },
+      {
+        type: "Skill 2",
+        name: "Unbreakable",
+        description:
+          "Se canalise puis le lance en avant en provoquant les ennemis sur son chemin, obligés de l'attaquer ; durée et distance montent avec la canalisation. L'annuler rend la moitié de la recharge restante.",
+      },
+      {
+        type: "Ultimate",
+        name: "Avatar of the Guardian",
+        description:
+          "Un saut sur la zone visée qui blesse les ennemis proches et les projette en l'air, plus longtemps au centre ; ceux du bord sont attirés au centre.",
+      },
+    ],
+    strengths: [
+      "Une provocation qui force les ennemis à l'attaquer",
+      "Un ultime de zone qui projette en l'air et attire les ennemis du bord",
+      "Plus résistant à mesure qu'il perd des PV",
+      "À l'aise face à Odette, Saber et Miya selon les mesures",
+    ],
+    weaknesses: [
+      "Parmi les plus faibles taux de victoire mesurés de la Légende à la Gloire mythique",
+      "Très faible dans les parties de moins de quatorze minutes",
+      "En difficulté face à X.Borg, Lesley et Uranus selon les mesures",
+    ],
+    strongAgainst: ["odette", "saber", "miya", "zilong", "argus"],
+    weakAgainst: ["x-borg", "lesley", "uranus", "aldous", "mathilda"],
+    builds: [
+      {
+        name: "Roam",
+        context:
+          "Le build le plus joué en roam : Dominance Ice apporte des résistances qui montent avec le nombre d'ennemis proches et réduit leurs soins et boucliers, Antique Cuirass réduit les dégâts physiques de ceux qui le touchent avec une compétence, et Radiant Armor beaucoup de PV et de la défense magique qui monte sous les dégâts magiques. Il est associé à l'emblème de tank, au talent Concussive Blast et au sort Revitalize.",
+        items: ["Dominance Ice", "Antique Cuirass", "Radiant Armor"],
+        emblem: "Emblème de tank",
+        talent: "Concussive Blast",
+        spell: "Revitalize",
+      },
+      {
+        name: "EXP lane magique",
+        context:
+          "Le build le plus joué en EXP lane mise sur les dégâts : Concentrated Energy accumule de la puissance magique en infligeant des dégâts magiques, Queen's Wings apporte PV, vol de vie des sorts et réduction de dégâts quand ses PV tombent bas, et Sky Piercer exécute un héros tombé très bas. Il est associé à l'emblème de mage, au talent Impure Rage et au sort Vengeance.",
+        items: ["Concentrated Energy", "Queen's Wings", "Sky Piercer"],
+        emblem: "Emblème de mage",
+        talent: "Impure Rage",
+        spell: "Vengeance",
+      },
+    ],
+  },
+  {
+    slug: "grock",
+    summary:
+      "Tank de roam qui se sert des murs : ses coups écrasent les ennemis contre les obstacles, son mur les ramène vers lui et sa charge explose contre le terrain.",
+    analysis:
+      "Grock joue avec le décor. Son passif lui donne régulièrement un bouclier selon ses PV maximum et renforce sa prochaine attaque de base, qui inflige des dégâts selon les PV maximum de la cible ; près d'un mur, ce passif revient bien plus vite, et tant que le bouclier tient, sa défense physique augmente. Ses compétences ne peuvent pas être interrompues. Sa compétence 1 frappe devant lui : un ennemi adossé à un obstacle y est projeté, envoyé en l'air et subit des dégâts selon ses PV maximum ; sans obstacle, il n'est que légèrement repoussé. Sa compétence 2 fait surgir, après un court délai, un mur de pierre qui blesse et projette les ennemis vers lui, et qu'il peut faire disparaître plus tôt. L'ultime le fait charger en avant, insensible aux contrôles ; s'il heurte le terrain, il déclenche une explosion qui projette en l'air et blesse lourdement les ennemis proches, et s'il ne heurte rien, la moitié de la recharge lui est rendue.\n\n" +
+      "Son taux de victoire mesuré est sous la moyenne à chaque rang, pour un bannissement plus élevé que son taux de sélection. Il est faible dans les parties courtes et meilleur à mesure qu'elles s'allongent, sans atteindre la moyenne. Le patch 2.1.88 a réduit ses PV de base mais augmenté la progression de sa défense physique : moins solide en début de partie, plus en fin de partie. Les mesures le placent en difficulté face à Alice, Esmeralda, Kaja, Marcel et Angela, et à l'aise face à Johnson, Baxia, Layla, Yin et Akai ; ses meilleurs partenaires mesurés sont Saber et Silvanna.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Bastion of Stone",
+        description:
+          "Régulièrement, un bouclier selon ses PV maximum et une attaque de base renforcée qui inflige des dégâts selon les PV maximum de la cible ; revient bien plus vite près d'un mur. Ses compétences ne peuvent pas être interrompues.",
+      },
+      {
+        type: "Skill 1",
+        name: "Mighty Swing",
+        description:
+          "Une frappe devant lui : un ennemi adossé à un obstacle y est projeté, envoyé en l'air et subit des dégâts selon ses PV maximum ; sans obstacle, il n'est que légèrement repoussé.",
+      },
+      {
+        type: "Skill 2",
+        name: "Earthen Rampart",
+        description:
+          "Après un court délai, un mur de pierre qui blesse et projette les ennemis vers lui. Relancée : fait disparaître le mur plus tôt.",
+      },
+      {
+        type: "Ultimate",
+        name: "Tectonic Charge",
+        description:
+          "Charge en avant, insensible aux contrôles ; contre le terrain, une explosion qui projette en l'air et blesse lourdement les ennemis proches. Sans terrain touché, la moitié de la recharge est rendue.",
+      },
+    ],
+    strengths: [
+      "Des compétences qui ne peuvent pas être interrompues",
+      "Un mur de pierre qui ramène les ennemis vers lui",
+      "Insensible aux contrôles pendant la charge de son ultime",
+      "À l'aise face à Johnson, Baxia et Layla selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré sous la moyenne à chaque rang",
+      "Des coups qui perdent beaucoup sans mur à proximité",
+      "Faible dans les parties courtes",
+      "En difficulté face à Alice, Esmeralda et Kaja selon les mesures",
+    ],
+    strongAgainst: ["johnson", "baxia", "layla", "yin", "akai"],
+    weakAgainst: ["alice", "esmeralda", "kaja", "marcel", "angela"],
+    builds: [
+      {
+        name: "Roam",
+        context:
+          "Le build le plus joué en roam : Thunder Belt apporte PV, résistances et vitesse, et toutes les quatre secondes des dégâts bruts autour de la cible sur une attaque de base, Dominance Ice des résistances qui montent avec le nombre d'ennemis proches et réduit leurs soins et boucliers, et Antique Cuirass réduit les dégâts physiques de ceux qui le touchent avec une compétence. Il est associé à l'emblème de tank, au talent Concussive Blast et au sort Flicker.",
+        items: ["Thunder Belt", "Dominance Ice", "Antique Cuirass"],
+        emblem: "Emblème de tank",
+        talent: "Concussive Blast",
+        spell: "Flicker",
+      },
+      {
+        name: "Roam Blade Armor",
+        context:
+          "Blade Armor à la place d'Antique Cuirass, qui renvoie une partie des dégâts des attaques de base subies : moins joué, pour un taux de victoire mesuré un peu plus élevé.",
+        items: ["Thunder Belt", "Dominance Ice", "Blade Armor"],
+        emblem: "Emblème de tank",
+        talent: "Concussive Blast",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "johnson",
+    summary:
+      "Tank de roam qui se transforme en voiture, emmène un allié et explose sur un héros ennemi pour l'étourdir ; ses dégâts montent avec sa défense physique.",
+    analysis:
+      "Johnson frappe avec sa défense : les dégâts directs de sa clé et de sa voiture montent avec sa défense physique. Son passif lui donne un bouclier quand ses PV passent sous un seuil, avec une longue recharge. Sa compétence 1 lance sa clé vers la zone visée : elle blesse les ennemis sur son passage et étourdit ceux autour du point d'impact. Sa compétence 2 lui fait lever son bouclier, qui blesse en continu les ennemis devant lui, les ralentit et réduit leur défense magique, cumulable trois fois ; il peut attaquer et lancer ses compétences pendant ce temps. L'ultime augmente sa défense physique en passif ; activé, il le transforme en voiture, dans laquelle un héros allié peut monter. Au contact d'un héros ennemi, la voiture explose : elle blesse et étourdit les ennemis proches, d'autant plus longtemps qu'il a roulé longtemps, et laisse une zone électrifiée qui blesse et ralentit. Lancer l'ultime révèle sa position aux ennemis pendant trois secondes.\n\n" +
+      "Son taux de victoire mesuré est au-dessus de la moyenne en Épique, en Légende et en Mythique, autour de la moyenne en Honneur mythique, et sous la moyenne en Gloire mythique. Il est assez joué et banni plus souvent que la plupart des héros, avec un bannissement en hausse en Mythique et en Honneur mythique sur les trente derniers jours. Il est faible dans les parties courtes et meilleur ensuite, au-dessus de la moyenne après la quatorzième minute. Le patch 2.1.88 a augmenté sa défense physique de base, pour sa survie en début et milieu de partie. Les mesures le placent nettement en difficulté face à Gloo, puis face à Marcel, Atlas, Alice et Belerick, et à l'aise face à Layla, Zilong, Saber, Valentina et Yin ; ses meilleurs partenaires mesurés sont Silvanna et Chang'e.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Electro Airbag",
+        description: "Un bouclier quand ses PV passent sous un seuil ; longue recharge.",
+      },
+      {
+        type: "Skill 1",
+        name: "Impact Wrench",
+        description:
+          "Sa clé, lancée vers la zone visée, blesse les ennemis sur son passage et étourdit ceux autour du point d'impact ; dégâts selon sa défense physique.",
+      },
+      {
+        type: "Skill 2",
+        name: "Electromagnetic Waves",
+        description:
+          "Lève son bouclier, qui blesse en continu les ennemis devant lui, les ralentit et réduit leur défense magique, cumulable trois fois. Il peut attaquer et lancer ses compétences pendant ce temps.",
+      },
+      {
+        type: "Ultimate",
+        name: "Full Throttle",
+        description:
+          "Passif : plus de défense physique. Activé : se transforme en voiture, où un allié peut monter ; au contact d'un héros ennemi, elle explose, blesse et étourdit les ennemis proches et laisse une zone électrifiée qui ralentit. Révèle sa position aux ennemis.",
+      },
+    ],
+    strengths: [
+      "Au-dessus de la moyenne en Épique, en Légende et en Mythique selon les mesures",
+      "Emmène un allié dans sa voiture",
+      "Des dégâts qui montent avec sa défense physique",
+      "Au-dessus de la moyenne après la quatorzième minute",
+    ],
+    weaknesses: [
+      "Faible dans les parties de moins de quatorze minutes",
+      "Sa position est révélée quand il lance l'ultime",
+      "Sous la moyenne en Gloire mythique",
+      "Nettement en difficulté face à Gloo selon les mesures",
+    ],
+    strongAgainst: ["layla", "zilong", "saber", "valentina", "yin"],
+    weakAgainst: ["gloo", "marcel", "atlas", "alice", "belerick"],
+    builds: [
+      {
+        name: "Roam",
+        context:
+          "Le build le plus joué en roam, et le même avec d'autres talents arrive deuxième : Dominance Ice apporte des résistances qui montent avec le nombre d'ennemis proches et réduit leurs soins et boucliers, Antique Cuirass réduit les dégâts physiques de ceux qui le touchent avec une compétence, et Blade Armor beaucoup de défense physique et renvoie une partie des dégâts des attaques de base. Il est associé à l'emblème de tank, au talent Concussive Blast et au sort Sprint.",
+        items: ["Dominance Ice", "Antique Cuirass", "Blade Armor"],
+        emblem: "Emblème de tank",
+        talent: "Concussive Blast",
+        spell: "Sprint",
+      },
+    ],
+  },
 ];

@@ -1890,4 +1890,196 @@ export const fighters: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "khaleed",
+    summary:
+      "Combattant de roam et d'EXP lane qui glisse sur le sable, attire les ennemis en tournoyant et charge sur une tempête qui les étourdit, insensible aux contrôles.",
+    analysis:
+      "Khaleed avance pour frapper : en se déplaçant, il accumule la puissance du désert, et une fois la jauge pleine, il glisse sur le sable, gagne de la vitesse et sa prochaine attaque de base blesse et ralentit la cible. Sa compétence 1 le fait tournoyer avec son cimeterre pour blesser les ennemis autour de lui et les attirer vers lui ; elle s'enchaîne jusqu'à trois fois de suite, avec moins de dégâts sur les sbires et les creeps. Sa compétence 2 le couvre de sables mouvants : jusqu'à quatre secondes, il récupère des PV selon ceux qu'il a perdus et de la puissance du désert, réduit les dégâts subis, et ralentit les ennemis autour de lui ; les contrôles l'interrompent. L'ultime le fait charger sur une tempête de sable vers la zone visée, insensible aux contrôles, en entraînant les ennemis sur son passage ; à l'arrivée, il frappe le sol, blesse et étourdit les ennemis de la zone, et remplit sa jauge.\n\n" +
+      "Son taux de victoire mesuré est au-dessus de la moyenne de l'Épique à l'Honneur mythique, parmi les vingt meilleurs en Mythique, où il monte sur les trente derniers jours, puis juste sous la moyenne en Gloire mythique. Il est parmi les héros les moins joués et les moins bannis. Il est très fort dans les parties courtes, puis baisse à mesure qu'elles s'allongent, sous la moyenne après la dix-huitième minute. Le patch 2.1.88 a réduit les dégâts de sa compétence 1 en début et milieu de partie, et raccourci la recharge de sa compétence 2. Les mesures le placent en difficulté face à Phoveus, Fredrinn, Joy, Lesley et Lunox, et à l'aise face à Yin, Helcurt, Hanabi, Johnson et Zilong ; ses meilleurs partenaires mesurés sont Saber et Silvanna.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Sand Walk",
+        description:
+          "Il accumule la puissance du désert en se déplaçant ; une fois la jauge pleine, il glisse sur le sable, gagne de la vitesse et sa prochaine attaque de base blesse et ralentit la cible.",
+      },
+      {
+        type: "Skill 1",
+        name: "Desert Tornado",
+        description:
+          "Tournoie pour blesser les ennemis autour de lui et les attirer vers lui, jusqu'à trois fois de suite ; moins de dégâts sur les sbires et les creeps.",
+      },
+      {
+        type: "Skill 2",
+        name: "Quicksand Guard",
+        description:
+          "Jusqu'à quatre secondes de sables mouvants : il récupère des PV selon ceux qu'il a perdus, réduit les dégâts subis et ralentit les ennemis autour de lui. Les contrôles l'interrompent.",
+      },
+      {
+        type: "Ultimate",
+        name: "Raging Sandstorm",
+        description:
+          "Charge sur une tempête de sable vers la zone visée, insensible aux contrôles, en entraînant les ennemis sur son passage ; à l'arrivée, il blesse et étourdit les ennemis de la zone et remplit sa jauge de puissance du désert.",
+      },
+    ],
+    strengths: [
+      "Parmi les vingt meilleurs taux de victoire mesurés en Mythique",
+      "Une compétence 1 qui attire les ennemis, trois fois de suite",
+      "Insensible aux contrôles pendant la charge de son ultime",
+      "Très fort dans les parties courtes selon les mesures",
+    ],
+    weaknesses: [
+      "Rendement mesuré sous la moyenne après la dix-huitième minute",
+      "Une compétence 2 que les contrôles interrompent",
+      "En difficulté face à Phoveus, Fredrinn et Joy selon les mesures",
+    ],
+    strongAgainst: ["yin", "helcurt", "hanabi", "johnson", "zilong"],
+    weakAgainst: ["phoveus", "fredrinn", "joy", "lesley", "lunox"],
+    builds: [
+      {
+        name: "Roam",
+        context:
+          "Le build le plus joué en roam, et le même en EXP lane : Thunder Belt apporte PV, résistances et vitesse, et toutes les quatre secondes des dégâts bruts autour de la cible sur une attaque de base, Dominance Ice des résistances qui montent avec le nombre d'ennemis proches et réduit leurs soins et boucliers, et Chastise Pauldron réduit la vitesse d'attaque de ceux qui le frappent. Il est associé à l'emblème de tank, au talent Concussive Blast et au sort Revitalize.",
+        items: ["Thunder Belt", "Dominance Ice", "Chastise Pauldron"],
+        emblem: "Emblème de tank",
+        talent: "Concussive Blast",
+        spell: "Revitalize",
+      },
+      {
+        name: "Roam Flicker",
+        context:
+          "Les mêmes objets avec Flicker à la place de Revitalize : presque aussi joué en roam, pour un taux de victoire mesuré un peu plus bas, et c'est la version la plus jouée en EXP lane.",
+        items: ["Thunder Belt", "Dominance Ice", "Chastise Pauldron"],
+        emblem: "Emblème de tank",
+        talent: "Concussive Blast",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "leomord",
+    summary:
+      "Combattant de jungle qui fond sur ses cibles à cheval : son ultime appelle Barbiel et lui donne une nouvelle série de compétences et des attaques de zone en mouvement.",
+    analysis:
+      "Leomord change de jeu une fois en selle. Ses attaques de base et ses compétences remplissent une jauge ; pleine, sa prochaine attaque de base inflige un coup critique et le soigne. Ses attaques de base ne peuvent pas être critiques autrement, et ses chances de coup critique deviennent des dégâts critiques. Sa compétence 1 se canalise en ralentissant les ennemis devant lui, puis il porte un coup d'estoc dont les dégâts montent avec la durée de canalisation, plus forts sur les creeps, sauf la Tortue et le Seigneur, et qui ralentit ; il peut le déclencher plus tôt en relançant la compétence. Sa compétence 2 le fait charger dans une direction en blessant et ralentissant les ennemis sur son passage. L'ultime appelle Barbiel, qui accourt vers lui en repoussant et blessant les ennemis sur son chemin ; s'il le rejoint, Leomord monte en selle pour dix secondes : une nouvelle série de compétences, des attaques de base en mouvement qui touchent une zone, de la vitesse, des résistances, et une jauge qui se remplit bien plus vite.\n\n" +
+      "Son taux de victoire mesuré est autour de la moyenne : un peu au-dessus en Épique, en Honneur et en Gloire mythique, un peu en dessous en Légende et en Mythique. Il est peu joué et peu banni, sans grand écart selon la durée de partie. Le patch 2.1.88 a réduit les dégâts de sa compétence 1 sur les creeps, et donc sa vitesse de nettoyage de jungle en début de partie, ainsi que les résistances que lui donne son ultime en milieu et fin de partie. Les mesures le placent en difficulté face à Valir, Melissa, Karrie, Zhuxin et Hanzo, et à l'aise face à Lolita, Saber, Belerick, Roger et Eudora ; son meilleur partenaire mesuré est, nettement, Joy, puis Floryn.",
+    skills: [
+      {
+        type: "Passive",
+        name: "The Oath Keeper",
+        description:
+          "Ses attaques et compétences remplissent une jauge ; pleine, sa prochaine attaque de base inflige un coup critique et le soigne. Ses chances de coup critique deviennent des dégâts critiques ; à cheval, la jauge se remplit bien plus vite.",
+      },
+      {
+        type: "Skill 1",
+        name: "Momentum",
+        description:
+          "Se canalise en ralentissant les ennemis devant lui, puis un coup d'estoc dont les dégâts montent avec la canalisation, plus forts sur les creeps, et qui ralentit. Relancée : frappe aussitôt.",
+      },
+      {
+        type: "Skill 2",
+        name: "Decimation Assault",
+        description: "Charge dans une direction en blessant et ralentissant les ennemis sur son passage.",
+      },
+      {
+        type: "Ultimate",
+        name: "Phantom Steed",
+        description:
+          "Barbiel accourt vers lui en repoussant et blessant les ennemis sur son chemin ; s'il le rejoint, Leomord monte en selle dix secondes : nouvelles compétences, attaques de base de zone en mouvement, vitesse et résistances.",
+      },
+    ],
+    strengths: [
+      "Une nouvelle série de compétences et des attaques de zone en mouvement à cheval",
+      "Une attaque critique qui le soigne",
+      "Nettement plus fort aux côtés de Joy selon les mesures",
+      "À l'aise face à Lolita, Saber et Belerick selon les mesures",
+    ],
+    weaknesses: [
+      "Un ultime qui ne le met en selle que si Barbiel le rejoint",
+      "Un nettoyage de jungle ralenti par le patch 2.1.88",
+      "Un peu sous la moyenne en Légende et en Mythique",
+      "En difficulté face à Valir, Melissa et Karrie selon les mesures",
+    ],
+    strongAgainst: ["lolita", "saber", "belerick", "roger", "eudora"],
+    weakAgainst: ["valir", "melissa", "karrie", "zhuxin", "hanzo"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle, et de très loin : War Axe accumule de l'attaque physique en combat jusqu'à des dégâts bruts, Brute Force Breastplate apporte PV, défense et vitesse en infligeant des dégâts, et Endless Battle ajoute des dégâts bruts et un soin à l'attaque de base qui suit une compétence. Il est associé à l'emblème d'assassin, au talent Killing Spree et au sort Retribution.",
+        items: ["War Axe", "Brute Force Breastplate", "Endless Battle"],
+        emblem: "Emblème d'assassin",
+        talent: "Killing Spree",
+        spell: "Retribution",
+      },
+    ],
+  },
+  {
+    slug: "lapu-lapu",
+    summary:
+      "Combattant d'EXP lane aux deux lames qui harcèle au boomerang et se protège d'un bouclier à chaque jauge de bravoure pleine ; son ultime le fait passer en posture d'épée géante.",
+    analysis:
+      "Lapu-Lapu se renforce en frappant : chaque coup lui donne de la bénédiction de bravoure, moitié moins sur ce qui n'est pas un héros. Une fois la jauge pleine, sa prochaine attaque de base ou sa compétence 1 est renforcée et lui donne un bouclier : l'attaque de base renforcée le fait bondir sur la cible, la compétence 1 renforcée ralentit. Sa compétence 1 lance deux boomerangs qui blessent les ennemis à l'aller et au retour, le second coup sur une même cible étant moins fort. Sa compétence 2 le fait bondir dans une direction en blessant les ennemis sur son passage. L'ultime le fait sauter sur la zone visée en réunissant ses deux lames : il blesse et ralentit les ennemis à l'atterrissage, puis passe dix secondes en posture d'épée géante, avec des résistances, toutes ses compétences renforcées, des attaques de base plus fortes et une jauge de bravoure qui se remplit bien plus vite. L'ultime ne peut pas être interrompu.\n\n" +
+      "Son taux de victoire mesuré est sous la moyenne à chaque rang, en baisse en Légende et en Mythique sur les trente derniers jours. Il est peu joué et peu banni. Il est fort dans les parties courtes, au-dessus de la moyenne avant la douzième minute, puis baisse nettement à mesure qu'elles s'allongent. Le patch 2.1.40a a allongé la recharge de son ultime, pour garder la puissance de sa posture tout en la rendant moins fréquente. Les mesures le placent en difficulté face à Esmeralda, Claude, Harith, Zhuxin et Lunox, et à l'aise face à Silvanna, Popol and Kupa, Hanabi, Vale et Argus ; ses meilleurs partenaires mesurés sont Thamuz et Sun.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Homeland Defender",
+        description:
+          "Chaque coup remplit sa jauge de bravoure ; pleine, sa prochaine attaque de base ou sa compétence 1 est renforcée et lui donne un bouclier. L'attaque de base renforcée le fait bondir sur la cible, la compétence 1 renforcée ralentit.",
+      },
+      {
+        type: "Skill 1",
+        name: "Justice Blades",
+        description:
+          "Deux boomerangs qui blessent les ennemis à l'aller et au retour ; le second coup sur une même cible est moins fort.",
+      },
+      {
+        type: "Skill 2",
+        name: "Jungle Warrior",
+        description: "Un bond dans la direction visée qui blesse les ennemis sur son passage.",
+      },
+      {
+        type: "Ultimate",
+        name: "Bravest Fighter",
+        description:
+          "Un saut sur la zone visée qui blesse et ralentit à l'atterrissage, puis dix secondes en posture d'épée géante : résistances, compétences renforcées, attaques de base plus fortes. Ne peut pas être interrompu.",
+      },
+    ],
+    strengths: [
+      "Un bouclier à chaque jauge de bravoure pleine",
+      "Une posture d'ultime qui renforce toutes ses compétences",
+      "Un ultime qui ne peut pas être interrompu",
+      "À l'aise face à Silvanna selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré sous la moyenne à chaque rang",
+      "Rendement mesuré en baisse après la douzième minute",
+      "Un ultime à la recharge allongée au patch 2.1.40a",
+      "En difficulté face à Esmeralda, Claude et Harith selon les mesures",
+    ],
+    strongAgainst: ["silvanna", "popol-and-kupa", "hanabi", "vale", "argus"],
+    weakAgainst: ["esmeralda", "claude", "harith", "zhuxin", "lunox"],
+    builds: [
+      {
+        name: "EXP lane",
+        context:
+          "Le build le plus joué en EXP lane : War Axe accumule de l'attaque physique en combat jusqu'à des dégâts bruts, Hunter Strike l'accélère après plusieurs coups sur une même cible, et Queen's Wings apporte PV, vol de vie des sorts et réduction de dégâts quand ses PV tombent bas. Il est associé à l'emblème de combattant, au talent Brave Smite et au sort Flicker.",
+        items: ["War Axe", "Hunter Strike", "Queen's Wings"],
+        emblem: "Emblème de combattant",
+        talent: "Brave Smite",
+        spell: "Flicker",
+      },
+      {
+        name: "EXP lane résistant",
+        context:
+          "Oracle à la place de Hunter Strike, pour renforcer les boucliers et soins reçus, dont ceux de son passif : moins joué, pour un taux de victoire mesuré plus élevé.",
+        items: ["War Axe", "Queen's Wings", "Oracle"],
+        emblem: "Emblème de combattant",
+        talent: "Brave Smite",
+        spell: "Flicker",
+      },
+    ],
+  },
 ];
