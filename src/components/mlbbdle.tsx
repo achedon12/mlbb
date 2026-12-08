@@ -45,6 +45,7 @@ import { SYNCED_EVENT } from "@/lib/progress-signal";
 import { cellsFromEmoji } from "@/lib/share-card";
 import { ShareImageButton } from "@/components/share-image-button";
 import { SupportCard } from "@/components/support-links";
+import { DailyNext } from "@/components/daily-next";
 import { recordSupportWin } from "@/lib/support-prompt";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -419,6 +420,8 @@ function WinPanel({
             </div>
           </div>
         </div>
+
+        <DailyNext from="mlbbdle" day={puzzle.day} className="mt-6" />
 
         {yesterday && (
           <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-chalk-300">

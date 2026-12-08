@@ -84,12 +84,13 @@ for (const { name: size, width, height } of WIDTHS) {
 
 /**
  * Both themes (light "paper" and dark): the home at the narrowest and the
- * widest width, a hero page and the tier list on a desktop. Named
- * `…-light` / `…-dark`, beside the shots above in the same artifact.
+ * widest width, a hero page on a phone and a desktop, the tier list on a
+ * desktop. Named `…-light` / `…-dark`, beside the shots above in the
+ * same artifact.
  */
 const THEMED = [
   { name: "home", path: "/fr", widths: [360, 1440] },
-  { name: "hero-layla", path: "/fr/heroes/layla", widths: [1440] },
+  { name: "hero-layla", path: "/fr/heroes/layla", widths: [360, 1440] },
   { name: "tier-list", path: "/fr/tier-list", widths: [1440] },
 ];
 

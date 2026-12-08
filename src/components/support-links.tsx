@@ -19,7 +19,9 @@ import { Dex } from "./mascot";
  *   solved, a nickname copied, a result shared) or at the end of a busy
  *   content page (hero, tier list, events, skins calendar, patch notes).
  *   At most one card per page, "Later" hides them all for 14 days, and the
- *   daily games' cards wait for the second completion (`lib/support-prompt.ts`).
+ *   daily games' cards wait for the second completion (`lib/support-prompt.ts`)
+ *   and speak of the win in their line. No card on the home page: nothing
+ *   has been done there yet to be thankful for.
  *
  * The links come from `/api/support`, read at runtime on the server (see
  * `lib/support.ts`): asked once per page load, shared by every placement.
@@ -59,7 +61,7 @@ export function useSupportLinks(): SupportLink[] {
 export type SupportPlacement =
   | "Footer" | "Menu" | "About"
   | "Quiz" | "MLBBdle" | "Nickname" | "Share"
-  | "Hero" | "TierList" | "Events" | "SkinsCalendar" | "PatchNotes" | "Home";
+  | "Hero" | "TierList" | "Events" | "SkinsCalendar" | "PatchNotes";
 
 function SupportAnchor({
   link,
@@ -182,6 +184,11 @@ function setOwner(next: string | null) {
 
 const MOMENTS: readonly SupportPlacement[] = ["Quiz", "MLBBdle", "Nickname", "Share"];
 const GATED: readonly SupportPlacement[] = ["Quiz", "MLBBdle"];
+/** After a daily game, the line speaks of the win that brought the card. */
+const BODY: Partial<Record<SupportPlacement, string>> = {
+  MLBBdle: "support.afterMlbbdle",
+  Quiz: "support.afterQuiz",
+};
 
 /**
  * The support card: Dex, one line of thanks, a button per configured
@@ -268,7 +275,7 @@ export function SupportCard({
         <p id={titleId} className={cn("font-heading font-bold text-chalk-100", compact ? "text-base" : "text-lg")}>
           {t("support.cardTitle")}
         </p>
-        {!compact && <p className="mt-1 text-sm leading-relaxed text-chalk-400">{t("support.cardBody")}</p>}
+        {!compact && <p className="mt-1 text-sm leading-relaxed text-chalk-400">{t(BODY[placement] ?? "support.cardBody")}</p>}
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <PlatformButtons links={links} placement={placement} />
           <button

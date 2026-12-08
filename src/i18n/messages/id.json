@@ -469,8 +469,6 @@
       "glance": {
         "title": "Singkatnya",
         "win": "Win",
-        "pick": "Pick",
-        "ban": "Ban",
         "build": "Build yang paling banyak dimainkan",
         "emblem": "Emblem",
         "buildWin": "Win rate {rate}%",
@@ -7186,6 +7184,16 @@
     "play": "Main",
     "continue": "Melanjutkan"
   },
+  "dailyNext": {
+    "label": "Game harian berikutnya",
+    "quiz": "Kuis hari ini belum dimainkan",
+    "mlbbdle": "MLBBdle hari ini belum dimainkan",
+    "mlbbdleOne": "Tinggal satu teka-teki MLBBdle hari ini",
+    "allDone": "Semua game hari ini sudah selesai. Sampai besok!",
+    "streak": "{n} hari berturut-turut di game harian",
+    "playQuiz": "Main kuis",
+    "playMlbbdle": "Main MLBBdle"
+  },
   "comeback": {
     "title": "Sejak kunjungan terakhir Anda, {date}",
     "patch": "Patch {version} dirilis",
@@ -7222,6 +7230,8 @@
     "free": "Situs ini tetap gratis dan tanpa iklan, baik Anda berdonasi atau tidak.",
     "cardTitle": "Dex berjalan berkat Anda ☕",
     "cardBody": "MLBBDex gratis dan bebas iklan. Sumbangan kecil membantu membayar server dan domain.",
+    "afterMlbbdle": "Ketemu! MLBBDex gratis dan tanpa iklan: secangkir kopi membantu menjaganya tetap begitu.",
+    "afterQuiz": "Kuis selesai! MLBBDex gratis dan tanpa iklan: secangkir kopi membantu menjaganya tetap begitu.",
     "later": "Nanti"
   }
 }

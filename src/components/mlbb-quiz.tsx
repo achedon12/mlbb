@@ -67,6 +67,7 @@ import { SYNCED_EVENT } from "@/lib/progress-signal";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { SupportCard } from "@/components/support-links";
+import { DailyNext } from "@/components/daily-next";
 import { recordSupportWin } from "@/lib/support-prompt";
 
 /**
@@ -549,6 +550,7 @@ function Summary({
 
       {daily && (
         <>
+          <DailyNext from="quiz" day={day} className="mt-6" />
           <h4 className="mt-8 text-xs uppercase tracking-wide text-chalk-500">{t("pages.quizUI.statsTitle")}</h4>
           <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {(
