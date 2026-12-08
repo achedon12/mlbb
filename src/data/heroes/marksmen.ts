@@ -1142,4 +1142,140 @@ export const marksmen: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "wanwan",
+    summary:
+      "Tireuse de Gold lane qui bondit après chaque flèche, touche les points faibles de ses cibles et ne peut lancer son ultime, intouchable, qu'une fois tous ces points touchés.",
+    analysis:
+      "Wanwan tire et se déplace sans arrêt : après chaque flèche de ses attaques de base, elle peut faire un petit bond, d'autant plus rapide qu'elle a de vitesse d'attaque. Ses attaques exposent les points faibles et la position des héros touchés ; toucher un point faible inflige des dégâts bruts en plus et augmente les dégâts de ses attaques suivantes sur la cible. Sa compétence 1 lance une hirondelle de feu qui se change en trois dagues tournoyantes, qui reviennent vers elle en blessant et ralentissant les ennemis sur leur chemin ; un ennemi touché deux fois par les dagues est immobilisé un instant. Sa compétence 2 la débarrasse de tous ses effets négatifs et tire des aiguilles dans toutes les directions. L'ultime ne se lance que sur un héros dont tous les points faibles ont été touchés : elle s'élève, intouchable et accélérée, et le crible de flèches ; si la cible meurt, elle passe à un autre héros à portée, gagne de la vitesse d'attaque et prolonge l'ultime, jusqu'à trois fois. Ces flèches comptent comme des attaques de base.\n\n" +
+      "Son taux de victoire mesuré est sous la moyenne à chaque rang, et elle est parmi les héroïnes les moins jouées et les moins bannies. Elle est très faible dans les parties courtes, puis de plus en plus forte à mesure qu'elles s'allongent, au-dessus de la moyenne après la dix-huitième minute. Le patch 2.1.67 a renforcé sa phase de lane : plus de dégâts pour les dagues de sa compétence 1, mais un coût en mana plus élevé pour sa compétence 2. Les mesures la placent nettement en difficulté face à Phoveus, puis face à Lunox, Faramis, Bruno et Cyclops, et nettement à l'aise face à Yin et Ixia, puis face à Atlas, Gloo et Guinevere ; ses meilleurs partenaires mesurés sont Harith et Angela.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Tiger Pace",
+        description:
+          "Ses attaques exposent les points faibles et la position des héros touchés ; toucher un point faible inflige des dégâts bruts en plus et augmente les dégâts de ses attaques suivantes. Un petit bond après chaque flèche, plus rapide avec la vitesse d'attaque.",
+      },
+      {
+        type: "Skill 1",
+        name: "Swallow’s Path",
+        description:
+          "Une hirondelle de feu qui se change en trois dagues, qui reviennent vers elle en blessant et ralentissant les ennemis sur leur chemin ; touché deux fois, un ennemi est immobilisé un instant.",
+      },
+      {
+        type: "Skill 2",
+        name: "Needles in Flowers",
+        description:
+          "La débarrasse de tous ses effets négatifs et tire des aiguilles dans toutes les directions, qui blessent les ennemis touchés.",
+      },
+      {
+        type: "Ultimate",
+        name: "Crossbow of Tang",
+        description:
+          "Seulement sur un héros dont tous les points faibles ont été touchés : intouchable et accélérée, elle le crible de flèches ; si la cible meurt, elle passe à un autre héros à portée et prolonge l'ultime, jusqu'à trois fois.",
+      },
+    ],
+    strengths: [
+      "Se débarrasse de tous ses effets négatifs avec sa compétence 2",
+      "Intouchable pendant son ultime",
+      "Un petit bond après chaque flèche",
+      "Nettement à l'aise face à Yin et Ixia selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré sous la moyenne à chaque rang",
+      "Très faible dans les parties courtes",
+      "Un ultime qui exige d'avoir touché tous les points faibles de la cible",
+      "Nettement en difficulté face à Phoveus selon les mesures",
+    ],
+    strongAgainst: ["yin", "ixia", "atlas", "gloo", "guinevere"],
+    weakAgainst: ["phoveus", "lunox", "faramis", "bruno", "cyclops"],
+    builds: [
+      {
+        name: "Gold lane",
+        context:
+          "Le build le plus joué en Gold lane : Corrosion Scythe ralentit et accélère à chaque attaque de base, Windtalker ajoute un coup de zone régulier, Sky Piercer exécute un héros tombé très bas, et Demon Hunter Sword ajoute des dégâts selon les PV actuels de la cible et un soin par attaque. Il est associé à l'emblème de tireur, au talent Weakness Finder et au sort Inspire.",
+        items: ["Corrosion Scythe", "Windtalker", "Sky Piercer", "Demon Hunter Sword"],
+        emblem: "Emblème de tireur",
+        talent: "Weakness Finder",
+        spell: "Inspire",
+      },
+      {
+        name: "Gold lane critique",
+        context:
+          "Rose Gold Meteor et Haas' Claws après les deux mêmes premiers objets, pour du vol de vie, un bouclier quand ses PV tombent bas et des coups critiques : deux fois moins joué, pour un taux de victoire mesuré nettement plus élevé.",
+        items: ["Corrosion Scythe", "Windtalker", "Rose Gold Meteor", "Haas' Claws"],
+        emblem: "Emblème de tireur",
+        talent: "Weakness Finder",
+        spell: "Inspire",
+      },
+    ],
+  },
+  {
+    slug: "kimmy",
+    summary:
+      "Tireuse aux dégâts magiques qui arrose en continu sans s'arrêter de bouger, survole les murs et attire les héros ennemis au centre de son champ de force.",
+    analysis:
+      "Kimmy tire en se déplaçant : son pistolet inflige des dégâts magiques, elle peut avancer dans une direction et viser dans une autre, et ne s'arrête jamais de bouger pour tirer, mais ne verrouille aucune cible. Toucher des ennemis remplit sa jauge de Starlium ; pleine, elle renforce ses attaques de base, qui traversent les cibles. Elle ne profite pas de la vitesse d'attaque, convertie en puissance magique. Sa compétence 1 la fait s'envoler avec son jetpack : elle se débarrasse des ralentissements et y devient insensible, traverse les murs, gagne une forte accélération qui s'estompe, et tire quatre projectiles qui blessent et ralentissent les ennemis proches. Sa compétence 2 tire un rayon qui blesse et immobilise les ennemis sur sa trajectoire. L'ultime tire une impulsion qui explose et crée un champ de force qui ralentit ; une seconde plus tard, le champ se resserre, attire les héros ennemis en son centre, leur inflige des dégâts selon leurs PV maximum et les ralentit de nouveau.\n\n" +
+      "Son taux de victoire mesuré est sous la moyenne à chaque rang et quelle que soit la durée de partie, au plus bas en Mythique. Elle reste assez jouée, mais de moins en moins sur les trente derniers jours. Le patch 2.1.61 n'a touché que ses statistiques de base, pour les aligner sur celles des mages. Les mesures la placent en difficulté face à Karina, Lolita, Fanny, Natalia et Arlott, et à l'aise face à Sun, Atlas, Hylos, Uranus et Hanzo ; ses meilleurs partenaires mesurés sont Estes et Valentina.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Aerial Dominance",
+        description:
+          "Tire des dégâts magiques en se déplaçant, sans pouvoir verrouiller de cible. Toucher des ennemis remplit sa jauge de Starlium ; pleine, ses attaques de base sont renforcées et traversent les cibles. Sa vitesse d'attaque en plus devient de la puissance magique.",
+      },
+      {
+        type: "Skill 1",
+        name: "Anti-Grav Thruster",
+        description:
+          "S'envole : se débarrasse des ralentissements et y devient insensible, traverse les murs et gagne une forte accélération. Tire quatre projectiles qui blessent et ralentissent les ennemis proches.",
+      },
+      {
+        type: "Skill 2",
+        name: "Starlium Beam",
+        description:
+          "Un rayon qui blesse et immobilise les ennemis sur sa trajectoire ; chaque héros touché remplit sa jauge de Starlium.",
+      },
+      {
+        type: "Ultimate",
+        name: "Traction Pulse",
+        description:
+          "Une impulsion qui explose et crée un champ de force qui ralentit ; une seconde plus tard, il se resserre, attire les héros ennemis en son centre, leur inflige des dégâts selon leurs PV maximum et les ralentit.",
+      },
+    ],
+    strengths: [
+      "Tire sans s'arrêter de bouger",
+      "Une compétence 1 qui traverse les murs et ignore les ralentissements",
+      "Un ultime qui attire les héros et inflige des dégâts selon leurs PV maximum",
+      "À l'aise face à Sun, Atlas et Hylos selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré sous la moyenne à chaque rang",
+      "Aucune cible verrouillée : chaque tir se vise",
+      "Ne profite pas de la vitesse d'attaque",
+      "En difficulté face à Karina, Lolita et Fanny selon les mesures",
+    ],
+    strongAgainst: ["sun", "atlas", "hylos", "uranus", "hanzo"],
+    weakAgainst: ["karina", "lolita", "fanny", "natalia", "arlott"],
+    builds: [
+      {
+        name: "Gold lane",
+        context:
+          "Le build le plus joué en Gold lane, qu'on retrouve aussi en Mid lane : Feather of Heaven ajoute des dégâts magiques à chaque attaque de base, avec du vol de vie, Sky Piercer exécute un héros tombé très bas, et Concentrated Energy accumule de la puissance magique en infligeant des dégâts magiques. Il est associé à l'emblème de mage, au talent Weakness Finder et au sort Purify.",
+        items: ["Feather of Heaven", "Sky Piercer", "Concentrated Energy"],
+        emblem: "Emblème de mage",
+        talent: "Weakness Finder",
+        spell: "Purify",
+      },
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane : Divine Glaive à la place de Concentrated Energy, qui perce d'autant plus la défense magique qu'elle est élevée. En Gold lane, il est moins joué et moins gagnant.",
+        items: ["Feather of Heaven", "Sky Piercer", "Divine Glaive"],
+        emblem: "Emblème de mage",
+        talent: "Weakness Finder",
+        spell: "Purify",
+      },
+    ],
+  },
 ];

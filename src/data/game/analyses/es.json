@@ -1577,7 +1577,7 @@
   },
   "jawhead": {
     "summary": "Luchador de carril EXP o deambulante que proyecta sus objetivos: su habilidad 2 le otorga un escudo, luego lanza a la unidad, enemiga o aliada más cercana, y su habilidad definitiva se lanza hacia un héroe enemigo, aturdiéndolo.",
-    "analysis": "Jawhead debilita lo que golpea: cada vez que daña a un héroe o monstruo enemigo, su pasiva coloca una carga, hasta seis, que aumenta todo el daño recibido por el objetivo. Su habilidad 1 lanza hasta doce misiles a enemigos cercanos elegidos al azar durante cinco segundos. Su habilidad 2 lo acelera y le da un escudo; Cuando se reinicia, agarra la unidad más cercana, preferiblemente un héroe, y la arroja al área objetivo, dañando y aturdiendo brevemente a los enemigos al llegar. Un aliado puede ser lanzado así, sin sufrir daño. La definitiva lo hace correr hacia un héroe enemigo, a quien daña y aturde brevemente, mientras empuja hacia atrás y daña también a los enemigos circundantes; no responde a los controles mientras se carga.\n\nSus cifras medidas son bajas: tasa de victorias por debajo del promedio en cada rango, entre las más bajas de Epic, con pocas selecciones y prohibiciones. Su índice de victorias varía poco con la duración del partido, sólo cerca de la media entre los minutos catorce y dieciséis. Sus configuraciones están muy dispersas: en el carril EXP, el más jugado en todos los rangos, con Blade of the Heptaseas, Hunter Strike y Malefic Roar, tiene un buen índice de victoria medido; en itinerancia, donde se juega con el emblema de apoyo y elementos defensivos, sus resultados son medios. Las mediciones lo sitúan claramente en dificultades contra Sun, luego contra Esmeralda, Lolita, Gloo y Popol y Kupa, y ligeramente tranquilo contra Arlott, Nolan, Sabre, Granger y Helcurt; sus compañeras más mesuradas son Lolita y Sun.",
+    "analysis": "Jawhead debilita lo que golpea: cada vez que daña a un héroe o monstruo enemigo, su pasiva coloca una carga, hasta seis, que aumenta todo el daño recibido por el objetivo. Su habilidad 1 lanza hasta doce misiles a enemigos cercanos elegidos al azar durante cinco segundos. Su habilidad 2 lo acelera y le da un escudo; Cuando se reinicia, agarra la unidad más cercana, preferiblemente un héroe, y la arroja al área objetivo, dañando y aturdiendo brevemente a los enemigos al llegar. Un aliado puede ser lanzado así, sin sufrir daño. La definitiva lo hace correr hacia un héroe enemigo, a quien daña y aturde brevemente, mientras empuja hacia atrás y daña también a los enemigos circundantes; no responde a los controles mientras se carga.\n\nSus cifras medidas son bajas: tasa de victorias por debajo del promedio en cada rango, entre las más bajas de Epic, con pocas selecciones y prohibiciones. Su índice de victorias varía poco con la duración del partido, sólo cerca de la media entre los minutos catorce y dieciséis. Sus configuraciones están muy dispersas: en el carril EXP, el más jugado en todos los rangos, con Blade of the Heptaseas, Hunter Strike y Malefic Roar, tiene un buen índice de victoria medido; en itinerancia, donde se juega con el emblema de apoyo y elementos defensivos, sus resultados son medios. Las mediciones lo sitúan claramente en dificultades contra Sun, luego contra Esmeralda, Lolita, Gloo y Popol y Kupa, y ligeramente tranquilo contra Arlott, Nolan, Saber, Granger y Helcurt; sus mejores compañeros medidos son Lolita y Sun.",
     "skills": [
       "Cada vez que daña a un héroe o monstruo enemigo, coloca una carga, hasta seis, lo que aumenta todo el daño recibido por el objetivo.",
       "Lanza hasta doce misiles a enemigos cercanos al azar durante cinco segundos.",
@@ -1588,7 +1588,7 @@
       "Lanza a un aliado como enemigo con la habilidad 2",
       "Una habilidad definitiva insensible al control que aturde a su objetivo.",
       "Cargas que aumentan el daño de todo el equipo sobre su objetivo",
-      "Ligeramente cómodo contra Arlott, Nolan y Sabre según medidas"
+      "Ligeramente cómodo contra Arlott, Nolan y Saber según medidas"
     ],
     "weaknesses": [
       "Tasa de victorias medida por debajo del promedio en cada rango",
@@ -1599,6 +1599,97 @@
       {
         "name": "carril EXP",
         "context": "La configuración más jugada en el carril EXP en todos los rangos, en opciones muy dispersas: Blade of the Heptaseas fortalece y ralentiza el primer ataque básico después de unos segundos fuera de combate, Hunter Strike proporciona reducción de ataque, penetración y recarga, y Malefic Roar penetración física. Está asociado con el Emblema del Asesino, el Talento Lethal Ignition y el Hechizo Flicker."
+      }
+    ]
+  },
+  "khaleed": {
+    "summary": "Luchador deambulante y de carril EXP que se desliza por la arena, atrae a los enemigos mientras gira y carga contra una tormenta que los aturde, sin verse afectado por los controles.",
+    "analysis": "Khaleed avanza para atacar: a medida que se mueve, acumula el poder del desierto, y una vez que el medidor está lleno, se desliza sobre la arena, gana velocidad y su siguiente ataque básico daña y ralentiza al objetivo. Su habilidad 1 le hace girar su cimitarra para dañar a los enemigos a su alrededor y atraerlos hacia él; se encadena hasta tres veces seguidas, con menos daño a los minions y creeps. Su habilidad 2 lo cubre de arenas movedizas: durante hasta cuatro segundos, recupera HP dependiendo de los que ha perdido y del poder del desierto, reduce el daño sufrido y ralentiza a los enemigos a su alrededor; los controles lo interrumpen. La definitiva lo hace cargar en una tormenta de arena hacia el área objetivo, inmune a los controles, arrastrando enemigos en su camino; al llegar, golpea el suelo, daña y aturde a los enemigos en el área, y llena su indicador.\n\nSu tasa de victorias medida está por encima del promedio desde Epic hasta Mythic Honor, entre los veinte primeros en Mythic, donde aumenta en los últimos treinta días, y luego justo por debajo del promedio en Mythic Glory. Está entre los héroes menos jugados y menos prohibidos. Es muy fuerte en los partidos cortos, luego disminuye a medida que se hacen más largos, por debajo del promedio después del minuto dieciocho. El parche 2.1.88 redujo el daño de su habilidad 1 al principio y a mitad del juego, y acortó el tiempo de reutilización de su habilidad 2. Las medidas lo colocan en dificultad contra Phoveus, Fredrinn, Joy, Lesley y Lunox, y a gusto contra Yin, Helcurt, Hanabi, Johnson y Zilong; sus compañeros mejor medidos son Saber y Silvanna.",
+    "skills": [
+      "Acumula el poder del desierto a medida que avanza; Una vez que el indicador está lleno, se desliza sobre la arena, gana velocidad y su siguiente ataque básico daña y ralentiza al objetivo.",
+      "Gira para dañar a los enemigos a su alrededor y atraerlos hacia él, hasta tres veces seguidas; menos daño a los minions y creeps.",
+      "Hasta cuatro segundos de arenas movedizas: Recupera HP según los que perdió, reduce el daño recibido y ralentiza a los enemigos a su alrededor. Los controles lo interrumpen.",
+      "Carga en una tormenta de arena hacia el área objetivo, inmune a los controles, arrastrando a los enemigos en su camino; al llegar, daña y aturde a los enemigos en el área y llena su indicador de Poder del Desierto."
+    ],
+    "strengths": [
+      "Entre los veinte mejores índices de victoria medidos en Mítico",
+      "Una habilidad 1 que atrae enemigos, tres veces seguidas.",
+      "No se ve afectado por los controles mientras carga su habilidad definitiva.",
+      "Muy fuerte en juegos cortos según medidas."
+    ],
+    "weaknesses": [
+      "Rendimiento medido por debajo del promedio después del minuto dieciocho",
+      "Una habilidad 2 que controla la interrupción.",
+      "En dificultad contra Phoveus, Fredrinn y Joy según mediciones."
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "La configuración más jugada en itinerancia, y lo mismo en el carril EXP: Thunder Belt aporta HP, resistencias y velocidad, y cada cuatro segundos daño bruto alrededor del objetivo en un ataque básico, Dominance Ice resistencias que aumentan con la cantidad de enemigos cercanos y reduce su curación y escudos, y Chastise Pauldron reduce la velocidad de ataque de quienes lo golpean. Está asociado con el emblema del tanque, el talento Concussive Blast y el hechizo Revitalize."
+      },
+      {
+        "name": "Deambular Flicker",
+        "context": "Los mismos elementos con Flicker en lugar de Revitalize: casi también se juega en roaming, con un índice de victoria medido un poco más bajo, y es la versión más jugada en la línea EXP."
+      }
+    ]
+  },
+  "leomord": {
+    "summary": "Luchador de la jungla que ataca objetivos a caballo: su habilidad definitiva invoca a Barbiel y le otorga un nuevo conjunto de habilidades y ataques en áreas móviles.",
+    "analysis": "Leomord cambia el juego una vez en la silla. Sus ataques y habilidades básicos llenan un indicador; lleno, su siguiente ataque básico asesta un golpe crítico y lo cura. De lo contrario, sus ataques básicos no pueden ser críticos y su probabilidad de golpe crítico se convierte en daño crítico. Su habilidad 1 se canaliza ralentizando a los enemigos que tiene delante, luego lanza un estocada cuyo daño aumenta con la duración de la canalización, más fuerte en los creeps, excepto la Tortuga y el Señor, y que ralentiza; puede activarlo antes volviendo a lanzar la habilidad. Su habilidad 2 le hace cargar en una dirección, dañando y ralentizando a los enemigos en su camino. La definitiva llama a Barbiel, que corre hacia él, empujando hacia atrás e hiriendo a los enemigos en su camino; si se une a él, Leomord sube a la silla durante diez segundos: una nueva serie de habilidades, ataques móviles básicos que golpean un área, velocidad, resistencias y un indicador que se llena mucho más rápido.\n\nSu tasa de victorias medida está en torno al promedio: un poco por encima en Epic, Honor y Mythic Glory, un poco por debajo en Legend y Mythic. Rara vez se juega y rara vez está prohibido, sin gran diferencia dependiendo de la duración del juego. El parche 2.1.88 redujo el daño de su habilidad 1 en creeps, y por lo tanto su velocidad de limpieza de la jungla al inicio del juego, así como las resistencias que le otorga su habilidad definitiva a mitad y final del juego. Las mediciones lo colocan en dificultad contra Valir, Melissa, Karrie, Zhuxin y Hanzo, y tranquilo contra Lolita, Saber, Belerick, Roger y Eudora; su compañero mejor medido es, claramente, Joy, luego Floryn.",
+    "skills": [
+      "Sus ataques y habilidades llenan un indicador; lleno, su siguiente ataque básico asesta un golpe crítico y lo cura. Su probabilidad de golpe crítico se convierte en daño crítico; A caballo, el medidor se llena mucho más rápido.",
+      "Canaliza ralentizando a los enemigos que tiene delante, luego un estocada cuyo daño aumenta con la canalización, más fuerte en los creeps, y que ralentiza. Rerolled: impacta inmediatamente.",
+      "Carga en una dirección, dañando y ralentizando a los enemigos en su camino.",
+      "Barbiel corre hacia él, empujando hacia atrás e hiriendo a los enemigos en su camino; si se une a él, Leomord monta durante diez segundos: nuevas habilidades, ataques básicos de área en movimiento, velocidad y resistencias."
+    ],
+    "strengths": [
+      "Un nuevo conjunto de habilidades y ataques en áreas móviles a caballo.",
+      "Un ataque crítico que lo cura.",
+      "Significativamente más fuerte junto con Joy según las mediciones.",
+      "Cómodo contra Lolita, Saber y Belerick según medidas."
+    ],
+    "weaknesses": [
+      "Una habilidad definitiva que solo lo pondrá en la silla si Barbiel se une a él.",
+      "La limpieza de la jungla se ralentizó con el parche 2.1.88",
+      "Un poco por debajo del promedio en Legend y Mythic",
+      "En dificultad contra Valir, Melissa y Karrie según las medidas."
+    ],
+    "builds": [
+      {
+        "name": "Selva",
+        "context": "La configuración más jugada en la jungla, con diferencia: War Axe acumula ataque físico en combate hasta daño bruto, Brute Force Breastplate proporciona HP, defensa y velocidad al infligir daño, y Endless Battle agrega daño bruto y curación al ataque básico que sigue a una habilidad. Está asociado con el Emblema del Asesino, el Talento Killing Spree y el Hechizo Retribution."
+      }
+    ]
+  },
+  "lapu-lapu": {
+    "summary": "Luchador de carril EXP con dos espadas que acosa con un boomerang y se protege con un escudo cada vez que llena su indicador de valentía; su definitiva lo coloca en una postura de espada gigante.",
+    "analysis": "Lapu-Lapu se fortalece golpeando: cada golpe le da la bendición de la valentía, la mitad contra lo que no es un héroe. Una vez que el indicador está lleno, su siguiente ataque básico o su habilidad 1 se refuerza y ​​le otorga un escudo: el ataque básico reforzado le hace saltar sobre el objetivo, la habilidad 1 reforzada lo ralentiza. Su habilidad 1 lanza dos bumeranes que dañan a los enemigos en el camino de ida y vuelta, siendo el segundo golpe al mismo objetivo menos fuerte. Su habilidad 2 le hace saltar en una dirección, dañando a los enemigos a su paso. La definitiva le hace saltar sobre el área objetivo juntando sus dos espadas: daña y ralentiza a los enemigos al aterrizar, luego pasa diez segundos en pose de espada gigante, con resistencias, todas sus habilidades reforzadas, ataques básicos más fuertes y un indicador de valentía que se llena mucho más rápido. La definitiva no puede ser interrumpida.\n\nSu tasa de victorias medida está por debajo del promedio en todos los rangos, disminuyendo en Leyenda y Mítico durante los últimos treinta días. Se juega poco y rara vez se prohíbe. Es fuerte en los partidos cortos, por encima de la media antes del minuto doce, y luego desciende notablemente a medida que se alargan. El parche 2.1.40a alargó la recarga de su habilidad definitiva, para mantener el poder de su postura y hacerla menos frecuente. Las medidas lo sitúan en dificultades frente a Esmeralda, Claude, Harith, Zhuxin y Lunox, y tranquilo frente a Silvanna, Popol y Kupa, Hanabi, Vale y Argus; sus socios mejor medidos son Thamuz y Sun.",
+    "skills": [
+      "Cada golpe llena su indicador de valentía; lleno, su siguiente ataque básico o habilidad 1 se fortalece y le otorga un escudo. El ataque básico reforzado le hace saltar sobre el objetivo, la habilidad 1 reforzada lo ralentiza.",
+      "Dos bumeranes que dañan a los enemigos a la ida y vuelta; el segundo impacto en el mismo objetivo es menos fuerte.",
+      "Un salto en la dirección deseada que daña a los enemigos a su paso.",
+      "Un salto sobre la zona objetivo que duele y se ralentiza al aterrizar, luego diez segundos en postura de espada gigante: resistencias, habilidades reforzadas, ataques básicos más fuertes. No se puede interrumpir."
+    ],
+    "strengths": [
+      "Un escudo por cada indicador de valentía lleno",
+      "Una postura definitiva que fortalece todas tus habilidades.",
+      "Un final que no puede ser interrumpido.",
+      "Cómodo frente Silvanna según medidas."
+    ],
+    "weaknesses": [
+      "Tasa de victorias medida por debajo del promedio en cada rango",
+      "El rendimiento medido disminuye después del minuto doce",
+      "Una recarga extendida definitiva en el parche 2.1.40a",
+      "En dificultad contra Esmeralda, Claude y Harith según mediciones"
+    ],
+    "builds": [
+      {
+        "name": "carril EXP",
+        "context": "La configuración más jugada en el carril EXP: War Axe acumula ataque físico en combate hasta daño bruto, Hunter Strike lo acelera después de varios golpes al mismo objetivo y Queen's Wings proporciona PV, robo de vida de hechizos y reducción de daño cuando su PV cae bajo. Se asocia con el emblema del luchador, el talento Brave Smite y el hechizo Flicker."
+      },
+      {
+        "name": "Resistente al carril EXP",
+        "context": "Oracle en lugar de Hunter Strike, para fortalecer los escudos y las curaciones recibidas, incluidas las de su pasiva: menos jugada, para un mayor índice de victoria medido."
       }
     ]
   },
@@ -2120,6 +2211,212 @@
       {
         "name": "Carril central, Sky Piercer",
         "context": "Sky Piercer y Holy Crystal en lugar de Divine Glaive y Winter Crown, con el talento Lethal Ignition: la mitad jugado, pero con una tasa de victoria medida significativamente mayor."
+      }
+    ]
+  },
+  "luo-yi": {
+    "summary": "Maga del carril central que presenta signos de Yin y Yang y los hace reaccionar entre sí para aturdir y acercar a los enemigos, y que teletransporta a su equipo de un extremo del mapa al otro.",
+    "analysis": "Luo Yi juega con dos signos opuestos. Sus habilidades plantean signos de Yin o Yang, que duran unos segundos; Cuando dos signos opuestos están lo suficientemente cerca, desencadenan una reacción Yin-Yang que daña a los enemigos marcados, los aturde por un momento y los atrae el uno hacia el otro. Cada nueva señal colocada sobre un enemigo ya marcado le otorga un escudo, acumulable tres veces, y una aceleración que se desvanece. Su habilidad 1 proyecta energía en forma de abanico sobre el primer enemigo golpeado y los que están detrás de él, y marca a los héroes golpeados; almacena hasta cuatro cargas, recupera una con cada reacción y cambia de estado con cada lanzamiento. Su habilidad 2 hace que aparezca fuego Yang o agua Yin en el área objetivo: duele y se ralentiza significativamente por un instante, luego permanece durante unos segundos para herir a los enemigos cercanos y también puede reaccionar con un signo opuesto. La definitiva reduce sus tiempos de reutilización de forma pasiva; activada, crea un círculo de teletransportación a su alrededor y marca un destino distante, donde los héroes aliados que permanecen en el círculo son enviados después de tres segundos.\n\nSu tasa de victorias medida está por debajo del promedio en cada rango, sin grandes diferencias dependiendo de la duración del juego, un poco mejor en juegos largos. Es uno de los héroes menos jugados y casi nunca está prohibido. En Mythic, su tasa de victorias ha aumentado ligeramente en los últimos treinta días. El parche 2.1.61 revisó la distribución de su daño, fortaleció su habilidad 1 para eliminar ondas y redujo el costo de maná de sus habilidades. Las medidas la sitúan en dificultades frente a Lolita, Benedetta, Joy, Novaria y Beatrix, y tranquila frente a Estes, Uranus, Baxia, Fredrinn y Faramis; sus compañeros mejor medidos son Zhuxin y Cyclops.",
+    "skills": [
+      "Sus habilidades plantean signos de Yin o Yang; Dos signos opuestos muy cerca desencadenan una reacción que daña a los enemigos marcados, los aturde por un momento y los atrae el uno hacia el otro. Cada nueva señal sobre un enemigo marcado le otorga un escudo, acumulable tres veces, y una aceleración.",
+      "Una ola de energía en forma de abanico que daña al primer enemigo golpeado y a los que están detrás de él, y marca a los héroes golpeados. Hasta cuatro cargas, una más por cada reacción Yin-Yang; cambia de estado con cada lanzamiento.",
+      "Fuego Yang o agua Yin en el área objetivo: hiere y ralentiza significativamente por un instante, luego permanece durante unos segundos para herir a los enemigos cercanos. Puede reaccionar con signo opuesto; cambia de estado con cada lanzamiento.",
+      "Pasivo: reduce sus recargas. Activado: un círculo de teletransportación a su alrededor y un destino distante; después de tres segundos, los héroes aliados que quedan en el círculo son enviados allí."
+    ],
+    "strengths": [
+      "Un teletransporte de equipo de larga distancia.",
+      "Reacciones que aturden y acercan a los enemigos",
+      "Una habilidad 1 con cargas para hostigar",
+      "Cómodo frente a Estes, Uranus y Baxia según medidas"
+    ],
+    "weaknesses": [
+      "Tasa de victorias medida por debajo del promedio en cada rango",
+      "Reacciones que requieren alternar los dos signos.",
+      "Un mareo muy breve.",
+      "En dificultad contra Lolita, Benedetta y Joy según las medidas."
+    ],
+    "builds": [
+      {
+        "name": "Mid lane",
+        "context": "La configuración más jugada en el carril central, con diferencia: Sky Piercer ejecuta a un héroe que ha caído muy bajo, Enchanted Talisman proporciona reducción de recarga y regeneración de maná, y Glowing Wand quema objetivos y reduce su curación y escudos. Está asociado con el emblema del mago, el talento Lethal Ignition y el hechizo Flicker."
+      },
+      {
+        "name": "Penetración en el carril central",
+        "context": "Genius Wand en lugar de Glowing Wand, para reducir la defensa mágica de los héroes afectados: se jugó menos, para obtener una tasa de victoria medida ligeramente mayor."
+      }
+    ]
+  },
+  "gord": {
+    "summary": "Mago del carril central sin movilidad, que aturde con un orbe, coloca un campo de energía y barre el área con un largo rayo ajustable.",
+    "analysis": "Gord golpea desde lejos y no se mueve mucho: ninguna de sus habilidades lo mueve. Su pasiva recompensa la consistencia: después de cuatro golpes de habilidad cercanos al mismo objetivo, su siguiente habilidad agrega daño bruto y lo ralentiza, acumulando dos veces. Su habilidad 1 lanza un orbe que rebota y explota al primer enemigo golpeado: daña a los enemigos en el área, los aturde y revela su posición por un instante. Su habilidad 2 crea un campo de energía en el área objetivo, que daña continuamente a los enemigos que quedan dentro. La definitiva despliega un rayo de energía que daña a los enemigos alcanzados varias veces por segundo, y cuya dirección se corrige con el joystick mientras dispara.\n\nSu tasa de victorias medida está por encima del promedio en todos los rangos, entre los mejores treinta del juego, por una prohibición baja. Es mejor en los partidos cortos: en su punto más alto antes del minuto doce, su porcentaje de victorias cae a medida que el partido se alarga, sin caer por debajo de la media. El parche 2.1.95 redujo su daño al principio y a mitad del juego, en su pasiva y en su definitiva. Las medidas lo sitúan en dificultades frente a Natalia, Ling, Helcurt, Benedetta y Fanny, y tranquilo frente a Barats, Fredrinn, Phoveus, Lolita y Alice; sus compañeros mejor medidos son Cyclops e Hilda.",
+    "skills": [
+      "Después de cuatro golpes de habilidad cercanos al mismo objetivo, su siguiente habilidad inflige daño real adicional y la ralentiza, acumulándose dos veces.",
+      "Un orbe que rebota y explota al primer enemigo golpeado: daña a los enemigos en el área, aturdiéndolos y revelando su posición por un momento.",
+      "Un campo de energía en el área objetivo, que daña continuamente a los enemigos que permanecen dentro.",
+      "Un rayo de energía que daña a los enemigos golpea varias veces por segundo; su dirección se corrige con el joystick."
+    ],
+    "strengths": [
+      "Por encima del promedio en todos los rangos según las mediciones",
+      "Un aturdimiento que revela la ubicación de los enemigos.",
+      "Un rayo ajustable que duele continuamente.",
+      "Cómodo contra Barats, Fredrinn y Phoveus según mediciones"
+    ],
+    "weaknesses": [
+      "Sin habilidades para moverse",
+      "El rendimiento medido disminuye a medida que el juego se alarga",
+      "En dificultad contra Natalia, Ling y Helcurt según mediciones."
+    ],
+    "builds": [
+      {
+        "name": "Mid lane",
+        "context": "La configuración más jugada en el carril central: Glowing Wand quema objetivos y reduce su curación y escudos, Sky Piercer ejecuta a un héroe que ha caído muy bajo y Wishing Lantern castiga objetivos con muchos HP. Está asociado con el emblema del mago, el talento Impure Rage y el hechizo Flicker."
+      },
+      {
+        "name": "Desaceleración del carril central",
+        "context": "Ice Queen Wand en lugar de Wishing Lantern, que ralentiza a los héroes afectados por sus habilidades, con el emblema común: casi tan bien jugado, para una mayor tasa de victorias medida."
+      }
+    ]
+  },
+  "valentina": {
+    "summary": "Maga del carril central que roba la habilidad definitiva de un héroe enemigo para lanzarla en su lugar y gana experiencia y HP al dañar a los héroes.",
+    "analysis": "Valentina vive de las definitivas de los demás. La suya ralentiza a un héroe enemigo por un instante y le permite lanzar la habilidad definitiva de este héroe: luego toma la forma y el tipo de ataque básico de ese héroe durante unos segundos, sus propias habilidades siguen siendo las mismas y la habilidad definitiva robada tiene su propio nivel y una recarga más larga que la del original. Su pasiva le da experiencia adicional cada vez que daña a un héroe enemigo y convierte parte del daño en HP si este héroe no tiene un nivel superior al de ella. Su habilidad 1 duele, ralentiza y marca a los héroes golpeados; un héroe marcado, tocado de nuevo, queda aterrorizado por un momento. Su habilidad 2 la hace saltar, dispara tres proyectiles de sombra a los enemigos cercanos y se reinicia una vez; cada proyectil que impacta reduce la recarga de su habilidad 1.\n\nSus números medidos se encuentran entre los más bajos del juego: última en Epic y Legend, penúltima en Mythic, se mantiene por debajo del promedio en cada rango y sea cual sea la duración del juego. Rara vez se juega y casi nunca se prohíbe. El parche 2.1.61 fortaleció su habilidad 1, para su fase de carril y limpieza de olas, y redujo el daño de proyectil de su habilidad 2. Las medidas la colocan en dificultad contra Phoveus, Saber, Johnson, Alice y Silvanna, y tranquila contra Carmilla, Atlas, Lolita, X.Borg y Lukas; sus socios mejor medidos son, con diferencia, Zhuxin e Yve.",
+    "skills": [
+      "Experiencia extra cada vez que daña a un héroe enemigo; Si este héroe no tiene un nivel superior al de ella, parte del daño se convierte en HP para ella.",
+      "Heridas, ralentizaciones y marcas de héroes afectados; un héroe marcado, tocado de nuevo, queda aterrorizado por un momento.",
+      "Un salto que dispara tres proyectiles de sombra a los enemigos cercanos, que se vuelve a lanzar una vez; cada proyectil que impacta reduce la recarga de su habilidad 1.",
+      "Ralentiza a un héroe enemigo por un momento y le roba su habilidad definitiva: al lanzarla, toma su forma y su tipo de ataque básico durante unos segundos. La definitiva robada tiene su propio nivel y una recarga más larga que el original."
+    ],
+    "strengths": [
+      "Lanza la habilidad definitiva de un héroe enemigo.",
+      "Gana experiencia y HP dañando héroes",
+      "Significativamente más fuerte junto a Zhuxin e Yve según las mediciones.",
+      "Cómodo contra Carmilla, Atlas y Lolita según medidas."
+    ],
+    "weaknesses": [
+      "Entre las tasas de victorias más bajas medidas en cada rango",
+      "Una habilidad definitiva que vale lo que vale el héroe objetivo.",
+      "Luchando contra Phoveus, Saber y Johnson según mediciones"
+    ],
+    "builds": [
+      {
+        "name": "Mid lane",
+        "context": "La configuración más jugada en el carril central: Glowing Wand quema objetivos y reduce su curación y escudos, Lightning Truncheon hace resonar una habilidad de daño de área y Divine Glaive perfora la defensa mágica cuanto más alta es. Está asociado con el emblema del mago, el talento Impure Rage y el hechizo Flicker."
+      }
+    ]
+  },
+  "chang-e": {
+    "summary": "Maga del carril central que acosa desde lejos, ralentiza un poco más con cada golpe y se protege bajo el escudo de su luna creciente.",
+    "analysis": "Chang'e desgasta a sus objetivos desde la distancia. Cada uno de sus golpes deja una marca que ralentiza un poco más al enemigo, hasta el techo. Su habilidad 1 envía una esfera de energía que daña y ralentiza a los enemigos a su paso. Su habilidad 2 invoca la Luna Creciente: un escudo que permanece hasta que se rompe, una ligera aceleración y una aceleración más fuerte con cada habilidad lanzada; sus ataques básicos causan daño mágico adicional y cada golpe de daño mágico reduce el tiempo de reutilización de la habilidad. Mientras esté allí, la media luna duplica sus otras habilidades: cuatro esferas más, menos fuertes, con habilidad 1, y meteoros adicionales durante la definitiva. La definitiva la acelera durante cuatro segundos, durante los cuales dispara una lluvia de meteoritos en la dirección objetivo, cada uno de los cuales daña al primer enemigo golpeado, con el doble de daño a los súbditos y los creeps.\n\nSu tasa de victorias medida está por encima del promedio en Epic, promedio en Legend y luego cae a medida que subes de nivel, significativamente por debajo del promedio en Mythic Glory. Se juega bastante, desde épico hasta mítico, y rara vez se prohíbe. Es débil en los partidos cortos y mejora a medida que se hacen más largos, por encima de la media después del minuto dieciocho. El parche 2.1.61 redujo el costo de maná de sus habilidades y revisó sus estadísticas base. Las mediciones la sitúan claramente en dificultades contra Lolita, luego contra Zhuxin, Gloo, Esmeralda y Claude, y tranquila contra Diggie, Gatotkaca, Balmond, X.Borg y Martis; sus socios mejor medidos son Harley y Jawhead.",
+    "skills": [
+      "Cada uno de sus golpes deja una marca que ralentiza un poco más al enemigo, hasta el techo.",
+      "Una esfera de energía que daña y ralentiza a los enemigos a su paso; con la Luna Creciente, cuatro esferas más, menos fuertes.",
+      "Un escudo que permanece hasta que se rompe, un impulso con cada habilidad lanzada y ataques básicos que infligen daño mágico adicional. Cada golpe de daño mágico reduce su recarga.",
+      "Cuatro segundos de aceleración y una lluvia de meteoritos en la dirección apuntada, cada uno de los cuales daña al primer enemigo alcanzado; Daño duplicado en súbditos y creeps. La Luna Creciente también tiene algunos."
+    ],
+    "strengths": [
+      "Un escudo que permanece hasta que se rompe.",
+      "Disparos que cada vez se ralentizan un poco más",
+      "El rendimiento medido aumenta a medida que el juego se alarga",
+      "Por encima de la media en Epic según mediciones"
+    ],
+    "weaknesses": [
+      "Débil en partidos de menos de dieciséis minutos",
+      "Muy por debajo del promedio en Mythic Glory",
+      "Claramente en dificultades contra Lolita según las medidas."
+    ],
+    "builds": [
+      {
+        "name": "Mid lane",
+        "context": "La configuración más jugada en el carril central: Lightning Truncheon hace resonar una habilidad de daño de área, Glowing Wand quema a los objetivos y reduce su curación y escudos, y Divine Glaive perfora la defensa mágica cuanto más alta es. Está asociado con el emblema del mago, el talento Impure Rage y el hechizo Flicker."
+      },
+      {
+        "name": "Ejecución en el carril central",
+        "context": "Sky Piercer en lugar de Lightning Truncheon, para ejecutar a un héroe que ha caído muy bajo: la segunda configuración más jugada, para un índice de victoria medido un poco más bajo."
+      }
+    ]
+  },
+  "lylia": {
+    "summary": "Maga del carril central que siembra energía de sombra y la explota con Gloom, y cuya definitiva la devuelve cuatro segundos atrás.",
+    "analysis": "Lylia prepara el terreno y luego lo hace volar todo. Su habilidad 2, con cargas, condensa la energía de las sombras en el área objetivo: duele y se ralentiza significativamente por un instante. Su habilidad 1 envía a Gloom con una onda de choque que daña y ralentiza a los enemigos en una línea; Si Gloom toca la energía de las sombras, la devora y hace que explote sobre los enemigos cercanos. Cada energía devorada mejora a Gloom, hasta cinco veces: las explosiones hacen más daño y la pasiva acelera más a Lylia. Cuando Gloom golpea a un héroe enemigo, la recarga de cargas de energía avanza. La definitiva la lleva de regreso a donde estaba hace cuatro segundos, con el HP y el maná que tenía entonces, más una parte de su HP máximo, y la acelera por un instante.\n\nSu tasa de victorias medida está un poco por encima del promedio de Épico a Mítico, luego cae por debajo en Honor y Gloria Mítica. Se juega cada vez más en los últimos treinta días, con una prohibición baja pero ligeramente creciente. Es mejor en partidos cortos: por encima de la media antes del minuto doce, por debajo de la media después. El parche 2.1.61 redujo el costo de maná de sus habilidades 1 y 2. Las medidas la colocan en dificultad contra Joy, Mathilda, Kaja, Rafaela y Bruno, y tranquila contra Johnson, Baxia, Alpha, Hanabi y Grock; sus mejores compañeros medidos son Zhuxin y Valentina.",
+    "skills": [
+      "Gloom la acelera; cada energía de sombra que devora lo mejora, hasta cinco veces, aumentando la aceleración y el daño de las explosiones.",
+      "Gloom se lanza con una onda de choque que daña y ralentiza a los enemigos en línea; si toca la energía de las sombras, la devora y hace que explote.",
+      "Energía de sombra en el área objetivo, que duele y se ralentiza significativamente por un instante; Devorado por Gloom, explota sobre los enemigos cercanos. Funciona en cargas, que regresan más rápido cuando Gloom golpea a un héroe.",
+      "La devuelve a donde estaba hace cuatro segundos, con el HP y el maná que tenía entonces, más una parte de su HP máximo, y la acelera por un instante."
+    ],
+    "strengths": [
+      "Una habilidad definitiva que la recupera con su HP anterior.",
+      "Explosiones cada vez más fuertes a medida que Gloom mejora",
+      "Por encima de la media antes del minuto doce según las mediciones",
+      "Cómodo contra Johnson, Baxia y Alpha según mediciones"
+    ],
+    "weaknesses": [
+      "Por debajo del promedio en Honor y Gloria Mítica",
+      "Rendimiento medido por debajo del promedio después del minuto doce",
+      "En dificultad contra Joy, Mathilda y Kaja según las medidas."
+    ],
+    "builds": [
+      {
+        "name": "Mid lane",
+        "context": "La configuración más jugada en el carril central, con el mismo trío en segundo y tercer lugar, solo cambia el hechizo: Enchanted Talisman proporciona reducción de recarga y regeneración de maná, Glowing Wand quema objetivos y reduce su curación y escudos, y Wishing Lantern castiga objetivos con mucho HP. Está asociado con el emblema del mago, el talento Lethal Ignition y el hechizo Purify."
+      }
+    ]
+  },
+  "harith": {
+    "summary": "Mago del carril dorado que realiza saltos bajo escudo, cuya falla reduce las recargas y que roba más vida cuantos más enemigos haya alrededor.",
+    "analysis": "Harith vive de sus saltos. Su habilidad 2 lo hace saltar, le otorga un escudo acumulable tres veces y fortalece su siguiente ataque básico, que inflige daño mágico y ralentiza; Tocar a un enemigo reduce significativamente el tiempo de reutilización de la habilidad. Su habilidad 1 crea un duplicado de él a distancia: cada uno envía una ola hacia el otro, que daña a los enemigos en su camino, y las olas explotan cuando se encuentran; causa más daño a los creeps. La definitiva abre una grieta que reduce inmediatamente la recarga de su habilidad 2 y ralentiza continuamente a los héroes enemigos que se encuentran dentro; Cada salto a la grieta reduce aún más los tiempos de reutilización de sus habilidades 1 y 2, y gana resistencia. Su pasiva le otorga un robo de vida híbrido por cada héroe enemigo cercano, hasta cinco.\n\nSu tasa de victorias medida está por debajo del promedio en todos los rangos, la más baja en Mythic. Está entre los héroes menos jugados y menos prohibidos. Está en su mejor momento antes del minuto doce, sin llegar al promedio, luego decae. El parche 2.1.67 revisó su curva de poder manteniendo fuerte su inicio de juego, para abrirle también la jungla: más daño a los creeps y un ataque reforzado más fuerte. Las mediciones lo colocan claramente en dificultades contra Phoveus, luego contra Edith, Alucard, Minsitthar y Karrie, y tranquilo contra Lolita, Yve, Johnson, Suyou y Kagura; sus mejores compañeros medidos son los tiradores, con Beatrix y Clint a la cabeza.",
+    "skills": [
+      "Robo de vida híbrido para cada héroe enemigo cercano, hasta cinco.",
+      "Un duplicado de él a distancia: cada uno envía una onda hacia el otro, que daña a los enemigos a su paso, y ambos explotan cuando se encuentran. Más daño a los pelos de punta.",
+      "Un salto, un escudo que se acumula tres veces y un ataque básico potenciado que inflige daño mágico y ralentiza. Golpear a un enemigo reduce significativamente la recarga; Ataque reforzado menos fuerte a las torretas.",
+      "Un defecto que reduce inmediatamente la recarga de su habilidad 2 y ralentiza continuamente a los héroes enemigos que se encuentran dentro; cada salto hacia adentro reduce aún más las recargas de sus habilidades 1 y 2. Gana resiliencia."
+    ],
+    "strengths": [
+      "Saltos repetidos gracias a las reducciones de recarga",
+      "Un escudo acumulativo con cada salto.",
+      "Un robo de vida que crece con el número de enemigos cercanos.",
+      "Cómodo contra Lolita, Yve y Johnson según medidas."
+    ],
+    "weaknesses": [
+      "Tasa de victorias medida por debajo del promedio en cada rango",
+      "El rendimiento medido disminuye después del minuto doce",
+      "Claramente en dificultades contra Phoveus según las mediciones."
+    ],
+    "builds": [
+      {
+        "name": "Gold lane",
+        "context": "La configuración más jugada en Gold Lane, con diferencia: Starlium Scythe agrega daño bruto y una desaceleración al ataque básico que sigue a una habilidad, Feather of Heaven daño mágico a cada ataque básico y Holy Crystal aumenta enormemente su poder mágico. Está asociado con el emblema del mago, el talento Impure Rage y el hechizo Purify."
+      }
+    ]
+  },
+  "yve": {
+    "summary": "Maga del carril central que controla un gran campo de estrellas durante largos segundos y sus habilidades la protegen con escudos.",
+    "analysis": "Yve controla un área grande desde lejos. Su pasiva le otorga un escudo cada vez que sus habilidades dañan a un héroe enemigo, hasta tres. Su habilidad 1, con recarga corta, explota energía en el área objetivo y la acelera si golpea, la mitad en un enemigo que no es un héroe. Su habilidad 2 hace aparecer un cristal que daña a los enemigos cercanos; reiniciado, le hace disparar un rayo en la dirección deseada durante unos segundos, lo que duele y se ralentiza, un poco más con cada impacto en el mismo objetivo. La definitiva crea un campo de estrellas que dura quince segundos: al tocar la pantalla, golpea una zona, al deslizarse, dibuja una línea que duele continuamente y se ralentiza, hasta veinte veces. Los enemigos que entran o salen del campo quedan inmovilizados por un instante, una vez cada uno. Durante este tiempo, no puede ser desplazada, y el campo permanece aunque ella sea controlada, salvo por supresión.\n\nSu tasa de victorias medida está por encima del promedio en cada rango, entre los quince primeros en Epic, donde ha aumentado significativamente en los últimos treinta días. Sin embargo, es una de las heroínas menos jugados y menos prohibidos del juego. Es muy fuerte en los partidos cortos, luego decae y queda por debajo del promedio después del minuto catorce. El parche 2.1.61 redujo su desaceleración, fortaleció su escudo pasivo y modificó la cámara de su habilidad definitiva. Las mediciones la sitúan claramente cómoda contra Lolita, luego contra Barats, X.Borg, Hylos y Akai, y en dificultades contra Fanny, Freya, Harith, Ixia y Hayabusa; sus mejores compañeros medidos son, con diferencia, Zhuxin y Valentina.",
+    "skills": [
+      "Un escudo cada vez que sus habilidades dañan a un héroe enemigo, hasta tres.",
+      "Una explosión de energía en el área objetivo; Golpear a un enemigo la acelera, la mitad si no es un héroe. Recarga corta.",
+      "Un cristal que daña a los enemigos cercanos. Relanzado: dispara un rayo en la dirección deseada durante unos segundos, que duele y se ralentiza, un poco más con cada impacto en el mismo objetivo.",
+      "Un campo de estrellas de quince segundos: golpea una zona allí tocando la pantalla, o dibuja una línea que duele y frena deslizándose, hasta veinte veces. Los enemigos que entran o salen quedan inmovilizados por un momento; no puede ser desplazada durante este tiempo."
+    ],
+    "strengths": [
+      "Por encima del promedio en todos los rangos según las mediciones",
+      "Una definitiva de área que dura e inmoviliza al entrar y salir.",
+      "Escudos para cada habilidad que afecta a un héroe.",
+      "Claramente cómoda frente a Lolita según medidas."
+    ],
+    "weaknesses": [
+      "Rendimiento medido por debajo del promedio después del minuto catorce",
+      "Ralentizaciones reducidas en el parche 2.1.61",
+      "En dificultad contra Fanny, Freya y Harith según las medidas."
+    ],
+    "builds": [
+      {
+        "name": "Mid lane",
+        "context": "La configuración más jugada en el carril central: Glowing Wand quema objetivos y reduce su curación y escudos, Genius Wand reduce la defensa mágica de los héroes golpeados y Brute Force Breastplate proporciona HP y defensa, y reduce la duración de los controles sufridos una vez que sus cargas están llenas. Se asocia con el emblema común, el talento Impure Rage y el hechizo Flicker."
+      },
+      {
+        "name": "Daños en el carril central",
+        "context": "Wishing Lantern en lugar de Brute Force Breastplate, para castigar a los objetivos con muchos HP: menos jugados, para una tasa de victoria medida ligeramente mayor."
       }
     ]
   },
@@ -2645,6 +2942,70 @@
       }
     ]
   },
+  "wanwan": {
+    "summary": "Tiradora de la línea dorada que salta después de cada flecha, golpea los puntos débiles de sus objetivos y solo puede lanzar su habilidad definitiva, intocable, una vez que todos estos puntos han sido alcanzados.",
+    "analysis": "Wanwan dispara y se mueve constantemente: después de cada flecha de sus ataques básicos, puede dar un pequeño salto, incluso más rápido cuanto más velocidad de ataque tenga. Sus ataques exponen los puntos débiles y la posición de los héroes golpeados; Golpear un punto débil causa daño verdadero adicional y aumenta el daño de ataques posteriores al objetivo. Su habilidad 1 lanza un trago de fuego que se convierte en tres dagas giratorias, que regresan hacia ella, dañando y ralentizando a los enemigos en su camino; Un enemigo alcanzado dos veces por dagas queda inmovilizado por un momento. Su habilidad 2 elimina todos sus efectos negativos y dispara agujas en todas direcciones. La definitiva sólo se lanza contra un héroe cuyos puntos débiles han sido todos alcanzados: se eleva, intocable y acelerada, y lo acribilla a flechas; si el objetivo muere, cambia a otro héroe dentro del alcance, gana velocidad de ataque y prolonga la definitiva hasta tres veces. Estas flechas cuentan como ataques básicos.\n\nSu tasa de victorias medida está por debajo del promedio en todos los rangos y se encuentra entre los héroes menos jugados y menos prohibidos. Es muy débil en los partidos cortos, luego cada vez más fuerte a medida que se alargan, por encima de la media a partir del minuto dieciocho. El parche 2.1.67 reforzó su fase de carril: más daño para las dagas de su habilidad 1, pero un mayor coste de maná para su habilidad 2. Las mediciones la sitúan claramente en dificultad contra Phoveus, luego contra Lunox, Faramis, Bruno y Cyclops, y claramente a gusto contra Yin e Ixia, luego contra Atlas, Gloo y Guinevere; sus socios mejor medidos son Harith y Angela.",
+    "skills": [
+      "Sus ataques exponen los puntos débiles y la posición de los héroes golpeados; Golpear un punto débil causa daño verdadero adicional y aumenta el daño de sus siguientes ataques. Un pequeño salto después de cada flecha, más rápido con velocidad de ataque.",
+      "Una golondrina de fuego que se convierte en tres dagas, que regresan a ella, dañando y ralentizando a los enemigos en su camino; Golpeado dos veces, un enemigo queda inmovilizado por un momento.",
+      "Elimina todos los efectos negativos y dispara agujas en todas direcciones, dañando a los enemigos golpeados.",
+      "Sólo sobre un héroe cuyos puntos débiles han sido tocados: intocable y acelerada, lo acribilla a flechazos; si el objetivo muere, cambia a otro héroe dentro del alcance y extiende la habilidad definitiva hasta tres veces."
+    ],
+    "strengths": [
+      "Se deshace de todos sus efectos negativos con su habilidad 2",
+      "Intocable durante su definitiva",
+      "Un pequeño salto después de cada flecha.",
+      "Claramente cómodo contra Yin e Ixia según las medidas."
+    ],
+    "weaknesses": [
+      "Tasa de victorias medida por debajo del promedio en cada rango",
+      "Muy débil en juegos cortos.",
+      "Una habilidad definitiva que requiere atacar todos los puntos débiles del objetivo.",
+      "Claramente en dificultades contra Phoveus según las mediciones."
+    ],
+    "builds": [
+      {
+        "name": "Gold lane",
+        "context": "La configuración más jugada en Gold Lane: Corrosion Scythe ralentiza y acelera con cada ataque básico, Windtalker agrega un movimiento AoE regular, Sky Piercer ejecuta a un héroe caído muy bajo y Demon Hunter Sword agrega daño según el HP actual del objetivo y una curación por ataque. Se asocia con el emblema del tirador, el talento Weakness Finder y el hechizo Inspire."
+      },
+      {
+        "name": "Revisión del carril dorado",
+        "context": "Rose Gold Meteor y Haas' Claws después de los mismos dos primeros elementos, para robo de vida, un escudo cuando el HP baja y golpes críticos: la mitad de juego, para una tasa de victoria medida significativamente mayor."
+      }
+    ]
+  },
+  "kimmy": {
+    "summary": "Tiradora de daño mágico que dispara sin parar y sin dejar de moverse, vuela sobre las paredes y atrae a los héroes enemigos al centro de su campo de fuerza.",
+    "analysis": "Kimmy dispara mientras se mueve: su arma causa daño mágico, puede moverse en una dirección y apuntar en otra, y nunca deja de moverse para disparar, pero no fija ningún objetivo. Tocar enemigos llena su indicador Starlium; lleno, fortalece sus ataques básicos, que atraviesan objetivos. No se beneficia de la velocidad de ataque, convertida en poder mágico. Su habilidad 1 la hace volar con su jetpack: se deshace de las ralentizaciones y se vuelve inmune a ellas, atraviesa paredes, gana una fuerte aceleración que se desvanece y dispara cuatro proyectiles que dañan y ralentizan a los enemigos cercanos. Su habilidad 2 dispara un rayo que daña e inmoviliza a los enemigos a su paso. La definitiva dispara un pulso que explota y crea un campo de fuerza que se ralentiza; un segundo después, el campo se estrecha, atrae a los héroes enemigos hacia su centro, les inflige daño según su HP máximo y los vuelve a ralentizar.\n\nSu tasa de victorias medida está por debajo del promedio en todos los rangos e independientemente de la duración del juego, es la más baja en Mythic. Se sigue jugando bastante, pero cada vez menos en los últimos treinta días. El parche 2.1.61 sólo afectó a sus estadísticas básicas, para alinearlas con las de los magos. Las mediciones la sitúan en dificultades frente a Karina, Lolita, Fanny, Natalia y Arlott, y tranquila frente a Sun, Atlas, Hylos, Uranus y Hanzo; sus compañeros mejor medidos son Estes y Valentina.",
+    "skills": [
+      "Dispara daño mágico mientras se mueve, sin poder fijar un objetivo. Tocar enemigos llena su indicador Starlium; lleno, sus ataques básicos se fortalecen y atraviesan objetivos. Su velocidad de ataque adicional se convierte en poder mágico.",
+      "Vuela: se deshace de las ralentizaciones y se vuelve inmune a ellas, atraviesa paredes y gana una fuerte aceleración. Dispara cuatro proyectiles que dañan y ralentizan a los enemigos cercanos.",
+      "Un rayo que daña e inmoviliza a los enemigos a su paso; cada héroe golpeado llena su indicador Starlium.",
+      "Un pulso que explota y crea un campo de fuerza que frena; un segundo después, se tensa, atrae a los héroes enemigos hacia su centro, les inflige daño según su HP máximo y los ralentiza."
+    ],
+    "strengths": [
+      "Dispara sin dejar de moverse",
+      "Una habilidad 1 que atraviesa paredes e ignora las desaceleraciones.",
+      "Una habilidad definitiva que atrae a los héroes e inflige daño según su HP máximo.",
+      "Cómodo contra Sun, Atlas e Hylos según medidas."
+    ],
+    "weaknesses": [
+      "Tasa de victorias medida por debajo del promedio en cada rango",
+      "Sin objetivo fijo: cada disparo está dirigido",
+      "No aproveches la velocidad de ataque.",
+      "En dificultad contra Karina, Lolita y Fanny según las medidas"
+    ],
+    "builds": [
+      {
+        "name": "Gold lane",
+        "context": "La configuración más jugada en Gold Lane, que también se encuentra en Mid Lane: Feather of Heaven agrega daño mágico a cada ataque básico, con robo de vida, Sky Piercer ejecuta a un héroe que ha caído muy bajo y Concentrated Energy acumula poder mágico al infligir daño mágico. Está asociado con el emblema del mago, el talento Weakness Finder y el hechizo Purify."
+      },
+      {
+        "name": "Mid lane",
+        "context": "La configuración más jugada en el carril central: Divine Glaive en lugar de Concentrated Energy, que perfora más la defensa mágica cuanto más alta es. En Gold Lane, se juega menos y se gana menos."
+      }
+    ]
+  },
   "estes": {
     "summary": "La curación más cruda del juego: su habilidad definitiva regenera a todo el equipo durante varios segundos.",
     "analysis": "Estes no hace más que sanar, pero lo hace a un volumen que ningún otro soporte alcanza. En una pelea prolongada en torno a un objetivo, su habilidad definitiva puede anular el daño sostenido de toda una composición.\n\nEsto también lo convierte en el héroe que más depende del contexto de todo el juego. Contra un equipo que compra reducción de curación, o que tiene una iniciación capaz de eliminarlo primero, se vuelve casi inútil. Sólo proporciona ralentización de área, poco daño y ninguna movilidad: si no cura, no existe.",
@@ -2925,6 +3286,97 @@
       {
         "name": "Deambular, Dominance Ice",
         "context": "Dominance Ice en lugar de Guardian Helmet, para resistencias y reducción de la curación y de los escudos de los enemigos cercanos: casi igual de bien, para un índice de victoria medido un poco más bajo."
+      }
+    ]
+  },
+  "faramis": {
+    "summary": "Soporte y mago que atraviesa paredes para marcar y luego atraer a los héroes enemigos. Su habilidad definitiva hace que sus aliados pasen al estado fantasma, seguido de una breve resurrección.",
+    "analysis": "Faramis se alimenta de almas. Cuando sus habilidades dañan a un héroe o una invocación enemiga, dejan fragmentos de alma; al recolectarlos, recupera HP y gana poder mágico acumulativo, y al morir los consume para reducir su tiempo de reaparición. Su habilidad 1 le hace pasar unos segundos en las sombras: gana fuertes aceleraciones y resistencias, atraviesa paredes, hiere y marca a los héroes enemigos que toca; Al salir de las sombras, si reinicia la habilidad antes, atrae a todos los héroes marcados hacia él y los daña nuevamente. Su habilidad 2, con una breve recarga, duele en forma de abanico frente a él, luego la energía rebota en los enemigos cercanos. La definitiva transforma su entorno en un reino de los muertos durante seis segundos: los héroes aliados en el interior, incluido él mismo, se convierten en fantasmas, con HP y aceleración adicionales; cuando este estado se rompe, se purgan de sus efectos negativos y entran brevemente en un estado de resurrección. Abandonar el reino pone fin al estado de espectro.\n\nSu tasa de victorias medida está por debajo del promedio desde Epic hasta Mythic Honor, luego por encima del promedio en Mythic Glory, y se encuentra entre los héroes menos jugados en cada rango. Mejora a medida que avanza el juego. En Epic, su tasa de victorias ha disminuido en los últimos treinta días. El parche 2.1.61 varió la recarga de su habilidad definitiva según el tiempo del juego y aumentó el coste de maná de sus habilidades 1 y 2. Las mediciones lo sitúan claramente en dificultad contra Estes, luego contra Edith, Angela, Alice y Julian, y claramente a gusto contra Gloo, luego contra Wanwan, Sun, Chip y Ling; sus mejores compañeros medidos son Chip y Kaja.",
+    "skills": [
+      "Sus habilidades dejan fragmentos de alma en invocaciones y héroes enemigos heridos; recogerlos restaura HP y le otorga poder mágico, que puede acumularse. Cuando muere, reducen su tiempo de reaparición.",
+      "Unos segundos en la sombra: fuerte aceleración, resistencia, cruce de paredes; Daña y marca a los héroes enemigos golpeados. Al salir de las sombras, o al volver a tirar, atrae hacia él a los héroes marcados y los daña.",
+      "Hiere en forma de abanico frente a él, luego la energía rebota hacia los enemigos cercanos. Recarga corta.",
+      "Un reino de los muertos de seis segundos: los héroes aliados en el interior, incluido él mismo, se convierten en fantasmas, con HP y aceleración adicionales. Cuando este estado se rompe, se purgan de sus efectos negativos y entran brevemente en un estado de resurrección."
+    ],
+    "strengths": [
+      "Una habilidad definitiva que protege a todos los aliados que permanecen en su zona.",
+      "Camina a través de paredes y atrae héroes marcados.",
+      "El rendimiento medido aumenta a medida que el juego se alarga",
+      "Claramente cómodo contra Gloo según las medidas."
+    ],
+    "weaknesses": [
+      "Entre los héroes menos jugados en cada rango.",
+      "Por debajo del promedio de honor épico a mítico",
+      "Una habilidad definitiva que solo protege a los aliados que permanecen en su zona.",
+      "Claramente en dificultades contra Estes según las mediciones."
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "La configuración más jugada en itinerancia: Glowing Wand quema objetivos y reduce su curación y escudos, Holy Crystal aumenta enormemente su poder mágico y Blood Wings proporciona un escudo que se regenera fuera del combate. Está asociado con el Emblema del Asesino, el Talento Impure Rage y el Hechizo Flicker."
+      },
+      {
+        "name": "Mid lane",
+        "context": "La configuración más jugada en el carril central: Glowing Wand, Lightning Truncheon que refleja una habilidad de daño de área y Genius Wand que reduce la defensa mágica de los héroes afectados, con el emblema del mago, para una alta tasa de victoria medida."
+      }
+    ]
+  },
+  "lolita": {
+    "summary": "Soporte deambulante que refleja proyectiles detrás de su escudo, protege a sus aliados con cada habilidad y aturde durante mucho tiempo con un golpe de martillo cargado.",
+    "analysis": "Lolita protege avanzando. Su pasiva le otorga regularmente un escudo, más a menudo a medida que su definitiva sube de nivel, y cada habilidad que lanza también protege a los héroes aliados cercanos, acumulándose tres veces. Su habilidad 1 la hace apresurarse; su siguiente ataque básico la lanza hacia el objetivo, al que daña y aturde por un instante, con el doble de daño a los súbditos. Su habilidad 2 le hace levantar su escudo durante unos segundos: refleja todos los ataques básicos a distancia y todos los proyectiles que llegan de frente, hasta que se rompe después de suficiente daño y fuertes controles lo interrumpen. La definitiva se carga hasta dos segundos, ralentizando enormemente a los enemigos en abanico frente a ella, luego golpea el suelo con su martillo: cuanto más larga es la carga, más fuerte es el daño y el aturdimiento. Puede volver a lanzar la habilidad definitiva para acertar antes.\n\nSu tasa de victorias medida se encuentra entre las mejores del juego: entre los diez primeros en Leyenda, Mítico y Honor Mítico, y por encima del promedio en todos los rangos. Sin embargo, se encuentra entre las heroínas menos jugadas y casi nunca está prohibida. Se mantiene por encima de la media independientemente de la duración del partido, un poco menos fuerte después del minuto dieciocho. El parche 2.1.40 hizo que el escudo de su pasiva fuera más frecuente en la mitad y el final del juego y aumentó el daño y la desaceleración de su habilidad definitiva, pero eliminó de sus habilidades el escudo que regularmente les daba a sus aliados. Las mediciones la sitúan claramente cómoda contra Cyclops, luego contra Edith, Chang'e, Bane y Harley, y claramente en dificultades contra Zhuxin e Yve, luego contra Kadita, Esmeralda y Aurora; sus compañeros mejor medidos son Saber y Kalea.",
+    "skills": [
+      "Regularmente un escudo para ella, más a menudo a medida que su definitiva sube de nivel; Cada habilidad lanzada también protege a los héroes aliados cercanos. Acumulado tres veces.",
+      "Corre hacia adelante; su siguiente ataque básico la lanza hacia el objetivo, dañándolo y aturdiéndolo por un momento. Doble daño a los minions.",
+      "Levanta su escudo durante unos segundos y refleja ataques básicos a distancia y proyectiles que vienen desde el frente; se rompe después de sufrir suficiente daño y controles fuertes lo interrumpen.",
+      "Una carga de hasta dos segundos que ralentiza enormemente a los enemigos en abanico frente a ella, luego un martillazo cuyo daño y aturdimiento aumentan con la carga. Se puede relanzar para golpear antes."
+    ],
+    "strengths": [
+      "Entre las diez tasas de victorias más altas medidas en Leyenda, Mítico y Honor Mítico",
+      "Refleja ataques a distancia y proyectiles.",
+      "Una habilidad definitiva que aturde durante mucho tiempo una vez cargada.",
+      "Claramente cómodo contra Cyclops según las medidas."
+    ],
+    "weaknesses": [
+      "Una referencia que sólo protege a un lado",
+      "Una habilidad definitiva para cargar y aturdir durante mucho tiempo.",
+      "Claramente en dificultades contra Zhuxin e Yve según las mediciones."
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "La configuración más jugada en itinerancia: Flask of the Oasis protege a un aliado caído con un escudo y luego reduce sus recargas, Chastise Pauldron reduce la velocidad de ataque de quienes lo golpean y Guardian Helmet aporta muchos HP y regeneración. Está asociado con el emblema del tanque, el talento Focusing Mark y el hechizo Revitalize."
+      },
+      {
+        "name": "Soporte de roaming",
+        "context": "Flask of the Oasis con Dominance Ice y Radiant Armor, el emblema de apoyo y el talento Concussive Blast: menos jugado, para una tasa de victorias medida más alta."
+      }
+    ]
+  },
+  "chip": {
+    "summary": "Soporte itinerante que abre portales para llevar a su equipo a un héroe enemigo, se protege golpeando a los enemigos y come chips para curarse.",
+    "analysis": "Chip mueve a su equipo. La definitiva coloca un portal principal sobre un héroe enemigo: lo lastima y lo ralentiza por un momento, luego, después de un retraso, lo lastima más fuerte y lo inmoviliza. Al mismo tiempo, aparecen portales de enlace cerca de héroes aliados distantes y detrás de la base aliada; Durante unos segundos, los héroes de ambos equipos pueden usarlos para llegar al portal principal, y los aliados que lo hagan obtienen velocidad y un escudo. Permanecer dos segundos en el portal principal devuelve al portal de partida. Su habilidad 1, con breve recarga, golpea el suelo: hiere según el HP máximo del objetivo y marca a los enemigos golpeados; tocar a un héroe le otorga un escudo, más grande por cada héroe adicional, y su siguiente ataque básico, desde la distancia, detona las marcas de los enemigos cercanos para dañarlos y aturdirlos. Su habilidad 2 lo lanza a toda velocidad durante unos segundos, y su siguiente ataque básico hace que cargue contra el enemigo, quien es empujado ligeramente hacia atrás. Fuera del combate, su pasiva le hace comer patatas fritas, y cada paquete terminado le devuelve HP según los que haya perdido.\n\nSu tasa de victorias medida está por debajo del promedio en todos los rangos e independientemente de la duración del juego, y se encuentra entre los héroes menos jugados. En Epic, su tasa de victorias ha disminuido en los últimos treinta días. El parche 2.1.88 aumentó su HP para alinearlo con otros héroes errantes. Las mediciones lo sitúan en dificultades frente a Alice, Baxia, Carmilla, Marcel y Faramis, y tranquilo frente a Helcurt, Selena, Mathilda, Rafaela y Franco; sus mejores compañeros medidos son, claramente, Floryn, luego Carmilla y Odette.",
+    "skills": [
+      "Fuera del combate, come patatas fritas; cada paquete terminado le devuelve VP según los que perdió.",
+      "Golpea el suelo: hiere según el HP máximo del objetivo y marca a los enemigos golpeados; un escudo si golpea a un héroe, más grande por cada héroe más. Su siguiente ataque básico, desde la distancia, explota las marcas para dañar y aturdir.",
+      "Unos segundos a toda velocidad; Su siguiente ataque básico hace que cargue contra el enemigo, dañándolo y derribándolo ligeramente.",
+      "Un portal principal sobre un héroe enemigo, que lo daña, lo ralentiza y luego lo inmoviliza; enlaza portales cerca de aliados distantes y detrás de la base conducen allí. Los aliados que los usan obtienen aceleración y un escudo; Los enemigos también pueden tomarlos prestados."
+    ],
+    "strengths": [
+      "Una habilidad definitiva que enfrenta a todo el equipo contra un héroe enemigo.",
+      "Un escudo que crece con el número de héroes golpeados.",
+      "Recupera HP fuera de combate",
+      "Significativamente más fuerte junto a Floryn según las mediciones."
+    ],
+    "weaknesses": [
+      "Tasa de victorias medida por debajo del promedio en cada rango",
+      "Portales que los enemigos también pueden usar",
+      "Entre los héroes menos jugados.",
+      "En dificultad contra Alice, Baxia y Carmilla según las medidas."
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "La build más jugada en roaming, con diferencia: Fleeting Time reduce la recarga del ultimate con cada eliminación o asistencia, Chastise Pauldron reduce la velocidad de ataque de quienes lo golpean y Antique Cuirass reduce el daño físico de quienes lo golpean con una habilidad. Se asocia con el emblema de apoyo, el talento Concussive Blast y el hechizo Flicker."
       }
     ]
   },
@@ -3340,6 +3792,128 @@
       {
         "name": "Selva, Antique Cuirass",
         "context": "Antique Cuirass en lugar de Cursed Helmet, contra daño físico: casi también se juega en todos los rangos, el más jugado desde Leyenda hasta Honor mítico, para una tasa de victoria medida un poco más baja."
+      }
+    ]
+  },
+  "uranus": {
+    "summary": "Tanque de carril EXP con daño mágico que se regenera cuanto más daño recibe y cuya habilidad máxima lo libera de ralentizaciones.",
+    "analysis": "Uranus se alimenta de los golpes que recibe: cada ataque sufrido le otorga una carga de Radiancia, hasta veinte, y recupera HP a intervalos regulares cuantas más cargas tenga. Su habilidad 1, con un breve tiempo de reutilización, hace girar dos hojas de energía a su alrededor que dañan y ralentizan a los enemigos, y el daño aumenta con sus cargas. Su habilidad 2 lo hace correr hacia el área objetivo: daña a los enemigos en el camino y al llegar, los ralentiza y se cubre con un escudo que explota al final o cuando se rompe, dañando a los enemigos cercanos. La definitiva lo libera de las ralentizaciones, restaura su HP, le da un fuerte impulso que se desvanece y cinco acumulaciones de Radiance a la vez, y aumenta los escudos y la regeneración que recibe durante ocho segundos.\n\nSu tasa de victorias medida está por encima del promedio en Epic y Legend, promedio en Mythic y luego por debajo en Honor y Mythic Glory. Se juega poco y rara vez se prohíbe. Es muy fuerte en partidos cortos, luego cae a medida que se hacen más largos, por debajo del promedio después del minuto dieciséis. El parche 2.2.23 hizo que el daño del área de sus ataques básicos fuera mágico. Las medidas lo sitúan en dificultades contra Dyrroth, Aldous, Karrie, Estes y Angela, y tranquilo contra Gatotkaca, Yin, Argus, Zhask y Yi Sun-shin; sus socios mejor medidos son Angela y Bane.",
+    "skills": [
+      "Cada ataque sufrido le otorga una carga, hasta veinte; recupera HP a intervalos regulares, especialmente cuantas más cargas tiene.",
+      "Dos espadas de energía que giran a su alrededor, dañando y ralentizando a los enemigos; El daño aumenta con sus cargas de Radiancia. Recarga corta.",
+      "Corre hacia el área objetivo, dañando y ralentizando a los enemigos, y te cubre con un escudo que explota al final o cuando se rompe, dañando a los enemigos cercanos.",
+      "Elimina las desaceleraciones, restaura HP, lo acelera enormemente y le otorga cinco cargas de Radiance; Durante ocho segundos, los escudos y la regeneración que recibe aumentan."
+    ],
+    "strengths": [
+      "Una regeneración que crece a medida que absorbe.",
+      "Una habilidad definitiva que lo libera de ralentizaciones y lo acelera enormemente.",
+      "Muy fuerte en juegos cortos según medidas.",
+      "Cómodo contra Gatotkaca, Yin y Argus según medidas."
+    ],
+    "weaknesses": [
+      "Rendimiento medido por debajo del promedio después del minuto dieciséis",
+      "Por debajo del promedio en Honor y Gloria Mítica",
+      "En dificultad contra Dyrroth, Aldous y Karrie según mediciones"
+    ],
+    "builds": [
+      {
+        "name": "carril EXP",
+        "context": "La configuración más jugada en el carril EXP: Oracle fortalece la curación y los escudos recibidos, Dominance Ice proporciona resistencias que aumentan con la cantidad de enemigos cercanos y reduce su curación y escudos, y Chastise Pauldron reduce la velocidad de ataque de quienes lo golpean. Se asocia con el emblema común, el talento Concussive Blast y el hechizo Revitalize."
+      },
+      {
+        "name": "Carril EXP Thunder Belt",
+        "context": "Thunder Belt en lugar de Chastise Pauldron, para causar daño bruto alrededor del objetivo cada cuatro segundos en un ataque básico: casi tan bien jugado, para una tasa de victoria medida ligeramente mayor."
+      }
+    ]
+  },
+  "gatotkaca": {
+    "summary": "Tanque deambulante y de carril EXP que se burla de los enemigos, salta sobre ellos para lanzarlos al aire y gana defensa a medida que pierde HP.",
+    "analysis": "Gatotkaca aprovecha para atacar. Su pasiva le otorga defensa física según los HP que ha perdido, y rabia a medida que recibe daño; Más allá de un umbral, su siguiente ataque básico consume toda su ira para infligir daño adicional y restaurar HP. Su habilidad 1 golpea el suelo y crea una zona fracturada que daña, luego daña cada segundo y ralentiza a los enemigos que quedan dentro. Su habilidad 2 se canaliza y luego lo lanza hacia adelante con un grito que provoca a los enemigos en su camino, obligados a atacarlo; La duración y la distancia de la provocación aumentan con el tiempo de canalización, y cancelarla restaura la mitad del tiempo de reutilización restante. La habilidad definitiva le hace saltar sobre el área objetivo: daña a los enemigos cercanos y los lanza por los aires, más tiempo en el centro, mientras que los que están en el borde son atraídos hacia el centro. La cámara sigue el área objetivo sin proporcionar visión.\n\nSu tasa de victorias medida se encuentra entre las más bajas del juego, desde Legend hasta Mythic Glory, y por debajo del promedio en Epic, donde, sin embargo, se encuentra entre los héroes más jugados. Es muy flojo en partidos cortos y mejora a medida que se van haciendo más largos, sin llegar a la media. El parche 2.1.88 aumentó su HP y su defensa física básica para su supervivencia al principio y a la mitad del juego, y el servidor avanzado está probando en el parche 2.2.32 una cámara que permanece en la zona de aterrizaje durante su habilidad definitiva. Las medidas lo sitúan en dificultades frente a X.Borg, Lesley, Uranus, Aldous y Mathilda, y tranquilo frente a Odette, Saber, Miya, Zilong y Argus; sus mejores compañeros medidos son Angela y Floryn.",
+    "skills": [
+      "Defensa física dependiendo del HP perdido y rabia cuando recibe daño; Más allá de un umbral, su siguiente ataque básico consume toda su ira para infligir daño adicional y restaurar HP.",
+      "Golpea el suelo y crea una zona fracturada que daña, luego daña cada segundo y ralentiza a los enemigos que quedan dentro.",
+      "El propio Channels luego lo lanza hacia adelante, provocando que los enemigos a su paso se vean obligados a atacarlo; La duración y la distancia aumentan con la tubería. Al cancelarlo se devuelve la mitad de la recarga restante.",
+      "Un salto sobre el área objetivo que daña a los enemigos cercanos y los lanza por los aires, más largo en el centro; los que están en el borde son atraídos hacia el centro."
+    ],
+    "strengths": [
+      "Una burla que obliga a los enemigos a atacarlo.",
+      "Un área definitiva que se lanza al aire y atrae a los enemigos desde el borde.",
+      "Más resistente a medida que pierde HP.",
+      "Cómodo contra Odette, Saber y Miya según medidas"
+    ],
+    "weaknesses": [
+      "Entre las tasas de victorias más bajas medidas desde Legend hasta Mythic Glory",
+      "Muy débil en partidos de menos de catorce minutos.",
+      "En dificultad contra X.Borg, Lesley y Uranus según mediciones"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "La configuración más jugada en itinerancia: Dominance Ice proporciona resistencias que aumentan con la cantidad de enemigos cercanos y reduce su curación y escudos, Antique Cuirass reduce el daño físico de quienes lo tocan con una habilidad, y Radiant Armor una gran cantidad de HP y defensa mágica que aumenta bajo el daño mágico. Está asociado con el emblema del tanque, el talento Concussive Blast y el hechizo Revitalize."
+      },
+      {
+        "name": "Magia del carril EXP",
+        "context": "La configuración más jugada en el carril EXP se centra en el daño: Concentrated Energy acumula poder mágico al infligir daño mágico, Queen's Wings proporciona HP, hechizo de robo de vida y reducción de daño cuando su HP cae bajo, y Sky Piercer ejecuta a un héroe que ha caído muy bajo. Está asociado con el emblema del mago, el talento Impure Rage y el hechizo Vengeance."
+      }
+    ]
+  },
+  "grock": {
+    "summary": "Tanque itinerante que utiliza muros: sus golpes aplastan a los enemigos contra los obstáculos, su muro los devuelve hacia él y su carga explota contra el terreno.",
+    "analysis": "Grock juega con el terreno. Su pasiva le otorga regularmente un escudo basado en su HP máximo y fortalece su siguiente ataque básico, que inflige daño según el HP máximo del objetivo; cerca de una pared, esta pasiva regresa mucho más rápido y, mientras el escudo aguante, su defensa física aumenta. Sus habilidades no pueden ser interrumpidas. Su habilidad 1 golpea frente a él: un enemigo apoyado contra un obstáculo es arrojado allí, lanzado al aire y sufre daño de acuerdo con su HP máximo; sin obstáculos, sólo se empuja ligeramente hacia atrás. Su habilidad 2 hace que aparezca, tras un breve retraso, un muro de piedra que daña y arroja a los enemigos hacia él, y que puede hacer desaparecer antes. La definitiva lo hace cargar hacia adelante, inmune a los controles; si choca contra el terreno, desencadena una explosión que lanza por los aires y daña fuertemente a los enemigos cercanos, y si no golpea nada, le devuelve la mitad de la recarga.\n\nSu tasa de victorias medida está por debajo del promedio en todos los rangos, lo que supone una prohibición mayor que su tasa de selección. Es débil en partidos cortos y mejora a medida que se hacen más largos, sin llegar a la media. El parche 2.1.88 redujo su HP base pero aumentó la progresión de su defensa física: menos sólida al comienzo del juego, más al final del juego. Las mediciones lo colocan en dificultades contra Alice, Esmeralda, Kaja, Marcel y Angela, y tranquilo contra Johnson, Baxia, Layla, Yin y Akai; sus compañeros mejor medidos son Saber y Silvanna.",
+    "skills": [
+      "Regularmente, un escudo según su HP máximo y un ataque básico reforzado que inflige daño según el HP máximo del objetivo; regresa mucho más rápido cerca de una pared. Sus habilidades no pueden ser interrumpidas.",
+      "Un golpe delante de él: un enemigo apoyado contra un obstáculo es lanzado allí, lanzado por los aires y sufre daño según su HP máximo; sin obstáculos, sólo se empuja ligeramente hacia atrás.",
+      "Tras un breve retraso, aparece un muro de piedra que daña y arroja a los enemigos hacia él. Reiniciado: Hace que el muro desaparezca antes.",
+      "Carga hacia adelante, sin responder a los controles; contra el terreno, una explosión que lanza al aire y hiere gravemente a los enemigos cercanos. Sin terreno afectado se devuelve la mitad de la recarga."
+    ],
+    "strengths": [
+      "Habilidades que no se pueden interrumpir.",
+      "Un muro de piedra que atrae a los enemigos hacia sí mismo.",
+      "No se ve afectado por los controles mientras carga su habilidad definitiva.",
+      "Cómodo contra Johnson, Baxia y Layla según mediciones"
+    ],
+    "weaknesses": [
+      "Tasa de victorias medida por debajo del promedio en cada rango",
+      "Tiros que pierden mucho sin una pared cerca",
+      "Débil en juegos cortos",
+      "Luchando contra Alice, Esmeralda y Kaja según medidas"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "La configuración más jugada en itinerancia: Thunder Belt proporciona HP, resistencias y velocidad, y cada cuatro segundos daño bruto alrededor del objetivo en un ataque básico, Dominance Ice resistencias que aumentan con la cantidad de enemigos cercanos y reduce su curación y escudos, y Antique Cuirass reduce el daño físico de quienes lo golpean con una habilidad. Está asociado con el emblema del tanque, el talento Concussive Blast y el hechizo Flicker."
+      },
+      {
+        "name": "Deambular Blade Armor",
+        "context": "Blade Armor en lugar de Antique Cuirass, que devuelve parte del daño de los ataques básicos sufridos: menos jugado, para una tasa de victoria medida ligeramente mayor."
+      }
+    ]
+  },
+  "johnson": {
+    "summary": "Tanque itinerante que se transforma en un automóvil, toma a un aliado y explota sobre un héroe enemigo para aturdirlo; su daño aumenta con su defensa física.",
+    "analysis": "Johnson golpea con su defensa: el daño directo de su llave inglesa y su auto aumenta con su defensa física. Su pasiva le da un escudo cuando su HP cae por debajo de un umbral, con una recarga prolongada. Su habilidad 1 lanza su llave hacia el área objetivo: daña a los enemigos en su camino y aturde a los que se encuentran alrededor del punto de impacto. Su habilidad 2 le hace levantar su escudo, el cual daña continuamente a los enemigos frente a él, los ralentiza y reduce su defensa mágica, acumulativo tres veces; puede atacar y lanzar sus habilidades durante este tiempo. La definitiva aumenta su defensa física como pasivo; activado, lo transforma en un coche, en el que puede viajar un héroe aliado. Al entrar en contacto con un héroe enemigo, el coche explota: daña y aturde a los enemigos cercanos, más cuanto más tiempo lleva conducido, y deja una zona electrificada que daña y ralentiza. Lanzar la definitiva revela su ubicación a los enemigos durante tres segundos.\n\nSu tasa de victorias medida está por encima del promedio en Epic, Legend y Mythic, alrededor del promedio en Mythic Honor y por debajo del promedio en Mythic Glory. Se le juega bastante y se le prohíbe con más frecuencia que a la mayoría de los héroes, y las prohibiciones han aumentado en Mítico y Honor Mítico durante los últimos treinta días. Es débil en partidos cortos y mejor entonces, por encima de la media después del minuto catorce. El parche 2.1.88 aumentó su defensa física básica, para su supervivencia al principio y a la mitad del juego. Las mediciones lo ubican claramente en dificultades contra Gloo, luego contra Marcel, Atlas, Alice y Belerick, y a gusto contra Layla, Zilong, Saber, Valentina y Yin; sus socios mejor medidos son Silvanna y Chang'e.",
+    "skills": [
+      "Un escudo cuando su HP cae por debajo de un umbral; recarga larga.",
+      "Su llave, lanzada hacia el área objetivo, daña a los enemigos en su camino y aturde a quienes se encuentran alrededor del punto de impacto; daño basado en su defensa física.",
+      "Levanta su escudo, que daña continuamente a los enemigos frente a él, los ralentiza y reduce su defensa mágica, acumulándose tres veces. Puede atacar y lanzar sus habilidades durante este tiempo.",
+      "Pasiva: más defensa física. Activado: Se transforma en un automóvil, donde puede viajar un aliado; al entrar en contacto con un héroe enemigo, explota, daña y aturde a los enemigos cercanos y deja un área electrificada que se ralentiza. Revela su ubicación a los enemigos."
+    ],
+    "strengths": [
+      "Por encima del promedio en Épico, Leyenda y Mítico según las métricas",
+      "Lleva a un aliado en su auto.",
+      "Daño que aumenta con su defensa física.",
+      "Por encima de la media tras el minuto catorce"
+    ],
+    "weaknesses": [
+      "Débil en partidos de menos de catorce minutos",
+      "Su posición se revela cuando lanza el último",
+      "Por debajo del promedio en Mythic Glory",
+      "Claramente en dificultad contra Gloo según las mediciones."
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "La build más jugada en roaming, y lo mismo con otros talentos viene en segundo lugar: Dominance Ice proporciona resistencias que aumentan con la cantidad de enemigos cercanos y reduce su curación y escudos, Antique Cuirass reduce el daño físico de quienes lo golpean con una habilidad, y Blade Armor mucha defensa física y devuelve parte del daño de los ataques básicos. Está asociado con el emblema del tanque, el talento Concussive Blast y el hechizo Sprint."
       }
     ]
   }
