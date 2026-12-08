@@ -66,13 +66,23 @@ function batches(texts) {
   return groups;
 }
 
+/** The protected names of `text` that `out` lost. */
+function lostNames(text, out, pattern) {
+  return (text.match(pattern) ?? []).filter((n) => !out.includes(n));
+}
+
 /**
  * Translates the texts not in the cache yet. `shield` (optional) hides parts
  * of a text from the service and puts them back in its answer; the cache key
  * stays the original text. A text whose hidden parts did not come back is
- * sent again as is, rather than cached with a part missing.
+ * sent again as is, rather than cached with a part missing. `keep` (the
+ * pattern of the names `forgetLostNames` checks): when that second answer
+ * loses one of them too, the text is cached in its source language. Cached
+ * with a name missing, it was dropped and sent again on every run (long lists
+ * of heroes, where the service merges or skips names), for the same broken
+ * answer each time.
  */
-async function prepare(texts, sl, tl, { shield } = {}) {
+async function prepare(texts, sl, tl, { shield, keep, fallback = false } = {}) {
   const unique = [...new Set(texts.map((t) => String(t).trim()).filter(Boolean))];
   const missing = unique.filter((t) => !(`${sl}|${tl}|${t}` in cache));
   const groups = batches(missing);
@@ -85,8 +95,12 @@ async function prepare(texts, sl, tl, { shield } = {}) {
     batch.forEach((o, k) => {
       if (!outputs[k]?.trim()) return;
       const out = sent ? sent[k].restore(outputs[k]) : outputs[k];
+      const missed = fallback && keep && out !== null ? lostNames(o, out, keep) : [];
       if (out === null) lost.push(o);
-      else cache[`${sl}|${tl}|${o}`] = out;
+      else if (missed.length) {
+        console.log(`\n    ${tl}: kept in ${sl}, the service lost ${missed.join(", ")}`);
+        cache[`${sl}|${tl}|${o}`] = o;
+      } else cache[`${sl}|${tl}|${o}`] = out;
     });
     process.stdout.write(`\r    ${sl}->${tl} ${i + 1}/${groups.length} batches`);
     // A long run (the patches) does not lose everything on a network drop.
@@ -94,7 +108,7 @@ async function prepare(texts, sl, tl, { shield } = {}) {
     await pause(200);
   }
   if (groups.length) process.stdout.write("\n");
-  if (lost.length) await prepare(lost, sl, tl);
+  if (lost.length) await prepare(lost, sl, tl, { keep, fallback: true });
 }
 
 /**
@@ -531,8 +545,8 @@ for (const [name, cfg] of Object.entries(GAMES)) {
   for (const tl of targetLocales(cfg.source)) {
     const french = tl === "fr" ? cfg.french : undefined;
     const shieldFn = french?.shield ?? cfg.shield;
-    const shield = shieldFn ? { shield: shieldFn } : {};
     const forget = french?.forget ?? (typeof cfg.forget === "function" ? cfg.forget(tl) : cfg.forget);
+    const shield = shieldFn ? { shield: shieldFn, keep: forget } : {};
     if (forget) forgetLostNames(all, cfg.source, tl, forget);
     if (french?.polish) {
       const dropped = forgetUntranslated(cache, all, cfg.source, tl).length;
