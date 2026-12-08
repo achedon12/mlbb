@@ -3,32 +3,24 @@
 import Image from "next/image";
 import { HeroPortrait } from "@/components/hero-portrait";
 import { useRank } from "@/components/rank-picker";
-import { BadgeTier } from "@/components/ui";
 import { useT } from "@/i18n/provider";
 import { trackEvent } from "@/lib/analytics";
 import type { MeasuredRank } from "@/lib/measured-ranks";
-import type { Tier } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 /**
- * A hero at a glance, under the poster: the three things a player comes
- * for, the most played build, its emblem and the heroes it struggles most
- * against, each leading to its section. On a phone it also carries role,
- * lane, tier and the three rates; from `lg`, where the poster already shows
- * them, it narrows to one strip, build and emblem beside the counters.
- * Rates, tier and counters follow the rank picked on the page.
+ * A hero at a glance, under the poster: the answer a search comes for, in a
+ * few compact lines. The win rate, the most played build with its emblem
+ * and the three heroes it struggles most against, each leading to its
+ * section. Role, lane, tier and ban rate sit on the poster just above: they
+ * are not repeated, so the page's content starts high on a phone. From
+ * `lg` it is one strip, the win rate under the title, build and counters
+ * beside. Win rate and counters follow the rank picked on the page.
  *
  * The links are plain anchors: the tabs (or, on a phone, the folding
  * sections) listen to the hash and open the right one. A tap is filed as
  * "Glance link" in the "Hero page" category, named after the section.
  */
-export interface GlanceStats {
-  winRate: string;
-  pickRate: string;
-  banRate: string;
-  tier: Tier;
-}
-
 export interface GlanceHero {
   slug: string;
   name: string;
@@ -43,17 +35,14 @@ export interface GlanceBuild {
 
 export function HeroGlance({
   slug,
-  roles,
-  lanes,
-  stats,
+  winRates,
   build,
   countersByRank,
   jumps,
 }: {
   slug: string;
-  roles: string[];
-  lanes: string[];
-  stats: Partial<Record<MeasuredRank, GlanceStats>>;
+  /** The win rate, formatted, rank by rank. */
+  winRates: Partial<Record<MeasuredRank, string>>;
   build: GlanceBuild | null;
   /** The heroes that trouble this one most, rank by rank (three at most). */
   countersByRank: Partial<Record<MeasuredRank, GlanceHero[]>>;
@@ -62,8 +51,9 @@ export function HeroGlance({
 }) {
   const t = useT();
   const rank = useRank();
-  const s = stats[rank] ?? stats.all;
+  const winRate = winRates[rank] ?? winRates.all;
   const counters = countersByRank[rank] ?? countersByRank.all ?? [];
+  const hasWin = !!winRate && jumps.some((j) => j.id === "stats");
   const hasBuild = !!build && build.items.length > 0 && jumps.some((j) => j.id === "builds");
   const hasCounters = counters.length > 0 && jumps.some((j) => j.id === "counters");
 
@@ -71,52 +61,31 @@ export function HeroGlance({
     <section
       aria-labelledby={`glance-${slug}`}
       className={cn(
-        "bevel relative mt-6 border border-night-700/70 bg-night-900/70 p-4 lg:items-start lg:gap-10 lg:px-6 lg:py-5",
+        "bevel relative mt-6 border border-night-700/70 bg-night-900/70 px-4 pb-4 pt-2 lg:items-start lg:gap-10 lg:px-6 lg:py-5",
         // From `lg` the strip only carries build and counters: nothing to show without them.
         hasBuild || hasCounters ? "lg:flex" : "lg:hidden",
       )}
     >
-      <div className="flex items-center gap-3 lg:w-28 lg:shrink-0 lg:pt-0.5">
-        {s && (
-          <span className="lg:hidden">
-            <BadgeTier tier={s.tier} size="sm" />
-          </span>
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 lg:min-h-0 lg:w-32 lg:shrink-0 lg:flex-col lg:items-start lg:gap-1.5 lg:pt-0.5">
+        <h2
+          id={`glance-${slug}`}
+          className="text-xs uppercase tracking-wide text-chalk-500 lg:font-heading lg:text-base lg:font-bold lg:text-gold-400"
+        >
+          {t("pages.heroDetail.glance.title")}
+        </h2>
+        {hasWin && (
+          <GlanceLink to="stats" className="group inline-flex min-h-11 items-center gap-1.5 lg:min-h-0">
+            <span className="text-xs uppercase tracking-wide text-chalk-500">{t("pages.heroDetail.glance.win")}</span>
+            <span className="font-heading text-xl font-bold tabular-nums leading-none text-gold-400 transition-colors group-hover:text-gold-300">
+              {winRate}
+              <span className="text-sm">%</span>
+            </span>
+          </GlanceLink>
         )}
-        <div className="min-w-0 flex-1">
-          <h2
-            id={`glance-${slug}`}
-            className="text-xs uppercase tracking-wide text-chalk-500 lg:font-heading lg:text-base lg:font-bold lg:text-gold-400"
-          >
-            {t("pages.heroDetail.glance.title")}
-          </h2>
-          <p className="truncate font-heading text-lg font-bold uppercase leading-tight text-chalk-100 lg:hidden">
-            {[...roles, ...lanes].join(" · ")}
-          </p>
-        </div>
       </div>
 
-      {s && (
-        <dl className="mt-4 grid grid-cols-3 gap-2 text-center lg:hidden">
-          {(
-            [
-              [t("pages.heroDetail.glance.win"), s.winRate, "text-gold-400"],
-              [t("pages.heroDetail.glance.pick"), s.pickRate, "text-chalk-100"],
-              [t("pages.heroDetail.glance.ban"), s.banRate, "text-blood-400"],
-            ] as const
-          ).map(([label, value, tone]) => (
-            <div key={label} className="bevel-sm bg-night-800/80 px-1 py-2">
-              <dt className="text-[0.7rem] uppercase tracking-wide text-chalk-500">{label}</dt>
-              <dd className={cn("font-heading text-2xl font-bold tabular-nums leading-tight", tone)}>
-                {value}
-                <span className="text-sm">%</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      )}
-
       {hasBuild && (
-        <GlanceLink to="builds" className="group mt-4 block min-w-0 lg:mt-0 lg:shrink-0">
+        <GlanceLink to="builds" className="group mt-1 block min-w-0 lg:mt-0 lg:shrink-0">
           <span className="flex items-baseline justify-between gap-2 text-xs text-chalk-500">
             <span className="uppercase tracking-wide">{t("pages.heroDetail.glance.build")}</span>
             {build.winRate && (
@@ -151,7 +120,7 @@ export function HeroGlance({
       {hasCounters && (
         <GlanceLink
           to="counters"
-          className="mt-4 flex items-center gap-3 lg:mt-0 lg:min-w-0 lg:flex-1 lg:flex-col lg:items-start lg:gap-1.5"
+          className="mt-3 flex items-center gap-3 lg:mt-0 lg:min-w-0 lg:flex-1 lg:flex-col lg:items-start lg:gap-1.5"
         >
           <span className="shrink-0 text-xs uppercase tracking-wide text-chalk-500">{t("pages.heroDetail.glance.counteredBy")}</span>
           <span className="flex min-w-0 flex-1 flex-wrap gap-x-3 gap-y-1.5 lg:gap-x-5">
