@@ -212,7 +212,7 @@ jobs:
         run: |
           # Data, images, translations and their caches: nothing else (the build
           # must not slip anything into the commit).
-          git add -A -- src/data public/visuels content src/i18n/messages 'scripts/*.json'
+          git add -A -- src/data public/visuels content src/i18n/messages 'scripts/*.json' scripts/translations-data
           # sync.json holds the run timestamp: on its own, it is not worth a
           # commit. Both paths: main still has the French one, and an exclude
           # that matches nothing silently excludes nothing.

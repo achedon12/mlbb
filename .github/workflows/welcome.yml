@@ -1,16 +1,23 @@
 name: Welcome
 
-# A contributor's first pull request: a welcome note when it opens, a thank
-# you when it is merged.
+# A contributor's first pull request: a welcome note while it is open, a thank
+# you once it is merged.
 #
-# Using pull_request_target is safe here: no code from the pull request is
-# checked out or run, a pinned action posts the comment.
+# Runs on a schedule, not on pull_request_target: GitHub now blocks that event
+# on public repositories by default, and a pull request from a fork never gets
+# a write token on pull_request. A scheduled run has one, and it never checks
+# out or runs code from a pull request: gh only reads pull requests and posts
+# comments. A hidden marker in each comment keeps it from posting twice.
 on:
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
-    types: [opened, closed]
-    branches: [develop]
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
 
 permissions: {}
+
+concurrency:
+  group: welcome
+  cancel-in-progress: false
 
 jobs:
   welcome:
@@ -18,28 +25,41 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
     steps:
-      - uses: plbstl/first-contribution@83d01791d731da2511177cd1d0e8834ee87678ab # v4.3.4
-        with:
-          pr-reactions: rocket
-          pr-opened-msg: >
-            Welcome, and thank you for this first contribution to MLBBDex!
+      - name: Welcome first pull requests
+        run: |
+          gh api --paginate "repos/$REPO/pulls?state=open&base=develop&per_page=100" \
+            --jq '.[] | select(.author_association == "FIRST_TIME_CONTRIBUTOR" or .author_association == "FIRST_TIMER") | .number' |
+          while read -r pr; do
+            if gh api "repos/$REPO/issues/$pr/comments" --jq '.[].body' | grep -q '<!-- welcome:opened -->'; then continue; fi
+            gh api -X POST "repos/$REPO/issues/$pr/reactions" -f content=rocket >/dev/null || true
+            gh pr comment "$pr" --repo "$REPO" --body-file - <<'MSG'
+          <!-- welcome:opened -->
+          Welcome, and thank you for this first contribution to MLBBDex!
 
+          A few pointers, detailed in the [contributing guide](https://github.com/achedon12/mlbb/blob/develop/CONTRIBUTING.md):
 
-            A few pointers, detailed in the
-            [contributing guide](https://github.com/achedon12/mlbb/blob/develop/CONTRIBUTING.md):
+          - keep the pull request as a draft while you work on it, then mark it "Ready for review";
+          - the tests must pass, and the repository owner reviews it before merging;
+          - `src/data/game/` and `public/visuels/` are regenerated every night: don't edit them by hand.
 
-            - keep the pull request as a draft while you work on it, then mark
-            it "Ready for review";
+          Any question? Ask it right here.
+          MSG
+          done
 
-            - the tests must pass, and the repository owner reviews it before
-            merging;
-
-            - `src/data/game/` and `public/visuels/` are regenerated every night:
-            don't edit them by hand.
-
-
-            Any question? Ask it right here.
-          pr-merged-msg: >
-            @{fc-author} congratulations, your first contribution is merged! It
-            will go live with the next release of mlbbdex.com.
+      - name: Thank first merged pull requests
+        run: |
+          since=$(date -u -d '3 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh api "repos/$REPO/pulls?state=closed&base=develop&sort=updated&direction=desc&per_page=50" \
+            --jq ".[] | select(.merged_at != null and .merged_at >= \"$since\" and .user.type == \"User\" and .user.login != \"achedon12\") | \"\(.number) \(.user.login)\"" |
+          while read -r pr author; do
+            merged=$(gh api "search/issues?q=repo:$REPO+is:pr+is:merged+author:$author" --jq '.total_count')
+            [ "$merged" = "1" ] || continue
+            if gh api "repos/$REPO/issues/$pr/comments" --jq '.[].body' | grep -q '<!-- welcome:merged -->'; then continue; fi
+            gh pr comment "$pr" --repo "$REPO" --body "<!-- welcome:merged -->
+          @$author congratulations, your first contribution is merged! It will go live with the next release of mlbbdex.com."
+          done
