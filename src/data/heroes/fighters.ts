@@ -1243,4 +1243,651 @@ export const fighters: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "silvanna",
+    summary:
+      "Combattante d'EXP lane aux dégâts magiques qui fonce pour étourdir, tournoie sous bouclier et enferme un héros ennemi dans son cercle de lumière.",
+    analysis:
+      "Silvanna frappe en magique : ses attaques de base infligent des dégâts magiques, et ses attaques marquent les héros ennemis, chaque marque réduisant leurs défenses, jusqu'à cinq ; à cinq marques, ses compétences et attaques leur infligent des dégâts accrus. Sa compétence 1 la fait foncer et, au premier ennemi qui n'est pas un sbire ou en bout de course, frappe autour d'elle et étourdit. Sa compétence 2, à recharge courte, fait tournoyer sa lance six fois devant elle sous un bouclier ; chaque tour blesse et attire légèrement les ennemis vers le centre, et elle gagne un tour de plus par tranche de vitesse d'attaque supplémentaire. L'ultime la fait bondir sur une zone qui blesse, ralentit et y enferme le héros ennemi le plus proche ; tant qu'elle est dans le cercle, Silvanna gagne beaucoup de vitesse d'attaque et de vol de vie.\n\n" +
+      "Son taux de victoire mesuré est au-dessus de la moyenne à chaque rang. C'est en Légende et en Mythique qu'elle est la plus jouée, parmi les quinze héros les plus sélectionnés, et en Mythique qu'elle est la plus forte, avec un bannissement en hausse sur les trente derniers jours. Elle est meilleure avant la seizième minute, puis son taux de victoire baisse sans passer sous la moyenne. Les mesures la placent en difficulté face à Barats, Edith, Benedetta, Ling et Khufra, et à l'aise face à Aamon, Floryn, Valentina, Sun et Angela ; ses meilleurs partenaires mesurés sont Hilda et Belerick.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Knightess' Resolve",
+        description:
+          "Ses attaques de base infligent des dégâts magiques et marquent les héros ennemis, chaque marque réduisant leurs défenses, jusqu'à cinq ; à cinq marques, ses compétences et attaques leur infligent des dégâts accrus.",
+      },
+      {
+        type: "Skill 1",
+        name: "Cometic Lance",
+        description:
+          "Fonce vers l'avant ; au premier ennemi qui n'est pas un sbire ou en bout de course, frappe les ennemis autour d'elle et les étourdit.",
+      },
+      {
+        type: "Skill 2",
+        name: "Spiral Strangling",
+        description:
+          "Six tours de lance devant elle sous un bouclier ; chaque tour blesse et attire légèrement les ennemis vers le centre. Compte comme une attaque de base, et gagne un tour par tranche de vitesse d'attaque supplémentaire.",
+      },
+      {
+        type: "Ultimate",
+        name: "Imperial Justice",
+        description:
+          "Bondit sur la zone visée et crée un cercle de lumière qui blesse, ralentit et y enferme le héros ennemi le plus proche ; dans le cercle, Silvanna gagne beaucoup de vitesse d'attaque et de vol de vie. Ne peut pas être interrompu.",
+      },
+    ],
+    strengths: [
+      "Au-dessus de la moyenne à chaque rang selon les mesures",
+      "Un étourdissement et un cercle qui enferme un héros",
+      "Sous bouclier pendant sa compétence 2, à recharge courte",
+      "À l'aise face à Aamon, Floryn et Valentina selon les mesures",
+    ],
+    weaknesses: [
+      "Rendement mesuré en baisse après la seizième minute",
+      "Un ultime à longue recharge",
+      "En difficulté face à Barats, Edith et Benedetta selon les mesures",
+    ],
+    strongAgainst: ["aamon", "floryn", "valentina", "sun", "angela"],
+    weakAgainst: ["barats", "edith", "benedetta", "ling", "khufra"],
+    builds: [
+      {
+        name: "EXP lane",
+        context:
+          "Le build le plus joué en EXP lane, et le même trio dans un autre ordre arrive deuxième : Feather of Heaven ajoute des dégâts magiques à chaque attaque de base, avec vitesse d'attaque et vol de vie, Genius Wand réduit la défense magique des héros touchés, et Concentrated Energy accumule de la puissance magique en infligeant des dégâts magiques. Il est associé à l'emblème de mage, au talent Lethal Ignition et au sort Petrify.",
+        items: ["Feather of Heaven", "Genius Wand", "Concentrated Energy"],
+        emblem: "Emblème de mage",
+        talent: "Lethal Ignition",
+        spell: "Petrify",
+      },
+    ],
+  },
+  {
+    slug: "hilda",
+    summary:
+      "Combattante de roam et d'EXP lane qui accumule des marques sur ses cibles et les convertit en dégâts d'ultime selon leurs PV maximum ; les buissons la soignent.",
+    analysis:
+      "Hilda vit dans les buissons : elle y récupère des PV chaque seconde, et y entrer renforce sa prochaine attaque de base, qui ralentit la cible et blesse les ennemis derrière elle. Ses attaques et compétences posent des marques, jusqu'à six, qui réduisent chacune les défenses du héros touché. Sa compétence 1 l'accélère fortement et la protège d'un bouclier pendant trois secondes. Sa compétence 2 verrouille une cible et se relance jusqu'à trois fois : le deuxième coup touche aussi les ennemis proches, le troisième les repousse brièvement. L'ultime frappe la cible d'un coup qui l'étourdit un instant et blesse aussi les ennemis proches ; chaque marque ajoute des dégâts selon les PV maximum de la cible, beaucoup plus à six marques.\n\n" +
+      "Elle compte parmi les héros les plus bannis : dans plus d'une partie sur trois en Légende et en Mythique, avec un bannissement en hausse sur les trente derniers jours, pour un taux de victoire mesuré parmi les dix meilleurs en Épique et parmi les vingt meilleurs en Légende et en Mythique. En Gloire mythique, elle n'est bannie que dans un peu plus d'une partie sur vingt et passe sous la moyenne. Elle est faible dans les parties de moins de douze minutes et meilleure à mesure qu'elles s'allongent, au-dessus de la moyenne après la quatorzième minute. Le patch 2.1.88 a réduit ses dégâts en début de partie et renforcé le bouclier de sa compétence 1. Les mesures la placent en difficulté face à Esmeralda, Khufra, Karrie, Lunox et Zhuxin, et à l'aise face à Granger, Yin, Helcurt, Harley et Saber ; ses meilleurs partenaires mesurés sont Silvanna et Zilong.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Blessing of Wilderness",
+        description:
+          "Récupère des PV chaque seconde dans les buissons ; y entrer renforce sa prochaine attaque de base, qui ralentit la cible et blesse les ennemis derrière elle. Ses attaques et compétences posent des marques, jusqu'à six, qui réduisent les défenses du héros touché.",
+      },
+      {
+        type: "Skill 1",
+        name: "Combat Ritual",
+        description: "Une forte accélération et un bouclier selon ses PV maximum, pendant trois secondes.",
+      },
+      {
+        type: "Skill 2",
+        name: "Art of Hunting",
+        description:
+          "Verrouille une cible, jusqu'à trois coups : le deuxième touche aussi les ennemis proches, le troisième blesse la cible et les ennemis proches et les repousse brièvement.",
+      },
+      {
+        type: "Ultimate",
+        name: "Power of Wildness",
+        description:
+          "Un coup sur la cible qui l'étourdit un instant et blesse les ennemis proches. Chaque marque ajoute des dégâts selon les PV maximum de la cible, beaucoup plus à six marques.",
+      },
+    ],
+    strengths: [
+      "Parmi les dix meilleurs taux de victoire mesurés en Épique",
+      "Un ultime qui inflige des dégâts selon les PV maximum de la cible",
+      "Soins et attaque renforcée dans les buissons",
+      "Rendement mesuré en hausse à mesure que la partie s'allonge",
+    ],
+    weaknesses: [
+      "Bannie dans plus d'une partie sur trois en Légende et en Mythique",
+      "Faible dans les parties de moins de douze minutes",
+      "Sous la moyenne en Gloire mythique",
+      "En difficulté face à Esmeralda, Khufra et Karrie selon les mesures",
+    ],
+    strongAgainst: ["granger", "yin", "helcurt", "harley", "saber"],
+    weakAgainst: ["esmeralda", "khufra", "karrie", "lunox", "zhuxin"],
+    builds: [
+      {
+        name: "Roam",
+        context:
+          "Le build le plus joué en roam, et le même en EXP lane : Thunder Belt apporte PV, résistances et vitesse, et toutes les quatre secondes des dégâts bruts autour de la cible sur une attaque de base, Dominance Ice des résistances qui montent avec le nombre d'ennemis proches et réduit leurs soins et boucliers, et Oracle renforce les soins et boucliers reçus, dont ceux des buissons et de sa compétence 1. Il est associé à l'emblème de tank, au talent Concussive Blast et au sort Revitalize.",
+        items: ["Thunder Belt", "Dominance Ice", "Oracle"],
+        emblem: "Emblème de tank",
+        talent: "Concussive Blast",
+        spell: "Revitalize",
+      },
+      {
+        name: "Roam soutien",
+        context:
+          "Les mêmes objets avec l'emblème de soutien : un peu moins joué, pour un taux de victoire mesuré légèrement plus élevé, en roam comme en EXP lane.",
+        items: ["Thunder Belt", "Dominance Ice", "Oracle"],
+        emblem: "Emblème de soutien",
+        talent: "Concussive Blast",
+        spell: "Revitalize",
+      },
+    ],
+  },
+  {
+    slug: "bane",
+    summary:
+      "Combattant de jungle aux dégâts mixtes, physiques par son canon et ses attaques, magiques par son encre et ses requins : très fort dans les parties courtes.",
+    analysis:
+      "Bane alterne compétences et attaques : chaque compétence charge son arme d'une Tidal Energy, jusqu'à deux, et chacune de ses attaques de base suivantes en consomme une pour blesser les ennemis proches selon leurs PV maximum. Sa compétence 1 tire un obus qui frappe le premier ennemi puis, plus fort, un ennemi au hasard derrière lui, en priorité un héros, et les ralentit un instant ; sa recharge baisse avec son attaque physique. Sa compétence 2 lui fait boire de l'encre, qui le soigne d'autant plus qu'il a perdu de PV et l'accélère ; relancée, elle crache l'encre en éventail pour des dégâts magiques, plus forts s'il la charge, et sa recharge baisse avec sa puissance magique. L'ultime lance un banc de requins qui infligent des dégâts magiques, projettent en l'air et ralentissent fortement les ennemis touchés.\n\n" +
+      "Son taux de victoire mesuré est au-dessus de la moyenne à chaque rang, et très élevé dans les parties courtes : au plus haut avant la douzième minute, il baisse ensuite nettement, sans passer sous la moyenne. Il est peu joué, mais de plus en plus sur les trente derniers jours, et presque jamais banni. Les mesures le placent nettement en difficulté face à Lolita, puis face à Nolan, Helcurt, Novaria et Granger, et à l'aise face à Phoveus, Odette, Baxia, Khufra et Belerick ; ses meilleurs partenaires mesurés sont Sora, Uranus et Arlott.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Shark Bite",
+        description:
+          "Chaque compétence charge son arme d'une Tidal Energy, jusqu'à deux ; chaque attaque de base suivante en consomme une pour blesser les ennemis proches selon leurs PV maximum.",
+      },
+      {
+        type: "Skill 1",
+        name: "Crab Claw Cannon",
+        description:
+          "Un obus qui frappe le premier ennemi puis, plus fort, un ennemi derrière lui, en priorité un héros, et les ralentit un instant. Sa recharge baisse avec l'attaque physique.",
+      },
+      {
+        type: "Skill 2",
+        name: "Sea Ink",
+        description:
+          "Bane boit de l'encre, qui le soigne d'autant plus qu'il a perdu de PV et l'accélère. Relancée, crache l'encre en éventail pour des dégâts magiques, plus forts s'il la charge ; sa recharge baisse avec la puissance magique.",
+      },
+      {
+        type: "Ultimate",
+        name: "Deadly Catch",
+        description:
+          "Un banc de requins qui infligent des dégâts magiques, projettent en l'air et ralentissent fortement les ennemis touchés ; dégâts réduits contre les tourelles.",
+      },
+    ],
+    strengths: [
+      "Taux de victoire mesuré très élevé dans les parties de moins de douze minutes",
+      "Au-dessus de la moyenne à chaque rang",
+      "Des dégâts physiques et magiques",
+      "À l'aise face à Phoveus selon les mesures",
+    ],
+    weaknesses: [
+      "Rendement mesuré en baisse à mesure que la partie s'allonge",
+      "Un seul contrôle fort, la projection en l'air de l'ultime",
+      "Nettement en difficulté face à Lolita, puis face à Nolan et Helcurt selon les mesures",
+    ],
+    strongAgainst: ["phoveus", "odette", "baxia", "khufra", "belerick"],
+    weakAgainst: ["lolita", "nolan", "helcurt", "novaria", "granger"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle : Sea Halberd apporte attaque et vitesse d'attaque et réduit les soins et boucliers de la cible, War Axe cumule de l'attaque en combat avec PV et vol de vie hybride, et Endless Battle fait infliger des dégâts bruts et soigner à l'attaque qui suit une compétence. Il est associé à l'emblème d'assassin, au talent Lethal Ignition et au sort Retribution.",
+        items: ["Sea Halberd", "War Axe", "Endless Battle"],
+        emblem: "Emblème d'assassin",
+        talent: "Lethal Ignition",
+        spell: "Retribution",
+      },
+      {
+        name: "Jungle résistant",
+        context:
+          "War Axe, Rose Gold Meteor et Queen's Wings, avec l'emblème de soutien et le talent Impure Rage : beaucoup moins joué, pour un taux de victoire mesuré nettement plus élevé.",
+        items: ["War Axe", "Rose Gold Meteor", "Queen's Wings"],
+        emblem: "Emblème de soutien",
+        talent: "Impure Rage",
+        spell: "Retribution",
+      },
+    ],
+  },
+  {
+    slug: "arlott",
+    summary:
+      "Combattant d'EXP lane qui marque les ennemis contrôlés et fonce sur eux sans fin : chaque charge sur une cible marquée se recharge aussitôt et le soigne.",
+    analysis:
+      "Arlott chasse les ennemis contrôlés : son œil démoniaque marque tout ennemi proche touché par un effet de contrôle, et marque de lui-même un héros proche à intervalle régulier. Sa compétence 1 frappe une zone d'un coup de lance qui étourdit brièvement, plus longtemps les ennemis touchés par l'extrémité. Sa compétence 2 le fait foncer sur un ennemi sans pouvoir être interrompu ; sur une cible marquée, elle inflige le double de dégâts, l'accélère, le soigne et se recharge aussitôt. L'ultime raccourcit à chaque niveau l'intervalle de son œil ; lancé, il fend la zone devant lui, repousse les ennemis jusqu'au bord du coup et révèle leur position, et seule une suppression peut l'interrompre.\n\n" +
+      "Ses chiffres mesurés sont parmi les plus faibles du jeu : taux de victoire sous la moyenne à chaque rang, au plus bas en Légende et en Mythique, et en baisse après la quatorzième minute. Il est peu joué et rarement banni. Son dernier renforcement, au patch 1.9.47, a augmenté les dégâts de sa compétence 2. Les mesures le placent en difficulté face à Zhask, Lukas, Argus, Phoveus et Jawhead, et à l'aise face à X.Borg, Cici, Zhuxin, Natan et Kimmy ; ses meilleurs partenaires mesurés sont Chip, Bane et Aulus.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Demon Gaze",
+        description:
+          "Marque les ennemis proches touchés par un effet de contrôle, et marque de lui-même un héros proche à intervalle régulier.",
+      },
+      {
+        type: "Skill 1",
+        name: "Dauntless Strike",
+        description:
+          "Un coup de lance sur une zone qui blesse et étourdit brièvement, plus longtemps les ennemis touchés par l'extrémité.",
+      },
+      {
+        type: "Skill 2",
+        name: "Vengeance",
+        description:
+          "Fonce sur un ennemi sans pouvoir être interrompu. Sur une cible marquée : double dégâts, accélération, soin, et recharge immédiate.",
+      },
+      {
+        type: "Ultimate",
+        name: "Final Slash",
+        description:
+          "Chaque niveau raccourcit l'intervalle de son œil démoniaque. Lancé, fend la zone devant lui, repousse les ennemis jusqu'au bord du coup et révèle leur position ; seule une suppression l'interrompt.",
+      },
+    ],
+    strengths: [
+      "Une compétence 2 qui se recharge aussitôt et le soigne sur une cible marquée",
+      "Un ultime qui repousse les ennemis et ne cède qu'à une suppression",
+      "À l'aise face à X.Borg, Cici et Zhuxin selon les mesures",
+    ],
+    weaknesses: [
+      "Parmi les taux de victoire mesurés les plus faibles, au plus bas en Légende et en Mythique",
+      "Rendement mesuré en baisse après la quatorzième minute",
+      "En difficulté face à Zhask, Lukas et Argus selon les mesures",
+    ],
+    strongAgainst: ["x-borg", "cici", "zhuxin", "natan", "kimmy"],
+    weakAgainst: ["zhask", "lukas", "argus", "phoveus", "jawhead"],
+    builds: [
+      {
+        name: "EXP lane",
+        context:
+          "Le build le plus joué en EXP lane : Sea Halberd apporte attaque et vitesse d'attaque et réduit les soins et boucliers de la cible, Sky Piercer attaque, vitesse et une exécution des héros tombés très bas, et Malefic Roar une forte pénétration physique. Il est associé à l'emblème de combattant, au talent Impure Rage et au sort Petrify.",
+        items: ["Sea Halberd", "Sky Piercer", "Malefic Roar"],
+        emblem: "Emblème de combattant",
+        talent: "Impure Rage",
+        spell: "Petrify",
+      },
+      {
+        name: "EXP lane assassin",
+        context:
+          "Les mêmes objets avec l'emblème d'assassin et le talent Lethal Ignition : presque aussi joué, le plus joué en Gloire mythique, pour un taux de victoire mesuré plus élevé.",
+        items: ["Sea Halberd", "Sky Piercer", "Malefic Roar"],
+        emblem: "Emblème d'assassin",
+        talent: "Lethal Ignition",
+        spell: "Petrify",
+      },
+    ],
+  },
+  {
+    slug: "roger",
+    summary:
+      "Combattant de jungle qui passe de l'humain au loup : humain, il entame les PV de ses cibles à distance ; loup, il achève celles qui en ont perdu.",
+    analysis:
+      "Roger change de forme à volonté. Humain, ses attaques infligent des dégâts supplémentaires selon les PV actuels de la cible ; loup, selon ses PV perdus. Sa compétence 1 tire deux coups : un filet qui ralentit fortement la cible, puis une balle qui réduit sa défense physique. Sa compétence 2 lui donne quelques secondes de vitesse de déplacement et de vitesse d'attaque. L'ultime le fait bondir en se transformant en loup, blesse et ralentit très fortement les ennemis touchés ; sous forme de loup, il gagne des défenses et de la vitesse de déplacement.\n\n" +
+      "Ses chiffres mesurés dépendent fortement du rang : au-dessus de la moyenne en Épique, son taux de victoire baisse à chaque rang jusqu'à être parmi les plus bas en Gloire mythique. Il est l'un des héros les moins joués et n'est presque jamais banni. Il est faible dans les parties de moins de douze minutes, un peu au-dessus de la moyenne entre la douzième et la dix-huitième. Le patch 1.9.47 a refondu son passif pour équilibrer ses deux formes : l'humain pour entamer les PV, le loup pour achever. Les mesures le placent en difficulté face à Leomord, Yve, Zhuxin, Khaleed et Khufra, et à l'aise face à Harley, Gusion, Silvanna, Yin et Saber ; ses meilleurs partenaires mesurés sont des tireurs : Ixia, Layla et Lesley.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Full Moon Curse",
+        description:
+          "Change librement de forme. Humain, ses attaques infligent des dégâts supplémentaires selon les PV actuels de la cible ; loup, selon ses PV perdus. Plafonnés sur les monstres.",
+      },
+      {
+        type: "Skill 1",
+        name: "Open Fire",
+        description:
+          "Deux tirs rapides : un filet qui ralentit fortement la cible, puis une balle qui réduit sa défense physique.",
+      },
+      {
+        type: "Skill 2",
+        name: "Hunter's Steps",
+        description: "Quelques secondes de vitesse de déplacement et de vitesse d'attaque.",
+      },
+      {
+        type: "Ultimate",
+        name: "Wolf Transformation",
+        description:
+          "Bondit dans la direction visée en se transformant en loup, blesse et ralentit très fortement les ennemis touchés. Sous forme de loup, gagne des défenses et de la vitesse de déplacement.",
+      },
+    ],
+    strengths: [
+      "Des dégâts selon les PV actuels en humain, selon les PV perdus en loup",
+      "Deux ralentissements forts, sur la compétence 1 et l'ultime",
+      "Au-dessus de la moyenne en Épique",
+      "À l'aise face à Harley, Gusion et Silvanna selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré parmi les plus bas en Gloire mythique",
+      "Faible dans les parties de moins de douze minutes",
+      "En difficulté face à Leomord, Yve et Zhuxin selon les mesures",
+    ],
+    strongAgainst: ["harley", "gusion", "silvanna", "yin", "saber"],
+    weakAgainst: ["leomord", "yve", "zhuxin", "khaleed", "khufra"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle : Windtalker apporte vitesse d'attaque, coups critiques et une attaque périodique qui touche jusqu'à trois ennemis, Sky Piercer attaque, vitesse et une exécution des héros tombés très bas, et Rose Gold Meteor du vol de vie et un bouclier quand ses PV tombent bas. Il est associé à l'emblème d'assassin, au talent Killing Spree et au sort Retribution.",
+        items: ["Windtalker", "Sky Piercer", "Rose Gold Meteor"],
+        emblem: "Emblème d'assassin",
+        talent: "Killing Spree",
+        spell: "Retribution",
+      },
+      {
+        name: "Jungle critique",
+        context:
+          "Windtalker, Haas' Claws et Berserker's Fury, tout en coups critiques : moins joué, pour un taux de victoire mesuré un peu plus élevé.",
+        items: ["Windtalker", "Haas' Claws", "Berserker's Fury"],
+        emblem: "Emblème d'assassin",
+        talent: "Killing Spree",
+        spell: "Retribution",
+      },
+    ],
+  },
+  {
+    slug: "cici",
+    summary:
+      "Combattante d'EXP lane qui harcèle au yo-yo tout en se déplaçant, rebondit d'unité en unité et attache deux héros ennemis l'un à l'autre.",
+    analysis:
+      "Cici blesse en mouvement : ses dégâts lui donnent des charges de Delight, jusqu'à dix, qui augmentent sa vitesse de déplacement et son vol de vie sur les compétences, deux fois plus à dix charges. Sa compétence 1 lance son yo-yo sur l'ennemi le plus proche, en priorité un héros, qu'il frappe jusqu'à dix fois en trois secondes et demie selon ses PV maximum, pendant qu'elle se déplace et lance ses autres compétences ; sans ennemi à portée, il frappe les tourelles. Sa compétence 2 la fait bondir vers une zone, et rebondir une seconde fois si elle atterrit sur une unité ; le premier bond blesse l'ennemi sur lequel elle atterrit. L'ultime relie le héros ennemi visé à un autre héros proche, les ralentit et les attire l'un vers l'autre pendant quatre secondes, pendant lesquelles sa compétence 1 frappe les deux à la fois.\n\n" +
+      "Son taux de victoire mesuré est sous la moyenne, proche de la moyenne seulement en Légende et en Mythique, et sa sélection baisse sur les trente derniers jours. Elle est plus faible tôt et se rapproche de la moyenne à mesure que la partie s'allonge. Le patch 2.2.16 l'a renforcée : dégâts de sa compétence 1 selon les PV plus élevés et vol de vie par charge de Delight augmenté. Les mesures la placent nettement à l'aise face à Thamuz et Balmond, puis face à Alice, Belerick et Hylos, et en difficulté face à Aamon, Estes, X.Borg, Arlott et Zilong ; ses meilleurs partenaires mesurés sont Alice et Sun.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Performer's Delight",
+        description:
+          "Ses dégâts lui donnent des charges de Delight, jusqu'à dix, qui augmentent sa vitesse de déplacement et son vol de vie sur les compétences, deux fois plus à dix charges.",
+      },
+      {
+        type: "Skill 1",
+        name: "Yo-Yo Blitz",
+        description:
+          "Le yo-yo frappe l'ennemi le plus proche, en priorité un héros, jusqu'à dix fois selon ses PV maximum, pendant que Cici se déplace et lance ses autres compétences. Sans ennemi à portée, il frappe les tourelles.",
+      },
+      {
+        type: "Skill 2",
+        name: "Buoyant Bounce",
+        description:
+          "Bondit vers une zone ; si elle atterrit sur une unité, peut rebondir une seconde fois. Le premier bond blesse l'ennemi sur lequel elle atterrit.",
+      },
+      {
+        type: "Ultimate",
+        name: "Curtain Call",
+        description:
+          "Relie le héros ennemi visé à un autre héros proche, les ralentit et les attire l'un vers l'autre pendant quatre secondes ; le yo-yo de sa compétence 1 frappe alors les deux.",
+      },
+    ],
+    strengths: [
+      "Un yo-yo qui frappe pendant qu'elle se déplace",
+      "Un ultime qui attache deux héros ennemis",
+      "Renforcée au patch 2.2.16",
+      "Nettement à l'aise face à Thamuz et Balmond selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré sous la moyenne",
+      "Plus faible dans les parties courtes",
+      "En difficulté face à Aamon, Estes et X.Borg selon les mesures",
+    ],
+    strongAgainst: ["thamuz", "balmond", "alice", "belerick", "hylos"],
+    weakAgainst: ["aamon", "estes", "x-borg", "arlott", "zilong"],
+    builds: [
+      {
+        name: "EXP lane",
+        context:
+          "De loin le build le plus joué en EXP lane : War Axe cumule de l'attaque en combat avec PV et vol de vie hybride, Brute Force Breastplate apporte PV, résistances et de l'attaque cumulée en combat, et Hunter Strike de l'attaque et une accélération après cinq coups sur la même cible. Il est associé à l'emblème de combattant, au talent Brave Smite et au sort Vengeance.",
+        items: ["War Axe", "Brute Force Breastplate", "Hunter Strike"],
+        emblem: "Emblème de combattant",
+        talent: "Brave Smite",
+        spell: "Vengeance",
+      },
+    ],
+  },
+  {
+    slug: "balmond",
+    summary:
+      "Combattant de jungle qui charge, tournoie en grignotant l'armure des ennemis et les achève d'un coup de hache en dégâts bruts, d'autant plus forts qu'ils ont perdu de PV.",
+    analysis:
+      "Balmond se soigne en éliminant : il récupère une part de ses PV maximum à chaque sbire ou monstre tué, et le double à chaque élimination ou assistance sur un héros. Sa compétence 1 le fait charger en blessant les ennemis sur son passage ; elle s'arrête sur le premier héros touché, qu'elle repousse et ralentit. Sa compétence 2 l'accélère et le fait tournoyer trois secondes ; chaque coup blesse selon ses PV maximum et réduit la défense physique de la cible, jusqu'à huit fois. L'ultime frappe d'un coup en dégâts bruts, augmentés d'une part des PV perdus de la cible ; seule une suppression peut l'interrompre.\n\n" +
+      "Ses chiffres mesurés sont parmi les plus faibles du jeu, sous la moyenne à chaque rang, au plus bas en Gloire mythique, et quelle que soit la durée de partie, un peu moins faibles après la quatorzième minute. Il est surtout joué aux premiers rangs, sa sélection baissant à chaque rang de l'Épique à la Gloire mythique, et rarement banni. Le patch 2.1.88 a déplacé la réduction de défense physique de sa compétence 1 vers sa compétence 2 et étendu aux assistances le soin de son passif. Les mesures le placent nettement en difficulté face à Cici, Angela et X.Borg, puis face à Valir et Estes, et à l'aise face à Saber, Lukas, Barats, Chip et Phoveus ; ses meilleurs partenaires mesurés sont Angela et Sun.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Bloodthirst",
+        description:
+          "Récupère une part de ses PV maximum à chaque sbire ou monstre tué, et le double à chaque élimination ou assistance sur un héros.",
+      },
+      {
+        type: "Skill 1",
+        name: "Soul Lock",
+        description:
+          "Charge dans la direction visée en blessant les ennemis sur son passage ; s'arrête sur le premier héros touché, qu'elle repousse et ralentit.",
+      },
+      {
+        type: "Skill 2",
+        name: "Cyclone Sweep",
+        description:
+          "Balmond accélère et tournoie trois secondes ; chaque coup blesse selon ses PV maximum et réduit la défense physique de la cible, jusqu'à huit fois.",
+      },
+      {
+        type: "Ultimate",
+        name: "Lethal Counter",
+        description:
+          "Un coup en dégâts bruts, augmentés d'une part des PV perdus de la cible, plafonnés hors héros ; seule une suppression l'interrompt.",
+      },
+    ],
+    strengths: [
+      "Un soin à chaque élimination ou assistance",
+      "Un ultime en dégâts bruts selon les PV perdus de la cible",
+      "Une compétence 2 qui réduit la défense physique des cibles",
+      "À l'aise face à Saber et Lukas selon les mesures",
+    ],
+    weaknesses: [
+      "Parmi les taux de victoire mesurés les plus faibles, au plus bas en Gloire mythique",
+      "Sous la moyenne quelle que soit la durée de partie",
+      "Nettement en difficulté face à Cici, Angela et X.Borg selon les mesures",
+    ],
+    strongAgainst: ["saber", "lukas", "barats", "chip", "phoveus"],
+    weakAgainst: ["cici", "angela", "x-borg", "valir", "estes"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle : Cursed Helmet apporte beaucoup de PV et brûle les ennemis proches, davantage les monstres et les sbires, War Axe cumule de l'attaque en combat avec PV et vol de vie hybride, et Queen's Wings réduit les dégâts subis et les recharges quand ses PV baissent. Il est associé à l'emblème de tank, au talent Killing Spree et au sort Retribution.",
+        items: ["Cursed Helmet", "War Axe", "Queen's Wings"],
+        emblem: "Emblème de tank",
+        talent: "Killing Spree",
+        spell: "Retribution",
+      },
+      {
+        name: "EXP lane",
+        context:
+          "Cursed Helmet, Chastise Pauldron et Oracle, avec le talent Concussive Blast et Flicker : le plus joué en EXP lane, pour un taux de victoire mesuré plus faible que celui de la jungle.",
+        items: ["Cursed Helmet", "Chastise Pauldron", "Oracle"],
+        emblem: "Emblème de tank",
+        talent: "Concussive Blast",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "fredrinn",
+    summary:
+      "Combattant-tank de jungle qui stocke les dégâts subis et les reconvertit en PV en frappant, et qui provoque les ennemis proches avec son ultime.",
+    analysis:
+      "Fredrinn encaisse pour se soigner : il stocke les dégâts qu'il subit sous forme d'énergie cristalline, qui décroît après cinq secondes, et la reconvertit en PV à hauteur d'une part des dégâts qu'il inflige. Chaque compétence qui touche un ennemi autre qu'un sbire lui donne un point de combo, jusqu'à quatre, que consomment ses ultimes. Sa compétence 1 frappe en ligne, blesse et ralentit, et allonge la portée de sa prochaine attaque de base ; elle inflige bien plus de dégâts aux cibles qui ne sont pas des héros. Sa compétence 2 le fait foncer sur le premier ennemi touché, et sa prochaine attaque de base projette la cible en l'air. Son ultime Energy Eruption, pour un point de combo, blesse et provoque les ennemis proches et, s'il touche, réduit fortement les recharges de ses deux compétences.\n\n" +
+      "Son taux de victoire mesuré est au-dessus de la moyenne, parmi les vingt-cinq meilleurs en Gloire mythique, mais seulement dans la moyenne en Mythique ; il est plus joué à mesure que le rang monte, et sa sélection augmente sur les trente derniers jours. Il est faible dans les parties de moins de douze minutes, au plus haut entre la quatorzième et la seizième, puis reste au-dessus de la moyenne. Le patch 2.1.90 a ralenti son nettoyage de la jungle et réduit ses PV de base. Les mesures le placent nettement en difficulté face à Valir, puis face à Gord, Diggie, Ixia et Alpha, et à l'aise face à Gloo, Hayabusa, Alucard, Joy et Lunox ; ses meilleurs partenaires mesurés sont Diggie, Angela et Granger.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Crystalline Armor",
+        description:
+          "Stocke les dégâts subis en énergie cristalline, qui décroît après cinq secondes, et la reconvertit en PV selon les dégâts qu'il inflige. Chaque compétence qui touche un ennemi autre qu'un sbire donne un point de combo, jusqu'à quatre.",
+      },
+      {
+        type: "Skill 1",
+        name: "Piercing Strike",
+        description:
+          "Un coup d'épée en ligne qui blesse et ralentit, et allonge la portée de sa prochaine attaque de base. Bien plus de dégâts aux cibles qui ne sont pas des héros.",
+      },
+      {
+        type: "Skill 2",
+        name: "Brave Assault",
+        description:
+          "Fonce sur le premier ennemi touché, hors sbires ; sa prochaine attaque de base projette la cible en l'air.",
+      },
+      {
+        type: "Ultimate",
+        name: "Energy Eruption",
+        description:
+          "Pour un point de combo, blesse et provoque les ennemis proches ; s'il touche, réduit fortement les recharges de ses compétences 1 et 2.",
+      },
+    ],
+    strengths: [
+      "Des dégâts subis reconvertis en PV",
+      "Un ultime qui provoque les ennemis proches",
+      "Parmi les vingt-cinq meilleurs taux de victoire mesurés en Gloire mythique",
+      "À l'aise face à Gloo, Hayabusa et Alucard selon les mesures",
+    ],
+    weaknesses: [
+      "Faible dans les parties de moins de douze minutes",
+      "Seulement dans la moyenne en Mythique",
+      "Nettement en difficulté face à Valir selon les mesures",
+    ],
+    strongAgainst: ["gloo", "hayabusa", "alucard", "joy", "lunox"],
+    weakAgainst: ["valir", "gord", "diggie", "ixia", "alpha"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle : Brute Force Breastplate apporte PV, résistances, réduction de recharge et de l'attaque cumulée en combat, Oracle renforce les soins et boucliers reçus, et Queen's Wings réduit les dégâts subis et les recharges quand ses PV baissent. Il est associé à l'emblème de soutien, au talent Impure Rage et au sort Retribution.",
+        items: ["Brute Force Breastplate", "Oracle", "Queen's Wings"],
+        emblem: "Emblème de soutien",
+        talent: "Impure Rage",
+        spell: "Retribution",
+      },
+      {
+        name: "Jungle Chastise Pauldron",
+        context:
+          "Chastise Pauldron à la place de Queen's Wings, qui réduit la vitesse d'attaque de ceux qui le frappent : moins joué, pour un taux de victoire mesuré équivalent.",
+        items: ["Brute Force Breastplate", "Oracle", "Chastise Pauldron"],
+        emblem: "Emblème de soutien",
+        talent: "Impure Rage",
+        spell: "Retribution",
+      },
+    ],
+  },
+  {
+    slug: "ruby",
+    summary:
+      "Combattante d'EXP lane qui regroupe et étourdit les ennemis à coups de faux, et dont les compétences la soignent d'autant plus qu'elle a perdu de PV.",
+    analysis:
+      "Ruby se soigne avec ses compétences : elles lui rendent une part de leurs dégâts, d'autant plus qu'elle a perdu de PV, alors que ses attaques de base n'ont aucun vol de vie. Après chaque compétence, elle peut faire un bond et gagne des défenses, cumulables trois fois. Sa compétence 1 frappe de sa faux puis envoie dans la même direction une onde qui ralentit les ennemis touchés. Sa compétence 2 fait tournoyer la faux deux fois autour d'elle ; chaque tour étourdit un instant les ennemis proches et les attire lentement vers elle. L'ultime balaie la direction visée, attire les ennemis touchés vers elle et les étourdit un instant.\n\n" +
+      "Son taux de victoire mesuré est un peu sous la moyenne et dépend fortement de la durée de partie : élevé avant la douzième minute, il baisse ensuite et passe sous la moyenne après la seizième. Elle est peu jouée et rarement bannie. Le patch 2.1.88 a augmenté ses dégâts, dont ceux de l'ultime au prix d'une recharge plus longue, et réduit son vol de vie quand elle a beaucoup de PV, en le gardant intact quand elle en a peu. Les mesures la placent à l'aise face à Gloo et Sun, puis face à Argus, Karina et Lunox, et en difficulté face à X.Borg, Phoveus, Aulus, Lolita et Diggie ; ses meilleurs partenaires mesurés sont Bane et Faramis.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Let's Dance!",
+        description:
+          "Ses compétences lui rendent une part de leurs dégâts, d'autant plus qu'elle a perdu de PV ; ses attaques de base n'ont aucun vol de vie. Après chaque compétence, elle peut bondir et gagne des défenses, cumulables trois fois.",
+      },
+      {
+        type: "Skill 1",
+        name: "Be Good!",
+        description: "Un coup de faux, puis une onde dans la même direction qui blesse et ralentit les ennemis touchés.",
+      },
+      {
+        type: "Skill 2",
+        name: "Don't Run, Wolf King!",
+        description:
+          "Deux tours de faux autour d'elle ; chacun blesse, étourdit un instant les ennemis proches et les attire lentement vers elle.",
+      },
+      {
+        type: "Ultimate",
+        name: "I'm Offended!",
+        description: "Un balayage dans la direction visée qui blesse, attire les ennemis touchés vers elle et les étourdit un instant.",
+      },
+    ],
+    strengths: [
+      "Un vol de vie sur les compétences qui grandit à mesure qu'elle perd des PV",
+      "Deux compétences qui étourdissent et regroupent les ennemis",
+      "Taux de victoire mesuré élevé dans les parties de moins de douze minutes",
+      "À l'aise face à Gloo et Sun selon les mesures",
+    ],
+    weaknesses: [
+      "Aucun vol de vie sur ses attaques de base",
+      "Sous la moyenne après la seizième minute",
+      "En difficulté face à X.Borg et Phoveus selon les mesures",
+    ],
+    strongAgainst: ["gloo", "sun", "argus", "karina", "lunox"],
+    weakAgainst: ["x-borg", "phoveus", "aulus", "lolita", "diggie"],
+    builds: [
+      {
+        name: "EXP lane",
+        context:
+          "Le build le plus joué en EXP lane : War Axe cumule de l'attaque en combat avec PV et vol de vie hybride, Queen's Wings apporte PV et vol de vie sur les compétences et réduit les dégâts subis quand ses PV baissent, et Oracle renforce les soins et boucliers reçus. Il est associé à l'emblème de combattant, au talent Brave Smite et au sort Flicker.",
+        items: ["War Axe", "Queen's Wings", "Oracle"],
+        emblem: "Emblème de combattant",
+        talent: "Brave Smite",
+        spell: "Flicker",
+      },
+      {
+        name: "EXP lane Endless Battle",
+        context:
+          "Endless Battle à la place d'Oracle, pour des dégâts bruts et un soin sur l'attaque qui suit une compétence : moins joué, pour un taux de victoire mesuré plus élevé.",
+        items: ["War Axe", "Queen's Wings", "Endless Battle"],
+        emblem: "Emblème de combattant",
+        talent: "Brave Smite",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "phoveus",
+    summary:
+      "Combattant d'EXP lane qui punit la mobilité : chaque téléportation, ruée ou déplacement forcé d'un héros ennemi proche raccourcit ses recharges, et son ultime bondit sur les héros marqués.",
+    analysis:
+      "Phoveus guette les déplacements adverses : sa prochaine attaque de base le fait charger l'ennemi, le repousse, inflige des dégâts magiques selon les PV maximum de l'ennemi, et Phoveus gagne un bouclier ; chaque fois qu'un héros ennemi proche se téléporte, fonce ou est déplacé, la recharge de cette attaque baisse nettement, et celles de ses autres compétences un peu. Sa compétence 1 frappe le sol et ralentit fortement les ennemis un instant ; si elle touche, la suivante laisse un Astaros Eye qui implose après un court délai. Sa compétence 2 projette en l'air et entraîne les ennemis dans la direction visée. L'ultime fait poser une marque par son attaque renforcée, l'Astaros Eye et sa compétence 2 ; lancé, il bondit sur un héros marqué proche, blesse la zone selon les PV maximum de la cible et Phoveus récupère une part de ses PV perdus, beaucoup moins s'il touche plusieurs ennemis.\n\n" +
+      "Son taux de victoire mesuré est sous la moyenne à partir de la Légende, pour un taux de sélection parmi les plus bas du jeu. Il est très faible dans les parties de moins de douze minutes, dans la moyenne entre la quatorzième et la seizième, puis de nouveau sous la moyenne. Le patch 2.1.61 a rendu son passif plus fort en fin de partie, avec des dégâts et un bouclier qui augmentent avec le niveau, et le patch 2.1.88 a réduit ses attributs de base pour affaiblir son début de partie. Les mesures le placent très nettement à l'aise face à Wanwan, puis face à Harith, Freya, Valentina et Benedetta, et en difficulté face à X.Borg, Minsitthar, Alice, Alpha et Esmeralda ; ses meilleurs partenaires mesurés sont Bane et Lukas.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Demonic Force",
+        description:
+          "Sa prochaine attaque de base le fait charger l'ennemi, le repousse, inflige des dégâts magiques selon les PV maximum de l'ennemi, et Phoveus gagne un bouclier. Quand un héros ennemi proche se téléporte, fonce ou est déplacé, cette recharge baisse nettement, et celles de ses autres compétences un peu.",
+      },
+      {
+        type: "Skill 1",
+        name: "Demonic Impact",
+        description:
+          "Frappe le sol et ralentit fortement les ennemis un instant. Si elle touche, la suivante laisse un Astaros Eye qui implose après un court délai.",
+      },
+      {
+        type: "Skill 2",
+        name: "Dark Wave",
+        description: "Projette en l'air les ennemis dans la direction visée, les entraîne et leur inflige des dégâts magiques.",
+      },
+      {
+        type: "Ultimate",
+        name: "Infernal Pursuit",
+        description:
+          "Passif : son attaque renforcée, l'Astaros Eye et sa compétence 2 marquent les héros touchés. Actif : bondit sur un héros marqué proche, blesse la zone selon les PV maximum de la cible et Phoveus récupère une part de ses PV perdus, beaucoup moins s'il touche plusieurs ennemis.",
+      },
+    ],
+    strengths: [
+      "Des recharges réduites par la mobilité des héros ennemis proches",
+      "Une compétence 2 qui projette en l'air",
+      "Un ultime qui le soigne selon ses PV perdus",
+      "Très nettement à l'aise face à Wanwan selon les mesures",
+    ],
+    weaknesses: [
+      "Très faible dans les parties de moins de douze minutes",
+      "Parmi les taux de sélection les plus bas",
+      "En difficulté face à X.Borg, Minsitthar et Alice selon les mesures",
+    ],
+    strongAgainst: ["wanwan", "harith", "freya", "valentina", "benedetta"],
+    weakAgainst: ["x-borg", "minsitthar", "alice", "alpha", "esmeralda"],
+    builds: [
+      {
+        name: "EXP lane",
+        context:
+          "Le build le plus joué en EXP lane : War Axe cumule de l'attaque en combat avec PV et vol de vie hybride, Oracle renforce les soins et boucliers reçus, dont ceux de son passif et de son ultime, et Queen's Wings réduit les dégâts subis quand ses PV baissent. Il est associé à l'emblème de combattant, au talent Brave Smite et au sort Vengeance.",
+        items: ["War Axe", "Oracle", "Queen's Wings"],
+        emblem: "Emblème de combattant",
+        talent: "Brave Smite",
+        spell: "Vengeance",
+      },
+      {
+        name: "EXP lane tank",
+        context:
+          "Thunder Belt, Dominance Ice et Antique Cuirass avec l'emblème de tank, tout en résistances : un peu moins joué, pour un taux de victoire mesuré proche.",
+        items: ["Thunder Belt", "Dominance Ice", "Antique Cuirass"],
+        emblem: "Emblème de tank",
+        talent: "Brave Smite",
+        spell: "Vengeance",
+      },
+    ],
+  },
 ];

@@ -760,4 +760,135 @@ export const mages: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "cyclops",
+    summary:
+      "Mage de Mid lane dont chaque compétence qui touche raccourcit les autres, avec un ultime à tête chercheuse qui immobilise : faible tôt, fort en fin de partie.",
+    analysis:
+      "Cyclops vit de ses recharges : chaque fois qu'une compétence touche un ennemi, toutes ses recharges baissent d'une demi-seconde. Sa compétence 1 lance deux disques qui blessent les ennemis sur leur trajectoire. Sa compétence 2 fait apparaître autour de lui des sphères qui cherchent d'elles-mêmes les ennemis proches, en priorité les héros, et explosent au contact, moins fort sur une cible déjà touchée ; elle l'accélère aussi un instant. L'ultime lance une sphère qui suit un héros ennemi ou un monstre, le blesse et l'immobilise, d'autant plus longtemps qu'elle a parcouru de distance.\n\n" +
+      "Son taux de victoire mesuré est au-dessus de la moyenne à chaque rang, et monte nettement avec la durée de partie : faible avant la douzième minute, il dépasse la moyenne à partir de la quatorzième et reste élevé au-delà de la vingtième. Il est rarement banni. Le patch 2.1.61 a raccourci la recharge de sa compétence 1 en baissant ses dégâts de base. Les mesures le placent très nettement en difficulté face à Lolita, puis face à Estes, Minotaur, Ixia et Atlas, et nettement à l'aise face à Natalia, puis face à Marcel, Wanwan, Mathilda et Akai ; ses meilleurs partenaires mesurés sont Novaria, Kagura et Nana.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Starlit Hourglass",
+        description: "Chaque fois qu'une de ses compétences touche un ennemi, toutes ses recharges baissent d'une demi-seconde.",
+      },
+      {
+        type: "Skill 1",
+        name: "Stardust Shock",
+        description: "Deux disques lancés dans la direction visée, qui blessent chacun les ennemis sur leur trajectoire.",
+      },
+      {
+        type: "Skill 2",
+        name: "Planets Attack",
+        description:
+          "Des sphères apparaissent autour de lui, cherchent les ennemis proches, en priorité les héros, et explosent au contact, moins fort sur une cible déjà touchée. Cyclops accélère un instant.",
+      },
+      {
+        type: "Ultimate",
+        name: "Star Power Lockdown",
+        description:
+          "Une sphère qui suit un héros ennemi ou un monstre, le blesse et l'immobilise, d'autant plus longtemps qu'elle a parcouru de distance.",
+      },
+    ],
+    strengths: [
+      "Recharges réduites à chaque compétence qui touche",
+      "Un ultime à tête chercheuse qui immobilise",
+      "Au-dessus de la moyenne à chaque rang, et élevé après la seizième minute",
+      "Nettement à l'aise face à Natalia selon les mesures",
+    ],
+    weaknesses: [
+      "Faible dans les parties de moins de douze minutes",
+      "Très nettement en difficulté face à Lolita selon les mesures",
+      "En difficulté face à Estes et Minotaur selon les mesures",
+    ],
+    strongAgainst: ["natalia", "marcel", "wanwan", "mathilda", "akai"],
+    weakAgainst: ["lolita", "estes", "minotaur", "ixia", "atlas"],
+    builds: [
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane : Enchanted Talisman apporte puissance magique, réduction de recharge et régénération de mana, Concentrated Energy accumule de la puissance magique en infligeant des dégâts magiques, et Glowing Wand brûle les cibles et réduit leurs soins et boucliers. Il est associé à l'emblème de mage, au talent Impure Rage et au sort Flicker.",
+        items: ["Enchanted Talisman", "Concentrated Energy", "Glowing Wand"],
+        emblem: "Emblème de mage",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+      {
+        name: "Mid lane Queen's Wings",
+        context:
+          "Queen's Wings à la place de Glowing Wand, pour plus de survie quand ses PV baissent : moins joué, pour un taux de victoire mesuré nettement plus élevé.",
+        items: ["Enchanted Talisman", "Concentrated Energy", "Queen's Wings"],
+        emblem: "Emblème de mage",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "zhuxin",
+    summary:
+      "Mage de Mid lane qui promène sa lanterne pour accumuler des charges sur les héros, les capture puis les projette ensemble là où elle le veut.",
+    analysis:
+      "Zhuxin joue avec sa lanterne et son mana : elle a beaucoup de mana dès le départ, mais il n'augmente pas avec son niveau, et le mana dépensé en canalisant sa compétence 2 devient des papillons qui, à la fin de la canalisation, lui rendent chacun une part de son mana maximum. Sa compétence 1 blesse les ennemis en éventail, pose une charge de Soul Snare, ralentit les héros touchés et l'accélère. Sa compétence 2 se maintient pour déplacer la lanterne, qui blesse en continu les ennemis à portée et pose des charges sur les héros ; à dix charges, les papillons capturent le héros et le soulèvent. Relâcher la compétence projette tous les ennemis capturés vers la zone visée, avec des dégâts selon leurs PV maximum. L'ultime la téléporte vers la zone visée, la protège d'un bouclier et crée pendant six secondes un champ qui blesse les ennemis proches et pose des charges.\n\n" +
+      "Elle compte parmi les héros les moins joués, presque jamais en dessous de la Gloire mythique, pour un taux de victoire mesuré sous la moyenne à chaque rang. Elle est dans la moyenne entre la douzième et la dix-huitième minute, plus faible avant et après. Le patch 2.1.88, qui la jugeait très forte dans les hauts rangs et en compétition, a augmenté le coût en mana de sa compétence 2, et le patch 2.1.90 en a réduit la portée. Les mesures la placent très nettement à l'aise face à Lolita, puis face à Khufra, Obsidia, Gloo et Chang'e, et en difficulté face à Diggie, Arlott, Saber, Melissa et Nolan. Ses partenaires mesurés les plus favorables sont, de très loin, Kagura, Valentina et Yve, puis Odette.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Crimson Butterflies",
+        description:
+          "Le mana dépensé en canalisant sa compétence 2 devient des papillons qui suivent la lanterne et lui rendent chacun une part de son mana maximum à la fin de la canalisation. Beaucoup de mana dès le départ, mais qui n'augmente pas avec le niveau.",
+      },
+      {
+        type: "Skill 1",
+        name: "Fluttering Grace",
+        description:
+          "Blesse les ennemis en éventail et pose une charge de Soul Snare ; les héros touchés sont ralentis, et Zhuxin accélère.",
+      },
+      {
+        type: "Skill 2",
+        name: "Lantern Flare",
+        description:
+          "Maintenue, déplace la lanterne qui blesse en continu les ennemis à portée et pose des charges sur les héros ; à dix charges, le héros est capturé et soulevé. Relâchée, projette les ennemis capturés vers la zone visée, avec des dégâts selon leurs PV maximum.",
+      },
+      {
+        type: "Ultimate",
+        name: "Crimson Beacon",
+        description:
+          "Téléporte Zhuxin vers la zone visée, la protège d'un bouclier et crée pendant six secondes un champ qui blesse les ennemis proches et pose des charges de Soul Snare.",
+      },
+    ],
+    strengths: [
+      "Une capture qui soulève les héros puis les projette ensemble",
+      "Un ultime qui la téléporte sous bouclier",
+      "Très nettement à l'aise face à Lolita selon les mesures",
+      "Très forte avec Kagura, Valentina et Yve selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré sous la moyenne à chaque rang",
+      "Un mana qui n'augmente pas avec son niveau",
+      "En difficulté face à Diggie, Arlott et Saber selon les mesures",
+    ],
+    strongAgainst: ["lolita", "khufra", "obsidia", "gloo", "chang-e"],
+    weakAgainst: ["diggie", "arlott", "saber", "melissa", "nolan"],
+    builds: [
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane : Clock of Destiny apporte puissance magique, PV, mana et réduction de recharge, et lui rend PV et mana quand ils tombent sous la moitié, Glowing Wand brûle les cibles et réduit leurs soins et boucliers, et Ice Queen Wand ralentit les héros touchés par ses compétences. Il est associé à l'emblème commun, au talent Brave Smite et au sort Flicker.",
+        items: ["Clock of Destiny", "Glowing Wand", "Ice Queen Wand"],
+        emblem: "All",
+        talent: "Brave Smite",
+        spell: "Flicker",
+      },
+      {
+        name: "Mid lane Purify",
+        context: "Les mêmes objets avec Purify à la place de Flicker : moins joué, pour un taux de victoire mesuré plus élevé.",
+        items: ["Clock of Destiny", "Glowing Wand", "Ice Queen Wand"],
+        emblem: "All",
+        talent: "Brave Smite",
+        spell: "Purify",
+      },
+    ],
+  },
 ];

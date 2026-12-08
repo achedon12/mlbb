@@ -735,4 +735,70 @@ export const tanks: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "akai",
+    summary:
+      "Tank de roam qui projette en l'air d'un coup de tête puis tournoie en repoussant les ennemis les uns contre les autres, insensible aux ralentissements pendant son ultime.",
+    analysis:
+      "Akai se protège en combattant : chaque compétence lancée lui donne un petit bouclier et marque les cibles touchées, et sa prochaine attaque de base sur une cible marquée inflige des dégâts supplémentaires. Sa compétence 1 le fait charger ; sur un héros, elle le projette en l'air et permet à Akai de rouler une fois dans la direction voulue, et elle peut servir pendant l'ultime à se replacer. Sa compétence 2 frappe le sol et ralentit fortement les ennemis proches. L'ultime le fait tournoyer quatre secondes en blessant et repoussant les ennemis proches ; un héros repoussé repousse à son tour ceux qu'il percute. Au lancement, Akai se purge de ses effets négatifs, devient insensible aux ralentissements et accélère peu à peu ; seule une suppression peut l'interrompre.\n\n" +
+      "Son taux de victoire mesuré est un peu au-dessus de la moyenne de l'Épique à l'Honneur mythique, dans la moyenne en Gloire mythique, et ne varie guère avec la durée de partie ; il est peu joué et rarement banni. Le patch 2.1.90 a ralenti son nettoyage de la jungle, une attaque sur une cible marquée retirant désormais la marque, en échange de dégâts supplémentaires plus élevés. Les mesures le placent en difficulté face à Marcel, Esmeralda, Alice, Kaja et Cyclops, et à l'aise face à Alucard, Granger, Silvanna, Harith et Nana ; ses meilleurs partenaires mesurés sont Angela, Helcurt et Natalia.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Tai Chi",
+        description:
+          "Chaque compétence lancée lui donne un petit bouclier et marque les cibles touchées ; sa prochaine attaque de base sur une cible marquée inflige des dégâts supplémentaires selon ses PV maximum.",
+      },
+      {
+        type: "Skill 1",
+        name: "Headbutt",
+        description:
+          "Charge dans la direction visée ; sur un héros, le projette en l'air et permet de rouler une fois. Utilisable pendant l'ultime pour se replacer.",
+      },
+      {
+        type: "Skill 2",
+        name: "Body Slam",
+        description: "Frappe le sol, blesse et ralentit fortement les ennemis proches pendant deux secondes.",
+      },
+      {
+        type: "Ultimate",
+        name: "Heavy Spin",
+        description:
+          "Tournoie quatre secondes en blessant et repoussant les ennemis proches ; un héros repoussé repousse ceux qu'il percute. Purge ses effets négatifs, le rend insensible aux ralentissements et l'accélère peu à peu ; seule une suppression l'interrompt.",
+      },
+    ],
+    strengths: [
+      "Deux engagements : la charge de la compétence 1 et l'ultime qui repousse en chaîne",
+      "Insensible aux ralentissements et purgé de ses effets négatifs au lancement de l'ultime",
+      "Un bouclier à chaque compétence lancée",
+      "Un peu au-dessus de la moyenne de l'Épique à l'Honneur mythique",
+    ],
+    weaknesses: [
+      "Un ultime à longue recharge",
+      "Seulement dans la moyenne en Gloire mythique",
+      "En difficulté face à Marcel, Esmeralda et Alice selon les mesures",
+    ],
+    strongAgainst: ["alucard", "granger", "silvanna", "harith", "nana"],
+    weakAgainst: ["marcel", "esmeralda", "alice", "kaja", "cyclops"],
+    builds: [
+      {
+        name: "Roam",
+        context:
+          "Le build le plus joué en roam : Fleeting Time réduit la recharge de l'ultime à chaque élimination ou assistance, Guardian Helmet apporte beaucoup de PV et une régénération hors combat, et Dominance Ice des résistances qui montent avec le nombre d'ennemis proches et réduit leurs soins et boucliers. Il est associé à l'emblème de tank, au talent Concussive Blast et au sort Petrify.",
+        items: ["Fleeting Time", "Guardian Helmet", "Dominance Ice"],
+        emblem: "Emblème de tank",
+        talent: "Concussive Blast",
+        spell: "Petrify",
+      },
+      {
+        name: "Roam Flicker",
+        context:
+          "Chastise Pauldron à la place de Fleeting Time, avec Flicker : moins joué, pour un taux de victoire mesuré légèrement plus élevé. Chastise Pauldron réduit la vitesse d'attaque de ceux qui le frappent.",
+        items: ["Guardian Helmet", "Dominance Ice", "Chastise Pauldron"],
+        emblem: "Emblème de tank",
+        talent: "Concussive Blast",
+        spell: "Flicker",
+      },
+    ],
+  },
 ];
