@@ -569,4 +569,128 @@ export const marksmen: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "karrie",
+    summary:
+      "Tireuse de Gold lane qui inflige des dégâts bruts selon les PV maximum de sa cible toutes les cinq marques : très faible en début de partie, au-dessus de la moyenne ensuite.",
+    analysis:
+      "Karrie compte ses coups : ses attaques de base et compétences posent des marques, et à la cinquième, elles se changent en une roue de lumière qui inflige à la cible des dégâts bruts selon ses PV maximum. Sa compétence 1 lance une sphère qui blesse sur sa trajectoire, s'arrête sur le premier héros touché ou en bout de course, puis blesse les ennemis autour d'elle et les ralentit fortement. Sa compétence 2, à recharge très courte, la fait glisser dans la direction voulue en lançant une roue sur l'ennemi le plus proche, qui pose une marque. L'ultime la met dix secondes en double maniement et l'accélère : chaque attaque de base lance alors deux roues qui reprennent une part de ses effets d'attaque, et sa compétence 2 en lance deux aussi.\n\n" +
+      "Son taux de victoire mesuré est un peu sous la moyenne, mais dépend fortement de la durée de partie : très faible avant la douzième minute, il dépasse la moyenne après la quatorzième et reste au-dessus ensuite. Le patch 2.2.23 l'a remaniée : sa compétence 1, recentrée sur le ralentissement, inflige moins de dégâts, sa compétence 2 repère mieux les héros pendant la glissade, et son ultime l'accélère davantage et frappe plus fort. Les mesures la placent nettement à l'aise face à Alice, puis face à Baxia, Esmeralda, Balmond et Leomord, et en difficulté face à Lolita, Sun, Minsitthar, Argus et X.Borg ; ses meilleurs partenaires mesurés sont Harith et X.Borg.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Lightwheel Mark",
+        description:
+          "Ses attaques de base et compétences posent des marques ; à la cinquième, elles se changent en une roue de lumière qui inflige des dégâts bruts selon les PV maximum de la cible, plafonnés sur les monstres.",
+      },
+      {
+        type: "Skill 1",
+        name: "Spinning Lightwheel",
+        description:
+          "Une sphère qui blesse sur sa trajectoire, s'arrête sur le premier héros touché ou en bout de course, puis blesse les ennemis autour d'elle et les ralentit fortement.",
+      },
+      {
+        type: "Skill 2",
+        name: "Phantom Step",
+        description:
+          "Glisse dans la direction voulue en lançant une roue sur l'ennemi le plus proche, qui le blesse et pose une marque ; deux roues en double maniement.",
+      },
+      {
+        type: "Ultimate",
+        name: "Speedy Lightwheel",
+        description:
+          "Double maniement pendant dix secondes, avec un gain de vitesse de déplacement : chaque attaque de base lance deux roues qui reprennent une part de ses effets d'attaque.",
+      },
+    ],
+    strengths: [
+      "Des dégâts bruts selon les PV maximum toutes les cinq marques",
+      "Une compétence 2 à recharge très courte qui la déplace",
+      "Au-dessus de la moyenne après la quatorzième minute",
+      "Nettement à l'aise face à Alice selon les mesures",
+    ],
+    weaknesses: [
+      "Très faible dans les parties de moins de douze minutes",
+      "Une compétence 1 aux dégâts réduits au patch 2.2.23",
+      "En difficulté face à Lolita, Sun et Minsitthar selon les mesures",
+    ],
+    strongAgainst: ["alice", "baxia", "esmeralda", "balmond", "leomord"],
+    weakAgainst: ["lolita", "sun", "minsitthar", "argus", "x-borg"],
+    builds: [
+      {
+        name: "Gold lane",
+        context:
+          "Le build le plus joué en Gold lane : Corrosion Scythe ajoute des dégâts et un ralentissement à chaque attaque de base, avec vitesse d'attaque, Golden Staff de la vitesse d'attaque et des attaques qui déclenchent plusieurs fois leurs effets, et Demon Hunter Sword des dégâts selon les PV actuels de la cible et un soin à chaque attaque. Il est associé à l'emblème de combattant, au talent Quantum Charge et au sort Flicker.",
+        items: ["Corrosion Scythe", "Golden Staff", "Demon Hunter Sword"],
+        emblem: "Emblème de combattant",
+        talent: "Quantum Charge",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "moskov",
+    summary:
+      "Tireur de Gold lane dont les attaques traversent leur cible et réduisent ses recharges, avec une lance qui étourdit les ennemis projetés contre un héros ou un mur.",
+    analysis:
+      "Moskov frappe en ligne : ses attaques de base traversent leur cible et blessent les ennemis derrière elle, et chaque attaque qui touche réduit les recharges de ses deux premières compétences. Sa compétence 1 le téléporte vers la zone visée et augmente sa vitesse d'attaque quelques secondes. Sa compétence 2 frappe un héros ennemi ou un monstre et le repousse ; s'il percute un autre héros ennemi, les deux sont blessés et étourdis, et un mur l'étourdit aussi. L'ultime lance, après un court délai, une lance qui blesse et ralentit les ennemis sur sa trajectoire, plus longtemps si elle a voyagé loin ; si elle touche un héros, elle crée une ombre derrière lui et réinitialise la compétence 1, qu'il peut relancer depuis l'ombre.\n\n" +
+      "Son taux de victoire mesuré est dans la moyenne tous rangs confondus, mais monte nettement avec le rang : parmi les plus faibles en Épique et en Légende, il dépasse la moyenne en Gloire mythique, le rang où il est le plus joué. Il est faible avant la douzième minute et au-dessus de la moyenne après la quatorzième, et presque jamais banni. Le patch 2.1.67 a renforcé sa résistance en début de partie en revoyant le coût en mana de ses compétences. Les mesures le placent nettement à l'aise face à Gloo et Joy, puis face à Fanny, Beatrix et Wanwan, et légèrement en difficulté face à Miya, Hanabi, Saber, Cyclops et Dyrroth ; ses meilleurs partenaires mesurés sont Harith et Faramis.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Spear of Quiescence",
+        description:
+          "Ses attaques de base traversent leur cible et blessent les ennemis derrière elle, effets d'attaque compris ; chaque attaque qui touche réduit les recharges de ses deux premières compétences.",
+      },
+      {
+        type: "Skill 1",
+        name: "Abyss Walker",
+        description:
+          "Téléporte Moskov vers la zone visée et augmente sa vitesse d'attaque pendant trois secondes ; ses attaques blessent davantage les ennemis derrière la cible.",
+      },
+      {
+        type: "Skill 2",
+        name: "Spear of Misery",
+        description:
+          "Frappe un héros ennemi ou un monstre, le repousse et révèle sa position. S'il percute un autre héros ennemi, les deux sont blessés et étourdis ; un mur l'étourdit aussi.",
+      },
+      {
+        type: "Ultimate",
+        name: "Spear of Destruction",
+        description:
+          "Après un court délai, une lance qui blesse et ralentit les ennemis sur sa trajectoire, plus longtemps si elle a voyagé loin. Sur un héros, elle crée une ombre derrière lui et réinitialise la compétence 1, relançable depuis l'ombre.",
+      },
+    ],
+    strengths: [
+      "Des attaques qui traversent leur cible et réduisent ses recharges",
+      "Un étourdissement contre un héros ou un mur sur sa compétence 2",
+      "Au-dessus de la moyenne en Gloire mythique et après la quatorzième minute",
+      "Nettement à l'aise face à Gloo et Joy selon les mesures",
+    ],
+    weaknesses: [
+      "Faible dans les parties de moins de douze minutes",
+      "Parmi les taux de victoire mesurés les plus faibles en Épique et en Légende",
+      "Légèrement en difficulté face à Miya, Hanabi et Saber selon les mesures",
+    ],
+    strongAgainst: ["gloo", "joy", "fanny", "beatrix", "wanwan"],
+    weakAgainst: ["miya", "hanabi", "saber", "cyclops", "dyrroth"],
+    builds: [
+      {
+        name: "Gold lane",
+        context:
+          "Le build le plus joué en Gold lane, de peu : Corrosion Scythe ajoute des dégâts et un ralentissement à chaque attaque de base, avec vitesse d'attaque, Golden Staff de la vitesse d'attaque et des attaques qui déclenchent plusieurs fois leurs effets, et Demon Hunter Sword des dégâts selon les PV actuels de la cible et un soin à chaque attaque ; ses attaques transmettent ces effets aux ennemis qu'elles traversent. Il est associé à l'emblème de combattant, au talent Quantum Charge et au sort Flicker.",
+        items: ["Corrosion Scythe", "Golden Staff", "Demon Hunter Sword"],
+        emblem: "Emblème de combattant",
+        talent: "Quantum Charge",
+        spell: "Flicker",
+      },
+      {
+        name: "Gold lane tireur",
+        context: "Les mêmes objets avec l'emblème de tireur : presque aussi joué, pour un taux de victoire mesuré un peu plus bas.",
+        items: ["Corrosion Scythe", "Golden Staff", "Demon Hunter Sword"],
+        emblem: "Emblème de tireur",
+        talent: "Quantum Charge",
+        spell: "Flicker",
+      },
+    ],
+  },
 ];

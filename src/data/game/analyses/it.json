@@ -224,6 +224,130 @@
       }
     ]
   },
+  "hanzo": {
+    "summary": "Assassino della giungla che lascia il suo corpo durante la finale: il suo spirito Hanekage combatte per lui mentre il suo corpo rimane invulnerabile, ma perdere Hanekage costa caro.",
+    "analysis": "Hanzo prepara i suoi bersagli: i suoi attacchi base e le sue abilità comportano cariche di Ninjutsu oscuro, fino a cinque, e la sua abilità 1 può prendere di mira solo un bersaglio che le trasporta tutte. Su un mostro lo divora e recupera gradualmente parte dei suoi HP; su un eroe, la Tartaruga o il Lord, infligge danni fisici, si cura e recupera buona parte della ricarica. La sua abilità 2 lo fa correre, lasciando davanti a sé una nebbia che danneggia più volte i nemici, come gli attacchi base, li rallenta e lo accelera. La suprema manda Hanekage in battaglia: lo spirito supera gli ostacoli, guadagna velocità di movimento e velocità di attacco e consuma energia ogni secondo, che riacquista con eliminazioni ravvicinate e i suoi attacchi agli eroi, alla Tartaruga e al Signore, mentre il corpo di Hanzo è invulnerabile. Rilanciare la suprema riporta lo spirito, che ripristina gli HP al corpo; se Hanekage viene ucciso, Hanzo viene rallentato e rivelato per sei secondi e la ricarica raddoppia.\n\nI suoi numeri misurati sono vicini alla media ad ogni livello, per uno dei tassi di scelta più bassi del gioco. È basso nelle partite sotto i dodici minuti, sopra la media tra il dodicesimo e il ventesimo, poi torna in media. La patch 2.1.95a ha fatto sì che la sua guarigione dipendesse dal suo attacco fisico, per ridurre l'interesse delle build a metà carro armato; le sue due build più giocate rimangono una offensiva, l'altra con Thunder Belt e Brute Force Breastplate. Le misurazioni lo pongono nettamente in difficoltà contro Natalia, poi contro Ling, Sun, Aldous e Hirara, e a suo agio contro Diggie, Ixia, Franco, Balmond e Alpha; i suoi partner più misurati sono Angela e Hilda.",
+    "skills": [
+      "I suoi attacchi e abilità base rappresentano pile di Ninjutsu oscure, fino a cinque. La sua abilità 1 può prendere di mira solo un bersaglio che li porta tutti e cinque.",
+      "Su un mostro, Hanzo lo divora e recupera gradualmente parte dei suoi HP. Su un eroe, la Tartaruga o il Lord, infligge danni fisici, si cura e recupera buona parte della ricarica.",
+      "Scatta nella direzione mirata lasciando una nebbia che danneggia i nemici più volte, come attacchi base che non possono essere critici, li rallenta e accelera Hanzo.",
+      "Hanekage entra in battaglia, attraversa gli ostacoli e guadagna velocità di movimento e velocità di attacco, consumando l'energia recuperata dalle eliminazioni e dagli attacchi agli eroi, alla Tartaruga e al Signore; Il corpo di Hanzo è invulnerabile. Rilanciato, lo spirito ritorna e ripristina gli HP; se ucciso, Hanzo viene rallentato, rivelato e la ricarica raddoppia."
+    ],
+    "strengths": [
+      "Un corpo invulnerabile mentre Hanekage combatte",
+      "Un'abilità 1 che colpisce e cura, utilizzabile sulla Tartaruga e sul Lord",
+      "Sopra la media tra il dodicesimo ed il ventesimo minuto",
+      "Comodo contro Diggie, Ixia e Franco secondo le misurazioni"
+    ],
+    "weaknesses": [
+      "Rallentato, rivelato e privato della sua suprema più a lungo se Hanekage viene ucciso",
+      "Debole nelle partite sotto i dodici minuti",
+      "Nettamente in difficoltà contro Natalia secondo le misurazioni"
+    ],
+    "builds": [
+      {
+        "name": "Giungla",
+        "context": "La build più giocata nella giungla di tutti i ranghi, di poco: Sky Piercer porta attacco, velocità ed esecuzione degli eroi caduti molto bassi, Golden Staff velocità di attacco e attacchi che attivano i loro effetti più volte, e Corrosion Scythe danni e un rallentamento su ogni attacco base. È associato all'emblema di supporto, al talento Grido di guerra e all'incantesimo Retribution."
+      },
+      {
+        "name": "Giungla aspra",
+        "context": "Thunder Belt e Brute Force Breastplate al posto di Sky Piercer e Corrosion Scythe, per HP, resistenze e danni grezzi ogni quattro secondi: quasi anche giocato, il più giocato in Mythic Glory, per una percentuale di vittorie misurata equivalente."
+      }
+    ]
+  },
+  "julian": {
+    "summary": "Jungle Assassin senza una vera suprema: dopo due diverse abilità, la terza viene potenziata, e ogni abilità rende magici i suoi attacchi base per due secondi.",
+    "analysis": "Julian ha solo tre abilità, alla stessa ricarica, ed è il loro ordine che conta: dopo aver lanciato due abilità diverse, la terza viene rinforzata, poi tutte tornano in ricarica. Dopo ogni abilità, i suoi attacchi base per due secondi infliggono danni magici e attirano il bersaglio verso di sé, e ogni abilità che colpisce un eroe gli garantisce un rubavita ibrido, accumulandosi tre volte. La sua abilità 1 lancia una falce che danneggia e rallenta i nemici sul suo cammino e scompare sul primo nemico che non sia un servitore. La sua abilità 2 lo fa correre dietro una spada volante che danneggia i nemici sul suo cammino. La sua terza abilità, Catena, fa cadere catene su un'area che, dopo un breve ritardo, danneggiano e immobilizzano i nemici.\n\nLa sua percentuale di vittorie misurata è nella media, ma dipende molto dalla durata della partita: molto alta nelle partite che durano meno di dodici minuti, scende fino al quattordicesimo e poi rimane leggermente sotto la media. Si gioca di più ai livelli più alti, la sua selezione scende ad ogni livello da Epico a Mythic Glory, e meglio in Epic che in Mythic Glory, dove scende al di sotto della media; raramente viene bannato. La sua ultima modifica, nella patch 1.9.47, ha esteso la portata di Catena per rendere più semplice concatenare l'abilità 2, Catena, abilità 1. Le misurazioni lo mettono a suo agio contro Faramis, Esmeralda, Alice, Phoveus e X.Borg, e leggermente in difficoltà contro Ginevra, Minsitthar, Tigreal, Beatrix e Kimmy; i suoi partner più misurati sono Sora e Benedetta.",
+    "skills": [
+      "Dopo due abilità diverse, la terza viene potenziata, poi tutte tornano a ricaricarsi. Dopo ogni abilità, i suoi attacchi base infliggono danni magici e attirano il bersaglio per due secondi; le sue abilità che influenzano un eroe gli danno un rubavita ibrido.",
+      "Una falce volante che danneggia e rallenta i nemici sul suo cammino e scompare sul primo nemico che non sia un servitore.",
+      "Julian si precipita nella direzione prevista dietro una spada volante che danneggia i nemici sul suo cammino.",
+      "La sua terza abilità, invece, è una suprema: le catene cadono sull'area presa di mira e, dopo un breve ritardo, feriscono e immobilizzano i nemici colpiti."
+    ],
+    "strengths": [
+      "Tasso di vincita misurato molto alto in partite che durano meno di dodici minuti",
+      "Un'abilità rafforzata dopo due abilità diverse",
+      "Attacchi base magici che attirano il bersaglio dopo ogni abilità",
+      "Nessun avversario lo mette evidentemente in difficoltà stando alle misure"
+    ],
+    "weaknesses": [
+      "Un po' sotto la media dopo il quattordicesimo minuto",
+      "La percentuale di vittorie misurata è inferiore alla media in Mythic Glory",
+      "Tutte le sue abilità in ricarica dopo l'abilità potenziata"
+    ],
+    "builds": [
+      {
+        "name": "Giungla",
+        "context": "Di gran lunga la build più giocata nella giungla, in oltre un terzo dei giochi misurati in questa posizione: Feather of Heaven aggiunge danni magici a ogni attacco base, con velocità di attacco e rubavita, Concentrated Energy accumula potere magico infliggendo danni magici e Windtalker fa sì che fino a tre nemici colpiscano periodicamente con un attacco base. È associato all'emblema del mago, al talento Lethal Ignition e all'incantesimo Retribution."
+      },
+      {
+        "name": "Corsia EXP",
+        "context": "Gli stessi tre oggetti nella corsia EXP, con l'incantesimo Inspire: questa è la versione più giocata in questa posizione."
+      }
+    ]
+  },
+  "harley": {
+    "summary": "Mago assassino a distanza che gioca nella giungla: carte scoppiate, un cappello per tornare sui propri passi e un anello di fuoco che aggiunge all'esplosione una quota dei danni subiti dal suo bersaglio.",
+    "analysis": "Harley logora i suoi bersagli: i suoi attacchi base, che infliggono danni magici, e le sue abilità riducono la difesa magica del nemico colpito e aumentano la propria velocità di attacco, fino a dieci volte. La sua abilità 1 lancia tre ondate di carte; lo stesso bersaglio colpito più di tre volte subisce danni ridotti. La sua abilità 2 lo teletrasporta lasciando un cappello al punto di partenza e lo accelera; riavviato lo riporta al cappello. La suprema posiziona un anello di fuoco su un eroe nemico, che lo danneggia e lo rallenta; per quattro secondi, colpire l'anello danneggia il bersaglio, poi questo esplode aggiungendo una parte del danno subito nel frattempo.\n\nI suoi valori misurati sono bassi: tasso di vittoria inferiore alla media ad ogni grado, tra i più bassi da Epic a Mythic Honor, mentre è abbastanza giocato e soprattutto bandito in Epic e Legend. Lui è migliore nelle partite corte, sopra la media prima del quattordicesimo minuto, sotto la media dopo il sedicesimo. Le patch 2.1.67a e 2.1.88 l'hanno indebolita, con carte più deboli dell'abilità 2 che impiegavano più tempo a ricaricarsi ed erano più costose. La sua build più giocata nella giungla ha una percentuale di vittorie misurata decente, ma la stessa nella corsia centrale, molto meno giocata, è significativamente più bassa. Le misurazioni lo mettono in difficoltà contro Lolita, Sun, Roger, Hilda e Gloo, e a suo agio contro Joy, Alice, Valir, Melissa e Suyou; i suoi partner più misurati sono Zhask e Lylia.",
+    "skills": [
+      "I suoi attacchi base infliggono danni magici. I suoi attacchi e abilità riducono la difesa magica del nemico colpito e ne aumentano la velocità di attacco, fino a dieci volte.",
+      "Tre ondate di carte; lo stesso bersaglio colpito più di tre volte subisce danni ridotti sulle carte successive.",
+      "Teletrasporta Harley nella direzione desiderata, lasciando un cappello al punto di partenza, e accelerala. Riavviato, lo riporta al cappello.",
+      "Un anello di fuoco su un eroe nemico, che lo danneggia e lo rallenta. Per quattro secondi, colpire l'anello danneggia il bersaglio; poi esplode aggiungendo una quota dei danni nel frattempo subiti."
+    ],
+    "strengths": [
+      "Un'abilità 2 che lo teletrasporta al suo cappello",
+      "Una suprema che aggiunge una parte del danno subito dal suo bersaglio",
+      "Sopra la media nelle partite sotto i quattordici minuti",
+      "Comodo contro Joy, Alice e Valir secondo le misure"
+    ],
+    "weaknesses": [
+      "Tasso di vincita misurato al di sotto della media per ogni grado",
+      "Indebolito nelle patch 2.1.67a e 2.1.88",
+      "In difficoltà contro Lolita, Sun e Roger secondo le misure"
+    ],
+    "builds": [
+      {
+        "name": "Giungla",
+        "context": "La build più giocata nella giungla: Concentrated Energy accumula potere magico infliggendo danni magici, Sky Piercer fornisce attacco, velocità ed esecuzione degli eroi caduti molto in basso e Brute Force Breastplate HP, resistenze e attacco cumulativo in combattimento. È associato all'emblema dell'assassino, al talento Impure Rage e all'incantesimo Retribution."
+      },
+      {
+        "name": "Giungla magica",
+        "context": "Genius Wand, Concentrated Energy e Glowing Wand: giocato di meno, per un tasso di vittoria misurato leggermente più alto. Genius Wand riduce la difesa magica degli eroi colpiti, Glowing Wand li brucia e riduce la loro guarigione e i loro scudi."
+      }
+    ]
+  },
+  "natalia": {
+    "summary": "Assassina che si nasconde tra i cespugli: mimetizzata, emerge dietro il suo bersaglio e lo mette a tacere, e il suo fumogeno lo mette fuori dalla portata degli attacchi base.",
+    "analysis": "Natalia attacca dai cespugli: dopo un secondo in un cespuglio senza subire danni, si occulta e accelera, e il suo successivo attacco base la teletrasporta dietro il suo bersaglio, danneggiandolo e silenziandolo brevemente. I suoi colpi critici sono più deboli del normale, i danni sui mostri più alti. La sua abilità 1 la fa correre, danneggiando i nemici sul suo cammino e può essere rianimata se colpisce. La sua abilità 2 lancia una bomba fumogena che rallenta i nemici nel fumo, mentre Natalia non può più essere colpita dai loro attacchi base. La suprema le dà passivamente la possibilità di un colpo critico; lanciato, lo pone immediatamente nello stato Istinto da Assassino, senza cespugli, con due cariche la cui ricarica cala quando uccide i mostri.\n\nIl suo tasso di vittoria misurato è superiore alla media ad ogni livello e aumenta molto bruscamente con la durata della partita: basso prima del dodicesimo minuto, diventa molto alto dopo il sedicesimo. Viene giocata raramente. Il server avanzato sta testando una riprogettazione di Natalia nelle patch 2.2.30 e 2.2.32. Le misurazioni la pongono chiaramente a suo agio contro Ling, Hanzo e Xavier, poi contro Nolan e Minsitthar, e chiaramente in difficoltà contro Ciclope, Mathilda e Karina, poi contro Paquito e Saber; i suoi partner più misurati sono Floryn, Khufra e Hylos.",
+    "skills": [
+      "Dopo un secondo in un cespuglio senza subire danni, si mimetizza e accelera; il suo successivo attacco base la teletrasporta dietro il bersaglio, danneggiandolo e silenziandolo brevemente. Meno colpi critici, aumento del danno ai mostri.",
+      "Corri, danneggiando i nemici sul tuo cammino; può essere riavviato entro cinque secondi se va a segno.",
+      "Una bomba fumogena che rallenta i nemici nel fumo; per quattro secondi, Natalia non può essere colpita dagli attacchi base nemici.",
+      "Passivo: possibilità di colpo critico. Attivo: lo pone immediatamente nello stato Istinto da Assassino, senza cespugli. Due cariche, la cui ricarica diminuisce quando uccide i mostri."
+    ],
+    "strengths": [
+      "Mimetizzazione tra i cespugli che la teletrasporta dietro il suo bersaglio",
+      "Un'abilità 2 che la protegge dagli attacchi base",
+      "Tasso di vincita misurato molto alto dopo il sedicesimo minuto",
+      "Chiaramente a suo agio contro Ling, Hanzo e Xavier secondo le misurazioni"
+    ],
+    "weaknesses": [
+      "Debole nelle partite sotto i dodici minuti",
+      "Colpi critici meno forti del normale",
+      "Nettamente in difficoltà contro Ciclope, Mathilda e Karina secondo le misurazioni"
+    ],
+    "builds": [
+      {
+        "name": "Giungla",
+        "context": "La build più giocata nella giungla: Blade of the Heptaseas porta attacco e HP e rafforza l'attacco che segue cinque secondi senza combattimento, che fa più male e rallenta, Berserker's Fury colpi critici che infliggono anche danni grezzi e Malefic Roar forte penetrazione fisica. È associato all'emblema dell'assassino, al talento Lethal Ignition e all'incantesimo Retribution."
+      },
+      {
+        "name": "Roam",
+        "context": "Gli stessi oggetti in roaming, con l'incantesimo Execute: misurato solo in Mythic Glory, dove è la build più giocata in questa posizione."
+      }
+    ]
+  },
   "chou": {
     "summary": "Combattente dell'isolamento: estrae un bersaglio dal gruppo avversario e lo uccide prima che la sua squadra reagisca.",
     "analysis": "Chou è l'eroe vagabondo con il limite di maestria più alto. L'idea è semplice – l'Ultimate respinge un bersaglio e lo insegue – ma la sua esecuzione si basa su cancellazioni di animazioni che il gioco non spiega da nessuna parte. La combo di riferimento concatena l'abilità 1, il salto annullato, la suprema, quindi l'abilità 2 per trattenere il bersaglio all'atterraggio.\n\nIl suo interesse per una squadra organizzata nasce da lì: sceglie chi muore. Contro un giocatore che mantiene il suo Purify, invece, la Ultimate perde metà del suo valore e Chou torna ad essere un combattente medio.",
@@ -667,6 +791,308 @@
       }
     ]
   },
+  "silvanna": {
+    "summary": "Combattente in corsia EXP con danni magici che scatta per stordire, gira lo scudo e intrappola un eroe nemico nel suo cerchio di luce.",
+    "analysis": "Silvanna colpisce con la magia: i suoi attacchi base infliggono danni magici e i suoi attacchi marchiano gli eroi nemici, ciascuno dei quali riduce le loro difese, fino a cinque; a cinque punti, le sue abilità e i suoi attacchi infliggono loro danni maggiori. La sua abilità 1 la fa scattare e, al primo nemico che non sia un servitore o alla fine della sua corsa, colpisce intorno a lei e stordisce. La sua abilità 2, con ricarica breve, fa roteare la sua lancia sei volte davanti a sé sotto uno scudo; ogni turno danneggia leggermente e trascina i nemici verso il centro, e lei guadagna un turno in più per ogni velocità di attacco aggiuntiva. La suprema la fa saltare in un'area che danneggia, rallenta e blocca l'eroe nemico più vicino; Mentre è nel cerchio, Silvanna guadagna molta velocità d'attacco e rubavita.\n\nIl suo tasso di vincita misurato è superiore alla media ad ogni livello. È in Legend e Mythic che è più giocata, tra i quindici eroi più selezionati, e in Mythic è la più forte, con divieti in aumento negli ultimi trenta giorni. Sta meglio prima del sedicesimo minuto, poi la sua percentuale di vittorie scende senza scendere sotto la media. Le misurazioni la mettono in difficoltà contro Barats, Edith, Benedetta, Ling e Khufra, e a suo agio contro Aamon, Floryn, Valentina, Sun e Angela; i suoi partner più misurati sono Hilda e Belerick.",
+    "skills": [
+      "I suoi attacchi base infliggono danni magici e marchiano gli eroi nemici, con ogni marchio che riduce le loro difese, fino a cinque; a cinque punti, le sue abilità e i suoi attacchi infliggono loro danni maggiori.",
+      "Corri avanti; al primo nemico che non sia un servitore o alla fine della corsa, colpisce i nemici intorno a lei e li stordisce.",
+      "Sei torri di lancia davanti a lei sotto uno scudo; ogni turno danneggia e attira leggermente i nemici verso il centro. Conta come un attacco base e guadagna un turno per ogni velocità di attacco aggiuntiva.",
+      "Balza sull'area presa di mira e crea un cerchio di luce che danneggia, rallenta e intrappola l'eroe nemico più vicino; nel cerchio, Silvanna guadagna molta velocità d'attacco e rubavita. Non può essere interrotto."
+    ],
+    "strengths": [
+      "Sopra la media in ogni classifica secondo le misurazioni",
+      "Uno stordimento e un cerchio che racchiude un eroe",
+      "Sotto lo scudo durante l'abilità 2, ricarica breve",
+      "Comodo contro Aamon, Floryn e Valentina secondo le misure"
+    ],
+    "weaknesses": [
+      "Prestazione misurata in calo dopo il sedicesimo minuto",
+      "Una suprema a lunga ricarica",
+      "In difficoltà contro Barats, Edith e Benedetta secondo le misure"
+    ],
+    "builds": [
+      {
+        "name": "Corsia EXP",
+        "context": "La build più giocata nella corsia EXP, e lo stesso trio in un altro ordine arriva secondo: Feather of Heaven aggiunge danno magico a ogni attacco base, con velocità di attacco e rubavita, Genius Wand riduce la difesa magica degli eroi colpiti e Concentrated Energy accumula potere magico infliggendo danni magici. È associato all'emblema del mago, al talento Lethal Ignition e all'incantesimo Petrify."
+      }
+    ]
+  },
+  "hilda": {
+    "summary": "Combattente in corsia Vaga ed EXP che accumula segni sui suoi bersagli e li converte in danni finali in base ai loro HP massimi; i cespugli se ne prendono cura.",
+    "analysis": "Hilda vive tra i cespugli: lì recupera HP ogni secondo e entrandovi rafforza il suo successivo attacco base, che rallenta il bersaglio e danneggia i nemici dietro di esso. I suoi attacchi e le sue abilità lasciano segni, fino a sei, ognuno dei quali riduce le difese dell'eroe colpito. La sua abilità 1 la accelera notevolmente e la protegge con uno scudo per tre secondi. La sua abilità 2 blocca un bersaglio e si rilancia fino a tre volte: il secondo colpo colpisce anche i nemici vicini, il terzo li respinge brevemente. La suprema colpisce il bersaglio con un colpo che lo stordisce per un momento e danneggia anche i nemici vicini; ogni segno aggiunge danno in base agli HP massimi del bersaglio, molto di più a sei segni.\n\nÈ tra gli eroi più bannati: in più di una partita su tre in Legend e Mythic, con divieti in aumento negli ultimi trenta giorni, per un tasso di vittoria misurato tra i dieci migliori in Epic e tra i venti migliori in Legend e Mythic. In Mythic Glory è bandito solo in poco più di una partita su venti ed è al di sotto della media. È debole nelle partite che durano meno di dodici minuti e migliora man mano che si allungano, sopra la media dopo il quattordicesimo minuto. La patch 2.1.88 ha ridotto i suoi danni a inizio partita e rafforzato lo scudo della sua abilità 1. Le misurazioni la mettono in difficoltà contro Esmeralda, Khufra, Karrie, Lunox e Zhuxin e a suo agio contro Granger, Yin, Helcurt, Harley e Saber; i suoi partner più misurati sono Silvanna e Zilong.",
+    "skills": [
+      "Recupera HP ogni secondo tra i cespugli; Entrarvi potenzia il suo successivo attacco base, che rallenta il bersaglio e danneggia i nemici dietro di esso. I suoi attacchi e le sue abilità lasciano segni, fino a sei, che riducono le difese dell'eroe colpito.",
+      "Una forte accelerazione e uno scudo in base ai suoi HP massimi, per tre secondi.",
+      "Si aggancia a un bersaglio, fino a tre colpi: il secondo colpisce anche i nemici vicini, il terzo danneggia il bersaglio e i nemici vicini e li respinge brevemente.",
+      "Un colpo sul bersaglio che lo stordisce per un attimo e danneggia i nemici vicini. Ogni segno aggiunge danno in base agli HP massimi del bersaglio, molto di più a sei segni."
+    ],
+    "strengths": [
+      "Tra i dieci migliori tassi di vincita misurati in Epic",
+      "Una suprema che infligge danni in base agli HP massimi del bersaglio",
+      "Guarigione e attacco potenziato tra i cespugli",
+      "Rendimento misurato in aumento man mano che il gioco si allunga"
+    ],
+    "weaknesses": [
+      "Bandito in più di un gioco su tre in Legend e Mythic",
+      "Debole nelle partite sotto i dodici minuti",
+      "Sotto la media in Mythic Glory",
+      "Lottando contro Esmeralda, Khufra e Karrie secondo le misurazioni"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "La build più giocata nel roaming, e la stessa nella corsia EXP: Thunder Belt porta HP, resistenze e velocità, e ogni quattro secondi danni grezzi attorno al bersaglio con un attacco base, Dominance Ice resistenze che aumentano con il numero di nemici vicini e riduce le loro cure e scudi, e Oracle rinforza le cure e gli scudi ricevuti, compresi quelli dei cespugli e la sua abilità 1. È associato all'emblema del carro armato, talento Concussive Blast e scrivi Revitalize."
+      },
+      {
+        "name": "Supporto in mobilità",
+        "context": "Gli stessi oggetti con l'emblema di supporto: un po' meno giocati, per un tasso di vittoria misurato leggermente più alto, sia in roaming che in corsia EXP."
+      }
+    ]
+  },
+  "bane": {
+    "summary": "Combattente della giungla con danni misti, fisici grazie al cannone e agli attacchi, magici tramite l'inchiostro e gli squali: molto forte nelle partite brevi.",
+    "analysis": "Bane alterna abilità e attacchi: ogni abilità carica la sua arma con un'energia mareale, fino a due, e ciascuno dei suoi attacchi base successivi ne consuma una per danneggiare i nemici vicini in base ai loro HP massimi. La sua abilità 1 spara un proiettile che colpisce il primo nemico e poi, più forte, un nemico casuale dietro di lui, principalmente un eroe, e lo rallenta per un istante; la sua ricarica diminuisce con il suo attacco fisico. La sua abilità 2 gli fa bere inchiostro, che lo cura tanto più quanto più HP perde e lo accelera; rianimato, sputa l'inchiostro in un ventaglio per infliggere danni magici, più forti se lo carica, e la sua ricarica diminuisce con il suo potere magico. La suprema lancia una scuola di squali che infliggono danni magici, si lanciano in aria e rallentano notevolmente i nemici colpiti.\n\nIl suo tasso di vittoria misurato è superiore alla media ad ogni livello, e molto alto nelle partite brevi: al suo massimo prima del dodicesimo minuto, poi scende notevolmente, senza scendere sotto la media. Si gioca raramente, ma sempre di più negli ultimi trenta giorni, e quasi mai bannato. Le misurazioni lo pongono chiaramente in difficoltà contro Lolita, poi contro Nolan, Helcurt, Novaria e Granger, e a suo agio contro Phoveus, Odette, Baxia, Khufra e Belerick; i suoi partner meglio misurati sono Sora, Urano e Arlott.",
+    "skills": [
+      "Ogni abilità carica la propria arma con un'energia mareale, fino a un massimo di due; Ogni attacco base successivo ne consuma uno per danneggiare i nemici vicini in base ai loro HP massimi.",
+      "Un proiettile che colpisce il primo nemico e poi, più forte, un nemico dietro di lui, in primis un eroe, e lo rallenta per un istante. La sua ricarica diminuisce con l'attacco fisico.",
+      "Bane beve inchiostro, che lo cura ancora di più poiché ha perso HP e lo accelera. Rifuso, sputa l'inchiostro in un ventaglio per danni magici, più forte se lo carica; la sua ricarica diminuisce con il potere magico.",
+      "Un branco di squali che infliggono danni magici, si lanciano in aria e rallentano notevolmente i nemici colpiti; danni ridotti contro le torrette."
+    ],
+    "strengths": [
+      "Tasso di vincita misurato molto alto in partite che durano meno di dodici minuti",
+      "Sopra la media in ogni classifica",
+      "Danni fisici e magici",
+      "Comodo contro Phoveus secondo le misurazioni"
+    ],
+    "weaknesses": [
+      "Rendimento misurato in diminuzione man mano che il gioco si allunga",
+      "Un unico controllo forte, la proiezione nell'aria del massimo",
+      "Nettamente in difficoltà contro Lolita, poi contro Nolan e Helcurt secondo le misurazioni"
+    ],
+    "builds": [
+      {
+        "name": "Giungla",
+        "context": "La build più giocata nella giungla: Sea Halberd fornisce attacco e velocità d'attacco e riduce la guarigione e gli scudi del bersaglio, War Axe accumula l'attacco in combattimento con HP e rubavita ibrido e Endless Battle fa sì che l'attacco successivo a un'abilità infligga danni grezzi e guarisca. È associato all'emblema dell'assassino, al talento Lethal Ignition e all'incantesimo Retribution."
+      },
+      {
+        "name": "Resistente alla giungla",
+        "context": "War Axe, Rose Gold Meteor e Queen's Wings, con l'emblema di supporto e il talento Impure Rage: giocato molto meno, per una percentuale di vincita misurata significativamente più alta."
+      }
+    ]
+  },
+  "arlott": {
+    "summary": "Combattente in corsia EXP che marchia i nemici controllati e si lancia contro di loro all'infinito: ogni carica su un bersaglio marcato si ricarica immediatamente e lo cura.",
+    "analysis": "Arlott dà la caccia ai nemici controllati: il suo occhio demoniaco segna qualsiasi nemico vicino colpito da un effetto di controllo e marchia un eroe vicino a intervalli regolari. La sua abilità 1 colpisce un'area con un colpo di lancia che stordisce brevemente e più a lungo i nemici colpiti dalla punta. La sua abilità 2 lo fa precipitare verso un nemico senza poter essere interrotto; su un bersaglio marchiato, infligge danni doppi, lo accelera, lo cura e si ricarica immediatamente. La suprema accorcia l'intervallo del suo occhio ad ogni livello; lanciato, divide l'area davanti a sé, spingendo i nemici indietro al limite del colpo e rivelando la loro posizione, e solo la soppressione può interromperlo.\n\nI suoi numeri misurati sono tra i più bassi del gioco: percentuale di vittorie inferiore alla media ad ogni livello, più bassa in Leggenda e Mitica e in calo dopo il quattordicesimo minuto. È poco giocato e raramente vietato. Il suo ultimo rinforzo, nella patch 1.9.47, ha aumentato il danno della sua abilità 2. Le misurazioni lo mettono in difficoltà contro Zhask, Lukas, Argus, Phoveus e Jawhead, e a suo agio contro X.Borg, Cici, Zhuxin, Natan e Kimmy; i suoi partner più misurati sono Chip, Bane e Aulus.",
+    "skills": [
+      "Contrassegna i nemici vicini colpiti da un effetto di controllo e marchia autonomamente un eroe vicino a intervalli regolari.",
+      "Un colpo di lancia in un'area che danneggia brevemente e stordisce i nemici colpiti dalla punta più a lungo.",
+      "Corri verso un nemico senza poter essere interrotto. Su un bersaglio marchiato: doppio danno, accelerazione, guarigione e ricarica immediata.",
+      "Ogni livello accorcia l'intervallo del suo occhio demoniaco. Lanciato, spacca l'area davanti a sé, spinge i nemici fino al limite del colpo e ne rivela la posizione; solo una cancellazione lo interrompe."
+    ],
+    "strengths": [
+      "Un'abilità 2 che si ricarica immediatamente e lo cura su un bersaglio segnato",
+      "Una suprema che respinge i nemici e cede solo alla rimozione",
+      "Comodo contro X.Borg, Cici e Zhuxin secondo le misurazioni"
+    ],
+    "weaknesses": [
+      "Tra i tassi di vincita misurati più bassi, il più basso in Leggenda e Mitico",
+      "Prestazione misurata in calo dopo il quattordicesimo minuto",
+      "In difficoltà contro Zhask, Lukas e Argus secondo le misurazioni"
+    ],
+    "builds": [
+      {
+        "name": "Corsia EXP",
+        "context": "La build più giocata nella corsia EXP: Sea Halberd porta attacco e velocità di attacco e riduce la guarigione e gli scudi del bersaglio, Sky Piercer attacco, velocità ed esecuzione degli eroi caduti molto in basso e Malefic Roar forte penetrazione fisica. È associato all'emblema del combattente, al talento Impure Rage e all'incantesimo Petrify."
+      },
+      {
+        "name": "Assassino in corsia EXP",
+        "context": "Gli stessi oggetti con l'emblema dell'assassino e il talento Lethal Ignition: quasi come giocati, i più giocati in Mythic Glory, per una percentuale di vincita misurata più elevata."
+      }
+    ]
+  },
+  "roger": {
+    "summary": "Combattente della giungla che passa da umano a lupo: umano, taglia gli HP dei suoi bersagli a distanza; lupo, finisce quelli che ne hanno perduti alcuni.",
+    "analysis": "Roger cambia forma a piacimento. Umano, i suoi attacchi infliggono danni aggiuntivi a seconda degli attuali HP del bersaglio; lupo, in base ai suoi HP persi. La sua abilità 1 spara due colpi: uno a rete che rallenta notevolmente il bersaglio, poi un proiettile che ne riduce la difesa fisica. La sua abilità 2 gli dà alcuni secondi di velocità di movimento e velocità di attacco. La suprema lo fa saltare mentre si trasforma in un lupo, ferendo gravemente e rallentando i nemici colpiti; in forma di lupo ottiene difese e velocità di movimento.\n\nI suoi numeri misurati dipendono fortemente dal grado: sopra la media in Epico, il suo tasso di vincita diminuisce con ogni grado fino a quando non è tra i più bassi in Mythic Glory. È uno degli eroi meno giocati e non viene quasi mai bannato. È debole nelle partite che durano meno di dodici minuti, un po' sopra la media tra il dodicesimo e il diciottesimo. La patch 1.9.47 ha revisionato la sua passiva per bilanciare le sue due forme: l'umano per iniziare gli HP, il lupo per finire. Le misurazioni lo mettono in difficoltà contro Leomord, Yve, Zhuxin, Khaleed e Khufra, e a suo agio contro Harley, Gusion, Silvanna, Yin e Saber; i suoi partner più misurati sono i tiratori: Ixia, Layla e Lesley.",
+    "skills": [
+      "Cambia forma liberamente. Umano, i suoi attacchi infliggono danni aggiuntivi a seconda degli attuali HP del bersaglio; lupo, in base ai suoi HP persi. Limitato ai mostri.",
+      "Due tiri rapidi: una rete che rallenta molto il bersaglio, poi un proiettile che ne riduce la difesa fisica.",
+      "Pochi secondi di velocità di movimento e velocità di attacco.",
+      "Salta nella direzione presa di mira trasformandosi in un lupo, danneggiando gravemente e rallentando i nemici colpiti. In forma di lupo, ottiene difese e velocità di movimento."
+    ],
+    "strengths": [
+      "Danni in base agli HP attuali come umano, secondo gli HP persi come lupo",
+      "Due forti rallentamenti, sull'abilità 1 e sulla suprema",
+      "Sopra la media in Epic",
+      "Comodo contro Harley, Gusion e Silvanna secondo le misure"
+    ],
+    "weaknesses": [
+      "Tra le percentuali di vincita più basse misurate in Mythic Glory",
+      "Debole nelle partite sotto i dodici minuti",
+      "In difficoltà contro Leomord, Yve e Zhuxin secondo le misurazioni"
+    ],
+    "builds": [
+      {
+        "name": "Giungla",
+        "context": "La build più giocata nella giungla: Windtalker fornisce velocità di attacco, colpi critici e un attacco periodico che colpisce fino a tre nemici, Sky Piercer attacco, velocità ed esecuzione di eroi che sono caduti molto in basso, e Rose Gold Meteor rubavita e uno scudo quando i suoi HP scendono. È associato all'emblema dell'assassino, al talento Killing Spree e all'incantesimo Retribution."
+      },
+      {
+        "name": "Giungla critica",
+        "context": "Windtalker, Haas' Claws e Berserker's Fury, tutti in colpi critici: giocati di meno, per una percentuale di vincita misurata leggermente più alta."
+      }
+    ]
+  },
+  "cici": {
+    "summary": "Combattente in corsia EXP che infastidisce mentre si muove, rimbalzando da un'unità all'altra e attaccando due eroi nemici l'uno all'altro.",
+    "analysis": "Cici fa male in movimento: i suoi danni le conferiscono accumuli di Delizia, fino a dieci, che aumentano la sua velocità di movimento e il rubavita sulle abilità, il doppio con dieci cariche. La sua abilità 1 lancia il suo yo-yo contro il nemico più vicino, principalmente un eroe, che colpisce fino a dieci volte in tre secondi e mezzo a seconda dei suoi HP massimi, mentre si muove e lancia le sue altre abilità; senza nemici nel raggio d'azione, colpisce le torrette. La sua abilità 2 la fa saltare verso un'area e rimbalzare una seconda volta se atterra su un'unità; il primo balzo ferisce il nemico su cui atterra. La suprema collega l'eroe nemico preso di mira a un altro eroe vicino, rallentandolo e unendolo per quattro secondi, durante i quali la sua abilità 1 colpisce entrambi contemporaneamente.\n\nLa sua percentuale di vittorie misurata è inferiore alla media, vicina alla media solo in Legend e Mythic, e la sua selezione è diminuita negli ultimi trenta giorni. È più debole all'inizio e si avvicina alla media man mano che la partita va avanti. La patch 2.2.16 lo ha rafforzato: il danno della sua abilità è aumentato di 1 in base agli HP più alti e al furto di vita per carica di Delight. Le misurazioni la pongono chiaramente a suo agio contro Thamuz e Balmond, poi contro Alice, Belerick e Hylos, e in difficoltà contro Aamon, Estes, X.Borg, Arlott e Zilong; i suoi partner più misurati sono Alice e Sun.",
+    "skills": [
+      "Il suo danno gli conferisce stack di Delight, fino a dieci, che aumentano la sua velocità di movimento e il lifesteal sulle abilità, il doppio a dieci stack.",
+      "Lo yo-yo colpisce il nemico più vicino, principalmente un eroe, fino a dieci volte a seconda dei suoi HP massimi, mentre Cici si muove e lancia le sue altre abilità. Senza alcun nemico a portata, colpisce le torrette.",
+      "Salta verso un'area; se atterra su un'unità, può rimbalzare una seconda volta. Il primo salto ferisce il nemico su cui atterra.",
+      "Collega l'eroe nemico preso di mira a un altro eroe vicino, lo rallenta e lo unisce per quattro secondi; lo yo-yo della sua abilità 1 poi colpisce entrambi."
+    ],
+    "strengths": [
+      "Uno yo-yo che colpisce mentre si muove",
+      "Una suprema che lega insieme due eroi nemici",
+      "Rinforzato nella patch 2.2.16",
+      "Chiaramente a suo agio contro Thamuz e Balmond secondo le misurazioni"
+    ],
+    "weaknesses": [
+      "Tasso di vincita misurato al di sotto della media",
+      "Più debole nelle partite brevi",
+      "Lottando contro Aamon, Estes e X.Borg secondo le metriche"
+    ],
+    "builds": [
+      {
+        "name": "Corsia EXP",
+        "context": "Di gran lunga la build più giocata nella corsia EXP: War Axe attacco cumulativo in combattimento con PV e furto vitale ibrido, Brute Force Breastplate fornisce PV, resistenze e attacco cumulativo in combattimento e Hunter Strike attacco e accelerazione dopo cinque colpi sullo stesso bersaglio. È associato all'emblema del combattente, al talento Brave Smite e all'incantesimo Vengeance."
+      }
+    ]
+  },
+  "balmond": {
+    "summary": "Combattente della giungla che carica, gira, rosicchia l'armatura dei nemici e li finisce con un colpo d'ascia infliggendo danni grezzi, tanto più che hanno perso HP.",
+    "analysis": "Balmond si cura eliminando: recupera una parte dei suoi HP massimi con ogni servitore o mostro ucciso, e li raddoppia con ogni eliminazione o assistenza su un eroe. La sua abilità 1 lo fa caricare, danneggiando i nemici sul suo cammino; si ferma al primo eroe colpito, che respinge e rallenta. La sua abilità 2 lo accelera e lo fa girare per tre secondi; Ogni colpo ferisce in base ai suoi HP massimi e riduce la difesa fisica del bersaglio, fino a otto volte. Il colpo finale colpisce con un colpo in danno puro, aumentato degli HP persi del bersaglio; solo una cancellazione può interromperlo.\n\nI suoi numeri misurati sono tra i più bassi del gioco, sotto la media ad ogni livello, i più bassi in Mythic Glory e, indipendentemente dalla durata della partita, un po' meno bassi dopo il quattordicesimo minuto. Viene giocato principalmente ai livelli più alti, la sua selezione diminuisce con ogni grado da Epico a Gloria Mitica e raramente viene bandito. La patch 2.1.88 ha spostato la riduzione della difesa fisica dall'abilità 1 all'abilità 2 e ha esteso la guarigione dalla sua passiva agli assist. Le misurazioni lo pongono nettamente in difficoltà contro Cici, Angela e X.Borg, poi contro Valir ed Estes, e a suo agio contro Saber, Lukas, Barats, Chip e Phoveus; i suoi partner più misurati sono Angela e Sun.",
+    "skills": [
+      "Recupera una parte dei tuoi HP massimi per ogni servitore o mostro ucciso e la raddoppia per ogni eliminazione o assistenza su un eroe.",
+      "Carica nella direzione mirata, danneggiando i nemici sul suo cammino; si ferma al primo eroe colpito, lo respinge e rallenta.",
+      "Balmond accelera e gira per tre secondi; Ogni colpo ferisce in base ai suoi HP massimi e riduce la difesa fisica del bersaglio, fino a otto volte.",
+      "Un colpo in danno grezzo, aumentato di una quota degli HP persi del bersaglio, limitato agli eroi esterni; solo una cancellazione lo interrompe."
+    ],
+    "strengths": [
+      "Un trattamento per ogni eliminazione o assistenza",
+      "Un massimo di danni grezzi a seconda degli HP persi del bersaglio",
+      "Un'abilità 2 che riduce la difesa fisica dei bersagli",
+      "Comodo contro Saber e Lukas secondo le misurazioni"
+    ],
+    "weaknesses": [
+      "Tra i tassi di vincita più bassi misurati, il più basso in Mythic Glory",
+      "Sotto la media indipendentemente dalla durata della partita",
+      "Nettamente in difficoltà contro Cici, Angela e X.Borg secondo le misurazioni"
+    ],
+    "builds": [
+      {
+        "name": "Giungla",
+        "context": "La build più giocata nella giungla: Cursed Helmet porta molti HP e brucia i nemici vicini, più mostri e servitori, War Axe accumula attacchi in combattimento con HP e rubavita ibrido e Queen's Wings riduce i danni subiti e si ricarica quando i suoi HP diminuiscono. È associato all'emblema del carro armato, al talento Killing Spree e all'incantesimo Retribution."
+      },
+      {
+        "name": "Corsia EXP",
+        "context": "Cursed Helmet, Chastise Pauldron e Oracle, con il talento Concussive Blast e Flicker: i più giocati in corsia EXP, per un tasso di vittoria misurato inferiore a quello della giungla."
+      }
+    ]
+  },
+  "fredrinn": {
+    "summary": "Combattente corazzato della giungla che immagazzina i danni subiti e li converte in HP quando colpisce e che provoca i nemici vicini con la sua suprema.",
+    "analysis": "Fredrinn lo prende per curarsi: immagazzina i danni che subisce sotto forma di energia cristallina, che diminuisce dopo cinque secondi, e la converte in HP pari a una parte dei danni che infligge. Ogni abilità che colpisce un nemico diverso da un servitore dà loro un punto combo, fino a quattro, che le loro abilità finali consumano. La sua abilità 1 colpisce in linea, ferisce e rallenta ed estende la portata del suo prossimo attacco base; infligge molti più danni ai bersagli non eroi. La sua abilità 2 lo fa correre verso il primo nemico colpito e il suo successivo attacco base lancia il bersaglio in aria. La sua suprema Energy Eruption, al costo di un punto combo, danneggia e provoca i nemici vicini e, se va a segno, riduce di molto le ricariche delle sue due abilità.\n\nLa sua percentuale di vittorie misurata è superiore alla media, tra i primi venticinque in Mythic Glory, ma solo nella media in Mythic; si gioca di più man mano che il grado sale e la sua selezione aumenta negli ultimi trenta giorni. È debole nelle partite che durano meno di dodici minuti, tocca il suo massimo tra i quattordici e i sedicesimi, poi resta sopra la media. La patch 2.1.90 ha rallentato la sua pulizia nella giungla e ridotto i suoi HP base. Le misurazioni lo pongono chiaramente in difficoltà contro Valir, poi contro Gord, Diggie, Ixia e Alpha, e a suo agio contro Gloo, Hayabusa, Alucard, Joy e Lunox; i suoi partner più misurati sono Diggie, Angela e Granger.",
+    "skills": [
+      "Conserva i danni subiti come energia cristallina, che decade dopo cinque secondi e li converte nuovamente in HP in base al danno che infligge. Ogni abilità che colpisce un nemico diverso da un servitore garantisce un punto combo, fino a quattro.",
+      "Un colpo di spada lineare che danneggia, rallenta ed estende la portata del suo prossimo attacco base. Danni significativamente maggiori ai bersagli non eroi.",
+      "Corri verso il primo nemico colpito, esclusi i servitori; il suo successivo attacco base lancia il bersaglio in aria.",
+      "Per un punto combo, danneggia e provoca i nemici vicini; se va a segno riduce di molto le ricariche delle sue abilità 1 e 2."
+    ],
+    "strengths": [
+      "I danni subiti vengono convertiti in HP",
+      "Una suprema che provoca i nemici vicini",
+      "Tra i venticinque migliori tassi di vittoria misurati in Mythic Glory",
+      "Comodo contro Gloo, Hayabusa e Alucard secondo le misure"
+    ],
+    "weaknesses": [
+      "Debole nelle partite sotto i dodici minuti",
+      "Solo nella media in Mythic",
+      "Nettamente in difficoltà contro Valir secondo le misurazioni"
+    ],
+    "builds": [
+      {
+        "name": "Giungla",
+        "context": "La build più giocata nella giungla: Brute Force Breastplate porta PV, resistenze, riduzione della ricarica e attacco cumulativo in combattimento, Oracle rafforza le cure e gli scudi ricevuti e Queen's Wings riduce i danni subiti e si ricarica quando il suo PV diminuisce. È associato all'emblema di supporto, al talento Impure Rage e all'incantesimo Retribution."
+      },
+      {
+        "name": "Giungla Chastise Pauldron",
+        "context": "Chastise Pauldron al posto di Queen's Wings, che riduce la velocità di attacco di chi lo colpisce: meno giocato, a parità di win rate misurato."
+      }
+    ]
+  },
+  "ruby": {
+    "summary": "Combattente in corsia EXP che raggruppa e stordisce i nemici con le falci e le cui abilità la curano tanto più HP perde.",
+    "analysis": "Ruby si cura con le sue abilità: restituiscono parte dei danni, soprattutto da quando ha perso HP, mentre i suoi attacchi base non rubano vita. Dopo ogni abilità, può saltare e ottenere difese, accumulandole tre volte. La sua abilità 1 colpisce con la sua falce e poi manda un'onda nella stessa direzione che rallenta i nemici colpiti. La sua abilità 2 fa oscillare la falce attorno a lei due volte; Ogni turno stordisce per un momento i nemici vicini e li attira lentamente verso di lei. L'abilità suprema si sposta nella direzione presa di mira, attirando verso di sé i nemici colpiti e stordendoli per un momento.\n\nLa sua percentuale di vincita misurata è leggermente inferiore alla media e dipende fortemente dalla durata della partita: alta prima del dodicesimo minuto, poi scende e scende sotto la media dopo il sedicesimo. È poco giocata e raramente bannata. La patch 2.1.88 ha aumentato i suoi danni, incluso quello della suprema al costo di una ricarica più lunga, e ha ridotto il suo rubavita quando ha molti HP, mantenendolo intatto quando ne ha pochi. Le misurazioni la mettono a suo agio contro Gloo e Sun, poi contro Argus, Karina e Lunox, e in difficoltà contro X.Borg, Phoveus, Aulus, Lolita e Diggie; i suoi partner più misurati sono Bane e Faramis.",
+    "skills": [
+      "Le sue abilità le restituiscono parte del danno, soprattutto da quando ha perso HP; i suoi attacchi base non hanno rubavita. Dopo ogni abilità, può saltare e ottenere difese, accumulandole tre volte.",
+      "Un colpo di falce, poi un'onda nella stessa direzione che danneggia e rallenta i nemici colpiti.",
+      "Due torri di falci intorno a lei; ognuno danneggia, stordisce per un momento i nemici vicini e li attira lentamente verso di sé.",
+      "Un colpo nella direzione mirata che danneggia, attira verso di sé i nemici colpiti e li stordisce per un momento."
+    ],
+    "strengths": [
+      "Un rubavita alle abilità che cresce man mano che perde HP",
+      "Due abilità che stordiscono e raggruppano i nemici",
+      "Tasso di vincita elevato misurato nelle partite inferiori ai dodici minuti",
+      "Comodo contro la luce e il sole secondo le misurazioni"
+    ],
+    "weaknesses": [
+      "Nessun salvavita sui suoi attacchi base",
+      "Sotto la media dopo il sedicesimo minuto",
+      "Lottando contro X.Borg e Phoveus secondo le misurazioni"
+    ],
+    "builds": [
+      {
+        "name": "Corsia EXP",
+        "context": "La build più giocata nella corsia EXP: War Axe accumula attacco in combattimento con PV e lifesteal ibrido, Queen's Wings fornisce PV e lifesteal sulle abilità e riduce il danno subito quando il suo PV diminuisce e Oracle rafforza la guarigione e gli scudi ricevuti. È associato all'emblema del combattente, al talento Brave Smite e all'incantesimo Flicker."
+      },
+      {
+        "name": "Corsia EXP Endless Battle",
+        "context": "Endless Battle invece di Oracle, per danni grezzi e una cura sull'attacco conseguente a un'abilità: meno giocato, per una percentuale di vincita misurata più alta."
+      }
+    ]
+  },
+  "phoveus": {
+    "summary": "Combattente in corsia EXP che penalizza la mobilità: ogni teletrasporto, scatto o movimento di forza di un eroe nemico vicino riduce i suoi tempi di recupero e i suoi balzi finali contro gli eroi contrassegnati.",
+    "analysis": "Phoveus osserva i movimenti del nemico: il suo successivo attacco base lo fa caricare sul nemico, lo respinge, infligge danni magici in base ai PS massimi del nemico e Phoveus ottiene uno scudo; Ogni volta che un eroe nemico vicino si teletrasporta, scatta o viene spostato, la ricarica di questo attacco diminuisce in modo significativo e quelle delle sue altre abilità diminuiscono leggermente. La sua abilità 1 colpisce il suolo e rallenta notevolmente i nemici per un istante; se colpisce, il successivo lascia un Astaros Eye che implode dopo un breve ritardo. La sua abilità 2 lancia in aria e trascina i nemici nella direzione mirata. La suprema lascia il segno con il suo attacco rinforzato, l'Astaros Eye e la sua abilità 2; lanciato, salta su un eroe marchiato vicino, danneggia l'area in base ai PS massimi del bersaglio e Phoveus recupera una parte dei suoi HP perduti, molto meno se colpisce più nemici.\n\nIl suo tasso di vincita misurato è inferiore alla media da Legend in poi, per uno dei tassi di scelta più bassi del gioco. È molto basso nelle partite sotto i dodici minuti, media tra il quattordicesimo e il sedicesimo, poi nuovamente sotto la media. La patch 2.1.61 ha reso la sua passiva più forte a fine partita, con danni e scudi che aumentavano con il livello, e la patch 2.1.88 ha ridotto i suoi attributi di base per indebolire la sua parte iniziale di gioco. Le misurazioni lo pongono nettamente a suo agio contro Wanwan, poi contro Harith, Freya, Valentina e Benedetta, e in difficoltà contro X.Borg, Minsitthar, Alice, Alpha ed Esmeralda; i suoi partner più misurati sono Bane e Lukas.",
+    "skills": [
+      "Il suo successivo attacco base lo fa caricare contro il nemico, respingendolo indietro, infliggendo danni magici in base ai PS massimi del nemico e Phoveus ottiene uno scudo. Quando un eroe nemico vicino si teletrasporta, scatta o viene spostato, questa ricarica diminuisce in modo significativo e quelle delle sue altre abilità leggermente.",
+      "Colpisce il terreno e rallenta notevolmente i nemici per un istante. Se colpisce, il successivo lascia un Astaros Eye che implode dopo un breve ritardo.",
+      "Lancia i nemici in aria nella direzione presa di mira, trascinandoli e infliggendo danni magici.",
+      "Passivo: il suo attacco rinforzato, l'Astaros Eye e la sua abilità 2 segnano gli eroi colpiti. Attivo: si avventa su un eroe marchiato vicino, danneggia l'area in base ai PS massimi del bersaglio e Phoveus recupera una parte dei suoi HP perduti, molto meno se colpisce più nemici."
+    ],
+    "strengths": [
+      "Ricariche ridotte dalla mobilità degli eroi nemici vicini",
+      "Un'abilità 2 che lancia in aria",
+      "Una suprema che lo cura in base ai suoi HP persi",
+      "Molto chiaramente a suo agio contro Wanwan secondo le misurazioni"
+    ],
+    "weaknesses": [
+      "Molto debole nelle partite inferiori ai dodici minuti",
+      "Tra i tassi di selezione più bassi",
+      "In difficoltà contro X.Borg, Minsitthar e Alice secondo le misurazioni"
+    ],
+    "builds": [
+      {
+        "name": "Corsia EXP",
+        "context": "La build più giocata nella corsia EXP: War Axe accumula attacco in combattimento con HP e lifesteal ibrido, Oracle rinforza le cure e gli scudi ricevuti, compresi quelli della sua passiva e della sua suprema, e Queen's Wings riduce il danno subito quando i suoi HP diminuiscono. È associato all'emblema del combattente, al talento Brave Smite e all'incantesimo Vengeance."
+      },
+      {
+        "name": "Serbatoio in corsia EXP",
+        "context": "Thunder Belt, Dominance Ice e Antique Cuirass con l'emblema del carro armato, tutti in resistenza: un po' meno giocati, per un tasso di vittoria misurato vicino."
+      }
+    ]
+  },
   "kagura": {
     "summary": "Mago a doppio stato: le sue abilità cambiano completamente a seconda che tenga in mano l'ombrello o lo abbia abbassato.",
     "analysis": "Kagura ha otto abilità in pratica per tre colpi. Ogni incantesimo ha una versione con un ombrello e una versione senza, e sapere in quale stato ti trovi è la cosa principale dell'eroe. La combinazione caratteristica è l'invio dell'ombrello, il suo recupero che stordisce attorno a sé, quindi il massimo per respingere.\n\nÈ anche uno dei rari maghi capaci di uscire da sola da una brutta posizione, poiché la sua abilità 2 la libera da tutti i suoi effetti negativi facendola saltare. In cambio, un errore di stato la lascia senza mobilità in mezzo alla squadra avversaria.",
@@ -922,6 +1348,68 @@
       }
     ]
   },
+  "cyclops": {
+    "summary": "Mago della corsia centrale le cui abilità che colpiscono accorciano le altre, con una suprema a ricerca che immobilizza: debole all'inizio, forte alla fine del gioco.",
+    "analysis": "Ciclope vive delle sue ricariche: ogni volta che un'abilità colpisce un nemico, tutte le sue ricariche diminuiscono di mezzo secondo. La sua abilità 1 lancia due dischi che danneggiano i nemici sul loro cammino. La sua abilità 2 fa apparire delle sfere intorno a lui che cercano i nemici vicini, principalmente eroi, ed esplodono al contatto, meno forte su un bersaglio già colpito; lo accelera anche per un momento. La suprema lancia una sfera che segue un eroe o un mostro nemico, danneggiandolo e immobilizzandolo, maggiore è la distanza percorsa.\n\nIl suo tasso di vittoria misurato è superiore alla media ad ogni livello, e aumenta significativamente con la durata della partita: basso prima del dodicesimo minuto, supera la media dal quattordicesimo e rimane alto oltre il ventesimo. Raramente viene bannato. La patch 2.1.61 ha accorciato il tempo di recupero dell'abilità 1 diminuendone il danno base. Le misurazioni lo pongono nettamente in difficoltà contro Lolita, poi contro Estes, Minotaur, Ixia e Atlas, e nettamente a suo agio contro Natalia, poi contro Marcel, Wanwan, Mathilda e Akai; i suoi partner più misurati sono Novaria, Kagura e Nana.",
+    "skills": [
+      "Ogni volta che una delle sue abilità colpisce un nemico, tutti i suoi tempi di recupero diminuiscono di mezzo secondo.",
+      "Due dischi lanciati nella direzione prevista, ognuno dei quali danneggia i nemici sul loro cammino.",
+      "Intorno a lui compaiono delle sfere, cercano i nemici vicini, principalmente gli eroi, ed esplodono al contatto, con meno forza su un bersaglio già colpito. Ciclope accelera per un momento.",
+      "Una sfera che segue un eroe o un mostro nemico, lo danneggia e lo immobilizza, maggiore è la distanza percorsa."
+    ],
+    "strengths": [
+      "I tempi di recupero si riducono per ogni abilità che va a segno",
+      "Una suprema a ricerca che immobilizza",
+      "Sopra la media su ogni classifica, e alto dopo il sedicesimo minuto",
+      "Chiaramente comodo di fronte a Natalia secondo le misure"
+    ],
+    "weaknesses": [
+      "Debole nelle partite sotto i dodici minuti",
+      "Evidentemente in difficoltà rispetto a Lolita stando alle misurazioni",
+      "In difficoltà contro Estes e Minotauro secondo le misurazioni"
+    ],
+    "builds": [
+      {
+        "name": "Mid lane",
+        "context": "La build più giocata nella corsia centrale: Enchanted Talisman fornisce potere magico, riduzione del tempo di recupero e rigenerazione del mana, Concentrated Energy accumula potere magico infliggendo danni magici e Glowing Wand brucia i bersagli e riduce le loro cure e scudi. È associato all'emblema del mago, al talento Impure Rage e all'incantesimo Flicker."
+      },
+      {
+        "name": "Corsia centrale Queen's Wings",
+        "context": "Queen's Wings invece di Glowing Wand, per una maggiore sopravvivenza quando i propri HP diminuiscono: meno giocato, per un tasso di vittoria misurato significativamente più alto."
+      }
+    ]
+  },
+  "zhuxin": {
+    "summary": "Maga a metà corsia che porta in giro la sua lanterna per accumulare cariche sugli eroi, li cattura e poi li lancia insieme dove vuole.",
+    "analysis": "Zhuxin gioca con la sua lanterna e il suo mana: ha molto mana fin dall'inizio, ma non aumenta con il suo livello, e il mana speso canalizzando la sua abilità 2 diventa farfalle che, alla fine della canalizzazione, restituiscono ciascuna una parte del suo mana massimo. La sua abilità 1 danneggia i nemici in un ventaglio, lancia una carica di Soul Snare, rallenta gli eroi colpiti e li accelera. La sua abilità 2 viene mantenuta per spostare la lanterna, che danneggia continuamente i nemici nel raggio d'azione e piazza cariche sugli eroi; alle dieci cariche, le farfalle catturano l'eroe e lo sollevano. Rilasciando l'abilità scaglia tutti i nemici catturati verso l'area mirata, infliggendo danni in base ai loro HP massimi. La suprema la teletrasporta nell'area mirata, la protegge con uno scudo e crea un campo per sei secondi che danneggia i nemici vicini e piazza cariche.\n\nÈ uno degli eroi meno giocati, quasi mai al di sotto di Mythic Glory, per un tasso di vittoria misurato sotto la media ad ogni grado. È nella media tra il dodicesimo e il diciottesimo minuto, più debole prima e dopo. La patch 2.1.88, che la considerava molto forte ai gradi alti e nelle competizioni, ha aumentato il costo di mana della sua abilità 2, mentre la patch 2.1.90 ne ha ridotto la portata. Le misurazioni la pongono chiaramente a suo agio contro Lolita, poi contro Khufra, Obsidia, Gloo e Chang'e, e in difficoltà contro Diggie, Arlott, Saber, Melissa e Nolan. I suoi partner misurati più favorevoli sono, di gran lunga, Kagura, Valentina e Yve, poi Odette.",
+    "skills": [
+      "Il mana speso canalizzando la sua abilità 2 diventa farfalle che seguono la lanterna e restituiscono ciascuna una parte del suo mana massimo alla fine della canalizzazione. Molto mana fin dall'inizio, ma non aumenta con il livello.",
+      "Danneggia i nemici a ventaglio e lancia una carica di Soul Snare; Gli eroi colpiti vengono rallentati e Zhuxin accelera.",
+      "Tenuto premuto, muove la lanterna che danneggia continuamente i nemici nel raggio d'azione e piazza cariche sugli eroi; alle dieci accuse, l'eroe viene catturato e sollevato. Quando viene rilasciato, lancia i nemici catturati verso l'area bersaglio, infliggendo danni in base ai loro HP massimi.",
+      "Teletrasporta Zhuxin nell'area bersaglio, la protegge con uno scudo e crea un campo per sei secondi che danneggia i nemici vicini e piazza cariche di Soul Snare."
+    ],
+    "strengths": [
+      "Una cattura che solleva gli eroi e poi li riunisce",
+      "Un'abilità suprema che la teletrasporta sotto lo scudo",
+      "Molto chiaramente comodo di fronte a Lolita secondo le misure",
+      "Molto forte con Kagura, Valentina e Yve secondo le misurazioni"
+    ],
+    "weaknesses": [
+      "Tasso di vincita misurato al di sotto della media per ogni grado",
+      "Un mana che non aumenta con il suo livello",
+      "Lottando contro Diggie, Arlott e Sabre secondo le misurazioni"
+    ],
+    "builds": [
+      {
+        "name": "Mid lane",
+        "context": "La build più giocata nella corsia centrale: Clock of Destiny fornisce potere magico, HP, mana e riduzione della ricarica e ripristina HP e mana quando scendono sotto la metà, Glowing Wand brucia i bersagli e riduce le loro cure e scudi e Ice Queen Wand rallenta gli eroi colpiti dalle sue abilità. È associato all'emblema comune, al talento Brave Smite e all'incantesimo Flicker."
+      },
+      {
+        "name": "Corsia centrale Purify",
+        "context": "Gli stessi oggetti con Purify invece di Flicker: meno giocati, per una percentuale di vincita misurata più alta."
+      }
+    ]
+  },
   "granger": {
     "summary": "Tiratore di riviste: il suo danno deriva dalle sue abilità, non dalla sua velocità di attacco.",
     "analysis": "Granger non è costruito come uno sparatutto classico. La sua abilità 1 spara sei proiettili, l'ultimo dei quali è sempre critico, e la sua passiva converte la riduzione della ricarica in un attacco fisico, il che rende la velocità d'attacco quasi inutile su di lui: acquisti danno da attacco e penetrazione.\n\nCiò gli conferisce un picco di potenza molto precoce, sfruttabile nella giungla dal primo oggetto. La sua fragilità resta quella di un tiratore, aggravata dalla mancanza di controllo, a parte il breve rallentamento della sua suprema: mal posizionato, ha solo la sua abilità 2 e i tiri della sua suprema per sperare di scappare.",
@@ -1174,6 +1662,64 @@
       {
         "name": "Recensione sulla corsia d'oro",
         "context": "La build più giocata in Gold Lane, di gran lunga: Windtalker fornisce velocità di attacco, velocità critica e di movimento, Berserker's Fury danno critico, Haas' Claws rubavita e velocità di attacco in caso critico. È associato all'emblema dell'assassino, al talento Quantum Charge e all'incantesimo Flicker."
+      }
+    ]
+  },
+  "karrie": {
+    "summary": "Sparatutto in corsia d'oro che infligge danni grezzi in base agli HP massimi del suo bersaglio ogni cinque punti: molto debole all'inizio del gioco, sopra la media in seguito.",
+    "analysis": "Karrie conta i suoi colpi: i suoi attacchi e le sue abilità base lasciano segni e al quinto si trasformano in una ruota di luce che infligge danni reali al bersaglio in base ai suoi HP massimi. La sua abilità 1 lancia una sfera che ferisce lungo la sua traiettoria, si ferma al primo eroe colpito o alla fine del suo percorso, quindi ferisce i nemici attorno ad essa e li rallenta notevolmente. La sua abilità 2, con una ricarica brevissima, la fa scivolare nella direzione desiderata lanciando una ruota contro il nemico più vicino, che piazza un segno. La suprema la mette in doppia impugnatura per dieci secondi e la accelera: ogni attacco base lancia quindi due ruote che assorbono parte dei suoi effetti di attacco, e anche la sua abilità 2 ne lancia due.\n\nLa sua percentuale di vincita misurata è leggermente inferiore alla media, ma dipende fortemente dalla durata della partita: molto bassa prima del dodicesimo minuto, supera la media dopo il quattordicesimo e rimane al di sopra. La patch 2.2.23 l'ha revisionata: la sua abilità 1, rifocalizzata sul rallentamento, infligge meno danni, la sua abilità 2 individua meglio gli eroi mentre scivola e la sua suprema la accelera di più e colpisce più forte. Le misurazioni la pongono nettamente a suo agio contro Alice, poi contro Baxia, Esmeralda, Balmond e Leomord, e in difficoltà contro Lolita, Sun, Minsitthar, Argus e X.Borg; i suoi partner più misurati sono Harith e X.Borg.",
+    "skills": [
+      "I suoi attacchi e le sue abilità di base lasciano il segno; al quinto, si trasformano in una ruota di luce che infligge danni grezzi in base agli HP massimi del bersaglio, limitati ai mostri.",
+      "Una sfera che ferisce durante la sua traiettoria, si ferma al primo eroe colpito o alla fine del suo percorso, poi ferisce i nemici attorno ad essa e li rallenta notevolmente.",
+      "Scivola nella direzione desiderata lanciando una ruota contro il nemico più vicino, danneggiandolo e lasciando un segno; due ruote in doppia manovrabilità.",
+      "Doppia manovrabilità per dieci secondi, con velocità di movimento aumentata: ogni attacco base lancia due ruote che assorbono parte dei suoi effetti di attacco."
+    ],
+    "strengths": [
+      "Danni grezzi basati sugli HP massimi ogni cinque punti",
+      "Un'abilità con cooldown 2 molto breve che lo muove",
+      "Sopra la media dopo il quattordicesimo minuto",
+      "Chiaramente comodo fronte Alice secondo le misure"
+    ],
+    "weaknesses": [
+      "Molto debole nelle partite inferiori ai dodici minuti",
+      "Un'abilità 1 con danno ridotto nella patch 2.2.23",
+      "Lottando contro Lolita, Sun e Minsitthar secondo le misurazioni"
+    ],
+    "builds": [
+      {
+        "name": "Gold lane",
+        "context": "La build più giocata in Gold Lane: Corrosion Scythe aggiunge danni e un rallentamento ad ogni attacco base, con velocità di attacco, Golden Staff velocità di attacco e attacchi che attivano i loro effetti più volte, e Demon Hunter Sword danni in base agli attuali HP del bersaglio e una cura ad ogni attacco. È associato all'emblema del combattente, al talento Quantum Charge e all'incantesimo Flicker."
+      }
+    ]
+  },
+  "moskov": {
+    "summary": "Sparatutto in corsia d'oro i cui attacchi attraversano il bersaglio e ne riducono la ricarica, con una lancia che stordisce i nemici scagliati contro un eroe o un muro.",
+    "analysis": "Moskov colpisce in linea: i suoi attacchi base passano attraverso il bersaglio e danneggiano i nemici dietro di esso, e ogni attacco che va a segno riduce i tempi di recupero delle sue prime due abilità. La sua abilità 1 lo teletrasporta nell'area mirata e aumenta la sua velocità di attacco per alcuni secondi. La sua abilità 2 colpisce un eroe o un mostro nemico e lo respinge indietro; se si schianta contro un altro eroe nemico, entrambi vengono danneggiati e storditi, e anche un muro lo stordisce. La suprema lancia, dopo un breve ritardo, una lancia che danneggia e rallenta i nemici sul suo cammino, più a lungo se ha viaggiato lontano; se colpisce un eroe, crea un'ombra dietro di lui e ripristina l'abilità 1, che può rilanciare dall'ombra.\n\nIl suo tasso di vittoria misurato è nella media tra tutti i gradi, ma aumenta significativamente con il grado: tra i più bassi in Epico e Leggenda, supera la media in Gloria Mitica, il grado in cui viene giocato di più. È debole prima del dodicesimo minuto e sopra la media dopo il quattordicesimo, e quasi mai squalificato. La patch 2.1.67 ha rafforzato la sua resistenza all'inizio del gioco rivedendo il costo di mana delle sue abilità. Le misurazioni lo pongono nettamente a suo agio contro Gloo e Joy, poi contro Fanny, Beatrix e Wanwan, e leggermente in difficoltà contro Miya, Hanabi, Saber, Ciclope e Dyrroth; i suoi partner più misurati sono Harith e Faramis.",
+    "skills": [
+      "I suoi attacchi base passano attraverso il bersaglio e danneggiano i nemici dietro di esso, inclusi gli effetti di attacco; ogni attacco che va a segno riduce i tempi di recupero delle sue prime due abilità.",
+      "Teletrasporta Moskov nell'area bersaglio e aumenta la sua velocità di attacco per tre secondi; i suoi attacchi infliggono più danni ai nemici dietro il bersaglio.",
+      "Colpisci un eroe o un mostro nemico, respingendolo indietro e rivelando la sua posizione. Se si scontra con un altro eroe nemico, entrambi rimangono feriti e storditi; anche un muro lo stordisce.",
+      "Dopo un breve ritardo, una lancia che danneggia e rallenta i nemici sul suo cammino, più a lungo se ha viaggiato lontano. Su un eroe, crea un'ombra dietro di lui e ripristina l'abilità 1, che può essere rilanciata dall'ombra."
+    ],
+    "strengths": [
+      "Attacchi che attraversano il bersaglio e ne riducono la ricarica",
+      "Uno stordimento contro un eroe o un muro sulla sua abilità 2",
+      "Sopra la media a Mythic Glory e dopo il quattordicesimo minuto",
+      "Chiaramente a proprio agio contro Gloo e Joy secondo le misurazioni"
+    ],
+    "weaknesses": [
+      "Debole nelle partite sotto i dodici minuti",
+      "Tra le percentuali di vincita più basse misurate in Epic e Legend",
+      "Leggermente in difficoltà contro Miya, Hanabi e Saber secondo le misurazioni"
+    ],
+    "builds": [
+      {
+        "name": "Gold lane",
+        "context": "La build più giocata in Gold Lane, di poco: Corrosion Scythe aggiunge danni e un rallentamento a ogni attacco base, con velocità di attacco, Golden Staff velocità di attacco e attacchi che attivano i loro effetti più volte, e Demon Hunter Sword danni in base agli attuali HP del bersaglio e una cura ad ogni attacco; i suoi attacchi trasmettono questi effetti ai nemici che attraversano. È associato all'emblema del combattente, al talento Quantum Charge e all'incantesimo Flicker."
+      },
+      {
+        "name": "Sparatutto in corsia d'oro",
+        "context": "Gli stessi oggetti con l'emblema del tiratore scelto: quasi come giocati, per una percentuale di vincita misurata leggermente inferiore."
       }
     ]
   },
@@ -1598,6 +2144,37 @@
       {
         "name": "Corsia EXP",
         "context": "Gli stessi tre oggetti nella corsia EXP, con l'incantesimo Revitalize invece di Retribution: questa è la versione più giocata in questa posizione."
+      }
+    ]
+  },
+  "akai": {
+    "summary": "Carro armato vagante che si lancia in aria con una testata e poi gira, spingendo i nemici l'uno contro l'altro, insensibile ai rallentamenti durante la sua suprema.",
+    "analysis": "Akai si protegge durante il combattimento: ogni abilità lanciata gli fornisce un piccolo scudo e marchia i bersagli colpiti, e il suo successivo attacco base su un bersaglio marchiato infligge danni aggiuntivi. La sua abilità 1 lo fa caricare; su un eroe, lo lancia in aria e permette ad Akai di rotolare una volta nella direzione desiderata, e può essere usato durante la finale per riposizionarsi. La sua abilità 2 colpisce il suolo e rallenta notevolmente i nemici vicini. La suprema lo fa girare per quattro secondi, danneggiando e respingendo i nemici vicini; un eroe respinto a sua volta respinge coloro che colpisce. Al momento del lancio, Akai si depura dai suoi effetti negativi, diventa insensibile ai rallentamenti e accelera gradualmente; solo una cancellazione può interromperlo.\n\nIl suo tasso di vincita misurato è leggermente superiore alla media per Epic in Mythic Honor, circa nella media in Mythic Glory e varia difficilmente con la durata del gioco; è poco giocato e raramente vietato. La patch 2.1.90 ha rallentato l'eliminazione della giungla, con un attacco su un bersaglio contrassegnato che ora rimuove il marchio, in cambio di un danno bonus più elevato. Le misurazioni lo mettono in difficoltà contro Marcel, Esmeralda, Alice, Kaja e Ciclope, e a suo agio contro Alucard, Granger, Silvanna, Harith e Nana; i suoi partner più misurati sono Angela, Helcurt e Natalia.",
+    "skills": [
+      "Ogni abilità lanciata gli fornisce un piccolo scudo e segna i bersagli colpiti; il suo prossimo attacco base su un bersaglio contrassegnato infligge danni aggiuntivi in ​​base ai suoi HP massimi.",
+      "Carica nella direzione mirata; su un eroe, lo lancia in aria e ti permette di rotolare una volta. Utilizzabile durante la finale per sostituire te stesso.",
+      "Colpisce il terreno, danneggiando pesantemente e rallentando i nemici vicini per due secondi.",
+      "Gira per quattro secondi, danneggiando e respingendo i nemici vicini; un eroe respinto respinge coloro che colpisce. Elimina gli effetti negativi, lo rende insensibile ai rallentamenti e lo accelera gradualmente; solo una cancellazione lo interrompe."
+    ],
+    "strengths": [
+      "Due iniziazioni: la carica dell'abilità 1 e la suprema che respinge in catena",
+      "Resistente ai rallentamenti ed eliminato dai suoi effetti negativi quando lancia la suprema",
+      "Uno scudo per ogni abilità lanciata",
+      "Un po' sopra la media da Epic a Mythic Honor"
+    ],
+    "weaknesses": [
+      "Una suprema a lunga ricarica",
+      "Solo nella media in Mythic Glory",
+      "In difficoltà contro Marcel, Esmeralda e Alice secondo le misure"
+    ],
+    "builds": [
+      {
+        "name": "Roam",
+        "context": "La build più giocata in roaming: Fleeting Time riduce la ricarica della suprema ad ogni eliminazione o assistenza, Guardian Helmet fornisce molti HP e rigenerazione al di fuori del combattimento e Dominance Ice resistenze che aumentano con il numero di nemici vicini e riducono la loro guarigione e i loro scudi. È associato all'emblema del carro armato, al talento Concussive Blast e all'incantesimo Petrify."
+      },
+      {
+        "name": "Vagare Flicker",
+        "context": "Chastise Pauldron al posto di Fleeting Time, con Flicker: meno giocato, per una percentuale di vincita misurata leggermente più alta. Chastise Pauldron riduce la velocità di attacco di chi lo colpisce."
       }
     ]
   }
