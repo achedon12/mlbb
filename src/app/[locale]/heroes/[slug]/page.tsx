@@ -351,9 +351,9 @@ export default async function HeroPage({ params }: Params) {
       </section>
     ) : null;
 
-  // The hero at a glance, under the poster: the most played build, its emblem
-  // and the three worst matchups, each leading to its section (plus rates and
-  // tier on a phone, where the poster is shorter).
+  // The hero at a glance, under the poster: the win rate, the most played
+  // build with its emblem and the three worst matchups, each leading to its
+  // section. What the poster already shows (role, lane, tier) is left out.
   const glanceJumps = [
     { id: "skills", label: t("pages.heroDetail.tab.skills") },
     ...(hasCounters || hasTeammates || analysis ? [{ id: "counters", label: t("pages.heroDetail.tab.counters") }] : []),
@@ -363,14 +363,7 @@ export default async function HeroPage({ params }: Params) {
   const glance = (
     <HeroGlance
       slug={h.slug}
-      roles={h.roles.map((r) => t(`roles.${r}`))}
-      lanes={h.lanes.map((l) => t(`lanes.${l}`))}
-      stats={mapValues(statsRanks, (s) => ({
-        winRate: percent.format(s.winRate),
-        pickRate: percent.format(s.pickRate),
-        banRate: percent.format(s.banRate),
-        tier: s.tier,
-      }))}
+      winRates={valuesByRank((s) => percent.format(s.winRate))}
       build={
         reference && reference.items.length > 0
           ? {

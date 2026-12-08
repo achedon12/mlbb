@@ -128,7 +128,8 @@
     color: var(--color-chalk-100);
     transition: color 0.15s;
   }
-  .tt-name > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* The italic's last letter leans past its box: a little room keeps it from being cut. */
+  .tt-name > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 0.1em; }
   .tt-card:hover .tt-name { color: var(--text-color-gold-300); }
   .tt-weak { color: var(--text-color-gold-400); }
   .tt-lanes {

@@ -81,7 +81,7 @@ export function SkinTile({
         <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-night-950 via-night-950/70 to-transparent" />
         <RarityGem color={color} className="absolute left-1.5 top-1.5" />
         <span aria-hidden={src ? true : undefined} className="absolute inset-x-0 bottom-0 px-1.5 pb-2 sm:px-2">
-          <span className="display-caps line-clamp-2 block text-[0.85rem] font-extrabold leading-[0.95] text-chalk-100 transition-colors group-hover:text-gold-300 sm:text-[0.95rem]">
+          <span className="display-caps line-clamp-2 block pr-[0.1em] text-[0.85rem] font-extrabold leading-[0.95] text-chalk-100 transition-colors group-hover:text-gold-300 sm:text-[0.95rem]">
             {name}
           </span>
           {sub && <span className="mt-0.5 block truncate text-[0.68rem] text-chalk-400">{sub}</span>}
