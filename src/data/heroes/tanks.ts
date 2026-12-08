@@ -801,4 +801,129 @@ export const tanks: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "hylos",
+    summary:
+      "Tank de roam qui vit sur ses PV : son passif lui donne du mana selon ses PV supplémentaires et le laisse lancer ses compétences avec ses PV, et son ultime trace un chemin qui accélère ses alliés et ralentit les ennemis.",
+    analysis:
+      "Hylos fait de sa robustesse une ressource : son passif lui donne du mana max supplémentaire pour chaque tranche de PV supplémentaires, et lui permet de puiser dans ses PV pour lancer ses compétences quand il n'a plus de mana. Sa compétence 1 l'accélère et renforce sa prochaine attaque de base, qui inflige des dégâts magiques, repousse et étourdit la cible une seconde. Sa compétence 2 active un anneau qui blesse chaque seconde les ennemis proches, les ralentit et réduit leur vitesse d'attaque, jusqu'à huit cumuls, chaque cumul augmentant les dégâts qu'ils subissent de l'anneau ; il consomme du mana chaque seconde et se coupe en relançant la compétence. L'ultime trace un long chemin dans la direction visée et ralentit fortement les ennemis pendant une seconde ; pendant les six secondes du chemin, Hylos y est insensible aux ralentissements et récupère des PV chaque seconde, ses alliés y gagnent de la vitesse de déplacement et les héros ennemis y sont ralentis.\n\n" +
+      "Ses chiffres mesurés dépendent beaucoup du rang : au-dessus de la moyenne en Épique et en Légende, son taux de victoire baisse ensuite à chaque rang jusqu'à figurer parmi les plus bas en Gloire mythique, et il est très rarement joué ou banni. Il dépend aussi beaucoup de la durée de partie : très faible dans les parties de moins de douze minutes, il ne rattrape la moyenne que vers la quatorzième ou la seizième minute, puis la dépasse. Le patch 2.1.88 a augmenté ses PV et sa défense physique de base pour suivre l'ajustement des héros de roam, et le 2.2.16 a revu son passif : il ne gagne plus de PV avec son mana, mais du mana avec ses PV supplémentaires. Son build le plus joué, de loin, associe Thunder Belt, Clock of Destiny et Dominance Ice. Les mesures le placent à l'aise face à Layla, Vale, Nana, Silvanna et Gatotkaca, et en difficulté face à X.Borg, Zhuxin, Yve, Karrie et Valir ; ses meilleurs partenaires mesurés sont Floryn et Natalia.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Thickened Blood",
+        description:
+          "Gagne du mana max supplémentaire selon ses PV supplémentaires. Sans mana, il peut lancer ses compétences en consommant ses PV.",
+      },
+      {
+        type: "Skill 1",
+        name: "Law and Order",
+        description:
+          "S'accélère et renforce sa prochaine attaque de base, qui inflige des dégâts magiques, repousse et étourdit la cible une seconde.",
+      },
+      {
+        type: "Skill 2",
+        name: "Ring of Punishment",
+        description:
+          "Un anneau qui blesse chaque seconde les ennemis proches, les ralentit et réduit leur vitesse d'attaque, jusqu'à huit cumuls qui augmentent ses dégâts. Il consomme du mana chaque seconde ; relancée, la compétence le coupe.",
+      },
+      {
+        type: "Ultimate",
+        name: "Glorious Pathway",
+        description:
+          "Trace un long chemin pour six secondes et ralentit fortement les ennemis. Sur le chemin, Hylos est insensible aux ralentissements et récupère des PV chaque seconde, ses alliés sont accélérés et les héros ennemis ralentis.",
+      },
+    ],
+    strengths: [
+      "Du mana tiré de ses PV, et des compétences lancées avec ses PV quand le mana manque",
+      "Un ultime qui accélère ses alliés et ralentit les ennemis sur un long chemin",
+      "Au-dessus de la moyenne en Épique et en Légende",
+      "À l'aise face à Layla, Vale et Nana selon les mesures",
+    ],
+    weaknesses: [
+      "Très faible dans les parties de moins de douze minutes",
+      "Taux de victoire mesuré parmi les plus bas en Gloire mythique",
+      "En difficulté face à X.Borg, Zhuxin et Yve selon les mesures",
+    ],
+    strongAgainst: ["layla", "vale", "nana", "silvanna", "gatotkaca"],
+    weakAgainst: ["x-borg", "zhuxin", "yve", "karrie", "valir"],
+    builds: [
+      {
+        name: "Roam",
+        context:
+          "De loin le build le plus joué en roam, à chaque rang : Thunder Belt apporte PV, résistances et une attaque de base renforcée toutes les quatre secondes, qui inflige des dégâts bruts autour de la cible et la ralentit, Clock of Destiny puissance magique, PV, mana et des résistances quand il inflige des dégâts magiques, et Dominance Ice des résistances et une réduction des soins et boucliers des ennemis proches. Il est associé à l'emblème de tank, au talent Concussive Blast et au sort Revitalize.",
+        items: ["Thunder Belt", "Clock of Destiny", "Dominance Ice"],
+        emblem: "Emblème de tank",
+        talent: "Concussive Blast",
+        spell: "Revitalize",
+      },
+    ],
+  },
+  {
+    slug: "baxia",
+    summary:
+      "Tank de jungle qui fonce dans sa carapace : une réduction permanente des dégâts subis, des compétences qui réduisent les soins et boucliers ennemis, et un sprint qui laisse une traînée de lave.",
+    analysis:
+      "Baxia encaisse en permanence : son passif réduit les dégâts finaux qu'il subit, d'autant plus que son niveau monte, et ses compétences réduisent fortement les boucliers et la régénération de PV des ennemis touchés pendant quatre secondes. Sa compétence 1 le fait rentrer dans sa carapace et foncer en avant : au premier ennemi touché, il blesse la cible et les ennemis proches, étourdit la cible et repousse légèrement les autres ; relancée pendant la course, elle le fait bondir par-dessus les obstacles et les sbires, et s'il retombe sur un héros ennemi, il l'étourdit plus longtemps. Sa compétence 2 lance son bouclier en ligne droite : il blesse les ennemis selon leurs PV max, les marque et les ralentit, et disparaît sur le premier héros ou monstre touché ; Baxia peut la relancer peu après, et un héros ou un monstre touché réduit fortement sa recharge. L'ultime le fait sprinter dix secondes, plus vite, en laissant une traînée de lave qui blesse et ralentit les ennemis, et double la réduction de dégâts de son passif.\n\n" +
+      "Ses chiffres mesurés sont parmi les plus faibles du jeu : taux de victoire parmi les plus bas à chaque rang sauf en Épique, où il est dans la moyenne, et l'un des héros les moins joués et les moins bannis. Il reste sous la moyenne quelle que soit la durée de partie. Les patchs 2.1.40a et 2.1.90 ont réduit les dégâts de sa compétence 2, le second aussi pour freiner sa vitesse en jungle, et le 1.9.47 avait allongé la recharge de sa compétence 1, jugée trop forte pour engager en début de partie. Ses builds de jungle les plus joués, avec un bon taux de victoire mesuré, associent Cursed Helmet ou Antique Cuirass à Chastise Pauldron et Radiant Armor ; en roam, les mêmes objets donnent un taux de victoire mesuré sous la moyenne. Les mesures le placent nettement en difficulté face à X.Borg, puis face à Lolita, Karrie, Lesley et Beatrix, et à l'aise face à Obsidia, Chip, Saber, Alice et Argus ; ses meilleurs partenaires mesurés sont Diggie, Granger et Floryn, avec de très grands écarts sur très peu de parties.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Baxia Mark",
+        description:
+          "Réduit en permanence les dégâts finaux qu'il subit, de plus en plus avec son niveau. Ses compétences réduisent fortement les boucliers et la régénération de PV des ennemis touchés pendant quatre secondes.",
+      },
+      {
+        type: "Skill 1",
+        name: "Baxia-Shield Unity",
+        description:
+          "Rentre dans sa carapace et fonce : au premier ennemi touché, il blesse la cible et les ennemis proches, étourdit la cible et repousse les autres. Relancée, il bondit par-dessus les obstacles et les sbires, et étourdit plus longtemps le héros sur lequel il retombe.",
+      },
+      {
+        type: "Skill 2",
+        name: "Shield of Spirit",
+        description:
+          "Lance son bouclier en ligne droite : il blesse selon les PV max, marque et ralentit les ennemis, et disparaît sur le premier héros ou monstre touché. Relançable peu après ; toucher un héros ou un monstre réduit fortement la recharge.",
+      },
+      {
+        type: "Ultimate",
+        name: "Tortoise’s Puissance",
+        description:
+          "Sprinte dix secondes, plus vite, en laissant une traînée de lave qui blesse et ralentit les ennemis ; la réduction de dégâts de son passif est doublée pendant ce temps.",
+      },
+    ],
+    strengths: [
+      "Une réduction permanente des dégâts subis, doublée pendant l'ultime",
+      "Des compétences qui réduisent les soins et les boucliers des ennemis",
+      "Deux étourdissements possibles avec sa compétence 1",
+      "À l'aise face à Obsidia, Chip et Saber selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré parmi les plus bas du jeu",
+      "Sous la moyenne quelle que soit la durée de partie",
+      "Nettement en difficulté face à X.Borg selon les mesures",
+    ],
+    strongAgainst: ["obsidia", "chip", "saber", "alice", "argus"],
+    weakAgainst: ["x-borg", "lolita", "karrie", "lesley", "beatrix"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle tous rangs confondus, en Épique et en Gloire mythique : Cursed Helmet brûle les ennemis proches, surtout les monstres et les sbires, et réduit leurs défenses, Chastise Pauldron réduit la vitesse d'attaque de ceux qui le frappent et Radiant Armor renforce sa défense magique sous les dégâts magiques. Il est associé à l'emblème de tank, au talent Concussive Blast et au sort Retribution.",
+        items: ["Cursed Helmet", "Chastise Pauldron", "Radiant Armor"],
+        emblem: "Emblème de tank",
+        talent: "Concussive Blast",
+        spell: "Retribution",
+      },
+      {
+        name: "Jungle, Antique Cuirass",
+        context:
+          "Antique Cuirass à la place de Cursed Helmet, contre les dégâts physiques : presque aussi joué tous rangs confondus, le plus joué de la Légende à l'Honneur mythique, pour un taux de victoire mesuré un peu plus bas.",
+        items: ["Chastise Pauldron", "Antique Cuirass", "Radiant Armor"],
+        emblem: "Emblème de tank",
+        talent: "Concussive Blast",
+        spell: "Retribution",
+      },
+    ],
+  },
 ];
