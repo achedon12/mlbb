@@ -496,6 +496,96 @@
       }
     ]
   },
+  "karina": {
+    "summary": "Magic damage jungle assassin na humaharang sa mga basic attack, tinatapos ang mga nasugatan na target, at nire-reroll ang kanyang ultimate sa bawat pagpatay: napakahina sa maagang laro, malakas na late game.",
+    "analysis": "Natapos ni Karina ang kanyang mga target: sa bawat ikatlong magkakasunod na pag-atake sa parehong kaaway, ang kanyang passive ay nagdudulot ng hilaw na damage ayon sa HP na nawala sa kanya at, sa isang hero, binabawasan ang recharge ng kanyang mga skill 1 at 2. Ang kanyang skill 1 ay nagtutulak sa kanya sa sayaw ng mga blades nang hanggang tatlo at kalahating segundo: binibilisan niya, hinaharangan ang lahat ng mga basic attack at hinaharangan ang bawat basic attack; ang estado ay nagtatapos sa sandaling siya ay umatake o nagsumite ng kanyang ultimate, at ang kanyang susunod na basic attack, na binibigyang kapangyarihan, ay humaharap sa kritikal na damage sa mahika at nagpapabagal sa target. Ang kanyang skill 2 ay umiikot sa kanya, na nakakapinsala sa mga kalapit na kaaway. Inihagis ito ng ultimate sa isang hero ng kaaway, nasugatan siya, naglalagay ng Shadow Sigil sa kanya at nag-iiwan ng anino; Kung ang target ay mamatay sa loob ng limang segundo, ang cooldown ng ultimate ay agad na ire-reset sa zero, at magre-restart, ibabalik ito sa mga anino, na pumipinsala sa mga kaaway sa daan.\n\nAng sinusukat na win rate nito ay karaniwan, ngunit nakadepende nang husto sa tagal ng laro: napakababa bago ang ikalabindalawang minuto, ito ay lumampas sa average mula sa ikalabing-apat na minuto, malinaw na pagkatapos ng ikalabing-anim. Ito ay nilalaro nang kaunti at madalas na pinagbawalan sa bawat ranggo. Pinaikli ng Patch 2.2.16 ang cooldown ng kanyang skill 1 at pinalakas ang kasunod na basic attack. Pinagsasama ng kanyang pinaka-naglarong jungle build ang Sky Piercer, Starlium Scythe at Holy Crystal; ang hindi gaanong nilalaro na build, na may Clock of Destiny, Queen's Wings at Concentrated Energy, ay may napakataas na nasusukat na win rate. Ang mga sukat ay malinaw na nagpapagaan sa kanya laban kay Natalia, pagkatapos laban kay Kimmy, Helcurt, Ling at Lolita, at malinaw na nahihirapan laban kay Granger at Brody, pagkatapos laban kay Lunox, Clint at Hirara; ang kanyang pinakamahusay na nasusukat na mga kasosyo ay sina Joy at Chip.",
+    "skills": [
+      "Ang kanyang ikatlong sunod-sunod na pag-atake sa parehong kaaway ay nagdulot ng tunay na damage ayon sa kanyang pagkawala ng HP; sa isang hero, binabawasan nito ang recharge ng kanyang mga skill 1 at 2.",
+      "Hanggang tatlo at kalahating segundo, binibilisan ni Karina, hinaharangan ang lahat ng basic attack, at kino-counter ang bawat isa. Sa paglabas sa estadong ito, ang kanyang susunod na basic attack ay humaharap sa kritikal na damage sa mahika at nagpapabagal sa target.",
+      "Umikot-ikot si Karina para mapinsala ang mga kalapit na kaaway.",
+      "Sinugod ang isang hero ng kaaway, sinaktan sila, nilagyan sila ng Shadow Sigil at nag-iiwan ng anino sa likod nila. Kung mamatay ang target sa loob ng limang segundo, ire-reset ang cooldown; muling inilunsad, ibinabalik siya ng ultimate sa mga anino, na pumipinsala sa mga kaaway sa daan."
+    ],
+    "strengths": [
+      "Ang mga basic attack ay na-block at ipinapakita sa panahon ng skill 1",
+      "Isang ultimate reset sa bawat pag-aalis",
+      "Malinaw na higit sa karaniwan pagkatapos ng panlabing-anim na minuto",
+      "Kumportable laban kay Natalia, Kimmy at Helcurt ayon sa mga sukat"
+    ],
+    "weaknesses": [
+      "Napakahina sa mga larong wala pang labindalawang minuto",
+      "Isang mahabang cooldown ultimate kung makakaligtas ang target",
+      "Malinaw na nahihirapan laban kina Granger at Brody ayon sa mga sukat"
+    ],
+    "builds": [
+      {
+        "name": "jungle",
+        "context": "Ang pinakamaraming nilalaro na build sa jungle, sa bawat rank: Ang Sky Piercer ay nagbibigay ng pag-atake, bilis at pag-execute ng napakababang mga nahulog na hero, Starlium Scythe magic power, lifesteal at raw damage sa basic attack na sumusunod sa isang skill, at Holy Crystal nag-maximize ng magic power. Ito ay nauugnay sa emblem ng mage, ang talento Killing Spree at ang spell Retribution."
+      },
+      {
+        "name": "Masungit na Jungle",
+        "context": "Clock of Destiny, Queen's Wings at Concentrated Energy, na may emblem ng suporta: HP, pagbabawas ng cooldown at lifesteal. Hindi gaanong nilalaro, ngunit ang pinakamahusay na nasusukat na win rate ng mga build nito, lahat ng mga ranggo ay pinagsama tulad ng sa Mythic Glory."
+      }
+    ]
+  },
+  "joy": {
+    "summary": "Rhythm-Dancing Jungle Assassin: Ang pag-chain sa kanyang skill 2 sa tempo ay nagdodoble sa kanyang damage, nagbibigay sa kanya ng shield, at naniningil ng ultimate na tumatama sa kanyang paligid.",
+    "analysis": "Ang kagalakan ay nilalaro sa tempo. Ang kanyang passive ay nagdudulot ng magic damage at lubos na nagpapabilis nito sa tuwing ang isa sa kanyang mga skill ay tumama sa isang kaaway maliban sa isang minion, at ang kanyang mga basic attack ay humaharap sa magic damage. Ang kanyang skill 1 ay nagpapatawag ng leonine crystal na pumipinsala at nagpapabagal sa mga kalapit na kaaway. Dahil sa kanyang skill 2, nagmamadali siya sa naka-target na direksyon, na nakakasira ng mga kaaway sa kanyang landas; Ang pagpindot sa isang kaaway o ang kristal ay nagbibigay-daan sa kanya na i-recast ito kaagad, hanggang sa apat na beses sa isang hilera, at ang bawat paghagis ng ritmo ay nagdodoble sa kanyang damage, nagbibigay sa kanya ng isang kalasag at isang singil ng enerhiya ng ritmo. Ang ultimate, na na-unlock ng enerhiya na ito, ay nagpapabilis nito, nagpapataas ng mga depensa nito at nagdudulot ng walong pulso ng damage sa paligid nito sa loob ng tatlong segundo, mas malakas sa bawat skill 2 na inilunsad sa ritmo; ang isang perpektong ritmo ay nagbibigay sa kanya ng spellstealing, at nag-cast na may sapat na enerhiya, inaalis nito ang kanyang mga negatibong epekto at pinapabagal ang kanyang immune sa.\n\nAng kanyang mga sinusukat na numero ay karaniwan sa lahat ng mga ranggo, ngunit hindi regular: karaniwan sa Epic at Mythic Glory, kabilang sa pinakamababa sa Legend at lalo na sa Mythic, at isa siya sa mga hindi gaanong nilalaro na hero. Tumataas ang rate ng kanyang tagumpay sa tagal ng laro: mas mababa sa average bago ang ikalabing walong minuto, malinaw na bago ang ikalabindalawa, lumampas siya nang bahagya pagkatapos. Inalis ng Patch 1.9.47 ang kanyang insensitivity sa mga check sa panahon ng kanyang skill 2, kaya maaaring matakpan siya ng kanyang mga kalaban, kapalit ng isang ultimate na mas madaling i-unlock. Ang kanyang dalawang pinaka-pinatugtog na build ay may parehong mga item, Genius Wand, Concentrated Energy, at Holy Crystal, sa magkaibang pagkakasunud-sunod, at mahusay na nasusukat na mga win rate. Ang mga sukat ay nagpapaginhawa sa kanya laban sa Sun, Lolita, X.Borg, Hanabi at Lylia, at sa kahirapan laban kay Moskov, Melissa, Fredrinn, Cyclops at Bruno; ang kanyang pinakamahusay na nasusukat na mga kasosyo ay sina Leomord, Hayabusa at Nolan.",
+    "skills": [
+      "Sa tuwing ang isa sa kanyang mga skill ay tumama sa isang kaaway maliban sa isang minion, si Joy ay humaharap sa mahika na damage at lubos na nagpapabilis. Ang mga basic attack nito ay humahantong sa magic damage.",
+      "Tumatawag ng Leonine Crystal na pumipinsala at nagpapabagal sa mga kalapit na kaaway.",
+      "Magmadali, mapinsala ang mga kaaway sa iyong landas; Ang pagpindot sa isang kaaway o ang kristal ay nagbibigay-daan sa iyong buhayin ito, hanggang sa apat na beses. Sa ritmo, dumoble ang kanyang damage, nakakakuha siya ng isang kalasag at isang singil ng enerhiya ng ritmo.",
+      "Na-unlock ng Rhythm Energy: Bumibilis si Joy, nakakakuha ng mga panlaban, at nakakaranas ng walong pulso ng damage sa paligid niya, na mas malakas sa bawat skill 2 sa Rhythm. Ang perpektong ritmo ay nagbibigay ng spellstealing; na may sapat na enerhiya, pinapalaya nito ang sarili mula sa mga negatibong epekto nito at nagiging immune sa mga pagbagal."
+    ],
+    "strengths": [
+      "Isang skill 2 recast hanggang apat na beses, na may rhythm shield",
+      "Ang isang malakas na acceleration sa bawat skill na touch",
+      "Isang ultimate na naglalabas nito mula sa mga negatibong epekto nito kapag sapat nang nasingil",
+      "Kumportableng nakaharap sa Araw at Lolita ayon sa mga sukat"
+    ],
+    "weaknesses": [
+      "Mas mababa sa average sa mga larong wala pang labingwalong minuto",
+      "Kabilang sa pinakamahina sa Alamat at Mythic",
+      "Isang skill 2 na naaabala ng mga kontrol mula noong patch 1.9.47",
+      "Sa kahirapan laban sa Moskov at Melissa ayon sa mga sukat"
+    ],
+    "builds": [
+      {
+        "name": "jungle",
+        "context": "Ang kanyang dalawang pinaka-pinatugtog na build sa jungle, sa bawat rank, ay mayroong tatlong item na ito, sa isang pagkakasunud-sunod o iba pa: Genius Wand binabawasan ang magic defense ng mga hit hero at nagdaragdag ng penetration, Concentrated Energy nag-iipon ng magic power at nagbibigay ng lifesteal, at Holy Crystal nag-maximize ng magic power. Ang mga ito ay nauugnay sa Mage Emblem, ang Temporal Reign talent, at ang Retribution spell."
+      }
+    ]
+  },
+  "helcurt": {
+    "summary": "Jungle assassin na nagtatago sa labas ng paningin: Hangga't hindi siya nakikita ng kalaban, nire-regenerate niya ang kanyang HP at nag-iipon ng mga kagat, at ang kanyang pinakahuling bumulusok sa kalaban na koponan sa gabi.",
+    "analysis": "Nanghuhuli si Helcurt nang hindi nakikita: hangga't hindi siya nakikita ng kalaban, ang kanyang passive ay nagpapanatili sa kanya sa isang prowling state, mas mabilis at muling nabubuo ang kanyang HP kung hindi siya nagdudulot ng damage; kapag nakita, nakakakuha siya ng apat na segundo ng pag-atake at movement speed. Isang hero na napatay matapos matamaan ni Helcurt ay nag-iwan ng madilim na fog na sumasabog at kumakalat, at kung saan siya nagtatago. Ang kanyang skill 1 ay nagpapalabas sa kanya sa target na lugar, kung saan siya ay lubhang nakakapinsala at nagpapabagal sa mga kaaway; sa isang prowling state, tinatakot din nito ang mga apektadong hero, ibinunyag sa maikling panahon ang mga ito, at nagre-recharge nang tatlong beses nang mas mabilis. Ang kanyang skill 2 ay nag-iipon ng mga darts, isa bawat segundo at kalahati habang nasa prowl o isa sa bawat basic attack, hanggang lima, pagkatapos ay pinaputok ang mga ito nang sabay-sabay; bawat isa ay binibilang bilang isang basic attack. Ang pinakahuli ay nagpapabagsak sa gabi: sa loob ng tatlong segundo, ang paningin ng lahat ng mga kaaway ay nabawasan at hindi na nila ito ibinabahagi sa isa't isa, at si Helcurt, na mas mabilis, ay mas madaling makaalis sa kanilang larangan ng paningin.\n\nAng kanyang mga sinusukat na numero ay mababa: mas mababa sa average na win rate sa bawat ranggo, kabilang sa pinakamababa sa Mythic Glory, habang siya ay madalas na pinagbawalan mula sa Epic hanggang Mythic Honor. Ito ay mahina sa mga laro sa ilalim ng labing-apat na minuto at bahagyang mas mataas sa average pagkatapos ng panlabing-anim. Pinagsasama ng kanyang pinaka-naglarong jungle build ang Corrosion Scythe, Blade of the Heptaseas, at Demon Hunter Sword; sa roam, kung saan ito rin nilalaro, ang pinakakaraniwang build nito ay may win rate na sinusukat sa average. Ang mga sukat ay naglalagay sa kanya ng kagaanan laban sa X.Borg, Valir, Xavier, Gord at Hanzo, at sa kahirapan laban kay Obsidia, Karina, Hilda, Chip at Mathilda; ang kanyang pinakamahusay na nasusukat na mga kasosyo ay sina Akai, Hylos at Belerick.",
+    "skills": [
+      "Hangga't hindi ito nakikita ng kaaway, ito ay mas mabilis at muling bubuo ang HP nito kung hindi ito magdulot ng damage; batik-batik, nakakakuha siya ng atake at movement speed. Isang bayaning napatay matapos matamaan ay nag-iiwan ng madilim na ulap kung saan nagtatago si Helcurt.",
+      "Lumilitaw sa target na lugar, napinsala at lubos na nagpapabagal sa mga kaaway. Habang naglalakbay, kinikilabutan din nito ang mga apektadong hero, panandaliang inihayag ang mga ito, at nagre-recharge nang tatlong beses nang mas mabilis.",
+      "Mag-ipon ng hanggang limang darts, na may oras na ginugol sa labas ng paningin o sa bawat basic attack, pagkatapos ay paputukin ang mga ito nang sabay-sabay; bawat isa ay binibilang bilang isang basic attack.",
+      "Sa loob ng tatlong segundo, ang paningin ng lahat ng mga kaaway ay nabawasan at hindi na nila ito ibinabahagi; Si Helcurt, mas mabilis, ay mas madaling makaalis sa kanilang larangan ng paningin."
+    ],
+    "strengths": [
+      "Nagre-regenerate ng HP na hindi nakikita ng mga kaaway",
+      "Isang skill 1 na nagre-recharge nang tatlong beses nang mas mabilis habang nasa prowl",
+      "Isang ultimate na nagpapababa sa paningin ng buong koponan ng kaaway",
+      "Kumportable laban sa X.Borg at Valir ayon sa mga sukat"
+    ],
+    "weaknesses": [
+      "Ang win rate ay sinusukat sa ibaba ng average sa bawat ranggo",
+      "Mahina sa mga laro sa ilalim ng labing-apat na minuto",
+      "Sa kahirapan laban sa Obsidia at Karina ayon sa mga sukat"
+    ],
+    "builds": [
+      {
+        "name": "jungle",
+        "context": "Ang pinakamaraming nilalaro na build sa jungle sa lahat ng rank at mula Mythic hanggang Mythic Glory: Corrosion Scythe nagpapabagal sa target sa bawat basic attack, Blade of the Heptaseas nagpapalakas at nagpapabagal sa unang pag-atake pagkatapos ng ilang segundo mula sa labanan, at Demon Hunter Sword nagdaragdag ng damage ayon sa kasalukuyang HP ng target at nagpapanumbalik ng HP. Ito ay nauugnay sa Assassin Emblem, Talent Lethal Ignition, at Spell Retribution."
+      },
+      {
+        "name": "gumala",
+        "context": "Blade of the Heptaseas, Hunter Strike at Demon Hunter Sword, na may Petrify: ang pinakamaraming nilalaro build in roam, sa bawat ranggo, at, na may Retribution, sa jungle sa Epic at Legend; ang kanyang win rate na sinusukat sa roam ay karaniwan, mas mababa sa average sa Mythic Glory."
+      }
+    ]
+  },
   "chou": {
     "summary": "Isolation fighter: kumukuha siya ng target mula sa kalabang grupo at pinapatay ito bago mag-react ang kanyang team.",
     "analysis": "Si Chou ang bayaning gumala na may pinakamataas na cap ng mastery. Ang ideya ay simple – ang pinakahuli ay nagtataboy sa isang target at hinahabol ito – ngunit ang pagpapatupad nito ay umaasa sa mga pagkansela ng animation na hindi ipinapaliwanag ng laro kahit saan. Ang reference na combo ay nakakabit ng skill 1, kinansela ang jump, ultimate, pagkatapos ay skill 2 para hawakan ang target sa landing.\n\nAng kanyang interes sa isang organisadong koponan ay nagmula doon: pinipili niya kung sino ang mamamatay. Laban sa isang manlalaro na nagpapanatili ng kanyang Purify, sa kabilang banda, ang ultimate ay nawawalan ng kalahati ng halaga nito, at si Chou ay naging isang average na fighter muli.",
@@ -1360,6 +1450,158 @@
       }
     ]
   },
+  "sora": {
+    "summary": "EXP lane fighter na pumipili ng kanyang landas sa bawat ultimate: Tumama si Thunder na parang assassin, ang Torrent na parang tank, na may win rate na bumababa habang tumatagal ang laro.",
+    "analysis": "Si Sora ang nagpasya sa bawat ultimate. Nag-swipe pakaliwa, gumugugol siya ng sampung segundo sa Thunder: isang maikling pagtaas sa movement speed, naging hindi siya ma-target at tinamaan ng kidlat ang mga kalapit na kaaway nang tatlong beses. Ini-swipe pakanan, gumugugol ito ng sampung segundo sa Torrent: hindi sensitibo sa mga kontrol, umaakit ito ng mga kalapit na kaaway pagkatapos ng maikling pagkaantala at sinisira ang mga ito ayon sa maximum na HP nito. Ang kanyang passive ay nagbibigay ng kahulugan sa pagpipiliang ito: sa Thunder, ginawa niyang pisikal na pag-atake ang isang bahagi ng kanyang max HP, sa Torrent ang isang bahagi ng kanyang pisikal na pag-atake sa max HP, at ang pagdulot ng damage sa mga hero o mga summoned unit ay nagbibigay sa kanya ng mga singil ng Cloudstep; alas singko, binubuksan niya ang kanyang True Art. Ang kanyang skill 1 ay tumama nang dalawang beses pagkatapos ay inihagis siya pasulong, na may posibleng gitling pagkatapos ng mga hit. Ang kanyang skill 2 ay nagpapalundag sa kanya; Kung tumama ito sa isang hero ng kaaway o umabot sa dulo ng saklaw nito, tumama ito sa lupa, na humaharap ng karagdagang damage at panandaliang nagpapabagal sa mga kaaway, at ang bawat matagumpay na hit ay nakakabawas sa cooldown.\n\nAng kanyang mga sinusukat na numero ay medyo mababa sa average sa bawat ranggo, hanggang sa punto na kabilang sa pinakamababa sa Epic, habang siya ay madalas na pinagbawalan. Ang lahat ay nakasalalay sa tagal ng laro: malinaw na higit sa average bago ang ikalabindalawang minuto, nasa itaas pa rin nito hanggang ika-labing-apat, pagkatapos ay tumanggi ito sa bawat seksyon at malinaw na mas mababa sa average pagkatapos ng ikalabing-anim. Itinuturing ng mga developer na lubhang mapanganib siya sa mga duels mula sa level 4: pinalawig ng patch 2.1.47 ang recharge ng ultimate sa Torrent, pagkatapos ay sa 2.1.67 na ang ultimate sa Thunder, na binabawasan din ang damage ng skill 2 niya. Ang pinakamadalas na nilalarong build niya, sa ngayon, ay umaasa sa Queen's Wings, Oracle at Dominance Ice; ang variant na may Chastise Pauldron, na hindi gaanong nilalaro, ay may pinakamahusay na nasusukat na win rate. Ang mga sukat ay naglalagay sa kanya ng kaginhawahan laban kay Estes, Popol at Kupa, Rafaela, Karina at Guinevere, at sa kahirapan laban kay Phoveus, Khufra, Melissa, Alice at Martis; ang kanyang pinakamahusay na sinusukat na mga kasosyo ay sina Bane at Floryn.",
+    "skills": [
+      "Pinapalitan ito ng ultimate sa Thunder o Torrent. Kino-convert ng Thunder ang bahagi ng max nitong HP sa pisikal na pag-atake, kino-convert ng Torrent ang bahagi ng pisikal na pag-atake nito sa max na HP; Ang pagharap sa damage sa mga hero o mga pinatawag na unit ay nagbibigay ng mga singil sa Cloudstep, at sa ikalima ay na-unlock niya ang kanyang True Art.",
+      "Mga hit nang dalawang beses pagkatapos ay ilulunsad pasulong, at maaaring magsagawa ng gitling pagkatapos ng mga hit.",
+      "Tumalon pasulong; Kung tumama ito sa isang hero ng kaaway o umabot sa pinakamataas na saklaw nito, tumama ito sa lupa, na humaharap ng karagdagang damage batay sa max nitong HP, at panandaliang nagpapabagal sa mga kaaway. Ang bawat matagumpay na hit ay binabawasan ang recharge.",
+      "Sa kaliwa, Thunder sa loob ng sampung segundo: isang maikling pagtaas ng bilis, naging untargetable si Sora at tinamaan ng kidlat ang mga kalapit na kaaway ng tatlong beses. Sa kanan, Torrent sa loob ng sampung segundo: hindi naaapektuhan ng mga kontrol, umaakit ito ng mga kalapit na kaaway pagkatapos ng maikling pagkaantala at napinsala sila."
+    ],
+    "strengths": [
+      "Dalawang istilong mapagpipilian para sa bawat ultimate: hindi mata-target sa Thunder, hindi sensitibo sa mga kontrol sa Torrent",
+      "Ang win rate ay sinusukat nang higit sa average bago ang ikalabindalawang minuto",
+      "Isang skill 2 na bumababa ang recharge sa bawat matagumpay na hit",
+      "Kumportable laban sa Estes, Popol at Kupa at Rafaela ayon sa mga sukat"
+    ],
+    "weaknesses": [
+      "Malinaw na mababa sa average pagkatapos ng ikalabing-anim na minuto",
+      "Nasusukat ang win rate sa pinakamababa sa Epic",
+      "Isang mas mahabang ultimate na mag-recharge mula noong mga patch 2.1.47 at 2.1.67",
+      "Nakikibaka laban sa Phoveus, Khufra at Melissa ayon sa mga sukat"
+    ],
+    "builds": [
+      {
+        "name": "EXP lane",
+        "context": "Sa ngayon ang pinakamaraming nilalaro na build sa EXP lane, sa bawat rank: Queen's Wings nagdudulot ng HP, attack, recharge reduction at spell stealing, na may pagbabawas sa damage kapag bumaba ang HP nito, Oracle HP at resistances, at Dominance Ice resistance at pagbabawas sa healing at shields ng mga kalapit na kaaway. Ito ay nauugnay sa fighter emblem, talento Concussive Blast at spell Flicker."
+      },
+      {
+        "name": "EXP lane, Chastise Pauldron",
+        "context": "Chastise Pauldron sa halip na Dominance Ice, laban sa mga basic attack: higit na hindi gaanong nilalaro, ngunit ang pinakamahusay na nasusukat na win rate ng mga karaniwang build nito, lahat ng mga ranggo ay pinagsama tulad ng sa Mythic Glory."
+      }
+    ]
+  },
+  "yin": {
+    "summary": "Jungle fighter na naghihiwalay sa kanyang target: ikinulong siya ng kanyang ultimate sa isang hero ng kaaway sa isang lugar kung saan siya naging Lieh, at ang isang elimination ay naglalabas sa kanya nang naibalik ang HP at na-recharge ang kanyang mga skill.",
+    "analysis": "Si Yin ay ginawang lumaban nang mag-isa: nang walang kaalyadong hero sa loob ng apat na yunit, ang kanyang passive ay nagpapataas ng kanyang damage at nagbibigay sa kanya ng spell stealing. Ang kanyang skill 1 ay nagpapabilis sa kanya at nagpapalakas sa kanyang susunod na basic attack; kung tumama ito, maglulunsad siya ng naka-charge na suntok na pumipinsala sa mga kaaway sa kanyang dinadaanan, at bumaba ang skill recharge kapag pumutok ang suntok na ito. Ang kanyang skill 2 ay nagpapabilis sa kanya, nag-iiwan ng isang gintong singsing na makakahabol sa kanya makalipas ang isang segundo, na nasugatan at nabigla sa mga kaaway na kanyang nadadaanan; Ang pagpindot sa isang hero ay nagbibigay sa kanila ng pagbawas ng damage sa loob ng apat na segundo. Ang pinakahuli, pagkatapos ng maikling pagkaantala, ay umaakit sa isang hero ng kaaway sa isang lugar nang hanggang walong segundo at binago ang Yin sa Lieh, mas lumalaban at may pinahusay na mga skill; sa domain, walang ibang hero ang makakaabot sa kanila. Kung mapatay ni Lieh ang kanyang target, mababawi niya ang isang bahagi ng kanyang max na HP, iiwan ang domain na na-recharge ang kanyang mga skill at lalaban ng isa pang walong segundo; kung hindi maakit ang target, babalik lang ang ultimate sa cooldown sa loob ng tatlong segundo.\n\nAng kanyang mga sinusukat na numero ay malapit sa average, medyo mas mababa sa karamihan ng mga ranggo. Ito ay pangunahing nilalaro at pinagbawalan sa Epic at Legend, mas mababa sa Mythic Glory, at ang win rate nito ay bahagyang nag-iiba sa haba ng laro, bahagyang mas mahusay pagkatapos ng panlabing-anim na minuto. Inilapit ng Patch 2.1.88 si Lieh sa isang fighter: sa ganitong anyo, nagre-recharge ang kanyang skill 1 sa isang segundo at kalahati, at kinokontrol, maliban sa pagsugpo, hindi na nakakaabala sa pag-cast ng ultimate, kahit na nananatiling kontrolado si Lieh kapag pumapasok sa domain. Ang kanyang jungle build, sa ngayon ang pinakamaraming nilalaro, ay pinagsasama ang Hunter Strike, Sea Halberd at War Axe; sa EXP lane, mayroon siyang mga build na sinukat mula sa Epic hanggang Mythic Glory, ngunit hindi lahat ng rank ay pinagsama. Ang mga sukat ay malinaw na naglalagay sa kanya sa kahirapan laban sa Wanwan, pagkatapos ay laban kay Esmeralda, Khaleed, Hilda at Uranus, at kalmado laban sa Minsitthar, Diggie, Floryn, Ixia at Estes; ang kanyang pinakamahusay na sinusukat na mga kasosyo ay sina Hilda at Sun.",
+    "skills": [
+      "Kung walang kaalyadong hero sa loob ng apat na unit, tumataas ang damage niya at nakakakuha siya ng spell stealing.",
+      "Pinabilis ni Yin at pinalakas ang kanyang susunod na basic attack; kung tumama ito, maglulunsad siya ng sinisingil na suntok na pumipinsala sa mga kaaway sa kanyang dinadaanan, at bumaba ang cooldown ng skill.",
+      "Rush, nag-iiwan ng gintong singsing na makakahabol sa kanya makalipas ang isang segundo, nakakapinsala at nakamamanghang mga kaaway na kanyang nadaanan. Ang pagpindot sa isang hero ay nagbibigay sa kanila ng pagbawas ng damage sa loob ng apat na segundo.",
+      "Inaakit ang isang hero ng kaaway sa isang lugar nang hanggang walong segundo, kung saan walang ibang hero ang maaaring mamagitan, at pinapalitan si Yin sa mas matibay at pinahusay na Lieh. Kung mapatay niya ang target, mababawi ni Lieh ang isang bahagi ng kanyang max na HP at lalabas nang na-recharge ang kanyang mga skill."
+    ],
+    "strengths": [
+      "Tumaas na damage at spell stealing kapag walang mga kaalyado sa malapit",
+      "Isang ultimate na naghihiwalay sa isang hero ng kaaway, na hindi maabot ng kanyang mga kaalyado",
+      "Na-restore ang HP at na-recharge ang mga skill pagkatapos ng elimination sa domain",
+      "Kumportable laban sa Minsitthar, Diggie at Floryn ayon sa mga sukat"
+    ],
+    "weaknesses": [
+      "Malinaw na nahihirapan laban sa Wanwan ayon sa mga sukat",
+      "Isang ultimate na walang epekto kung ang target ay hindi naaakit",
+      "Maliit na nilalaro sa Mythic Glory"
+    ],
+    "builds": [
+      {
+        "name": "jungle",
+        "context": "Sa ngayon, ang pinakamaraming nilalaro na build sa jungle, sa bawat rank: Hunter Strike nagbibigay ng attack, penetration at recharge reduction, na may speed boost pagkatapos ng limang hit sa parehong target, Sea Halberd attack at attack speed, at binabawasan ang healing at shield ng mga target, War Axe HP, life steal at raw damage sa matagal na combat damage. Ito ay nauugnay sa Assassin Emblem, Talent Impure Rage, at Spell Retribution."
+      },
+      {
+        "name": "EXP lane",
+        "context": "Ang pinakamaraming nilalaro na build sa EXP lane mula sa Legend hanggang Mythic Glory: Blade of the Heptaseas nagpapalakas sa unang basic attack pagkatapos ng ilang segundo sa labas ng labanan, Malefic Roar nagdaragdag ng pisikal na penetration at Sea Halberd binabawasan ang target na pagpapagaling. Ito ay nauugnay sa Assassin Emblem, Talent Concussive Blast, at Spell Petrify."
+      }
+    ]
+  },
+  "terizla": {
+    "summary": "Mabigat at matibay na fighter ng EXP lane, na mas gumanda habang natatalo ang HP at pinapangkat ang mga kaaway gamit ang kanyang scaffold: napakalakas sa simula ng laro, mas mababa sa average pagkatapos ng ikalabing-anim na minuto.",
+    "analysis": "Mas mahusay na tumayo si Terizla kapag tinamaan: ang kanyang passive ay nagbibigay sa kanya ng damage reduction habang siya ay nawalan ng HP, na nilimitahan ng kanyang level, at nagko-convert ng anumang karagdagang attack speed sa pisikal na pag-atake, dahil wala siyang makukuha. Walang halaga ang kanyang mga skill mula noong patch 2.1.67, na nag-alis ng kanyang mana. Ang kanyang skill 1 ay nagpapadala ng crack na pumipinsala sa unang hit ng kaaway, lumubog sa kanya at nagpapabagal sa kanya, pagkatapos ay sumabog, na nagdulot ng karagdagang damage depende sa HP na nawala sa kanya; Nakakakuha si Terizla kapag tumataas ang movement speed. Ang kanyang skill 2 ay nagwawalis ng isang cone sa kanyang harapan, hanggang tatlong beses, ang pangatlong hit ay mas malakas na tumama, at nagpapabagal sa mga kaaway, isang mabagal na nakasalansan. Pinapatalon siya ng ultimate sa target na lugar, sinasaktan ang mga kaaway at itinapon sila sa hangin, pagkatapos ay lalabas ang isang plantsa na nagpapabagal sa kanila at naghahagis ng mga kawit sa mga hero ng kaaway sa loob ng saklaw, upang maakit sila ng ilang beses habang sinisira sila.\n\nAng kanyang mga sinusukat na numero ay medyo above average, lalo na mula sa Legend hanggang Mythic Honor, para sa napakakaunting mga pick at halos walang mga pagbabawal. Ang lahat ay napagpasyahan nang maaga: ang kanyang win rate ay napakataas sa mga laro na wala pang labindalawang minuto, higit sa average hanggang ika-labing-anim, pagkatapos ay mas mababa sa average. Ang Patch 1.9.20 ay lubos na nagpapahina sa kanyang maagang laro pabor sa kanyang huling laro, at ang 1.9.47 ay nagpabawas sa acceleration ng kanyang skill 1 sa unang antas. Ang kanyang tatlong pinakamaraming nilalaro na build ay nagsisimula sa War Axe at Queen's Wings, na may Oracle, Blade Armor o Dominance Ice, at lahat ay may napakahusay na nasusukat na mga win rate. Ang mga sukat ay malinaw na naglalagay sa kanya sa kahirapan laban sa X.Borg, pagkatapos ay laban sa Valir, Angela, Xavier at Alpha, at kalmado laban kay Argus, Phoveus, Lolita, Tigreal at Ruby; ang kanyang pinakamahusay na sinusukat na mga kasosyo ay sina Sun at Angela.",
+    "skills": [
+      "Nakakabawas ng damage habang nawalan siya ng HP, na nalimitahan ng kanyang antas. Hindi siya makakakuha ng karagdagang attack speed: ito ay na-convert sa isang pisikal na pag-atake.",
+      "Isang bitak na pumipinsala sa unang tama ng kaaway, lumubog sa kanila at nagpapabagal sa kanila, pagkatapos ay sumasabog para sa karagdagang damage batay sa nawala na HP ng target. Nakuha ni Terizla ang movement speed.",
+      "Nagwawalis ng isang kono sa harap niya, hanggang sa tatlong beses, ang ikatlong suntok ay tumama nang mas malakas; Ang mga natamaan ng mga kaaway ay pinabagal, at ang pagbagal ay natatakpan.",
+      "Tumalon sa target na lugar, nasaktan ang mga kaaway at itinapon sila sa hangin, pagkatapos ay lalabas ang isang scaffold na nagpapabagal sa kanila at umaakit sa mga hero ng kalaban sa loob ng ilang beses gamit ang mga hook shot."
+    ],
+    "strengths": [
+      "Ang pagbawas ng damage na tumataas habang nawalan siya ng HP",
+      "Mga kasanayang walang gastos mula noong patch 2.1.67",
+      "Isang ultimate na bumubulusok sa hangin pagkatapos ay umaakit sa mga hero ng kaaway nang maraming beses",
+      "Napakataas na sinusukat na win rate sa mga laro na tumatagal ng wala pang labindalawang minuto"
+    ],
+    "weaknesses": [
+      "Mas mababa sa average pagkatapos ng ikalabing-anim na minuto",
+      "Hindi makakuha ng attack speed",
+      "Malinaw na nahihirapan laban sa X.Borg ayon sa mga sukat"
+    ],
+    "builds": [
+      {
+        "name": "EXP lane",
+        "context": "Ang pinakamaraming nilalaro na build sa EXP lane sa lahat ng rank, mula Mythic hanggang Mythic Glory: War Axe nagdudulot ng atake, HP, lifesteal at raw damage sa matagal na labanan, Queen's Wings HP, attack, spell steal at damage reduction kapag bumaba ang HP nito, at Oracle HP, resistances at reinforced healing. Ito ay nauugnay sa fighter emblem, talento Brave Smite at spell Flicker."
+      },
+      {
+        "name": "EXP lane, Dominance Ice",
+        "context": "Dominance Ice sa halip na Oracle, para sa mga panlaban at pagbabawas ng pagpapagaling at mga kalasag ng mga kalapit na kaaway: medyo hindi gaanong nilalaro, ngunit ang pinakamahusay na nasusukat na win rate ng mga build nito. Sa Epic at Legend, ang pinaka-pinatugtog na bersyon ay tumatagal ng Blade Armor."
+      }
+    ]
+  },
+  "martis": {
+    "summary": "Jungle fighter na may chain of eliminations: ang kanyang ultimate attacks a enemy hero, deals real damage to targets below half their HP and can revived after each elimination.",
+    "analysis": "Bumibilis si Martis gamit ang kanyang mga skill: salamat sa kanyang passive, pinapataas ng bawat skill na inilunsad ang kanyang attack speed sa loob ng apat na segundo, hanggang apat na beses, at binibigyan siya ng karagdagang pag-atake sa pinakamataas na stack. Ang kanyang skill 1 ay hinihila ang mga kaaway sa isang kono sa harap niya, na napinsala at nagpapabagal sa kanila. Ang skill 2 nito ay tumama nang tatlong beses sa nakatutok na direksyon, kung saan ang una at ikatlong hit ay nagpatumba sa mga kaaway, at ang direksyon nito ay maaaring baguhin nang isang beses; relaunched, ito ay gumagawa sa kanya tumalon, damaging kaaway sa kanyang landas at ibinabato ang mga ito sa hangin. Sa panahon ng kasanayang ito, siya ay immune sa mga pagsusuri at tumatagal ng mas kaunting damage. Ang ultimate ay ipinoproyekto ito sa isang hero ng kaaway na labis nitong nasugatan, sa hilaw na damage kung ang target ay mas mababa sa kalahati ng HP nito; kung papatayin niya ito, maaari niyang i-recast ito sa loob ng sampung segundo, na may isang malakas na pagtaas ng bilis, at ang bawat recast ay nagdudulot ng mas maraming damage.\n\nAng mga sinusukat na numero nito ay kabilang sa pinakamababa sa laro: ang mga win rate sa pinakamababa sa bawat ranggo, lalo na sa Legend, habang medyo nilalaro ito sa Epic. Ito ay nananatiling mababa sa average anuman ang haba ng laro, lalo na bago ang ikalabindalawang minuto. Ang kanyang jungle build, sa ngayon ang pinakamaraming nilalaro, ay pinagsasama ang Sky Piercer, Sea Halberd at War Axe, para sa win rate na nasusukat lamang sa average; na may Queen's Wings sa halip na Sea Halberd, ito ay nilalaro nang mas kaunti sa jungle ngunit malinaw na mas epektibo, at ito ang pinakamadalas na nilalaro na build sa EXP lane. Ang mga sukat ay malinaw na naglalagay sa kanya sa kahirapan laban sa X.Borg at Minsitthar, pagkatapos laban kay Marcel, Balmond at Alice, at bahagyang maluwag laban kay Saber, Moskov, Khufra, Harith at Sora; ang kanyang pinakamahusay na sinusukat na mga kasosyo ay sina Angela at Joy.",
+    "skills": [
+      "Ang bawat skill cast ay nagpapataas ng kanyang attack speed sa loob ng apat na segundo, hanggang sa apat na beses; sa pinakamataas na stack, nakakakuha siya ng karagdagang pag-atake depende sa kanyang level.",
+      "Hinihila ang mga kaaway sa isang kono sa harap niya, na napinsala at nagpapabagal sa kanila.",
+      "Tatlong hit sa nakatutok na direksyon, ang una at pangatlo ay nagpatumba sa mga kaaway. Muling inilunsad, lumukso siya, napinsala at itinapon ang mga kaaway sa kanyang landas sa hangin. Immune sa mga pagsusuri at higit na hindi madaling mapinsala sa panahon ng skill.",
+      "Nagmamadali sa isang hero ng kaaway at nasugatan siya nang husto, sa totoong damage sa ibaba ng kalahati ng kanyang HP. Kung papatayin niya ang target, maaari niyang i-recast ang ultimate sa loob ng sampung segundo, pinabilis, na may tumaas na damage sa bawat recast."
+    ],
+    "strengths": [
+      "Isang ultimate recast pagkatapos ng bawat pag-aalis, sa hilaw na damage sa ibaba ng kalahati ng HP",
+      "Hindi naaapektuhan ng mga pagsusuri sa panahon ng skill 2",
+      "Isang skill 1 na umaakit at nagpapabagal sa maraming mga kaaway",
+      "Bahagyang komportable laban sa Saber at Moskov sa pamamagitan ng pagsukat"
+    ],
+    "weaknesses": [
+      "Nasusukat ang win rate sa pinakamababa sa laro",
+      "Mas mababa sa average anuman ang haba ng laro",
+      "Malinaw na nahihirapan laban sa X.Borg at Minsitthar ayon sa mga sukat"
+    ],
+    "builds": [
+      {
+        "name": "jungle",
+        "context": "Sa ngayon, ang pinakamaraming nilalaro na build sa jungle, sa bawat ranggo: Sky Piercer nagdudulot ng pag-atake, bilis at pag-execute ng mga hero na nahulog nang napakababa, Sea Halberd attack speed at pag-atake, at binabawasan ang pagpapagaling at mga kalasag ng mga target, War Axe HP, life steal at hilaw na damage sa matagal na labanan. Ito ay nauugnay sa fighter emblem, talento Killing Spree at spell Retribution."
+      },
+      {
+        "name": "EXP lane",
+        "context": "Sky Piercer, War Axe at Queen's Wings, na may Flicker: ang pinakamaraming nilalaro na build sa EXP lane, para sa mas mataas na nasusukat na win rate. Ang parehong mga item ay bumubuo sa pangalawang pinaka-pinatugtog na build sa jungle."
+      }
+    ]
+  },
+  "jawhead": {
+    "summary": "EXP lane o roam fighter na nag-project ng kanyang mga target: ang kanyang skill 2 ay nagbibigay sa kanya ng isang shield pagkatapos ay naglulunsad ng pinakamalapit na unit, kaaway o kaalyado, at ang kanyang ultimate ay sumugod sa isang kaaway na hero, na nabigla sa kanya.",
+    "analysis": "Pinapahina ng Jawhead ang natamaan niya: sa tuwing napinsala niya ang isang hero o halimaw ng kaaway, ang kanyang passive ay naglalagay ng singil, hanggang anim, na nagpapataas sa lahat ng pinsalang nakuha ng target. Ang kanyang skill 1 ay naglulunsad ng hanggang labindalawang missiles sa random na piniling kalapit na mga kaaway sa loob ng limang segundo. Ang kanyang skill 2 ay nagpapabilis sa kanya at nagbibigay sa kanya ng isang kalasag; Kapag na-restart, kukunin nito ang pinakamalapit na unit, mas mabuti ang isang hero, at ihahagis ito sa target na lugar, saglit na nakakapinsala at nakamamanghang mga kaaway pagdating. Ang isang kaalyado ay maaaring ilunsad tulad nito, nang hindi kumukuha ng damage. Ang ultimate ay nagmadali sa kanya patungo sa isang hero ng kaaway, na saglit niyang napinsala at na-stun, habang itinutulak pabalik at sinisira din ang mga nakapaligid na kaaway; hindi ito tumutugon sa mga kontrol habang nagcha-charge.\n\nAng mga sinusukat na numero nito ay mababa: mas mababa sa average na win rate sa bawat ranggo, kabilang sa pinakamababa sa Epic, para sa ilang mga pagpipilian at pagbabawal. Ang win rate nito ay bahagyang nag-iiba sa tagal ng laro, malapit lang sa average sa pagitan ng ikalabing-apat at ika-labing-anim na minuto. Ang mga build nito ay napakalat: sa EXP lane, ang pinakamaraming nilalaro sa lahat ng rank, na may Blade of the Heptaseas, Hunter Strike at Malefic Roar, ay may mahusay na nasusukat na win rate; sa roam, kung saan ito ay nilalaro gamit ang support emblem at defensive item, ang mga resulta nito ay karaniwan. Ang mga sukat ay malinaw na naglalagay sa kanya sa kahirapan laban sa Sun, pagkatapos laban kay Esmeralda, Lolita, Gloo at Popol at Kupa, at bahagyang kumportable laban kay Arlott, Nolan, Saber, Granger at Helcurt; ang kanyang pinakamahusay na nasusukat na mga kasosyo ay sina Lolita at Sun.",
+    "skills": [
+      "Sa bawat oras na napinsala niya ang isang hero o halimaw ng kaaway, naglalagay siya ng singil, hanggang anim, na nagpapataas sa lahat ng pinsalang nakuha ng target.",
+      "Naglulunsad ng hanggang labindalawang missiles sa random na kalapit na mga kaaway sa loob ng limang segundo.",
+      "Ang Jawhead ay bumilis at nakakuha ng isang kalasag. Muling inilunsad, inilulunsad nito ang pinakamalapit na yunit, mas mabuti ang isang hero, sa target na lugar, at panandaliang napinsala at na-stun ang mga kaaway sa pagdating; Ang itinapon na kaalyado ay hindi nagdudulot ng damage.",
+      "Sumugod patungo sa isang hero ng kaaway, sinisira at panandalian silang nakamamanghang; ang mga nakapaligid na kaaway ay napaatras at nagkakaroon ng parehong damage. Hindi tumutugon sa mga kontrol habang nagcha-charge."
+    ],
+    "strengths": [
+      "Ilagay ang isang kaalyado bilang isang kaaway na may skill 2",
+      "Isang control-insensitive na ultimate na nakaka-stun sa target nito",
+      "Mga singil na nagpapataas sa damage ng buong team sa target nito",
+      "Medyo komportable laban sa Arlott, Nolan at Saber ayon sa mga sukat"
+    ],
+    "weaknesses": [
+      "Ang win rate ay sinusukat sa ibaba ng average sa bawat ranggo",
+      "Mga missile na nagta-target ng mga random na kaaway",
+      "Malinaw na nahihirapan laban sa Araw ayon sa mga sukat"
+    ],
+    "builds": [
+      {
+        "name": "EXP lane",
+        "context": "Ang pinakamaraming nilalaro na build sa EXP lane sa lahat ng rank, sa malawakang dispersed na mga pagpipilian: Blade of the Heptaseas nagpapalakas at nagpapabagal sa unang basic attack pagkatapos ng ilang segundo sa labas ng labanan, Hunter Strike nagbibigay ng attack, penetration at recharge reduction, at Malefic Roar physical penetration. Ito ay nauugnay sa Assassin Emblem, Talent Lethal Ignition, at Spell Flicker."
+      }
+    ]
+  },
   "kagura": {
     "summary": "Dual-State Mage: Ang kanyang mga skill ay ganap na nagbabago depende sa kung hawak niya ang kanyang payong o nasa ibaba ito.",
     "analysis": "Si Kagura ay may walong skill sa pagsasanay para sa tatlong hit. Ang bawat spell ay may isang bersyon na may payong at isang bersyon na walang, at ang pag-alam kung ano ang estado mo ay ang pangunahing bagay ng hero. Ang signature combo ay ang pagpapadala ng payong, ang pagbawi nito na nakakabigla sa paligid nito, pagkatapos ay ang pinakahuli upang itulak pabalik.\n\nIsa rin siya sa mga bihirang mage na may kakayahang makaalis sa isang masamang posisyon nang mag-isa, dahil ang kanyang skill 2 ay nagpapalaya sa kanya mula sa lahat ng negatibong epekto nito sa pamamagitan ng pagpapatalon sa kanya. Bilang kapalit, ang isang error sa status ay nag-iiwan sa kanya na walang kadaliang kumilos sa gitna ng kalabang koponan.",
@@ -1762,6 +2004,122 @@
       {
         "name": "kalagitnaan ng lane Purify",
         "context": "Ang parehong mga item na may Purify sa halip na Flicker: hindi gaanong nilalaro, para sa mas mataas na nasusukat na win rate."
+      }
+    ]
+  },
+  "zhask": {
+    "summary": "Mid lane mage na nakikipaglaban sa kanyang nilalang: ang Nightmaric Spawn ay nag-iisa sa mga kalapit na kaaway, at ang pinakahuli ay pinagsama ang Zhask sa isang reinforced na bersyon, na may mas malakas na skill.",
+    "analysis": "Hinayaan ni Zhask na lumaban ang kanyang nilalang. Ang kanyang skill 1 ay nagpapatawag ng Nightmaric Spawn na nagmamana ng bahagi ng kanyang HP, ang kanyang mga depensa at ang kanyang magic power, at awtomatikong na-shoot ang mga kalapit na kaaway gamit ang mga sinag na binibilang bilang mga basic attack at nagpapabagal sa kanila; nawawala ito kung lalayo si Zhask. Ang skill 2 nito ay naglulunsad ng psychic beam na dumadaan sa mga kaaway, pagkatapos ay inaatake ng Spawn ang mga natamaan at panandalian silang na-stun. Ang pinakahuli ay nagiging sanhi ng isang reinforced Spawn na lumitaw sa target na lugar, kung saan sinasanib ni Zhask: namana ng nilalang ang lahat ng mga katangian nito at nakakakuha ng iba, at ang mga skill nito ay pinalakas, ang Spawn ng skill 1 ay tumama nang mas malakas at nagagawang ilipat, ang radius ng skill 2 ay nagdudulot ng higit na damage; nabuhay muli, ang panghuli ay nagpapaalis sa kanya sa nilalang at nawala ang mga pampalakas na ito. Kapag siya ay namatay, ang kanyang passive ay umalis sa likod ng isang galit na galit na Spawn na unti-unting nawawala ang kanyang HP.\n\nAng kanyang mga nasusukat na numero ay napakahusay: ang kanyang win rate ay kabilang sa pinakamataas sa laro sa bawat ranggo, lalo na sa Mythic, medyo mas mababa sa Mythic Glory, habang siya ay bihirang maglaro at halos hindi kailanman pinagbawalan. Siya ay higit sa average anuman ang haba ng laro, at higit pa sa mga laro na tumatagal ng wala pang labindalawang minuto. Pinaikli ng Patch 2.1.61 ang recharge ng kanyang ultimate at binawasan ang mana cost ng Hive Clones, ang skill ng kanyang mga clone, na hindi lumalabas sa kanyang opisyal na sheet. Ang pinakamaraming nilalaro na build nito, medyo nakakalat, lahat ay umaasa sa Glowing Wand at Holy Crystal at may napakataas na nasusukat na mga win rate. Ang mga sukat ay naglalagay sa kanya sa kagaanan laban kay Diggie, Lolita, Arlott, Yin at Kaja, at sa kahirapan laban kay Natan, Alice, Belerick, Uranus at Estes; ang kanyang pinakamahusay na sinusukat na mga kasosyo ay Harley at Cyclops.",
+    "skills": [
+      "Sa kanyang kamatayan, iniwan ni Zhask ang isang galit na galit na Nightmaric Spawn na unti-unting nawawala ang kanyang HP.",
+      "Tumatawag ng isang nilalang na nagmamana ng bahagi ng kanyang HP, mga depensa, at kapangyarihan ng mahika, at mga single-shot na kalapit na mga kaaway na may mga beam na binibilang bilang mga basic attack at nagpapabagal sa kanila. Nawawala ito kung lalayo si Zhask.",
+      "Isang psychic ray na dumadaan sa mga kaaway; Pagkatapos ay inaatake ng Spawn ang mga natamaan ng mga kaaway at panandaliang natigilan sila. Mas maraming damage sa panahon ng pagsasanib.",
+      "Gumagawa ng isang reinforced Spawn na lumitaw sa target na lugar at sumanib dito: namana ng nilalang ang lahat ng katangian nito at ang mga skill nito ay pinalakas. Recast, iniwan ni Zhask ang nilalang at nawala ang mga pampalakas na ito."
+    ],
+    "strengths": [
+      "Nasusukat ang win rate sa pinakamataas sa laro",
+      "Isang nilalang na nag-iisang bumaril at nagpapabagal sa mga kalapit na kaaway",
+      "Isang pagsasanib na nagpapalakas sa lahat ng kakayahan nito",
+      "Higit sa average anuman ang haba ng laro"
+    ],
+    "weaknesses": [
+      "Isang nilalang na nawawala kung lalayo si Zhask",
+      "Bihirang maglaro, sa bawat ranggo",
+      "Sa kahirapan laban kay Natan, Alice at Belerick ayon sa mga hakbang"
+    ],
+    "builds": [
+      {
+        "name": "kalagitnaan ng lane",
+        "context": "Ang pinakamaraming nilalaro na build sa Mid lane para sa lahat ng rank at mula sa Epic hanggang Mythic Honor: Glowing Wand sinusunog ang mga target ayon sa kanilang max na HP at binabawasan ang kanilang healing at shields, Holy Crystal i-maximize ang magic power at Divine Glaive magic penetration. Ito ay nauugnay sa emblem ng mage, ang talento Impure Rage at ang spell Flameshot."
+      },
+      {
+        "name": "kalagitnaan ng lane, Genius Wand",
+        "context": "Genius Wand kapalit ng Divine Glaive, na may Flicker: halos naglaro din, ang pinakamaraming nilalaro sa Mythic Glory, para sa pinakamahusay na nasusukat na win rate ng mga build nito."
+      }
+    ]
+  },
+  "kadita": {
+    "summary": "Mid lane mage na sumakay sa kanyang mga alon: hindi naapektuhan ng mga kontrol sa wave ng kanyang skill 1, itinapon niya sa ere ang mga kaaway gamit ang kanyang skill 2 at sumisid sa ilalim ng lupa, na hindi ma-target, sa panahon ng kanyang ultimate.",
+    "analysis": "Pinarurusahan ni Kadita ang mga umaatake sa kanya: bawat tatlumpung segundo, ang kanyang passive ay nag-a-activate kapag napinsala siya ng isang hero ng kaaway at, pagkaraan ng apat na segundo, ibinabalik ang malaking bahagi ng HP na nawala pansamantala; pinapabilis din niya ito sa ilog. Ang kanyang skill 1 ay nagdadala sa kanya sa isang alon na papunta sa target na direksyon pagkatapos ay bumalik, sa pamamagitan ng mga hadlang, nakakapinsala at nagpapabagal sa pagtama ng mga kaaway; sa wave, siya ay immune sa mga pagsusuri at tumatagal ng kalahati ng mas maraming damage, at maaari siyang lumabas nang hindi humihinto sa wave. Ang kanyang skill 2 ay nagiging sanhi ng isang alon na lumabas pagkatapos ng isang maikling pagkaantala na pumipinsala sa mga kaaway at itinapon sila sa hangin nang isang segundo; cast sa panahon ng skill 1, sumisikat ang alon sa ilalim ng Kadita na may mas maikling pagkaantala. Pinapadali ng ultimate ang kanyang pagsisid sa ilalim ng lupa, hindi ma-target at mas mabilis, na nagpapadala ng mga alon sa lahat ng direksyon na pumipinsala at nagpapabagal sa mga kaaway, lalo na ang mga tinamaan ng maraming alon, bago bumalik sa kanya; isang pagtanggal lamang ang maaaring makagambala dito.\n\nAng sinusukat na win rate nito ay medyo lampas sa average: mas mababa sa average sa Epic at Legend, bumubuti ito habang ang ranggo ay tumataas sa Mythic Glory, para sa isang katamtamang ban rate. Siya ay higit sa karaniwan sa mga maikling laro, lalo na bago ang ikalabindalawang minuto, pagkatapos ay bumalik sa average pagkatapos ng ikalabing walong minuto. Binawasan ng Patch 2.2.16 ang base na movement speed nito, ngunit pinabilis ito sa ilog upang gawing mas madali ang pag-ikot sa mga lane sa unang bahagi ng laro. Pinagsasama ng kanyang pinakanaglarong build ang Genius Wand, Lightning Truncheon, at Holy Crystal, na may pinakamahusay na nasusukat na win rate ng kanyang kasalukuyang mga build. Ang mga sukat ay malinaw na nagpapagaan sa kanya laban kay Lolita, pagkatapos laban kay Ixia, Johnson, Silvanna at Odette, at bahagyang nahihirapan laban kay Marcel, Alice, Wanwan, Zhuxin at Phoveus; ang kanyang pinakamahusay na nasusukat na mga kasosyo ay sina Floryn, Mathilda at Angela.",
+    "skills": [
+      "Bawat tatlumpung segundo, kapag nasugatan ng isang hero ng kaaway, pinapagana ito sa loob ng apat na segundo; sa dulo, nabawi niya ang malaking bahagi ng HP na nawala sa ngayon. Bumibilis din ito sa ilog.",
+      "Dinadala siya ng alon sa nilalayong direksyon pagkatapos ay ibinalik siya, sa pamamagitan ng mga hadlang, na pumipinsala at nagpapabagal sa mga kaaway. Sa alon, ito ay immune sa mga kontrol at tumatagal ng kalahati ng mas maraming damage; na-restart, lumalabas ito nang walang tigil.",
+      "Pagkatapos ng maikling pagkaantala, isang alon ang sumabog sa target na lugar, na puminsala sa mga kaaway at itinutulak sila sa hangin sa loob ng isang segundo. Sa panahon ng skill 1, sumisibol ito sa ilalim ng Kadita na may mas maikling pagkaantala.",
+      "Sumisid sa ilalim ng lupa, hindi ma-target at mas mabilis, nagpapadala ng mga alon sa lahat ng direksyon na pumipinsala at nagpapabagal sa mga kaaway, pagkatapos ay bumalik sa kanya. Isang pagtanggal lang ang makakaabala dito."
+    ],
+    "strengths": [
+      "Hindi tinatablan ng mga pagsusuri at hindi gaanong na-expose sa damage sa wave 1 ng kanyang skill",
+      "Untargetable sa panahon ng kanyang ultimate, na isang pagsupil lamang ang nakakaabala",
+      "Malaking bahagi ng VP na natalo ang ibinalik ng passive nito",
+      "Sinusukat ang win rate na bumubuti habang tumataas ang ranggo"
+    ],
+    "weaknesses": [
+      "Mas mababa sa average sa Epic at Legend",
+      "Isang skill 2 na lalabas lang pagkatapos ng pagkaantala",
+      "Bahagyang nakikipaglaban kay Marcel at Alice ayon sa mga sukat"
+    ],
+    "builds": [
+      {
+        "name": "kalagitnaan ng lane",
+        "context": "Ang pinakamaraming nilalaro na build sa Mid lane, sa bawat rank: Genius Wand binabawasan ang magic defense ng mga hero na natamaan at nagdaragdag ng penetration, Lightning Truncheon nagiging sanhi ng isang skill na tumutunog bawat anim na segundo sa magic damage sa paligid ng target, at Holy Crystal imaximize ang magic power. Ito ay nauugnay sa emblem ng mage, ang talento Lethal Ignition at ang spell Petrify."
+      }
+    ]
+  },
+  "vale": {
+    "summary": "Mid lane mage na may area burst: itinapon ng kanyang mga buhawi ang mga kaaway sa hangin, at dinala sila ng kanyang bagyo sa kanyang gitna bago sumabog.",
+    "analysis": "Naglalaro si Vale sa zone. Ang kanyang skill 1 ay naglulunsad ng dalawang blades ng hangin, sa kaliwa at kanan ng target na lugar, na pumipinsala sa mga kaaway. Ang kanyang skill 2 ay nagpapadala ng isang ipoipo na pumipinsala sa mga kaaway at itinutulak sila sa hangin, isang beses lamang bawat isa, pagkatapos ay mananatili sa patutunguhan nang mahigit isang segundo, na humaharap sa patuloy na damage. Ang ultimate ay nagpapatawag ng bagyo sa target na lugar, na pumipinsala, nagpapabagal at naghahatid ng mga kaaway sa gitna nito, kasama ang natitirang mga ipoipo, bago sumabog pagkatapos ng isang segundo para sa napakataas na damage. Ang kanyang passive ay nagpapabilis sa kanya sa bawat pagpatay o pagtulong, hanggang sampung beses.\n\nAng sinusukat na win rate nito ay medyo lampas sa average, mas mataas mula sa Epic hanggang Mythic, pagkatapos ay bumaba ito nang may ranggo hanggang sa maging mas mababa sa average sa Mythic Glory, kung saan ito ay nilalaro nang mas kaunti; halos hindi siya pinagbawalan. Ito ay mahina sa mga larong wala pang labindalawang minuto at higit sa average pagkatapos ng ikalabing-apat. Pinahaba ng Patch 2.1.61 ang cooldown ng skill 2 sa simula ng laro at pinaikli ang ultimate, pinababa ng kaunti ang base damage nito. Ang kanyang pinaka-nalaro na mga pares ng build na Genius Wand, Glowing Wand, at Divine Glaive kasama ang Assassin Emblem. Ang mga sukat ay naglalagay sa kanya ng kagaanan laban kay Odette, Estes, Melissa, Saber at Silvanna, at bahagyang nakikipaglaban kay Gloo, Atlas, Hylos, Lapu-Lapu at Hilda; ang kanyang pinakamahusay na nasusukat na mga kasosyo ay sina Cyclops at Hilda.",
+    "skills": [
+      "Ang bawat pag-aalis o pagtulong ay nagpapataas ng kanyang movement speed, hanggang sampung beses.",
+      "Dalawang blades ng hangin, sa kaliwa at kanan ng target na lugar, na pumipinsala sa mga kaaway na tumama.",
+      "Isang ipoipo na pumipinsala sa mga kaaway at itinutulak sila sa himpapawid, isang beses bawat isa, pagkatapos ay mananatili sa patutunguhan nito nang mahigit isang segundo, na humaharap sa patuloy na damage.",
+      "Nagpapatawag ng bagyo na pumipinsala, nagpapabagal, at humihila ng mga kaaway sa gitna nito, kasama ang natitirang mga ipoipo, pagkatapos ay sasabog pagkatapos ng isang segundo para sa napakataas na damage."
+    ],
+    "strengths": [
+      "Mga ipoipo na nagtatapon ng ilang mga kaaway sa hangin",
+      "Isang bagyo na pinagsama-sama ang mga kaaway bago sumabog",
+      "Mas mataas sa average pagkatapos ng ikalabing-apat na minuto",
+      "Kumportable laban sa Odette at Estes ayon sa mga sukat"
+    ],
+    "weaknesses": [
+      "Mahina sa mga laro sa ilalim ng labindalawang minuto",
+      "Mas mababa sa average sa Mythic Glory",
+      "Bahagyang nakikipaglaban laban sa Gloo, Atlas at Hylos ayon sa mga sukat"
+    ],
+    "builds": [
+      {
+        "name": "kalagitnaan ng lane",
+        "context": "Ang pinakamaraming nilalaro na build sa Mid lane, sa bawat rank: Genius Wand binabawasan ang magic defense ng mga apektadong hero at nagdaragdag ng penetration, Glowing Wand sinusunog ang mga target ayon sa kanilang max na HP at binabawasan ang kanilang healing at shields, at Divine Glaive i-maximize ang magic penetration. Ito ay nauugnay sa Assassin Emblem, Talent Lethal Ignition, at Spell Flicker."
+      }
+    ]
+  },
+  "odette": {
+    "summary": "Mid lane mage na walang mabilis na paggalaw: ang kanyang skill 2 ay nagpapa-immobilize ng ilang mga kaaway, at ang kanyang ultimate ay nagpoprotekta sa kanya gamit ang isang shield sa pamamagitan ng pagbibigay ng malaking damage sa lugar sa loob ng limang segundo.",
+    "analysis": "Pinapalawak ni Odette ang kanyang mga skill gamit ang kanyang mga basic attack: sa loob ng walong segundo pagkatapos ng bawat skill, ang kanyang passive ay nagbibigay sa kanyang susunod na basic attack ng higit na hanay at nagba-bounce ito sa pagitan ng mga kaaway, o sa pagitan ng isang kaaway at sa kanya, at ang kanyang mga kakayahan na tumama ay nag-trigger din ng epektong ito. Ang kanyang skill 1 ay naglulunsad ng isang mahiwagang sisne na pumipinsala at nagpapabagal sa pagtama ng mga kaaway. Ang kanyang skill 2 ay nagpapadala ng mga orbs na pumipinsala at nagpapawalang-kilos sa unang natamaan ng kaaway, sa bawat orb na tumama ay lumilikha ng isa pang tumatama at nagpapa-immobilize sa isang kalapit na kaaway, mas mabuti na isang hero. Pinasayaw siya ng ultimate sa loob ng limang segundo: nakakuha siya ng isang kalasag at nakipag-deal ng matinding magic damage sa mga kaaway sa isang malaking lugar sa paligid niya; dahil ang patch 2.2.16 ay malaya siyang makakagalaw sa panahong ito, bumagal nang kaunti, at tanging ang mga high-level na kontrol lang ang makakaabala sa kanya.\n\nAng sinusukat na win rate nito ay karaniwan, ngunit tumataas nang may ranggo: mas mababa sa average sa Epic at Legend, kung saan mas marami itong nilalaro, ito ay higit sa average sa Mythic Glory; ito ay napakabihirang pinagbawalan. Ito ay bahagyang nag-iiba sa tagal ng laro, bahagyang mas mataas sa average sa pagitan ng panlabing-apat at panlabing-anim na minuto. Ang Patch 2.1.61 ay nagbigay sa kanya ng higit na HP at movement speed at binawasan ang halaga ng mana ng kanyang mga skill, dahil wala siyang mahabang hanay o mabilis na paggalaw, sa pamamagitan ng pagbawas sa damage at kalasag ng ultimate; 2.2.16 ay nagbibigay-daan sa kanya upang ilipat sa panahon ng ultimate. Pinagsasama ng kanyang pinaka nilalaro na build ang Genius Wand, Divine Glaive at Winter Crown; ang may Sky Piercer at Holy Crystal, na nilalaro ng kalahati ng mas marami, ay may mas mataas na nasusukat na win rate. Ang mga sukat ay naglalagay sa kanya nang malinaw laban kay Kaja, pagkatapos laban kay Mathilda, Rafaela, Faramis at Bruno, at sa kahirapan laban kay Gatotkaca, Vale, Nana, Alpha at Atlas; ang kanyang pinakamahusay na nasusukat na mga kasosyo ay sina Zhuxin at Chip, na may napakalaking gaps.",
+    "skills": [
+      "Sa loob ng walong segundo pagkatapos ng bawat skill, ang kanyang susunod na basic attack ay nakakakuha ng saklaw at nagba-bounce sa pagitan ng mga kaaway, o sa pagitan ng isang kaaway at sa kanyang sarili. Ang kanyang mga skill na tumama ay nag-trigger din ng epekto na ito.",
+      "Isang mahiwagang sisne na pumipinsala at nagpapabagal sa pagtama ng mga kaaway.",
+      "Orbs na pumipinsala at hindi kumikilos sa unang natamaan ng kaaway; bawat bola na tumama ay lumilikha ng isa pa, na tumama at hindi kumikilos sa isang kalapit na kaaway, mas mabuti ang isang hero.",
+      "Si Odette ay sumasayaw sa loob ng limang segundo: nakakuha siya ng isang kalasag at nagdulot ng matinding damage sa mahika sa isang malawak na lugar. Maaari siyang gumalaw, bumagal nang kaunti, at tanging mga mataas na antas na kontrol ang nakakagambala sa kanya."
+    ],
+    "strengths": [
+      "Isang ultimate na nagpoprotekta sa kanya gamit ang isang kalasag at tumama sa isang malaking lugar sa loob ng limang segundo",
+      "Isang skill 2 na nagpapa-immobilize ng maraming kaaway sa pamamagitan ng pagtalbog",
+      "Above Average sa Mythic Glory",
+      "Malinaw na komportable laban sa Kaja ayon sa mga sukat"
+    ],
+    "weaknesses": [
+      "Walang mabilis na skill sa paglalakbay",
+      "Mas mababa sa average sa Epic at Legend",
+      "Sa kahirapan laban kay Gatotkaca, Vale at Nana ayon sa mga sukat"
+    ],
+    "builds": [
+      {
+        "name": "kalagitnaan ng lane",
+        "context": "Ang pinakamaraming nilalaro na build sa Mid lane, sa bawat rank: Genius Wand binabawasan ang magic defense ng mga apektadong hero at nagdaragdag ng penetration, Divine Glaive i-maximize ang magic penetration, at Winter Crown maaaring i-freeze ito sa loob ng dalawang segundo, hindi mata-target at hindi masisira. Ito ay nauugnay sa Assassin Emblem, Talent Impure Rage, at Spell Flicker."
+      },
+      {
+        "name": "kalagitnaan ng lane, Sky Piercer",
+        "context": "Sky Piercer at Holy Crystal kapalit ng Divine Glaive at Winter Crown, na may talentong Lethal Ignition: kalahati ng dami ng nilalaro, ngunit may mas mataas na nasusukat na win rate."
       }
     ]
   },
@@ -2198,6 +2556,95 @@
       }
     ]
   },
+  "brody": {
+    "summary": "Gold lane shooter na nag-shoot habang naglalakad: ang bawat shot ay naglalagay ng Abyss Marks na nauubos ng kanyang ultimate sa lahat ng kalapit na kaaway, na may napakataas na win rate sa maiikling laro.",
+    "analysis": "Mabigat at mabagal ang pagtama ni Brody: ang kanyang passive ay nagbibigay-daan sa kanya na gumalaw habang sinasaktan niya ang kanyang basic attack, mas mabagal at mas mahaba ang pag-animate, ngunit ang bawat pag-atake ay nagdudulot ng mataas na pisikal na damage, saglit na pinabilis ito at naglalagay ng marka ng kalaliman, hanggang apat; ang bawat marka ay nagdaragdag ng damage nito laban sa target at ang movement speed nito. Ang skill 1 nito ay nagpapadala ng shock wave na masakit, bumagal at nagmamarka sa mga kaaway, lalo na kapag natamaan nito ang ilan sa kanila; mula noong patch 2.1.67, ang damage nito ay nakikinabang din sa mga passive mark. Ang kanyang skill 2 ay nagpapangyari sa kanya na sumunggab sa isang kaaway, na kanyang napinsala, na-stun at namarkahan, pagkatapos ay nagbibigay-daan sa kanya ng pangalawang pinabilis na paggalaw. Pini-target ng ultimate ang lahat ng mga kaaway na nasa hanay, sinisira sila at inuubos ang lahat ng kanilang marka, bawat isa ay nagdaragdag ng damage batay sa nawala na HP ng target.\n\nAng sinusukat na win rate nito ay halos average sa bawat ranggo, at mas marami itong nilalaro habang tumataas ang ranggo. Sa kabilang banda, lubos itong nakadepende sa tagal ng laro: napakataas sa mga laro na wala pang labindalawang minuto, mas mataas pa rin sa average bago ang ikalabing-apat, mas mababa ito sa average pagkatapos ng ikalabing-anim. Ang Patch 2.1.67 ay naglalayong palakasin ang simula at pagtatapos nito ng laro sa pamamagitan ng pagbawas ng kaunti sa kapangyarihan nito sa gitna ng laro: binago ang skill 1 nito, naayos ang halaga ng skill 2 nito, at higit na nakadepende ang damage ng ultimate per mark sa nawawalang HP ng target. Ang tatlong pinaka nilalaro na build nito ay may parehong mga item, Blade of the Heptaseas, Sky Piercer at Malefic Gun; na may fighter emblem kaysa sa assassin, mas mataas ang sinusukat na win rate. Ang mga sukat ay naglalagay sa kanya nang malinaw laban kay Karina, pagkatapos laban kay Belerick, Irithel, Natalia at Helcurt, at bahagyang nahihirapan laban kay Saber, Masha, Barats, Khufra at Diggie; ang kanyang pinakamahusay na sinusukat na kasosyo ay si Harith, malayo sa unahan ng Popol at Kupa.",
+    "skills": [
+      "Gumagalaw habang ina-armas ang mas mabagal na basic attack nito. Ang bawat pag-atake ay panandaliang pinapabilis ito at naglalagay ng Abyss Mark, hanggang apat; ang bawat marka ay nagdaragdag ng damage nito laban sa target at ang movement speed nito.",
+      "Isang shockwave na pumipinsala, nagpapabagal at nagmamarka ng mga kaaway; ang bawat pagtama ng kaaway ay nagpapalakas sa paghina at nagdaragdag ng marka, hanggang apat.",
+      "Tumalon sa isang kaaway, nakakapinsala, nakamamanghang at nagmamarka sa kanila, pagkatapos ay maaaring gumalaw sa pangalawang pagkakataon na may tumaas na bilis.",
+      "Tinatarget ang lahat ng mga kaaway na nasa hanay, sinisira sila at inuubos ang lahat ng kanilang mga marka, bawat isa ay nagdaragdag ng damage batay sa nawala na HP ng target."
+    ],
+    "strengths": [
+      "Gumagalaw habang nag-aarmas ng mga basic attack",
+      "Isang ultimate na tumama sa lahat ng mga kaaway sa loob ng saklaw at kumonsumo ng kanilang mga marka",
+      "Napakataas na sinusukat na win rate sa mga laro na tumatagal ng wala pang labindalawang minuto",
+      "Malinaw na komportable laban kay Karina ayon sa mga sukat"
+    ],
+    "weaknesses": [
+      "Malinaw na mababa sa average pagkatapos ng ikalabing-anim na minuto",
+      "Isang mabagal na basic attack na may mahabang animation",
+      "Bahagyang nakikipaglaban laban sa Saber, Masha at Barats ayon sa mga sukat"
+    ],
+    "builds": [
+      {
+        "name": "Gold Lane",
+        "context": "Ang parehong mga item sa tatlong pinakamaraming nilalaro na build nito, sa bawat rank: Blade of the Heptaseas nagpapalakas at nagpapabagal sa unang basic attack pagkatapos ng ilang segundo sa labas ng labanan, Sky Piercer nagdaragdag ng bilis at execution ng mga bayaning nahulog nang napakababa, at Malefic Gun penetration at attack range. Iniuugnay ito ng pinakamaraming nilalaro sa emblem ng assassin, ang talento Quantum Charge at ang spell na Flicker."
+      },
+      {
+        "name": "Gold lane, fighter emblem",
+        "context": "Ang parehong mga item, talento at spell na may fighter emblem: halos tulad ng nilalaro, para sa isang mas mataas na nasusukat na win rate."
+      }
+    ]
+  },
+  "natan": {
+    "summary": "Gold lane shooter na may magic damage, na nagdodoble ng kanyang mga shot gamit ang reverse clone: ​​isang napakataas na nasusukat na win rate sa maikling laro, mas mababa sa average pagkatapos.",
+    "analysis": "Hinarap ni Natan ang magic damage sa kanyang buong kit. Sa bawat oras na matamaan niya o ng kanyang clone ang isang kaaway na may skill, ang kanyang passive ay nagbibigay sa kanya ng singil ng Entanglement, hanggang anim, na nagpapataas ng kanyang pag-atake at movement speed; ang kanyang mga basic attack na projectiles ay bumalik sa kanya sa dulo ng hanay, muling pumipinsala sa mga kaaway sa kanilang landas. Ang skill 1 nito ay nagpapaputok ng isang masa ng enerhiya na pumipinsala sa mga kaaway sa landas nito. Ang skill 2 nito ay naglulunsad ng gravitational attractor na pumipinsala at nagtutulak pabalik sa mga kaaway sa landas nito, pagkatapos ay sumasabog sa dulo, na nagpapaatras sa mga nasa paligid nito. Ang ultimate summons sa loob ng sampung segundo, anim na unit ang layo sa kanya, isang baligtad na clone na nagre-reproduce ng kanyang mga galaw at pag-atake nang pabaliktad na may bahagi ng kanyang damage; nabuhay muli, pinapalitan nito ang mga lugar sa clone, at ang bawat paghagis ay hinahati ang natitirang recharge ng iba pang mga skill nito. Nawawala ang clone kung masyadong malayo ang galaw ni Natan.\n\nAng kanyang mga sinusukat na numero ay higit sa average, at nagiging mas mahusay habang tumataas ang ranggo, mas mababa sa average sa Epic lamang; ito ay napakabihirang pinagbawalan at kakaunti ang nilalaro. Siya ay isang hero ng mga maiikling laro: ang kanyang win rate ay napakataas bago ang ikalabindalawang minuto, higit pa sa average hanggang ika-labing-apat, pagkatapos ay mas mababa sa average. Pinaikli ng Patch 1.9.47 ang recharge ng kanyang ultimate, kung saan siya ay umaasa nang malaki para sa kanyang damage ayon sa mga developer, at inayos ng 2.1.67 ang kanyang gastos sa mana. Ang kanyang pinaka-pinatugtog na build, sa ngayon, ay pinagsasama ang Feather of Heaven, Concentrated Energy at Windtalker sa fighter emblem at Aegis spell. Ang mga sukat ay naglalagay sa kanya nang malinaw laban sa Sun at Gloo, pagkatapos laban kay Zhask, Esmeralda at Popol at Kupa, at bahagyang nahihirapan laban kay Arlott, Lolita, Benedetta, Granger at Nolan; ang kanyang pinakamahusay na sinusukat na kasosyo ay si Diggie.",
+    "skills": [
+      "Ang kanyang mga kakayahan at ang kanyang clone na tumama sa mga grant stack ng Entanglement, hanggang anim, na nagpapataas ng kanyang pag-atake at movement speed. Ang kanyang mga basic attack na projectiles ay bumalik sa kanya sa dulo ng saklaw, na pumipinsala sa kanya muli.",
+      "Isang masa ng enerhiya na pumipinsala sa mga kaaway sa landas nito.",
+      "Isang gravitational attractor na pumipinsala at nagtataboy sa mga kaaway sa dinaraanan nito, pagkatapos ay sumasabog sa dulo, na nagtutulak pabalik sa mga nasa paligid nito.",
+      "Tumatawag ng inverted clone sa loob ng sampung segundo na nagre-reproduce ng mga paggalaw at pag-atake nito nang pabaliktad, na may bahagi ng damage nito. Muling inilunsad, si Natan ay nagpapalitan ng mga lugar sa clone; hinahati ng bawat cast ang natitirang recharge ng iba pa niyang kakayahan."
+    ],
+    "strengths": [
+      "Napakataas na nasusukat na win rate sa mga laro sa ilalim ng labindalawang minuto",
+      "Isang clone na nagpaparami ng bahagi ng mga pag-atake at skill nito",
+      "Isang ultimate na hinahati ang recharge ng iba pa niyang kakayahan",
+      "Malinaw na komportable laban sa Sun at Gloo ayon sa mga sukat"
+    ],
+    "weaknesses": [
+      "Mas mababa sa average pagkatapos ng ikalabing-apat na minuto",
+      "Isang clone na nawawala kung masyadong malayo ang galaw nito",
+      "Bahagyang nakikipaglaban laban kina Arlott at Lolita ayon sa mga sukat"
+    ],
+    "builds": [
+      {
+        "name": "Gold Lane",
+        "context": "Sa ngayon ang pinakamaraming nilalaro na build sa Gold lane, sa bawat rank: Feather of Heaven nagdaragdag ng magic damage sa bawat basic attack, na may attack speed at lifesteal, Concentrated Energy nag-iipon ng magic power at nagbibigay ng lifesteal, at ang Windtalker ay pana-panahong tumatama ng hanggang tatlong kaaway na may basic attack. Ito ay nauugnay sa fighter emblem, talento Weakness Finder at spell Aegis."
+      },
+      {
+        "name": "Gold lane, Purify",
+        "context": "Ang parehong mga item na may Purify sa halip na Aegis: pangalawa sa pinakamaraming nilalaro na build, para sa isang katumbas na sinusukat na win rate."
+      }
+    ]
+  },
+  "claude": {
+    "summary": "Gold lane shooter na nakikipaglaban nang magkapares kay Dexter: ang bawat basic attack ay nadoble, ang isang pagmuni-muni ni Dexter ay nagpapahintulot sa iyo na magpalit ng mga lugar, at ang pinakahuling pag-spray ng mga kalapit na kaaway habang pinoprotektahan siya ng isang kalasag.",
+    "analysis": "Si Claude ay hindi kailanman lumalaban nang mag-isa: ang kanyang passive ay gumagawa ng pag-atake ni Dexter sa bawat isa sa kanyang mga basic attack, sa parehong target, na binabawi ang bahagi ng kanyang mga epekto sa pag-atake. Ang kanyang skill 1 ay nagpapadala ng fan wave na pumipinsala sa mga kaaway, nagpapabagal sa kanila at nagpapababa ng kanilang attack speed, at nagbibigay sa kanya ng paggalaw at attack speed para sa bawat hit ng kaaway, na doble sa mga hero, pinagsama-samang limang beses. Ang kanyang skill 2 ay naglalagay ng repleksyon ni Dexter na umaatake sa mga kalapit na kaaway nang mag-isa at nag-trigger ng kanyang mga epekto sa pag-atake; nabuhay muli, ito ay nagpapalit sa kanya ng mga lugar sa repleksyon. Pinapaputok ng ultimate sina Claude at Dexter sa kalapit na mga kalaban nang buong bilis sa loob ng tatlong segundo, sa dalawang kaaway nang sabay-sabay, na ang bawat shot ay binibilang bilang basic attack, at binibigyan siya ng maliit na kalasag sa bawat hit.\n\nAng mga sinusukat na numero nito ay mababa: mas mababa nang malaki sa average na win rate mula sa Legend hanggang Mythic Glory, average lang sa Epic, habang higit pa itong nilalaro habang tumataas ang ranggo. Ito ay mahina sa mga laro na tumatagal ng mas mababa sa labindalawang minuto, pagkatapos ay malapit sa average na hindi malinaw na lumalampas dito. Binawasan ng mga patch 2.1.67 at 2.1.88 ang damage ng ultimate sa early at mid-game, ang power peak nito ay itinuturing na masyadong maaga, habang ginagawa itong mas lumalaban sa early game; mula noong 2.1.67, mana muli ang kanyang kakayahan. Ang pinakamaraming nilalaro na build nito, napakalat, ay batay sa Corrosion Scythe, Demon Hunter Sword at Golden Staff. Ang mga sukat ay malinaw na naglalagay sa kanya sa kahirapan laban kay Lesley, pagkatapos laban kay Aamon, Edith, Natan at Baxia, at kalmado laban kay Lolita, Chang'e, Ixia, Balmond at Johnson; ang kanyang pinakamahusay na sinusukat na mga kasosyo ay sina Harith at Dyrroth.",
+    "skills": [
+      "Inaatake ni Dexter ang parehong target sa bawat isa sa kanyang mga basic attack, na nabawi ang bahagi ng kanyang mga epekto sa pag-atake.",
+      "Isang fan wave na pumipinsala sa mga kaaway, nagpapabagal sa kanila at nagpapababa ng kanilang attack speed. Ang bawat hit ng kaaway ay nagbibigay sa kanya ng paggalaw at attack speed, na doble sa mga hero, pinagsama-samang limang beses.",
+      "Naglalagay ng repleksyon ni Dexter na nag-iisang umaatake sa mga kalapit na kaaway at nagti-trigger ng mga epekto ng pag-atake nito. Muling inilunsad, si Claude ay nagpapalitan ng mga lugar sa repleksyon.",
+      "Sina Claude at Dexter ay nagpaputok sa kalapit na mga kalaban nang buong bilis sa loob ng tatlong segundo, sa dalawang kalaban nang sabay-sabay; bawat shot ay binibilang bilang isang basic attack at nagbibigay sa kanya ng isang maliit na kalasag."
+    ],
+    "strengths": [
+      "Ang mga basic attack ay dinoble ni Dexter",
+      "Isang skill 1 na nagpapabilis sa kanya sa bawat pagtama ng kaaway",
+      "Isang pagmuni-muni kung saan maaaring makipagpalitan ng mga lugar upang makatakas",
+      "Kumportableng nakaharap kay Lolita at Chang'e ayon sa mga sukat"
+    ],
+    "weaknesses": [
+      "Ang win rate ay nasusukat nang mas mababa sa average na lampas sa Epic",
+      "Mahina sa mga laro sa ilalim ng labindalawang minuto",
+      "Malinaw na nahihirapan laban kay Lesley ayon sa mga sukat"
+    ],
+    "builds": [
+      {
+        "name": "Gold Lane",
+        "context": "Ang pinakamaraming nilalaro na build sa Gold lane, sa bawat ranggo, sa napakahiwa-hiwalay na mga pagpipilian: Corrosion Scythe nagpapabagal sa target sa bawat basic attack, Demon Hunter Sword nagdaragdag ng damage ayon sa kasalukuyang HP nito at nagre-restore ng HP, at Golden Staff nagti-trigger ng mga epekto ng pag-atake nang ilang beses. Ito ay nauugnay sa fighter emblem, talento Quantum Charge at spell Purify."
+      }
+    ]
+  },
   "estes": {
     "summary": "Ang pinakamasamang pagpapagaling sa laro: ang ultimate nito ay muling bumubuo sa buong koponan sa loob ng ilang segundo.",
     "analysis": "Walang ginawa si Estes kundi magpagaling, ngunit ginagawa niya ito sa volume na hindi naaabot ng ibang suporta. Sa isang matagal na pakikipaglaban sa isang layunin, ang kanyang ultimate ay maaaring magpawalang-bisa sa halaga ng isang buong komposisyon ng matagal na damage.\n\nGinagawa rin nitong siya ang pinakanakadepende sa konteksto na hero sa buong laro. Laban sa isang team na bumibili ng healing reduction, o may initiation na kayang alisin muna siya, halos wala na siyang silbi. Nagbibigay lamang ito ng paghina ng lugar, kaunting damage at walang kadaliang kumilos: kung hindi ito gumaling, hindi ito umiiral.",
@@ -2416,6 +2863,68 @@
       {
         "name": "Maggala Oracle",
         "context": "Ang parehong mga item na nagsisimula sa Oracle: ang pangalawa sa pinakamaraming nilalaro na build, para sa mas mataas na nasusukat na win rate."
+      }
+    ]
+  },
+  "kaja": {
+    "summary": "Suporta sa Roam na nakakaakit sa mga hero ng kalaban: nahuhuli sila ng kanyang ultimate sa isang lugar na maaari niyang i-drag kasama niya, at ang kanyang skill 2 ay nagpapalipad sa kanya sa mga hadlang.",
+    "analysis": "Pinaparalisa ni Kaja ang lahat ng kanyang nahawakan: salamat sa kanyang passive, ang damage mula sa kanyang mga skill ay panandaliang nagpapabagal sa mga hero ng kaaway at nagpapatawag ng mga yunit at binabawasan ang kanilang damage sa loob ng limang segundo. Ang kanyang skill 1 ay naglulunsad ng isang ring ng kidlat na umaabot pagkatapos ay babalik sa kanya, na pumipinsala sa mga kaaway na tamaan at ibinabalik ang HP, mas mababa para sa mga kasunod na hit. Dahil sa kanyang skill 2, nagmamadali siya patungo sa target na lugar, na immune sa mga kontrol sa panahon ng paglalakbay: pagdating, tinataboy at na-stun niya ang mga kalapit na kaaway, pagkatapos ay lumipad. Habang lumilipad, hindi niya pinapansin ang mga hadlang at nakakakuha ng movement speed, ngunit hindi gaanong lumiliko, at ang kanyang mga basic attack, na inilunsad habang gumagalaw, ay nakakapinsala sa mga kaaway sa paligid niya; pinahaba ng kanyang mga hit ang paglipad, at ang skill 2 ay nagre-recharge sa loob ng apat na segundo. Ang ultimate ay naghahagis ng laso ng kidlat sa isang lugar: pagkatapos ng maikling pagkaantala, ang mga hero ng kaaway na naiwan sa loob ay nasugatan at nakulong sa loob ng dalawa't kalahating segundo, at maaaring i-drag ni Kaja ang lasso, na lumiliit at humihila ng mga kaaway sa gilid nito, nang hindi naaabala ang kanilang mga skill.\n\nAng kanyang mga sinusukat na numero ay nagpapakita ng isang hero na lalo na kinatatakutan sa matataas na antas: siya ay kabilang sa mga pinaka-banned sa laro sa Mythic Glory at madalas na pinagbawalan sa Mythic Honor, halos hindi kailanman sa Epic, para sa isang bahagyang mas mababa sa average na win rate sa bawat ranggo, mas mababa sa mga nangungunang ranggo. Siya ay higit sa average sa mga laro sa ilalim ng labing-apat na minuto at mas mababa sa average pagkatapos noon. Pinaikli ng Patch 2.2.16 ang cooldown ng kanyang skill 1 at idinagdag ang HP regeneration depende sa kanyang magic power; Ginawa ng 2.2.23 ang paglipad nito na mas madaling pamahalaan at mas madaling palawigin, at bahagyang pinahaba ang pagkaantala ng ultimate, kapalit kung saan ang mga target na hindi sensitibo sa mga kontrol ay hindi na makakaalis sa lugar. Pinagsasama ng kanyang pinaka nilalaro na build ang Thunder Belt, Fleeting Time at Dominance Ice. Ang mga sukat ay malinaw na naglalagay sa kanya sa kahirapan laban kay Odette, pagkatapos laban kay Lunox, Zhask, Saber at Marcel, at kalmado laban sa Valir, Akai, Grock, Baxia at Alpha; ang kanyang pinakamahusay na nasusukat na mga kasosyo ay sina Kalea, Floryn, at Saber.",
+    "skills": [
+      "Ang damage mula sa kanyang mga skill ay panandaliang nagpapabagal sa mga hero ng kalaban at nagpapatawag ng mga yunit at binabawasan ang kanilang damage sa loob ng limang segundo.",
+      "Isang singsing ng kidlat na umaabot at pagkatapos ay bumalik sa kanya, pumipinsala sa mga kaaway na tamaan at ibinabalik ang HP, mas mababa para sa mga kasunod na hit.",
+      "Nagmamadali patungo sa target na lugar, hindi napigilan ang mga kontrol, pagkatapos ay itinulak palayo at natigilan ang mga kalapit na kaaway sa pagdating at lumipad: hindi niya pinapansin ang mga hadlang, pag-atake habang gumagalaw, at ang kanyang mga suntok ay nagpapatagal sa paglipad. Pagkatapos ay magre-recharge ang skill sa loob ng apat na segundo.",
+      "Isang laso ng kidlat sa isang lugar: pagkatapos ng maikling pagkaantala, ang mga hero ng kaaway na natitira sa loob ay nasugatan at nakulong sa loob ng dalawa't kalahating segundo. Maaaring i-drag ni Kaja ang laso, na lumiliit at humihila ng mga kaaway sa gilid nito."
+    ],
+    "strengths": [
+      "Isang ultimate na kumukuha ng ilang hero at hinihila sila kasama nito",
+      "Mga kasanayang nagpapabagal at nagpapahina sa lahat ng kanilang hinahawakan",
+      "Hindi naapektuhan ng mga tseke sa panahon ng dash ng kanyang skill 2",
+      "Mas mataas sa average sa mga laro sa ilalim ng labing-apat na minuto"
+    ],
+    "weaknesses": [
+      "Mas mababa sa average pagkatapos ng ikalabing-apat na minuto",
+      "Isang paglipad na naglilimita sa kakayahang lumiko",
+      "Malinaw na nahihirapan laban kay Odette ayon sa mga sukat"
+    ],
+    "builds": [
+      {
+        "name": "gumala",
+        "context": "Ang pinakamaraming nilalaro na build in roam sa lahat ng rank, sa Epic, sa Mythic Honor at sa Mythic Glory: Ang Thunder Belt ay nagbibigay ng HP, mga panlaban at isang pinalakas na basic attack bawat apat na segundo, Fleeting Time HP, pagbabawas ng recharge at isang pinaikling ultimate recharge sa bawat pag-aalis o tulong, at Dominance Ice pagbabawas ng mga lumalaban at panangga sa malapit. Ito ay nauugnay sa emblem ng suporta, talento Quantum Charge at spell Flicker."
+      },
+      {
+        "name": "Maggala, Brute Force Breastplate",
+        "context": "Brute Force Breastplate sa halip na Dominance Ice: pangalawa sa pinakamaraming nilalaro na build sa lahat ng rank at ang pinakamaraming nilalaro sa Legend at Mythic, para sa win rate na nasusukat nang mas mababa."
+      }
+    ]
+  },
+  "diggie": {
+    "summary": "Suporta sa Roam na nagpoprotekta sa kanyang team mula sa mga kontrol: inaalis ng kanyang ultimate ang mga negatibong epekto ng mga kalapit na kaalyado at ginagawa silang immune sa mga kontrol, at ang kanyang pagkamatay ay hindi humadlang sa kanya na magpatuloy sa paglalaro.",
+    "analysis": "Nananatiling kapaki-pakinabang si Diggie kahit patay na: kapag namatay siya, ibinabalik siya ng kanyang passive sa anyo ng itlog, hindi ma-target, may kakayahang gumalaw at gumamit ng iba pang mga skill, bago muling lumitaw kung nasaan siya. Ang kanyang skill 1 ay naglulunsad ng isang alarma ng kuwago na nananatili sa lugar nang hanggang dalawampu't limang segundo, pagkatapos ay hinahabol ang unang kaaway sa loob ng saklaw at sumasabog, na pumipinsala at nagpapabagal sa kanila; bawat hero hit ay nagbibigay sa kanya ng mga singil na nagpapataas ng damage ng skill, kalahati nito ay natatalo kapag namamatay, at hanggang limang alarma ang maaaring umiral nang sabay. Ang kanyang skill 2 ay nagmamarka ng isang hero ng kaaway sa loob ng apat na segundo, pagkatapos ay ibabalik sila sa kanilang panimulang posisyon sa pamamagitan ng pagsira sa kanila at panandaliang pagpapabagal sa kanila, mas maaga kung lalabas sila sa bilog. Ang ultimate ay nag-aalis ng lahat ng negatibong epekto mula sa mga kalapit na kaalyadong hero, kabilang ang kanyang sarili, ay nagbibigay sa kanila ng isang kalasag at ginagawa silang immune sa mga kontrol sa loob ng dalawang segundo.\n\nAng kanyang mga sinusukat na numero ay kabilang sa pinakamahusay sa laro: isa sa limang pinakamataas na win rate sa lahat ng mga ranggo, pagpapabuti at pagpapabuti habang tumataas ang ranggo, habang siya ay isa sa mga pinakakaunting nilalaro na hero. Siya ay lalo na malakas sa maikling laro, na higit sa average bago ang ikalabindalawang minuto, pagkatapos ay mas kaunti at mas kaunti, habang nananatiling higit sa average. Binawasan ng Patch 1.8.92 ang tagal ng kanyang ultimate sa dalawang segundo, na itinuturing na masyadong epektibo laban sa mga kinokontrol na hero, at binago ng 2.1.88 ang kanyang mga katangian at ang halaga ng mana ng kanyang mga skill. Ang kanyang dalawang pinakanaglarong build ay nagbabahagi ng Flask of the Oasis at Fleeting Time at may napakataas na nasusukat na mga win rate, lalo na sa Guardian Helmet. Ang mga sukat ay naglalagay sa kanya ng kagaanan laban kay Zhuxin, Alice, Obsidia, Fredrinn at Guinevere, at sa kahirapan laban kay Franco, Hanzo, Sun, Yin at Zhask; ang pinakamahusay na nasusukat na mga kasosyo nito ay ang Baxia, Kalea at Saber, na may napakalaking gaps.",
+    "skills": [
+      "Kapag siya ay namatay, si Diggie ay bumalik bilang isang itlog, hindi ma-target, makagalaw at gumamit ng iba pang mga skill, pagkatapos ay muling lumitaw kung nasaan siya.",
+      "Isang alarma ng kuwago na naghihintay ng hanggang dalawampu't limang segundo, hinahabol ang unang kaaway sa loob ng saklaw at sumasabog, napinsala at bumabagal. Ang mga hit ng hero ay nagpapataas ng damage sa skill; hanggang limang alarma sa isang pagkakataon.",
+      "Minarkahan ang isang hero ng kaaway sa loob ng apat na segundo, pagkatapos ay ibabalik sila sa kanilang panimulang posisyon, na mapinsala sila at saglit na nagpapabagal sa kanila; mas maaga kung aalis siya sa bilog.",
+      "Tinatanggal ang lahat ng negatibong epekto mula sa mga kalapit na kaalyadong hero, kabilang ang kanyang sarili, binibigyan sila ng isang kalasag at ginagawa silang immune sa mga kontrol sa loob ng dalawang segundo."
+    ],
+    "strengths": [
+      "Isang ultimate na nag-aalis ng mga negatibong epekto at nagpoprotekta sa mga kalapit na kaalyado mula sa mga kontrol",
+      "Kapaki-pakinabang pa rin pagkatapos ng kamatayan, sa hindi ma-target na anyo ng itlog",
+      "Nasusukat ang win rate sa pinakamataas sa laro",
+      "Kumportable laban sa Zhuxin at Alice ayon sa mga sukat"
+    ],
+    "weaknesses": [
+      "Isa sa mga hindi gaanong nilalaro na hero",
+      "Isang mahabang recharge ultimate",
+      "Sa kahirapan laban kay Franco, Hanzo at Sun ayon sa mga hakbang"
+    ],
+    "builds": [
+      {
+        "name": "gumala",
+        "context": "Ang pinakamaraming nilalaro na build in roam, sa bawat ranggo, na may napakataas na nasusukat na win rate: Flask of the Oasis nagpapatibay ng paggaling at pinoprotektahan ang isang nahulog na kaalyado na may karagdagang shield, Fleeting Time pinaiikli ang recharge ng ultimate sa bawat pag-aalis o tulong, at Guardian Helmet nagdudulot ng maraming HP at pagbabagong-buhay. Ito ay nauugnay sa emblem ng suporta, talento Focusing Mark at spell Revitalize."
+      },
+      {
+        "name": "Maggala, Dominance Ice",
+        "context": "Dominance Ice sa halip na Guardian Helmet, para sa mga panlaban at pagbawas sa pagpapagaling at mga kalasag ng mga kalapit na kaaway: halos gayundin, para sa win rate na sinusukat nang mas mababa ng kaunti."
       }
     ]
   },
@@ -2773,6 +3282,64 @@
       {
         "name": "Maggala Flicker",
         "context": "Chastise Pauldron kapalit ng Fleeting Time, na may Flicker: hindi gaanong nilalaro, para sa bahagyang mas mataas na sinusukat na win rate. Binabawasan ng Chastise Pauldron ang attack speed ng mga tumama dito."
+      }
+    ]
+  },
+  "hylos": {
+    "summary": "Roam tank na nabubuhay sa kanyang HP: ang kanyang passive ay nagbibigay sa kanya ng mana ayon sa kanyang karagdagang HP at hinahayaan siyang ilunsad ang kanyang mga skill gamit ang kanyang HP, at ang kanyang pinakahuling bakas ay isang landas na nagpapabilis sa kanyang mga kaalyado at nagpapabagal sa mga kaaway.",
+    "analysis": "Ginagawa ni Hylos na resource ang kanyang katatagan: ang kanyang passive ay nagbibigay sa kanya ng karagdagang max mana para sa bawat karagdagang PV, at nagbibigay-daan sa kanya na gumuhit sa kanyang PV upang ilunsad ang kanyang mga skill kapag naubusan siya ng mana. Ang kanyang Skill 1 ay nagpapabilis sa kanya at nagpapalakas sa kanyang susunod na basic attack, na tumatalakay sa mahika na damage, nagpapatumba pabalik, at na-stun sa target nang isang segundo. Ang kanyang skill 2 ay nag-a-activate ng isang singsing na pumipinsala sa mga kalapit na kaaway bawat segundo, nagpapabagal sa kanila at nagpapababa ng kanilang attack speed, hanggang sa walong stack, ang bawat stack ay nagdaragdag ng pinsalang nakukuha nila mula sa ring; kumukonsumo ito ng mana bawat segundo at pinuputol ang sarili nito kapag nire-recast ang skill. Ang pinakahuli ay sumusubaybay sa isang mahabang landas sa naka-target na direksyon at lubos na nagpapabagal sa mga kaaway nang isang segundo; Sa anim na segundo ng landas, si Hylos ay immune sa mga pagbagal at binabawi ang HP bawat segundo, ang kanyang mga kaalyado ay nakakakuha ng movement speed at ang mga hero ng kaaway ay bumagal.\n\nAng mga sinusukat na numero nito ay nakadepende nang husto sa ranggo: higit sa average sa Epic at Legend, ang win rate nito ay bumababa sa bawat ranggo hanggang sa ito ay kabilang sa pinakamababa sa Mythic Glory, at ito ay napakabihirang laruin o ipagbawal. Malaki rin ang nakasalalay sa tagal ng laro: napakababa sa mga laro na tumatagal nang wala pang labindalawang minuto, umaabot lamang ito sa average sa paligid ng ikalabing-apat o ika-labing-anim na minuto, pagkatapos ay lalampas ito. Pinataas ng Patch 2.1.88 ang kanyang HP at baseng pisikal na depensa para sundin ang pagsasaayos ng mga roaming hero, at binago ng 2.2.16 ang kanyang passive: hindi na siya nakakakuha ng HP gamit ang kanyang mana, ngunit mana sa kanyang karagdagang HP. Ang kanyang pinaka nilalaro na build, sa ngayon, ay pinagsasama ang Thunder Belt, Clock of Destiny at Dominance Ice. Ang mga sukat ay nagpapaginhawa sa kanya laban kay Layla, Vale, Nana, Silvanna at Gatotkaca, at sa kahirapan laban sa X.Borg, Zhuxin, Yve, Karrie at Valir; ang kanyang pinakamahusay na sinusukat na mga kasosyo ay sina Floryn at Natalia.",
+    "skills": [
+      "Makakakuha ng karagdagang max mana batay sa iyong karagdagang HP. Kung walang mana, maaari niyang ibigay ang kanyang mga skill sa pamamagitan ng pagkonsumo ng kanyang HP.",
+      "Pinapabilis at pinapalakas ang kanyang susunod na basic attack, pagharap sa mahika na damage, pag-urong, at nakamamanghang target sa isang segundo.",
+      "Isang singsing na pumipinsala sa mga kalapit na kaaway bawat segundo, nagpapabagal sa kanila at nagpapababa ng kanilang attack speed, hanggang sa walong stack na nagpapataas ng damage nito. Kumokonsumo ito ng mana bawat segundo; na-restart, pinutol ito ng skill.",
+      "Sinusubaybayan ang isang mahabang landas sa loob ng anim na segundo at lubos na nagpapabagal sa mga kaaway. Sa daan, si Hylos ay immune sa mga pagbagal at binabawi ang HP bawat segundo, ang kanyang mga kaalyado ay pinabilis at ang mga hero ng kaaway ay bumagal."
+    ],
+    "strengths": [
+      "Nakuha si Mana mula sa kanyang HP, at inilunsad ang mga skill gamit ang kanyang HP kapag kulang ang mana",
+      "Isang ultimate na nagpapabilis sa mga kaalyado at nagpapabagal sa mga kaaway sa mahabang landas",
+      "Higit sa karaniwan sa Epiko at Alamat",
+      "Kumportable laban kay Layla, Vale at Nana ayon sa mga sukat"
+    ],
+    "weaknesses": [
+      "Napakahina sa mga larong wala pang labindalawang minuto",
+      "Kabilang sa pinakamababang nasusukat na mga win rate sa Mythic Glory",
+      "Sa kahirapan laban sa X.Borg, Zhuxin at Yve ayon sa mga sukat"
+    ],
+    "builds": [
+      {
+        "name": "gumala",
+        "context": "Sa ngayon, ang pinakamaraming nilalaro na build in roam, sa bawat rank: Thunder Belt ay nagbibigay ng HP, resistances at reinforced basic attack kada apat na segundo, na humaharap sa tunay na damage sa paligid ng target at nagpapabagal nito, Clock of Destiny magic power, HP, mana at resistances kapag ito ay humarap sa magic damage, at Dominance Ice resistance at isang pagbabawas sa kalapit na pagpapagaling at mga kalasag sa kalapit na pagpapagaling. Ito ay nauugnay sa tank emblem, talento Concussive Blast at spell Revitalize."
+      }
+    ]
+  },
+  "baxia": {
+    "summary": "Jungle tank na sumusugod sa shell nito: permanenteng pagbabawas ng damage, mga kasanayang nagpapababa ng paggaling at mga kalasag ng kaaway, at isang sprint na nag-iiwan ng bakas ng lava.",
+    "analysis": "Patuloy na naghihirap si Baxia: binabawasan ng kanyang passive ang huling pinsalang dinaranas niya, lalo na habang tumataas ang kanyang level, at lubos na nababawasan ng kanyang mga skill ang mga kalasag at natamaan ng HP regeneration ng mga kaaway sa loob ng apat na segundo. Ang kanyang skill 1 ay nagpapasok sa kanya sa kanyang shell at sumugod pasulong: sa unang pagtama ng kaaway, napinsala niya ang target at mga kalapit na kaaway, na-stun ang target at bahagyang itinulak pabalik ang iba; na-restart sa panahon ng karera, ito ay gumagawa sa kanya tumalon sa ibabaw ng obstacles at minions, at kung siya ay mahulog sa isang kaaway hero, ito stuns sa kanya para sa mas matagal. Ang kanyang skill 2 ay naglulunsad ng kanyang kalasag sa isang tuwid na linya: sinisira nito ang mga kaaway ayon sa kanilang max na HP, minarkahan sila at pinapabagal sila, at nawawala sa unang pagtama ng hero o halimaw; Maaari itong buhayin ni Baxia sa ilang sandali pagkatapos, at ang isang hero o halimaw na hit ay lubos na nakakabawas sa recharge nito. Pinapabilis siya ng ultimate ng sampung segundo, na nag-iiwan ng bakas ng lava na pumipinsala at nagpapabagal sa mga kaaway, at nadodoble ang pagbawas ng damage ng kanyang passive.\n\nAng kanyang mga sinusukat na numero ay kabilang sa pinakamababa sa laro: kabilang sa pinakamababang win rate sa bawat ranggo maliban sa Epic, kung saan siya ay karaniwan, at isa sa mga pinakakaunting nilalaro at hindi gaanong pinagbawalan na mga hero. Ito ay nananatiling mababa sa average anuman ang haba ng laro. Binawasan ng mga patch na 2.1.40a at 2.1.90 ang damage ng kanyang skill 2, ang pangalawa ay nagpabagal din sa kanyang bilis sa jungle, at ang 1.9.47 ay nagpahaba ng recharge ng kanyang skill 1, na itinuturing na masyadong malakas para makisali sa simula ng laro. Ang pinakamaraming nilalaro niyang jungle build, na may magandang nasusukat na win rate, ipares ang Cursed Helmet o Antique Cuirass sa Chastise Pauldron at Radiant Armor; sa paggala, ang parehong mga item ay nagbibigay ng win rate na sinusukat sa ibaba ng average. Ang mga sukat ay malinaw na naglalagay sa kanya sa kahirapan laban sa X.Borg, pagkatapos ay laban kay Lolita, Karrie, Lesley at Beatrix, at kalmado laban sa Obsidia, Chip, Saber, Alice at Argus; ang kanyang pinakamahusay na nasusukat na mga kasosyo ay sina Diggie, Granger at Floryn, na may napakalaking gaps sa napakakaunting mga laro.",
+    "skills": [
+      "Permanenteng binabawasan ang huling damage na natatanggap niya, higit pa at higit pa sa kanyang antas. Ang kanyang mga skill ay lubos na nakakabawas sa mga kalasag at HP regeneration ng mga kaaway na tumama sa loob ng apat na segundo.",
+      "Ipasok ang kanyang shell at sumugod: ang unang tumama ng kaaway, sinisira niya ang target at mga kalapit na kaaway, na-stun ang target at itinulak pabalik ang iba. Muling inilunsad, lumukso siya sa mga hadlang at alipores, at nabigla ang bayaning nahuhulog sa kanya nang mas mahabang panahon.",
+      "Itinapon ang kanyang kalasag sa isang tuwid na linya: nakakasira ito ayon sa maximum na HP, nagmamarka at nagpapabagal sa mga kaaway, at nawawala sa unang pagtama ng hero o halimaw. Muling inilunsad makalipas ang ilang sandali; Ang pagpindot sa isang hero o halimaw ay lubos na nakakabawas ng recharge.",
+      "Mag-sprint ng sampung segundo, mas mabilis, na nag-iiwan ng bakas ng lava na pumipinsala at nagpapabagal sa mga kaaway; ang pagbawas ng damage ng kanyang passive ay nadoble sa panahong ito."
+    ],
+    "strengths": [
+      "Isang permanenteng pagbawas sa pinsalang kinuha, nadoble sa panahon ng ultimate",
+      "Mga kasanayang nagpapababa sa pagpapagaling at mga kalasag ng mga kaaway",
+      "Posible ang dalawang stun na may skill 1",
+      "Kumportable laban sa Obsidia, Chip at Saber ayon sa mga sukat"
+    ],
+    "weaknesses": [
+      "Nasusukat ang win rate sa pinakamababa sa laro",
+      "Mas mababa sa average anuman ang haba ng laro",
+      "Malinaw na nahihirapan laban sa X.Borg ayon sa mga sukat"
+    ],
+    "builds": [
+      {
+        "name": "jungle",
+        "context": "Ang pinakamaraming nilalaro na build sa jungle sa lahat ng rank, sa Epic at Mythic Glory: Cursed Helmet sinusunog ang mga kalapit na kaaway, lalo na ang mga halimaw at minions, at binabawasan ang kanilang mga depensa, Chastise Pauldron binabawasan ang attack speed ng mga tumama dito at Radiant Armor pinapalakas ang magic defense nito sa ilalim ng magic damage. Ito ay nauugnay sa tank emblem, talento Concussive Blast at spell Retribution."
+      },
+      {
+        "name": "Kagubatan, Antique Cuirass",
+        "context": "Antique Cuirass sa halip na Cursed Helmet, laban sa pisikal na damage: halos naglaro din sa lahat ng rank, ang pinakamaraming nilalaro mula sa Legend hanggang Mythical Honor, para sa win rate na nasusukat ng kaunti."
       }
     ]
   }

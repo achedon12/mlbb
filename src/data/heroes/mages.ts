@@ -891,4 +891,250 @@ export const mages: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "zhask",
+    summary:
+      "Mage de Mid lane qui combat par sa créature : le Nightmaric Spawn tire seul sur les ennemis proches, et l'ultime fait fusionner Zhask avec une version renforcée, aux compétences plus fortes.",
+    analysis:
+      "Zhask laisse sa créature se battre. Sa compétence 1 invoque un Nightmaric Spawn qui hérite d'une part de ses PV, de ses défenses et de sa puissance magique, et tire automatiquement sur les ennemis proches des rayons qui comptent comme des attaques de base et les ralentissent ; il disparaît si Zhask s'éloigne trop. Sa compétence 2 lance un rayon psychique qui traverse les ennemis, puis le Spawn attaque ceux qui ont été touchés et les étourdit brièvement. L'ultime fait apparaître un Spawn renforcé sur la zone visée, avec lequel Zhask fusionne : la créature hérite de tous ses attributs et en gagne d'autres, et ses compétences sont renforcées, le Spawn de la compétence 1 frappant plus fort et pouvant être déplacé, le rayon de la compétence 2 infligeant bien plus de dégâts ; relancé, l'ultime le fait quitter la créature et perdre ces renforcements. À sa mort, son passif laisse sur place un Spawn enragé qui perd peu à peu ses PV.\n\n" +
+      "Ses chiffres mesurés sont très bons : son taux de victoire est parmi les plus élevés du jeu à chaque rang, surtout en Mythique, un peu moins en Gloire mythique, alors qu'il est rarement joué et presque jamais banni. Il est au-dessus de la moyenne quelle que soit la durée de partie, et plus encore dans les parties de moins de douze minutes. Le patch 2.1.61 a raccourci la recharge de son ultime et réduit le coût en mana de Hive Clones, la compétence de ses clones, qui ne figure pas dans sa fiche officielle. Ses builds les plus joués, assez dispersés, reposent tous sur Glowing Wand et Holy Crystal et ont des taux de victoire mesurés très élevés. Les mesures le placent à l'aise face à Diggie, Lolita, Arlott, Yin et Kaja, et en difficulté face à Natan, Alice, Belerick, Uranus et Estes ; ses meilleurs partenaires mesurés sont Harley et Cyclops.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Decimation",
+        description: "À sa mort, Zhask laisse sur place un Nightmaric Spawn enragé qui perd peu à peu ses PV.",
+      },
+      {
+        type: "Skill 1",
+        name: "Nightmaric Spawn",
+        description:
+          "Invoque une créature qui hérite d'une part de ses PV, de ses défenses et de sa puissance magique, et tire seule sur les ennemis proches des rayons qui comptent comme des attaques de base et les ralentissent. Elle disparaît si Zhask s'éloigne trop.",
+      },
+      {
+        type: "Skill 2",
+        name: "Mind Eater",
+        description:
+          "Un rayon psychique qui traverse les ennemis ; le Spawn attaque ensuite les ennemis touchés et les étourdit brièvement. Bien plus de dégâts pendant la fusion.",
+      },
+      {
+        type: "Ultimate",
+        name: "Dominator's Descent",
+        description:
+          "Fait apparaître un Spawn renforcé sur la zone visée et fusionne avec lui : la créature hérite de tous ses attributs et ses compétences sont renforcées. Relancé, Zhask quitte la créature et perd ces renforcements.",
+      },
+    ],
+    strengths: [
+      "Taux de victoire mesuré parmi les plus élevés du jeu",
+      "Une créature qui tire seule et ralentit les ennemis proches",
+      "Une fusion qui renforce toutes ses compétences",
+      "Au-dessus de la moyenne quelle que soit la durée de partie",
+    ],
+    weaknesses: [
+      "Une créature qui disparaît si Zhask s'éloigne trop",
+      "Rarement joué, à chaque rang",
+      "En difficulté face à Natan, Alice et Belerick selon les mesures",
+    ],
+    strongAgainst: ["diggie", "lolita", "arlott", "yin", "kaja"],
+    weakAgainst: ["natan", "alice", "belerick", "uranus", "estes"],
+    builds: [
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane tous rangs confondus et de l'Épique à l'Honneur mythique : Glowing Wand brûle les cibles selon leurs PV max et réduit leurs soins et boucliers, Holy Crystal maximise la puissance magique et Divine Glaive la pénétration magique. Il est associé à l'emblème de mage, au talent Impure Rage et au sort Flameshot.",
+        items: ["Glowing Wand", "Holy Crystal", "Divine Glaive"],
+        emblem: "Emblème de mage",
+        talent: "Impure Rage",
+        spell: "Flameshot",
+      },
+      {
+        name: "Mid lane, Genius Wand",
+        context:
+          "Genius Wand à la place de Divine Glaive, avec Flicker : presque aussi joué, le plus joué en Gloire mythique, pour le meilleur taux de victoire mesuré de ses builds.",
+        items: ["Glowing Wand", "Genius Wand", "Holy Crystal"],
+        emblem: "Emblème de mage",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "kadita",
+    summary:
+      "Mage de Mid lane qui surfe sur ses vagues : insensible aux contrôles dans la vague de sa compétence 1, elle projette les ennemis en l'air avec sa compétence 2 et plonge sous terre, inciblable, pendant son ultime.",
+    analysis:
+      "Kadita punit ceux qui l'attaquent : toutes les trente secondes, son passif s'active quand un héros ennemi la blesse et, quatre secondes plus tard, lui rend une grande part des PV perdus entre-temps ; il l'accélère aussi dans la rivière. Sa compétence 1 la porte sur une vague qui file dans la direction visée puis revient, à travers les obstacles, en blessant et en ralentissant les ennemis touchés ; dans la vague, elle est insensible aux contrôles et subit moitié moins de dégâts, et elle peut en sortir sans arrêter la vague. Sa compétence 2 fait jaillir après un court délai une vague qui blesse les ennemis et les projette en l'air une seconde ; lancée pendant la compétence 1, la vague jaillit sous Kadita avec un délai plus court. L'ultime la fait plonger sous terre, inciblable et plus rapide, en envoyant dans toutes les directions des vagues qui blessent et ralentissent les ennemis, davantage ceux touchés par plusieurs vagues, avant de revenir vers elle ; seule une suppression peut l'interrompre.\n\n" +
+      "Son taux de victoire mesuré est un peu au-dessus de la moyenne : sous la moyenne en Épique et en Légende, il s'améliore à mesure que le rang monte jusqu'à la Gloire mythique, pour un taux de bannissement modéré. Elle est au-dessus de la moyenne dans les parties courtes, surtout avant la douzième minute, puis revient dans la moyenne après la dix-huitième. Le patch 2.2.16 a réduit sa vitesse de déplacement de base, mais l'accélère dans la rivière pour faciliter ses rotations vers les lanes en début de partie. Son build le plus joué associe Genius Wand, Lightning Truncheon et Holy Crystal, avec le meilleur taux de victoire mesuré de ses builds courants. Les mesures la placent nettement à l'aise face à Lolita, puis face à Ixia, Johnson, Silvanna et Odette, et légèrement en difficulté face à Marcel, Alice, Wanwan, Zhuxin et Phoveus ; ses meilleurs partenaires mesurés sont Floryn, Mathilda et Angela.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Thalassophobia",
+        description:
+          "Toutes les trente secondes, être blessée par un héros ennemi l'active pour quatre secondes ; à la fin, elle récupère une grande part des PV perdus entre-temps. Elle est aussi accélérée dans la rivière.",
+      },
+      {
+        type: "Skill 1",
+        name: "Ocean Ode",
+        description:
+          "Une vague la porte dans la direction visée puis la ramène, à travers les obstacles, en blessant et en ralentissant les ennemis. Dans la vague, elle est insensible aux contrôles et subit moitié moins de dégâts ; relancée, elle en sort sans l'arrêter.",
+      },
+      {
+        type: "Skill 2",
+        name: "Breath of the Ocean",
+        description:
+          "Après un court délai, une vague jaillit sur la zone visée, blesse les ennemis et les projette en l'air une seconde. Pendant la compétence 1, elle jaillit sous Kadita avec un délai plus court.",
+      },
+      {
+        type: "Ultimate",
+        name: "Rough Waves",
+        description:
+          "Plonge sous terre, inciblable et plus rapide, en envoyant dans toutes les directions des vagues qui blessent et ralentissent les ennemis, puis reviennent vers elle. Seule une suppression peut l'interrompre.",
+      },
+    ],
+    strengths: [
+      "Insensible aux contrôles et moins exposée aux dégâts dans la vague de sa compétence 1",
+      "Inciblable pendant son ultime, que seule une suppression interrompt",
+      "Une grande part des PV perdus rendue par son passif",
+      "Taux de victoire mesuré qui s'améliore à mesure que le rang monte",
+    ],
+    weaknesses: [
+      "Sous la moyenne en Épique et en Légende",
+      "Une compétence 2 qui ne jaillit qu'après un délai",
+      "Légèrement en difficulté face à Marcel et Alice selon les mesures",
+    ],
+    strongAgainst: ["lolita", "ixia", "johnson", "silvanna", "odette"],
+    weakAgainst: ["marcel", "alice", "wanwan", "zhuxin", "phoveus"],
+    builds: [
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane, à chaque rang : Genius Wand réduit la défense magique des héros touchés et ajoute de la pénétration, Lightning Truncheon fait résonner une compétence toutes les six secondes en dégâts magiques autour de la cible, et Holy Crystal maximise la puissance magique. Il est associé à l'emblème de mage, au talent Lethal Ignition et au sort Petrify.",
+        items: ["Genius Wand", "Lightning Truncheon", "Holy Crystal"],
+        emblem: "Emblème de mage",
+        talent: "Lethal Ignition",
+        spell: "Petrify",
+      },
+    ],
+  },
+  {
+    slug: "vale",
+    summary:
+      "Mage de Mid lane au burst de zone : ses tornades projettent les ennemis en l'air, et sa tempête les attire en son centre avant d'exploser.",
+    analysis:
+      "Vale joue sur la zone. Sa compétence 1 lance deux lames de vent, à gauche et à droite de la zone visée, qui blessent les ennemis touchés. Sa compétence 2 envoie un tourbillon qui blesse les ennemis et les projette en l'air, une seule fois chacun, puis reste un peu plus d'une seconde à destination en infligeant des dégâts continus. L'ultime invoque une tempête sur la zone visée, qui blesse, ralentit et attire les ennemis en son centre, avec les tourbillons restants, avant d'exploser au bout d'une seconde en dégâts très élevés. Son passif l'accélère à chaque élimination ou assistance, jusqu'à dix fois.\n\n" +
+      "Son taux de victoire mesuré est un peu au-dessus de la moyenne, plus élevé de l'Épique à la Mythique, puis il baisse avec le rang jusqu'à passer sous la moyenne en Gloire mythique, où il est aussi bien moins joué ; il n'est presque jamais banni. Il est faible dans les parties de moins de douze minutes et au-dessus de la moyenne après la quatorzième. Le patch 2.1.61 a allongé la recharge de sa compétence 2 en début de partie et raccourci celle de l'ultime, en baissant un peu ses dégâts de base. Son build le plus joué associe Genius Wand, Glowing Wand et Divine Glaive à l'emblème d'assassin. Les mesures le placent à l'aise face à Odette, Estes, Melissa, Saber et Silvanna, et légèrement en difficulté face à Gloo, Atlas, Hylos, Lapu-Lapu et Hilda ; ses meilleurs partenaires mesurés sont Cyclops et Hilda.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Windtalk",
+        description: "Chaque élimination ou assistance augmente sa vitesse de déplacement, jusqu'à dix fois.",
+      },
+      {
+        type: "Skill 1",
+        name: "Wind Blade",
+        description: "Deux lames de vent, à gauche et à droite de la zone visée, qui blessent les ennemis touchés.",
+      },
+      {
+        type: "Skill 2",
+        name: "Windblow",
+        description:
+          "Un tourbillon qui blesse les ennemis et les projette en l'air, une seule fois chacun, puis reste un peu plus d'une seconde à destination en infligeant des dégâts continus.",
+      },
+      {
+        type: "Ultimate",
+        name: "Windstorm",
+        description:
+          "Invoque une tempête qui blesse, ralentit et attire les ennemis en son centre, avec les tourbillons restants, puis explose au bout d'une seconde en dégâts très élevés.",
+      },
+    ],
+    strengths: [
+      "Des tourbillons qui projettent en l'air plusieurs ennemis",
+      "Une tempête qui regroupe les ennemis avant d'exploser",
+      "Au-dessus de la moyenne après la quatorzième minute",
+      "À l'aise face à Odette et Estes selon les mesures",
+    ],
+    weaknesses: [
+      "Faible dans les parties de moins de douze minutes",
+      "Sous la moyenne en Gloire mythique",
+      "Légèrement en difficulté face à Gloo, Atlas et Hylos selon les mesures",
+    ],
+    strongAgainst: ["odette", "estes", "melissa", "saber", "silvanna"],
+    weakAgainst: ["gloo", "atlas", "hylos", "lapu-lapu", "hilda"],
+    builds: [
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane, à chaque rang : Genius Wand réduit la défense magique des héros touchés et ajoute de la pénétration, Glowing Wand brûle les cibles selon leurs PV max et réduit leurs soins et boucliers, et Divine Glaive maximise la pénétration magique. Il est associé à l'emblème d'assassin, au talent Lethal Ignition et au sort Flicker.",
+        items: ["Genius Wand", "Glowing Wand", "Divine Glaive"],
+        emblem: "Emblème d'assassin",
+        talent: "Lethal Ignition",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "odette",
+    summary:
+      "Mage de Mid lane sans déplacement rapide : sa compétence 2 immobilise plusieurs ennemis, et son ultime la protège d'un bouclier en infligeant d'énormes dégâts de zone pendant cinq secondes.",
+    analysis:
+      "Odette prolonge ses compétences par ses attaques de base : pendant huit secondes après chaque compétence, son passif donne à sa prochaine attaque de base plus de portée et la fait rebondir entre les ennemis, ou entre un ennemi et elle, et ses compétences qui touchent déclenchent aussi cet effet. Sa compétence 1 lance un cygne magique qui blesse et ralentit les ennemis touchés. Sa compétence 2 envoie des orbes qui blessent et immobilisent le premier ennemi touché, chaque orbe qui touche en créant un autre qui frappe et immobilise un ennemi proche, de préférence un héros. L'ultime la fait danser cinq secondes : elle gagne un bouclier et inflige de lourds dégâts magiques aux ennemis dans une large zone autour d'elle ; depuis le patch 2.2.16, elle peut se déplacer librement pendant ce temps, un peu ralentie, et seuls les contrôles de haut niveau peuvent l'interrompre.\n\n" +
+      "Son taux de victoire mesuré est dans la moyenne, mais progresse avec le rang : sous la moyenne en Épique et en Légende, où elle est plus jouée, il dépasse la moyenne en Gloire mythique ; elle est très rarement bannie. Il varie peu avec la durée de partie, légèrement au-dessus de la moyenne entre la quatorzième et la seizième minute. Le patch 2.1.61 lui a donné plus de PV et de vitesse de déplacement et a réduit le coût en mana de ses compétences, puisqu'elle n'a ni longue portée ni déplacement rapide, en réduisant les dégâts et le bouclier de l'ultime ; le 2.2.16 lui permet de bouger pendant l'ultime. Son build le plus joué associe Genius Wand, Divine Glaive et Winter Crown ; celui avec Sky Piercer et Holy Crystal, deux fois moins joué, a un taux de victoire mesuré nettement plus élevé. Les mesures la placent nettement à l'aise face à Kaja, puis face à Mathilda, Rafaela, Faramis et Bruno, et en difficulté face à Gatotkaca, Vale, Nana, Alpha et Atlas ; ses meilleurs partenaires mesurés sont Zhuxin et Chip, avec de très grands écarts.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Lakeshore Ambience",
+        description:
+          "Pendant huit secondes après chaque compétence, sa prochaine attaque de base gagne en portée et rebondit entre les ennemis, ou entre un ennemi et elle. Ses compétences qui touchent déclenchent aussi cet effet.",
+      },
+      {
+        type: "Skill 1",
+        name: "Avian Authority",
+        description: "Un cygne magique qui blesse et ralentit les ennemis touchés.",
+      },
+      {
+        type: "Skill 2",
+        name: "Blue Nova",
+        description:
+          "Des orbes qui blessent et immobilisent le premier ennemi touché ; chaque orbe qui touche en crée un autre, qui frappe et immobilise un ennemi proche, de préférence un héros.",
+      },
+      {
+        type: "Ultimate",
+        name: "Swan Song",
+        description:
+          "Odette danse cinq secondes : elle gagne un bouclier et inflige de lourds dégâts magiques dans une large zone. Elle peut se déplacer, un peu ralentie, et seuls les contrôles de haut niveau l'interrompent.",
+      },
+    ],
+    strengths: [
+      "Un ultime qui la protège d'un bouclier et frappe une large zone pendant cinq secondes",
+      "Une compétence 2 qui immobilise plusieurs ennemis en rebondissant",
+      "Au-dessus de la moyenne en Gloire mythique",
+      "Nettement à l'aise face à Kaja selon les mesures",
+    ],
+    weaknesses: [
+      "Aucune compétence de déplacement rapide",
+      "Sous la moyenne en Épique et en Légende",
+      "En difficulté face à Gatotkaca, Vale et Nana selon les mesures",
+    ],
+    strongAgainst: ["kaja", "mathilda", "rafaela", "faramis", "bruno"],
+    weakAgainst: ["gatotkaca", "vale", "nana", "alpha", "atlas"],
+    builds: [
+      {
+        name: "Mid lane",
+        context:
+          "Le build le plus joué en Mid lane, à chaque rang : Genius Wand réduit la défense magique des héros touchés et ajoute de la pénétration, Divine Glaive maximise la pénétration magique, et Winter Crown peut la geler deux secondes, inciblable et insensible aux dégâts. Il est associé à l'emblème d'assassin, au talent Impure Rage et au sort Flicker.",
+        items: ["Genius Wand", "Divine Glaive", "Winter Crown"],
+        emblem: "Emblème d'assassin",
+        talent: "Impure Rage",
+        spell: "Flicker",
+      },
+      {
+        name: "Mid lane, Sky Piercer",
+        context:
+          "Sky Piercer et Holy Crystal à la place de Divine Glaive et Winter Crown, avec le talent Lethal Ignition : deux fois moins joué, mais avec un taux de victoire mesuré nettement plus élevé.",
+        items: ["Genius Wand", "Sky Piercer", "Holy Crystal"],
+        emblem: "Emblème d'assassin",
+        talent: "Lethal Ignition",
+        spell: "Flicker",
+      },
+    ],
+  },
 ];

@@ -1091,4 +1091,195 @@ export const assassins: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "karina",
+    summary:
+      "Assassin de jungle aux dégâts magiques qui bloque les attaques de base, achève les cibles blessées et relance son ultime à chaque élimination : très faible en début de partie, forte en fin de partie.",
+    analysis:
+      "Karina finit ses cibles : à chaque troisième attaque consécutive sur un même ennemi, son passif inflige des dégâts bruts selon les PV qu'il a perdus et, sur un héros, réduit la recharge de ses compétences 1 et 2. Sa compétence 1 la plonge jusqu'à trois secondes et demie dans la danse des lames : elle s'accélère, bloque toutes les attaques de base et riposte à chacune ; l'état prend fin dès qu'elle attaque ou lance son ultime, et sa prochaine attaque de base, renforcée, inflige des dégâts magiques critiques et ralentit la cible. Sa compétence 2 la fait tournoyer en blessant les ennemis proches. L'ultime la projette sur un héros ennemi, le blesse, lui pose un Shadow Sigil et laisse derrière lui une ombre ; si la cible meurt dans les cinq secondes, la recharge de l'ultime est aussitôt remise à zéro, et relancé, il la ramène à l'ombre en blessant les ennemis sur le trajet.\n\n" +
+      "Son taux de victoire mesuré est dans la moyenne, mais dépend énormément de la durée de partie : très faible avant la douzième minute, il passe au-dessus de la moyenne à partir de la quatorzième minute, nettement après la seizième. Elle est assez jouée et souvent bannie à chaque rang. Le patch 2.2.16 a raccourci la recharge de sa compétence 1 et renforcé l'attaque de base qui suit. Son build le plus joué en jungle associe Sky Piercer, Starlium Scythe et Holy Crystal ; un build bien moins joué, avec Clock of Destiny, Queen's Wings et Concentrated Energy, a un taux de victoire mesuré très élevé. Les mesures la placent nettement à l'aise face à Natalia, puis face à Kimmy, Helcurt, Ling et Lolita, et nettement en difficulté face à Granger et Brody, puis face à Lunox, Clint et Hirara ; ses meilleurs partenaires mesurés sont Joy et Chip.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Shadow Combo",
+        description:
+          "Sa troisième attaque consécutive sur un même ennemi inflige des dégâts bruts selon ses PV perdus ; sur un héros, elle réduit la recharge de ses compétences 1 et 2.",
+      },
+      {
+        type: "Skill 1",
+        name: "Dance of Blades",
+        description:
+          "Jusqu'à trois secondes et demie, Karina s'accélère, bloque toutes les attaques de base et riposte à chacune. En sortant de cet état, sa prochaine attaque de base inflige des dégâts magiques critiques et ralentit la cible.",
+      },
+      {
+        type: "Skill 2",
+        name: "Dance of Death",
+        description: "Karina tournoie en blessant les ennemis proches.",
+      },
+      {
+        type: "Ultimate",
+        name: "Shadow Assault",
+        description:
+          "Fond sur un héros ennemi, le blesse, lui pose un Shadow Sigil et laisse une ombre derrière lui. Si la cible meurt dans les cinq secondes, la recharge est remise à zéro ; relancé, l'ultime la ramène à l'ombre en blessant les ennemis sur le trajet.",
+      },
+    ],
+    strengths: [
+      "Des attaques de base bloquées et renvoyées pendant sa compétence 1",
+      "Un ultime remis à zéro à chaque élimination",
+      "Nettement au-dessus de la moyenne après la seizième minute",
+      "À l'aise face à Natalia, Kimmy et Helcurt selon les mesures",
+    ],
+    weaknesses: [
+      "Très faible dans les parties de moins de douze minutes",
+      "Un ultime à longue recharge si la cible survit",
+      "Nettement en difficulté face à Granger et Brody selon les mesures",
+    ],
+    strongAgainst: ["natalia", "kimmy", "helcurt", "ling", "lolita"],
+    weakAgainst: ["granger", "brody", "lunox", "clint", "hirara"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle, à chaque rang : Sky Piercer apporte attaque, vitesse et une exécution des héros tombés très bas, Starlium Scythe puissance magique, vol de vie et des dégâts bruts sur l'attaque de base qui suit une compétence, et Holy Crystal maximise la puissance magique. Il est associé à l'emblème de mage, au talent Killing Spree et au sort Retribution.",
+        items: ["Sky Piercer", "Starlium Scythe", "Holy Crystal"],
+        emblem: "Emblème de mage",
+        talent: "Killing Spree",
+        spell: "Retribution",
+      },
+      {
+        name: "Jungle robuste",
+        context:
+          "Clock of Destiny, Queen's Wings et Concentrated Energy, avec l'emblème de soutien : des PV, de la réduction de recharge et du vol de vie. Bien moins joué, mais le meilleur taux de victoire mesuré de ses builds, tous rangs confondus comme en Gloire mythique.",
+        items: ["Clock of Destiny", "Queen's Wings", "Concentrated Energy"],
+        emblem: "Emblème de soutien",
+        talent: "Killing Spree",
+        spell: "Retribution",
+      },
+    ],
+  },
+  {
+    slug: "joy",
+    summary:
+      "Assassin de jungle qui danse en rythme : enchaîner sa compétence 2 sur le tempo double ses dégâts, lui donne un bouclier et charge un ultime qui frappe tout autour d'elle.",
+    analysis:
+      "Joy se joue au tempo. Son passif inflige des dégâts magiques et l'accélère fortement chaque fois qu'une de ses compétences touche un ennemi autre qu'un sbire, et ses attaques de base infligent des dégâts magiques. Sa compétence 1 invoque un cristal léonin qui blesse et ralentit les ennemis proches. Sa compétence 2 la fait foncer dans la direction visée en blessant les ennemis sur son passage ; toucher un ennemi ou le cristal lui permet de la relancer aussitôt, jusqu'à quatre fois de suite, et chaque lancer en rythme double ses dégâts, lui donne un bouclier et une charge d'énergie de rythme. L'ultime, débloqué par cette énergie, l'accélère, augmente ses défenses et inflige huit pulsations de dégâts autour d'elle en trois secondes, plus fortes à chaque compétence 2 lancée en rythme ; un rythme parfait lui donne du vol de sort, et lancé avec assez d'énergie, il retire ses effets négatifs et la rend insensible aux ralentissements.\n\n" +
+      "Ses chiffres mesurés sont dans la moyenne tous rangs confondus, mais irréguliers : dans la moyenne en Épique et en Gloire mythique, parmi les plus bas en Légende et surtout en Mythique, et elle est l'un des héros les moins joués. Son taux de victoire monte avec la durée de partie : sous la moyenne avant la dix-huitième minute, nettement avant la douzième, il la dépasse légèrement ensuite. Le patch 1.9.47 lui a retiré son insensibilité aux contrôles pendant sa compétence 2, pour que ses adversaires puissent l'interrompre, en échange d'un ultime plus facile à débloquer. Ses deux builds les plus joués ont les mêmes objets, Genius Wand, Concentrated Energy et Holy Crystal, dans un ordre différent, et de bons taux de victoire mesurés. Les mesures la placent à l'aise face à Sun, Lolita, X.Borg, Hanabi et Lylia, et en difficulté face à Moskov, Melissa, Fredrinn, Cyclops et Bruno ; ses meilleurs partenaires mesurés sont Leomord, Hayabusa et Nolan.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Humph, Joy's Angry!",
+        description:
+          "Chaque fois qu'une de ses compétences touche un ennemi autre qu'un sbire, Joy inflige des dégâts magiques et s'accélère fortement. Ses attaques de base infligent des dégâts magiques.",
+      },
+      {
+        type: "Skill 1",
+        name: "Look, Leonin Crystal!",
+        description: "Invoque un cristal léonin qui blesse et ralentit les ennemis proches.",
+      },
+      {
+        type: "Skill 2",
+        name: "Meow, Rhythm of Joy!",
+        description:
+          "Fonce en blessant les ennemis sur son passage ; toucher un ennemi ou le cristal permet de la relancer, jusqu'à quatre fois. En rythme, ses dégâts doublent, elle gagne un bouclier et une charge d'énergie de rythme.",
+      },
+      {
+        type: "Ultimate",
+        name: "Ha, Electrifying Beats!",
+        description:
+          "Débloqué par l'énergie de rythme : Joy s'accélère, gagne des défenses et inflige huit pulsations de dégâts autour d'elle, plus fortes à chaque compétence 2 en rythme. Un rythme parfait donne du vol de sort ; avec assez d'énergie, elle se libère de ses effets négatifs et devient insensible aux ralentissements.",
+      },
+    ],
+    strengths: [
+      "Une compétence 2 relançable jusqu'à quatre fois, avec un bouclier en rythme",
+      "Une forte accélération à chaque compétence qui touche",
+      "Un ultime qui la libère de ses effets négatifs une fois assez chargé",
+      "À l'aise face à Sun et Lolita selon les mesures",
+    ],
+    weaknesses: [
+      "Sous la moyenne dans les parties de moins de dix-huit minutes",
+      "Parmi les plus faibles en Légende et en Mythique",
+      "Une compétence 2 interruptible par les contrôles depuis le patch 1.9.47",
+      "En difficulté face à Moskov et Melissa selon les mesures",
+    ],
+    strongAgainst: ["sun", "lolita", "x-borg", "hanabi", "lylia"],
+    weakAgainst: ["moskov", "melissa", "fredrinn", "cyclops", "bruno"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Ses deux builds les plus joués en jungle, à chaque rang, ont ces trois objets, dans un ordre ou dans l'autre : Genius Wand réduit la défense magique des héros touchés et ajoute de la pénétration, Concentrated Energy accumule de la puissance magique et donne du vol de vie, et Holy Crystal maximise la puissance magique. Ils sont associés à l'emblème de mage, au talent Temporal Reign et au sort Retribution.",
+        items: ["Genius Wand", "Concentrated Energy", "Holy Crystal"],
+        emblem: "Emblème de mage",
+        talent: "Temporal Reign",
+        spell: "Retribution",
+      },
+    ],
+  },
+  {
+    slug: "helcurt",
+    summary:
+      "Assassin de jungle qui rôde hors de vue : tant que l'ennemi ne le repère pas, il régénère ses PV et accumule des dards, et son ultime plonge l'équipe adverse dans la nuit.",
+    analysis:
+      "Helcurt chasse sans être vu : tant que l'équipe ennemie ne l'a pas repéré, son passif le garde en état de rôdeur, plus rapide et régénérant ses PV s'il n'inflige pas de dégâts ; une fois repéré, il gagne quatre secondes de vitesse d'attaque et de déplacement. Un héros tué après avoir été touché par Helcurt laisse un brouillard sombre qui explose et se répand, et dans lequel il se dissimule. Sa compétence 1 le fait apparaître sur la zone visée, où il blesse et ralentit fortement les ennemis ; en état de rôdeur, elle terrifie aussi les héros touchés, les révèle brièvement, et se recharge trois fois plus vite. Sa compétence 2 accumule des dards, un toutes les secondes et demie en état de rôdeur ou un à chaque attaque de base, jusqu'à cinq, puis les tire tous d'un coup ; chacun compte comme une attaque de base. L'ultime fait tomber la nuit : pendant trois secondes, la vision de tous les ennemis est réduite et ils ne la partagent plus entre eux, et Helcurt, plus rapide, sort plus facilement de leur champ de vision.\n\n" +
+      "Ses chiffres mesurés sont faibles : taux de victoire sous la moyenne à chaque rang, parmi les plus bas en Gloire mythique, alors qu'il est assez souvent banni de l'Épique à l'Honneur mythique. Il est faible dans les parties de moins de quatorze minutes et légèrement au-dessus de la moyenne après la seizième. Son build de jungle le plus joué associe Corrosion Scythe, Blade of the Heptaseas et Demon Hunter Sword ; en roam, où il est aussi joué, son build le plus courant a un taux de victoire mesuré dans la moyenne. Les mesures le placent à l'aise face à X.Borg, Valir, Xavier, Gord et Hanzo, et en difficulté face à Obsidia, Karina, Hilda, Chip et Mathilda ; ses meilleurs partenaires mesurés sont Akai, Hylos et Belerick.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Shadow of Styx",
+        description:
+          "Tant que l'ennemi ne l'a pas repéré, il est plus rapide et régénère ses PV s'il n'inflige pas de dégâts ; repéré, il gagne de la vitesse d'attaque et de déplacement. Un héros tué après avoir été touché laisse un brouillard sombre où Helcurt se dissimule.",
+      },
+      {
+        type: "Skill 1",
+        name: "Hidden Terror",
+        description:
+          "Apparaît sur la zone visée, blesse et ralentit fortement les ennemis. En état de rôdeur, elle terrifie aussi les héros touchés, les révèle brièvement, et se recharge trois fois plus vite.",
+      },
+      {
+        type: "Skill 2",
+        name: "Deadly Stinger",
+        description:
+          "Accumule jusqu'à cinq dards, avec le temps passé hors de vue ou à chaque attaque de base, puis les tire tous d'un coup ; chacun compte comme une attaque de base.",
+      },
+      {
+        type: "Ultimate",
+        name: "Dark Night Falls",
+        description:
+          "Pendant trois secondes, la vision de tous les ennemis est réduite et ils ne la partagent plus ; Helcurt, plus rapide, sort plus facilement de leur champ de vision.",
+      },
+    ],
+    strengths: [
+      "Régénère ses PV hors de vue des ennemis",
+      "Une compétence 1 qui se recharge trois fois plus vite en état de rôdeur",
+      "Un ultime qui réduit la vision de toute l'équipe ennemie",
+      "À l'aise face à X.Borg et Valir selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré sous la moyenne à chaque rang",
+      "Faible dans les parties de moins de quatorze minutes",
+      "En difficulté face à Obsidia et Karina selon les mesures",
+    ],
+    strongAgainst: ["x-borg", "valir", "xavier", "gord", "hanzo"],
+    weakAgainst: ["obsidia", "karina", "hilda", "chip", "mathilda"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "Le build le plus joué en jungle tous rangs confondus et de la Mythique à la Gloire mythique : Corrosion Scythe ralentit la cible à chaque attaque de base, Blade of the Heptaseas renforce et fait ralentir la première attaque après quelques secondes hors combat, et Demon Hunter Sword ajoute des dégâts selon les PV actuels de la cible et rend des PV. Il est associé à l'emblème d'assassin, au talent Lethal Ignition et au sort Retribution.",
+        items: ["Corrosion Scythe", "Blade of the Heptaseas", "Demon Hunter Sword"],
+        emblem: "Emblème d'assassin",
+        talent: "Lethal Ignition",
+        spell: "Retribution",
+      },
+      {
+        name: "Roam",
+        context:
+          "Blade of the Heptaseas, Hunter Strike et Demon Hunter Sword, avec Petrify : le build le plus joué en roam, à chaque rang, et, avec Retribution, en jungle en Épique et en Légende ; son taux de victoire mesuré en roam est dans la moyenne, sous la moyenne en Gloire mythique.",
+        items: ["Blade of the Heptaseas", "Hunter Strike", "Demon Hunter Sword"],
+        emblem: "Emblème d'assassin",
+        talent: "Lethal Ignition",
+        spell: "Petrify",
+      },
+    ],
+  },
 ];

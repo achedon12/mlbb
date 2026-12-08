@@ -1890,4 +1890,328 @@ export const fighters: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "sora",
+    summary:
+      "Combattant d'EXP lane qui choisit sa voie à chaque ultime : Thunder pour frapper comme un assassin, Torrent pour encaisser comme un tank, avec un taux de victoire qui baisse à mesure que la partie s'allonge.",
+    analysis:
+      "Sora se décide à chaque ultime. Balayé vers la gauche, il passe dix secondes en Thunder : un bref gain de vitesse de déplacement, il devient inciblable et la foudre frappe trois fois les ennemis proches. Balayé vers la droite, il passe dix secondes en Torrent : insensible aux contrôles, il attire après un court délai les ennemis proches et les blesse selon ses PV max. Son passif donne son sens à ce choix : en Thunder, il convertit une part de ses PV max en attaque physique, en Torrent une part de son attaque physique en PV max, et infliger des dégâts aux héros ou aux unités invoquées lui donne des charges de Cloudstep ; à cinq, il débloque son True Art. Sa compétence 1 frappe deux fois puis le projette en avant, avec un dash possible après les coups. Sa compétence 2 le fait bondir ; s'il touche un héros ennemi ou va au bout de sa portée, il frappe le sol, inflige des dégâts supplémentaires et ralentit brièvement les ennemis, et chaque coup réussi réduit la recharge.\n\n" +
+      "Ses chiffres mesurés sont un peu sous la moyenne à chaque rang, jusqu'à figurer parmi les plus faibles en Épique, alors qu'il est assez souvent banni. Tout dépend de la durée de partie : nettement au-dessus de la moyenne avant la douzième minute, encore au-dessus jusqu'à la quatorzième, il décline ensuite à chaque tranche et passe nettement sous la moyenne après la seizième. Les développeurs l'ont jugé très dangereux en duel dès le niveau 4 : le patch 2.1.47 a allongé la recharge de l'ultime en Torrent, puis le 2.1.67 celle de l'ultime en Thunder, en réduisant aussi les dégâts de sa compétence 2. Son build le plus joué, de loin, mise sur Queen's Wings, Oracle et Dominance Ice ; la variante avec Chastise Pauldron, bien moins jouée, a le meilleur taux de victoire mesuré. Les mesures le placent à l'aise face à Estes, Popol and Kupa, Rafaela, Karina et Guinevere, et en difficulté face à Phoveus, Khufra, Melissa, Alice et Martis ; ses meilleurs partenaires mesurés sont Bane et Floryn.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Mystic Surge",
+        description:
+          "L'ultime le fait passer en Thunder ou en Torrent. Thunder convertit une part de ses PV max en attaque physique, Torrent une part de son attaque physique en PV max ; infliger des dégâts aux héros ou aux unités invoquées donne des charges de Cloudstep, et à cinq il débloque son True Art.",
+      },
+      {
+        type: "Skill 1",
+        name: "Sundering Strike",
+        description: "Frappe deux fois puis se projette en avant, et peut effectuer un dash après les coups.",
+      },
+      {
+        type: "Skill 2",
+        name: "Windstride",
+        description:
+          "Bondit vers l'avant ; s'il touche un héros ennemi ou atteint sa portée maximale, il frappe le sol, inflige des dégâts supplémentaires selon ses PV max et ralentit brièvement les ennemis. Chaque coup réussi réduit la recharge.",
+      },
+      {
+        type: "Ultimate",
+        name: "Shifting Skies",
+        description:
+          "Vers la gauche, Thunder pendant dix secondes : un bref gain de vitesse, Sora devient inciblable et la foudre frappe trois fois les ennemis proches. Vers la droite, Torrent pendant dix secondes : insensible aux contrôles, il attire les ennemis proches après un court délai et les blesse.",
+      },
+    ],
+    strengths: [
+      "Deux styles au choix à chaque ultime : inciblable en Thunder, insensible aux contrôles en Torrent",
+      "Taux de victoire mesuré nettement au-dessus de la moyenne avant la douzième minute",
+      "Une compétence 2 dont la recharge baisse à chaque coup réussi",
+      "À l'aise face à Estes, Popol and Kupa et Rafaela selon les mesures",
+    ],
+    weaknesses: [
+      "Nettement sous la moyenne après la seizième minute",
+      "Taux de victoire mesuré parmi les plus bas en Épique",
+      "Un ultime plus long à recharger depuis les patchs 2.1.47 et 2.1.67",
+      "En difficulté face à Phoveus, Khufra et Melissa selon les mesures",
+    ],
+    strongAgainst: ["estes", "popol-and-kupa", "rafaela", "karina", "guinevere"],
+    weakAgainst: ["phoveus", "khufra", "melissa", "alice", "martis"],
+    builds: [
+      {
+        name: "EXP lane",
+        context:
+          "De loin le build le plus joué en EXP lane, à chaque rang : Queen's Wings apporte PV, attaque, réduction de recharge et vol de sort, avec une réduction des dégâts quand ses PV tombent bas, Oracle des PV et des résistances, et Dominance Ice des résistances et une réduction des soins et boucliers des ennemis proches. Il est associé à l'emblème de combattant, au talent Concussive Blast et au sort Flicker.",
+        items: ["Queen's Wings", "Oracle", "Dominance Ice"],
+        emblem: "Emblème de combattant",
+        talent: "Concussive Blast",
+        spell: "Flicker",
+      },
+      {
+        name: "EXP lane, Chastise Pauldron",
+        context:
+          "Chastise Pauldron à la place de Dominance Ice, contre les attaques de base : bien moins joué, mais le meilleur taux de victoire mesuré de ses builds courants, tous rangs confondus comme en Gloire mythique.",
+        items: ["Queen's Wings", "Oracle", "Chastise Pauldron"],
+        emblem: "Emblème de combattant",
+        talent: "Concussive Blast",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "yin",
+    summary:
+      "Combattant de jungle qui isole sa cible : son ultime l'enferme avec un héros ennemi dans un domaine où il devient Lieh, et une élimination le fait ressortir avec des PV rendus et ses compétences rechargées.",
+    analysis:
+      "Yin est fait pour se battre seul : sans héros allié à moins de quatre unités, son passif augmente ses dégâts et lui donne du vol de sort. Sa compétence 1 l'accélère et renforce sa prochaine attaque de base ; si elle touche, il lance un coup de poing chargé qui blesse les ennemis sur sa trajectoire, et la recharge de la compétence baisse quand ce coup part. Sa compétence 2 le fait foncer en laissant un anneau doré qui le rattrape une seconde plus tard, blesse et étourdit les ennemis traversés ; toucher un héros lui donne de la réduction de dégâts pendant quatre secondes. L'ultime, après un court délai, attire un héros ennemi dans un domaine pour huit secondes au plus et change Yin en Lieh, plus résistant et aux compétences renforcées ; dans le domaine, aucun autre héros ne peut les atteindre. Si Lieh tue sa cible, il récupère une part de ses PV max, sort du domaine avec ses compétences rechargées et se bat encore huit secondes ; si la cible n'est pas attirée, l'ultime ne repart que trois secondes en recharge.\n\n" +
+      "Ses chiffres mesurés sont proches de la moyenne, un peu en dessous à la plupart des rangs. Il est surtout joué et banni en Épique et en Légende, bien moins en Gloire mythique, et son taux de victoire varie peu avec la durée de partie, légèrement meilleur après la seizième minute. Le patch 2.1.88 a rapproché Lieh d'un combattant : sous cette forme, sa compétence 1 se recharge en une seconde et demie, et les contrôles, sauf la suppression, n'interrompent plus le lancement de l'ultime, même si Lieh reste contrôlé en entrant dans le domaine. Son build de jungle, de loin le plus joué, associe Hunter Strike, Sea Halberd et War Axe ; en EXP lane, il a des builds mesurés de l'Épique à la Gloire mythique, mais pas tous rangs confondus. Les mesures le placent nettement en difficulté face à Wanwan, puis face à Esmeralda, Khaleed, Hilda et Uranus, et à l'aise face à Minsitthar, Diggie, Floryn, Ixia et Estes ; ses meilleurs partenaires mesurés sont Hilda et Sun.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Leave It to Me",
+        description:
+          "Sans héros allié à moins de quatre unités, ses dégâts augmentent et il gagne du vol de sort.",
+      },
+      {
+        type: "Skill 1",
+        name: "Charged Punch",
+        description:
+          "Yin s'accélère et renforce sa prochaine attaque de base ; si elle touche, il lance un coup de poing chargé qui blesse les ennemis sur sa trajectoire, et la recharge de la compétence baisse.",
+      },
+      {
+        type: "Skill 2",
+        name: "Instant Blast",
+        description:
+          "Fonce en laissant un anneau doré qui le rattrape une seconde plus tard, blesse et étourdit les ennemis traversés. Toucher un héros lui donne de la réduction de dégâts pendant quatre secondes.",
+      },
+      {
+        type: "Ultimate",
+        name: "My Turn",
+        description:
+          "Attire un héros ennemi dans un domaine pour huit secondes au plus, où aucun autre héros ne peut intervenir, et change Yin en Lieh, plus résistant et aux compétences renforcées. S'il tue la cible, Lieh récupère une part de ses PV max et ressort avec ses compétences rechargées.",
+      },
+    ],
+    strengths: [
+      "Dégâts accrus et vol de sort quand aucun allié n'est proche",
+      "Un ultime qui isole un héros ennemi, hors d'atteinte de ses alliés",
+      "Des PV rendus et des compétences rechargées après une élimination dans le domaine",
+      "À l'aise face à Minsitthar, Diggie et Floryn selon les mesures",
+    ],
+    weaknesses: [
+      "Nettement en difficulté face à Wanwan selon les mesures",
+      "Un ultime sans effet si la cible n'est pas attirée",
+      "Peu joué en Gloire mythique",
+    ],
+    strongAgainst: ["minsitthar", "diggie", "floryn", "ixia", "estes"],
+    weakAgainst: ["wanwan", "esmeralda", "khaleed", "hilda", "uranus"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "De loin le build le plus joué en jungle, à chaque rang : Hunter Strike apporte attaque, pénétration et réduction de recharge, avec un regain de vitesse après cinq coups sur la même cible, Sea Halberd attaque et vitesse d'attaque, et réduit les soins et boucliers des cibles, War Axe des PV, du vol de vie et des dégâts bruts en combat prolongé. Il est associé à l'emblème d'assassin, au talent Impure Rage et au sort Retribution.",
+        items: ["Hunter Strike", "Sea Halberd", "War Axe"],
+        emblem: "Emblème d'assassin",
+        talent: "Impure Rage",
+        spell: "Retribution",
+      },
+      {
+        name: "EXP lane",
+        context:
+          "Le build le plus joué en EXP lane de la Légende à la Gloire mythique : Blade of the Heptaseas renforce la première attaque de base après quelques secondes hors combat, Malefic Roar ajoute de la pénétration physique et Sea Halberd réduit les soins des cibles. Il est associé à l'emblème d'assassin, au talent Concussive Blast et au sort Petrify.",
+        items: ["Blade of the Heptaseas", "Malefic Roar", "Sea Halberd"],
+        emblem: "Emblème d'assassin",
+        talent: "Concussive Blast",
+        spell: "Petrify",
+      },
+    ],
+  },
+  {
+    slug: "terizla",
+    summary:
+      "Combattant d'EXP lane lourd et résistant, qui encaisse mieux à mesure qu'il perd des PV et regroupe les ennemis avec son échafaud : très fort en début de partie, sous la moyenne après la seizième minute.",
+    analysis:
+      "Terizla tient mieux quand il est touché : son passif lui donne de la réduction de dégâts à mesure qu'il perd des PV, plafonnée selon son niveau, et convertit toute vitesse d'attaque supplémentaire en attaque physique, puisqu'il ne peut pas en gagner. Ses compétences ne coûtent rien depuis le patch 2.1.67, qui lui a retiré son mana. Sa compétence 1 envoie une fissure qui blesse le premier ennemi touché, s'enfonce en lui et le ralentit, puis explose en infligeant des dégâts supplémentaires selon les PV qu'il a perdus ; Terizla gagne au passage de la vitesse de déplacement. Sa compétence 2 balaie un cône devant lui, jusqu'à trois fois, le troisième coup frappant bien plus fort, et ralentit les ennemis touchés, un ralentissement qui se cumule. L'ultime le fait sauter sur la zone visée, blesse les ennemis et les projette en l'air, puis fait apparaître un échafaud qui les ralentit et lance des crochets sur les héros ennemis à portée, pour les attirer plusieurs fois en les blessant.\n\n" +
+      "Ses chiffres mesurés sont un peu au-dessus de la moyenne, surtout de la Légende à l'Honneur mythique, pour très peu de sélections et presque aucun bannissement. Tout se joue tôt : son taux de victoire est très élevé dans les parties de moins de douze minutes, au-dessus de la moyenne jusqu'à la seizième, puis sous la moyenne. Le patch 1.9.20 avait déjà nettement affaibli son début de partie au profit de sa fin de partie, et le 1.9.47 a réduit l'accélération de sa compétence 1 aux premiers niveaux. Ses trois builds les plus joués partent de War Axe et Queen's Wings, avec Oracle, Blade Armor ou Dominance Ice, et ont tous de très bons taux de victoire mesurés. Les mesures le placent nettement en difficulté face à X.Borg, puis face à Valir, Angela, Xavier et Alpha, et à l'aise face à Argus, Phoveus, Lolita, Tigreal et Ruby ; ses meilleurs partenaires mesurés sont Sun et Angela.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Body of Smith",
+        description:
+          "Gagne de la réduction de dégâts à mesure qu'il perd des PV, plafonnée selon son niveau. Il ne peut pas gagner de vitesse d'attaque supplémentaire : elle est convertie en attaque physique.",
+      },
+      {
+        type: "Skill 1",
+        name: "Revenge Strike",
+        description:
+          "Une fissure qui blesse le premier ennemi touché, s'enfonce en lui et le ralentit, puis explose en dégâts supplémentaires selon les PV perdus de la cible. Terizla gagne de la vitesse de déplacement.",
+      },
+      {
+        type: "Skill 2",
+        name: "Execution Strike",
+        description:
+          "Balaie un cône devant lui, jusqu'à trois fois, le troisième coup frappant bien plus fort ; les ennemis touchés sont ralentis, et le ralentissement se cumule.",
+      },
+      {
+        type: "Ultimate",
+        name: "Penalty Zone",
+        description:
+          "Saute sur la zone visée, blesse les ennemis et les projette en l'air, puis fait apparaître un échafaud qui les ralentit et attire plusieurs fois, à coups de crochet, les héros ennemis à portée.",
+      },
+    ],
+    strengths: [
+      "Une réduction de dégâts qui grandit à mesure qu'il perd des PV",
+      "Des compétences sans coût depuis le patch 2.1.67",
+      "Un ultime qui projette en l'air puis attire plusieurs fois les héros ennemis",
+      "Taux de victoire mesuré très élevé dans les parties de moins de douze minutes",
+    ],
+    weaknesses: [
+      "Sous la moyenne après la seizième minute",
+      "Ne peut pas gagner de vitesse d'attaque",
+      "Nettement en difficulté face à X.Borg selon les mesures",
+    ],
+    strongAgainst: ["argus", "phoveus", "lolita", "tigreal", "ruby"],
+    weakAgainst: ["x-borg", "valir", "angela", "xavier", "alpha"],
+    builds: [
+      {
+        name: "EXP lane",
+        context:
+          "Le build le plus joué en EXP lane tous rangs confondus, de la Mythique à la Gloire mythique : War Axe apporte attaque, PV, vol de vie et des dégâts bruts en combat prolongé, Queen's Wings PV, attaque, vol de sort et une réduction des dégâts quand ses PV tombent bas, et Oracle des PV, des résistances et des soins et boucliers reçus renforcés. Il est associé à l'emblème de combattant, au talent Brave Smite et au sort Flicker.",
+        items: ["War Axe", "Queen's Wings", "Oracle"],
+        emblem: "Emblème de combattant",
+        talent: "Brave Smite",
+        spell: "Flicker",
+      },
+      {
+        name: "EXP lane, Dominance Ice",
+        context:
+          "Dominance Ice à la place d'Oracle, pour des résistances et une réduction des soins et boucliers des ennemis proches : un peu moins joué, mais le meilleur taux de victoire mesuré de ses builds. En Épique et en Légende, la version la plus jouée prend plutôt Blade Armor.",
+        items: ["War Axe", "Dominance Ice", "Queen's Wings"],
+        emblem: "Emblème de combattant",
+        talent: "Brave Smite",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "martis",
+    summary:
+      "Combattant de jungle qui enchaîne les éliminations : son ultime fond sur un héros ennemi, inflige des dégâts bruts aux cibles sous la moitié de leurs PV et peut être relancé après chaque élimination.",
+    analysis:
+      "Martis accélère au fil de ses compétences : grâce à son passif, chaque compétence lancée augmente sa vitesse d'attaque pendant quatre secondes, jusqu'à quatre fois, et lui donne de l'attaque supplémentaire au maximum de cumuls. Sa compétence 1 attire les ennemis dans un cône devant lui, les blesse et les ralentit. Sa compétence 2 frappe trois fois dans la direction visée, le premier et le troisième coup repoussant les ennemis, et sa direction peut être changée une fois ; relancée, elle le fait bondir en blessant les ennemis sur son passage et en les projetant en l'air. Pendant cette compétence, il est insensible aux contrôles et subit beaucoup moins de dégâts. L'ultime le projette sur un héros ennemi qu'il blesse lourdement, en dégâts bruts si la cible est sous la moitié de ses PV ; s'il la tue, il peut le relancer dans les dix secondes, avec un fort gain de vitesse, et chaque relance inflige davantage de dégâts.\n\n" +
+      "Ses chiffres mesurés sont parmi les plus faibles du jeu : taux de victoire parmi les plus bas à chaque rang, surtout en Légende, alors qu'il est assez joué en Épique. Il reste sous la moyenne quelle que soit la durée de partie, surtout avant la douzième minute. Son build de jungle, de loin le plus joué, associe Sky Piercer, Sea Halberd et War Axe, pour un taux de victoire mesuré à peine au-dessus de la moyenne ; avec Queen's Wings à la place de Sea Halberd, il est bien moins joué en jungle mais nettement plus efficace, et c'est le build le plus joué en EXP lane. Les mesures le placent nettement en difficulté face à X.Borg et Minsitthar, puis face à Marcel, Balmond et Alice, et légèrement à l'aise face à Saber, Moskov, Khufra, Harith et Sora ; ses meilleurs partenaires mesurés sont Angela et Joy.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Asura's Wrath",
+        description:
+          "Chaque compétence lancée augmente sa vitesse d'attaque pendant quatre secondes, jusqu'à quatre fois ; au maximum de cumuls, il gagne de l'attaque supplémentaire selon son niveau.",
+      },
+      {
+        type: "Skill 1",
+        name: "Asura Aura",
+        description: "Attire les ennemis dans un cône devant lui, les blesse et les ralentit.",
+      },
+      {
+        type: "Skill 2",
+        name: "Mortal Coil",
+        description:
+          "Trois coups dans la direction visée, le premier et le troisième repoussant les ennemis. Relancée, il bondit en blessant et en projetant en l'air les ennemis sur son passage. Insensible aux contrôles et bien moins vulnérable aux dégâts pendant la compétence.",
+      },
+      {
+        type: "Ultimate",
+        name: "Decimation",
+        description:
+          "Fond sur un héros ennemi et le blesse lourdement, en dégâts bruts sous la moitié de ses PV. S'il tue la cible, il peut relancer l'ultime dans les dix secondes, accéléré, avec des dégâts accrus à chaque relance.",
+      },
+    ],
+    strengths: [
+      "Un ultime relançable après chaque élimination, en dégâts bruts sous la moitié des PV",
+      "Insensible aux contrôles pendant sa compétence 2",
+      "Une compétence 1 qui attire et ralentit plusieurs ennemis",
+      "Légèrement à l'aise face à Saber et Moskov selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré parmi les plus bas du jeu",
+      "Sous la moyenne quelle que soit la durée de partie",
+      "Nettement en difficulté face à X.Borg et Minsitthar selon les mesures",
+    ],
+    strongAgainst: ["saber", "moskov", "khufra", "harith", "sora"],
+    weakAgainst: ["x-borg", "minsitthar", "marcel", "balmond", "alice"],
+    builds: [
+      {
+        name: "Jungle",
+        context:
+          "De loin le build le plus joué en jungle, à chaque rang : Sky Piercer apporte attaque, vitesse et une exécution des héros tombés très bas, Sea Halberd attaque et vitesse d'attaque, et réduit les soins et boucliers des cibles, War Axe des PV, du vol de vie et des dégâts bruts en combat prolongé. Il est associé à l'emblème de combattant, au talent Killing Spree et au sort Retribution.",
+        items: ["Sky Piercer", "Sea Halberd", "War Axe"],
+        emblem: "Emblème de combattant",
+        talent: "Killing Spree",
+        spell: "Retribution",
+      },
+      {
+        name: "EXP lane",
+        context:
+          "Sky Piercer, War Axe et Queen's Wings, avec Flicker : le build le plus joué en EXP lane, pour un taux de victoire mesuré nettement plus élevé. Les mêmes objets forment le deuxième build le plus joué en jungle.",
+        items: ["Sky Piercer", "War Axe", "Queen's Wings"],
+        emblem: "Emblème de combattant",
+        talent: "Killing Spree",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "jawhead",
+    summary:
+      "Combattant d'EXP lane ou de roam qui projette ses cibles : sa compétence 2 lui donne un bouclier puis lance l'unité la plus proche, ennemie ou alliée, et son ultime fonce sur un héros ennemi en l'étourdissant.",
+    analysis:
+      "Jawhead affaiblit ce qu'il frappe : chaque fois qu'il blesse un héros ennemi ou un monstre, son passif pose une charge, jusqu'à six, qui augmente tous les dégâts subis par la cible. Sa compétence 1 lance pendant cinq secondes jusqu'à douze missiles sur des ennemis proches choisis au hasard. Sa compétence 2 l'accélère et lui donne un bouclier ; relancée, elle saisit l'unité la plus proche, de préférence un héros, et la lance sur la zone visée, blessant et étourdissant brièvement les ennemis à l'arrivée. Un allié peut être lancé ainsi, sans subir de dégâts. L'ultime le fait foncer sur un héros ennemi, qu'il blesse et étourdit brièvement, en repoussant et blessant autant les ennemis autour ; il est insensible aux contrôles pendant la charge.\n\n" +
+      "Ses chiffres mesurés sont faibles : taux de victoire sous la moyenne à chaque rang, parmi les plus bas en Épique, pour peu de sélections et de bannissements. Son taux de victoire varie peu avec la durée de partie, proche de la moyenne seulement entre la quatorzième et la seizième minute. Ses builds sont très dispersés : en EXP lane, le plus joué tous rangs confondus, avec Blade of the Heptaseas, Hunter Strike et Malefic Roar, a un bon taux de victoire mesuré ; en roam, où il est joué avec l'emblème de soutien et des objets défensifs, ses résultats sont dans la moyenne. Les mesures le placent nettement en difficulté face à Sun, puis face à Esmeralda, Lolita, Gloo et Popol and Kupa, et légèrement à l'aise face à Arlott, Nolan, Saber, Granger et Helcurt ; ses meilleurs partenaires mesurés sont Lolita et Sun.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Mecha Suppression",
+        description:
+          "Chaque fois qu'il blesse un héros ennemi ou un monstre, il pose une charge, jusqu'à six, qui augmente tous les dégâts subis par la cible.",
+      },
+      {
+        type: "Skill 1",
+        name: "Smart Missiles",
+        description: "Lance pendant cinq secondes jusqu'à douze missiles sur des ennemis proches choisis au hasard.",
+      },
+      {
+        type: "Skill 2",
+        name: "Ejector",
+        description:
+          "Jawhead s'accélère et gagne un bouclier. Relancée, elle lance l'unité la plus proche, de préférence un héros, sur la zone visée, et blesse et étourdit brièvement les ennemis à l'arrivée ; un allié lancé ne subit pas de dégâts.",
+      },
+      {
+        type: "Ultimate",
+        name: "Unstoppable Force",
+        description:
+          "Fonce sur un héros ennemi, le blesse et l'étourdit brièvement ; les ennemis autour sont repoussés et subissent les mêmes dégâts. Insensible aux contrôles pendant la charge.",
+      },
+    ],
+    strengths: [
+      "Lance un allié comme un ennemi avec sa compétence 2",
+      "Un ultime insensible aux contrôles qui étourdit sa cible",
+      "Des charges qui augmentent les dégâts de toute l'équipe sur sa cible",
+      "Légèrement à l'aise face à Arlott, Nolan et Saber selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré sous la moyenne à chaque rang",
+      "Des missiles qui visent des ennemis au hasard",
+      "Nettement en difficulté face à Sun selon les mesures",
+    ],
+    strongAgainst: ["arlott", "nolan", "saber", "granger", "helcurt"],
+    weakAgainst: ["sun", "esmeralda", "lolita", "gloo", "popol-and-kupa"],
+    builds: [
+      {
+        name: "EXP lane",
+        context:
+          "Le build le plus joué en EXP lane tous rangs confondus, dans des choix très dispersés : Blade of the Heptaseas renforce et fait ralentir la première attaque de base après quelques secondes hors combat, Hunter Strike apporte attaque, pénétration et réduction de recharge, et Malefic Roar de la pénétration physique. Il est associé à l'emblème d'assassin, au talent Lethal Ignition et au sort Flicker.",
+        items: ["Blade of the Heptaseas", "Hunter Strike", "Malefic Roar"],
+        emblem: "Emblème d'assassin",
+        talent: "Lethal Ignition",
+        spell: "Flicker",
+      },
+    ],
+  },
 ];

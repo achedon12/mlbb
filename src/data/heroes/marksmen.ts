@@ -952,4 +952,194 @@ export const marksmen: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "brody",
+    summary:
+      "Tireur de Gold lane qui tire en marchant : chaque coup pose des marques des abysses que son ultime consomme sur tous les ennemis proches, avec un taux de victoire très élevé dans les parties courtes.",
+    analysis:
+      "Brody frappe lourd et lentement : son passif lui permet de se déplacer pendant qu'il arme son attaque de base, plus lente et plus longue à animer, mais chaque attaque inflige de gros dégâts physiques, l'accélère brièvement et pose une marque des abysses, jusqu'à quatre ; chaque marque augmente ses dégâts contre la cible et sa vitesse de déplacement. Sa compétence 1 envoie une onde de choc qui blesse, ralentit et marque les ennemis, d'autant plus qu'elle en touche plusieurs ; depuis le patch 2.1.67, ses dégâts profitent aussi des marques du passif. Sa compétence 2 le fait bondir sur un ennemi, qu'il blesse, étourdit et marque, puis lui permet un second déplacement accéléré. L'ultime vise tous les ennemis à portée, les blesse et consomme toutes leurs marques, chacune ajoutant des dégâts selon les PV perdus de la cible.\n\n" +
+      "Son taux de victoire mesuré est dans la moyenne à chaque rang, et il est de plus en plus joué à mesure que le rang monte. Il dépend en revanche énormément de la durée de partie : très élevé dans les parties de moins de douze minutes, encore au-dessus de la moyenne avant la quatorzième, il tombe nettement sous la moyenne après la seizième. Le patch 2.1.67 visait à renforcer son début et sa fin de partie en réduisant un peu sa puissance en milieu de partie : sa compétence 1 a été revue, le coût de sa compétence 2 fixé, et les dégâts de l'ultime par marque dépendent davantage des PV perdus de la cible. Ses trois builds les plus joués ont les mêmes objets, Blade of the Heptaseas, Sky Piercer et Malefic Gun ; avec l'emblème de combattant plutôt que d'assassin, le taux de victoire mesuré est plus élevé. Les mesures le placent nettement à l'aise face à Karina, puis face à Belerick, Irithel, Natalia et Helcurt, et légèrement en difficulté face à Saber, Masha, Barats, Khufra et Diggie ; son meilleur partenaire mesuré est Harith, loin devant Popol and Kupa.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Abyss Corrosion",
+        description:
+          "Se déplace en armant son attaque de base, plus lente. Chaque attaque l'accélère brièvement et pose une marque des abysses, jusqu'à quatre ; chaque marque augmente ses dégâts contre la cible et sa vitesse de déplacement.",
+      },
+      {
+        type: "Skill 1",
+        name: "Abyss Impact",
+        description:
+          "Une onde de choc qui blesse, ralentit et marque les ennemis ; chaque ennemi touché renforce le ralentissement et ajoute une marque, dans la limite de quatre.",
+      },
+      {
+        type: "Skill 2",
+        name: "Corrosive Strike",
+        description:
+          "Bondit sur un ennemi, le blesse, l'étourdit et le marque, puis peut se déplacer une seconde fois avec un gain de vitesse.",
+      },
+      {
+        type: "Ultimate",
+        name: "Torn-Apart Memory",
+        description:
+          "Vise tous les ennemis à portée, les blesse et consomme toutes leurs marques, chacune ajoutant des dégâts selon les PV perdus de la cible.",
+      },
+    ],
+    strengths: [
+      "Se déplace en armant ses attaques de base",
+      "Un ultime qui touche tous les ennemis à portée et consomme leurs marques",
+      "Taux de victoire mesuré très élevé dans les parties de moins de douze minutes",
+      "Nettement à l'aise face à Karina selon les mesures",
+    ],
+    weaknesses: [
+      "Nettement sous la moyenne après la seizième minute",
+      "Une attaque de base lente, à l'animation longue",
+      "Légèrement en difficulté face à Saber, Masha et Barats selon les mesures",
+    ],
+    strongAgainst: ["karina", "belerick", "irithel", "natalia", "helcurt"],
+    weakAgainst: ["saber", "masha", "barats", "khufra", "diggie"],
+    builds: [
+      {
+        name: "Gold lane",
+        context:
+          "Les mêmes objets dans ses trois builds les plus joués, à chaque rang : Blade of the Heptaseas renforce et fait ralentir la première attaque de base après quelques secondes hors combat, Sky Piercer ajoute de la vitesse et une exécution des héros tombés très bas, et Malefic Gun de la pénétration et de la portée d'attaque. Le plus joué l'associe à l'emblème d'assassin, au talent Quantum Charge et au sort Flicker.",
+        items: ["Blade of the Heptaseas", "Sky Piercer", "Malefic Gun"],
+        emblem: "Emblème d'assassin",
+        talent: "Quantum Charge",
+        spell: "Flicker",
+      },
+      {
+        name: "Gold lane, emblème de combattant",
+        context:
+          "Les mêmes objets, talent et sort avec l'emblème de combattant : presque aussi joué, pour un taux de victoire mesuré nettement plus élevé.",
+        items: ["Blade of the Heptaseas", "Sky Piercer", "Malefic Gun"],
+        emblem: "Emblème de combattant",
+        talent: "Quantum Charge",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "natan",
+    summary:
+      "Tireur de Gold lane aux dégâts magiques, qui double ses tirs avec un clone inversé : un taux de victoire mesuré très élevé dans les parties courtes, sous la moyenne ensuite.",
+    analysis:
+      "Natan inflige des dégâts magiques avec tout son kit. Chaque fois que lui ou son clone touche un ennemi avec une compétence, son passif lui donne une charge d'Entanglement, jusqu'à six, qui augmente ses vitesses d'attaque et de déplacement ; ses projectiles d'attaque de base reviennent vers lui en bout de portée, en blessant de nouveau les ennemis sur leur chemin. Sa compétence 1 tire une masse d'énergie qui blesse les ennemis sur sa trajectoire. Sa compétence 2 lance un attracteur gravitationnel qui blesse et repousse les ennemis sur son passage, puis explose en bout de course en repoussant ceux qui l'entourent. L'ultime invoque pour dix secondes, à six unités de lui, un clone inversé qui reproduit ses déplacements et ses attaques en sens inverse avec une part de ses dégâts ; relancé, il échange sa place avec celle du clone, et chaque lancer réduit de moitié la recharge restante de ses autres compétences. Le clone disparaît si Natan s'éloigne trop.\n\n" +
+      "Ses chiffres mesurés sont au-dessus de la moyenne, et de mieux en mieux à mesure que le rang monte, sous la moyenne en Épique seulement ; il est très rarement banni et peu joué. C'est un héros de parties courtes : son taux de victoire est extrêmement élevé avant la douzième minute, encore au-dessus de la moyenne jusqu'à la quatorzième, puis sous la moyenne. Le patch 1.9.47 a raccourci la recharge de son ultime, dont il dépend beaucoup pour ses dégâts selon les développeurs, et le 2.1.67 a fixé son coût en mana. Son build le plus joué, de loin, associe Feather of Heaven, Concentrated Energy et Windtalker à l'emblème de combattant et au sort Aegis. Les mesures le placent nettement à l'aise face à Sun et Gloo, puis face à Zhask, Esmeralda et Popol and Kupa, et légèrement en difficulté face à Arlott, Lolita, Benedetta, Granger et Nolan ; son meilleur partenaire mesuré est Diggie.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Theory of Everything",
+        description:
+          "Ses compétences et celles de son clone qui touchent donnent des charges d'Entanglement, jusqu'à six, qui augmentent ses vitesses d'attaque et de déplacement. Ses projectiles d'attaque de base reviennent vers lui en bout de portée, en blessant de nouveau.",
+      },
+      {
+        type: "Skill 1",
+        name: "Superposition",
+        description: "Une masse d'énergie qui blesse les ennemis sur sa trajectoire.",
+      },
+      {
+        type: "Skill 2",
+        name: "Interference!",
+        description:
+          "Un attracteur gravitationnel qui blesse et repousse les ennemis sur son passage, puis explose en bout de course en repoussant ceux qui l'entourent.",
+      },
+      {
+        type: "Ultimate",
+        name: "Entropy?",
+        description:
+          "Invoque pour dix secondes un clone inversé qui reproduit en sens inverse ses déplacements et ses attaques, avec une part de ses dégâts. Relancé, Natan échange sa place avec le clone ; chaque lancer réduit de moitié la recharge restante de ses autres compétences.",
+      },
+    ],
+    strengths: [
+      "Taux de victoire mesuré extrêmement élevé dans les parties de moins de douze minutes",
+      "Un clone qui reproduit une part de ses attaques et compétences",
+      "Un ultime qui réduit de moitié la recharge de ses autres compétences",
+      "Nettement à l'aise face à Sun et Gloo selon les mesures",
+    ],
+    weaknesses: [
+      "Sous la moyenne après la quatorzième minute",
+      "Un clone qui disparaît s'il s'en éloigne trop",
+      "Légèrement en difficulté face à Arlott et Lolita selon les mesures",
+    ],
+    strongAgainst: ["sun", "gloo", "zhask", "esmeralda", "popol-and-kupa"],
+    weakAgainst: ["arlott", "lolita", "benedetta", "granger", "nolan"],
+    builds: [
+      {
+        name: "Gold lane",
+        context:
+          "De loin le build le plus joué en Gold lane, à chaque rang : Feather of Heaven ajoute des dégâts magiques à chaque attaque de base, avec vitesse d'attaque et vol de vie, Concentrated Energy accumule de la puissance magique et donne du vol de vie, et Windtalker fait toucher périodiquement jusqu'à trois ennemis à une attaque de base. Il est associé à l'emblème de combattant, au talent Weakness Finder et au sort Aegis.",
+        items: ["Feather of Heaven", "Concentrated Energy", "Windtalker"],
+        emblem: "Emblème de combattant",
+        talent: "Weakness Finder",
+        spell: "Aegis",
+      },
+      {
+        name: "Gold lane, Purify",
+        context: "Les mêmes objets avec Purify à la place d'Aegis : deuxième build le plus joué, pour un taux de victoire mesuré équivalent.",
+        items: ["Feather of Heaven", "Concentrated Energy", "Windtalker"],
+        emblem: "Emblème de combattant",
+        talent: "Weakness Finder",
+        spell: "Purify",
+      },
+    ],
+  },
+  {
+    slug: "claude",
+    summary:
+      "Tireur de Gold lane qui se bat à deux avec Dexter : chaque attaque de base est doublée, un reflet de Dexter permet d'échanger de place, et l'ultime arrose les ennemis proches en le protégeant d'un bouclier.",
+    analysis:
+      "Claude ne se bat jamais seul : son passif fait attaquer Dexter à chacune de ses attaques de base, sur la même cible, en reprenant une part de ses effets d'attaque. Sa compétence 1 envoie une onde en éventail qui blesse les ennemis, les ralentit et réduit leur vitesse d'attaque, et lui donne de la vitesse de déplacement et d'attaque pour chaque ennemi touché, doublée sur les héros, cumulable cinq fois. Sa compétence 2 place un reflet de Dexter qui attaque seul les ennemis proches et déclenche ses effets d'attaque ; relancée, elle lui fait échanger sa place avec le reflet. L'ultime fait tirer Claude et Dexter à toute vitesse sur les ennemis proches pendant trois secondes, sur deux ennemis à la fois, chaque tir comptant comme une attaque de base, et lui donne un petit bouclier à chaque coup.\n\n" +
+      "Ses chiffres mesurés sont faibles : taux de victoire nettement sous la moyenne de la Légende à la Gloire mythique, dans la moyenne seulement en Épique, alors qu'il est de plus en plus joué à mesure que le rang monte. Il est faible dans les parties de moins de douze minutes, puis proche de la moyenne sans la dépasser nettement. Les patchs 2.1.67 et 2.1.88 ont réduit les dégâts de l'ultime en début et en milieu de partie, son pic de puissance étant jugé trop précoce, tout en le rendant plus résistant en début de partie ; depuis le 2.1.67, ses compétences coûtent de nouveau du mana. Ses builds les plus joués, très dispersés, reposent sur Corrosion Scythe, Demon Hunter Sword et Golden Staff. Les mesures le placent nettement en difficulté face à Lesley, puis face à Aamon, Edith, Natan et Baxia, et à l'aise face à Lolita, Chang'e, Ixia, Balmond et Johnson ; ses meilleurs partenaires mesurés sont Harith et Dyrroth.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Battle Side-by-side",
+        description:
+          "Dexter attaque la même cible à chacune de ses attaques de base, en reprenant une part de ses effets d'attaque.",
+      },
+      {
+        type: "Skill 1",
+        name: "Art of Thievery",
+        description:
+          "Une onde en éventail qui blesse les ennemis, les ralentit et réduit leur vitesse d'attaque. Chaque ennemi touché lui donne de la vitesse de déplacement et d'attaque, doublée sur les héros, cumulable cinq fois.",
+      },
+      {
+        type: "Skill 2",
+        name: "Battle Mirror Image",
+        description:
+          "Place un reflet de Dexter qui attaque seul les ennemis proches et déclenche ses effets d'attaque. Relancée, Claude échange sa place avec le reflet.",
+      },
+      {
+        type: "Ultimate",
+        name: "Blazing Duet",
+        description:
+          "Claude et Dexter tirent à toute vitesse sur les ennemis proches pendant trois secondes, sur deux ennemis à la fois ; chaque tir compte comme une attaque de base et lui donne un petit bouclier.",
+      },
+    ],
+    strengths: [
+      "Des attaques de base doublées par Dexter",
+      "Une compétence 1 qui le rend plus rapide à chaque ennemi touché",
+      "Un reflet avec lequel échanger de place pour s'échapper",
+      "À l'aise face à Lolita et Chang'e selon les mesures",
+    ],
+    weaknesses: [
+      "Taux de victoire mesuré nettement sous la moyenne au-delà de l'Épique",
+      "Faible dans les parties de moins de douze minutes",
+      "Nettement en difficulté face à Lesley selon les mesures",
+    ],
+    strongAgainst: ["lolita", "chang-e", "ixia", "balmond", "johnson"],
+    weakAgainst: ["lesley", "aamon", "edith", "natan", "baxia"],
+    builds: [
+      {
+        name: "Gold lane",
+        context:
+          "Le build le plus joué en Gold lane, à chaque rang, dans des choix très dispersés : Corrosion Scythe ralentit la cible à chaque attaque de base, Demon Hunter Sword ajoute des dégâts selon ses PV actuels et rend des PV, et Golden Staff fait déclencher plusieurs fois les effets d'attaque. Il est associé à l'emblème de combattant, au talent Quantum Charge et au sort Purify.",
+        items: ["Corrosion Scythe", "Demon Hunter Sword", "Golden Staff"],
+        emblem: "Emblème de combattant",
+        talent: "Quantum Charge",
+        spell: "Purify",
+      },
+    ],
+  },
 ];

@@ -497,4 +497,138 @@ export const supports: HeroAnalysis[] = [
       },
     ],
   },
+  {
+    slug: "kaja",
+    summary:
+      "Support de roam qui saisit les héros ennemis au lasso : son ultime les piège dans une zone qu'il peut traîner avec lui, et sa compétence 2 le fait voler au-dessus des obstacles.",
+    analysis:
+      "Kaja paralyse tout ce qu'il touche : grâce à son passif, les dégâts de ses compétences ralentissent brièvement les héros et les unités invoquées ennemis et réduisent leurs dégâts pendant cinq secondes. Sa compétence 1 lance un anneau d'éclairs qui s'étend puis revient vers lui, blesse les ennemis touchés et lui rend des PV, moins pour les coups suivants. Sa compétence 2 le fait foncer vers la zone visée, insensible aux contrôles pendant le trajet : à l'arrivée, il repousse et étourdit les ennemis proches, puis passe en vol. En vol, il ignore les obstacles et gagne de la vitesse de déplacement, mais tourne moins facilement, et ses attaques de base, lancées en mouvement, blessent les ennemis autour de lui ; ses coups prolongent le vol, et la compétence 2 se recharge alors en quatre secondes. L'ultime lance un lasso d'éclairs sur une zone : après un court délai, les héros ennemis restés dedans sont blessés et piégés deux secondes et demie, et Kaja peut traîner le lasso, qui rétrécit et entraîne avec lui les ennemis à sa bordure, sans interrompre leurs compétences.\n\n" +
+      "Ses chiffres mesurés montrent un héros surtout redouté à haut niveau : il est parmi les plus bannis du jeu en Gloire mythique et souvent banni en Honneur mythique, presque jamais en Épique, pour un taux de victoire un peu sous la moyenne à chaque rang, plus bas aux premiers rangs. Il est au-dessus de la moyenne dans les parties de moins de quatorze minutes et sous la moyenne ensuite. Le patch 2.2.16 a raccourci la recharge de sa compétence 1 et ajouté de la régénération de PV selon sa puissance magique ; le 2.2.23 a rendu son vol plus maniable et plus facile à prolonger, et allongé légèrement le délai de l'ultime, en échange de quoi les cibles insensibles aux contrôles ne peuvent plus quitter la zone. Son build le plus joué associe Thunder Belt, Fleeting Time et Dominance Ice. Les mesures le placent nettement en difficulté face à Odette, puis face à Lunox, Zhask, Saber et Marcel, et à l'aise face à Valir, Akai, Grock, Baxia et Alpha ; ses meilleurs partenaires mesurés sont Kalea, Floryn et Saber.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Wings of Lightning",
+        description:
+          "Les dégâts de ses compétences ralentissent brièvement les héros et les unités invoquées ennemis et réduisent leurs dégâts pendant cinq secondes.",
+      },
+      {
+        type: "Skill 1",
+        name: "Ring of Order",
+        description:
+          "Un anneau d'éclairs qui s'étend puis revient vers lui, blesse les ennemis touchés et lui rend des PV, moins pour les coups suivants.",
+      },
+      {
+        type: "Skill 2",
+        name: "Soaring Wings",
+        description:
+          "Fonce vers la zone visée, insensible aux contrôles, puis repousse et étourdit les ennemis proches à l'arrivée et passe en vol : il ignore les obstacles, attaque en se déplaçant, et ses coups prolongent le vol. La compétence se recharge alors en quatre secondes.",
+      },
+      {
+        type: "Ultimate",
+        name: "Divine Binding",
+        description:
+          "Un lasso d'éclairs sur une zone : après un court délai, les héros ennemis restés dedans sont blessés et piégés deux secondes et demie. Kaja peut traîner le lasso, qui rétrécit et entraîne les ennemis à sa bordure.",
+      },
+    ],
+    strengths: [
+      "Un ultime qui piège plusieurs héros et les traîne avec lui",
+      "Des compétences qui ralentissent et affaiblissent tout ce qu'elles touchent",
+      "Insensible aux contrôles pendant le dash de sa compétence 2",
+      "Au-dessus de la moyenne dans les parties de moins de quatorze minutes",
+    ],
+    weaknesses: [
+      "Sous la moyenne après la quatorzième minute",
+      "Un vol qui limite sa capacité à tourner",
+      "Nettement en difficulté face à Odette selon les mesures",
+    ],
+    strongAgainst: ["valir", "akai", "grock", "baxia", "alpha"],
+    weakAgainst: ["odette", "lunox", "zhask", "saber", "marcel"],
+    builds: [
+      {
+        name: "Roam",
+        context:
+          "Le build le plus joué en roam tous rangs confondus, en Épique, en Honneur mythique et en Gloire mythique : Thunder Belt apporte PV, résistances et une attaque de base renforcée toutes les quatre secondes, Fleeting Time des PV, de la réduction de recharge et une recharge de l'ultime raccourcie à chaque élimination ou assistance, et Dominance Ice des résistances et une réduction des soins et boucliers des ennemis proches. Il est associé à l'emblème de soutien, au talent Quantum Charge et au sort Flicker.",
+        items: ["Thunder Belt", "Fleeting Time", "Dominance Ice"],
+        emblem: "Emblème de soutien",
+        talent: "Quantum Charge",
+        spell: "Flicker",
+      },
+      {
+        name: "Roam, Brute Force Breastplate",
+        context:
+          "Brute Force Breastplate à la place de Dominance Ice : deuxième build le plus joué tous rangs confondus et le plus joué en Légende et en Mythique, pour un taux de victoire mesuré un peu plus bas.",
+        items: ["Thunder Belt", "Fleeting Time", "Brute Force Breastplate"],
+        emblem: "Emblème de soutien",
+        talent: "Quantum Charge",
+        spell: "Flicker",
+      },
+    ],
+  },
+  {
+    slug: "diggie",
+    summary:
+      "Support de roam qui protège son équipe des contrôles : son ultime retire les effets négatifs des alliés proches et les rend insensibles aux contrôles, et sa mort ne l'empêche pas de continuer à jouer.",
+    analysis:
+      "Diggie reste utile même mort : à sa mort, son passif le ramène sous forme d'œuf, inciblable, capable de se déplacer et d'utiliser d'autres compétences, avant de réapparaître là où il se trouve. Sa compétence 1 lance une alarme-hibou qui reste en place jusqu'à vingt-cinq secondes, puis poursuit le premier ennemi à portée et explose en le blessant et en le ralentissant ; chaque héros touché lui donne des charges qui augmentent les dégâts de la compétence, dont il perd la moitié en mourant, et jusqu'à cinq alarmes peuvent exister en même temps. Sa compétence 2 marque un héros ennemi pendant quatre secondes, puis le ramène à sa position de départ en le blessant et en le ralentissant brièvement, plus tôt s'il sort du cercle. L'ultime retire tous les effets négatifs des héros alliés proches, lui compris, leur donne un bouclier et les rend insensibles aux contrôles pendant deux secondes.\n\n" +
+      "Ses chiffres mesurés sont parmi les meilleurs du jeu : l'un des cinq taux de victoire les plus élevés tous rangs confondus, de mieux en mieux à mesure que le rang monte, alors qu'il est l'un des héros les moins joués. Il est surtout fort dans les parties courtes, très au-dessus de la moyenne avant la douzième minute, puis de moins en moins, tout en restant au-dessus de la moyenne. Le patch 1.8.92 a réduit à deux secondes la durée de son ultime, jugé trop efficace contre les héros à contrôles, et le 2.1.88 a revu ses attributs et le coût en mana de ses compétences. Ses deux builds les plus joués partagent Flask of the Oasis et Fleeting Time et ont des taux de victoire mesurés très élevés, surtout avec Guardian Helmet. Les mesures le placent à l'aise face à Zhuxin, Alice, Obsidia, Fredrinn et Guinevere, et en difficulté face à Franco, Hanzo, Sun, Yin et Zhask ; ses meilleurs partenaires mesurés sont Baxia, Kalea et Saber, avec de très grands écarts.",
+    skills: [
+      {
+        type: "Passive",
+        name: "Young Again",
+        description:
+          "À sa mort, Diggie revient sous forme d'œuf, inciblable, capable de se déplacer et d'utiliser d'autres compétences, puis réapparaît là où il se trouve.",
+      },
+      {
+        type: "Skill 1",
+        name: "Auto Alarm Bomb",
+        description:
+          "Une alarme-hibou qui attend jusqu'à vingt-cinq secondes, poursuit le premier ennemi à portée et explose en blessant et en ralentissant. Les héros touchés augmentent les dégâts de la compétence ; jusqu'à cinq alarmes à la fois.",
+      },
+      {
+        type: "Skill 2",
+        name: "Reverse Time",
+        description:
+          "Marque un héros ennemi pendant quatre secondes, puis le ramène à sa position de départ en le blessant et en le ralentissant brièvement ; plus tôt s'il sort du cercle.",
+      },
+      {
+        type: "Ultimate",
+        name: "Time Journey",
+        description:
+          "Retire tous les effets négatifs des héros alliés proches, lui compris, leur donne un bouclier et les rend insensibles aux contrôles pendant deux secondes.",
+      },
+    ],
+    strengths: [
+      "Un ultime qui retire les effets négatifs et protège des contrôles les alliés proches",
+      "Toujours utile après sa mort, sous forme d'œuf inciblable",
+      "Taux de victoire mesuré parmi les plus élevés du jeu",
+      "À l'aise face à Zhuxin et Alice selon les mesures",
+    ],
+    weaknesses: [
+      "L'un des héros les moins joués",
+      "Un ultime à longue recharge",
+      "En difficulté face à Franco, Hanzo et Sun selon les mesures",
+    ],
+    strongAgainst: ["zhuxin", "alice", "obsidia", "fredrinn", "guinevere"],
+    weakAgainst: ["franco", "hanzo", "sun", "yin", "zhask"],
+    builds: [
+      {
+        name: "Roam",
+        context:
+          "Le build le plus joué en roam, à chaque rang, avec un taux de victoire mesuré très élevé : Flask of the Oasis renforce les soins et protège d'un bouclier supplémentaire un allié tombé bas, Fleeting Time raccourcit la recharge de l'ultime à chaque élimination ou assistance, et Guardian Helmet apporte beaucoup de PV et de régénération. Il est associé à l'emblème de soutien, au talent Focusing Mark et au sort Revitalize.",
+        items: ["Flask of the Oasis", "Fleeting Time", "Guardian Helmet"],
+        emblem: "Emblème de soutien",
+        talent: "Focusing Mark",
+        spell: "Revitalize",
+      },
+      {
+        name: "Roam, Dominance Ice",
+        context:
+          "Dominance Ice à la place de Guardian Helmet, pour des résistances et une réduction des soins et boucliers des ennemis proches : presque aussi joué, pour un taux de victoire mesuré un peu plus bas.",
+        items: ["Flask of the Oasis", "Fleeting Time", "Dominance Ice"],
+        emblem: "Emblème de soutien",
+        talent: "Focusing Mark",
+        spell: "Revitalize",
+      },
+    ],
+  },
 ];
