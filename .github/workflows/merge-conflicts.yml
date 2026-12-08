@@ -2,15 +2,16 @@ name: Merge conflicts
 
 # "merge conflict" label on pull requests that no longer apply cleanly to their
 # target branch: to rebase before review. Checked again on every push to develop
-# or main, which can make others conflict.
-#
-# Using pull_request_target is safe here: no code from the pull request is
-# checked out or run, a pinned action adds or removes the label.
+# or main, which can make others conflict, and every hour for pull requests
+# rebased in between. No pull_request_target: GitHub now blocks it on public
+# repositories by default, and the label needs a write token that a pull
+# request from a fork never gets.
 on:
   push:
     branches: [develop, main]
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
-    types: [opened, reopened, synchronize]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
 
 permissions: {}
 

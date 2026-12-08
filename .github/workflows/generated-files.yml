@@ -4,13 +4,13 @@ name: Generated files
 # would be overwritten the next night. A pull request touching them fails here;
 # the fix belongs in the scripts, or on the source wiki (see CONTRIBUTING.md).
 #
-# The action only accepts pull_request_target: under pull_request, a pull
-# request could edit this workflow to add itself to the trusted authors or
-# change the pattern. Safe here: no code from the pull request is checked out
-# or run, the action only reads the list of changed files, with a read-only
-# token, and this workflow comes from the target branch.
+# Runs on pull_request (GitHub now blocks pull_request_target on public
+# repositories by default). Nothing from the pull request is checked out or
+# run: the job only reads the list of changed files through the API, with a
+# read-only token. A pull request that edits this workflow to dodge the check
+# shows that edit in its diff, which the owner reviews before merging.
 on:
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
+  pull_request:
     types: [opened, reopened, synchronize]
 
 permissions: {}
@@ -22,8 +22,21 @@ jobs:
     permissions:
       pull-requests: read
     steps:
-      - uses: xalvarez/prevent-file-change-action@dbc67c205c9ed02aa39c497b422c24f364c3e8dd # v3.0.1
-        with:
-          githubToken: ${{ secrets.GITHUB_TOKEN }}
-          pattern: '^(src/data/game|public/visuels)/'
-          trustedAuthors: achedon12
+      - name: List the changed generated files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          if [ "$AUTHOR" = "achedon12" ] || [ "$AUTHOR" = "github-actions[bot]" ]; then
+            echo "Trusted author, generated files may change."
+            exit 0
+          fi
+          touched=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename' | grep -E '^(src/data/game|public/visuels)/' || true)
+          if [ -n "$touched" ]; then
+            echo "These files are regenerated every night and must not be edited by hand:"
+            echo "$touched"
+            exit 1
+          fi
+          echo "No generated file touched."
