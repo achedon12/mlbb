@@ -15,6 +15,13 @@
       "liquipedia": null
     },
     {
+      "version": "2.2.23a",
+      "title": "Patch 2.2.23a",
+      "link": "https://liquipedia.net/mobilelegends/Patch_2.2.23a",
+      "date": "2026-12-02",
+      "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.23a"
+    },
+    {
       "version": "2.2.23",
       "title": "Patch Notes 2.2.23",
       "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.23",
@@ -2779,6 +2786,209 @@
       "date": "2026-11-29",
       "source": "fandom",
       "liquipedia": null
+    },
+    "2.2.23a": {
+      "version": "2.2.23a",
+      "title": "Patch 2.2.23a",
+      "date": "2026-12-02",
+      "link": "https://liquipedia.net/mobilelegends/Patch_2.2.23a",
+      "source": "liquipedia",
+      "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.23a",
+      "toc": [
+        {
+          "level": 2,
+          "title": "I. Hero Adjustments",
+          "anchor": "i-hero-adjustments"
+        }
+      ],
+      "sections": [
+        {
+          "anchor": null,
+          "title": null,
+          "html": "<p>Highlights of patch 2.2.23a:</p>\n<ul><li>Hero Adjustments</li></ul>",
+          "role": null
+        },
+        {
+          "anchor": "i-hero-adjustments",
+          "title": "I. Hero Adjustments",
+          "html": "",
+          "role": "adjustments"
+        }
+      ],
+      "newHeroes": [],
+      "adjustments": [
+        {
+          "name": "Franco",
+          "type": "buff",
+          "intro": "",
+          "sections": [
+            {
+              "name": "Wasteland Force",
+              "category": "Passive",
+              "type": "buff",
+              "changes": [
+                {
+                  "label": "Max HP Recovered per Second After 5s Without Taking Damage",
+                  "before": "1%",
+                  "after": "2%"
+                }
+              ]
+            },
+            {
+              "name": "Iron Hook",
+              "category": "Skill 1",
+              "type": "buff",
+              "changes": [
+                {
+                  "label": "Cooldown",
+                  "before": "15-11s",
+                  "after": "14-10s"
+                },
+                {
+                  "label": "Mana Cost",
+                  "before": "135-160",
+                  "after": "95-145"
+                }
+              ]
+            }
+          ],
+          "slug": "franco"
+        },
+        {
+          "name": "Freya",
+          "type": "buff",
+          "intro": "",
+          "sections": [
+            {
+              "name": "Spirit Combo",
+              "category": "Skill 2",
+              "type": "buff",
+              "changes": [
+                {
+                  "label": "Damage Against Creeps",
+                  "before": "50%",
+                  "after": "70%"
+                }
+              ]
+            }
+          ],
+          "slug": "freya"
+        },
+        {
+          "name": "Joy",
+          "type": "buff",
+          "intro": "",
+          "sections": [
+            {
+              "name": "Meow, Rhythm of Joy!",
+              "category": "Skill 2",
+              "type": "buff",
+              "changes": [
+                {
+                  "label": "Cooldown",
+                  "before": "8s",
+                  "after": "7s"
+                }
+              ]
+            }
+          ],
+          "slug": "joy"
+        },
+        {
+          "name": "Karrie",
+          "type": "adjust",
+          "intro": "",
+          "sections": [
+            {
+              "name": "Lightwheel Mark",
+              "category": "Passive",
+              "type": "adjust",
+              "changes": [
+                {
+                  "text": "Fixed incorrect values in the Passive skill description."
+                }
+              ]
+            },
+            {
+              "name": "Phantom Step",
+              "category": "Skill 2",
+              "type": "adjust",
+              "changes": [
+                {
+                  "text": "Fixed an issue where Skill 2 damage did not scale with level in some cases."
+                }
+              ]
+            }
+          ],
+          "slug": "karrie"
+        },
+        {
+          "name": "Mathilda",
+          "type": "buff",
+          "intro": "",
+          "sections": [
+            {
+              "name": "Soul Bloom",
+              "category": "Skill 1",
+              "type": "buff",
+              "changes": [
+                {
+                  "text": "Slightly increased Mathilda's damage in early-to-mid-game team fights."
+                }
+              ]
+            }
+          ],
+          "slug": "mathilda"
+        },
+        {
+          "name": "Popol and Kupa",
+          "type": "adjust",
+          "intro": "",
+          "sections": [
+            {
+              "name": "Bite 'em, Kupa!",
+              "category": "Skill 1",
+              "type": "adjust",
+              "changes": [
+                {
+                  "text": "Removed Effect: Skill 1's Attack Speed bonus."
+                },
+                {
+                  "label": "Popol's Spear Base Damage",
+                  "before": "80-125",
+                  "after": "120-180"
+                },
+                {
+                  "label": "Kupa's Bite Base Damage",
+                  "before": "40-100",
+                  "after": "100-160"
+                }
+              ]
+            },
+            {
+              "name": "Kupa, Help!",
+              "category": "Skill 2",
+              "type": "buff",
+              "changes": [
+                {
+                  "label": "Base Shield",
+                  "before": "240-330",
+                  "after": "350 at all levels."
+                },
+                {
+                  "text": "New Effect: When Kupa returns, he removes Slow effects from Popol."
+                }
+              ]
+            }
+          ],
+          "slug": "popol-and-kupa"
+        }
+      ],
+      "balance": {
+        "buff": 4,
+        "nerf": 0,
+        "adjust": 2
+      }
     },
     "2.2.23": {
       "version": "2.2.23",

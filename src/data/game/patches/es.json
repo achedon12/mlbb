@@ -383,6 +383,209 @@
     "source": "fandom",
     "liquipedia": null
   },
+  "2.2.23a": {
+    "version": "2.2.23a",
+    "title": "Patch 2.2.23a",
+    "date": "2026-12-02",
+    "link": "https://liquipedia.net/mobilelegends/Patch_2.2.23a",
+    "source": "liquipedia",
+    "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.23a",
+    "toc": [
+      {
+        "level": 2,
+        "title": "I. Ajustes de héroe",
+        "anchor": "i-hero-adjustments"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<p>Aspectos destacados del parche 2.2.23a:</p>\n<ul><li>Ajustes de héroe</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. Ajustes de héroe",
+        "html": "",
+        "role": "adjustments"
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Franco",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Wasteland Force",
+            "category": "Pasivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "HP máximo recuperado por segundo después de 5 s sin recibir daño",
+                "before": "1%",
+                "after": "2%"
+              }
+            ]
+          },
+          {
+            "name": "Iron Hook",
+            "category": "Habilidad 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Enfriarse",
+                "before": "15-11s",
+                "after": "14-10s"
+              },
+              {
+                "label": "Costo de maná",
+                "before": "135-160",
+                "after": "95-145"
+              }
+            ]
+          }
+        ],
+        "slug": "franco"
+      },
+      {
+        "name": "Freya",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Spirit Combo",
+            "category": "Habilidad 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Daño contra los pelos de punta",
+                "before": "50%",
+                "after": "70%"
+              }
+            ]
+          }
+        ],
+        "slug": "freya"
+      },
+      {
+        "name": "Joy",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Meow, Rhythm of Joy!",
+            "category": "Habilidad 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Enfriarse",
+                "before": "8s",
+                "after": "7s"
+              }
+            ]
+          }
+        ],
+        "slug": "joy"
+      },
+      {
+        "name": "Karrie",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Lightwheel Mark",
+            "category": "Pasivo",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Se corrigieron valores incorrectos en la descripción de la habilidad pasiva."
+              }
+            ]
+          },
+          {
+            "name": "Phantom Step",
+            "category": "Habilidad 2",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Se solucionó un problema por el cual el daño de la Habilidad 2 no aumentaba con el nivel en algunos casos."
+              }
+            ]
+          }
+        ],
+        "slug": "karrie"
+      },
+      {
+        "name": "Mathilda",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Soul Bloom",
+            "category": "Habilidad 1",
+            "type": "buff",
+            "changes": [
+              {
+                "text": "Se aumentó ligeramente el daño de Mathilda en las peleas en equipo desde el principio hasta la mitad del juego."
+              }
+            ]
+          }
+        ],
+        "slug": "mathilda"
+      },
+      {
+        "name": "Popol and Kupa",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Bite 'em, Kupa!",
+            "category": "Habilidad 1",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Efecto eliminado: bonificación de velocidad de ataque de la habilidad 1."
+              },
+              {
+                "label": "Daño base de la lanza de Popol",
+                "before": "80-125",
+                "after": "120-180"
+              },
+              {
+                "label": "Daño base de mordedura de Kupa",
+                "before": "40-100",
+                "after": "100-160"
+              }
+            ]
+          },
+          {
+            "name": "Kupa, Help!",
+            "category": "Habilidad 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Escudo básico",
+                "before": "240-330",
+                "after": "350 at all levels."
+              },
+              {
+                "text": "Nuevo efecto: cuando Kupa regresa, elimina los efectos de ralentización de Popol."
+              }
+            ]
+          }
+        ],
+        "slug": "popol-and-kupa"
+      }
+    ],
+    "balance": {
+      "buff": 4,
+      "nerf": 0,
+      "adjust": 2
+    }
+  },
   "2.2.23": {
     "version": "2.2.23",
     "title": "Patch Notes 2.2.23",

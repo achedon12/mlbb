@@ -383,6 +383,209 @@
     "source": "fandom",
     "liquipedia": null
   },
+  "2.2.23a": {
+    "version": "2.2.23a",
+    "title": "Patch 2.2.23a",
+    "date": "2026-12-02",
+    "link": "https://liquipedia.net/mobilelegends/Patch_2.2.23a",
+    "source": "liquipedia",
+    "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.23a",
+    "toc": [
+      {
+        "level": 2,
+        "title": "I. Ajustements des héros",
+        "anchor": "i-hero-adjustments"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<p>Points forts du patch 2.2.23a :</p>\n<ul><li>Ajustements des héros</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. Ajustements des héros",
+        "html": "",
+        "role": "adjustments"
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Franco",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Wasteland Force",
+            "category": "Passif",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Max PV récupéré par seconde après 5 secondes sans subir de dégâts",
+                "before": "1%",
+                "after": "2%"
+              }
+            ]
+          },
+          {
+            "name": "Iron Hook",
+            "category": "Compétence 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Refroidir",
+                "before": "15-11s",
+                "after": "14-10s"
+              },
+              {
+                "label": "Coût en mana",
+                "before": "135-160",
+                "after": "95-145"
+              }
+            ]
+          }
+        ],
+        "slug": "franco"
+      },
+      {
+        "name": "Freya",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Spirit Combo",
+            "category": "Compétence 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Dommages contre les creeps",
+                "before": "50%",
+                "after": "70%"
+              }
+            ]
+          }
+        ],
+        "slug": "freya"
+      },
+      {
+        "name": "Joy",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Meow, Rhythm of Joy!",
+            "category": "Compétence 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Refroidir",
+                "before": "8s",
+                "after": "7s"
+              }
+            ]
+          }
+        ],
+        "slug": "joy"
+      },
+      {
+        "name": "Karrie",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Lightwheel Mark",
+            "category": "Passif",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Correction de valeurs incorrectes dans la description de la compétence passive."
+              }
+            ]
+          },
+          {
+            "name": "Phantom Step",
+            "category": "Compétence 2",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Correction d'un problème où les dégâts de la compétence 2 ne s'adaptaient pas au niveau dans certains cas."
+              }
+            ]
+          }
+        ],
+        "slug": "karrie"
+      },
+      {
+        "name": "Mathilda",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Soul Bloom",
+            "category": "Compétence 1",
+            "type": "buff",
+            "changes": [
+              {
+                "text": "Légère augmentation des dégâts de Mathilda dans les combats en équipe du début au milieu de la partie."
+              }
+            ]
+          }
+        ],
+        "slug": "mathilda"
+      },
+      {
+        "name": "Popol and Kupa",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Bite 'em, Kupa!",
+            "category": "Compétence 1",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Effet supprimé : bonus de vitesse d'attaque de la compétence 1."
+              },
+              {
+                "label": "Dégâts de la base de la lance de Popol",
+                "before": "80-125",
+                "after": "120-180"
+              },
+              {
+                "label": "Dégâts de la base de morsure de Kupa",
+                "before": "40-100",
+                "after": "100-160"
+              }
+            ]
+          },
+          {
+            "name": "Kupa, Help!",
+            "category": "Compétence 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Bouclier de base",
+                "before": "240-330",
+                "after": "350 at all levels."
+              },
+              {
+                "text": "Nouvel effet : lorsque Kupa revient, il supprime les effets de ralentissement de Popol."
+              }
+            ]
+          }
+        ],
+        "slug": "popol-and-kupa"
+      }
+    ],
+    "balance": {
+      "buff": 4,
+      "nerf": 0,
+      "adjust": 2
+    }
+  },
   "2.2.23": {
     "version": "2.2.23",
     "title": "Patch Notes 2.2.23",
@@ -3511,7 +3714,7 @@
       {
         "anchor": "iv-system-adjustments",
         "title": "IV. Ajustements du système",
-        "html": "<h3 id=\"a-ranked\"><span>A. Classé</span></h3>\n<ul><li>S40 se terminera à 21:59:59 le 16/06 (heure du serveur).</li>\n<li>S41 démarrera à partir de 00:00:00 le 17/06 (heure du serveur). Terminez des matchs classés pour réclamer des récompenses, notamment l'apparence saisonnière S41 : <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Zhask\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Zhask\" title=\"Zhask\" rel=\"noreferrer nofollow\" target=\"_blank\">Zhask</a></span></span> \"Icespawn Scourge\" et Bordure d'avatar S41 \"Brases écarlates\".</li></ul>\n<dl><dd>Nous vous souhaitons une expérience de jeu agréable et une progression fluide dans les classements !</dd></dl>\n<h3 id=\"b-highlights\"><span>B. Points forts</span></h3>\n<p><b>[Présentation des fonctionnalités]</b>\n</p>\n<ul><li>Après un match, les joueurs aux performances exceptionnelles auront la possibilité de générer des temps forts. Une fois confirmé, le cloud créera automatiquement les temps forts du match sans affecter les performances du jeu. Lorsque les faits saillants sont prêts, les joueurs peuvent les télécharger et les enregistrer, ou appuyer sur [Partager] pour les publier sur les réseaux sociaux.</li></ul>\n<p><b>[Règles]</b>\n</p>\n<ul><li>Les temps forts ne sont actuellement disponibles que dans les modes Classique et Classé.</li>\n<li>Prend en charge deux méthodes de génération de surlignage : [Utiliser un modèle] et [Sans modèle]. Les points forts du modèle incluent de la musique et des effets cinématographiques intégrés. Vous pouvez basculer entre ces méthodes avant chaque génération.</li>\n<li>Appuyez sur l'invite sur l'écran d'après-match pour créer la vidéo. Une fois prêt, vous pouvez le visionner via Live &gt; Mes vidéos.</li>\n<li>Si vous manquez l'invite sur l'écran d'après-match, vous pouvez également la créer via Live &gt; Mes vidéos &gt; Replays de match.</li></ul>\n<h3 id=\"c-other-adjustments\"><span>C. Autres ajustements</span></h3>\n<p><b>[Mise à jour du niveau de difficulté des héros]</b>\n</p>\n<ul><li>Pour fournir des rôles de héros plus précis et des références de difficulté en match, nous avons réévalué et mis à jour les niveaux de difficulté de la plupart des héros sur le serveur officiel. Les nouvelles notes refléteront mieux l’environnement actuel du match.</li>\n<li>Les modifications spécifiques ont été synchronisées avec l'écran de détails de chaque héros. N'hésitez pas à les consulter.</li></ul>\n<p><b>[Mises à jour de la statue sacrée de Twilight Coin]</b>\n</p>\n<ul><li><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Kimmy\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Kimmy\" title=\"Kimmy\" rel=\"noreferrer nofollow\" target=\"_blank\">Kimmy</a></span></span> La statue sacrée « Sky Blazer » sera bientôt disponible, estimée au 17/06. Restez à l'écoute.</li></ul>\n<p><b>[Optimisations de l'hôtel des ventes]</b>\n</p>\n<ul><li>Ajout d'un affichage du prix de vente récent aux écrans [Acheter] et [Vendre]. Appuyez pour afficher les 20 derniers prix de vente de l'article.</li></ul>",
+        "html": "<h3 id=\"a-ranked\"><span>A. Classé</span></h3>\n<ul><li>S40 se terminera à 21:59:59 le 16/06 (heure du serveur).</li>\n<li>S41 démarrera à partir de 00:00:00 le 17/06 (heure du serveur). Terminez des matchs classés pour réclamer des récompenses, notamment l'apparence saisonnière S41 : <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Zhask\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Zhask\" title=\"Zhask\" rel=\"noreferrer nofollow\" target=\"_blank\">Zhask</a></span></span> \"Icespawn Scourge\" et Bordure d'avatar S41 \"Brases écarlates\".</li></ul>\n<dl><dd>Nous vous souhaitons une expérience de jeu agréable et une progression fluide dans les classements !</dd></dl>\n<h3 id=\"b-highlights\"><span>B. Points forts</span></h3>\n<p><b>[Présentation des fonctionnalités]</b>\n</p>\n<ul><li>Après un match, les joueurs aux performances exceptionnelles auront la possibilité de générer des temps forts. Une fois confirmé, le cloud créera automatiquement les temps forts du match sans affecter les performances du jeu. Lorsque les faits saillants sont prêts, les joueurs peuvent les télécharger et les enregistrer, ou appuyer sur [Partager] pour les publier sur les réseaux sociaux.</li></ul>\n<p><b>[Règles]</b>\n</p>\n<ul><li>Les temps forts ne sont actuellement disponibles que dans les modes Classique et Classé.</li>\n<li>Prend en charge deux méthodes de génération de surlignage : [Utiliser un modèle] et [Sans modèle]. Les points forts du modèle incluent de la musique et des effets cinématographiques intégrés. Vous pouvez basculer entre ces méthodes avant chaque génération.</li>\n<li>Appuyez sur l'invite sur l'écran d'après-match pour créer la vidéo. Une fois prêt, vous pouvez le visionner via Live &gt; Mes vidéos.</li>\n<li>Si vous manquez l'invite sur l'écran d'après-match, vous pouvez également la créer via Live &gt; Mes vidéos &gt; Replays de match.</li></ul>\n<h3 id=\"c-other-adjustments\"><span>C. Autres ajustements</span></h3>\n<p><b>[Mise à jour du niveau de difficulté des héros]</b>\n</p>\n<ul><li>Pour fournir des rôles de héros plus précis et des références de difficulté en match, nous avons réévalué et mis à jour les niveaux de difficulté de la plupart des héros sur le serveur officiel. Les nouvelles notes refléteront mieux l’environnement actuel du match.</li>\n<li>Les modifications spécifiques ont été synchronisées avec l'écran de détails de chaque héros. N'hésitez pas à les consulter.</li></ul>\n<p><b>[Mises à jour de la statue sacrée de Twilight Coin]</b>\n</p>\n<ul><li><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Kimmy\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Kimmy\" title=\"Kimmy\" rel=\"noreferrer nofollow\" target=\"_blank\">Kimmy</a></span></span> \"Sky Blazer\" Sacred Statue will be available soon—estimated 06/17. Stay tuned.</li></ul>\n<p><b>[Optimisations de l'hôtel des ventes]</b>\n</p>\n<ul><li>Ajout d'un affichage du prix de vente récent aux écrans [Acheter] et [Vendre]. Appuyez pour afficher les 20 derniers prix de vente de l'article.</li></ul>",
         "role": null
       },
       {

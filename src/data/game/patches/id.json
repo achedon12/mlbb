@@ -383,6 +383,209 @@
     "source": "fandom",
     "liquipedia": null
   },
+  "2.2.23a": {
+    "version": "2.2.23a",
+    "title": "Patch 2.2.23a",
+    "date": "2026-12-02",
+    "link": "https://liquipedia.net/mobilelegends/Patch_2.2.23a",
+    "source": "liquipedia",
+    "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.23a",
+    "toc": [
+      {
+        "level": 2,
+        "title": "I. Penyesuaian Hero",
+        "anchor": "i-hero-adjustments"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<p>Sorotan dari patch 2.2.23a:</p>\n<ul><li>Penyesuaian Hero</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. Penyesuaian Hero",
+        "html": "",
+        "role": "adjustments"
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Franco",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Wasteland Force",
+            "category": "Pasif",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Maks HP Pulih per Detik Setelah 5 detik Tanpa Menerima Damage",
+                "before": "1%",
+                "after": "2%"
+              }
+            ]
+          },
+          {
+            "name": "Iron Hook",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Pendinginan",
+                "before": "15-11s",
+                "after": "14-10s"
+              },
+              {
+                "label": "Biaya Mana",
+                "before": "135-160",
+                "after": "95-145"
+              }
+            ]
+          }
+        ],
+        "slug": "franco"
+      },
+      {
+        "name": "Freya",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Spirit Combo",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage Terhadap Creep",
+                "before": "50%",
+                "after": "70%"
+              }
+            ]
+          }
+        ],
+        "slug": "freya"
+      },
+      {
+        "name": "Joy",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Meow, Rhythm of Joy!",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Pendinginan",
+                "before": "8s",
+                "after": "7s"
+              }
+            ]
+          }
+        ],
+        "slug": "joy"
+      },
+      {
+        "name": "Karrie",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Lightwheel Mark",
+            "category": "Pasif",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Memperbaiki nilai yang salah dalam deskripsi skill Pasif."
+              }
+            ]
+          },
+          {
+            "name": "Phantom Step",
+            "category": "Skill 2",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Memperbaiki masalah di mana damage Skill 2 tidak sesuai dengan level dalam beberapa kasus."
+              }
+            ]
+          }
+        ],
+        "slug": "karrie"
+      },
+      {
+        "name": "Mathilda",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Soul Bloom",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "text": "Sedikit meningkatkan damage Mathilda di pertarungan tim awal hingga pertengahan permainan."
+              }
+            ]
+          }
+        ],
+        "slug": "mathilda"
+      },
+      {
+        "name": "Popol and Kupa",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Bite 'em, Kupa!",
+            "category": "Skill 1",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Efek yang Dihapus: Bonus Kecepatan Serangan Skill 1."
+              },
+              {
+                "label": "Damage Pangkalan Tombak Popol",
+                "before": "80-125",
+                "after": "120-180"
+              },
+              {
+                "label": "Damage Dasar Gigitan Kupa",
+                "before": "40-100",
+                "after": "100-160"
+              }
+            ]
+          },
+          {
+            "name": "Kupa, Help!",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Perisai Dasar",
+                "before": "240-330",
+                "after": "350 at all levels."
+              },
+              {
+                "text": "Efek Baru: Saat Kupa kembali, dia menghilangkan efek Slow dari Popol."
+              }
+            ]
+          }
+        ],
+        "slug": "popol-and-kupa"
+      }
+    ],
+    "balance": {
+      "buff": 4,
+      "nerf": 0,
+      "adjust": 2
+    }
+  },
   "2.2.23": {
     "version": "2.2.23",
     "title": "Patch Notes 2.2.23",
