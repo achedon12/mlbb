@@ -563,7 +563,7 @@
   "beatrix": [
     {
       "name": "Mechanical Genius",
-      "description": "Son talent extraordinaire dans le domaine de la mécanique a permis à Beatrix de produire 4 armes d'une puissance de feu vraiment impressionnante. Attaque de base de Renner - Longshot : tirez un tir puissant dans la direction actuelle de l'ennemi, infligeant (+-535 % de 360 % de l'attaque physique totale) des dégâts physiques à la première cible touchée (ce tir peut être esquivé ou bloqué par d'autres. Inflige 50 % de dégâts aux creeps). Beatrix ne peut pas faire de critique et convertit chaque 1 % de chance de critique gagnée en 2 points d'attaque physique."
+      "description": "Son extraordinaire talent dans le domaine de la mécanique a permis à Beatrix de produire 4 armes d'une puissance de feu vraiment impressionnante. Attaque de base de Renner - Longshot : tirez un tir puissant dans la direction actuelle de l'ennemi, infligeant (+-400 % de 365 % de l'attaque physique totale) des dégâts physiques à la première cible touchée (ce tir peut être esquivé ou bloqué par d'autres. Inflige 50 % de dégâts aux creeps). Beatrix ne peut pas faire de critique et convertit chaque 1 % de chance de critique gagnée en 2 points d'attaque physique"
     },
     {
       "name": "Masterful Gunner",
@@ -588,9 +588,9 @@
       "name": "Renner's Apathy",
       "description": "Beatrix installe calmement Renner sur le champ de bataille et vise. En relâchant la compétence, elle inflige 700 (+2,8 points d'attaque physique totales) dégâts physiques au premier ennemi touché. Beatrix peut viser jusqu'à 8 secondes, et elle peut l'annuler plus tôt pour réduire le temps de recharge de 50 %. Ce tir peut pénétrer les sbires et n'inflige que 75 % de dégâts aux unités non-héros.",
       "cooldown": [
-        24,
-        21,
-        18
+        32,
+        28,
+        24
       ]
     }
   ],

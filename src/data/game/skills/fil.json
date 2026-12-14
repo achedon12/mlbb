@@ -563,7 +563,7 @@
   "beatrix": [
     {
       "name": "Mechanical Genius",
-      "description": "Ang kanyang pambihirang talento sa larangan ng mechanics ay nagbigay-daan kay Beatrix na makagawa ng 4 na (mga) armas ng tunay na kahanga-hangang lakas ng putok. Renner Basic Attack - Longshot: Magpaputok ng isang malakas na putok sa kasalukuyang direksyon ng kalaban, na humaharap (+-535% ng 360% Kabuuang Pisikal na Pag-atake) Pisikal na Damage sa unang target na tama (ang shot na ito ay maaaring iwasan, o ma-block ng iba. Magbibigay ng 50% damage sa mga kilabot). Si Beatrix ay hindi maka-crit, at ginagawang 2 Physical Attack ang bawat 1% na Critical Chance."
+      "description": "Ang kanyang pambihirang talento sa larangan ng mekanika ay nagbigay-daan sa Beatrix na makagawa ng 4 na (mga) sandata ng tunay na kahanga-hangang lakas ng putok. Renner Basic Attack - Longshot: Magpaputok ng isang malakas na putok sa kasalukuyang direksyon ng kalaban, na humaharap (+-400% ng 365% Kabuuang Pisikal na Pag-atake) Pisikal na Damage sa unang target na tama (ang shot na ito ay maaaring iwasan, o ma-block ng iba. Magbibigay ng 50% damage sa mga kilabot). Beatrix hindi maka-crit, at ginagawang 2 Physical Attack ang bawat 1% na Critical Chance"
     },
     {
       "name": "Masterful Gunner",
@@ -588,9 +588,9 @@
       "name": "Renner's Apathy",
       "description": "Beatrix mahinahong itinatakda si Renner sa larangan ng digmaan at naglalayon. Kapag ni-release ang skill, nakipag-deal siya ng 700 (+2.8 Total Physical Attack) Physical Damage sa unang hit ng kaaway. Ang Beatrix ay maaaring maghangad ng hanggang 8s, at maaari niya itong kanselahin nang maaga upang bawasan ang cooldown ng 50%. Ang shot na ito ay maaaring tumagos sa Minions at nagdudulot lamang ng 75% na damage sa mga non-hero unit.",
       "cooldown": [
-        24,
-        21,
-        18
+        32,
+        28,
+        24
       ]
     }
   ],

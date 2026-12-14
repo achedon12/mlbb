@@ -563,7 +563,7 @@
   "beatrix": [
     {
       "name": "Mechanical Genius",
-      "description": "Bakatnya yang luar biasa di bidang mekanik membuat Beatrix bisa menghasilkan 4 senjata dengan daya tembak yang sungguh menakjubkan. Renner Basic Attack - Longshot: Menembakkan tembakan kuat ke arah musuh saat ini, memberikan (+-535% dari 360% Total Serangan Fisik) Damage Fisik pada target pertama yang terkena (tembakan ini dapat dihindari, atau diblokir oleh orang lain. Menimbulkan 50% damage pada creep). Beatrix tidak dapat melakukan crit, dan mengubah setiap 1% Critical Chance yang didapat menjadi 2 Physical Attack"
+      "description": "Bakatnya yang luar biasa di bidang mekanik memungkinkan Beatrix menghasilkan 4 senjata dengan daya tembak yang benar-benar menakjubkan. Renner Basic Attack - Longshot: Menembakkan tembakan kuat ke arah musuh saat ini, memberikan (+-400% dari 365% Total Serangan Fisik) Damage Fisik pada target pertama yang terkena (tembakan ini dapat dihindari, atau diblokir oleh orang lain. Menimbulkan 50% damage pada creep). Beatrix tidak dapat melakukan krit, dan mengubah setiap 1% Peluang Kritis yang diperoleh menjadi 2 Serangan Fisik"
     },
     {
       "name": "Masterful Gunner",
@@ -588,9 +588,9 @@
       "name": "Renner's Apathy",
       "description": "Beatrix dengan tenang menyiapkan Renner di medan perang dan membidik. Saat melepaskan skill, dia memberikan 700(+2.8 Total Serangan Fisik) Damage Fisik kepada musuh pertama yang terkena serangannya. Beatrix dapat mengincar hingga 8 detik, dan dia dapat membatalkannya lebih awal untuk mengurangi cooldown sebesar 50%. Tembakan ini dapat menembus Minion dan hanya memberikan 75% damage kepada unit non-hero.",
       "cooldown": [
-        24,
-        21,
-        18
+        32,
+        28,
+        24
       ]
     }
   ],

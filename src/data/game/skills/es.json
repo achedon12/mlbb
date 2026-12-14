@@ -563,7 +563,7 @@
   "beatrix": [
     {
       "name": "Mechanical Genius",
-      "description": "Su extraordinario talento en el campo de la mecánica permitió a Beatrix producir 4 armas con una potencia de fuego verdaderamente impresionante. Ataque básico de Renner - Tiro largo: dispara un tiro poderoso en la dirección actual del enemigo, causando (+-535% del 360% del ataque físico total) daño físico al primer objetivo golpeado (este tiro puede ser esquivado o bloqueado por otros. Inflige 50% de daño a los creeps). Beatrix no puede hacer críticos y convierte cada 1% de probabilidad de crítico obtenido en 2 ataques físicos."
+      "description": "Su extraordinario talento en el campo de la mecánica permitió a Beatrix producir 4 armas con una potencia de fuego verdaderamente impresionante. Ataque básico de Renner - Tiro largo: dispara un tiro poderoso en la dirección actual del enemigo, causando (+-400% del 365% del ataque físico total) daño físico al primer objetivo golpeado (este tiro puede ser esquivado o bloqueado por otros. Inflige 50% de daño a los creeps). Beatrix no puede hacer críticos y convierte cada 1% de probabilidad de crítico obtenido en 2 ataques físicos"
     },
     {
       "name": "Masterful Gunner",
@@ -588,9 +588,9 @@
       "name": "Renner's Apathy",
       "description": "Beatrix coloca tranquilamente a Renner en el campo de batalla y apunta. Al liberar la habilidad, inflige 700 (+2,8 ataque físico total) de daño físico al primer enemigo golpeado. Beatrix puede apuntar hasta 8 segundos y puede cancelarlo temprano para reducir el tiempo de reutilización en un 50 %. Este disparo puede penetrar a los Minions y solo causa un 75% de daño a unidades que no son héroes.",
       "cooldown": [
-        24,
-        21,
-        18
+        32,
+        28,
+        24
       ]
     }
   ],

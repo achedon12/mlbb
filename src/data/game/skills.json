@@ -563,7 +563,7 @@
   "beatrix": [
     {
       "name": "Mechanical Genius",
-      "description": "Her extraordinary talent in the field of mechanics allowed Beatrix to produce 4 weapon(s) of truly awe-inspiring firepower. Renner Basic Attack - Longshot: Fire a powerful shot in the enemy's current direction, dealing (+-535% of 360% Total Physical Attack) Physical Damage to the first target hit (this shot can be dodged, or blocked by others. Deals 50% damage to creeps). Beatrix cannot crit, and converts every 1% Critical Chance gained into 2 Physical Attack"
+      "description": "Her extraordinary talent in the field of mechanics allowed Beatrix to produce 4 weapon(s) of truly awe-inspiring firepower. Renner Basic Attack - Longshot: Fire a powerful shot in the enemy's current direction, dealing (+-400% of 365% Total Physical Attack) Physical Damage to the first target hit (this shot can be dodged, or blocked by others. Deals 50% damage to creeps). Beatrix cannot crit, and converts every 1% Critical Chance gained into 2 Physical Attack"
     },
     {
       "name": "Masterful Gunner",
@@ -588,9 +588,9 @@
       "name": "Renner's Apathy",
       "description": "Beatrix calmly sets up Renner on the battlefield and takes aim. When releasing the skill, she deals 700 (+2.8 Total Physical Attack) Physical Damage to the first enemy hit. Beatrix can aim for up to 8s, and she can cancel it early to reduce the cooldown by 50%. This shot can penetrate Minions and only deals 75% damage to non-hero units.",
       "cooldown": [
-        24,
-        21,
-        18
+        32,
+        28,
+        24
       ]
     }
   ],

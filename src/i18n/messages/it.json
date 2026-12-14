@@ -7185,12 +7185,12 @@
     "continue": "Continuare"
   },
   "dailyNext": {
-    "label": "Prossimo gioco del giorno",
-    "quiz": "Il quiz di oggi è ancora da giocare",
-    "mlbbdle": "Il MLBBdle di oggi è ancora da giocare",
-    "mlbbdleOne": "Ancora un enigma MLBBdle oggi",
-    "allDone": "Hai fatto tutti i giochi di oggi. A domani!",
-    "streak": "{n} giorni di fila con i giochi del giorno",
+    "label": "La partita del giorno dopo",
+    "quiz": "Il quiz di oggi non è stato ancora giocato",
+    "mlbbdle": "L'MLBBdle di oggi non è ancora stato giocato",
+    "mlbbdleOne": "Un altro indovinello MLBBdle oggi",
+    "allDone": "Tutti i giochi della giornata sono fatti. Ci vediamo domani !",
+    "streak": "{n} giorni consecutivi sulle partite di oggi",
     "playQuiz": "Gioca al quiz",
     "playMlbbdle": "Gioca a MLBBdle"
   },
@@ -7228,10 +7228,10 @@
     "title": "Sostieni il progetto",
     "body": "MLBBDex è realizzato da una sola persona, nel tempo libero. Una donazione aiuta a pagare il server, il nome di dominio e le ore spese per mantenere aggiornati i dati.",
     "free": "Il sito rimane gratuito e senza pubblicità, che tu faccia una donazione o meno.",
-    "cardTitle": "Dex va avanti grazie a te ☕",
+    "cardTitle": "Dex sta scappando grazie a te ☕",
     "cardBody": "MLBBDex è gratuito e senza pubblicità. Una piccola donazione aiuta a pagare il server e il dominio.",
-    "afterMlbbdle": "Trovato! MLBBDex è gratuito e senza pubblicità: un caffè aiuta a mantenerlo così.",
-    "afterQuiz": "Quiz completato! MLBBDex è gratuito e senza pubblicità: un caffè aiuta a mantenerlo così.",
+    "afterMlbbdle": "Trovare ! MLBBDex è gratuito e senza pubblicità: un caffè aiuta a mantenerlo tale.",
+    "afterQuiz": "Quiz completato! MLBBDex è gratuito e senza pubblicità: un caffè aiuta a mantenerlo tale.",
     "later": "Dopo"
   }
 }

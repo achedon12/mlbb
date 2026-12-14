@@ -7185,12 +7185,12 @@
     "continue": "Continue"
   },
   "dailyNext": {
-    "label": "Next daily game",
-    "quiz": "Today's quiz is still to play",
-    "mlbbdle": "Today's MLBBdle is still to play",
-    "mlbbdleOne": "One MLBBdle puzzle left today",
-    "allDone": "All of today's games are done. See you tomorrow!",
-    "streak": "{n} days in a row on the daily games",
+    "label": "Next day game",
+    "quiz": "Today's quiz has not yet been played",
+    "mlbbdle": "Today's MLBBdle has not yet been played",
+    "mlbbdleOne": "Another MLBBdle riddle today",
+    "allDone": "All the games of the day are done. See you tomorrow !",
+    "streak": "{n} days in a row on today's games",
     "playQuiz": "Play the quiz",
     "playMlbbdle": "Play MLBBdle"
   },
@@ -7230,8 +7230,8 @@
     "free": "The site remains free and without advertising, whether you donate or not.",
     "cardTitle": "Dex is running thanks to you ☕",
     "cardBody": "MLBBDex is free and ad-free. A small donation helps pay for the server and domain.",
-    "afterMlbbdle": "Found it! MLBBDex is free and ad-free: a coffee helps keep it that way.",
-    "afterQuiz": "Quiz done! MLBBDex is free and ad-free: a coffee helps keep it that way.",
+    "afterMlbbdle": "Find ! MLBBDex is free and ad-free: a coffee helps keep it that way.",
+    "afterQuiz": "Quiz completed! MLBBDex is free and ad-free: a coffee helps keep it that way.",
     "later": "Later"
   }
 }

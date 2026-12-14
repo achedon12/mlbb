@@ -7185,14 +7185,14 @@
     "continue": "Magpatuloy"
   },
   "dailyNext": {
-    "label": "Susunod na laro ngayong araw",
-    "quiz": "Hindi mo pa nalalaro ang quiz ngayong araw",
-    "mlbbdle": "Hindi mo pa nalalaro ang MLBBdle ngayong araw",
-    "mlbbdleOne": "May isa pang MLBBdle puzzle ngayong araw",
-    "allDone": "Tapos na ang lahat ng laro ngayong araw. Kita tayo bukas!",
-    "streak": "{n} araw na sunod-sunod sa mga laro ng araw",
-    "playQuiz": "Laruin ang quiz",
-    "playMlbbdle": "Laruin ang MLBBdle"
+    "label": "Sa susunod na araw na laro",
+    "quiz": "Hindi pa nalalaro ang pagsusulit ngayon",
+    "mlbbdle": "Ang MLBBdle ngayon ay hindi pa nilalaro",
+    "mlbbdleOne": "Isa na namang MLBBdle bugtong ngayon",
+    "allDone": "Ang lahat ng mga laro ng araw ay tapos na. See you bukas!",
+    "streak": "{n} araw na magkakasunod sa mga laro ngayon",
+    "playQuiz": "I-play ang pagsusulit",
+    "playMlbbdle": "Maglaro ng MLBBdle"
   },
   "comeback": {
     "title": "Mula noong huli mong pagbisita, {date}",
@@ -7229,9 +7229,9 @@
     "body": "Ang MLBBDex ay ginawa ng isang solong tao, sa kanilang libreng oras. Ang isang donasyon ay tumutulong sa pagbabayad para sa server, domain name at mga oras na ginugol sa pagpapanatiling napapanahon ang data.",
     "free": "Ang site ay nananatiling libre at walang advertising, mag-donate ka man o hindi.",
     "cardTitle": "Tumatakbo si Dex salamat sa iyo ☕",
-    "cardBody": "Ang MLBBDex ay libre at walang ad. Ang isang maliit na donasyon ay nakakatulong sa pagbabayad para sa server at domain.",
-    "afterMlbbdle": "Nahanap mo! Libre at walang ads ang MLBBDex: nakakatulong ang isang kape para manatili itong ganito.",
-    "afterQuiz": "Tapos na ang quiz! Libre at walang ads ang MLBBDex: nakakatulong ang isang kape para manatili itong ganito.",
+    "cardBody": "Ang MLBBEx ay libre at walang ad. Ang isang maliit na donasyon ay nakakatulong sa pagbabayad para sa server at domain.",
+    "afterMlbbdle": "Hanapin ! Ang MLBBEx ay libre at walang ad: ang isang kape ay nakakatulong na panatilihin itong ganoon.",
+    "afterQuiz": "Tapos na ang pagsusulit! Ang MLBBEx ay libre at walang ad: ang isang kape ay nakakatulong na panatilihin itong ganoon.",
     "later": "Mamaya"
   }
 }

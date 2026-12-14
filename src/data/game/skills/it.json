@@ -563,7 +563,7 @@
   "beatrix": [
     {
       "name": "Mechanical Genius",
-      "description": "Il suo straordinario talento nel campo della meccanica ha permesso a Beatrix di produrre 4 armi di potenza di fuoco davvero impressionante. Attacco base Renner - Tiro lungo: spara un colpo potente nella direzione attuale del nemico, infliggendo (+-535% del 360% dell'attacco fisico totale) danni fisici al primo bersaglio colpito (questo colpo può essere schivato o bloccato da altri. Infligge il 50% dei danni ai creep). Beatrix non può effettuare colpi critici e converte ogni 1% di probabilità critica ottenuta in 2 attacchi fisici"
+      "description": "Il suo straordinario talento nel campo della meccanica ha permesso a Beatrix di produrre 4 armi dalla potenza di fuoco davvero impressionante. Attacco base Renner - Tiro lungo: spara un colpo potente nella direzione attuale del nemico, infliggendo (+-400% del 365% dell'attacco fisico totale) danni fisici al primo bersaglio colpito (questo colpo può essere schivato o bloccato da altri. Infligge il 50% dei danni ai creep). Beatrix non può effettuare colpi critici e converte ogni 1% di probabilità critica ottenuta in 2 attacchi fisici"
     },
     {
       "name": "Masterful Gunner",
@@ -588,9 +588,9 @@
       "name": "Renner's Apathy",
       "description": "Beatrix posiziona con calma Renner sul campo di battaglia e prende la mira. Quando rilascia l'abilità, infligge 700 (+2,8 Attacco fisico totale) danni fisici al primo nemico colpito. Beatrix può mirare fino a 8 secondi e può annullarlo in anticipo per ridurre il tempo di recupero del 50%. Questo colpo può penetrare i servitori e infligge solo il 75% dei danni alle unità non eroi.",
       "cooldown": [
-        24,
-        21,
-        18
+        32,
+        28,
+        24
       ]
     }
   ],
