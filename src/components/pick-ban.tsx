@@ -34,6 +34,12 @@ function criterionLabel(t: T, labels: Record<string, string>, criterion: string)
   return field === "since" || field === "until" ? t(`pages.pickBan.${field}`, { year: key }) : (labels[criterion] ?? key);
 }
 
+/** What the criterion is about ("Damage"); null for a year, whose label says it all. */
+function criterionField(t: T, criterion: string): string | null {
+  const field = criterion.split(".")[0];
+  return field === "since" || field === "until" ? null : t(`pages.mlbbdleUI.columns.${field}`);
+}
+
 /** What the hero has in that column: said after a mistake. */
 function valueOf(hero: MlbbdleHero, labels: Record<string, string>, criterion: string): string {
   const field = criterion.split(".")[0];
@@ -52,8 +58,11 @@ function Board({ game, heroes, labels }: { game: DailyGame<PickBanPuzzle, PickBa
   const cell = done ? null : selected !== null && grid[selected] === null ? selected : grid.indexOf(null);
   const score = pickBanScore(puzzle, grid);
   const left = grid.filter((g) => g === null).length;
-  const placeOf = (i: number) =>
-    `${t(`lanes.${puzzle.lanes[Math.floor(i / 3)]}`)} × ${criterionLabel(t, labels, puzzle.criteria[i % 3])}`;
+  const placeOf = (i: number) => {
+    const criterion = puzzle.criteria[i % 3];
+    const column = [criterionField(t, criterion), criterionLabel(t, labels, criterion)].filter(Boolean).join(": ");
+    return `${t(`lanes.${puzzle.lanes[Math.floor(i / 3)]}`)} × ${column}`;
+  };
 
   function choose(slug: string) {
     if (cell === null || cell < 0) return;
@@ -94,6 +103,7 @@ function Board({ game, heroes, labels }: { game: DailyGame<PickBanPuzzle, PickBa
             <td className="w-[19%]" />
             {puzzle.criteria.map((c) => (
               <th key={c} scope="col" className="hyphens-auto break-words px-0.5 pb-1 align-bottom text-xs font-semibold leading-tight text-chalk-100 sm:text-sm">
+                {criterionField(t, c) && <span className="block text-[0.7rem] font-normal text-chalk-400 sm:text-xs">{criterionField(t, c)}</span>}
                 {criterionLabel(t, labels, c)}
               </th>
             ))}

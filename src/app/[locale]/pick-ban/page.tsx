@@ -16,7 +16,7 @@ export default async function PickBanPage({ params }: Params) {
   const { locale } = await params;
   return (
     <DailyGamePage id="pick-ban" locale={locale} rules={4} links={[{ href: "/heroes", key: "heroes" }]}>
-      <ExtendMessages messages={messagesPage(locale, ["pages.dailyGame", "pages.pickBan"])}>
+      <ExtendMessages messages={messagesPage(locale, ["pages.dailyGame", "pages.pickBan", "pages.mlbbdleUI"])}>
         <PickBan {...mlbbdleRoster(locale)} />
       </ExtendMessages>
     </DailyGamePage>

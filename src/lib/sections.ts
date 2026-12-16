@@ -188,9 +188,10 @@ const ROW_EMBLEMS: ChipRow = {
 export const TOOL_GROUPS: Column[] = [
   { key: "toolsDraft", entries: [DRAFT, TEAM, STRATEGY, MATCHUPS, COMPARE] },
   { key: "toolsBuilds", entries: [BUILD, DAMAGE, TIER_MAKER] },
-  { key: "toolsAccount", entries: [COLLECTION, ACCOUNT_VALUE, WIN_RATE, DRAW] },
+  { key: "toolsAccount", entries: [COLLECTION, ACCOUNT_VALUE, WIN_RATE, DRAW, NICKNAME] },
+  // Fourth on purpose: the longest column stays in the panel's first row.
+  { key: "toolsGames", entries: [GAMES, MLBBDLE, QUIZ, PICK_BAN, DRAFT_SPY, EXACT_GOLD] },
   { key: "toolsMatch", entries: [TIMER, RETRIBUTION, SERVER_TIME] },
-  { key: "toolsGames", entries: [GAMES, MLBBDLE, QUIZ, PICK_BAN, DRAFT_SPY, EXACT_GOLD, NICKNAME] },
 ];
 
 // -- Sections ---------------------------------------------------------------------
@@ -280,7 +281,7 @@ export const FOOTER: FooterColumn[] = [
   { key: "heroes", links: [HEROES, FREE_ROTATION, COMPARE, SKINS, LORE].map(link) },
   { key: "meta", links: [TIER_LIST, STATISTICS, META, MATCHUPS, BUILDS].map(link) },
   { key: "guides", links: [GUIDES, ITEMS, EMBLEMS, SPELLS, MAP, GAME_MODES, RANKS].map(link) },
-  { key: "tools", links: [e("/tools", "tools", Wrench), DRAFT, TEAM, BUILD, MLBBDLE].map(link) },
+  { key: "tools", links: [e("/tools", "tools", Wrench), DRAFT, TEAM, BUILD, GAMES, MLBBDLE].map(link) },
   { key: "news", links: [NEWS_PAGE, PATCH_NOTES, EVENTS, ESPORTS, WATCH].map(link) },
   {
     key: "site",

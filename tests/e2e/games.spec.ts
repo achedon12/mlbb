@@ -235,9 +235,9 @@ test.describe("quiz", () => {
     await expect(page.getByText(/r[ée]sultat copi[ée]/i)).toBeVisible();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(`${points}/${max}`);
     expect((await storage<{ joues: number }>(page, "mlbb_quiz_stats"))?.joues).toBe(1);
-    // MLBBdle, not played today, is offered next.
+    // The next daily game not played yet is offered.
     const next = page.getByRole("region", { name: /jeu du jour suivant/i });
-    await expect(next.getByRole("link", { name: /jouer au mlbbdle/i })).toHaveAttribute("href", /\/fr\/mlbbdle$/);
+    await expect(next.getByRole("link", { name: /pick & ban/i })).toHaveAttribute("href", /\/fr\/pick-ban$/);
 
     // Back on the page, the finished challenge opens on its summary.
     await page.reload();

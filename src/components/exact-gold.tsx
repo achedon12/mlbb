@@ -95,7 +95,7 @@ function Board({ game, items }: { game: DailyGame<ExactGoldPuzzle, GoldState> } 
                   full && !picked && !done && "opacity-50",
                 )}
               >
-                {item?.icon && <LightImage src={item.icon} alt="" width={56} height={56} className="size-12 sm:size-14" />}
+                {item?.icon && <LightImage src={item.icon} alt="" width={56} height={56} className="size-12 rounded-full sm:size-14" />}
                 <span className="text-xs font-semibold leading-tight text-chalk-100 sm:text-sm">{item?.name ?? slug}</span>
                 {done && <span className="text-xs tabular-nums text-gold-400">{format.format(price)}</span>}
               </button>
@@ -125,7 +125,7 @@ function Board({ game, items }: { game: DailyGame<ExactGoldPuzzle, GoldState> } 
                 <span className="flex shrink-0 gap-1">
                   {attempt.map((slug) =>
                     items[slug]?.icon ? (
-                      <LightImage key={slug} src={items[slug].icon} alt={items[slug].name} width={36} height={36} className="size-9" />
+                      <LightImage key={slug} src={items[slug].icon} alt={items[slug].name} width={36} height={36} className="size-9 rounded-full" />
                     ) : null,
                   )}
                 </span>
