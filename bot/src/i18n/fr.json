@@ -487,6 +487,8 @@
       "advanceBody": "Les prochains changements sont sur le serveur de test.",
       "esportsTitle": "Esport : {name}",
       "esportsWinner": "Vainqueur : {winner}",
+      "updateTitle": "Quoi de neuf chez MLBBDex",
+      "updateSettings": "Salon et désactivation : /configurer",
       "testTitle": "Message de test MLBBDex",
       "testBody": "Les annonces seront publiées dans ce salon."
     },

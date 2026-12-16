@@ -45,6 +45,8 @@ export interface DeliveryDeps {
    * Absent in tests, where every channel belongs.
    */
   ownsChannel?: (guildId: string, channelId: string) => Promise<boolean>;
+  /** The server's default channel (Discord's system channel), null when the bot cannot post there. */
+  defaultChannel?: (guildId: string) => Promise<string | null>;
   now?: () => number;
 }
 
@@ -149,6 +151,18 @@ export class DeliveryService {
     return summary;
   }
 
+  /**
+   * Where to post: the configured channel; without one (a bot update), the
+   * server's default channel, else one its owner already gave the bot. Null
+   * when none of them is a channel of this server the bot can post in.
+   */
+  private async channelOf(target: Announcement["targets"][number]): Promise<string | null> {
+    const owned = async (id: string | null) =>
+      id && (!this.deps.ownsChannel || (await this.deps.ownsChannel(target.guildId, id))) ? id : null;
+    if (target.channelId) return owned(target.channelId);
+    return (await this.deps.defaultChannel?.(target.guildId)) ?? owned(target.fallbackChannelId);
+  }
+
   private async deliver(
     a: Announcement,
     target: Announcement["targets"][number],
@@ -164,13 +178,14 @@ export class DeliveryService {
       return;
     }
     try {
-      if (this.deps.ownsChannel && !(await this.deps.ownsChannel(target.guildId, target.channelId))) {
+      const channelId = await this.channelOf(target);
+      if (!channelId) {
         this.retries.delete(key);
         summary.forbidden++;
-        reports.push({ ...base, status: "forbidden", error: "channel not in this server" });
+        reports.push({ ...base, status: "forbidden", error: target.channelId ? "channel not in this server" : "no default channel" });
         return;
       }
-      const { id } = await this.deps.poster.post(target.channelId, message);
+      const { id } = await this.deps.poster.post(channelId, message);
       this.sent.set(key, { messageId: id, at: this.now() });
       this.retries.delete(key);
       summary.sent++;

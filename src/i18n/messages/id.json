@@ -4316,7 +4316,10 @@
       },
       "dailyPickBan": "Channel Pick & Ban",
       "dailyDraftSpy": "Channel Draft Spy",
-      "dailyExactGold": "Channel Exact Gold"
+      "dailyExactGold": "Channel Exact Gold",
+      "botUpdates": "Yang baru di bot",
+      "defaultChannel": "Channel default server",
+      "botUpdatesHelp": "Pesan singkat saat bot punya fitur baru, tanpa mention. Channel default adalah channel pesan sistem Discord; jika tidak tersedia, bot memakai channel yang sudah dipilih di sini."
     },
     "botAdmin": {
       "title": "Administrasi bot",

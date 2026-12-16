@@ -6,6 +6,7 @@ import { heroArt } from "@/components/hero-art";
 import { artOf } from "@/components/tool-art";
 import { normalizeNameSkin } from "@/lib/utils";
 import type { GeneratedHero, Skin } from "@/lib/types";
+import heroRows from "@/data/game/heroes.json";
 import visualSources from "@/data/game/visual-sources.json";
 
 const NOW = Date.UTC(2026, 10, 19, 12);
@@ -140,11 +141,15 @@ describe("collaborationOf", () => {
 
 describe("catalogue as the site reads it", () => {
   it("lists no unreleased hero and no unreleased skin", () => {
-    expect(heroesBySlug.has("dori")).toBe(false);
+    // Read from the synced file: a hero announced today is released tomorrow.
+    const rows = heroRows as { slug: string; released?: boolean }[];
+    for (const { slug } of rows.filter((h) => h.released === false)) {
+      expect(heroesBySlug.has(slug), slug).toBe(false);
+      expect(illustrations[slug], slug).toBeUndefined();
+    }
     for (const h of allHeroes) {
       for (const s of h.skins) expect(s.availability, `${h.slug} ${s.name}`).not.toBe("Upcoming");
     }
-    expect(illustrations.dori).toBeUndefined();
   });
 
   it("shows no altered or mismatched artwork the audit of November 2026 found", () => {

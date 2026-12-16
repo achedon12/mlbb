@@ -91,7 +91,15 @@ async function guildEmojis(guildId: string): Promise<Emoji[] | null> {
   });
 }
 
-const delivery = site ? new DeliveryService({ site, poster, siteUrl: config.SITE_URL, ownsChannel }) : null;
+const delivery = site
+  ? new DeliveryService({
+      site,
+      poster,
+      siteUrl: config.SITE_URL,
+      ownsChannel,
+      defaultChannel: async (guildId) => (await fleet.channels(guildId))?.defaultChannelId ?? null,
+    })
+  : null;
 const daily = site
   ? new DailyPoster({ site, poster, siteUrl: config.SITE_URL, botId: clientId, ownsChannel })
   : null;

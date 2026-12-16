@@ -31,6 +31,7 @@ function input(): SettingsInput {
     announcements: Object.fromEntries(ANNOUNCEMENT_TYPES.map((t) => [t, { channelId: null, roleId: null }])) as SettingsInput["announcements"],
     dailyMlbbdleChannelId: null,
     dailyQuizChannelId: null, dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null,
+    botUpdates: { off: false, channelId: null },
     dailyHourUtc: 12,
     welcome: { channelId: null, message: null },
     goodbye: { channelId: null, message: null },

@@ -4316,7 +4316,10 @@
       },
       "dailyPickBan": "ช่อง Pick & Ban",
       "dailyDraftSpy": "ช่อง Draft Spy",
-      "dailyExactGold": "ช่อง Exact Gold"
+      "dailyExactGold": "ช่อง Exact Gold",
+      "botUpdates": "มีอะไรใหม่ในบอท",
+      "defaultChannel": "ช่องเริ่มต้นของเซิร์ฟเวอร์",
+      "botUpdatesHelp": "ข้อความสั้นๆ เมื่อบอทมีฟีเจอร์ใหม่ โดยไม่แท็กใคร ช่องเริ่มต้นคือช่องข้อความระบบของ Discord หากใช้ไม่ได้ บอทจะใช้ช่องที่เลือกไว้แล้วที่นี่"
     },
     "botAdmin": {
       "title": "การจัดการบอท",

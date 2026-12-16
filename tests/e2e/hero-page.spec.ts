@@ -92,7 +92,8 @@ test("without a written analysis, the tab opens on the measured essentials", asy
   await page.goto(`/fr/heroes/${heroWithoutAnalysis}`);
   const panel = openPanel(page);
   await expect(panel.getByRole("heading", { name: /^l'essentiel$/i })).toBeVisible();
-  await expect(panel).toContainText(/contré par/i);
+  // A hero released this week is not measured yet, and the page says so.
+  await expect(panel).toContainText(/contré par|pas encore assez joué/i);
   await expect(panel).not.toContainText(/pas encore d'analyse écrite/i);
   // The missing analysis is a footnote with its way to help, not the title.
   await expect(panel.getByRole("link", { name: /contribuer/i })).toHaveAttribute("href", /\/contribute$/);

@@ -1,6 +1,6 @@
 import type { RESTPostAPIChannelMessageJSONBody } from "discord.js";
 import type { Locale } from "../i18n/index.js";
-import { PAYLOADS, type AnnouncementType } from "../site/schemas.js";
+import { PAYLOADS, type PostType } from "../site/schemas.js";
 import { baseEmbed, clip, COLORS, openRow, withDex, type View, makeView } from "./common.js";
 
 /**
@@ -11,12 +11,13 @@ import { baseEmbed, clip, COLORS, openRow, withDex, type View, makeView } from "
  * @everyone, @here or anyone else, whatever text it carries.
  */
 
-const COLOR_BY_TYPE: Record<AnnouncementType, number> = {
+const COLOR_BY_TYPE: Record<PostType, number> = {
   patches: COLORS.green,
   skins: COLORS.brand,
   events: COLORS.azure,
   advanceServer: COLORS.night,
   esports: COLORS.blood,
+  botUpdates: COLORS.brand,
 };
 
 /** Mention settings of every bot post: nothing, or exactly the configured role. */
@@ -41,7 +42,7 @@ export function monthName(month: string, locale: Locale): string {
 }
 
 export function announcementMessage(
-  type: AnnouncementType,
+  type: PostType,
   payload: unknown,
   locale: Locale,
   roleId: string | null,
@@ -95,6 +96,16 @@ export function announcementMessage(
       path = p.data.url;
       embed.setTitle(clip(view.t("ui.announce.esportsTitle", { name: p.data.name }), 256));
       if (p.data.winner) embed.setDescription(view.t("ui.announce.esportsWinner", { winner: p.data.winner }));
+      break;
+    }
+    case "botUpdates": {
+      const p = PAYLOADS.botUpdates.safeParse(payload);
+      if (!p.success) return null;
+      path = p.data.url;
+      const items = p.data.items[locale] ?? p.data.items.en;
+      embed
+        .setTitle(view.t("ui.announce.updateTitle"))
+        .setDescription(clip([...items.map((line) => `• ${line}`), "", `-# ${view.t("ui.announce.updateSettings")}`].join("\n"), 4096));
       break;
     }
   }

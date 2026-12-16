@@ -4316,7 +4316,10 @@
       },
       "dailyPickBan": "Канал Pick & Ban",
       "dailyDraftSpy": "Канал Draft Spy",
-      "dailyExactGold": "Канал Exact Gold"
+      "dailyExactGold": "Канал Exact Gold",
+      "botUpdates": "Новое в боте",
+      "defaultChannel": "Канал сервера по умолчанию",
+      "botUpdatesHelp": "Короткое сообщение о новых функциях бота, без упоминаний. Канал по умолчанию — канал системных сообщений Discord; если он недоступен, бот использует канал, уже выбранный здесь."
     },
     "botAdmin": {
       "title": "Администрирование бота",

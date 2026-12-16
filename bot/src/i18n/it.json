@@ -487,6 +487,8 @@
       "advanceBody": "Le prossime modifiche sono sul server di prova.",
       "esportsTitle": "Esport: {name}",
       "esportsWinner": "Vincitore: {winner}",
+      "updateTitle": "Novità di MLBBDex",
+      "updateSettings": "Cambia canale o disattiva: /configura",
       "testTitle": "Messaggio di prova MLBBDex",
       "testBody": "Gli annunci verranno pubblicati in questo canale."
     },

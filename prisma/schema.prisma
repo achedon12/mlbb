@@ -101,6 +101,12 @@ model GuildSettings {
 
   updatedAt DateTime @updatedAt
 
+  /// "What's new in the bot" posts: on unless the owner turned them off, in
+  /// this channel, or in the server's own default channel (Discord's system
+  /// channel) when null.
+  botUpdatesOff       Boolean @default(false)
+  botUpdatesChannelId String? @db.VarChar(20)
+
   /// The hourly daily-post round reads one hour's servers only.
   @@index([dailyHourUtc])
 }

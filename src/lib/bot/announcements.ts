@@ -1,5 +1,6 @@
 import { compareVersions } from "@/lib/patch-version";
-import type { AnnouncementType } from "./settings";
+import { ANNOUNCEMENT_TYPES, BOT_UPDATES, DAILY_CHANNEL_FIELDS, type PostType } from "./kinds";
+import type { BotUpdate } from "./updates";
 
 /**
  * Announcements: what the bot posts, detected in the site's own data. Pure
@@ -15,7 +16,7 @@ import type { AnnouncementType } from "./settings";
  */
 
 export interface Candidate {
-  type: AnnouncementType;
+  type: PostType;
   key: string;
   payload: Record<string, unknown>;
 }
@@ -28,6 +29,8 @@ export interface Sources {
   months: { month: string; total: number; starlight: string[] }[];
   /** Advance Server versions, newest first. */
   advance: { version: string; title: string; date: string | null }[];
+  /** The bot's own updates, newest first. */
+  updates: BotUpdate[];
   tournaments: { slug: string; name: string; champion: string | null; endDate: string | null; lastMatch: string | null }[];
 }
 
@@ -103,6 +106,12 @@ export function detect(sources: Sources, today: string): Candidate[] {
     });
   }
 
+  // What's new in the bot: the newest update only, while it is recent.
+  const update = sources.updates[0];
+  if (update && update.date >= since) {
+    out.push({ type: BOT_UPDATES, key: update.version, payload: { version: update.version, url: update.url, items: update.items } });
+  }
+
   // Esports: a tournament that crowned its champion in the window.
   for (const t of sources.tournaments) {
     const ended = t.lastMatch ?? t.endDate;
@@ -119,7 +128,8 @@ export function detect(sources: Sources, today: string): Candidate[] {
 /**
  * Rows to insert: the candidates, flagged `silent` for the types the
  * database has never seen. The insertion itself skips (type, key) pairs
- * already there, which is what makes the whole run idempotent.
+ * already there, which is what makes the whole run idempotent. The bot's
+ * own updates are never a baseline: each one is written to be posted.
  */
 export function plan(candidates: Candidate[], knownTypes: ReadonlySet<string>): (Candidate & { silent: boolean })[] {
   const seen = new Set<string>();
@@ -127,7 +137,7 @@ export function plan(candidates: Candidate[], knownTypes: ReadonlySet<string>): 
     const id = `${c.type}|${c.key}`;
     if (seen.has(id)) return [];
     seen.add(id);
-    return [{ ...c, silent: !knownTypes.has(c.type) }];
+    return [{ ...c, silent: c.type !== BOT_UPDATES && !knownTypes.has(c.type) }];
   });
 }
 
@@ -154,17 +164,31 @@ export interface GuildTarget {
 
 export interface Target {
   guildId: string;
-  channelId: string;
+  /** Null for a bot update: the bot finds the server's default channel. */
+  channelId: string | null;
+  /** A bot update's second choice, when the server has no usable default channel. */
+  fallbackChannelId?: string | null;
   roleId: string | null;
   locale: string;
 }
+
+/** A channel the owner already gave the bot for its posts, announcements first. */
+const chosenChannel = (settings: GuildTarget["settings"]): string | null => {
+  const usable = (id: unknown): id is string => typeof id === "string" && id !== "";
+  for (const type of ANNOUNCEMENT_TYPES) {
+    const id = settings[`${type}ChannelId`];
+    if (usable(id) && settings[`${type}Failing`] !== true) return id;
+  }
+  return DAILY_CHANNEL_FIELDS.map((field) => settings[field]).find(usable) ?? null;
+};
 
 /**
  * Servers still to receive each announcement: the type has a channel, the
  * channel is not marked failing, the bot was already there when the
  * announcement was made (a new server does not get last week's news), and
  * no delivery is recorded yet. `limit` caps the targets of one answer: the
- * bot asks again after delivering them.
+ * bot asks again after delivering them. A bot update goes to every server
+ * that did not turn these posts off, without a channel of its own.
  */
 export function pendingTargets(
   announcements: StoredAnnouncement[],
@@ -179,6 +203,20 @@ export function pendingTargets(
     const targets: Target[] = [];
     for (const g of guilds) {
       if (left <= 0) break;
+      if (announcement.type === BOT_UPDATES) {
+        if (g.settings.botUpdatesOff === true || g.joinedAt > announcement.createdAt) continue;
+        if (delivered.has(`${announcement.id}|${g.guildId}`)) continue;
+        const own = g.settings.botUpdatesChannelId;
+        targets.push({
+          guildId: g.guildId,
+          channelId: typeof own === "string" && own ? own : null,
+          fallbackChannelId: chosenChannel(g.settings),
+          roleId: null,
+          locale: g.locale,
+        });
+        left -= 1;
+        continue;
+      }
       const channelId = g.settings[`${announcement.type}ChannelId`];
       if (typeof channelId !== "string" || !channelId) continue;
       if (g.settings[`${announcement.type}Failing`] === true) continue;

@@ -134,6 +134,8 @@ Everything is free: no plans, no paywall, no payment code.
   the default), one `autoRoleFailing` with its `autoRoleFailReason`
   (`bot` or `granter`), and `autoRolesConfiguredBy`, the Discord id of the
   manager who chose them.
+  For the bot's own updates: `botUpdatesOff` (default false) and
+  `botUpdatesChannelId` (null = the server's default channel).
 - `RoleMenu`: id, guildId (cascade with the guild), channelId, title
   (≤ 100), description (≤ 1000, null = the bot's default sentence),
   mode (`single` or `multiple`), options (JSON, 1 to 25
@@ -197,6 +199,13 @@ Everything is free: no plans, no paywall, no payment code.
   data: new patch in `patches.json`, new skins in `skins.json`, events,
   advance server, esports results — detected at site start and after each
   data deploy, idempotent by (type, key)).
+  A `botUpdates` announcement (what's new in the bot, written in
+  `src/lib/bot/updates.ts`) targets every server that did not turn it off:
+  `channelId` is null unless the owner picked one, and the bot posts in the
+  server's default channel (Discord's system channel), else in
+  `fallbackChannelId`, a channel the owner already chose for another post,
+  else nowhere. No mention, once per version. To announce an update: bump
+  `version` in `bot/package.json` and add its notes in the same change.
 - `POST /api/bot/deliveries` — `[{announcementId, guildId, status, messageId?, error?}]`
   (up to 500; `announcementId` as a number or a numeric string), written
   as one bulk upsert.
