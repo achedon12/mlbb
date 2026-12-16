@@ -68,3 +68,6 @@ next-env.d.ts
 
 # Screenshot reader of the account value estimator, copied from node_modules (scripts/copy-ocr-assets.mjs)
 /public/ocr/
+
+# Answers of the community API kept between sync steps and runs (scripts/arena-client.mjs)
+/.cache/

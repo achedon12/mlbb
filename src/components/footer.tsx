@@ -130,7 +130,11 @@ export function Footer({ locale, year }: { locale: Locale; year: number }) {
       </div>
 
       <div className="border-t border-night-800">
-        <p className="page-wrap py-3 text-xs text-chalk-500">{t("footer.sources")}</p>
+        <p className="page-wrap py-3 text-xs text-chalk-500">
+          {t("footer.sources")}{" "}
+          {/* Wording required by the API's author, kept as is in every language. */}
+          <span lang="en">Data from Rone Arena API. Game data © Moonton.</span>
+        </p>
       </div>
 
       <div className="border-t border-night-800">
