@@ -167,7 +167,7 @@ describe("arena client: lifetime per address", () => {
     ["/academy/heroes/Aulus/recommended?size=100", MEASURES_TTL],
     ["/heroes/rank?size=200&rank=all", MEASURES_TTL],
     ["/heroes/Akai/compatibility?days=30&rank=all", MEASURES_TTL],
-    ["/heroes?size=200", CATALOGUE_TTL],
+    ["/heroes?size=200", MEASURES_TTL],
     ["/heroes/Akai?lang=en", CATALOGUE_TTL],
     ["/heroes/Akai/skill-combos", CATALOGUE_TTL],
     ["/academy/emblems?size=200", CATALOGUE_TTL],

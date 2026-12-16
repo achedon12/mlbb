@@ -48,6 +48,7 @@ import {
   isWithheldArtwork,
   normalizeNameSkin,
 } from "./gallery.mjs";
+import { fillReleaseDates, listedNames } from "./new-heroes.mjs";
 import { isReleasedHero } from "./release.mjs";
 import { mergeSkins, parseLiquipediaSkins } from "./skin-sources.mjs";
 import { differentImages, manifestRecord, refreshDecision, refreshedRecord } from "./visual-refresh.mjs";
@@ -1915,7 +1916,7 @@ async function monsters() {
 async function officialHeroes() {
   try {
     const answer = await jsonFrom(`${STATS}/heroes?size=200`);
-    const names = (answer?.data?.records ?? []).map((r) => r?.data?.hero?.data?.name).filter(Boolean);
+    const names = listedNames(answer);
     if (names.length > 50) return { source: "arena.rone.dev", slugs: new Set(names.map(slugify)) };
   } catch {
     // Liquipedia below.
@@ -2178,6 +2179,8 @@ async function main() {
   // Only released heroes are listed: the wiki documents announced ones
   // ahead of time (Dori, "TBA", November 2026).
   console.log("Released heroes…");
+  // The wiki often still says "TBA" on release day: Liquipedia has the date.
+  await fillReleaseDates(catalogue);
   const official = await officialHeroes();
   // A hero listed last time with a past release date stays listed even if
   // the official list skipped it this time: a released hero does not leave
