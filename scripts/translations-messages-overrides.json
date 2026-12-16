@@ -8055,6 +8055,22 @@
     "pages.progress.publicBestStreak": {
       "fr": "Meilleure série : {n}",
       "text": "Best streak: {n}"
+    },
+    "pages.heroDetail.nextTitle": {
+      "fr": "À voir aussi sur {name}",
+      "text": "More on {name}"
+    },
+    "pages.heroSkins.popular": {
+      "fr": "Apparences des héros les plus joués",
+      "text": "Skins of the most played heroes"
+    },
+    "pages.nickname.nextTitle": {
+      "fr": "Votre pseudo est prêt : à vous de jouer",
+      "text": "Nickname ready? Time to play"
+    },
+    "pages.nickname.nextLead": {
+      "fr": "Les trois meilleurs héros du moment, puis les jeux du jour.",
+      "text": "The three best heroes right now, then today’s games."
     }
   },
   "es": {
@@ -12977,6 +12993,22 @@
     "pages.account.hub.overviewTitle": {
       "fr": "Ma saison",
       "text": "Mi temporada"
+    },
+    "pages.heroDetail.nextTitle": {
+      "fr": "À voir aussi sur {name}",
+      "text": "Más sobre {name}"
+    },
+    "pages.heroSkins.popular": {
+      "fr": "Apparences des héros les plus joués",
+      "text": "Skins de los héroes más jugados"
+    },
+    "pages.nickname.nextTitle": {
+      "fr": "Votre pseudo est prêt : à vous de jouer",
+      "text": "¿Apodo listo? A jugar"
+    },
+    "pages.nickname.nextLead": {
+      "fr": "Les trois meilleurs héros du moment, puis les jeux du jour.",
+      "text": "Los tres mejores héroes del momento y los juegos de hoy."
     }
   },
   "id": {
@@ -13884,10 +13916,6 @@
       "fr": "En {rank}",
       "text": "Di {rank}"
     },
-    "pages.heroCounters.buildsLink": {
-      "fr": "Builds {ofName}",
-      "text": "Build {name}"
-    },
     "pages.heroCounters.byRank": {
       "fr": "Contres rang par rang",
       "text": "Counter per rank"
@@ -13947,10 +13975,6 @@
     "pages.heroCounters.ranksNav": {
       "fr": "Aller au rang",
       "text": "Lompat ke rank"
-    },
-    "pages.heroCounters.sheetLink": {
-      "fr": "Fiche {ofName}",
-      "text": "Halaman hero {name}"
     },
     "pages.heroCounters.victims": {
       "fr": "Les héros que {name} domine",
@@ -20047,6 +20071,22 @@
     "pages.account.hub.nav.friends": {
       "fr": "Amis",
       "text": "Teman"
+    },
+    "pages.heroDetail.nextTitle": {
+      "fr": "À voir aussi sur {name}",
+      "text": "Selengkapnya tentang {name}"
+    },
+    "pages.heroSkins.popular": {
+      "fr": "Apparences des héros les plus joués",
+      "text": "Skin hero yang paling banyak dimainkan"
+    },
+    "pages.nickname.nextTitle": {
+      "fr": "Votre pseudo est prêt : à vous de jouer",
+      "text": "Nickname sudah siap? Saatnya main"
+    },
+    "pages.nickname.nextLead": {
+      "fr": "Les trois meilleurs héros du moment, puis les jeux du jour.",
+      "text": "Tiga hero terbaik saat ini, lalu game hari ini."
     }
   },
   "it": {
@@ -24969,6 +25009,22 @@
     "pages.account.hub.discordKicker": {
       "fr": "Connecté avec Discord",
       "text": "Connesso con Discord"
+    },
+    "pages.heroDetail.nextTitle": {
+      "fr": "À voir aussi sur {name}",
+      "text": "Altro su {name}"
+    },
+    "pages.heroSkins.popular": {
+      "fr": "Apparences des héros les plus joués",
+      "text": "Skin degli eroi più giocati"
+    },
+    "pages.nickname.nextTitle": {
+      "fr": "Votre pseudo est prêt : à vous de jouer",
+      "text": "Nickname pronto? Ora si gioca"
+    },
+    "pages.nickname.nextLead": {
+      "fr": "Les trois meilleurs héros du moment, puis les jeux du jour.",
+      "text": "I tre migliori eroi del momento e i giochi di oggi."
     }
   },
   "fil": {
@@ -33260,10 +33316,6 @@
       "fr": "Les héros face auxquels {name} perd le plus, rang par rang : un contre cité à plusieurs rangs est un contre régulier. L'écart est la moyenne, en points de taux de victoire {ofName}.",
       "text": "Ang mga hero na pinakamadalas talunin si {name}, rank by rank: ang counter na lumalabas sa ilang rank ay consistent. Ang gap ay ang average, sa points ng win rate ni {name}."
     },
-    "pages.heroCounters.buildsLink": {
-      "fr": "Builds {ofName}",
-      "text": "{name} builds"
-    },
     "pages.heroCounters.byRank": {
       "fr": "Contres rang par rang",
       "text": "Counters ayon sa rank"
@@ -33383,10 +33435,6 @@
     "pages.heroCounters.ranksNav": {
       "fr": "Aller au rang",
       "text": "Pumunta sa rank"
-    },
-    "pages.heroCounters.sheetLink": {
-      "fr": "Fiche {ofName}",
-      "text": "Hero page ni {name}"
     },
     "pages.heroCounters.shortLink": {
       "fr": "Contres",
@@ -40319,6 +40367,22 @@
     "pages.account.hub.nav.discord": {
       "fr": "Carte Discord",
       "text": "Discord card"
+    },
+    "pages.heroDetail.nextTitle": {
+      "fr": "À voir aussi sur {name}",
+      "text": "Higit pa tungkol kay {name}"
+    },
+    "pages.heroSkins.popular": {
+      "fr": "Apparences des héros les plus joués",
+      "text": "Mga skin ng pinakamadalas laruing hero"
+    },
+    "pages.nickname.nextTitle": {
+      "fr": "Votre pseudo est prêt : à vous de jouer",
+      "text": "Handa na ang nickname? Maglaro na"
+    },
+    "pages.nickname.nextLead": {
+      "fr": "Les trois meilleurs héros du moment, puis les jeux du jour.",
+      "text": "Ang tatlong pinakamahusay na hero ngayon, at ang mga laro ngayong araw."
     }
   },
   "th": {
@@ -48010,10 +48074,6 @@
       "fr": "Les héros face auxquels {name} perd le plus, rang par rang : un contre cité à plusieurs rangs est un contre régulier. L'écart est la moyenne, en points de taux de victoire {ofName}.",
       "text": "ฮีโร่ที่ {name} แพ้มากที่สุด แยกตามแรงก์: เคาน์เตอร์ที่ติดอยู่ในหลายแรงก์คือเคาน์เตอร์ที่ได้ผลสม่ำเสมอ ส่วนต่างคือค่าเฉลี่ยเป็นแต้ม Win Rate ของ {name}"
     },
-    "pages.heroCounters.buildsLink": {
-      "fr": "Builds {ofName}",
-      "text": "บิลด์ {name}"
-    },
     "pages.heroCounters.byRank": {
       "fr": "Contres rang par rang",
       "text": "เคาน์เตอร์ตามแรงก์"
@@ -48145,10 +48205,6 @@
     "pages.heroCounters.ranksNav": {
       "fr": "Aller au rang",
       "text": "ไปยังแรงก์"
-    },
-    "pages.heroCounters.sheetLink": {
-      "fr": "Fiche {ofName}",
-      "text": "หน้าฮีโร่ {name}"
     },
     "pages.heroCounters.victims": {
       "fr": "Les héros que {name} domine",
@@ -54561,6 +54617,22 @@
     "pages.account.hub.overviewTitle": {
       "fr": "Ma saison",
       "text": "ซีซันของฉัน"
+    },
+    "pages.heroDetail.nextTitle": {
+      "fr": "À voir aussi sur {name}",
+      "text": "เพิ่มเติมเกี่ยวกับ {name}"
+    },
+    "pages.heroSkins.popular": {
+      "fr": "Apparences des héros les plus joués",
+      "text": "สกินของฮีโร่ที่มีคนเล่นมากที่สุด"
+    },
+    "pages.nickname.nextTitle": {
+      "fr": "Votre pseudo est prêt : à vous de jouer",
+      "text": "ได้ชื่อแล้ว? ไปเล่นกันเลย"
+    },
+    "pages.nickname.nextLead": {
+      "fr": "Les trois meilleurs héros du moment, puis les jeux du jour.",
+      "text": "ฮีโร่ที่ดีที่สุดสามตัวในตอนนี้ และเกมประจำวันนี้"
     }
   },
   "pt": {
@@ -60988,10 +61060,6 @@
       "fr": "Les héros face auxquels {name} perd le plus, rang par rang : un contre cité à plusieurs rangs est un contre régulier. L'écart est la moyenne, en points de taux de victoire {ofName}.",
       "text": "Os heróis contra quem {name} mais perde, elo por elo: um counter presente em vários elos é um counter consistente. A diferença é a média, em pontos da taxa de vitória de {name}."
     },
-    "pages.heroCounters.buildsLink": {
-      "fr": "Builds {ofName}",
-      "text": "Builds de {name}"
-    },
     "pages.heroCounters.byRank": {
       "fr": "Contres rang par rang",
       "text": "Counters por elo"
@@ -61099,10 +61167,6 @@
     "pages.heroCounters.ranksNav": {
       "fr": "Aller au rang",
       "text": "Ir para o elo"
-    },
-    "pages.heroCounters.sheetLink": {
-      "fr": "Fiche {ofName}",
-      "text": "Página de {name}"
     },
     "pages.heroCounters.title": {
       "fr": "Contres {ofName}",
@@ -66739,6 +66803,22 @@
     "pages.account.hub.nav.discord": {
       "fr": "Carte Discord",
       "text": "Cartão Discord"
+    },
+    "pages.heroDetail.nextTitle": {
+      "fr": "À voir aussi sur {name}",
+      "text": "Mais sobre {name}"
+    },
+    "pages.heroSkins.popular": {
+      "fr": "Apparences des héros les plus joués",
+      "text": "Skins dos heróis mais jogados"
+    },
+    "pages.nickname.nextTitle": {
+      "fr": "Votre pseudo est prêt : à vous de jouer",
+      "text": "Apelido pronto? Hora de jogar"
+    },
+    "pages.nickname.nextLead": {
+      "fr": "Les trois meilleurs héros du moment, puis les jeux du jour.",
+      "text": "Os três melhores heróis do momento e os jogos de hoje."
     }
   },
   "ru": {
@@ -73894,10 +73974,6 @@
       "fr": "Les héros face auxquels {name} perd le plus, rang par rang : un contre cité à plusieurs rangs est un contre régulier. L'écart est la moyenne, en points de taux de victoire {ofName}.",
       "text": "Герои, которым {name} проигрывает чаще всего, ранг за рангом: контрпик, который встречается на нескольких рангах, стабилен. Разница — среднее значение в пунктах процента побед {name}."
     },
-    "pages.heroCounters.buildsLink": {
-      "fr": "Builds {ofName}",
-      "text": "Билды {name}"
-    },
     "pages.heroCounters.byRank": {
       "fr": "Contres rang par rang",
       "text": "Контрпики по рангам"
@@ -73997,10 +74073,6 @@
     "pages.heroCounters.ranksListed": {
       "fr": "{n}/{total} rangs",
       "text": "Рангов: {n}/{total}"
-    },
-    "pages.heroCounters.sheetLink": {
-      "fr": "Fiche {ofName}",
-      "text": "Страница героя {name}"
     },
     "pages.heroCounters.victims": {
       "fr": "Les héros que {name} domine",
@@ -80417,6 +80489,22 @@
     "pages.account.hub.discordKicker": {
       "fr": "Connecté avec Discord",
       "text": "Вход через Discord"
+    },
+    "pages.heroDetail.nextTitle": {
+      "fr": "À voir aussi sur {name}",
+      "text": "Ещё о герое {name}"
+    },
+    "pages.heroSkins.popular": {
+      "fr": "Apparences des héros les plus joués",
+      "text": "Скины самых популярных героев"
+    },
+    "pages.nickname.nextTitle": {
+      "fr": "Votre pseudo est prêt : à vous de jouer",
+      "text": "Ник готов? Пора играть"
+    },
+    "pages.nickname.nextLead": {
+      "fr": "Les trois meilleurs héros du moment, puis les jeux du jour.",
+      "text": "Три лучших героя сейчас и игры дня."
     }
   }
 }

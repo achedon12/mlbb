@@ -484,7 +484,8 @@
         "faqBuild": "Ano ang pinakamagandang build para sa {name}?",
         "build": "Ang pinakamaraming nilalaro na build sa {name}, pinagsama ang lahat ng ranggo: {items}.",
         "buildEmblem": "Ang pinakamaraming nilalaro na build sa {name}, pinagsama ang lahat ng ranggo: {items}, na may emblem na {emblem}."
-      }
+      },
+      "nextTitle": "Higit pa tungkol kay {name}"
     },
     "items": {
       "title": "Mga item",
@@ -1480,8 +1481,6 @@
       "overview": "{context}, pinakanahihirapan si {name} laban sa {weakAgainst}, at may lamang siya laban sa {strongAgainst}.",
       "overviewNoStrong": "{context}, pinakanahihirapan si {name} laban sa {weakAgainst}.",
       "noMeasure": "Wala pang nasukat na counter para kay {name}.",
-      "sheetLink": "Hero page ni {name}",
-      "buildsLink": "{name} builds",
       "compareLink": "{name} vs {other}",
       "shortLink": "Counters",
       "bestCounters": "Pinakamahusay na counter kay {name}",
@@ -1672,7 +1671,8 @@
       "altPortrait": "{name} suot ang {skin} skin, in-game portrait",
       "others": "Mga skin ng ibang hero",
       "sheetLink": "Tingnan lahat ng {n} skin at artwork",
-      "collaboration": "Skin ng pakikipagtulungan: {franchise} © mga may hawak ng karapatan nito, sa ilalim ng lisensyang ipinagkaloob sa Moonton; visual © Moonton. Tanging ang portrait ang ipinapakita."
+      "collaboration": "Skin ng pakikipagtulungan: {franchise} © mga may hawak ng karapatan nito, sa ilalim ng lisensyang ipinagkaloob sa Moonton; visual © Moonton. Tanging ang portrait ang ipinapakita.",
+      "popular": "Mga skin ng pinakamadalas laruing hero"
     },
     "duos": {
       "title": "Best duo ni {name}",
@@ -2520,7 +2520,9 @@
       "sourceShop": "MLBB wiki: Shop (Rename Card)",
       "sourceGuide": "1v9: paano palitan ang pangalan mo sa MLBB (third-party guide, Enero 2025)",
       "drawLink": "Nag-iipon ng diamonds para sa isang event skin?",
-      "drawLinkAction": "Kalkulahin ang draw odds mo"
+      "drawLinkAction": "Kalkulahin ang draw odds mo",
+      "nextTitle": "Handa na ang nickname? Maglaro na",
+      "nextLead": "Ang tatlong pinakamahusay na hero ngayon, at ang mga laro ngayong araw."
     },
     "nicknameUI": {
       "example": "Shadow",
@@ -6123,7 +6125,7 @@
       "code": "Apat na digit ang code.",
       "unknown": "Walang account na tugma sa ID at server na ito.",
       "unavailable": "Pansamantalang hindi available ang serbisyo.",
-      "slow": "Masyadong matagal sumagot ang serbisyo ng laro. Subukan ulit maya-maya.",
+      "slow": "Masyadong matagal bago tumugon ang serbisyo ng laro. Subukan muli sa isang sandali.",
       "wrongCode": "Mali o expired na ang code.",
       "tooMany": "Masyadong maraming pagtatangka. Maghintay ng ilang minuto, pagkatapos ay subukang muli.",
       "tooManyAttempts": "Masyadong maraming masamang code. Humiling ng bagong code upang subukang muli."

@@ -260,6 +260,31 @@ test.describe("sub-pages", () => {
   });
 });
 
+test.describe("sub-pages on a phone", () => {
+  test.use({ viewport: { width: 360, height: 780 } });
+
+  for (const [page_, others] of [
+    ["skins", ["builds", "counters", "duos"]],
+    ["counters", ["builds", "duos", "skins"]],
+    ["duos", ["builds", "counters", "skins"]],
+  ] as const) {
+    test(`${page_} leads to the hero's other pages, at the top and at the end`, async ({ page }) => {
+      await page.goto(`/fr/heroes/masha/${page_}`);
+      const main = page.locator("main");
+      const nav = main.getByRole("navigation", { name: "Masha", exact: true }).filter({ visible: true });
+      const next = main.getByRole("region", { name: /à voir aussi sur masha/i });
+      await expect(nav.locator('[aria-current="page"]')).toHaveAttribute("href", `/fr/heroes/masha/${page_}`);
+      for (const other of others) {
+        const href = other === "builds" ? "/fr/heroes/masha#builds" : `/fr/heroes/masha/${other}`;
+        await expect(nav.locator(`a[href="${href}"]`)).toBeVisible();
+        await expect(next.locator(`a[href="${href}"]`)).toBeVisible();
+      }
+      await expect(next.locator(`a[href="/fr/heroes/masha/${page_}"]`)).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    });
+  }
+});
+
 test.describe("report an error", () => {
   const open = (page: Page) => page.getByRole("button", { name: /signaler une erreur/i });
 

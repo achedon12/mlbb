@@ -343,6 +343,13 @@ test.describe("nickname generator", () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(bold);
   });
 
+  test("the page leads on to the tier list, its top heroes and the daily games", async ({ page }) => {
+    await page.goto("/fr/tools/nickname");
+    const next = page.getByRole("region", { name: /votre pseudo est prêt/i });
+    for (const href of ["/fr/tier-list", "/fr/mlbbdle", "/fr/quiz"]) await expect(next.locator(`a[href="${href}"]`)).toBeVisible();
+    await expect(next.locator('a[href^="/fr/heroes/"]')).toHaveCount(3);
+  });
+
   test("a preset styles the preview, and its share link reopens it", async ({ page }) => {
     // No share sheet: the link goes to the clipboard.
     await page.addInitScript(() => Object.defineProperty(Navigator.prototype, "share", { value: undefined, configurable: true }));

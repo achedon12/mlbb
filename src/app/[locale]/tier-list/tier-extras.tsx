@@ -1,7 +1,7 @@
 import { ArrowDownRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import Link from "@/components/link";
 import { LightImage } from "@/components/light-image";
-import { Dex } from "@/components/mascot";
+import { GameTiles } from "@/components/game-tiles";
 import { usualIcon } from "@/lib/tier-list-filters";
 import { heroesBySlug } from "@/lib/data";
 import { describeGap, formatGap, type Motion } from "@/lib/trends";
@@ -328,37 +328,7 @@ export function AlsoSee({
             </span>
           </Link>
         </li>
-        <li>
-          <Link
-            href="/mlbbdle"
-            data-track="Also see"
-            data-track-name="mlbbdle"
-            className="group bevel-lg flex h-full items-end justify-between gap-3 bg-night-900 p-4 transition-colors hover:bg-night-850"
-          >
-            <span>
-              <span className="block font-heading text-lg font-bold text-chalk-100 group-hover:text-gold-300">{t("nav.mlbbdle.label")}</span>
-              <span className="block text-sm text-chalk-400">{t("nav.mlbbdle.desc")}</span>
-            </span>
-            {/* The silhouette of the list's n°1: the game is guessing who it is. */}
-            {top && portraitOf(top) && (
-              <LightImage src={portraitOf(top)!} alt="" width={56} height={90} className="h-[90px] w-14 shrink-0 object-cover object-top brightness-0 invert-[.25]" />
-            )}
-          </Link>
-        </li>
-        <li>
-          <Link
-            href="/quiz"
-            data-track="Also see"
-            data-track-name="quiz"
-            className="group bevel-lg flex h-full items-end justify-between gap-3 bg-night-900 p-4 transition-colors hover:bg-night-850"
-          >
-            <span>
-              <span className="block font-heading text-lg font-bold text-chalk-100 group-hover:text-gold-300">{t("nav.quiz.label")}</span>
-              <span className="block text-sm text-chalk-400">{t("nav.quiz.desc")}</span>
-            </span>
-            <Dex pose="idee" height={90} still className="shrink-0" />
-          </Link>
-        </li>
+        <GameTiles t={t} silhouette={top ? portraitOf(top) : null} />
       </ul>
 
       {lists.length > 0 && (
