@@ -519,6 +519,24 @@
     },
     "tempVoice": {
       "defaultName": "🎯 Lobby di {user}"
+    },
+    "siteGames": {
+      "rules": "Regole",
+      "pick-ban": {
+        "title": "Il Pick & Ban n. {number} è online",
+        "body": "Nove caselle, nove eroi diversi, cinque bannati. Chi farà 9 su 9 oggi?",
+        "rules": "Riempi ogni casella con un eroe che gioca la corsia della riga e rispetta il criterio della colonna. Ogni eroe si usa una volta, i bannati sono vietati e hai un tentativo per casella. Pubblica qui la tua griglia quando hai finito!"
+      },
+      "draft-spy": {
+        "title": "Il Draft Spy n. {number} è online",
+        "body": "Tre sospettati per corsia e un solo draft avversario possibile. Gli indizi sono sul sito.",
+        "rules": "Usa gli indizi per trovare l'unica squadra che li rispetta tutti: un sospettato per corsia, tre tentativi. Uno sbagliato dice quanti eroi sono giusti. Non scrivere la risposta qui prima di domani, per favore!"
+      },
+      "exact-gold": {
+        "title": "L'Exact Gold n. {number} è online",
+        "body": "Tre di questi oggetti costano esattamente l'oro del giorno. Quali?",
+        "rules": "Scegli tre oggetti il cui totale coincide con il budget. Hai quattro tentativi e ognuno dice quanto oro avanza o manca. Non scrivere la risposta qui prima di domani, per favore!"
+      }
     }
   },
   "labels": {

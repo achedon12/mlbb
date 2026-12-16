@@ -22,6 +22,7 @@ import { useLocale, useT } from "@/i18n/provider";
 import { plural } from "@/lib/player-format";
 import {
   ANNOUNCEMENT_TYPES,
+  DAILY_CHANNEL_FIELDS,
   AUTO_ROLES_NOT_GRANTABLE,
   BOT_LOCALES,
   GREETING_KINDS,
@@ -57,6 +58,9 @@ function toInput(view: GuildSettingsView): SettingsInput {
     ) as SettingsInput["announcements"],
     dailyMlbbdleChannelId: view.dailyMlbbdleChannelId,
     dailyQuizChannelId: view.dailyQuizChannelId,
+    dailyPickBanChannelId: view.dailyPickBanChannelId,
+    dailyDraftSpyChannelId: view.dailyDraftSpyChannelId,
+    dailyExactGoldChannelId: view.dailyExactGoldChannelId,
     dailyHourUtc: view.dailyHourUtc,
     welcome: { channelId: view.welcome.channelId, message: view.welcome.message },
     goodbye: { channelId: view.goodbye.channelId, message: view.goodbye.message },
@@ -257,7 +261,7 @@ export function SettingsForm({
   const announcementsOn = ANNOUNCEMENT_TYPES.filter((type) => value.announcements[type].channelId).length;
   const announcementsState =
     ANNOUNCEMENT_TYPES.some((type) => failing.channels.has(type) && value.announcements[type].channelId) ? attention : count(announcementsOn, ANNOUNCEMENT_TYPES.length);
-  const dailyOn = [value.dailyMlbbdleChannelId, value.dailyQuizChannelId].filter(Boolean).length;
+  const dailyOn = DAILY_CHANNEL_FIELDS.filter((field) => value[field]).length;
   const greetingsOn = GREETING_KINDS.filter((kind) => value[kind].channelId).length;
   const greetingsState = GREETING_KINDS.some((kind) => failing.channels.has(kind) && value[kind].channelId) ? attention : count(greetingsOn, 2);
   const autoRolesCount = value.autoRoles.roleIds.length + value.autoRoles.botRoleIds.length;
@@ -271,7 +275,7 @@ export function SettingsForm({
   const sections = [
     { id: "language", title: t("pages.botUI.languageTitle") },
     { id: "announcements", title: t("pages.botUI.announcementsTitle"), state: announcementsState },
-    { id: "daily", title: t("pages.botUI.dailyTitle"), state: count(dailyOn, 2) },
+    { id: "daily", title: t("pages.botUI.dailyTitle"), state: count(dailyOn, DAILY_CHANNEL_FIELDS.length) },
     { id: "greetings", title: t("pages.botUI.greetingsTitle"), state: greetingsState },
     { id: "auto-roles", title: t("pages.botUI.autoRolesTitle"), state: autoRolesState },
   ];
@@ -368,12 +372,15 @@ export function SettingsForm({
           </ul>
         </Section>
 
-        <Section id="daily" icon={CalendarClock} title={section("daily").title} lead={t("pages.botUI.dailyLead")} state={count(dailyOn, 2)}>
+        <Section id="daily" icon={CalendarClock} title={section("daily").title} lead={t("pages.botUI.dailyLead")} state={count(dailyOn, DAILY_CHANNEL_FIELDS.length)}>
           <div className="grid gap-5 md:grid-cols-2">
             {(
               [
                 ["dailyMlbbdleChannelId", "pages.botUI.dailyMlbbdle"],
                 ["dailyQuizChannelId", "pages.botUI.dailyQuiz"],
+                ["dailyPickBanChannelId", "pages.botUI.dailyPickBan"],
+                ["dailyDraftSpyChannelId", "pages.botUI.dailyDraftSpy"],
+                ["dailyExactGoldChannelId", "pages.botUI.dailyExactGold"],
               ] as const
             ).map(([field, label]) => (
               <div key={field} className="space-y-2">

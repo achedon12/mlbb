@@ -1,4 +1,5 @@
 import {
+  Ban,
   BookOpen,
   Bot,
   Calculator,
@@ -17,6 +18,7 @@ import {
   Grid3x3,
   Hammer,
   HandHelping,
+  HatGlasses,
   Library,
   ListOrdered,
   Map as MapIcon,
@@ -25,6 +27,7 @@ import {
   Newspaper,
   Package,
   Palette,
+  PiggyBank,
   PencilRuler,
   Puzzle,
   Radar,
@@ -135,6 +138,10 @@ const RETRIBUTION = e("/tools/retribution", "retribution", Zap);
 const SERVER_TIME = e("/tools/server-time", "serverTime", Clock);
 const QUIZ = e("/quiz", "quiz", CircleHelp);
 const MLBBDLE = e("/mlbbdle", "mlbbdle", Puzzle);
+const PICK_BAN = e("/pick-ban", "pickBan", Ban);
+const DRAFT_SPY = e("/draft-spy", "draftSpy", HatGlasses);
+const EXACT_GOLD = e("/exact-gold", "exactGold", PiggyBank);
+const GAMES = e("/games", "games", Gamepad2);
 const NICKNAME = e("/tools/nickname", "nickname", Type);
 
 const NEWS_PAGE = e("/news", "news", Newspaper);
@@ -181,9 +188,10 @@ const ROW_EMBLEMS: ChipRow = {
 export const TOOL_GROUPS: Column[] = [
   { key: "toolsDraft", entries: [DRAFT, TEAM, STRATEGY, MATCHUPS, COMPARE] },
   { key: "toolsBuilds", entries: [BUILD, DAMAGE, TIER_MAKER] },
-  { key: "toolsAccount", entries: [COLLECTION, ACCOUNT_VALUE, WIN_RATE, DRAW] },
+  { key: "toolsAccount", entries: [COLLECTION, ACCOUNT_VALUE, WIN_RATE, DRAW, NICKNAME] },
+  // Fourth on purpose: the longest column stays in the panel's first row.
+  { key: "toolsGames", entries: [GAMES, MLBBDLE, QUIZ, PICK_BAN, DRAFT_SPY, EXACT_GOLD] },
   { key: "toolsMatch", entries: [TIMER, RETRIBUTION, SERVER_TIME] },
-  { key: "toolsGames", entries: [MLBBDLE, QUIZ, NICKNAME] },
 ];
 
 // -- Sections ---------------------------------------------------------------------
@@ -224,7 +232,7 @@ export const SECTIONS: Section[] = [
     key: "tools",
     icon: Wrench,
     hub: "/tools",
-    match: ["/tools", "/draft", "/quiz", "/mlbbdle"],
+    match: ["/tools", "/draft", "/quiz", "/mlbbdle", "/games", "/pick-ban", "/draft-spy", "/exact-gold"],
     columns: TOOL_GROUPS,
   },
   {
@@ -273,7 +281,7 @@ export const FOOTER: FooterColumn[] = [
   { key: "heroes", links: [HEROES, FREE_ROTATION, COMPARE, SKINS, LORE].map(link) },
   { key: "meta", links: [TIER_LIST, STATISTICS, META, MATCHUPS, BUILDS].map(link) },
   { key: "guides", links: [GUIDES, ITEMS, EMBLEMS, SPELLS, MAP, GAME_MODES, RANKS].map(link) },
-  { key: "tools", links: [e("/tools", "tools", Wrench), DRAFT, TEAM, BUILD, MLBBDLE].map(link) },
+  { key: "tools", links: [e("/tools", "tools", Wrench), DRAFT, TEAM, BUILD, GAMES, MLBBDLE].map(link) },
   { key: "news", links: [NEWS_PAGE, PATCH_NOTES, EVENTS, ESPORTS, WATCH].map(link) },
   {
     key: "site",

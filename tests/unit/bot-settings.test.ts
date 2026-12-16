@@ -30,7 +30,7 @@ function input(): SettingsInput {
     locale: "fr",
     announcements: Object.fromEntries(ANNOUNCEMENT_TYPES.map((t) => [t, { channelId: null, roleId: null }])) as SettingsInput["announcements"],
     dailyMlbbdleChannelId: null,
-    dailyQuizChannelId: null,
+    dailyQuizChannelId: null, dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null,
     dailyHourUtc: 12,
     welcome: { channelId: null, message: null },
     goodbye: { channelId: null, message: null },

@@ -170,7 +170,7 @@ export default async function NicknamePage({ params }: Params) {
                   <span className="block text-sm text-chalk-400">{t("nav.tierList.desc")}</span>
                 </Link>
               </li>
-              <GameTiles t={t} silhouette={top[0]?.hero.images.portrait ?? null} />
+              <GameTiles t={t} />
             </ul>
           </section>
         </ClickTrack>

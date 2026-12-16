@@ -144,6 +144,11 @@ export default async function MlbbdlePage({ params }: Params) {
           <p className="mt-4 leading-relaxed text-chalk-300">{t("pages.mlbbdle.source")}</p>
           <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <li>
+              <Link href="/games" className={link}>
+                {t("home.daily.more")} →
+              </Link>
+            </li>
+            <li>
               <Link href="/heroes" className={link}>
                 {t("pages.mlbbdle.linkHeroes")} →
               </Link>
