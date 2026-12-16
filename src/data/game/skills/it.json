@@ -74,14 +74,14 @@
   "aldous": [
     {
       "name": "Contract: Transform",
-      "description": "Ogni 8 secondi, Aldous ottiene uno scudo pari a 350 (+ 3 per pila di Ruba anima) per 3 secondi al suo successivo attacco base. Guadagna anche il 60% di velocità di movimento per 1 secondo.",
+      "description": "Ogni 8 secondi, Aldous ottiene uno scudo pari a 350 (+ 3 * cariche di Ruba anima) per 3 secondi al suo successivo attacco base. Guadagna anche il 60% di velocità di movimento per 1 secondo.",
       "cooldown": [
         5
       ]
     },
     {
       "name": "Contract: Soul Steal",
-      "description": "Aldous potenzia il suo successivo attacco base per infliggere 200 (+1 attacco fisico totale) (+ 3 per stack di Ruba anima) danni fisici. Uccidere un servitore d'assedio con questo attacco garantisce 12 accumuli di Ruba anima; uccidere qualsiasi altra unità non eroe garantisce 5 accumuli. Colpire un eroe nemico garantisce 5 accumuli extra, mentre ucciderne uno ne garantisce 12 (fino a 1000 accumuli). Questo attacco infligge il 300% di danni base aggiuntivi a minion e creep. Aldous guadagna anche 6 stack quando le unità alleate eliminano un servitore d'assedio nemico nelle vicinanze e 2 stack quando eliminano qualsiasi altra unità non eroe vicina. Aldous ottiene il 20% di velocità di movimento mentre si muove verso gli eroi nemici durante questa abilità.",
+      "description": "Aldous potenzia il suo successivo attacco base per infliggere 200 (+1 attacco fisico totale) (+ 3 * stack di Ruba anima) danni fisici al bersaglio. Il suo danno base è aumentato al 300% contro minion e creep. Uccidere un servitore d'assedio o un'altra unità non eroe con questo attacco garantisce rispettivamente 12/5 accumuli di Ruba anima. Colpire o uccidere un eroe nemico garantisce rispettivamente 5/12 cariche extra di Ruba anima. Quando un'unità alleata vicina uccide un servitore d'assedio nemico o un'altra unità non eroe, Aldous ottiene rispettivamente 6/2 accumuli di Ruba anima. Le cariche di Ruba anima hanno un limite massimo di 1000. Mentre questa abilità è attiva, Aldous ottiene il 20% di velocità di movimento quando si muove verso gli eroi nemici.",
       "cooldown": [
         4
       ],
@@ -91,9 +91,9 @@
     },
     {
       "name": "Contract: Explosion",
-      "description": "Aldous assume una posizione difensiva, ottenendo una riduzione del danno del 30% per 2 secondi o finché non viene annullato. Quindi infligge 200 (+0,2 Attacco fisico totale) -400 (+0,4 Attacco fisico totale) danni fisici ai nemici vicini e li stordisce per 0,5-1 s (cresce con la durata della posizione difensiva).",
+      "description": "Aldous assume una posizione difensiva, ottenendo una riduzione del danno del 30% per 2 secondi o finché non viene annullato. Quindi infligge 200 (+0,2 Attacco fisico totale) - 400 (+0,4 Attacco fisico totale) danni fisici ai nemici vicini e li stordisce per 0,5-1 s (cresce con la durata della posizione difensiva).",
       "cooldown": [
-        9.5
+        8
       ],
       "cost": [
         80
@@ -101,7 +101,7 @@
     },
     {
       "name": "Contract: Chase Fate",
-      "description": "Aldous ottiene la visione di tutti gli eroi nemici per 5 secondi. Usa di nuovo: durante questo periodo, scatta verso un eroe nemico, infliggendo 250 (+ 8% degli HP massimi del bersaglio) danni fisici e respingendo il bersaglio per 1 secondo. Aldous può interrompere il Richiamo del bersaglio mentre scatta.",
+      "description": "Aldous ottiene la visione di tutti gli eroi nemici per 5 secondi. Usa di nuovo: Aldous aggancia un eroe nemico e scatta verso di lui. All'impatto, infligge 250 (+ 8% degli HP massimi del bersaglio) danni fisici e li respinge. Il trattino interrompe il Richiamo del bersaglio.",
       "cooldown": [
         60
       ],
@@ -124,14 +124,14 @@
     },
     {
       "name": "Doom Waltz",
-      "description": "Alice esegue una danza mortale, infliggendo 350 (+1,3 potere magico totale) danni magici ai nemici vicini e rallentandoli del 70% per 1 secondo. Se Blood Banquet è attivo, l'abilità brucia anche i nemici, infliggendo il 300% dei danni di Blood Banquet e recuperando la stessa quantità di HP.",
+      "description": "Alice esegue una danza mortale, infliggendo 300 (+1,3 potere magico totale) danni magici ai nemici vicini e rallentandoli del 70% per 1 secondo. Se Blood Banquet è attivo, l'abilità brucia anche i nemici, infliggendo il 300% dei danni di Blood Banquet e recuperando la stessa quantità di HP.",
       "cooldown": [
         4
       ]
     },
     {
       "name": "Throne of Ruin",
-      "description": "Alice si circonda di sangue, ottenendo immunità al controllo e riduzione del danno del 50% mentre si rallenta del 50%. Dopo 1,5 secondi, scende dall'alto, infliggendo 500 (+2 Total Magic Power) (+0,20 Extra Max HP) danni magici a tutti i nemici nel raggio d'azione e immobilizzandoli per 1 secondo. Mentre carica la sua Ultimate, Alice non può usare alcuna abilità dell'eroe diversa da Scarlet Shadow.",
+      "description": "Alice si circonda di sangue, ottenendo immunità al controllo e riduzione del danno del 50% mentre si rallenta del 50%. Dopo 1,5 secondi, scende dall'alto, infliggendo 475 (+2 Total Magic Power) (+0,15 Extra Max HP) danni magici a tutti i nemici nel raggio d'azione e immobilizzandoli per 1 secondo. Mentre carica la sua Ultimate, Alice non può usare alcuna abilità dell'eroe diversa da Scarlet Shadow.",
       "cooldown": [
         60
       ]
@@ -140,7 +140,7 @@
   "alpha": [
     {
       "name": "Beta, Advance!",
-      "description": "Quando Alpha usa un'abilità, Beta verrà chiamato ad attaccare. I nemici colpiti dalla Beta 2 volte verranno bloccati. Bloccato: dopo che Alpha ha inflitto danni al bersaglio, Beta gli sparerà un laser, infliggendo 60 (+0,5 attacco fisico totale) (+8*livello eroe) danni veri e applicando brevemente un potente effetto di rallentamento. Questa abilità infligge solo il 75% dei danni ai Creep."
+      "description": "Quando Alpha usa un'abilità, evoca Beta per attaccare. I nemici colpiti dalla Beta 2 volte diventano Bloccati. Agganciato: ogni volta che Alpha danneggia un bersaglio agganciato, Beta gli spara un laser, infliggendo 60 (+0,5 attacco fisico totale) (+8*livello eroe) danni veri e rallentandolo del 90% per 0,2 secondi. Il laser infligge solo il 75% dei danni ai creep."
     },
     {
       "name": "Rotary Impact",
@@ -154,7 +154,7 @@
     },
     {
       "name": "Force Swing",
-      "description": "Dopo un breve ritardo, Alpha fa oscillare la sua lama nella direzione del bersaglio, infliggendo 180 (+1 attacco fisico totale) danni fisici ai nemici in un'area a forma di ventaglio e recuperando 80 (+0,4 attacco fisico extra) HP per il primo nemico colpito (la guarigione diminuisce del 40% per ogni nemico colpito aggiuntivo). Beta quindi attacca i nemici nella stessa area, infliggendo 60 (+0,3 attacco fisico totale) danni veri.",
+      "description": "Dopo un breve ritardo, Alpha fa oscillare la sua lama nella direzione del bersaglio, infliggendo 180 (+1 attacco fisico totale) danni fisici ai nemici in un'area a forma di ventaglio e recuperando 80 (+0,4 attacco fisico extra) HP per ogni nemico colpito (la guarigione diminuisce del 40% per ogni nemico aggiuntivo colpito). Beta quindi attacca i nemici nella stessa area, infliggendo 60 (+0,3 attacco fisico totale) danni veri.",
       "cooldown": [
         6
       ],
@@ -164,7 +164,7 @@
     },
     {
       "name": "Spear of Alpha",
-      "description": "Beta si tuffa nella posizione bersaglio, infliggendo 100 (+0,2 attacco fisico extra) danni fisici ai nemici colpiti e stordendoli per 1 secondo. Alpha poi balza verso la stessa posizione, lanciando in aria i nemici sul suo cammino e trasportandoli nel punto di atterraggio. Alpha poi si schianta verso il basso, infliggendo 250 (+1 attacco fisico extra) danni fisici e rallentando i nemici del 40% per 1,5 secondi. Beta quindi attacca la stessa area 5 volte, infliggendo 15 (+0,3 attacco fisico extra) danni veri ogni volta.",
+      "description": "Beta si tuffa nella posizione bersaglio, infliggendo 100 (+0,2 attacco fisico extra) danni fisici ai nemici e stordendoli per 1 secondo. Alpha poi salta sulla posizione bersaglio, lanciando in aria i nemici sul suo cammino e trasportandoli nella posizione di atterraggio. All'atterraggio, si schianta a terra, infliggendo 250 (+1 attacco fisico extra) danni fisici e rallentando i nemici colpiti del 40% per 1,5 secondi. Beta attacca quindi l'area 5 volte, infliggendo 15 (+0,3 attacco fisico extra) danni veri ai nemici colpiti con ogni attacco.",
       "cooldown": [
         20,
         18,
@@ -207,11 +207,11 @@
   "angela": [
     {
       "name": "Smart Heart",
-      "description": "Angela ottiene il 5% di velocità di movimento extra per 4 secondi ogni volta che lancia un'abilità (fino al 20%). Quando è attaccata a un eroe alleato, l'aumento della velocità di movimento viene trasferito all'eroe alleato."
+      "description": "Angela ottiene il 5% di velocità di movimento extra per 4 secondi ogni volta che lancia un'abilità (fino al 20%). Mentre è attaccato a un eroe alleato, questo aumento della velocità di movimento si applica a quell'eroe."
     },
     {
       "name": "Love Waves",
-      "description": "Angela invia Onde d'Amore nella direzione del bersaglio, infliggendo 170 (+0,8 Potere Magico Totale) danni magici ai nemici colpiti, rivelando brevemente la loro posizione e applicando una pila di Marchio dell'Amante (fino a 5 pile). Ogni pila di Marchio dell'amante aumenta il danno del 20% e rallenta i nemici colpiti dell'8% per 3 secondi. Le Onde d'Amore ripristinano inoltre 150 (+0,75 Potere Magico Totale) HP agli eroi alleati colpiti. Angela può immagazzinare fino a 5 cariche di questa abilità e il tempo di carica è influenzato dalla riduzione del tempo di recupero. Quando è attaccata agli alleati, il tempo di recupero di questa abilità è ridotto del 50%.",
+      "description": "Angela invia Onde d'Amore nella direzione del bersaglio, infliggendo 170 (+0,8 Potere Magico Totale) danni magici ai nemici colpiti, rivelando brevemente la loro posizione e applicando una pila di Marchio dell'Amante (fino a 5 pile). Ogni accumulo di Marchio dell'amante dura 3 secondi, aumenta i danni del 20% e rallenta i nemici colpiti dell'8%. L'onda recupera anche 150 (+0,75 Potere Magico Totale) HP per gli eroi alleati colpiti. Ogni ricarica garantisce 1 carica, con un massimo di 5 cariche immagazzinate. Il tempo di ricarica è influenzato dalla riduzione del tempo di recupero. Quando è attaccata agli alleati, il tempo di recupero di questa abilità è ridotto del 50%.",
       "cooldown": [
         2
       ],
@@ -221,7 +221,7 @@
     },
     {
       "name": "Puppet-on-a-String",
-      "description": "Angela lancia una corda di marionette contro il nemico bersaglio (esclusi i minion), infliggendo 300 (+0,4 potere magico totale) danni magici e rallentandolo gradualmente fino all'80%. Se il nemico è ancora collegato alla corda dopo 3 secondi, verrà immobilizzato per 1,5 secondi e subirà 450 (+0,6 potere magico totale) danni magici. Ogni pila di Marchio dell'Amante aumenta il danno finale del 20%.",
+      "description": "Angela lancia una corda di marionette contro il nemico bersaglio (esclusi i servitori), infliggendo 300 (+0,4 potere magico totale) danni magici. La corda rallenta gradualmente il bersaglio fino all'80%. Se il nemico è ancora collegato alla corda dopo 3 secondi, verrà immobilizzato per 1,5 secondi e subirà 450 (+0,6 potere magico totale) danni magici. Ogni pila di Marchio dell'Amante aumenta il danno finale del 20%.",
       "cooldown": [
         13
       ],
@@ -231,7 +231,7 @@
     },
     {
       "name": "Heartguard",
-      "description": "Angela inizia a incanalare, applicando uno scudo di 600 (+1,5 Potere magico totale) all'eroe alleato bersaglio indipendentemente dalla distanza. Una volta attaccato a un alleato, lo scudo rimane finché non viene staccato. Una volta completata la canalizzazione, si lega all'eroe alleato per 20 secondi, durante i quali può lanciare abilità a costo mana pari a zero. Angela può lanciare nuovamente questa abilità per annullare la canalizzazione o staccarsi dall'eroe alleato. Lo stato di attaccamento terminerà anticipatamente se l'eroe alleato viene ucciso.",
+      "description": "Angela inizia a incanalare, applicando uno scudo di 600 (+1,5 Potere magico totale) all'eroe alleato bersaglio indipendentemente dalla distanza. Una volta attaccato a un alleato, lo scudo rimane finché non viene staccato. Dopo la canalizzazione, si attacca all'eroe alleato per 20 secondi, durante i quali può lanciare tutte le abilità a costo mana pari a zero. Usa di nuovo: Angela si stacca dall'eroe alleato. Lo stato di attaccamento termina anticipatamente se l'eroe alleato viene ucciso.",
       "cooldown": [
         60
       ],
@@ -243,7 +243,7 @@
   "argus": [
     {
       "name": "Warmonger",
-      "description": "Malice Energy garantisce Argus una probabilità critica iniziale del 30%. Invece di infliggere normali danni critici, i colpi critici di Argus vengono convertiti in Demonic Slash, che ignora il 30% della difesa fisica del bersaglio, infligge 90 (+0,25 attacco fisico totale) danni fisici al bersaglio e recupera 140 HP. Demonic Slash non può criticare, ma può comunque attivare effetti correlati ai critici."
+      "description": "Malice Energy garantisce a Argus una probabilità critica iniziale del 30%. I suoi colpi critici attivano un ulteriore colpo demoniaco invece di infliggere il normale danno critico. Ogni colpo ignora il 30% della difesa fisica del bersaglio, infligge 90 (+0,25 attacco fisico totale) danni fisici al bersaglio e recupera 140 HP per Argus. Demonic Slash non può criticare, ma beneficia degli effetti innescati dai colpi critici."
     },
     {
       "name": "Demonic Grip",
@@ -254,14 +254,14 @@
     },
     {
       "name": "Meteoric Sword",
-      "description": "Dopo una breve carica, Argus spinge la sua Spada Meteorica nella direzione del bersaglio, infliggendo 120 (+1 Attacco fisico totale) danni fisici al bersaglio. Se colpisce un eroe nemico, Argus lo stordisce per 0,3 secondi e ottiene il 30% di velocità d'attacco per 3 secondi. Il danno di Meteoric Sword ottiene anche un aumento del 40% alla probabilità di colpo critico e al danno critico. La Spada Meteorica conta come un attacco base e può attivare effetti di attacco. La velocità d'attacco riduce il tempo di ricarica.",
+      "description": "Dopo una breve carica, Argus spinge la sua Spada Meteorica nella direzione del bersaglio, infliggendo 130 (+0,8 Attacco fisico totale) danni fisici al bersaglio. Se colpisce un eroe nemico, Argus lo stordisce per 0,3 secondi e ottiene il 30% di velocità d'attacco per 3 secondi. Il danno di Meteoric Sword ottiene anche un aumento del 40% alla probabilità di colpo critico e al danno critico. La Spada Meteorica conta come un attacco base e può attivare effetti di attacco. La velocità d'attacco riduce il tempo di ricarica.",
       "cooldown": [
         8
       ]
     },
     {
       "name": "Eternal Evil",
-      "description": "Argus rimuove tutti gli effetti di controllo, ottiene l'immunità alla morte per 4 secondi e infligge 150 (+0,5 attacco fisico totale) danni fisici ai nemici vicini. Questo danno aumenta man mano che gli HP massimi attuali di Argus diminuiscono, raggiungendo il 150% quando scende al di sotto del 30%. Quando l'immunità alla morte termina, Argus recupera HP pari a tutti i danni inflitti agli eroi nemici durante la sua durata. Passiva: se Argus subisce danni fatali mentre Eternal Evil non è in ricarica, rimuove tutti gli effetti di controllo ed entra automaticamente nell'immunità alla morte senza attivare il danno AOE.",
+      "description": "Argus rimuove tutti gli effetti di controllo, ottiene l'immunità alla morte per 4 secondi e infligge 300 (+1,8 attacco fisico extra) danni fisici ai nemici vicini. Questo danno aumenta man mano che gli HP massimi attuali di Argus diminuiscono, raggiungendo il 150% quando scende al di sotto del 30%. Quando l'immunità alla morte termina, Argus recupera HP pari a tutti i danni inflitti agli eroi nemici durante la sua durata. Passiva: se Argus subisce danni fatali mentre Eternal Evil non è in ricarica, rimuove tutti gli effetti di controllo ed entra automaticamente nell'immunità alla morte senza attivare il danno AOE.",
       "cooldown": [
         45
       ]
@@ -288,7 +288,7 @@
     },
     {
       "name": "Final Slash",
-      "description": "Passiva: ogni aumento di livello riduce l'intervallo di Demon Gaze di 1 secondo. Attivo: Arlott avanza, infliggendo 400 (+0,8 Total Physical Attack) danni fisici ai nemici nell'area, respingendoli al limite dell'oscillazione e rivelando brevemente la loro posizione (può essere interrotto solo da Soppressione).",
+      "description": "Passiva: ogni aumento di livello riduce l'intervallo di Demon Gaze di 1 secondo. Attivo: Arlott avanza, infliggendo 325 (+1 attacco fisico totale) danni fisici ai nemici nell'area, respingendoli al limite dell'oscillazione e rivelando brevemente la loro posizione (può essere interrotto solo da Soppressione).",
       "cooldown": [
         24
       ],
@@ -302,7 +302,7 @@
   "atlas": [
     {
       "name": "Frigid Breath",
-      "description": "Atlas genera Soffio Frigido attorno a sé per 4 secondi ogni volta che lancia un'abilità. La velocità di movimento dei nemici colpiti da Soffio Frigido verrà gradualmente ridotta nell'arco di 2 secondi, dopodiché verranno congelati per 0,5 secondi. Atlas ottiene 20 (+0,005 HP massimi extra) di difesa ibrida extra quando è presente Soffio gelido."
+      "description": "Atlas genera Soffio Frigido attorno a sé per 4 secondi ogni volta che lancia un'abilità. La velocità di movimento dei nemici colpiti da Soffio Frigido verrà gradualmente ridotta nell'arco di 2 secondi, dopodiché verranno congelati per 0,5 secondi. Atlas guadagna 20 (+0,007 HP massimi extra) Difesa ibrida extra quando è presente Soffio gelido."
     },
     {
       "name": "Annihilate",
@@ -365,11 +365,11 @@
   "aurora": [
     {
       "name": "Pride of Ice",
-      "description": "Dopo aver subito danni fatali, Aurora si blocca per 1,5 secondi, diventando invincibile durante questo periodo e recuperando gradualmente il 30% degli HP massimi. Questo effetto ha un tempo di recupero di 150 secondi. Gli effetti di congelamento di Aurora possono influenzare anche le torrette."
+      "description": "Dopo aver subito danni fatali, Aurora si blocca per 1,5 secondi, diventando invincibile e recuperando gradualmente il 30% degli HP massimi. Tempo di recupero: 150 secondi. Gli effetti di congelamento di Aurora possono influenzare anche le torrette."
     },
     {
       "name": "Hailstone Blast",
-      "description": "Aurora evoca un meteorite ghiacciato che colpisce la posizione bersaglio, infliggendo 400 (+0,9 potere magico totale) danni magici e rallentando i bersagli colpiti del 40% per 1 secondo. Successivamente cadono 5 chicchi di grandine, ciascuno dei quali infligge 40 (+0,1 potere magico totale) danni magici.",
+      "description": "Aurora evoca un meteorite ghiacciato nella posizione bersaglio, infliggendo 400 (+0,9 potere magico totale) danni magici ai nemici nell'area e rallentandoli del 40% per 1 secondo. Successivamente, 5 chicchi di grandine cadono sull'area, ciascuno infliggendo 40 (+0,1 potere magico totale) danni magici ai nemici colpiti.",
       "cooldown": [
         5
       ],
@@ -379,7 +379,7 @@
     },
     {
       "name": "Frosty Breeze",
-      "description": "Aurora soffia Brezza Gelida in un'area a forma di ventaglio nella direzione del bersaglio, infliggendo 225 (+0,75 Potere Magico Totale) danni magici ai nemici colpiti e creando un'area ghiacciata all'estremità opposta. L'area infligge un totale di 225 (+0,75 potere magico totale) danni magici ai nemici all'interno e li congela per 1 secondo (aumenta di 0,06 secondi per ogni 100 potere magico).",
+      "description": "Aurora scatena Brezza Gelida nella direzione del bersaglio, infliggendo 225 (+0,75 Potere Magico Totale) danni magici ai nemici in un'area a forma di ventaglio e creando un'area ghiacciata all'estremità. L'area congelata infligge 225 (+0,75 potere magico totale) danni magici ai nemici al suo interno e li congela per 1 secondo (aumenta di 0,06 secondi per ogni 100 potere magico).",
       "cooldown": [
         10
       ],
@@ -389,7 +389,7 @@
     },
     {
       "name": "Frigid Glacier",
-      "description": "Aurora crea un percorso gelido nella direzione del bersaglio, infliggendo 100 (+0,4 potere magico totale) danni magici ai nemici sul percorso e rallentandoli dell'80% per 1,2 secondi. Il percorso gelido si espande gradualmente in un ghiacciaio che si frantuma alla dimensione massima, infliggendo 600 (+1,5 potere magico totale) danni magici a tutti i nemici nell'area e congelandoli per 1 secondo (aumenta di 0,2 secondi per ogni 100 potere magico).",
+      "description": "Aurora crea un percorso gelido nella direzione del bersaglio, infliggendo 100 (+0,4 potere magico totale) danni magici ai nemici sul suo percorso e rallentandoli dell'80% per 1,2 secondi. Il percorso gelido si espande gradualmente in un ghiacciaio che si frantuma alla dimensione massima, infliggendo 600 (+1,5 potere magico totale) danni magici ai nemici nell'area e congelandoli per 1 secondo (aumenta di 0,2 secondi per ogni 100 potere magico).",
       "cooldown": [
         50
       ],
@@ -479,7 +479,7 @@
     },
     {
       "name": "Deadly Catch",
-      "description": "Bane evoca un branco di squali che carica nella direzione del bersaglio, infliggendo 700 (+0,8 attacco fisico totale) (+1,5 potere magico totale) danni magici ai nemici colpiti, lanciandoli in aria per 0,6 secondi e rallentandoli del 75% (decade in 3 secondi). Questa abilità infligge il 40% di danni alle torrette.",
+      "description": "Bane evoca un branco di squali che carica nella direzione del bersaglio, infliggendo 700 (+0,8 attacco fisico totale) (+1,5 potere magico totale) danni magici ai nemici colpiti, lanciandoli in aria per 0,6 secondi e rallentandoli del 75% (decade in 3 secondi). Questa abilità infligge solo il 40% del danno normale alle torrette.",
       "cooldown": [
         40
       ],
@@ -495,7 +495,7 @@
     },
     {
       "name": "So-Called Teamwork",
-      "description": "Detona sputa olio contaminato nella direzione del bersaglio, infliggendo 60 (+0,07 HP massimi) danni fisici ai nemici in un'area a forma di ventaglio. Barats poi accende l'olio con un petardo, infliggendo 120 (+1,8 Total Physical Attack) danni fisici ai nemici nell'area (solo il 50% di danni ai Creep). L'area di effetto del cosiddetto lavoro di squadra aumenta con il numero di stack di Big Guy.",
+      "description": "Detona sputa olio contaminato nella direzione del bersaglio, infliggendo 60 (+0,07 HP massimi) danni fisici ai nemici in un'area a forma di ventaglio. Barats poi accende l'olio con un petardo, infliggendo 120 (+1,5 attacco fisico totale) danni fisici ai nemici nell'area (solo il 50% di danni ai Creep). L'area di effetto del cosiddetto lavoro di squadra aumenta con il numero di stack di Big Guy.",
       "cooldown": [
         7
       ],
@@ -597,11 +597,11 @@
   "belerick": [
     {
       "name": "Deadly Thorns",
-      "description": "Ogni volta che Belerick subisce 50 o più danni, ha una probabilità del 25% di sparare all'unità nemica più vicina, infliggendo 55 (+5*Livello eroe) (+ 1,8% dei suoi HP massimi) danni magici (cresce con il livello). Questo attacco può essere attivato una volta ogni 0,4 s. I suoi HP ottenuti dall'equipaggiamento e dagli emblemi aumentano del 30%."
+      "description": "Ogni volta che Belerick subisce più di 50 danni, ha una probabilità del 25% di sparare all'unità nemica più vicina, infliggendo 55 (+5*Livello eroe) (+ 1,8% dei suoi HP massimi) danni magici (cresce con il livello). Questo attacco può essere attivato una volta ogni 0,4 s. I suoi HP ottenuti dall'equipaggiamento e dagli emblemi aumentano del 30%."
     },
     {
       "name": "Ancient Seed",
-      "description": "Belerick rilascia rampicanti in una direzione designata, infliggendo 200 (+0,5 potere magico totale) danni magici ai nemici lungo il percorso e rallentandoli del 25%. I semi antichi lasciati dalle viti esplodono in spine dopo 0,8 secondi, infliggendo 200 (+0,5 potere magico totale) danni magici ai nemici sul percorso e provocandoli per 1,2 secondi. Infligge l'80% di danni extra contro i servitori.",
+      "description": "Belerick rilascia rampicanti in una direzione designata, infliggendo 200 (+0,5 potere magico totale) danni magici ai nemici lungo il percorso e rallentandoli del 25% per 1 secondo. I semi antichi lasciati dalle viti esplodono in spine dopo 0,8 secondi, infliggendo 200 (+0,5 potere magico totale) danni magici ai nemici sul percorso e provocandoli per 1,2 secondi. Questa abilità infligge il 180% di danni ai servitori.",
       "cooldown": [
         8
       ],
@@ -611,7 +611,7 @@
     },
     {
       "name": "Nature's Strike",
-      "description": "Belerick guadagna l'80% di velocità di movimento (decade in 2 secondi) e potenzia il suo successivo attacco base. L'attacco base potenziato infligge 300 (+0,6 potenza magica totale) danni magici e rallenta il bersaglio del 60% per 1,4 secondi. Belerick recupera inoltre HP pari a 240 + 10% dei suoi HP perduti. Ogni volta che Spine Mortali vengono attivate, il tempo di recupero di questa abilità viene ridotto di 1 secondo.",
+      "description": "Belerick guadagna l'80% di velocità di movimento (decade in 2 secondi) e potenzia il suo successivo attacco base. L'attacco base potenziato infligge 300 (+0,6 potere magico totale) danni magici al bersaglio, rallentandolo del 60% per 1,4 secondi. Belerick recupera 240 (+ 10% HP persi) HP in caso di colpo. Ogni attivazione di Spine Mortali riduce il tempo di recupero di questa abilità di 1 secondo.",
       "cooldown": [
         14
       ],
@@ -621,7 +621,7 @@
     },
     {
       "name": "Wrath of Dryad",
-      "description": "Belerick evoca rampicanti attorno a sé, infliggendo 100 (+0,3 potere magico totale) danni magici ai nemici nell'area 4 volte, provocandoli e rallentandoli per 1,5 secondi.",
+      "description": "Belerick evoca rampicanti attorno a sé, provocando tutti i nemici colpiti per 1,5 secondi. Mentre vengono provocati, perdono il 30% di velocità di movimento e subiscono 100 (+0,3 potere magico totale) danni magici 4 volte.",
       "cooldown": [
         50
       ],
@@ -705,11 +705,11 @@
   "bruno": [
     {
       "name": "Mecha Legs",
-      "description": "Bruno ottiene il 2,5% di probabilità critica extra ogni volta che infligge danni con le sue abilità (fino a 8 accumuli). Bruno ha un attacco fisico più elevato ma ottiene solo l'80% di velocità di attacco extra da tutte le fonti."
+      "description": "Ogni volta che Bruno infligge danni abilità, ottiene il 2,5% di probabilità critica extra (fino a 8 accumuli). Bruno ha aumentato l'attacco fisico, ma ottiene solo l'80% di tutta la velocità d'attacco bonus."
     },
     {
       "name": "Volley Shot",
-      "description": "Bruno calcia una Powerball al suo prossimo attacco base, guadagnando 1 velocità di movimento per il 48%s. Infligge 75 (+1 attacco fisico totale) danni fisici al bersaglio e lo rallenta del 30% per 0,5 secondi. La Powerball rimbalza quindi verso Bruno e atterra a terra. Lui o gli eroi alleati possono recuperare la Powerball per un altro attacco e ridurre il tempo di recupero di Scivolata di 1 secondo.",
+      "description": "Bruno calcia una Powerball al suo successivo attacco base, ottenendo il 48% di velocità di movimento per 1s. Infligge 75 (+1 attacco fisico totale) danni fisici al bersaglio e lo rallenta del 30% per 0,5 secondi. La Powerball rimbalza quindi verso Bruno e atterra a terra. Lui o gli eroi alleati possono recuperare la Powerball per un altro attacco e ridurre il tempo di recupero di Scivolata di 1 secondo.",
       "cooldown": [
         10
       ],
@@ -729,7 +729,7 @@
     },
     {
       "name": "Worldie",
-      "description": "Bruno lancia una Palla di energia contro un eroe bersaglio, infliggendo 200 (+0,8 attacco fisico totale) danni fisici. Li respinge al limite del raggio d'attacco di Bruno, li stordisce per 0,5 secondi e li rallenta dell'80% per 2 secondi. La Palla di energia rimbalza quindi tra le unità nemiche (fino a 10 volte), dando priorità agli eroi nemici. Ogni rimbalzo infligge 100 (+0,4 attacco fisico totale) danni fisici.",
+      "description": "Bruno lancia una Palla di energia contro un eroe bersaglio, infliggendo 200 (+0,8 attacco fisico totale) danni fisici. Li respinge al limite del raggio di attacco di Bruno, li stordisce per 0,5 secondi e li rallenta dell'80%, decadendo rapidamente in 2 secondi. La Palla di energia rimbalza quindi tra le unità nemiche (fino a 10 volte), dando priorità agli eroi nemici. Ogni rimbalzo infligge 100 (+0,4 attacco fisico totale) danni fisici.",
       "cooldown": [
         38
       ],
@@ -816,11 +816,11 @@
   "chang-e": [
     {
       "name": "Trouble Maker",
-      "description": "Ogni volta che Chang'e infligge danni a un nemico, lascia un segno su di lui che riduce la sua velocità di movimento dell'1% (fino al 20%)."
+      "description": "Ogni volta che Chang'e infligge danni a un nemico, lascia un segno su di lui. Ogni segno rallenta il bersaglio dell'1% (fino al 20%)."
     },
     {
       "name": "Starmoon Shockwave",
-      "description": "Chang'e invia una sfera di energia nella direzione del bersaglio, infliggendo 350 (+1,3 potere magico totale) danni magici ai nemici sul suo percorso e rallentandoli del 10% per 1,5 secondi. Luna crescente: la Luna crescente invia 4 sfere di energia extra insieme a Chang'e, ciascuna infliggendo il 20% di danni e rallentando i nemici colpiti. L'effetto lento può accumularsi (fino al 20%).",
+      "description": "Chang'e invia una sfera di energia nella direzione del bersaglio, infliggendo 350 (+1,3 potere magico totale) danni magici al bersaglio e rallentandolo del 10% per 1,5 secondi. Luna crescente: Luna crescente invia 4 sfere di energia extra insieme a Chang'e. Ciascuno infligge il 20% del danno della sfera di energia come danno magico e rallenta i nemici colpiti. L'effetto lento può accumularsi (fino al 20%).",
       "cooldown": [
         7
       ],
@@ -830,7 +830,7 @@
     },
     {
       "name": "Crescent Moon",
-      "description": "Chang'e evoca la Luna crescente, ottenendo uno scudo permanente di 300 (+1,5 Potere magico totale) e una velocità di movimento del 10% finché lo scudo non viene rotto. Ogni volta che lancia un'abilità, ottiene una velocità di movimento extra del 50% che decade in 2,5 secondi. Luna crescente: potenzia i suoi attacchi base per infliggere 20 (+0,35 potere magico totale) danni magici extra 2 volte. Ogni volta che Chang'e infligge danni magici con i suoi attacchi base o abilità, il tempo di recupero di questa abilità viene ridotto di 0,2 secondi.",
+      "description": "Chang'e evoca la Luna crescente, ottenendo uno scudo permanente di 300 (+1,5 Potere magico totale) e una velocità di movimento del 10% finché lo scudo non viene rotto. Ogni volta che lancia un'abilità, ottiene il 50% di velocità di movimento extra che decade in 2,5 secondi. Luna crescente potenzia i suoi attacchi base per infliggere 20 (+0,35 potere magico totale) danni magici extra 2 volte. Ogni volta che Chang'e infligge danni magici con i suoi attacchi base o abilità, il tempo di recupero di questa abilità viene ridotto di 0,2 secondi.",
       "cooldown": [
         12
       ],
@@ -840,7 +840,7 @@
     },
     {
       "name": "Meteor Shower",
-      "description": "Chang'e ottiene il 10% di velocità di movimento per 4 secondi. Durante questo periodo, spara 30 meteore nella direzione del bersaglio, ciascuna infliggendo 60 (+0,21 potere magico totale) danni magici al primo nemico colpito. Questa abilità infligge il 100% di danni extra a servitori e creep. Luna crescente: spara meteore insieme a Chang'e, ciascuna delle quali infligge il 33% di danni.",
+      "description": "Chang'e ottiene il 10% di velocità di movimento per 4 secondi. Durante questo periodo, lancia 30 meteore in avanti, ciascuna infliggendo 60 (+0,21 potere magico totale) danni magici al primo nemico colpito. Questa abilità infligge il 200% di danni a servitori e creep. Luna crescente: lancia meteore in avanti insieme a Chang'e, ciascuna delle quali infligge il 33% del danno inflitto dalle meteore di Chang'e.",
       "cooldown": [
         24
       ],
@@ -888,11 +888,11 @@
   "chou": [
     {
       "name": "Only Fast",
-      "description": "Dopo aver viaggiato per 5 unità, Chou infligge il 180% di danni con il suo successivo attacco base (non può eseguire un critico), rallenta brevemente il bersaglio del 90% e riduce la sua difesa fisica di 10 (+1*livello eroe) per 3 secondi (fino a 2 accumuli)."
+      "description": "Dopo aver viaggiato per 5 unità, Chou infligge 100 (+16*Livello Eroe) (+1,2 Attacco Fisico Totale) danni con il suo successivo attacco base (non può criticare), rallenta brevemente il bersaglio del 90% e riduce la sua Difesa Fisica di 10 (+1*Livello Eroe) per 3 secondi (fino a 2 accumuli)."
     },
     {
       "name": "Jeet Kune Do",
-      "description": "Chou colpisce nella direzione del bersaglio, infliggendo 180 (+0,7 attacco fisico totale) danni fisici ai nemici colpiti. Questa abilità può essere lanciata 3 volte prima che vada in cooldown. Al terzo lancio, Chou lancia anche i nemici colpiti in aria. Colpire un eroe nemico con il 3° lancio azzera il tempo di recupero di Shunpo.",
+      "description": "Chou colpisce in avanti, infliggendo 165 (+0,7 attacco fisico totale) danni fisici ai nemici colpiti. Questa abilità può essere lanciata 3 volte prima di andare in cooldown. Il 3° lancio lancia anche i nemici colpiti in aria. Colpire un eroe nemico con il 3° lancio azzera il tempo di recupero di Shunpo.",
       "cooldown": [
         9.5
       ]
@@ -906,7 +906,7 @@
     },
     {
       "name": "The Way of Dragon",
-      "description": "Chou sferra un calcio circolare all'eroe nemico bersaglio, infliggendogli 400 (+2 attacco fisico extra) danni fisici e respingendolo indietro. Lancia nuovamente l'abilità per inseguire il bersaglio, infliggendo un totale di 480 (+2,4 Attacco fisico extra) danni fisici.",
+      "description": "Chou calcia circolare l'eroe nemico bersaglio, infliggendo 175 (+1,6 attacco fisico totale) danni fisici e respingendolo indietro. Usa di nuovo: Chou insegue il bersaglio, infliggendo 215 (+2 Total Physical Attack) danni fisici.",
       "cooldown": [
         36
       ]
@@ -919,7 +919,7 @@
     },
     {
       "name": "Yo-Yo Blitz",
-      "description": "Cici usa Yoyo per attaccare continuamente il nemico più vicino nel raggio d'azione (dando priorità agli eroi) per 3,5 secondi, colpendolo fino a 10 volte e infliggendo danni fisici pari a 65 più 3,5 (+0,012 attacco fisico extra)% degli HP massimi del bersaglio per colpo. Cici può muoversi e usare altre abilità durante questo attacco. Se non ci sono nemici nel raggio d'azione, Yoyo attaccherà invece le torrette o la base. Questa abilità infligge il 20% di danni extra ai servitori.",
+      "description": "Cici usa Yoyo per attaccare continuamente il nemico più vicino nel raggio d'azione (dando priorità agli eroi) per 3,5 secondi, colpendolo fino a 10 volte e infliggendo danni fisici pari a 65 più 3 (+0,012 attacco fisico extra)% degli HP massimi del bersaglio per colpo. Cici può muoversi e usare altre abilità durante questo attacco. Se non ci sono nemici nel raggio d'azione, Yoyo attaccherà invece le torrette o la base. Questa abilità infligge il 20% di danni extra ai servitori.",
       "cooldown": [
         6.5
       ]
@@ -933,7 +933,7 @@
     },
     {
       "name": "Curtain Call",
-      "description": "Cici lancia Yoyo contro l'eroe nemico bersaglio e lo collega a un altro eroe nemico vicino, infliggendo 100 (+0,1 attacco fisico totale) danni fisici, rallentandolo del 30% e unendoli per 4 secondi. Durante questo periodo, Cici può usare Yo-Yo Blitz per attaccare contemporaneamente entrambi i bersagli collegati. Se solo un bersaglio si trova nel raggio d'azione di Yo-Yo Blitz, Cici attaccherà il bersaglio due volte, ma il danno del secondo attacco sarà ridotto al 25%.",
+      "description": "Cici lancia Yoyo contro l'eroe nemico bersaglio e lo collega a un altro eroe nemico vicino, infliggendo 100 (+0,1 attacco fisico totale) danni fisici. Il collegamento dura 4s. Entrambi gli eroi sono rallentati del 30% e non possono spostarsi oltre una distanza prestabilita l'uno dall'altro. Le loro posizioni vengono continuamente rivelate attraverso il collegamento. Mentre è collegato, Yo-Yo Blitz può attaccare entrambi i bersagli contemporaneamente. Se solo un bersaglio collegato si trova nel raggio d'azione di Yo-Yo Blitz, Cici attacca quel bersaglio due volte, con il 2° attacco che infligge il 25% dei danni.",
       "cooldown": [
         40
       ]
@@ -956,7 +956,7 @@
     },
     {
       "name": "Battle Mirror Image",
-      "description": "Claude evoca un'immagine speculare di Dexter nella posizione bersaglio che attacca automaticamente i nemici vicini per 5,5 secondi. Gli attacchi base dell'immagine speculare infliggono 25 (+0,25 attacco fisico totale) danni fisici e attivano gli effetti di attacco di Claude. Usa di nuovo: Claude scambia di posto con l'immagine speculare.",
+      "description": "Claude evoca un'immagine speculare di Dexter nella posizione bersaglio che attacca automaticamente i nemici vicini per 5,5 secondi. Gli attacchi base dell'immagine speculare di Dexter infliggono 25 (+0,25 attacco fisico totale) danni fisici e attivano gli effetti di attacco di Claude. Usa di nuovo: Claude scambia di posto con l'immagine speculare di Dexter.",
       "cooldown": [
         13
       ],
@@ -992,7 +992,7 @@
     },
     {
       "name": "Trapping Recoil",
-      "description": "Clint spara una rete trappola nella direzione del bersaglio, saltando leggermente indietro mentre infligge 140 (+0,3 Total Physical Attack) (+1,5 Total Magic Power) danni fisici al primo nemico colpito e immobilizzandolo per 1,2 secondi. Colpire con successo un nemico riduce il tempo di recupero di questa abilità del 40%.",
+      "description": "Clint spara una rete trappola nella direzione del bersaglio, scattando all'indietro infliggendo 140 (+0,3 attacco fisico totale) (+1,5 potere magico totale) danni fisici al primo nemico colpito e immobilizzandolo per 1,2 secondi. Colpire con successo un nemico riduce il tempo di recupero di questa abilità del 40%.",
       "cooldown": [
         10
       ],
@@ -1002,7 +1002,7 @@
     },
     {
       "name": "Grenade Bombardment",
-      "description": "Clint lancia una granata nella direzione del bersaglio che esplode al primo nemico colpito, infliggendo 280 (+1 attacco fisico totale) danni fisici e rallentandolo del 50% per 0,5 secondi. Clint ottiene una carica di granata ogni 10 secondi (fino a 3).",
+      "description": "Clint lancia una granata nella direzione del bersaglio. Esplode quando colpisce il primo nemico, infliggendo 280 (+1 attacco fisico totale) danni fisici e rallentandolo del 50% per 0,5 secondi. Clint ottiene 1 carica di granata ogni 10 secondi (fino a 3 cariche).",
       "cooldown": [
         1.5
       ],
@@ -1018,7 +1018,7 @@
     },
     {
       "name": "Stardust Shock",
-      "description": "Cyclops lancia due dischi di polvere di stelle nella direzione del bersaglio, ciascuno dei quali infligge 240 (+0,6 potere magico totale) danni magici ai nemici sul suo percorso.",
+      "description": "Cyclops lancia 2 dischi polvere di stelle nella direzione del bersaglio, ciascuno infliggendo 240 (+0,6 potere magico totale) danni magici ai nemici sul suo percorso.",
       "cooldown": [
         7.5
       ],
@@ -1038,7 +1038,7 @@
     },
     {
       "name": "Star Power Lockdown",
-      "description": "Cyclops crea una sfera planetaria che segue l'eroe o il mostro nemico bersaglio, infliggendo 500 (+1,2 potere magico totale) danni magici e immobilizzandolo per 0,75-1,5 secondi (si adatta alla distanza di viaggio della sfera planetaria).",
+      "description": "Cyclops crea una sfera planetaria che segue l'eroe o il mostro nemico bersaglio, infliggendo 500 (+1,2 potere magico totale) danni magici e immobilizzandolo per 0,75 - 1,5 secondi (si adatta alla distanza di viaggio della sfera planetaria).",
       "cooldown": [
         26
       ],
@@ -1054,7 +1054,7 @@
     },
     {
       "name": "Auto Alarm Bomb",
-      "description": "Diggie lancia un allarme gufo sulla posizione bersaglio che rimane fermo per 25 secondi o finché non reagisce al primo nemico nel suo raggio d'azione, inseguendolo ed esplodendo in caso di collisione. L'esplosione infligge 350 (+1 Potere Magico Totale) Danni Magici ai nemici colpiti e li rallenta del 30%. Diggie ottiene 2 accumuli di Scintille Pericolose ogni volta che un eroe nemico viene colpito dall'esplosione (fino a 60 accumuli), ciascuno dei quali aumenta il danno dell'abilità dell'1%. Perde metà degli accumuli alla morte, ma può guadagnare 1 accumulo di Scintille pericolose ogni volta che la sua abilità colpisce un eroe nemico quando è in forma di uovo. Possono esistere fino a 5 allarmi gufo contemporaneamente.",
+      "description": "Diggie lancia un allarme gufo nella posizione target. Insegue il primo nemico vicino che rileva ed esplode al contatto, infliggendo 350 (+1 potere magico totale) danni magici ai nemici colpiti e rallentandoli del 30%. Se non ci sono nemici nelle vicinanze, rimane sul posto per 25 secondi. Ogni eroe nemico colpito da un'esplosione fornisce Diggie 2 accumuli di Scintille pericolose. Ogni stack aumenta il danno di questa abilità dell'1%, fino a 60 stack. Perde metà degli stack alla morte. Mentre è in forma di uovo, colpire un eroe nemico con un'abilità conferisce 1 accumulo. Possono esistere fino a 5 allarmi gufo contemporaneamente.",
       "cooldown": [
         8
       ],
@@ -1064,7 +1064,7 @@
     },
     {
       "name": "Reverse Time",
-      "description": "Diggie marchia l'eroe nemico bersaglio per 4 secondi e lo riporta nella posizione precedente al termine della durata, infliggendo 150 (+1 potere magico totale) danni magici e rallentandolo brevemente dell'80%. Se il nemico esce dal cerchio, la trazione verrà attivata anticipatamente.",
+      "description": "Diggie segna l'eroe nemico bersaglio per 4 secondi. Quando il marchio scade, il bersaglio viene riportato nel punto in cui è stato contrassegnato, subendo 150 (+1 potere magico totale) danni magici e rallentando dell'80% per 0,8 secondi. Se il bersaglio esce dal cerchio, viene tirato indietro anticipatamente e subisce immediatamente il danno.",
       "cooldown": [
         15
       ],
@@ -1083,14 +1083,50 @@
       ]
     }
   ],
+  "dori": [
+    {
+      "name": "Merry Mark",
+      "description": "Il danno dell'abilità di Dori applica un marchio ai bersagli per 4,5 secondi. Colpire nuovamente un nemico marchiato con un'abilità fa esplodere il marchio, infliggendo 215 (+15*Livello eroe) (+1,1 Potere magico totale) danni magici extra. Ogni volta che Dori lancia un'abilità, ottiene il 30% di velocità di movimento per 1 secondo."
+    },
+    {
+      "name": "Timid Courage",
+      "description": "Dori ottiene uno scudo di 300 (+1,5 potere magico totale) per 3 secondi, respingendo i nemici vicini e infliggendo 250 (+0,8 potere magico totale) danni magici.",
+      "cooldown": [
+        14
+      ],
+      "cost": [
+        75
+      ]
+    },
+    {
+      "name": "Banner Twirl",
+      "description": "Dopo un breve ritardo, Dori infligge 300 (+1,2 Potere magico totale) danni magici ai nemici in un anello attorno a lei, rallentandoli del 15% per 1,5 secondi.",
+      "cooldown": [
+        3.5
+      ],
+      "cost": [
+        50
+      ]
+    },
+    {
+      "name": "Starlit Parade",
+      "description": "Dopo un breve ritardo, Dori infligge 360 ​​(+1,5 potere magico totale) danni magici ai nemici in un'ampia area dell'anello, stordendoli per 1 secondo.",
+      "cooldown": [
+        14
+      ],
+      "cost": [
+        75
+      ]
+    }
+  ],
   "dyrroth": [
     {
       "name": "Wrath of the Abyss",
-      "description": "Quando la rabbia di Dyrroth raggiunge il 50%, potenzierà Burst Strike - Abyss Enhanced e Spectre Step - Abyss Enhanced. Dopo ogni 2 attacchi base, Dyrroth rilascerà Circle Strike, infliggendo (+160% attacco fisico totale) danni fisici ai nemici nel cerchio e rigenerando [50 + 40% dei danni inflitti HP] (Circle Strike non ha effetto ATK). Ogni volta che colpisce un eroe nemico, il CD di Burst Strike e Spectre Step verrà ridotto di 1 secondo."
+      "description": "Quando la rabbia di Dyrroth raggiunge il 50%, potenzia Burst Strike e Spectre Step. Dopo ogni 2 attacchi base, Dyrroth rilascia un colpo circolare, infliggendo 125 (+0,75 attacco fisico totale) - 475 (+0,75 attacco fisico totale) (cresce con il livello) danni fisici ai nemici nel cerchio (il danno potenziato non si applica alle torrette) e recuperando il 5% - 12% di HP massimi (cresce con il livello, dimezzato contro minion o torrette). Questo colpo non attiva l'effetto di attacco. Ogni volta che danneggia un nemico, il tempo di recupero di Burst Strike e Spectre Step viene ridotto di 1 secondo. Dyrroth recupera dal 2% al 5% di rabbia al secondo (cresce con il livello)."
     },
     {
       "name": "Burst Strike",
-      "description": "Dyrroth rilascia un colpo a raffica in una direzione designata. Ogni esplosione infligge 240 (+0,6 attacco fisico totale) danni fisici ai nemici e li rallenta del 25% per 1,5 secondi. (Il danno decade contro lo stesso bersaglio e diminuisce solo al 75% sui minion.) Abisso migliorato: Burst Strike ha una portata più lunga, infligge il 140% del danno originale e il suo effetto di rallentamento è raddoppiato.",
+      "description": "Dyrroth rilascia un colpo a raffica in una direzione designata. Ogni esplosione infligge 200 (+0,7 attacco fisico totale) danni fisici ai nemici e li rallenta del 25% per 1,5 secondi. (Il danno decade contro lo stesso bersaglio e diminuisce solo al 75% sui minion.) Abisso migliorato: Burst Strike ha una portata più lunga, infligge il 140% del danno originale e il suo effetto di rallentamento è raddoppiato.",
       "cooldown": [
         6
       ]
@@ -1117,7 +1153,7 @@
     },
     {
       "name": "Earth Shatter",
-      "description": "Dopo un ritardo di 0,75 secondi, Edith controlla Phylax per lanciare un colpo sconvolgente in una direzione designata, infliggendo 225 (+0,1 HP massimi) danni fisici ai nemici colpiti (infligge il 120% di danni ai minion) e lanciandoli in aria per 0,8 secondi. Questa abilità può essere interrotta solo dalla Soppressione.",
+      "description": "Dopo un ritardo di 0,75 secondi, Edith controlla Phylax per lanciare un colpo sconvolgente in una direzione designata, infliggendo 210 (+0,1 HP massimi) danni fisici ai nemici colpiti (infligge il 120% di danni ai minion) e lanciandoli in aria per 0,8 secondi. Questa abilità può essere interrotta solo dalla Soppressione.",
       "cooldown": [
         8.5
       ]
@@ -1131,7 +1167,7 @@
     },
     {
       "name": "Primal Wrath",
-      "description": "Passiva: quando si trova all'interno di Phylax, Edith accumula Collera infliggendo danni abilità ai nemici e subendo danni (calcolati prima della riduzione del danno). Attivo: Edith si espelle in avanti da Phylax, respingendo i nemici vicini e prendendo il volo per un massimo di 8 secondi (guadagnando 30 velocità di movimento). Durante questo periodo, acquisisce nuove abilità e può eseguire attacchi base a distanza, ciascuno dei quali infligge 35 (+0,75 attacco fisico totale) (+0,25 potere magico totale) danni magici. Guadagna inoltre 350 (+0,05 HP massimi) - 350 (+0,2 HP massimi) di scudo extra, 50% - 150% di velocità d'attacco extra e 5% - 20% di furto vitale ibrido in base all'ira accumulata e converte ogni punto di difesa fisica extra e difesa magica extra in 3,5 potere magico.",
+      "description": "Passiva: quando si trova all'interno di Phylax, Edith accumula Collera infliggendo danni abilità ai nemici e subendo danni (calcolati prima della riduzione del danno). Attivo: Edith si espelle in avanti da Phylax, respingendo i nemici vicini e prendendo il volo per un massimo di 8 secondi (guadagnando 30 velocità di movimento). Durante questo periodo, acquisisce nuove abilità e può eseguire attacchi base a distanza, ciascuno dei quali infligge 130 (+0,25 potere magico totale) danni magici. Guadagna inoltre 350 (+0,05 HP massimi) - 350 (+0,2 HP massimi) di scudo extra, 50% - 150% di velocità d'attacco extra e 5% - 20% di furto vitale ibrido in base all'ira accumulata e converte ogni punto di difesa fisica extra e difesa magica extra in 3,5 potere magico.",
       "cooldown": [
         40
       ]
@@ -1154,7 +1190,7 @@
     },
     {
       "name": "Stardust Dance",
-      "description": "Esmeralda ondeggia Stardust e Frostmoon, infliggendo 240 (+0,6 Total Physical Attack) danni fisici e 300 (+1,2 Total Magic Power) danni magici ai nemici vicini. Ogni volta che infligge danni a un eroe, il tempo di recupero di Scudo di Luna Gelida viene ridotto di 1,5 secondi (danneggiare le unità non eroiche garantisce una riduzione di 0,5 secondi) e la velocità di movimento del nemico viene ridotta del 20% per 1,5 secondi.",
+      "description": "Esmeralda ondeggia Stardust e Frostmoon, infliggendo 220 (+0,6 Total Physical Attack) danni fisici e 280 (+1,2 Total Magic Power) danni magici ai nemici vicini. Ogni volta che infligge danni a un eroe, il tempo di recupero di Scudo di Luna Gelida viene ridotto di 1,5 secondi (danneggiare le unità non eroiche garantisce una riduzione di 0,5 secondi) e la velocità di movimento del nemico viene ridotta del 20% per 1,5 secondi.",
       "cooldown": [
         4.5
       ],
@@ -1200,7 +1236,7 @@
     },
     {
       "name": "Blessing of Moon Goddess",
-      "description": "Estes lancia un'Immersione al chiaro di luna potenziata su se stesso e tutti gli eroi alleati vicini, rinfrescando l'Immersione al chiaro di luna su di loro e potenziandola per 8 secondi. Immersione al chiaro di luna potenziata: raddoppia la guarigione di base istantanea e l'aumento della difesa ibrida e cura il bersaglio per 1020 (+2,25 potere magico totale) HP nel tempo.",
+      "description": "Estes lancia un'Immersione al chiaro di luna potenziata su se stesso e tutti gli eroi alleati vicini, rinfrescando l'Immersione al chiaro di luna su di loro e potenziandola per 8 secondi. Immersione al chiaro di luna potenziata: raddoppia la guarigione iniziale e il bonus di difesa ibrida e cura il bersaglio per 1020 HP (+2,25 potere magico totale) nel tempo.",
       "cooldown": [
         55
       ],
@@ -1212,11 +1248,11 @@
   "eudora": [
     {
       "name": "Superconductor",
-      "description": "Le abilità di Eudora infliggono Superconduttore per 5 secondi alle unità non minion colpite e possono attivare effetti aggiuntivi contro i nemici colpiti da Superconduttore."
+      "description": "Le abilità di Eudora infliggono Superconduttore per 5 secondi alle unità non minion colpite. Le sue abilità possono attivare effetti aggiuntivi contro i nemici colpiti da Superconduttore."
     },
     {
       "name": "Forked Lightning",
-      "description": "Eudora lancia Fulmine biforcuto in un'area a forma di ventaglio, infliggendo 275 (+1 potere magico totale) danni magici (aumentati al 200% contro i minion) ai nemici all'interno. Quando colpisce i bersagli colpiti da Superconduttore, Eudora forma una catena di fulmini con il bersaglio, guadagnando il 40% di velocità di movimento durante la catena per un massimo di 1 secondo. La catena di fulmini infligge 10 (+0,04 potere magico totale) danni magici nel tempo e altri 275 (+1 potere magico totale) danni magici quando termina. Se questo colpo va a segno, riduce il tempo di recupero di questa abilità del 50%.",
+      "description": "Eudora lancia Fulmine biforcuto in un'area a forma di ventaglio, infliggendo 275 (+1 potere magico totale) danni magici ai nemici all'interno (aumentati al 200% contro i minion). Quando colpisce un bersaglio affetto da Superconduttore, Eudora si collega al bersaglio con una catena di fulmini e guadagna il 40% di velocità di movimento per un massimo di 1 secondo. La catena di fulmini infligge 10 (+0,04 potere magico totale) danni magici nel tempo e altri 275 (+1 potere magico totale) danni magici quando termina. Se il colpo finale va a segno, il tempo di recupero di questa abilità viene ridotto del 50%.",
       "cooldown": [
         5
       ],
@@ -1226,7 +1262,7 @@
     },
     {
       "name": "Ball Lightning",
-      "description": "Eudora lancia una sfera di fulmini sul nemico bersaglio, riducendo la sua difesa magica di 10 per 1,8 secondi, infliggendo 300 (+0,5 potere magico totale) danni magici e stordendolo per 1 secondo. Se il bersaglio è affetto da Superconduttore, la sfera del fulmine riduce la difesa magica dei nemici vicini, infligge danni AOE centrati sul bersaglio e stordisce tutti i nemici vicini.",
+      "description": "Eudora lancia una sfera di fulmini sul nemico bersaglio, infliggendo 300 (+0,5 potere magico totale) danni magici, stordendolo per 1 secondo e riducendo la sua difesa magica di 10 per 1,8 secondi. Se il bersaglio è affetto da Superconduttore, la sfera del fulmine esplode, infliggendo 300 (+0,5 potere magico totale) danni magici al bersaglio e ai nemici vicini, stordendoli per 1 secondo e riducendo la loro difesa magica di 10 per 1,8 secondi.",
       "cooldown": [
         11
       ],
@@ -1248,7 +1284,7 @@
   "fanny": [
     {
       "name": "Air Superiority",
-      "description": "Mentre vola, Fanny infligge il 10%-20% di danni extra ai nemici colpiti in base alla sua velocità di volo e applica 1 stack di Prey Mark con ogni colpo (fino a 2 stack). I suoi successivi colpi di abilità sugli eroi nemici contrassegnati ripristinano 8 energia per pila. Il ripristino dell'energia viene ridotto quando più eroi nemici vengono colpiti in un breve periodo."
+      "description": "Mentre vola, Fanny infligge il 10% - 20% di danni extra ai nemici colpiti in base alla sua velocità di volo e applica 1 accumulo di Prey Mark con ogni colpo (fino a 2 accumuli). I suoi successivi colpi di abilità sugli eroi nemici contrassegnati ripristinano 8 energia per pila. Il ripristino dell'energia viene ridotto quando più eroi nemici vengono colpiti in un breve periodo."
     },
     {
       "name": "Tornado Strike",
@@ -1272,7 +1308,7 @@
     },
     {
       "name": "Cut Throat",
-      "description": "Fanny balza verso l'eroe nemico o il Creep bersaglio con le sue lame, infliggendo 400 (+2 Attacco fisico extra) danni fisici. Ogni pila di Prey Mark sul bersaglio aumenta questo danno del 30%.",
+      "description": "Fanny salta verso l'eroe nemico bersaglio o striscia con le sue lame, infliggendo 400 (+2 attacco fisico extra) danni fisici. Ogni pila di Prey Mark sul bersaglio aumenta questo danno del 30%.",
       "cooldown": [
         35
       ],
@@ -1356,16 +1392,16 @@
   "franco": [
     {
       "name": "Wasteland Force",
-      "description": "Se Franco non subisce danni per 5 secondi, ottiene il 10% di velocità di movimento, recupera l'1% di HP massimi al secondo e inizia a guadagnare Forza della Zona Desolata (fino a 10 accumuli). L'abilità successiva di Franco consuma tutti gli accumuli di Wasteland Force, aumentandone il danno fino al 150%."
+      "description": "Se Franco non subisce danni per 5 secondi, ottiene il 10% di velocità di movimento, recupera il 2% di HP massimi al secondo e inizia a guadagnare Forza della Zona Desolata (fino a 10 accumuli). L'abilità successiva di Franco consuma tutti gli accumuli di Wasteland Force, aumentandone il danno fino al 150%."
     },
     {
       "name": "Iron Hook",
       "description": "Franco lancia un gancio di ferro nella direzione del bersaglio. Il gancio afferra la prima unità nemica colpita, infliggendo 400 (+1 attacco fisico totale) danni fisici e trascinandola verso di sé.",
       "cooldown": [
-        15
+        14
       ],
       "cost": [
-        135
+        95
       ]
     },
     {
@@ -1427,14 +1463,14 @@
     },
     {
       "name": "Valkyrie Slash",
-      "description": "Freya carica in avanti e taglia, infliggendo 150 (+0,5 attacco fisico totale) danni fisici e rallentando i nemici del 30% per 0,5 secondi. Questa abilità non ha tempo di recupero base ma consuma 2 sfere sacre per lancio. Questa abilità infligge il 50% dei danni ai creep.",
+      "description": "Freya carica in avanti e taglia, infliggendo 130 (+0,5 attacco fisico totale) danni fisici e rallentando i nemici del 30% per 0,5 secondi. Questa abilità non ha tempo di recupero base ma consuma 2 sfere sacre per lancio. Questa abilità infligge il 70% dei danni ai creep.",
       "cooldown": [
         0.396
       ]
     },
     {
       "name": "Valkyrie Descent",
-      "description": "Freya si tuffa verso l'area bersaglio, ottenendo l'immunità al controllo. Infligge 300 (+0,75 attacco fisico totale) danni fisici ai nemici lungo il suo percorso e nell'area di atterraggio. I nemici colpiti vengono rallentati del 40% per 2 secondi. All'atterraggio, Freya entra nello stato Valchiria per 10 secondi e guadagna 30 velocità di movimento. I suoi attacchi base infliggono 100 (+0,7 attacco fisico totale) danni da schizzi (solo il danno fisico bonus può essere critico).",
+      "description": "Freya si tuffa verso l'area bersaglio, ottenendo l'immunità al controllo. Infligge 300 (+0,75 attacco fisico totale) danni fisici ai nemici lungo il suo percorso e nell'area di atterraggio. I nemici colpiti vengono rallentati del 40% per 2 secondi. All'atterraggio, Freya entra nello stato Valchiria per 10 secondi e guadagna 30 velocità di movimento. I suoi attacchi base infliggono 100 (+0,6 attacco fisico totale) danni da schizzi (solo il danno fisico bonus può essere critico).",
       "cooldown": [
         60
       ]
@@ -1447,21 +1483,21 @@
     },
     {
       "name": "Blast Iron Fist",
-      "description": "Gatotkaca colpisce il terreno, creando una zona frantumata nella direzione del bersaglio e infliggendo 200 (+1,5 potere magico totale) danni magici ai nemici all'interno. I nemici nella zona distrutta subiranno 100 (+0,2 potere magico totale) danni magici al secondo e saranno rallentati del 30%.",
+      "description": "Gatotkaca colpisce il terreno, infliggendo 200 (+1,5 potere magico totale) danni magici ai nemici nella direzione del bersaglio e lasciando il terreno in frantumi. I nemici sul terreno distrutto subiscono 100 (+0,2 Potere Magico Totale) Danni Magici al secondo e sono rallentati del 30%.",
       "cooldown": [
         8
       ]
     },
     {
       "name": "Unbreakable",
-      "description": "Gatotkaca inizia a canalizzare, quindi scatta nella direzione bersaglio con un grido di battaglia, provocando i nemici sul percorso per attaccarlo, infliggendo 200 (+1 potere magico totale) danni magici per 0,9 - 1,5 secondi. La durata della provocazione e la distanza dello sprint si adattano al tempo di canalizzazione. Annullare l'abilità riduce il 50% del tempo di recupero rimanente.",
+      "description": "Gatotkaca inizia a canalizzare, quindi scatta nella direzione bersaglio con un grido di battaglia, infliggendo 200 (+1 potere magico totale) danni magici ai nemici sul percorso e provocandoli per 0,9 - 1,5 secondi. La durata della provocazione e la distanza dello sprint si adattano al tempo di canalizzazione. Annullare l'abilità riduce il 50% del tempo di recupero rimanente.",
       "cooldown": [
         12
       ]
     },
     {
       "name": "Avatar of the Guardian",
-      "description": "Gatotkaca salta sulla posizione bersaglio, infliggendo 500 (+3 Potere magico totale) danni magici ai nemici vicini e lanciandoli in aria per 1 secondo. I nemici vicino al centro dell'area verranno lanciati in aria per un periodo più lungo, mentre i nemici ai margini verranno trascinati al centro. La telecamera si sposterà con l'indicatore dell'abilità ma non garantirà una visuale aggiuntiva.",
+      "description": "Gatotkaca salta sulla posizione bersaglio, infliggendo 500 (+3 Potere magico totale) danni magici ai nemici all'interno e lanciandoli in aria per 1 secondo. I nemici vicino al centro vengono lanciati in aria più a lungo, mentre quelli ai margini vengono trascinati al centro. Trascinando l'indicatore dell'abilità si sposta la telecamera ma non fornisce una visione aggiuntiva.",
       "cooldown": [
         54,
         50,
@@ -1472,7 +1508,7 @@
   "gloo": [
     {
       "name": "Stick, Stick",
-      "description": "Le abilità di Gloo applicano una carica di Sticky ai nemici colpiti, diminuendone la velocità di movimento del 4% per 6 secondi (fino a 5 cariche). Ogni stack adesivo su un attaccante riduce il danno inflitto a Gloo del 3%."
+      "description": "Le abilità di Gloo applicano una pila di Sticky ai nemici colpiti, rallentandoli del 4% per 6 secondi (fino a 5 pile). Sticky rivela continuamente la posizione del bersaglio mentre è al massimo degli stack. Ogni stack adesivo su un attaccante riduce il danno inflitto a Gloo del 3%."
     },
     {
       "name": "Slam, Slam",
@@ -1512,7 +1548,7 @@
     },
     {
       "name": "Mystic Projectile",
-      "description": "Gord evoca una sfera mistica che rimbalza nella direzione del bersaglio ed esplode al primo nemico colpito, infliggendo 225 (+0,65 potere magico totale) danni magici ai nemici nell'area, stordendoli e rivelando la loro posizione per 1 secondo.",
+      "description": "Gord evoca una sfera mistica che rimbalza nella direzione del bersaglio. Esplode quando colpisce il primo nemico, infliggendo 225 (+0,65 Total Magic Power) danni magici ai nemici nell'area, rivelando la loro posizione e stordendoli per 1 secondo.",
       "cooldown": [
         8
       ],
@@ -1574,25 +1610,25 @@
   "grock": [
     {
       "name": "Bastion of Stone",
-      "description": "Grock ottiene uno scudo pari al 14% degli HP massimi e potenzia il successivo attacco base per infliggere il 4 (+0,02 Difesa fisica totale)% dei danni fisici HP massimi del bersaglio (limitato a 300 (+20*Livello eroe) contro unità non eroi). Tempo di recupero: 18s - 12s (diminuisce con il livello). Questo tempo di recupero è ridotto del 200% quando si è vicini al terreno. Le abilità di Grock non possono essere interrotte e guadagna il 30 (+6*Livello eroe)% di difesa fisica extra mentre lo scudo è attivo."
+      "description": "Grock ottiene uno scudo pari al 14% dei suoi HP massimi e potenzia il suo successivo attacco base per infliggere il 4 (+0,02 Difesa fisica totale)% degli HP massimi del bersaglio come danno fisico (limitato a 300 (+20*Livello eroe) contro unità non eroi). Tempo di recupero: 18s - 12s (diminuisce con il livello). Questo tempo di recupero è ridotto del 200% quando si è vicini al terreno. Le abilità di Grock non possono essere interrotte da alcun effetto di controllo e guadagna 30 (+6*Livello Eroe) di Difesa Fisica extra mentre lo scudo è attivo."
     },
     {
       "name": "Mighty Swing",
-      "description": "Grock colpisce in avanti con forza enorme, infliggendo 240 (+1 attacco fisico extra) danni fisici. I nemici con ostacoli dietro di loro vengono respinti nell'ostacolo, lanciati in aria e subiscono il 4 (+0,02 difesa fisica totale)% di danni fisici extra HP massimi (limitato a 300 (+20*livello eroe) contro unità non eroi). Se non ci sono ostacoli dietro, i nemici vengono respinti solo leggermente.",
+      "description": "Grock colpisce in avanti con forza enorme, infliggendo 240 (+1 attacco fisico extra) danni fisici ai nemici. I nemici con un ostacolo alle spalle vengono respinti contro di esso, lanciati in aria e subiscono il 4 (+0,02 difesa fisica totale)% degli HP massimi del bersaglio come danno fisico (limitato a 300 (+20*livello eroe) contro unità non eroi). Senza un ostacolo dietro di loro, i nemici vengono respinti solo leggermente.",
       "cooldown": [
         8
       ]
     },
     {
       "name": "Earthen Rampart",
-      "description": "Dopo un breve ritardo, Grock evoca un muro di pietra nell'area bersaglio, infliggendo 100 (+0,6 Attacco fisico extra) danni fisici e scagliando i nemici verso di sé. Usa di nuovo: cancella il muro in anticipo.",
+      "description": "Dopo un breve ritardo, Grock evoca un muro di pietra nell'area bersaglio, infliggendo 100 (+0,6 Attacco fisico extra) danni fisici ai nemici all'interno e scagliandoli verso di lui. Usa di nuovo: Grock rimuove il muro in anticipo.",
       "cooldown": [
         14
       ]
     },
     {
       "name": "Tectonic Charge",
-      "description": "Grock carica in avanti e ottiene l'immunità al controllo, infliggendo 100 (+0,5 attacco fisico totale) danni fisici ai nemici sul suo cammino. Quando colpisce il terreno, si ferma immediatamente e innesca una massiccia esplosione che lancia in aria i nemici vicini per 1 secondo e infligge 650 (+3 attacco fisico totale) danni fisici. Se questa abilità non colpisce il terreno, viene rimborsato il 50% del suo tempo di recupero.",
+      "description": "Grock carica in avanti con immunità al controllo, infliggendo 100 (+0,5 attacco fisico totale) danni fisici ai nemici sul suo cammino. Quando colpisce il terreno, si ferma immediatamente e innesca una massiccia esplosione, infliggendo 650 (+3 Total Physical Attack) danni fisici ai nemici vicini e lanciandoli in aria per 1 secondo. Se questa abilità non colpisce il terreno, viene rimborsato il 50% del suo tempo di recupero.",
       "cooldown": [
         55
       ]
@@ -1605,7 +1641,7 @@
     },
     {
       "name": "Energy Wave",
-      "description": "Guinevere rilascia una sfera di energia nella direzione del bersaglio, infliggendo 300 (+1,25 potenza magica totale) danni magici e rallentando i nemici del 25% per 1,2 secondi. Colpire con successo un nemico riduce tutti i tempi di recupero delle sue abilità di 1 secondo.",
+      "description": "Guinevere rilascia una sfera di energia nella direzione del bersaglio, infliggendo 280 (+1,25 potenza magica totale) danni magici e rallentando i nemici del 25% per 1,2 secondi. Colpire con successo un nemico riduce tutti i tempi di recupero delle sue abilità di 1 secondo.",
       "cooldown": [
         4
       ]
@@ -1628,7 +1664,7 @@
   "gusion": [
     {
       "name": "Dagger Specialist",
-      "description": "Ogni lancio di abilità aggiunge una runa al pugnale di Gusion (si accumula fino a 4 volte). Ogni pila potenzia il successivo attacco base di Gusion per infliggere danni aggiuntivi pari al 3% degli HP massimi del bersaglio e recuperare 50 HP (+0,25 Potere magico totale) per se stesso."
+      "description": "Ogni lancio di abilità aggiunge una runa al pugnale di Gusion (fino a 4 accumuli). Ogni accumulo potenzia il successivo attacco base di Gusion per infliggere danni extra pari al 3% degli HP massimi del bersaglio. L'attacco recupera anche 50 (+0,25 Total Magic Power) HP per Gusion per stack."
     },
     {
       "name": "Sword Spike",
@@ -1642,7 +1678,7 @@
     },
     {
       "name": "Shadowblade Slaughter",
-      "description": "Gusion lancia una raffica di pugnali nella direzione del bersaglio, ciascuno dei quali infligge 100 (+0,4 potere magico totale) danni magici ai nemici colpiti e rallentandoli del 6% per 2 secondi (se colpiti da più pugnali, l'effetto di rallentamento può accumularsi fino al 30%). Usa di nuovo: Gusion richiama i pugnali, ciascuno infliggendo 65 (+0,4 potere magico totale) danni magici ai nemici sul suo cammino.",
+      "description": "Gusion lancia una raffica di pugnali in avanti, ciascuno dei quali infligge 100 (+0,4 potere magico totale) danni magici ai nemici colpiti e li rallenta del 6% per 2 secondi (quando colpiti da più pugnali, l'effetto di rallentamento può accumularsi fino al 30%). Usa di nuovo: Gusion richiama i pugnali, ciascuno infliggendo 65 (+0,4 potere magico totale) danni magici ai nemici sul suo cammino.",
       "cooldown": [
         9
       ],
@@ -1652,7 +1688,7 @@
     },
     {
       "name": "Incandescence",
-      "description": "Gusion scatta verso la posizione bersaglio, ripristinando i tempi di recupero di Sword Spike e Shadowblade Slaughter. Se Shadowblade Slaughter è stato lanciato una volta prima del ripristino, Gusion può lanciare altri cinque pugnali al successivo lancio di Shadowblade Slaughter e successivamente richiamare un totale di dieci pugnali. Usa di nuovo: Gusion scatta per una breve distanza nella direzione del bersaglio.",
+      "description": "Gusion scatta verso la posizione bersaglio, ripristinando i tempi di recupero di Sword Spike e Shadowblade Slaughter. Se Shadowblade Slaughter è stato lanciato una volta prima del ripristino, Gusion può lanciare altri 5 pugnali al successivo lancio di Shadowblade Slaughter e successivamente richiamare un totale di 10 pugnali. Usa di nuovo: Gusion scatta per una breve distanza nella direzione del bersaglio.",
       "cooldown": [
         24
       ],
@@ -1664,7 +1700,7 @@
   "hanabi": [
     {
       "name": "Ninjutsu: Petal Barrage",
-      "description": "Gli attacchi base e le abilità di Hanabi lanciano Petal Blades quando colpisce un bersaglio, infliggendo il 30% di danni e rimbalzando fino a 4 volte sui nemici vicini. Le Lame Petalo lanciate dagli attacchi base ereditano gli effetti di attacco. Se i rimbalzi dello stesso attacco base o abilità colpiscono lo stesso bersaglio più volte, i rimbalzi successivi infliggono il 30% di danni in meno."
+      "description": "Gli attacchi base e le abilità di Hanabi lanciano Petal Blades quando colpiscono un nemico. Le lame rimbalzano sui nemici vicini fino a 4 volte, infliggendo il 30% di danni per rimbalzo (i rimbalzi dell'attacco base possono attivare effetti di attacco). Se i rimbalzi dello stesso attacco base o abilità colpiscono lo stesso bersaglio più volte, ogni colpo successivo infligge il 30% di danni in meno a quel bersaglio."
     },
     {
       "name": "Ninjutsu: Equinox",
@@ -1678,7 +1714,7 @@
     },
     {
       "name": "Ninjutsu: Soul Scroll",
-      "description": "Hanabi spara l'energia Kunai nella direzione mirata, infliggendo 350 (+0,8 Total Physical Attack) danni fisici ai nemici lungo il percorso e riducendo la loro velocità di movimento del 60% per 1 s. Anche le unità nemiche colpite verranno contrassegnate, consentendo al successivo danno da rimbalzo di Hanabi derivante dagli attacchi base di infliggere loro 30 (+1 attacco fisico totale) danni fisici senza decadimento del danno.",
+      "description": "Hanabi spara un Kunai energetico nella direzione del bersaglio, infliggendo 350 (+0,8 attacco fisico totale) danni fisici al bersaglio e rallentandolo del 60% per 1 secondo. Vengono contrassegnate anche le unità nemiche colpite. Il successivo rimbalzo dell'attacco base di Hanabi infligge 30 (+1 attacco fisico totale) danni fisici ai bersagli contrassegnati senza decadimento del danno.",
       "cooldown": [
         8
       ],
@@ -1688,7 +1724,7 @@
     },
     {
       "name": "Forbidden Jutsu: Higanbana",
-      "description": "Hanabi lancia Higanbana nella direzione presa di mira, infliggendo 300 (+0,5 attacco fisico totale) danni fisici al primo eroe nemico colpito e immobilizzandolo per 0,8 secondi. Dopo 1 secondo, Higanbana fiorirà nel punto del primo colpo, infliggendo 300 (+0,5 attacco fisico totale) danni fisici ai nemici vicini. I colpi successivi sullo stesso bersaglio diminuiscono del 30% del danno.",
+      "description": "Hanabi lancia Higanbana nella direzione del bersaglio, infliggendo 300 (+0,5 attacco fisico totale) danni fisici agli eroi nemici colpiti e immobilizzandoli per 0,8 secondi. Dopo 1 secondo, Higanbana fiorisce nel punto in cui viene colpito ogni bersaglio. La prima fioritura infligge 300 (+0,5 attacco fisico totale) danni fisici ai nemici nell'area. Il danno di ogni fioritura successiva è ridotto al 30%.",
       "cooldown": [
         40
       ],
@@ -1704,7 +1740,7 @@
     },
     {
       "name": "Ninjutsu: Demon Feast",
-      "description": "L'abilità può essere utilizzata solo su bersagli con stack massimi di Dark Ninjutsu. Quando prendi di mira un mostro, Hanzo lo divorerà immediatamente e lo digerirà per un periodo di tempo per recuperare il 20% dei suoi HP. Quando prende di mira la Tartaruga, il Signore o gli eroi nemici, infligge 600 (+1,2 attacco fisico extra) danni fisici, recupera 150 (+0,8 attacco fisico totale) HP e riduce il tempo di recupero di questa abilità del 60%.",
+      "description": "Hanzo può lanciare questa abilità solo su bersagli con stack massimi di Ninjutsu oscuro. Se il bersaglio è un mostro comune, lo divora, quindi recupera il 20% degli HP massimi dopo averlo digerito nel tempo. Contro la Tartaruga, il Signore o gli eroi nemici, Hanzo infligge 600 (+1,2 attacco fisico extra) danni fisici e recupera 150 (+0,8 attacco fisico totale) HP. Ciò riduce anche il tempo di recupero dell'abilità del 60%.",
       "cooldown": [
         30,
         28,
@@ -1716,7 +1752,7 @@
     },
     {
       "name": "Ninjutsu: Dark Mist",
-      "description": "Hanzo scatta nella direzione del bersaglio, lasciando davanti a sé una nebbia oscura che infligge 90 (+0,45 attacco fisico extra) danni fisici ai nemici nell'area ogni 0,5 s, fino a 5 volte (questo danno conta come danno di attacco base ma non può essere critico). La nebbia oscura rallenta i nemici nell'area del 40% e conferisce Hanzo 20% di velocità di movimento.",
+      "description": "Hanzo scatta nella direzione del bersaglio, lasciando davanti a sé una nebbia oscura che infligge 90 (+0,45 attacco fisico extra) danni fisici ai nemici nell'area ogni 0,5 s, fino a 5 volte (questo danno conta come danno di attacco base ma non può essere critico). La Nebbia Oscura rallenta i nemici nell'area del 40% e conferisce Hanzo 20% di velocità di movimento.",
       "cooldown": [
         10
       ]
@@ -1768,11 +1804,11 @@
   "harley": [
     {
       "name": "Magic Master",
-      "description": "La padronanza della magia di Harley consente ai suoi attacchi base e alle sue abilità di ridurre la difesa magica del nemico di 2 e aumentare la sua velocità di attacco del 5% - 10% (vala con il livello dell'eroe) per 3 secondi in caso di colpo. Questo effetto si accumula fino a 10 volte. Gli attacchi base di Harley infliggono 60 (+0,5 attacco fisico totale) (+0,6 potere magico totale) danni magici."
+      "description": "La padronanza della magia di Harley consente ai suoi attacchi base e alle sue abilità di ridurre la difesa magica del nemico di 2 e aumentare la sua velocità di attacco del 5% - 10% (vala con il livello dell'eroe) per 3 secondi in caso di colpo. Questo effetto si accumula fino a 10 volte. Gli attacchi base di Harley infliggono 60 (+0,5 attacco fisico totale) - (+0,6 potere magico totale) danni magici."
     },
     {
       "name": "Poker Trick",
-      "description": "Harley lancia 3 ondate di carte, 3 carte per ondata. Ogni carta infligge 120 (+0,25 potere magico totale) danni magici ai nemici. Dopo che lo stesso bersaglio viene colpito 3 volte, il danno diminuirà al 50% nei colpi successivi.",
+      "description": "Harley lancia 3 ondate di carte, 3 carte per ondata. Ogni carta infligge 120 (+0,25 potere magico totale) danni magici ai nemici. Dopo 3 colpi sullo stesso bersaglio, il danno successivo è ridotto al 50%.",
       "cooldown": [
         6
       ],
@@ -1782,7 +1818,7 @@
     },
     {
       "name": "Space Escape",
-      "description": "Harley lampeggia nella direzione designata, lasciando un cappello magico nella sua posizione iniziale. La sua velocità di movimento aumenta del 60% per 2 secondi, quindi ritorna rapidamente alla normalità in 4 secondi. Usa di nuovo: torna alla posizione del cappello.",
+      "description": "Harley lampeggia nella direzione del bersaglio, lasciando un cappello magico nella sua posizione iniziale. Guadagna il 60% di velocità di movimento per 4 secondi, che decade rapidamente al 15% in 2 secondi. Usa di nuovo: Harley ritorna alla posizione del cappello.",
       "cooldown": [
         9
       ],
@@ -1792,7 +1828,7 @@
     },
     {
       "name": "Deadly Magic",
-      "description": "Harley lancia un magico anello di fuoco contro un eroe nemico, infliggendo 200 (+0,6 potere magico totale) danni magici e un effetto di rallentamento del 40% che decade al 15% dopo 1,5 secondi. L'anello rimarrà attorno al bersaglio, durante il quale Harley può colpire l'anello per danneggiare il bersaglio. L'anello esploderà dopo 4 secondi, infliggendo danni magici pari a 200 (+0,5 potere magico totale) più il 30% dei danni subiti dal bersaglio mentre l'anello era attivo.",
+      "description": "Harley lancia un magico anello di fuoco su un eroe nemico, infliggendo 200 (+0,6 potere magico totale) danni magici e rallentandolo del 40%. L'effetto decade al 15% dopo 1,5 s. L'anello circonda il bersaglio e le abilità di Harley possono colpirlo per danneggiarlo. Dopo 4 secondi, l'anello esplode, infliggendo 200 (+0,5 Potere Magico Totale) più il 30% dei danni subiti dal bersaglio mentre l'anello era attivo come Danni Magici.",
       "cooldown": [
         36
       ],
@@ -1804,11 +1840,11 @@
   "hayabusa": [
     {
       "name": "Ninjutsu: Trace of Shadow",
-      "description": "Gli attacchi di Hayabusa applicano una carica di Marchio d'Ombra al colpo (fino a 4 cariche). Ogni stack dura 6 secondi e aumenta il danno di Hayabusa al nemico del 5%."
+      "description": "Gli attacchi di Hayabusa applicano 1 stack di Shadow Mark al colpo (fino a 4 stack). Ogni stack dura 6 secondi e aumenta il danno di Hayabusa al nemico del 5%."
     },
     {
       "name": "Ninjutsu: Phantom Shuriken",
-      "description": "Passiva: Hayabusa ottiene permanentemente il 3% di vampiro magico. Attivo: Hayabusa lancia tre shuriken di ritorno nella direzione del bersaglio, ciascuno infliggendo 220 (+0,75 attacco fisico extra) danni fisici ai nemici colpiti e rallentandoli del 35% per 2 secondi. I colpi successivi sullo stesso nemico infliggono il 70% di danni in meno (solo il 50% in meno ai creep). Inoltre, ripristina 10 energia quando colpisce nemici non minion.",
+      "description": "Passiva: Hayabusa ottiene permanentemente il 3% di vampiro magico. Attivo: Hayabusa lancia 3 shuriken di ritorno nella direzione del bersaglio, ciascuno infliggendo 220 (+0,75 attacco fisico extra) danni fisici ai nemici colpiti e rallentandoli del 35% per 2 secondi. I colpi successivi sullo stesso nemico infliggono il 70% di danni in meno (solo il 50% in meno ai creep). Inoltre, ripristina 10 energia quando colpisce nemici non minion.",
       "cooldown": [
         4
       ],
@@ -1818,7 +1854,7 @@
     },
     {
       "name": "Ninjutsu: Quad Shadow",
-      "description": "Hayabusa scatta nella direzione del bersaglio e rilascia quattro fantasmi che viaggiano in direzioni separate. I fantasmi rimarranno alla fine del loro percorso o si attaccheranno al primo eroe nemico colpito, infliggendo 130 (+0,3 attacco fisico extra) danni fisici e rallentandoli del 40% per 2 secondi. Hayabusa si fermerà immediatamente se colpisce un eroe nemico durante lo scatto. Usa di nuovo: Hayabusa si teletrasporta nella posizione di un fantasma e riduce il tempo di recupero di Ninjutsu: Phantom Shuriken di 1 secondo. Se il fantasma è assegnato a un eroe nemico, infligge anche 130 (+0,3 attacco fisico extra) danni fisici al nemico.",
+      "description": "Hayabusa scatta nella direzione del bersaglio e rilascia 4 fantasmi che viaggiano in direzioni separate. Ogni fantasma rimane alla fine del suo percorso o si attacca al primo eroe nemico che colpisce, infliggendo 130 (+0,3 attacco fisico extra) danni fisici e rallentandolo del 40% per 2 secondi. Hayabusa si ferma dopo aver colpito un eroe nemico durante lo scatto. Usa di nuovo: Hayabusa si teletrasporta nella posizione di un fantasma, riducendo il tempo di recupero di Ninjutsu: Phantom Shuriken di 1 secondo. Se il fantasma è attaccato a un eroe nemico, infligge 130 (+0,3 attacco fisico extra) danni fisici a quel nemico.",
       "cooldown": [
         16
       ],
@@ -1828,7 +1864,7 @@
     },
     {
       "name": "Ougi: Shadow Kill",
-      "description": "Hayabusa si confonde nell'ombra e lancia 6 attacchi a bersaglio singolo sui nemici nell'area, ciascuno infliggendo 130 (+0,3 attacco fisico extra) danni fisici. Gli attacchi danno priorità ai nemici con Shadow Mark e ciascuno consumerà un marchio per infliggere 90 (+0,4 Extra Physical Attack) danni fisici extra. Shadow Kill non applica Shadow Mark.",
+      "description": "Hayabusa si confonde nell'ombra e lancia 6 attacchi a bersaglio singolo contro i nemici nell'area, ciascuno dei quali infligge 130 (+0,3 attacco fisico extra) danni fisici. Gli attacchi danno priorità ai nemici con Shadow Mark. Ogni attacco consuma 1 marchio dal suo bersaglio per infliggere 90 (+0,4 Attacco fisico extra) danni fisici extra. Shadow Kill non applica Shadow Mark aggiuntivo né beneficia del bonus al danno di Shadow Mark.",
       "cooldown": [
         40
       ]
@@ -1837,25 +1873,25 @@
   "helcurt": [
     {
       "name": "Shadow of Styx",
-      "description": "Helcurt rimane nello stato Prowler finché non viene individuato dalla squadra nemica, guadagnando il 15% di velocità di movimento extra e rigenerando continuamente (+0,3 attacco fisico totale) HP se non ha inflitto alcun danno. Ottiene il 50% di velocità di attacco extra e il 50% di velocità di movimento extra (diminuendo nel tempo) per 4 secondi dopo essere stato individuato e lascia lo stato di Prowler 0,75 secondi dopo. Qualsiasi eroe ucciso dopo essere stato colpito da Helcurt lascia una nebbia oscura che esplode e si diffonde con un tempo di recupero di 10 secondi. Helcurt Si nasconde nella nebbia oscura."
+      "description": "Helcurt entra nello stato Prowler mentre è fuori dal raggio visivo dei nemici, guadagnando il 15% di velocità di movimento e recuperando (+0,3 attacco fisico totale) HP al secondo senza infliggere danni. Entrando nel raggio visivo dei nemici, Helcurt ottiene il 50% di velocità di movimento che diminuisce gradualmente e il 50% di velocità di attacco per 4 secondi. Lascia lo stato Prowler dopo 0,75 s. Quando un eroe nemico muore dopo aver subito danni da Helcurt, nella sua posizione si forma una nebbia oscura diffusa. Helcurt diventa Nascosto nella Nebbia Oscura. Recupero: 10 secondi."
     },
     {
       "name": "Hidden Terror",
-      "description": "Passivo: quando Helcurt è nello stato Prowler, Terrifica influenza anche gli eroi nemici colpiti e li rivela brevemente. Il suo tempo di recupero diminuisce 3 volte più velocemente del normale. Attivo: Helcurt lampeggia nella posizione bersaglio e infligge 150 (+0,7 attacco fisico totale) danni fisici ai nemici nell'area, riducendo la loro velocità di movimento del 60% per 0,75 secondi.",
+      "description": "Passiva: quando Helcurt è nello stato Prowler, il tempo di recupero di questa abilità diminuisce a 3 volte la velocità normale. I nemici colpiti sono terrorizzati e rivelati brevemente. Attivo: Helcurt lampeggia sulla posizione bersaglio, infliggendo 150 (+0,7 attacco fisico totale) danni fisici ai nemici nell'area e rallentandoli del 60% per 0,75 secondi.",
       "cooldown": [
         15
       ]
     },
     {
       "name": "Deadly Stinger",
-      "description": "Passiva: Helcurt ottiene 1 Pungiglione Mortale per ogni 1,5 secondi trascorsi nello stato Prowler o per ogni attacco base. È possibile memorizzare fino a 5 pungiglioni mortali. Attivo: Helcurt spara in avanti tutti i Pungiglioni mortali, ciascuno infliggendo 180 (+0,5 attacco fisico extra) danni fisici ai nemici (minion e creep subiscono solo il 70% del danno). Il Pungiglione Mortale conta come un attacco base ma non può essere critico.",
+      "description": "Passivo: mentre Helcurt è nello stato Prowler, ottiene 1 Pungiglione mortale ogni 1,5 s e con ogni attacco base. Può immagazzinare fino a 5 pungiglioni mortali. Attivo: Helcurt spara in avanti tutti i Pungiglioni Mortali, ciascuno dei quali infligge 180 (+0,5 Attacco Fisico Extra) danni fisici ai nemici (il danno contro minion e creep è ridotto al 70%). Il Pungiglione Mortale conta come un attacco base ma non può essere critico.",
       "cooldown": [
         4
       ]
     },
     {
       "name": "Dark Night Falls",
-      "description": "Helcurt evoca la Notte Oscura, riducendo il raggio visivo di tutti i nemici e bloccando la condivisione della visione tra gli alleati per 3 secondi. Durante la Notte Oscura, Helcurt ottiene il 40% di velocità di movimento extra. La Notte Oscura rende più facile per Helcurt abbandonare il campo visivo dei nemici.",
+      "description": "Helcurt evoca la Notte Oscura, riducendo il raggio visivo di tutti i nemici e bloccando la condivisione della visione degli alleati per 3 secondi. Durante questo periodo, Helcurt guadagna il 40% di velocità di movimento. La Notte Oscura rende più facile per Helcurt abbandonare il campo visivo dei nemici.",
       "cooldown": [
         60
       ]
@@ -1864,7 +1900,7 @@
   "hilda": [
     {
       "name": "Blessing of Wilderness",
-      "description": "Hilda recupera il 2% di HP al secondo mentre sei nella boscaglia. Entrare in un cespuglio potenzia il suo attacco base successivo, che infligge 110 (+1,3 attacco fisico totale)(+12*livello eroe) danni fisici al bersaglio, riduce la velocità di movimento del bersaglio del 40% e infligge 40 (+1 attacco fisico totale)(+10*livello eroe) danni fisici ai nemici dietro il bersaglio. Dopo aver utilizzato l'attacco base potenziato, questo effetto entra in un tempo di recupero di 6 secondi. L'attacco base e le abilità di Hilda applicano un Marchio della natura selvaggia al colpo, che dura fino a 4 secondi e si accumula fino a 6 volte. Ogni pila riduce la Difesa Ibrida dell'eroe nemico del 3%.",
+      "description": "Hilda recupera il 2% degli HP massimi al secondo mentre sei in un cespuglio. Entrare in un cespuglio potenzia il suo attacco base successivo, che infligge 110 (+1,3 attacco fisico totale) (+12*livello eroe) danni fisici al bersaglio, riduce la sua velocità di movimento del 40% e infligge 40 (+1 attacco fisico totale) (+10*livello eroe) danni fisici ai nemici dietro il bersaglio. Dopo aver utilizzato l'attacco base potenziato, questo effetto entra in un tempo di recupero di 6 secondi. L'attacco base e le abilità di Hilda applicano 1 accumulo di Marchio della natura selvaggia al colpo. Il marchio dura 4 secondi e si accumula fino a 6 volte. Ogni pila riduce la Difesa Ibrida dell'eroe nemico del 3%.",
       "cooldown": [
         6
       ]
@@ -1878,7 +1914,7 @@
     },
     {
       "name": "Art of Hunting",
-      "description": "Hilda aggancia un bersaglio nemico, infliggendo 200 (+0,9 attacco fisico totale) danni fisici per colpo. Questa abilità può essere lanciata fino a 3 volte. Il 2° attacco infligge danni extra ai nemici vicini. Il terzo attacco infligge danni al bersaglio e ai nemici vicini, respingendoli brevemente.",
+      "description": "Hilda aggancia e colpisce il nemico bersaglio, infliggendo 200 (+0,9 attacco fisico totale) danni fisici. Questa abilità può essere lanciata fino a 3 volte. Il 2° lancio infligge danni extra ai nemici attorno al bersaglio. Il 3° lancio infligge danni extra e respinge il bersaglio e i nemici vicini.",
       "cooldown": [
         7
       ]
@@ -1922,7 +1958,7 @@
     },
     {
       "name": "Law and Order",
-      "description": "Hylos guadagna il 50% di velocità di movimento e fa sì che il suo successivo attacco base entro 3 secondi infligga 300 (+0,8 potere magico totale) danni magici al bersaglio, respingendolo e stordendolo per 1 secondo. La velocità di movimento extra diminuisce rapidamente nel corso della durata e svanisce dopo il successivo attacco base.",
+      "description": "Hylos ottiene il 50% di velocità di movimento che decade rapidamente in 3 secondi. Durante questo periodo, il suo successivo attacco base infligge 300 (+0,8 potere magico totale) danni magici al bersaglio, respingendolo indietro e stordendolo per 1 secondo. L'aumento della velocità di movimento termina dopo l'attacco.",
       "cooldown": [
         12
       ],
@@ -1937,7 +1973,7 @@
     },
     {
       "name": "Ring of Punishment",
-      "description": "Hylos rilascia l'Anello della Punizione, infliggendo 100 (+0,2 Potere Magico Totale) danni magici ai nemici vicini al secondo, rallentandoli del 4% e riducendo la loro velocità di attacco del 7,5% per 2,5 secondi (fino a 8 accumuli). Ogni accumulo aumenta anche i danni subiti dal nemico dall'Anello della Punizione del 5%. L'Anello della Punizione consuma 30 Mana al secondo quando è attivo. Usa di nuovo: Hylos annulla l'Anello della Punizione.",
+      "description": "Hylos rilascia l'Anello della Punizione, infliggendo 100 (+0,2 Potere Magico Totale) danni magici ai nemici vicini al secondo e riducendo la loro velocità di movimento del 4% e la velocità di attacco del 7,5% per 2,5 secondi (fino a 8 accumuli). Ogni accumulo aumenta i danni dell'Anello della Punizione del 5%. Mentre è attivo, consuma 30 Mana al secondo. Usa di nuovo: annulla l'Anello della Punizione.",
       "cooldown": [
         1
       ],
@@ -1952,7 +1988,7 @@
     },
     {
       "name": "Glorious Pathway",
-      "description": "Hylos crea un enorme percorso nella direzione del bersaglio, riducendo la velocità di movimento dei nemici del 75% per 1 secondo. Il percorso dura 6s. Quando è sul percorso, Hylos ottiene l'immunità lenta e recupera il 3% degli HP massimi al secondo. Gli eroi alleati che si muovono lungo il percorso ottengono il 60% di velocità di movimento extra, mentre gli eroi nemici sul percorso verranno rallentati del 25%.",
+      "description": "Hylos crea un enorme percorso nella direzione del bersaglio, riducendo la velocità di movimento dei nemici del 75% per 1 secondo. Il percorso dura 6s. Mentre è sul percorso, Hylos ottiene l'immunità alla lentezza e recupera il 3% degli HP massimi al secondo. Gli eroi alleati che si muovono nella direzione del percorso ottengono il 60% di velocità di movimento extra, mentre gli eroi nemici che si muovono su di esso vengono rallentati del 25%.",
       "cooldown": [
         40
       ],
@@ -2035,11 +2071,11 @@
   "jawhead": [
     {
       "name": "Mecha Suppression",
-      "description": "Ogni volta che Jawhead infligge danni a un eroe nemico o a un Creep, infligge loro uno stack di Mecha Suppression per 3 secondi (fino a 6 stack). Ogni stack di Mecha Suppression aumenta tutti i danni inflitti al bersaglio del 2% (limitato al 50% per i Creep)."
+      "description": "Ogni volta che Jawhead infligge danni a un eroe nemico o a un mostro, applica uno stack di Mecha Suppression per 3 secondi (fino a 6 stack). Ogni stack aumenta tutti i danni inflitti al bersaglio del 2% (ridotto al 50% contro i creep)."
     },
     {
       "name": "Smart Missiles",
-      "description": "Jawhead lancia fino a 12 missili contro nemici vicini casuali in 5 secondi, ciascun missile infligge 135 (+0,3 attacco fisico totale) danni fisici al nemico colpito.",
+      "description": "Jawhead lancia fino a 12 missili contro nemici vicini casuali in 5 secondi. Ogni missile infligge 115 (+0,5 attacco fisico totale) danni fisici al nemico colpito.",
       "cooldown": [
         5
       ],
@@ -2049,7 +2085,7 @@
     },
     {
       "name": "Ejector",
-      "description": "Jawhead ottiene il 30% di velocità di movimento e uno scudo di 500 (+1,0 attacco fisico totale) per 5 secondi. Usa di nuovo: Jawhead lancia l'unità più vicina (da la priorità agli eroi) nella posizione bersaglio, infliggendo 300 (+0,8 attacco fisico totale) danni fisici ai nemici nell'area e stordendoli per 0,5 secondi. Può essere usato sugli eroi alleati e non subiranno danni.",
+      "description": "Jawhead ottiene il 30% di velocità di movimento e uno scudo di 500 (+1,0 attacco fisico totale) per 5 secondi. Usa di nuovo: Jawhead lancia l'unità più vicina (da priorità agli eroi) nella posizione bersaglio. Ciò infligge 300 (+0,8 Total Physical Attack) danni fisici al bersaglio e ai nemici attorno ad esso, stordendoli per 0,5 secondi. Può essere utilizzato sugli eroi alleati, che non subiranno danni.",
       "cooldown": [
         15
       ],
@@ -2059,7 +2095,7 @@
     },
     {
       "name": "Unstoppable Force",
-      "description": "Jawhead carica l'eroe nemico bersaglio, infliggendo 350 (+1,5 attacco fisico totale) danni fisici e stordendolo brevemente. I nemici attorno al bersaglio vengono respinti e infliggono la stessa quantità di danni. Jawhead è immune agli effetti di controllo durante la carica.",
+      "description": "Jawhead carica l'eroe nemico bersaglio, infliggendo 350 (+1,5 attacco fisico totale) danni fisici e stordendolo per 0,2 secondi. I nemici attorno al bersaglio vengono respinti e infliggono la stessa quantità di danni. Jawhead è immune agli effetti di controllo durante la carica",
       "cooldown": [
         35
       ],
@@ -2082,14 +2118,14 @@
     },
     {
       "name": "Electromagnetic Waves",
-      "description": "Johnson alza il suo scudo, infliggendo continuamente 120 (+0,6 potere magico totale) danni magici ai nemici in un'area a forma di ventaglio nella direzione del bersaglio, riducendone la velocità di movimento e la difesa magica del 10% (si accumula fino a 3 volte) per 2 secondi. Mentre il suo scudo è alzato, Johnson può eseguire attacchi base e lanciare abilità.",
+      "description": "Johnson alza il suo scudo, infliggendo continuamente 120 (+0,6 potere magico totale) danni magici ai nemici in un'area a forma di ventaglio nella direzione del bersaglio. Ogni colpo riduce la velocità di movimento del 10% e la difesa magica del 10% per 2 secondi (fino a 3 accumuli). Mentre tiene alzato lo scudo, Johnson può comunque usare attacchi e abilità base.",
       "cooldown": [
         10
       ]
     },
     {
       "name": "Full Throttle",
-      "description": "Passiva: la difesa fisica di Johnson aumenta del 10%. Attivo: Johnson si trasforma in un'auto. Gli eroi alleati vicini possono usare Hop In per cavalcare con lui (solo 1 alla volta). Quando l'auto colpisce un eroe nemico, esplode e infligge 300 (+2,4 Difesa fisica totale)–450 (+3,6 Difesa fisica totale) danni magici ai nemici vicini, stordendoli per 0,5–1 s (cresce con il tempo di guida). Crea inoltre una zona elettrificata nella posizione che infligge continuamente 60 (+0,2 potenza magica totale) danni magici e rallenta i nemici all'interno. La posizione di Johnson viene rivelata ai nemici per 3 secondi quando lancia questa abilità.",
+      "description": "Passiva: la difesa fisica di Johnson aumenta del 10%. Attivo: Johnson si trasforma in un'auto. Gli eroi alleati vicini possono usare Hop In per cavalcare con lui (solo 1 alla volta). Quando l'auto colpisce un eroe nemico, esplode e infligge 300 (+2,4 Difesa fisica totale)–450 (+3,6 Difesa fisica totale) danni magici ai nemici vicini, stordendoli per 0,5–1 s (cresce con il tempo di guida). Crea inoltre una zona elettrificata nella posizione che infligge continuamente 60 (+0,2 potenza magica totale) danni magici e rallenta i nemici all'interno. La posizione di Johnson viene rivelata ai nemici per 5 secondi quando lancia questa abilità.",
       "cooldown": [
         36
       ]
@@ -2204,7 +2240,7 @@
     },
     {
       "name": "Seimei Umbrella Open",
-      "description": "Kagura invia l'ombrello Seimei nella posizione bersaglio, infliggendo 365 (+1,05 potere magico totale) danni magici ai nemici sul suo percorso e rallentandoli del 60% per 0,5 secondi. L'ombrello tornerà automaticamente a Kagura quando sarà troppo lontana. Questa abilità infligge il 130% di danni ai nemici non eroi.",
+      "description": "Kagura invia l'ombrello Seimei nella posizione bersaglio, infliggendo 365 (+1,05 potere magico totale) danni magici ai nemici sul suo percorso e rallentandoli del 60% per 0,5 secondi. L'ombrello ritorna automaticamente a Kagura quando si allontana troppo da esso. Questa abilità infligge il 130% di danni ai nemici non eroi.",
       "cooldown": [
         5
       ],
@@ -2214,7 +2250,7 @@
     },
     {
       "name": "Rasho Umbrella Flee",
-      "description": "Kagura rimuove tutti i debuff su di lei e salta nella direzione del bersaglio, lasciando dietro di sé l'ombrello Seimei.",
+      "description": "Kagura rimuove tutti i debuff e salta nella direzione del bersaglio, lasciandosi dietro l'ombrello Seimei.",
       "cooldown": [
         12
       ],
@@ -2236,18 +2272,18 @@
   "kaja": [
     {
       "name": "Wings of Lightning",
-      "description": "Il danno abilità di Kaja applica l'effetto Paralisi alle unità nemiche, rallentando brevemente gli eroi o le unità evocate e riducendone il danno dell'8% per 5 secondi."
+      "description": "Il danno abilità di Kaja applica la paralisi agli eroi e alle unità evocate. Questo li rallenta brevemente e riduce i danni inflitti dell'8% per 5 secondi."
     },
     {
       "name": "Ring of Order",
-      "description": "Kaja evoca un anello di Fulmine Primordiale che si espande e ritorna a lui. I nemici colpiti subiscono 160 (+0,7 Potere magico totale) danni magici e recuperano 78 (+0,45 Potere magico totale) HP fino a Kaja. La guarigione dai colpi successivi è ridotta al 33%.",
+      "description": "Kaja evoca un anello di Fulmine Primordiale che si espande e ritorna a lui. I nemici colpiti subiscono 160 (+0,7 Potere magico totale) danni magici e Kaja recuperano 78 (+0,45 Potere magico totale) HP dopo ogni colpo. La guarigione dai colpi successivi è ridotta al 33%.",
       "cooldown": [
         5.5
       ]
     },
     {
       "name": "Soaring Wings",
-      "description": "Kaja scatta verso l'area bersaglio, ottenendo immunità al controllo durante lo scatto. All'arrivo, infligge 250 (+1,2 Potere magico totale) danni magici, respingendo e stordendo i nemici vicini per 0,5 secondi, quindi entra nello stato Volante. Lo stato Volante dura 6,6 secondi. Durante questo periodo, ignora gli ostacoli e guadagna il 15% di velocità di movimento, ma il suo raggio di virata è limitato. Può usare gli attacchi base mentre si muove, infliggendo 100 (+0,25 potere magico totale) (+ 2% degli HP massimi del bersaglio) danni magici ai nemici circostanti. Ogni attacco base andato a segno estende lo stato di Volata di 0,2 s. Entrando nello stato Volante, il tempo di recupero di Ali volanti è ridotto a 4 secondi (non influenzato dalla Riduzione tempo di recupero). Colpire un nemico con Ali Volanti estende lo stato Volante di 2,6 secondi.",
+      "description": "Kaja scatta verso l'area bersaglio, ottenendo immunità al controllo durante lo scatto. All'arrivo, infligge 250 (+1,2 Potere magico totale) danni magici, respingendo e stordendo i nemici vicini per 0,5 secondi, quindi entra nello stato Volante. Lo stato Volante dura 6,6 secondi. Durante questo periodo, ignora gli ostacoli e guadagna il 15% di velocità di movimento, ma il suo raggio di virata è limitato. Può usare gli attacchi base mentre si muove, infliggendo 100 (+0,25 potere magico totale) (+ 2% degli HP massimi del bersaglio) danni magici ai nemici circostanti. Entrando nello stato Volante, il tempo di recupero di Ali volanti è ridotto a 4 secondi (non influenzato dalla Riduzione tempo di recupero). Colpire un eroe o un mostro estende lo stato Volante di 2,6 secondi.",
       "cooldown": [
         14
       ]
@@ -2267,7 +2303,7 @@
     },
     {
       "name": "Wavebreaker",
-      "description": "Kalea sbatte il pugno al suolo, creando un'onda che infligge 200 (+0,05 HP massimi) danni fisici ai nemici vicini e li rallenta del 40% per 1,5 secondi.",
+      "description": "Kalea sbatte il pugno al suolo, creando un'onda che infligge 150 (+0,05 HP massimi) danni fisici ai nemici vicini e li rallenta del 40% per 1,5 secondi.",
       "cooldown": [
         3.5
       ]
@@ -2294,7 +2330,7 @@
     },
     {
       "name": "Dance of Blades",
-      "description": "Karina entra nello stato Danza delle Lame per un massimo di 3,5 secondi, ottenendo il 45% di velocità di movimento e bloccando tutti gli attacchi base. Gli attacchi bloccati attivano un contrattacco che infligge 100 (+0,3 Potere magico totale) di danni magici all'attaccante (lanciando una Shadowblade contro gli attaccanti a distanza o attivando Danza delle lame contro gli attaccanti in mischia). Questo effetto ha un tempo di recupero di 0,4 secondi). Lanciare un attacco base o un Assalto dell'ombra pone fine allo stato di Danza delle lame, potenziando il successivo attacco base di Karina per infliggere 160 (+0,6 potere magico totale) danni magici critici e rallentare il bersaglio del 45% per 1 secondo.",
+      "description": "Karina entra nello stato Danza delle Lame per un massimo di 3,5 secondi, ottenendo il 45% di velocità di movimento e bloccando tutti gli attacchi base. Gli attacchi bloccati attivano un contrattacco che infligge 100 (+0,3 Potere magico totale) di danni magici all'attaccante (lanciando una Shadowblade contro gli attaccanti a distanza o attivando Danza delle lame contro gli attaccanti in mischia). Questo effetto ha un tempo di recupero di 0,4 secondi. Lanciare un attacco base o un Assalto dell'ombra pone fine allo stato di Danza delle lame, potenziando il successivo attacco base di Karina per infliggere 160 (+0,6 potere magico totale) danni magici critici e rallentare il bersaglio del 45% per 1 secondo.",
       "cooldown": [
         6
       ],
@@ -2326,11 +2362,11 @@
   "karrie": [
     {
       "name": "Lightwheel Mark",
-      "description": "Gli attacchi base e le abilità di Karrie applicano una carica di Marchio Ruotaluce al colpo. Una volta che un bersaglio ha 5 pile di Lightwheel Marks, i marchi si trasformeranno in una lightwheel, infliggendogli un danno vero pari a 5 degli HP massimi del bersaglio (solo fino a 5 danni contro i creep)."
+      "description": "Gli attacchi base e le abilità di Karrie applicano 1 accumulo di Marchio Ruotaleggera al colpo, per una durata di 5 secondi. Una volta che un bersaglio ha 5 accumuli, i segni formano una ruota luminosa che trafigge il bersaglio, infliggendo danni reali pari al 5 (+0,01 attacco fisico extra)% dei suoi HP massimi. Il danno inflitto ai creep è limitato a 300."
     },
     {
       "name": "Spinning Lightwheel",
-      "description": "Karrie rilascia una sfera di energia crescente nella direzione del bersaglio, infliggendo 250 (+0,2 attacco fisico totale) danni fisici ai nemici sul suo percorso. La sfera si fermerà quando colpisce un eroe nemico o raggiunge la sua distanza massima di viaggio, infliggendo continuamente 150 (+0,1 attacco fisico totale) danni fisici ai nemici vicini e rallentandoli dell'80% per 1 secondo.",
+      "description": "Karrie rilascia una sfera di energia crescente nella direzione del bersaglio, infliggendo 250 (+0,2 attacco fisico totale) danni fisici ai nemici sul suo percorso. La sfera si ferma quando colpisce un eroe nemico o raggiunge la sua distanza massima di viaggio, infliggendo continuamente 150 (+0,1 attacco fisico totale) danni fisici ai nemici vicini e rallentandoli dell'80% per 1 secondo.",
       "cooldown": [
         8
       ],
@@ -2340,7 +2376,7 @@
     },
     {
       "name": "Phantom Step",
-      "description": "Karrie scatta nella direzione del bersaglio mentre lancia una ruota di luce contro il nemico più vicino, infliggendo 150 (+0,7 attacco fisico totale) danni fisici e applicandogli una pila di Marchio di ruota di luce. Quando è in stato Dual Wield, Karrie lancia invece due ruote leggere.",
+      "description": "Karrie scatta nella direzione del bersaglio lanciando 1 ruota luminosa contro il nemico più vicino. Ogni ruota di luce infligge 150 (+0,7 attacco fisico totale) danni fisici e applica 1 accumulo di Marchio della ruota di luce. Nello stato Doppia impugnatura, Karrie lancia invece 2 ruote luminose contro il nemico più vicino.",
       "cooldown": [
         4.5
       ],
@@ -2350,7 +2386,7 @@
     },
     {
       "name": "Speedy Lightwheel",
-      "description": "Karrie entra nello stato Dual Wield per 10 secondi, guadagnando il 30% di velocità di movimento. Ogni attacco base infligge 50 (+0,5 attacco fisico totale) danni fisici e lancia 2 ruote leggere che ereditano una parte degli effetti di attacco.",
+      "description": "Karrie entra nello stato Dual Wield per 10 secondi, guadagnando il 30% di velocità di movimento. Ogni attacco base lancia 2 ruote leggere che ereditano una parte degli effetti di attacco. Nello stato di doppia impugnatura, ogni attacco base infligge solo 50 (+0,5 attacco fisico totale) danni fisici.",
       "cooldown": [
         35
       ],
@@ -2436,14 +2472,14 @@
     },
     {
       "name": "Starlium Beam",
-      "description": "Kimmy spara un raggio di Starlium nella direzione del bersaglio, immobilizzando i nemici sul suo percorso e infliggendo 300 (+0,5 attacco fisico totale) (+0,6 potere magico totale) danni magici per 1 secondo. Ogni eroe nemico colpito fornisce 20 Starlium.",
+      "description": "Kimmy spara un raggio di Starlium nella direzione del bersaglio, immobilizzando i nemici sul suo percorso per 1 secondo e infliggendo 300 (+0,5 attacco fisico totale) (+0,6 potere magico totale) danni magici. Ogni eroe nemico colpito fornisce 20 Starlium.",
       "cooldown": [
         12
       ]
     },
     {
       "name": "Traction Pulse",
-      "description": "Kimmy si carica e lancia un impulso di trazione nella direzione del bersaglio. Dopo aver colpito un nemico o raggiunto la sua portata massima, esplode, infliggendo 150 (+0,45 attacco fisico totale) (+0,54 potere magico totale) danni magici ai nemici vicini e creando un campo di forza che rallenta i nemici all'interno del 50%. Dopo 1 secondo, il campo si contrae, trascinando al centro gli eroi nemici al suo interno e infliggendo il 15% dei loro HP massimi attuali come danno magico. Inoltre li rallenta del 50% per 2 secondi. Ogni eroe nemico colpito conferisce Kimmy 40 Starlium.",
+      "description": "Dopo la carica, Kimmy lancia un impulso di trazione nella direzione del bersaglio. Dopo aver colpito un nemico o aver raggiunto la sua portata massima, esplode, infliggendo 150 (+0,45 attacco fisico totale) (+0,54 potere magico totale) danni magici ai nemici vicini. L'esplosione lascia un campo di forza che rallenta i nemici all'interno del 50%. Dopo 1 secondo, il campo si contrae, attirando al suo centro tutti gli eroi nemici al suo interno. La contrazione infligge il 15% degli attuali HP massimi di ciascun bersaglio come danno magico e lo rallenta del 50% per 2 secondi. Ogni eroe colpito da questo danno conferisce Kimmy 40 Starlium.",
       "cooldown": [
         50
       ]
@@ -2452,13 +2488,13 @@
   "lancelot": [
     {
       "name": "Soul Cutter",
-      "description": "Ogni volta che Lancelot carica, il suo danno aumenta del 7,5% per 4 secondi, fino al 30%."
+      "description": "Ogni volta che Lancelot scatta, la sua abilità e i danni degli attacchi base aumentano del 7,5% per 4 secondi. Questo effetto può accumularsi fino al 30%."
     },
     {
       "name": "Puncture",
       "description": "Lancelot carica nella direzione del bersaglio, infliggendo 150 (+0,5 attacco fisico totale) danni fisici ai nemici sul suo cammino e marchiando il primo nemico non marchiato colpito con Marchio della spada per 3 secondi. Se viene applicato un nuovo Marchio della spada, il tempo di recupero di questa abilità si azzera.",
       "cooldown": [
-        14
+        10
       ],
       "cost": [
         40
@@ -2466,7 +2502,7 @@
     },
     {
       "name": "Thorned Rose",
-      "description": "Lancelot colpisce nella direzione del bersaglio 3 volte, ogni volta infliggendo 220 (+1,2 Attacco fisico extra) danni fisici ai nemici colpiti (il danno viene ridotto quando vengono colpiti più nemici). Non è bersagliabile durante questo processo. I nemici al centro dell'area subiscono tutti e 3 i colpi e vengono rallentati del 20% per 0,5 s. L'effetto lento può accumularsi.",
+      "description": "Lancelot colpisce i nemici nell'area, infliggendo 220 (+1,2 Attacco fisico extra) danni fisici fino a 3 volte. Il danno viene ridotto quando vengono colpiti più nemici. Non è bersagliabile durante il casting. I nemici colpiti vengono rallentati del 20% per 0,5 secondi. L'effetto lento può accumularsi.",
       "cooldown": [
         11
       ],
@@ -2476,9 +2512,9 @@
     },
     {
       "name": "Phantom Execution",
-      "description": "Dopo un breve ritardo, Lancelot esegue un colpo da boia nella direzione del bersaglio, infliggendo 350 (+1,7 attacco fisico totale) danni fisici ai nemici colpiti. È invincibile durante tutto il processo.",
+      "description": "Dopo aver caricato brevemente, Lancelot esegue un colpo da boia nella direzione del bersaglio, infliggendo 300 (+1,7 attacco fisico totale) danni fisici ai nemici colpiti. È invincibile durante la carica.",
       "cooldown": [
-        36
+        27
       ],
       "cost": [
         100
@@ -2492,7 +2528,7 @@
     },
     {
       "name": "Justice Blades",
-      "description": "Lapu-Lapu rilascia due boomerang nella direzione del bersaglio, ciascuno dei quali infligge 140 (+0,5 attacco fisico totale) danni fisici ai nemici colpiti mentre esce e torna indietro. I nemici colpiti da entrambi i boomerang subiscono il 50% dei danni dal secondo colpo.",
+      "description": "Lapu-Lapu lancia due boomerang nella direzione del bersaglio. Ciascuno infligge 130 (+0,5 attacco fisico totale) danni fisici ai nemici colpiti mentre escono e tornano. I nemici colpiti da entrambi i boomerang subiscono il 50% dei danni dal secondo colpo.",
       "cooldown": [
         6
       ]
@@ -2562,7 +2598,7 @@
     },
     {
       "name": "Decimation Assault",
-      "description": "Leomord carica in una direzione designata, infliggendo 300 (+0,5 attacco fisico totale) danni fisici ai nemici lungo il percorso e rallentandoli del 30% per 1 secondo.",
+      "description": "Leomord carica nella direzione del bersaglio, infliggendo 300 (+0,5 attacco fisico totale) danni fisici ai nemici lungo il percorso e rallentandoli del 30% per 1 secondo.",
       "cooldown": [
         12
       ]
@@ -2578,11 +2614,11 @@
   "lesley": [
     {
       "name": "Lethal Shot",
-      "description": "Se Lesley non subisce danni per 5 secondi, il suo successivo attacco base ottiene una portata extra e il 50% di probabilità critica e infligge 100 (+1 attacco fisico totale) danni veri (20% di danni extra contro i minion). Ogni punto di penetrazione fisica fissa e ogni 1% di penetrazione fisica Lesley acquisito viene convertito in 1% di danno critico, ma il suo danno critico di base è ridotto al 130%. L'attacco base di Lesley ripristina 5 punti di energia e il suo Tiro letale raddoppia la quantità di energia ripristinata. L'effetto Tiro Letale si attiverà immediatamente dopo che Lesley utilizza un'abilità."
+      "description": "Se Lesley non subisce danni per 5 secondi, il suo successivo attacco base ottiene un raggio di attacco extra e una probabilità critica del 50%. Infligge 100 (+1 attacco fisico totale) danni veri (aumentati al 120% contro i minion). Per ogni punto di penetrazione fisica fissa e ogni 1% di penetrazione fisica che guadagna, Lesley ottiene l'1% di danno critico. Il suo danno critico base è ridotto al 130%. Ogni attacco base ripristina 5 energia, raddoppiate per Tiro letale. L'uso di un'abilità azzera il tempo di recupero di Tiro letale."
     },
     {
       "name": "Master of Camouflage",
-      "description": "Lesley entra nello stato Mimetico, ottenendo il doppio della rigenerazione energetica, il 40% di velocità di movimento extra e 85 di attacco fisico extra. Lo stato dura 3 secondi o finché Lesley non subisce o infligge danni. I nemici possono rilevare la posizione di Lesley attraverso le distorsioni dell'ambiente circostante.",
+      "description": "Lesley entra nello stato Mimetico per 3 secondi, ottenendo il doppio della rigenerazione energetica, il 40% di velocità di movimento extra e 85 di attacco fisico extra. La mimetizzazione termina quando Lesley infligge o subisce danni. I nemici possono individuarla attraverso le distorsioni intorno a lei.",
       "cooldown": [
         3.5
       ],
@@ -2602,7 +2638,7 @@
     },
     {
       "name": "Ultimate Snipe",
-      "description": "Passiva: la probabilità critica di Lesley aumenta del 10%. Attivo: Lesley aggancia un eroe nemico e spara 4 proiettili Fatal in successione. Ogni proiettile infligge 250 (+0,8 attacco fisico extra) (+ 5% degli HP persi del bersaglio) danni fisici e ripristina 10 energia al colpo. I proiettili possono essere bloccati da altri eroi nemici. Se questa abilità viene interrotta, ogni proiettile rimanente riduce il tempo di recupero di questa abilità del 10%.",
+      "description": "Passiva: la probabilità critica di Lesley aumenta del 10%. Attivo: Lesley aggancia un eroe nemico e spara 4 proiettili Fatal in successione. Ogni proiettile infligge 250 (+0,8 attacco fisico extra) (+ 5% degli HP persi del bersaglio) danni fisici. Ogni colpo ripristina 10 Energia a Lesley. I proiettili possono essere bloccati da altri eroi nemici. Se questa abilità viene interrotta, ogni proiettile rimanente riduce il suo tempo di recupero del 10%.",
       "cooldown": [
         40
       ],
@@ -2644,11 +2680,11 @@
   "lolita": [
     {
       "name": "Noumenon Energy Core",
-      "description": "Ogni 6 o 3 secondi (si adatta al livello di Noumenon Blast), il Noumenon Energy Core garantisce Lolita 20 (+0,025 Max HP) (+0,20 Total Magic Power) scudo. Quando Lolita lancia un'abilità, il Nucleo energetico Noumeno fornisce a Lolita e agli eroi alleati vicini uno scudo extra. Questo scudo può accumularsi fino a 3 volte e dura 30 secondi."
+      "description": "Ogni 6-3 secondi (cresce con il livello di Noumenon Blast), il Noumenon Energy Core garantisce Lolita uno scudo di 20 (+0,025 HP massimi) (+0,20 Total Magic Power) per 30 secondi (fino a 3 stack). Quando Lolita lancia un'abilità attiva, il Nucleo energetico Noumenon garantisce a lei e agli eroi alleati vicini 1 accumulo di scudi."
     },
     {
       "name": "Power Charge",
-      "description": "Lolita trattini nella direzione del bersaglio. Il suo prossimo attacco base entro 4 secondi eseguirà un breve scatto verso il bersaglio, infliggendo 400 (+1 attacco fisico totale) danni fisici e stordendolo per 0,5 secondi. Questo danno è raddoppiato contro i servitori.",
+      "description": "Lolita trattini nella direzione del bersaglio. Il suo successivo attacco base entro 4 secondi la fa scattare verso il bersaglio, infliggendo 400 (+1 attacco fisico totale) danni fisici e stordendolo per 0,5 secondi. Questa abilità infligge il 200% di danni ai servitori.",
       "cooldown": [
         10
       ],
@@ -2658,7 +2694,7 @@
     },
     {
       "name": "Guardian's Reflection",
-      "description": "Lolita alza il suo scudo e riflette tutti gli attacchi base e i proiettili a distanza in arrivo nella direzione dello scudo per 3 secondi. Lo scudo si romperà dopo aver subito 1000 (+0,15 HP massimi) di danno. I danni e gli effetti delle Abilità Passive Uniche dell'equipaggiamento di un attaccante non si applicheranno allo scudo e non verranno riflessi. Questa abilità può essere interrotta da effetti di controllo di alto livello.",
+      "description": "Lolita alza il suo scudo, riflettendo gli attacchi base a distanza e i proiettili in arrivo nella direzione dello scudo per 3 secondi. Lo scudo si rompe dopo aver assorbito 1000 (+0,15 HP massimi) di danno. I danni e gli effetti delle passive uniche dell'equipaggiamento degli attaccanti non influenzano lo scudo e non possono essere riflessi. Questa abilità può essere interrotta solo da effetti di controllo di alto livello.",
       "cooldown": [
         15
       ],
@@ -2668,7 +2704,7 @@
     },
     {
       "name": "Noumenon Blast",
-      "description": "Passiva: riduce l'intervallo di Noumenon Energy Core di 1 secondo ogni volta che questa abilità viene aggiornata. Attivo: Lolita inizia a caricarsi per 2 secondi rallentando del 60% i nemici in un'area a forma di ventaglio. Quando la carica è completa o viene interrotta, Lolita sbatte il suo martello a terra, infliggendo fino a 600 (+1 attacco fisico totale) danni fisici ai nemici nell'area e stordendoli per un massimo di 2 secondi (la durata del danno e dello stordimento varia in base al tempo di carica). Usa di nuovo: Lolita smette immediatamente di caricare e sbatte il martello a terra.",
+      "description": "Passiva: ogni potenziamento riduce l'intervallo di attivazione di Noumenon Energy Core di 1 s. Attivo: Lolita carica fino a 2 secondi rallentando del 60% i nemici in un'area a forma di ventaglio. Quando termina o smette di caricare, sbatte il suo martello al suolo, infliggendo fino a 600 (+1 attacco fisico totale) danni fisici ai nemici nell'area e stordendoli per un massimo di 2 secondi (la durata del danno e dello stordimento varia in base al tempo di carica). Usa di nuovo: termina anticipatamente la ricarica.",
       "cooldown": [
         55
       ],
@@ -2684,7 +2720,7 @@
     },
     {
       "name": "Flash Combo",
-      "description": "Passiva: gli attacchi base conferiscono vigore (fino a 2 accumuli), ciascuno dei quali dura 4 secondi. Il vigore migliora la combo Flash. Lukas consuma tutto il vigore per scatenare Polverize, infliggendo 400 (+0,6 attacco fisico totale) danni fisici e recuperando l'8% dei suoi HP massimi quando colpisce un eroe o un servitore. 1 pila: Lukas stordisce brevemente il bersaglio e fa girare i suoi martelli tonfa per infliggere 95 (+0,25 attacco fisico totale) danni fisici 3 volte, attirando il nemico verso di sé. 2 pile: Lukas stordisce brevemente il bersaglio, quindi sferra 2 attacchi che infliggono 50 (+0,2 attacco fisico totale) danni fisici ciascuno. Successivamente, fa girare i suoi martelli tonfa, infliggendo 95 (+0,25 attacco fisico totale) danni fisici 3 volte e ottenendo immunità al controllo per la durata.",
+      "description": "Passiva: gli attacchi base conferiscono vigore (fino a 2 accumuli), ciascuno dei quali dura 4 secondi. Il vigore migliora la combo Flash. Lukas consuma tutto il vigore per scatenare Polverize, infliggendo 500 (+0,6 attacco fisico totale) danni fisici e recuperando l'8% dei suoi HP massimi quando colpisce un eroe o un servitore. 1 pila: Lukas stordisce brevemente il bersaglio e fa girare i suoi martelli tonfa per infliggere 95 (+0,25 attacco fisico totale) danni fisici 3 volte, attirando il nemico verso di sé. 2 pile: Lukas stordisce brevemente il bersaglio, quindi sferra 2 attacchi che infliggono 50 (+0,2 attacco fisico totale) danni fisici ciascuno. Successivamente, fa girare i suoi martelli tonfa, infliggendo 95 (+0,25 attacco fisico totale) danni fisici 3 volte e ottenendo immunità al controllo per la durata.",
       "cooldown": [
         5.5
       ]
@@ -2711,7 +2747,7 @@
     },
     {
       "name": "Starlight Pulse",
-      "description": "Lunox evoca una pioggia di luce stellare sui nemici vicini, infliggendo 200 (+1,1 potere magico totale) danni magici. La luce delle stelle ritorna quindi a Lunox, ciascuna recuperando 75 (+0,3 Potere magico totale) HP (raddoppiati quando colpiscono gli eroi nemici). Questa abilità condivide un tempo di recupero con Assalto del caos. Conferisce il Potere dell'Ordine e pone fine allo stato del Potere del Caos.",
+      "description": "Lunox evoca una pioggia di luce stellare sui nemici vicini, infliggendo 200 (+1,1 potere magico totale) danni magici. La luce delle stelle ritorna quindi a Lunox, ciascuna recuperando 75 (+0,3 Potere magico totale) HP per lei (raddoppiati quando colpiscono gli eroi nemici). Questa abilità condivide un tempo di recupero con Assalto del caos. Conferisce il Potere dell'Ordine e pone fine allo stato del Potere del Caos.",
       "cooldown": [
         2
       ],
@@ -2731,7 +2767,7 @@
     },
     {
       "name": "Order & Chaos",
-      "description": "Lunox è distorto dai poteri del Caos e dell'Ordine. Quando il Potere dell'Ordine è dominante, può lanciare Brillantezza per diventare invincibile e infliggere danni continui ai nemici vicini. Quando il Potere del Caos è dominante, può lanciare Oscuramento per lampeggiare nella direzione bersaglio e ridurre notevolmente il tempo di recupero di Assalto del Caos per un breve periodo.",
+      "description": "Lunox è distorto dai poteri del Caos e dell'Ordine. Quando il Potere dell'Ordine è dominante, Lunox può usare Brillantezza per diventare invincibile mentre infligge danni magici continui ai nemici vicini. Quando il Potere del Caos è dominante, Lunox può usare Oscuramento per scattare nella direzione bersaglio, infliggendo danni magici ai nemici sul suo cammino e rimuovendo il tempo di recupero di Assalto del Caos per un breve periodo.",
       "cooldown": [
         30
       ],
@@ -2856,25 +2892,25 @@
   "martis": [
     {
       "name": "Asura's Wrath",
-      "description": "Ogni volta che Martis utilizza un'abilità, la sua velocità d'attacco aumenterà del 30%, massimo 120%. Dura 4 secondi. Guadagna (+8*Livello Eroe) Attacco extra quando gli stack sono completi."
+      "description": "Martis guadagna il 30% di velocità d'attacco per 4 secondi ogni volta che usa un'abilità (fino al 120%). Guadagna (+8*Livello Eroe) Attacco extra quando gli stack sono completi."
     },
     {
       "name": "Asura Aura",
-      "description": "Martis attira i nemici in un'area a forma di ventaglio di fronte a lui e infligge 350 (+1.3 Attacco fisico extra) danni fisici, rallentandoli del 40% per 2 secondi.",
+      "description": "Martis attira i nemici in un'area a forma di ventaglio di fronte a lui, infliggendo 350 (+1.3 Attacco fisico extra) danni fisici e rallentandoli del 40% per 2 secondi.",
       "cooldown": [
         7
       ]
     },
     {
       "name": "Mortal Coil",
-      "description": "Martis colpisce nella direzione del bersaglio tre volte, infliggendo ogni volta 225 (+1,2 Attacco fisico extra) danni fisici ai nemici colpiti. Anche i nemici colpiti dal primo e dal terzo colpo vengono respinti. La direzione dell'attacco può essere modificata una volta utilizzando il joystick. Usa di nuovo: Martis salta nella direzione del bersaglio, infliggendo 300 (+1,5 attacco fisico extra) danni fisici ai nemici sul suo cammino e lanciandoli in aria. Martis ottiene l'immunità al controllo e la riduzione del danno del 60% quando lancia questa abilità.",
+      "description": "Martis colpisce i nemici in un'area rettangolare davanti a loro, infliggendo 225 (+1,2 attacco fisico extra) danni fisici e respingendoli indietro. Può cambiare direzione una volta usando il joystick e respingere nuovamente i nemici. Usa di nuovo: Martis carica in avanti, infliggendo 300 (+1,5 attacco fisico extra) danni fisici ai nemici sul suo cammino e lanciandoli in aria. Martis ottiene l'immunità al controllo e la riduzione del danno del 60% quando lancia questa abilità.",
       "cooldown": [
         8
       ]
     },
     {
       "name": "Decimation",
-      "description": "Martis si lancia contro un eroe nemico designato, infliggendo 700 (+1,2 attacco fisico totale) danni fisici (infligge danni veri se gli HP del nemico sono inferiori al 50%). Se il nemico viene ucciso da questa abilità, Martis può lanciare nuovamente l'abilità entro 10 secondi e ottiene il 100% di velocità di movimento extra che diminuisce gradualmente nell'arco di 5 secondi. Ogni lancio successivo aumenta inoltre il danno dell'abilità del 15% (fino al 30%).",
+      "description": "Martis si lancia contro l'eroe nemico bersaglio, infliggendo 700 (+1,2 attacco fisico totale) danni fisici (infligge danni veri se gli HP del nemico sono inferiori al 50%). Usa di nuovo: se il nemico viene ucciso da questa abilità, Martis può lanciarla di nuovo entro 10 secondi e ottiene il 100% di velocità di movimento extra che decade gradualmente nell'arco di 5 secondi. Ogni lancio successivo aumenta inoltre il danno dell'abilità del 15% (fino al 30%).",
       "cooldown": [
         36
       ]
@@ -2883,25 +2919,25 @@
   "masha": [
     {
       "name": "Primal Pact",
-      "description": "Benedizione dell'orso: Masha ha 3 barre HP, ciascuna delle quali eredita il 50% dei bonus HP dell'equipaggiamento. Ogni volta che una barra degli HP si rompe, rimuove gli effetti di controllo su se stessa e blocca un'istanza di danno. Infliggere danni agli eroi nemici o ai mostri costruisce Feral, che si converte in HP dopo che lascia il combattimento. Potere selvaggio: quando le abilità di Masha danneggiano un eroe nemico, appare una ferita su un lato casuale del bersaglio. Spezzare una ferita con un attacco base la mette nello stato Ferale. Stato ferale: per 3 secondi, Masha ottiene il 15 (+1*Livello eroe)% di resilienza, velocità di attacco e velocità di movimento. I suoi successivi 3 attacchi base diventano colpi con artigli a forma di ventaglio, infliggendo danni fisici extra pari a 3 (+0,005 attacco fisico extra) (+0,2*Livello eroe)% HP massimi ai nemici nell'area (non contro torrette) e recuperando 4 (+0,4*Livello eroe)% HP. [C8Rompere un'altra ferita durante lo stato Ferale aggiorna la durata dello stato. È possibile memorizzare fino a 6 colpi con gli artigli.]"
+      "description": "Benedizione dell'Orso: Masha ha 3 barre HP, ciascuna eredita il 50% dei suoi bonus HP da equipaggiamento e talenti. Ogni volta che una barra degli HP si rompe, rimuove gli effetti di controllo su se stessa e blocca un'istanza di danno. Infliggere danni agli eroi nemici costruisce Feral, che si converte in HP dopo che lascia il combattimento. Potere selvaggio: quando le abilità di Masha danneggiano un eroe nemico o un servitore, appare una ferita su un lato casuale del bersaglio. Interrompere una ferita con un'abilità o un attacco base la mette nello stato Ferale. Stato ferale: per 3 secondi, Masha ottiene il 15% di velocità di movimento. I suoi successivi 2 attacchi base diventano attacchi con artigli a forma di ventaglio con velocità d'attacco bonus del 60%, infliggendo danni fisici extra pari al 3,5 (+0,01 attacco fisico extra)% degli HP massimi ai nemici nell'area (non contro le torrette) e recuperando 150 (+15*livello eroe) HP. Infliggere un'altra ferita durante lo stato ferale ripristina la durata dello stato. È possibile memorizzare fino a 6 colpi con gli artigli."
     },
     {
       "name": "Feral Swipe",
-      "description": "Masha rilascia energia in avanti, infliggendo 250 (+0,55 attacco fisico totale) danni fisici ai nemici sul suo cammino. Infligge il 150% di danni ai servitori.",
+      "description": "Masha rilascia energia in avanti, infliggendo 200 (+0,8 attacco fisico totale) danni fisici ai nemici sul suo cammino.",
       "cooldown": [
         8
       ]
     },
     {
       "name": "Claw Strike",
-      "description": "Masha scatta nella direzione del bersaglio, infliggendo 120 (+0,8 attacco fisico extra) danni fisici e riducendo la velocità di movimento degli eroi nemici del 50% per 1 secondo quando colpisce. [C8Ogni volta che una barra HP viene esaurita, il tempo di recupero di Claw Strike si ripristina.]",
+      "description": "Masha scatta nella direzione del bersaglio, quindi infligge 100 (+0,25 attacco fisico totale) danni fisici e rallenta i bersagli colpiti del 30% per 1,5 secondi.",
       "cooldown": [
         9
       ]
     },
     {
       "name": "Savage Maul",
-      "description": "Masha carica verso un eroe nemico, infliggendo 300 (+0,5 HP massimi extra) danni fisici e stordendolo per 1 secondo mentre respinge i nemici vicini.",
+      "description": "Masha carica verso un eroe nemico, infliggendo 200 (+1,2 attacco fisico totale) danni fisici e stordendolo per 0,5 secondi mentre respinge i nemici vicini.",
       "cooldown": [
         42
       ]
@@ -2914,7 +2950,7 @@
     },
     {
       "name": "Soul Bloom",
-      "description": "Mathilda risuona con il potere dei suoi antenati per 4 secondi, attirando i fuochi fatui man mano che la sua distanza di movimento aumenta (fino a 6 fuochi fatui). Alla fine della durata dell'abilità, o quando Mathilda lancia nuovamente questa abilità, i fuochi fatui cercheranno e attaccheranno i nemici vicini, infliggendo ciascuno 275 (+1,25 potere magico totale) danni magici e rivelando brevemente la posizione dei nemici. I danni successivi inflitti dai fuochi fatui allo stesso bersaglio diminuiscono al 40%.",
+      "description": "Mathilda risuona con il potere dei suoi antenati per 4 secondi, attirando i fuochi fatui man mano che la sua distanza di movimento aumenta (fino a 6 fuochi fatui). Alla fine della durata dell'abilità, o quando Mathilda lancia nuovamente questa abilità, i fuochi fatui cercheranno e attaccheranno i nemici vicini, infliggendo ciascuno 365 (+1,25 potere magico totale) danni magici e rivelando brevemente la posizione dei nemici. I danni successivi inflitti dai fuochi fatui allo stesso bersaglio diminuiscono al 30%.",
       "cooldown": [
         7.5
       ],
@@ -2952,17 +2988,17 @@
       "name": "Falling!",
       "description": "\"Guardami scivolare in avanti e aumentare la velocità d'attacco per 2,5 secondi— Ah, era proprio noioso...\" \"Confusione, vai da quella parte!\" \"Coccole, vieni qui!\"",
       "cooldown": [
-        5
+        4
       ],
       "cost": [
-        30
+        25
       ]
     },
     {
       "name": "Eyes on You!",
       "description": "\"Il piano è questo: lanciare Muddles per inchiodare i cattivi, e poi... io sono al centro della scena!\" \"Io traficco i cattivi mentre Giggles colpisce Muddles per picchiare anche loro! Hee, fantastico!\" (Muddles infligge 175 (+0,5 Total Physical Attack) danni fisici al primo colpo e collega i nemici vicini per un massimo di 6 secondi. I nemici collegati vengono rallentati del 60%, decrescendo in 1,5 secondi. Possono interrompere il collegamento spostandosi fuori portata. Muddles ritorna a Melissa presto se non ci sono nemici nelle vicinanze, o immediatamente se Melissa si sposta troppo lontano. Quando Muddles è presente, attaccalo direttamente. Attaccandolo in questo modo non può attivare danni multi-colpo. Giggles colpisce solo Muddles quando Melissa ha un bersaglio con attacco base. Ogni colpo su Muddles infligge il 50% di quel danno ai nemici collegati.)",
       "cooldown": [
-        9
+        7.5
       ],
       "cost": [
         70
@@ -2982,25 +3018,25 @@
   "minotaur": [
     {
       "name": "Rage Incarnate",
-      "description": "Dopo aver lanciato un'abilità, il Minotauro ottiene Motivazione, recuperando HP pari al 5 (+1*Livello eroe)% dei danni subiti dagli eroi nemici per 3 secondi. Stato di rabbia: il recupero degli HP della motivazione è aumentato al 200%."
+      "description": "Dopo aver lanciato un'abilità, Minotaur ottiene Motivazione, recuperando HP pari al 5 (+1*Livello eroe)% dei danni subiti dagli eroi nemici per 3 secondi. Stato di rabbia: aumenta il recupero HP di Motivazione al 200% del danno subito."
     },
     {
       "name": "Despair Stomp",
-      "description": "Minotaur salta sulla posizione bersaglio, infliggendo 325 (+0,6 Total Physical Attack) danni fisici ai nemici nell'area e lanciandoli brevemente in aria. Inoltre, i nemici colpiti verranno rallentati del 40%, mentre Minotaur potenzia i suoi attacchi base per infliggere 25 (+0,05 HP massimi) danni fisici extra per 2 secondi. Infuriato: aumenta la portata dell'AOE e il danno inflitto di 25 (+0,05 HP massimi) danni fisici.",
+      "description": "Minotaur salta sulla posizione bersaglio, infliggendo 325 (+0,6 Total Physical Attack) danni fisici ai nemici nell'area e lanciandoli brevemente in aria. I nemici colpiti vengono rallentati del 40% per 2 secondi, mentre gli attacchi base di Minotaur infliggono 25 (+0,05 HP massimi) danni fisici extra per la stessa durata. Infuriato: aumenta la portata dell'AOE e il suo danno di 25 (+0,05 HP massimi) danni fisici.",
       "cooldown": [
         12
       ]
     },
     {
       "name": "Motivation Roar",
-      "description": "Minotaur cura se stesso e l'alleato vicino con gli HP più bassi, recuperando 220 (+0,6 Total Magic Power) HP per entrambi. Recupera anche un ulteriore 8% dei suoi HP persi. Infuriato: Minotaur cura se stesso e tutti gli eroi alleati vicini.",
+      "description": "Minotaur cura se stesso e l'alleato vicino con gli HP più bassi, recuperando 220 (+0,6 Total Magic Power) HP per entrambi. Recupera anche un ulteriore 8% dei suoi HP perduti. Stato infuriato: Minotaur cura se stesso e tutti gli eroi alleati vicini.",
       "cooldown": [
         10
       ]
     },
     {
       "name": "Minoan Fury",
-      "description": "Minotaur entra nello stato di rabbia e spacca il terreno 3 volte. I primi 2 colpi infliggono 180 (+0,85 attacco fisico totale) danni fisici ai nemici vicini e li rallentano del 60%, mentre il colpo finale infligge 200 (+0,85 attacco fisico totale) danni veri e lancia i bersagli in aria per 0,8 secondi. Minotaur è immune agli effetti di controllo durante questo attacco. Lo stato Infuriato dura 12 secondi e potenzia le abilità di Minotaur per tutta la durata.",
+      "description": "Minotaur entra nello stato di rabbia e spacca il terreno 3 volte. I primi 2 colpi infliggono 180 (+0,85 attacco fisico totale) danni fisici ai nemici vicini e li rallentano del 60% per 2 secondi, mentre il colpo finale infligge 200 (+0,85 attacco fisico totale) danni veri e lancia i nemici colpiti in aria per 0,8 secondi. Minotaur è immune agli effetti di controllo mentre lancia questa abilità. Lo stato Infuriato dura 12 secondi e migliora le abilità di Minotaur.",
       "cooldown": [
         60
       ]
@@ -3009,7 +3045,7 @@
   "minsitthar": [
     {
       "name": "Mark of the King",
-      "description": "Gli attacchi base e le abilità di Minsitthar applicano una carica di Marchio del Re, fino a 5 cariche. Una volta raggiunti gli stack massimi, l'attacco successivo fa esplodere tutti gli stack di Marchio del Re, infliggendo danni fisici pari a 400 (+0,06 HP massimi) degli HP massimi di Minsitthar e stordendo il bersaglio per 0,8 secondi mentre cura Minsitthar per 400 (+0,06 HP massimi) HP. Può attivarsi solo una volta ogni 6 secondi sullo stesso bersaglio."
+      "description": "Gli attacchi base e le abilità di Minsitthar applicano una carica di Marchio del Re, fino a 5 cariche. Una volta raggiunte le cariche massime, l'attacco successivo fa esplodere tutte le cariche del Marchio del Re, infliggendo danni fisici pari a 300 (+20*Livello eroe) (+0,06 HP massimi) degli HP massimi di Minsitthar e stordendo il bersaglio per 0,8 secondi mentre cura Minsitthar per 400 (+0,06 HP massimi) HP. Può attivarsi solo una volta ogni 6 secondi sullo stesso bersaglio."
     },
     {
       "name": "Spear of Glory",
@@ -3045,11 +3081,11 @@
   "miya": [
     {
       "name": "Moon Blessing",
-      "description": "Ogni volta che l'attacco base di Miya colpisce un bersaglio, ottiene il 5% di velocità d'attacco per 4 secondi (fino a 5 accumuli). Al massimo degli accumuli, ogni attacco base evoca anche un'ombra lunare che attacca il bersaglio, infliggendo 25 (+0,2 attacco fisico totale) danni fisici ed ereditando il 20% degli effetti di attacco."
+      "description": "Ogni volta che l'attacco base di Miya colpisce un bersaglio, ottiene il 5% di velocità d'attacco per 4 secondi (fino a 5 accumuli). Al massimo degli accumuli, ogni attacco base evoca anche un'ombra lunare che attacca il bersaglio, infliggendo 25 (+0,2 attacco fisico totale) danni fisici."
     },
     {
       "name": "Moon Arrow",
-      "description": "Gli attacchi base di Miya sparano 2 frecce divise extra, ciascuna delle quali eredita il 30% degli effetti di attacco. Infliggono 10 (+1,0 attacco fisico totale) danni fisici al bersaglio primario e il 30% di danni agli altri bersagli. Questo effetto dura 4s.",
+      "description": "Gli attacchi base di Miya sparano 2 frecce divise extra, infliggendo 10 (+1,0 attacco fisico totale) danni fisici al bersaglio primario e il 30% di danni agli altri bersagli. Questo effetto dura 4s.",
       "cooldown": [
         11
       ],
@@ -3156,7 +3192,7 @@
   "natalia": [
     {
       "name": "Assassin Instinct",
-      "description": "Se Natalia rimane in un cespuglio senza subire danni per 1 secondo, entrerà nello stato mimetico e otterrà il 15% di velocità di movimento. In questo stato, il prossimo attacco base di Natalia la teletrasporterà dietro il suo bersaglio e infliggerà 200 (+1,1 attacco fisico totale) danni fisici silenziando il bersaglio per 0,25 secondi. Infliggere danni, subire danni o usare abilità porrà immediatamente fine allo stato di Mimetizzazione, ma il suo successivo attacco base rimarrà potenziato per altri 1 secondo. Il danno critico base di Natalia è ridotto al 150%, ma il suo danno ai creep è aumentato al 150%."
+      "description": "Se Natalia rimane in un cespuglio senza subire danni per 1 secondo, entra nello stato mimetico e guadagna il 15% di velocità di movimento. Mentre è mimetizzato, il suo successivo attacco base la teletrasporta dietro il bersaglio, infliggendo 200 (+1,1 attacco fisico totale) danni fisici e silenziandolo per 0,25 secondi. Infliggere o subire danni o lanciare un'abilità pone immediatamente fine al Camuffamento, ma il suo successivo attacco base rimane potenziato per altri 1 secondo. Il danno critico base di Natalia è ridotto al 150%, ma il suo danno ai creep è aumentato al 150%."
     },
     {
       "name": "Claw Dash",
@@ -3167,14 +3203,14 @@
     },
     {
       "name": "Smoke Bomb",
-      "description": "Natalia rilascia una bomba fumogena sulla sua posizione, rallentando i nemici all'interno del 25% mentre Natalia diventa immune agli attacchi base nemici per 4 secondi.",
+      "description": "Natalia rilascia una bomba fumogena sulla sua posizione, rallentando i nemici all'interno del 25% e diventando immune agli attacchi base nemici per 4 secondi.",
       "cooldown": [
         12
       ]
     },
     {
       "name": "The Hunt",
-      "description": "Passiva: Natalia ottiene il 15% di probabilità critica. Attivo: Natalia entra immediatamente nello stato Istinto da Assassino. Può immagazzinare fino a 2 cariche Ultimate e ciascuna carica ha un tempo di ricarica di 30 secondi. Uccidere i mostri riduce il tempo di ricarica rimanente del 50% rispetto al tempo di ricarica completo.",
+      "description": "Passiva: Natalia ottiene il 15% di probabilità critica extra. Attivo: Natalia entra nello stato Istinto da Assassino. La sua Ultimate può immagazzinare fino a 2 cariche, ciascuna con un tempo di ricarica di 30 secondi. Le uccisioni striscianti riducono il tempo di ricarica rimanente del 50% rispetto al tempo di ricarica completo.",
       "cooldown": [
         3
       ]
@@ -3183,7 +3219,7 @@
   "natan": [
     {
       "name": "Theory of Everything",
-      "description": "Natan ottiene uno stack di Intrappolamento ogni volta che lui o il suo Clone inverso colpisce un nemico con un'abilità (fino a 6 stack). Ogni pila dura 2,5 secondi e garantisce il 7,5% di velocità d'attacco e il 5% di velocità di movimento. I proiettili dell'attacco base di Natan torneranno a Natan dopo aver raggiunto la portata massima, infliggendo 30 (+0,5 attacco fisico totale) (+0,6 potere magico totale) danni magici extra ai nemici lungo il percorso (eredita una parte degli effetti di attacco). Colpire un nemico aggiorna la durata di Intrappolamento."
+      "description": "Natan ottiene uno stack di Intrappolamento ogni volta che lui o il suo Clone inverso colpisce un nemico con un'abilità, o due stack se colpisce un eroe nemico o un'unità evocata (fino a 6 stack). Ogni pila dura 2,5 secondi e garantisce il 7,5% di velocità d'attacco e il 5% di velocità di movimento. I proiettili dell'attacco base di Natan torneranno a Natan dopo aver raggiunto la portata massima, infliggendo 30 (+0,5 attacco fisico totale) (+0,6 potere magico totale) danni magici extra ai nemici lungo il percorso (eredita una parte degli effetti di attacco). Colpire un nemico aggiorna la durata di Intrappolamento."
     },
     {
       "name": "Superposition",
@@ -3295,7 +3331,7 @@
     },
     {
       "name": "Abyssal Bone Needle",
-      "description": "Obsidia lancia un Abyssal Bone Needle, infliggendo 325 (+0,8 Total Physical Attack) danni fisici ai nemici colpiti e attivando Ritorno all'osso sul primo eroe nemico colpito.",
+      "description": "Obsidia lancia un Abyssal Bone Needle, infliggendo 275 (+0,7 Total Physical Attack) danni fisici ai nemici colpiti e attivando Ritorno all'osso sul primo eroe nemico colpito.",
       "cooldown": [
         4.5
       ],
@@ -3351,7 +3387,7 @@
     },
     {
       "name": "Swan Song",
-      "description": "Odette canalizza una danza, ottenendo uno scudo di 1200 (+1,5 potere magico totale) e infliggendo fino a 2000 (+7,5 potere magico totale) danni magici ai nemici vicini in una vasta area per 5 secondi. Durante questo periodo, la sua velocità di movimento è ridotta del 40%, ma può muoversi liberamente. Utilizzare di nuovo per annullare. Solo gli effetti di controllo di alto livello possono interrompere questa abilità.",
+      "description": "Odette inizia a canalizzare, ottenendo uno scudo di 1200 (+1,5 Potere magico totale) e infliggendo fino a 2000 (+7,5 Potere magico totale) danni magici ai nemici vicini in un'ampia area per 5 secondi. Durante l'incanalamento può muoversi liberamente, ma la sua velocità di movimento è ridotta del 40%. Questa è un'abilità canalizzata. Usa di nuovo: annulla l'Ultimate. Solo gli effetti di controllo di alto livello possono interrompere questa abilità.",
       "cooldown": [
         50
       ],
@@ -3374,7 +3410,7 @@
     },
     {
       "name": "Jab",
-      "description": "Paquito scatta in avanti e lancia un jab, infliggendo 200 (+1,65 Total Physical Attack) danni fisici ai nemici sul suo percorso e a destinazione. Posizione da campione: il jab di Paquito diventa più feroce, infliggendo 300 (+2,1 attacco fisico totale) danni fisici ai nemici colpiti. Il jab si ferma quando colpisce un eroe o un mostro.",
+      "description": "Paquito scatta in avanti e lancia un jab, infliggendo 300 (+0,8 Total Physical Attack) danni fisici ai nemici sul suo percorso e a destinazione. Posizione da campione: il jab di Paquito diventa più feroce, infliggendo 450 (+1 attacco fisico totale) danni fisici ai nemici colpiti. Il jab si ferma quando colpisce un eroe o un mostro.",
       "cooldown": [
         7
       ]
@@ -3383,21 +3419,21 @@
       "name": "Knockout Strike",
       "description": "Paquito lancia un colpo di gomito contro i nemici nella direzione del bersaglio, infliggendo 250 (+0,5 attacco fisico totale) danni fisici e respingendoli a destinazione. Quindi lancia un fienile, infliggendo 300 (+0,9 attacco fisico totale) danni fisici e rallentandoli del 75% per 1 secondo, prima di scattare all'indietro. Posizione da campione: dopo aver respinto i nemici verso la destinazione, Paquito lancia invece un montante, infliggendo 400 (+1,2 attacco fisico totale) danni fisici e lanciandoli in aria per 0,5 secondi.",
       "cooldown": [
-        15
+        18
       ]
     }
   ],
   "pharsa": [
     {
       "name": "Spiritual Unity",
-      "description": "Ogni 5-8 secondi (vala con il livello di Attacco Aereo Piumato), Verri entra nello stato di Caccia. Al prossimo attacco di Pharsa contro un eroe nemico, Verri infligge danni magici extra pari all'8% degli HP massimi del bersaglio (+ 1% ogni 200 potere magico) e lo rallenta del 60% per 1 secondo.",
+      "description": "Verri entra nello stato di Caccia ogni 8–5 secondi (in base al livello di Attacco Aereo Piumato). Al prossimo attacco di Pharsa contro un eroe nemico, Verri infligge danni magici extra pari all'8% degli HP massimi del bersaglio (aumentati dell'1% ogni 200 potere magico). Verri rallenta anche il bersaglio del 60% per 1s.",
       "cooldown": [
         8
       ]
     },
     {
       "name": "Curse of Crow",
-      "description": "Pharsa scatena un'esplosione di magia nella posizione bersaglio, infliggendo 300 (+1,2 potere magico totale) danni magici ai nemici colpiti e marchiandoli per 4 secondi. Quando Pharsa colpisce un nemico marchiato con un attacco base o un'abilità attiva, il marchio viene consumato, stordendolo per 1s. Ai nemici marcati verrà rivelata la loro posizione.",
+      "description": "Pharsa scatena un'esplosione di magia nella posizione bersaglio, infliggendo 300 (+1,2 potere magico totale) danni magici ai nemici all'interno. Li segna per 4, rivelando la loro posizione. Gli attacchi base di Pharsa o altre abilità attive consumano segni quando vengono colpiti, stordendo i bersagli contrassegnati per 1 secondo.",
       "cooldown": [
         8
       ],
@@ -3417,7 +3453,7 @@
     },
     {
       "name": "Feathered Air Strike",
-      "description": "Passiva: ogni aumento di livello riduce l'intervallo di Unità Spirituale di 1 secondo. Attivo: Pharsa prende il volo per 8 secondi e bombarda l'area bersaglio, infliggendo 530 (+1,6 potere magico totale) danni magici ai nemici all'interno. Questa abilità può essere lanciata fino a 4 volte durante il volo.",
+      "description": "Passivo: ogni volta che Pharsa sale di livello, l'intervallo dell'Unità Spirituale viene ridotto di 1 secondo. Attivo: Pharsa prende il volo per 8 secondi e bombarda l'area bersaglio, infliggendo 530 (+1,6 potere magico totale) danni magici ai nemici all'interno. Questa abilità può essere lanciata fino a 4 volte durante il volo.",
       "cooldown": [
         36
       ],
@@ -3429,7 +3465,7 @@
   "phoveus": [
     {
       "name": "Demonic Force",
-      "description": "Il successivo attacco base di Phoveus carica il nemico, respingendolo, infliggendo danni magici extra pari al 4% - 6% degli HP massimi del nemico (cresce con il livello) e ottenendo uno scudo dell'8% - 12% degli HP massimi. Tempo di recupero: 26s-14s (in base al livello di Infernal Pursuit). Sguardo di Astaros: ogni volta che un eroe nemico lampeggia, scatta o viene spostato entro 8 unità, riduce il tempo di recupero di Forza demoniaca del 20% e altre abilità di 0,5 secondi."
+      "description": "Il successivo attacco base di Phoveus carica il nemico, respingendolo, infliggendo danni magici extra pari al 4% - 8% degli HP massimi del nemico (cresce con il livello) e ottenendo uno scudo dell'8% - 16% degli HP massimi. Tempo di recupero: 26s-14s (in base al livello di Infernal Pursuit). Sguardo di Astaros: ogni volta che un eroe nemico lampeggia, scatta o viene spostato entro 8 unità, riduce il tempo di recupero di Forza demoniaca del 20% e altre abilità di 0,5 secondi."
     },
     {
       "name": "Demonic Impact",
@@ -3453,11 +3489,11 @@
   "popol-and-kupa": [
     {
       "name": "We Are Friends",
-      "description": "Kupa recupera il 10% degli HP massimi al secondo dopo non aver subito danni per 5 secondi. Quando Kupa muore, Popol può pregare per 3 secondi per rianimarlo. Tempo di recupero: 30 secondi. Kupa ha 3500 (+350*livello eroe) HP massimi ed eredita il 100% degli altri attributi ed effetti dell'equipaggiamento di Popol. Kupa infligge 77 (+3*livello eroe) danni veri extra ai creep."
+      "description": "Kupa recupera il 10% degli HP massimi al secondo dopo non aver subito danni per 5 secondi. Quando viene abbattuto, Popol può pregare per 3 secondi per riportarlo indietro. Tempo di recupero: 30 secondi. Kupa ha 3500 (+350*livello eroe) HP massimi ed eredita il 100% degli altri attributi ed effetti dell'equipaggiamento di Popol. Kupa infligge 70 danni veri extra ai creep."
     },
     {
       "name": "Bite 'em, Kupa!",
-      "description": "Popol lancia una lancia contro il bersaglio, segnalando a Kupa di attaccare e infliggendo 80 (+0,7 attacco fisico totale) danni fisici. Kupa quindi morde il bersaglio, infliggendo 40 (+0,4 attacco fisico totale) danni fisici e rallentandolo del 99% per 0,75 secondi. Mentre sono marchiati dalla lancia, ogni volta che Popol o Kupa colpiscono il bersaglio con un attacco base, entrambi ottengono il 7% di velocità d'attacco e il 3% di velocità di movimento per 4 secondi (fino a 3 accumuli). Alpha Forma del lupo: Kupa colpisce ferocemente, infliggendo 120 (+1,4 attacco fisico totale) danni fisici al bersaglio e ai nemici vicini e lanciandoli in aria per 0,5 secondi.",
+      "description": "Popol lancia una lancia contro il bersaglio, segnalando a Kupa di attaccare e infliggendo 150 (+0,7 attacco fisico totale) danni fisici. Kupa quindi morde il bersaglio, infliggendo 100 (+0,4 attacco fisico totale) danni fisici e rallentandolo del 99% per 0,75 secondi. Mentre sono marchiati dalla lancia, ogni volta che Popol o Kupa colpiscono il bersaglio con un attacco base, entrambi ottengono il 3% di velocità di movimento per 4 secondi (fino a 3 accumuli). Alpha Forma del lupo: Kupa colpisce ferocemente, infliggendo 120 (+1,4 attacco fisico totale) danni fisici al bersaglio e ai nemici vicini e lanciandoli in aria per 0,5 secondi.",
       "cooldown": [
         7
       ],
@@ -3467,7 +3503,7 @@
     },
     {
       "name": "Kupa, Help!",
-      "description": "Popol richiama Kupa e ottiene uno scudo da 240 (+2,0 Attacco fisico extra). Può quindi cavalcare Kupa per 1,5 secondi, guadagnando 250 velocità di movimento mentre è a cavallo. Kupa inoltre recupera continuamente il 20% dei suoi HP massimi. Il Popol può usare un attacco base per porre fine anticipatamente allo stato in sella. Dopo il ritorno, Kupa segue Popol finché Popol non attacca un nemico. Alpha Forma del lupo: l'effetto dello scudo aumenta al 125% e Kupa recupera tutti gli HP mentre è in sella.",
+      "description": "Popol richiama Kupa, rimuove qualsiasi effetto di rallentamento su se stesso e ottiene uno scudo da 350 (+2,0 Attacco fisico extra). Può quindi cavalcare Kupa per 1,5 secondi, guadagnando 250 velocità di movimento mentre è a cavallo. Kupa inoltre recupera continuamente il 20% dei suoi HP massimi. Il Popol può usare un attacco base per porre fine anticipatamente allo stato in sella. Dopo il ritorno, Kupa segue Popol finché Popol non attacca un nemico. Alpha Forma del lupo: l'effetto dello scudo aumenta al 125% e Kupa recupera tutti gli HP mentre è in sella.",
       "cooldown": [
         10
       ],
@@ -3477,7 +3513,7 @@
     },
     {
       "name": "We Are Angry!",
-      "description": "Popol and Kupa entra nello stato Infuriato per 9 secondi. Durante questo periodo, Kupa si trasforma in Alpha Forma di Lupo.",
+      "description": "Popol and Kupa entra nello stato Infuriato per 9 secondi. Durante questo periodo, Kupa si trasforma in Alpha Forma di lupo, recuperando immediatamente tutti gli HP e guadagnando 1500 HP massimi extra, migliorando al contempo le sue altre abilità.",
       "cooldown": [
         38
       ],
@@ -3489,11 +3525,11 @@
   "rafaela": [
     {
       "name": "Divine Resurrection",
-      "description": "Rafaela può lanciare un'abilità speciale ogni 10 secondi. Dopo aver canalizzato per 2,5 secondi, resuscita istantaneamente un alleato e aumenta la sua velocità di movimento del 30% per 5 secondi (subire danni dagli eroi e dai Creep leggendari interrompe la canalizzazione e mette l'abilità in ricarica base). Il tempo di recupero di questa abilità è aumentato del 600% del tempo di rigenerazione rimanente del bersaglio, con un limite massimo di 240 secondi. Questa abilità non è influenzata dalla riduzione del tempo di recupero."
+      "description": "Rafaela può lanciare un'abilità speciale ogni 10 secondi. Dopo aver canalizzato per 2,5 secondi, resuscita un alleato e aumenta la sua velocità di movimento del 30% per 5 secondi (subire danni da eroi e creature leggendarie interrompe la canalizzazione e mette l'abilità in ricarica base). Il tempo di recupero di questa abilità è aumentato del 600% del tempo di rigenerazione rimanente del bersaglio, con un limite massimo di 240 secondi. Questa abilità non è influenzata dalla riduzione del tempo di recupero."
     },
     {
       "name": "Light of Retribution",
-      "description": "Rafaela colpisce i tre nemici più vicini con una Luce di Retribution, infliggendo loro 350 (+1,2 Potere Magico Totale) Danni Magici, rivelando brevemente la loro posizione e rallentandoli del 40% per 1,5 secondi. I nemici colpiti nuovamente da Luce di Retribution entro 6 secondi subiranno il 20% di danni extra (questo effetto si accumula fino a 3 volte).",
+      "description": "Rafaela colpisce i tre nemici più vicini con una Luce di Retribution, infliggendo 350 (+1,2 Potere Magico Totale) Danni Magici, rivelando brevemente la loro posizione e rallentandoli del 40% per 1,5 secondi. Colpi ripetuti sullo stesso nemico entro 6 secondi infliggono il 20% di danni extra (fino a 3 accumuli).",
       "cooldown": [
         5
       ],
@@ -3503,7 +3539,7 @@
     },
     {
       "name": "Holy Healing",
-      "description": "Rafaela invoca Holy Light, recuperando 100 (+0,35 Total Magic Power) HP agli eroi alleati vicini, più altri 150 (+0,65 Total Magic Power) HP a se stesso e all'eroe alleato più ferito nel raggio d'azione. Inoltre aumenta la velocità di movimento degli eroi alleati vicini del 30% e garantisce immunità al rallentamento per 1 secondo. Ogni 10 poteri magici aumenta il bonus alla velocità di movimento dell'1%.",
+      "description": "Rafaela invoca Holy Light, recuperando 100 (+0,35 Total Magic Power) HP agli eroi alleati vicini e altri 150 (+0,65 Total Magic Power) HP a se stesso e all'eroe alleato con gli HP più bassi nel raggio d'azione. Gli eroi alleati vicini ottengono anche il 30% di velocità di movimento e immunità al rallentamento per 1 secondo. Ogni 10 poteri magici aumenta il bonus alla velocità di movimento dell'1%.",
       "cooldown": [
         10.5
       ],
@@ -3525,11 +3561,11 @@
   "roger": [
     {
       "name": "Full Moon Curse",
-      "description": "Roger può passare liberamente dalla forma umana a quella di lupo. In forma umana, l'attacco di Roger infligge danni extra pari al 4% degli attuali HP massimi del bersaglio. In forma di lupo, il suo attacco infligge danni extra pari al 4% dei [C6HP persi] del bersaglio. Il danno extra contro i brividi è limitato a 60."
+      "description": "Roger può passare liberamente dalla forma umana a quella di lupo. In forma umana, l'attacco di Roger infligge danni extra pari al 4% degli attuali HP massimi del bersaglio. In forma di lupo, il suo attacco infligge danni extra pari al 4% degli HP persi del bersaglio. Il danno extra contro i brividi è limitato a 60."
     },
     {
       "name": "Open Fire",
-      "description": "Roger spara due colpi rapidi nella direzione del bersaglio, infliggendo un totale di 250 (+1,25 attacco fisico totale) danni fisici al nemico colpito. Il primo colpo è una rete da cacciatore che rallenta il nemico dell'80% per 1,5 s. Il secondo è un proiettile che riduce la Difesa Fisica del nemico di 10 per 5 secondi.",
+      "description": "Roger spara due colpi rapidi nella direzione del bersaglio, infliggendo un totale di 250 (+1,25 attacco fisico totale) danni fisici al nemico colpito. Primo colpo: lancia una rete da caccia che rallenta il nemico dell'80% per 1,5 secondi. Secondo colpo: spara un proiettile che riduce la difesa fisica del nemico di 10 per 5 secondi.",
       "cooldown": [
         7
       ],
@@ -3549,7 +3585,7 @@
     },
     {
       "name": "Wolf Transformation",
-      "description": "Roger si lancia nella direzione del bersaglio e si trasforma in forma di lupo, infliggendo 150 (+1 attacco fisico extra) danni fisici ai nemici colpiti e rallentandoli del 90% per 0,8 secondi. Passiva: in forma di lupo, Roger ottiene 20 Difesa ibrida e 25 Velocità di movimento.",
+      "description": "Roger si lancia in avanti e si trasforma in forma di lupo, infliggendo 150 (+1 attacco fisico extra) danni fisici ai nemici nell'area di atterraggio e rallentandoli del 90% per 0,8 secondi. Passiva: in forma di lupo, Roger ottiene 20 Difesa ibrida e 25 Velocità di movimento.",
       "cooldown": [
         7.5
       ]
@@ -3558,11 +3594,11 @@
   "ruby": [
     {
       "name": "Let's Dance!",
-      "description": "Le abilità di Ruby hanno un rapporto di vampiro magico del 75% (i suoi attacchi base non possono attivare Rubavita). Per ogni 1% di HP perso, il suo rapporto incantesimo vampiro aumenta dell'1%, fino al 150%. Dopo ogni lancio di abilità, Ruby può scattare in un'altra posizione e ottenere 8-25 Difesa ibrida (cresce con il livello) per 4 secondi (si accumula fino a 3 volte)."
+      "description": "Le abilità di Ruby hanno un rapporto di vampiro magico del 75%, mentre i suoi attacchi base non possono attivare Rubavita. Per ogni 1% di HP persi, il rapporto del suo vampiro magico aumenta dell'1%, fino al 150%. Dopo aver lanciato un'abilità, Ruby può scattare nella direzione del bersaglio, ottenendo 8-25 Difesa ibrida (a seconda del livello) per 4 secondi, fino a 3 accumuli."
     },
     {
       "name": "Be Good!",
-      "description": "Ruby fa oscillare la sua falce, infliggendo 280 (+1,1 Total Physical Attack) danni fisici ai nemici colpiti. Quindi scatena un'onda d'urto nella stessa direzione, infliggendo 140 (+0,55 attacco fisico totale) danni fisici ai nemici colpiti e rallentandoli del 40% per 1 secondo.",
+      "description": "Ruby fa oscillare la sua falce, infliggendo 250 (+1,2 Total Physical Attack) danni fisici ai nemici colpiti. Quindi scatena un'onda d'urto nella stessa direzione, infliggendo 125 (+0,6 Total Physical Attack) danni fisici ai nemici colpiti e rallentandoli del 40% per 1 secondo.",
       "cooldown": [
         4
       ],
@@ -3572,7 +3608,7 @@
     },
     {
       "name": "Don't Run, Wolf King!",
-      "description": "Ruby fa oscillare la sua falce su se stessa due volte, ogni colpo infliggendo 60 (+0,55 attacco fisico totale) danni fisici ai nemici vicini, stordendoli per 0,5 secondi e trascinandoli lentamente verso di sé.",
+      "description": "Ruby fa oscillare la sua falce in cerchio 2 volte. Ogni colpo infligge 85 (+0,35 attacco fisico totale) danni fisici ai nemici vicini, li stordisce per 0,5 secondi e li attira gradualmente verso di sé.",
       "cooldown": [
         7
       ],
@@ -3584,7 +3620,7 @@
       "name": "I'm Offended!",
       "description": "Ruby sposta la sua falce nella direzione del bersaglio, infliggendo 600 (+2 Total Physical Attack) danni fisici ai nemici colpiti, attirandoli verso di sé e stordendoli per 0,5 secondi.",
       "cooldown": [
-        40
+        36
       ],
       "cost": [
         80
@@ -3634,7 +3670,7 @@
     },
     {
       "name": "Abyssal Trap",
-      "description": "Selena evoca un diavolo abissale che si nasconde sottoterra. Il Diavolo Abissale si attaccherà a qualsiasi nemico che si avvicini, infliggendo una carica di Marchio Abissale e riducendone la velocità di movimento del 50% per 1 secondo. Il Diavolo Abissale poi esplode, infliggendo 350 (+1,5 Potere Magico Totale) danni magici ai nemici nell'area e riducendo la loro velocità di movimento del 50% per 1 secondo. Ogni Diavolo Abissale aggiuntivo su un nemico aumenta il danno finale del 50%. Ogni Diavolo Abissale può annidarsi fino a 60 e possono esistere fino a 3 Diavoli Abissali contemporaneamente.",
+      "description": "Selena evoca un diavolo abissale che si nasconde sottoterra. Il Diavolo Abissale si attacca a qualsiasi nemico che si avvicina, infliggendo una carica di Marchio Abissale e rallentandolo del 50% per 1 secondo. Il Diavolo Abissale poi esplode, infliggendo 350 (+1,5 Potere Magico Totale) danni magici ai nemici nell'area e rallentandoli del 50% per 1 secondo. Ogni Diavolo Abissale su un nemico aumenta il danno finale del 50%. Ogni Diavolo Abissale può nascondersi per un massimo di 60 anni e possono esistere fino a 3 Diavoli Abissali contemporaneamente.",
       "cooldown": [
         8
       ],
@@ -3677,7 +3713,7 @@
     },
     {
       "name": "Spiral Strangling",
-      "description": "Silvanna lancia la sua lancia nella direzione del bersaglio e la fa girare 6 volte ottenendo uno scudo di 350 (+1,5 potere magico totale). Ogni giro infligge 165 (+0,45 potere magico totale) danni magici e attira leggermente i bersagli verso il centro. Silvanna gira 1 volta aggiuntiva per ogni 50% di velocità d'attacco extra che possiede. L'abilità infligge solo il 50% dei danni contro i servitori. Spirale Strangolante conta come attacco base ma non può criticare.",
+      "description": "Silvanna lancia la sua lancia nella direzione del bersaglio e la fa girare 6 volte ottenendo uno scudo di 350 (+1,5 Potere magico totale). Ogni giro infligge 150 (+0,45 potere magico totale) danni magici e attira leggermente i bersagli verso il centro. Silvanna gira 1 volta aggiuntiva per ogni 50% di velocità d'attacco extra che possiede. L'abilità infligge solo il 50% dei danni contro i servitori. Spirale Strangolante conta come attacco base ma non può criticare.",
       "cooldown": [
         5
       ],
@@ -3703,7 +3739,7 @@
     },
     {
       "name": "Sundering Strike",
-      "description": "Sora colpisce due volte, infliggendo 140 (+0,5 attacco fisico totale) danni fisici, quindi si lancia in avanti, infliggendo 240 (+0,05 HP massimi) danni fisici. Può scattare dopo aver colpito.",
+      "description": "Sora colpisce due volte, infliggendo 130 (+0,5 attacco fisico totale) danni fisici, quindi si lancia in avanti, infliggendo 220 (+0,05 HP massimi) danni fisici. Può scattare dopo aver colpito.",
       "cooldown": [
         5
       ]
@@ -3717,7 +3753,7 @@
     },
     {
       "name": "Shifting Skies",
-      "description": "Scorri verso sinistra per ascendere nel Tuono per 10 secondi. Sora ottiene un breve bonus alla velocità di movimento e diventa non bersagliabile. Quindi evoca un fulmine per colpire i nemici vicini 3 volte, ciascuno infliggendo 140 (+0,5 attacco fisico totale) danni fisici. Scorri verso destra per salire nel Torrent per 10 secondi. Sora ottiene l'immunità al controllo. Dopo un breve ritardo, attira i nemici vicini e infligge 250 (+0,08 HP massimi) danni fisici.",
+      "description": "Scorri verso sinistra per ascendere nel Tuono per 10 secondi. Sora ottiene un breve bonus alla velocità di movimento e diventa non bersagliabile. Quindi evoca un fulmine per colpire i nemici vicini 3 volte, ciascuno infliggendo 120 (+0,5 attacco fisico totale) danni fisici. Scorri verso destra per salire nel Torrent per 10 secondi. Sora ottiene l'immunità al controllo. Dopo un breve ritardo, attira i nemici vicini e infligge 250 (+0,08 HP massimi) danni fisici.",
       "cooldown": [
         32
       ]
@@ -3726,11 +3762,11 @@
   "sun": [
     {
       "name": "Simian God",
-      "description": "I nemici colpiti da Sun o dai suoi Doppelganger vedranno la loro difesa fisica ridotta del 5% (si accumula fino a 6 volte). Sun recupera HP pari a 75 più il 15% dell'attacco fisico del Doppelganger ogni volta che un Doppelganger infligge danni. Sun o gli attacchi base dei suoi doppelganger infliggono 65 danni extra ai creep."
+      "description": "I nemici colpiti da Sun o dal suo Doppelganger vedono la loro difesa fisica ridotta del 5% per stack (fino a 6 stack). Ogni volta che l'attacco del Doppelganger va a segno, Sun recupera 75 (+ 15% dell'attacco fisico del Doppelganger) HP. Gli attacchi base di Sun e del suo Doppelganger infliggono 65 danni extra ai creep."
     },
     {
       "name": "Endless Variety",
-      "description": "Sun scaglia il suo Golden Staff nella direzione del bersaglio, infliggendo 280 (+0,4 Total Physical Attack) danni fisici ai nemici sul suo percorso. Dopo aver colpito un eroe o un mostro nemico, o quando raggiunge la portata massima, il Golden Staff si trasforma in un Doppelganger che insegue i nemici. Il Doppelganger eredita gli attributi di Sun, infligge il 60% del danno di Sun e subisce il 150% del danno per 5 secondi. Questa abilità condivide il livello e il tempo di recupero con Swift Scambio.",
+      "description": "Sun scaglia il suo Golden Staff nella direzione del bersaglio, infliggendo 280 (+0,4 Total Physical Attack) danni fisici ai nemici sul suo percorso. Dopo aver colpito un eroe o un mostro nemico, o quando raggiunge la portata massima, il Golden Staff si trasforma in un Doppelganger che insegue i nemici. Il Doppelganger eredita gli attributi di Sun, infligge il 35% del danno di Sun e subisce il 180% del danno per 5 secondi. Questa abilità condivide il livello e il tempo di recupero con Swift Scambio.",
       "cooldown": [
         6.5
       ],
@@ -3740,7 +3776,7 @@
     },
     {
       "name": "Swift Exchange",
-      "description": "Sun scaglia il suo Golden Staff nella direzione del bersaglio, infliggendo 280 (+0,4 Total Physical Attack) danni fisici ai nemici sul suo percorso. Evoca un Doppelganger nella sua posizione che eredita i suoi attributi, infligge il 60% di danni e subisce il 150% di danni per 5 secondi. Sun si trasforma in Golden Staff e si nasconde, riapparendo alla sua massima portata.",
+      "description": "Sun scaglia il suo Golden Staff nella direzione del bersaglio, infliggendo 280 (+0,4 Total Physical Attack) danni fisici ai nemici sul suo percorso. Lascia un Doppelganger nella sua posizione per confondere i nemici. Eredita i suoi attributi, infligge il 35% del danno e subisce il 180% del danno normalmente subito da Sun. Dura 5 secondi. Sun si nasconde e viaggia lungo il percorso del Golden Staff, riapparendo nella sua posizione finale.",
       "cooldown": [
         6.5
       ],
@@ -3750,7 +3786,7 @@
     },
     {
       "name": "Clone Techniques",
-      "description": "Sun evoca un Doppelganger che eredita i suoi attributi, infligge l'80% di danni e subisce il 120% di danni per 8 secondi.",
+      "description": "Sun evoca un Doppelganger che eredita i suoi attributi, infligge il 50% di danni e subisce il 120% di danni per 8 secondi.",
       "cooldown": [
         32
       ]
@@ -3794,7 +3830,7 @@
     },
     {
       "name": "Execution Strike",
-      "description": "Terizla fa oscillare il martello in un'area a forma di ventaglio davanti a sé. Questa abilità può essere lanciata fino a 3 volte. I primi due attacchi infliggono 90 (+1,35 attacco fisico totale) danni fisici ciascuno, mentre il terzo infligge 225 (+2,2 attacco fisico totale) danni fisici. Anche i nemici colpiti verranno rallentati del 20% per 1,25 s (l'effetto di rallentamento può accumularsi). Infligge solo l'80% dei danni ai servitori.",
+      "description": "Terizla fa oscillare il martello in un'area a forma di ventaglio davanti a sé fino a 3 volte e può riposizionarsi utilizzando il joystick mentre oscilla. I primi due colpi infliggono ciascuno 90 (+1,35 attacco fisico totale) danni fisici. Il terzo infligge 225 (+2,2 attacco fisico totale) danni fisici. Ogni colpo rallenta inoltre i nemici del 20% per 1,25 s (l'effetto di rallentamento può accumularsi). Infligge solo l'80% dei danni ai servitori.",
       "cooldown": [
         9
       ]
@@ -3810,11 +3846,11 @@
   "thamuz": [
     {
       "name": "Grand Lord Lava",
-      "description": "Gli attacchi base di Thamuz hanno una probabilità del 10%–60% (crescente con Furia di Lava) di evocare Energia di Lava sotto il bersaglio che erutta dopo un breve ritardo, infliggendo 55 (+0,6 Attacco Fisico Totale)(+8*Livello Eroe) Danni Veri. Gli attacchi base che non attivano l'energia lavica aumentano la furia lavica di Thamuz. Mentre Thamuz è senza le sue Falci, guadagna il 25% di velocità di movimento. Dopo aver recuperato le sue Falci, il suo successivo attacco base rallenta il bersaglio del 30% e attiva sicuramente Energia lavica."
+      "description": "Gli attacchi base di Thamuz hanno una probabilità del 10%–60% (crescente con Furia di Lava) di evocare Energia di Lava sotto il bersaglio che erutta dopo un breve ritardo, infliggendo 60 (+0,5 Attacco Fisico Totale)(+10*Livello Eroe) Danni Veri. Gli attacchi base che non attivano l'energia lavica aumentano la furia lavica di Thamuz. Mentre Thamuz è senza le sue Falci, guadagna il 25% di velocità di movimento. Dopo aver recuperato le sue Falci, il suo successivo attacco base rallenta il bersaglio del 30% e attiva sicuramente Energia lavica."
     },
     {
       "name": "Molten Scythes",
-      "description": "Thamuz lancia Scythes nella direzione del bersaglio. Dopo aver percorso una determinata distanza o aver colpito il primo eroe nemico, infliggono 120 (+0,6 attacco fisico totale) danni fisici. Le Falci rallenteranno quindi i nemici vicini del 30% e infliggeranno 45 (+0,2 attacco fisico extra) danni fisici ogni 0,5 s. Dopo aver lasciato Thamuz per un breve periodo o aver raggiunto una distanza prestabilita, le Falci ritornano da lui, trascinando i nemici lungo il loro percorso verso Thamuz. Thamuz puoi muoverti verso le Falci o lanciare nuovamente l'abilità per recuperarle.",
+      "description": "Thamuz lancia Scythes nella direzione del bersaglio. Dopo aver percorso una determinata distanza o aver colpito il primo eroe nemico, infliggono 120 (+0,6 attacco fisico totale) danni fisici. Le Falci rallenteranno quindi i nemici vicini del 30% e infliggeranno 40 (+0,2 attacco fisico extra) danni fisici ogni 0,5 s. Dopo aver lasciato Thamuz per un breve periodo o aver raggiunto una distanza prestabilita, le Falci ritornano da lui, trascinando i nemici lungo il loro percorso verso Thamuz. Thamuz puoi muoverti verso le Falci o lanciare nuovamente l'abilità per recuperarle.",
       "cooldown": [
         3
       ]
@@ -3828,7 +3864,7 @@
     },
     {
       "name": "Cauterant Inferno",
-      "description": "Thamuz lancia la lava al suo interno, infliggendo 300 (+0,8 Total Physical Attack) danni fisici ai nemici vicini e creando una zona cauterante attorno a sé. La Zona Cauterante dura 9 secondi e infligge 30 (+0,1 attacco fisico extra) danni fisici ogni 0,5 secondi ai nemici nell'area. Nel frattempo, Thamuz guadagna 800 (+0,5 HP massimi extra) HP massimi, curandosi immediatamente per la stessa quantità e guadagna il 60% di velocità d'attacco. Ogni volta che i suoi attacchi base o le sue Falci infliggono danni, recupera l'1,5% dei suoi HP massimi.",
+      "description": "Thamuz lancia la lava al suo interno, infliggendo 300 (+0,8 Total Physical Attack) danni fisici ai nemici vicini e creando una zona cauterante attorno a sé. La Zona Cauterante dura 9 secondi e infligge 30 (+0,1 attacco fisico extra) danni fisici ogni 0,5 secondi ai nemici nell'area. Nel frattempo, Thamuz guadagna 800 (+0,5 HP massimi extra) HP massimi, curandosi immediatamente per la stessa quantità e guadagna il 50% di velocità d'attacco. Ogni volta che i suoi attacchi base o le sue Falci infliggono danni, recupera l'1,5% dei suoi HP massimi.",
       "cooldown": [
         38
       ]
@@ -3877,7 +3913,7 @@
     },
     {
       "name": "Ionic Edge",
-      "description": "Uranus rilascia 2 lame di energia che orbitano intorno a lui, infliggendo 155 (+0,3 potenza magica totale) (+6 × accumuli di luminosità) danni magici ai nemici colpiti e rallentandoli del 30% per 2 secondi. Ogni lama può danneggiare lo stesso bersaglio una sola volta.",
+      "description": "Uranus rilascia 2 lame di energia che orbitano attorno a lui, infliggendo 140 (+0,6 potenza magica totale) (+ 6 * stack di luminosità) danni magici ai nemici colpiti e rallentandoli del 30% per 2 secondi. Ogni lama può danneggiare lo stesso bersaglio una sola volta.",
       "cooldown": [
         4
       ],
@@ -3887,7 +3923,7 @@
     },
     {
       "name": "Transcendent Ward",
-      "description": "Uranus carica sulla posizione bersaglio, infliggendo 80 (+0,2 potere magico totale) danni magici ai nemici lungo il percorso e 160 (+0,8 potere magico totale) danni magici ai nemici nella posizione bersaglio e rallentandoli del 25%. Uranus genera anche uno scudo da 300 (+2 Total Magic Power) per 4 secondi. Lo scudo esplode alla fine della sua durata o quando viene distrutto, infliggendo 300 (+1,5 potere magico totale) danni magici ai nemici vicini.",
+      "description": "Uranus carica sull'area bersaglio, infliggendo 80 (+0,2 potenza magica totale) danni magici ai nemici lungo il percorso. Infligge 160 (+0,8 Total Magic Power) danni magici ai nemici nell'area e li rallenta del 25%. Uranus genera anche uno scudo energetico da 300 (+2 Total Magic Power) per 4 secondi. Lo scudo esplode alla fine della sua durata o quando viene distrutto, infliggendo 300 (+1,5 potere magico totale) danni magici ai nemici vicini.",
       "cooldown": [
         10
       ],
@@ -3897,7 +3933,7 @@
     },
     {
       "name": "Consecration",
-      "description": "Uranus libera l'energia immagazzinata nel suo corpo, rimuovendo gli effetti lenti su se stesso, recuperando 200 HP e ottenendo il 60% di velocità di movimento per 8 secondi (decade nel tempo). Uranus guadagna direttamente 5 accumuli di Radianza, aumentando gli scudi ricevuti e la rigenerazione HP del 20% per 8 secondi.",
+      "description": "Uranus libera l'energia immagazzinata, rimuovendo gli effetti di rallentamento e recuperando immediatamente 200 HP. Guadagna anche il 60% di velocità di movimento per 8 secondi (decade nel tempo). Uranus guadagna 5 accumuli di Radianza e aumenta gli scudi ricevuti e la rigenerazione HP del 20% per 8 secondi.",
       "cooldown": [
         42
       ],
@@ -3909,7 +3945,7 @@
   "vale": [
     {
       "name": "Windtalk",
-      "description": "Vale ottiene 1 stack di Windtalk ogni volta che ottiene un'uccisione o un assist che aumenta la sua velocità di movimento di 8. Questo effetto può accumularsi fino a 10 volte."
+      "description": "Vale ottiene 1 accumulo di Windtalk per ogni uccisione o assistenza di un eroe nemico. Ogni stack garantisce 8 velocità di movimento, fino a 10 stack."
     },
     {
       "name": "Wind Blade",
@@ -3923,7 +3959,7 @@
     },
     {
       "name": "Windblow",
-      "description": "Vale invia un turbine nella direzione del bersaglio, infliggendo 350 (+1 potere magico totale) danni magici ai nemici colpiti e lanciandoli in aria per 0,8 secondi (ogni nemico può essere lanciato in aria solo 1 volta). Quando il turbine raggiunge la sua destinazione, rimarrà per 1,6 secondi infliggendo continuamente un totale di 150 (+0,3 potere magico totale) danni magici ai nemici nel raggio d'azione.",
+      "description": "Vale invia un turbine nella direzione del bersaglio, infliggendo 350 (+1 potere magico totale) danni magici ai nemici colpiti e lanciandoli in aria per 0,8 secondi. Ogni nemico può essere lanciato in aria solo 1 volta/e. Quando il turbine raggiunge la sua destinazione, rimarrà per 1,6 secondi infliggendo continuamente un totale di 150 (+0,3 potere magico totale) danni magici ai nemici nel raggio d'azione.",
       "cooldown": [
         12
       ],
@@ -3933,7 +3969,7 @@
     },
     {
       "name": "Windstorm",
-      "description": "Vale evoca una tempesta di vento nella posizione bersaglio, infliggendo un totale di 150 (+0,3 potere magico totale) danni magici ai nemici nell'area e rallentandoli del 20% mentre li attira continuamente al suo centro. Dopo 1 secondo, la tempesta esploderà, infliggendo 900 (+2,4 Potere Magico Totale) Danni Magici. Anche i restanti vortici verranno trascinati al centro.",
+      "description": "Vale evoca una tempesta di vento nella posizione bersaglio, infliggendo un totale di 150 (+0,3 potere magico totale) danni magici ai nemici nell'area e rallentandoli del 20% mentre li attira continuamente al suo centro. Dopo 1 secondo, la tempesta esplode, infliggendo 900 (+2,4 Potere Magico Totale) danni magici ai nemici nell'area. Anche i restanti turbini trascinano i nemici verso il centro della tempesta.",
       "cooldown": [
         36
       ],
@@ -3981,11 +4017,11 @@
   "valir": [
     {
       "name": "Ashing",
-      "description": "Le abilità di Valir applicano una pila di Ablaze ai nemici colpiti, infliggendo loro danni magici pari all'1 (+0,002 Total Magic Power)% dei loro HP massimi al secondo per 3 secondi. A 3 accumuli, il fuoco esplode, infliggendo danni magici pari al 5 (+0,01 potere magico totale)% degli HP massimi del bersaglio e stordendolo per 1 secondo. Un bersaglio può essere stordito dalle abilità di Valir solo una volta ogni 7 secondi."
+      "description": "Le abilità di Valir applicano Infiammazione ai nemici colpiti. Infligge l'1 (+0,002 Total Magic Power)% degli HP massimi del bersaglio come danno magico ogni secondo per 3 secondi. A 3 accumuli, Ablaze esplode, infliggendo il 5 (+0,01 Total Magic Power)% degli HP massimi del bersaglio come danno magico e stordendolo per 1 secondo (una volta per bersaglio ogni 7 secondi)."
     },
     {
       "name": "Burst Fireball",
-      "description": "Valir lancia una palla di fuoco che esplode non appena colpisce il primo bersaglio, infliggendo 235 (+0,8 Total Magic Power) danni magici e rallentandoli del 30% per 1 s. La fiamma sul terreno esplode dopo 1 secondo, infliggendo 118 (+0,4 potere magico totale) danni magici. Valir ricarica 1 palla di fuoco ogni 9 secondi (fino a 2 cariche). Colpire un eroe nemico o un mostro leggendario con questa abilità ripristina immediatamente 1 carica, mentre colpire un servitore ripristina 4 secondi del tempo di ricarica. Vengeance Fiamma: aumenta la portata di lancio di Burst Fireball del 30%.",
+      "description": "Valir lancia in avanti una palla di fuoco che esplode non appena colpisce il primo bersaglio, infliggendo 235 (+0,8 Total Magic Power) danni magici e rallentandoli del 30% per 1 s. La fiamma a terra esplode di nuovo dopo 1 secondo, infliggendo 118 (+0,4 Potere Magico Totale) Danni Magici. Valir ricarica 1 palla di fuoco ogni 9 secondi (fino a 2 cariche). Colpire un eroe nemico o un mostro leggendario con questa abilità ripristina immediatamente 1 carica. Colpire un servitore riduce il tempo di ricarica delle abilità di 4 secondi. Vengeance Fiamma: aumenta la portata di lancio di Burst Fireball del 30%.",
       "cooldown": [
         1.5
       ],
@@ -3995,7 +4031,7 @@
     },
     {
       "name": "Searing Torrent",
-      "description": "Valir scatena un torrente di fiamme nella direzione del bersaglio, infliggendo 200 (+0,6 Total Magic Power) danni magici e respingendoli alla fine del suo percorso. Vengeance Fiamma: il torrente forma un firewall alla fine del suo percorso che dura 4 secondi, infliggendo 100 (+0,3 potere magico totale) danni magici ai nemici vicini ogni 1 secondo. I nemici colpiti dal torrent o dal firewall vengono rallentati del 25% per 1 secondo.",
+      "description": "Valir scatena un torrente di fiamme in avanti, respingendo i nemici alla fine del suo percorso e infliggendo 200 (+0,6 Potere magico totale) danni magici. Vengeance Fiamma: il torrent forma un firewall alla fine del suo percorso che dura 4 secondi. Infligge 100 (+0,3 potere magico totale) danni magici ai nemici vicini ogni 1 s. I nemici colpiti dal torrent o dal firewall vengono rallentati del 25% per 1 secondo.",
       "cooldown": [
         13
       ],
@@ -4005,7 +4041,7 @@
     },
     {
       "name": "Vengeance Flame",
-      "description": "Valir rimuove tutti i debuff su se stesso e ottiene il 40% di velocità di movimento che decade in 3 secondi. Nel frattempo, evoca 4 Vengeance Fiamme che potenziano Burst Fireball e Searing Torrent per 9 secondi.",
+      "description": "Valir rimuove tutti i debuff su se stesso e ottiene il 40% di velocità di movimento che decade in 3 secondi. Nel frattempo, evoca 4 Vengeance Fiamme attorno a sé per potenziare Burst Fireball e Searing Torrent per 9 secondi.",
       "cooldown": [
         36
       ],
@@ -4021,7 +4057,7 @@
     },
     {
       "name": "Deathly Grasp",
-      "description": "Vexana scatena una presa mortale nella direzione del bersaglio, infliggendo 200 (+0,6 potere magico totale) danni magici ai nemici sul suo percorso. Si ferma quando colpisce un eroe nemico, terrorizzandolo e respingendolo. Dopo un breve ritardo, esplode, infliggendo 200 (+0,6 potere magico totale) danni magici ai nemici vicini e terrorizzandoli per 1 secondo.",
+      "description": "Vexana scatena Presa Mortale nella direzione del bersaglio, infliggendo 200 (+0,6 potere magico totale) danni magici ai nemici sul suo percorso. Si ferma quando colpisce un eroe nemico, terrorizzandolo e respingendolo. Dopo un breve ritardo, Presa Mortale esplode, infliggendo 200 (+0,6 Potere Magico Totale) danni magici al bersaglio e ai nemici vicini e terrorizzandoli per 1 secondo.",
       "cooldown": [
         14
       ],
@@ -4053,7 +4089,7 @@
   "wanwan": [
     {
       "name": "Tiger Pace",
-      "description": "Gli eroi nemici colpiti dagli attacchi di Wanwan vedranno i loro punti deboli e le loro posizioni esposte per 5 secondi. Quando colpisce il punto debole di un nemico, Wanwan infligge 67 (+3*livello eroe) danni veri extra e aumenta i danni subiti dai suoi attacchi successivi del 10% per 5 secondi. Wanwan può scattare per una breve distanza dopo ogni freccia scoccata dal suo attacco base. La velocità dello scatto aumenta con la sua velocità d'attacco."
+      "description": "Gli eroi nemici colpiti dagli attacchi di Wanwan vedranno i loro punti deboli e le loro posizioni esposte per 5 secondi. Quando colpisce il punto debole di un nemico, Wanwan infligge 20 (+0,5 attacco fisico totale) danni veri extra e aumenta i danni subiti dai suoi attacchi successivi del 10% per 5 secondi. Wanwan può scattare per una breve distanza dopo ogni freccia scoccata dal suo attacco base. La velocità dello scatto aumenta con la sua velocità d'attacco."
     },
     {
       "name": "Swallow’s Path",
@@ -4077,7 +4113,7 @@
     },
     {
       "name": "Crossbow of Tang",
-      "description": "Wanwan salta in aria e diventa non bersagliabile, scagliando frecce contro l'eroe nemico bersaglio per 2,5 secondi in rapida successione, infliggendo 60 (+0,35 attacco fisico totale) danni fisici per freccia. Se il bersaglio viene ucciso durante questo attacco, Wanwan passerà a un altro eroe nemico nel suo raggio di attacco, otterrà il 30% di velocità d'attacco ed estenderà la durata dell'abilità di 1 secondo (questo effetto può attivarsi fino a 3 volte). Wanwan può attivare Tiger Pace dopo aver ucciso un nemico e alla fine della durata. La Balestra di Tang può essere lanciata solo sugli eroi nemici con tutti i loro punti deboli colpiti e Wanwan ottiene il 100% di velocità di movimento durante la durata. Questo danno è considerato un danno da attacco base e la cadenza di fuoco varia con la velocità d'attacco di Wanwan.",
+      "description": "Wanwan salta in aria e diventa non bersagliabile, scagliando frecce contro l'eroe nemico bersaglio per 2,5 secondi in rapida successione, infliggendo 60 (+0,4 attacco fisico totale) danni fisici per freccia. Se il bersaglio viene ucciso durante questo attacco, Wanwan passerà a un altro eroe nemico nel suo raggio di attacco, otterrà il 30% di velocità d'attacco ed estenderà la durata dell'abilità di 1 secondo (questo effetto può attivarsi fino a 3 volte). Wanwan può attivare Tiger Pace dopo aver ucciso un nemico e alla fine della durata. La Balestra di Tang può essere lanciata solo sugli eroi nemici con tutti i loro punti deboli colpiti e Wanwan ottiene il 100% di velocità di movimento durante la durata. Questo danno è considerato un danno da attacco base e la cadenza di fuoco varia con la velocità d'attacco di Wanwan.",
       "cooldown": [
         50,
         46,
@@ -4097,7 +4133,7 @@
     },
     {
       "name": "Fire Missiles",
-      "description": "X.Borg spruzza fuoco, infliggendo 25 (+0,6 Total Physical Attack) (+0,4 Total Magic Power) danni fisici 7 volte in 2 secondi ai nemici di fronte a lui (75% di danni ai minion). Stato senza armatura: l'area di attacco diventa più stretta ma più lunga, mentre il danno è ridotto al 60%.",
+      "description": "X.Borg spruzza fuoco, infliggendo 60 (+0,4 Total Physical Attack) (+0,4 Total Magic Power) danni fisici 7 volte in 2 secondi ai nemici di fronte a lui (75% di danni ai minion). Stato senza armatura: l'area di attacco diventa più stretta ma più lunga, mentre il danno è ridotto al 60%.",
       "cooldown": [
         4
       ]
@@ -4111,7 +4147,7 @@
     },
     {
       "name": "Last Insanity",
-      "description": "X.Borg carica nella direzione del bersaglio ruotando e spruzzando fuoco (non è possibile raccogliere rifornimenti Firaga durante questo periodo), infliggendo 90 (+0,6 attacco fisico extra) (+0,45 potere magico totale) danni fisici 12 volte e rallentando i nemici colpiti del 25%. Si ferma quando tocca un eroe nemico e lo rallenterà di un ulteriore 40%. Dopo 3 secondi, la sua tuta meccanica esplode, infliggendo 300 (+ 15% degli HP massimi del bersaglio) danni veri. Se la sua armatura viene distrutta, esploderà immediatamente, ma il danno scenderà al 50%. La detonazione distrugge la sua armatura, rimuove tutti gli effetti di controllo e raccoglie tutte le scorte Firaga vicine. Non può essere utilizzato nello stato senza armatura. Utilizzare di nuovo: smettere immediatamente di spruzzare fuoco e far esplodere presto.",
+      "description": "X.Borg carica nella direzione del bersaglio mentre gira e spruzza fuoco (non è possibile raccogliere le scorte Firaga durante questo periodo), infliggendo 40 (+0,4 attacco fisico totale) (+0,4 potere magico totale) danni fisici 12 volte e rallentando i nemici colpiti del 25%. Si ferma quando tocca un eroe nemico e lo rallenterà di un ulteriore 40%. Dopo 3 secondi, la sua tuta meccanica esplode, infliggendo 300 (+ 15% degli HP massimi del bersaglio) danni veri. Se la sua armatura viene distrutta, esploderà immediatamente, ma il danno scenderà al 50%. La detonazione distrugge la sua armatura, rimuove tutti gli effetti di controllo e raccoglie tutte le scorte Firaga vicine. Non può essere utilizzato nello stato senza armatura. Utilizzare di nuovo: smettere immediatamente di spruzzare fuoco e far esplodere presto.",
       "cooldown": [
         30
       ],
@@ -4147,7 +4183,7 @@
     },
     {
       "name": "Dawning Light",
-      "description": "Xavier scatena un raggio di magia mistica nella direzione del bersaglio, infliggendo 600 (+1,8 potere magico totale) danni magici a tutti i nemici lungo il suo percorso. Una volta lanciato, entra direttamente nello stato di Trascendenza e ripristina la durata dello stato.",
+      "description": "Xavier scatena un raggio di magia mistica nella direzione del bersaglio, infliggendo 600 (+1,8 potere magico totale) danni magici a tutti i nemici lungo il suo percorso. Rivela anche le loro posizioni. Una volta lanciato, entra direttamente nello stato di Trascendenza e ripristina la durata dello stato.",
       "cooldown": [
         56
       ],
@@ -4159,11 +4195,11 @@
   "yi-sun-shin": [
     {
       "name": "Heavenly Vow",
-      "description": "Yi Sun-shin attacca con il suo arco lungo o il suo falcione in base alla distanza dal bersaglio. Maestria nelle armi: dopo ogni scambio di armi, i suoi 2 attacchi base successivi ottengono velocità di attacco extra e infliggono rispettivamente il 70% e il 55% di danni critici. Guadagna anche il 15% di velocità di movimento per 1 secondo."
+      "description": "Yi Sun-shin attacca con il suo arco lungo o il suo falcione in base alla distanza dal bersaglio. Maestria nell'arma: dopo ogni cambio di arma, i successivi 2 attacchi base ottengono velocità d'attacco extra, infliggendo rispettivamente il 70% e il 55% di danno critico. Yi Sun-shin ottiene anche il 15% di velocità di movimento per 1 secondo."
     },
     {
       "name": "Traceless",
-      "description": "Yi Sun-shin scatta in avanti e colpisce con il suo falcione, infliggendo 150 (+0,4 attacco fisico totale) danni fisici e ottenendo immunità al controllo per 0,4 secondi. Ogni maestria nell'arma attivata riduce il tempo di recupero di Traceless di 1 secondo.",
+      "description": "Yi Sun-shin scatta in avanti e colpisce con il suo falcione, infliggendo 150 (+0,4 attacco fisico totale) danni fisici ai nemici e ottenendo immunità al controllo per 0,4 secondi. Ogni maestria nell'arma attivata riduce il tempo di recupero di Traceless di 1 secondo.",
       "cooldown": [
         12
       ],
@@ -4173,7 +4209,7 @@
     },
     {
       "name": "Blood Floods",
-      "description": "Tocca: Yi Sun-shin colpisce rapidamente con il suo falcione, infliggendo 240 (+0,8 attacco fisico totale) danni fisici. Tieni premuto: Yi Sun-shin scocca una potente freccia in avanti, infliggendo 240 (+0,8 attacco fisico totale) danni fisici al bersaglio (il danno aumenta con il tempo di trattenuta, fino al 200%). Lanciare questa abilità attiva immediatamente la Maestria nell'Arma.",
+      "description": "Tocca: Yi Sun-shin colpisce rapidamente con il suo falcione, infliggendo 240 (+0,8 attacco fisico totale) danni fisici ai nemici. Tieni premuto: Yi Sun-shin scocca una potente freccia in avanti, infliggendo 240 (+0,8 attacco fisico totale) danni fisici al bersaglio (il danno aumenta con il tempo di trattenuta, fino al 200%). Lanciare questa abilità attiva immediatamente la Maestria nell'Arma.",
       "cooldown": [
         11
       ],
@@ -4183,7 +4219,7 @@
     },
     {
       "name": "Mountain Shocker",
-      "description": "Yi Sun-shin evoca una nave tartaruga e rivela l'intera mappa per 2 secondi. La nave tartaruga dura fino a 10 secondi, durante i quali ottiene il 70% di velocità di movimento a raffica (decade al 20% in 2 secondi). Usa di nuovo: Yi Sun-shin ordina alla nave tartaruga di speronare l'area bersaglio, infliggendo 160 (+0,5 attacco fisico totale) danni fisici ai nemici al centro e stordendoli per 0,8 secondi. Nel frattempo, ordina alla flotta navale di lanciare 3 ondate di attacchi con i cannoni su un'area più ampia. Ogni ondata infligge 160 (+0,5 attacco fisico totale) danni fisici e rallenta i nemici del 30%. Lanciare questa abilità attiva immediatamente la Maestria nell'Arma.",
+      "description": "Yi Sun-shin evoca una nave tartaruga e garantisce la visione dell'intera mappa per 2 secondi. La nave tartaruga dura fino a 10 secondi, durante i quali ottiene il 70% di velocità di movimento a raffica che decade al 20% in 2 secondi. Usa di nuovo: Yi Sun-shin ordina alla nave tartaruga di speronare l'area bersaglio, infliggendo 160 (+0,5 attacco fisico totale) danni fisici ai nemici al centro e stordendoli per 0,8 secondi. Nel frattempo, la sua flotta navale lancia 3 ondate di attacchi con i cannoni su un'area più ampia. Ogni ondata infligge 160 (+0,5 attacco fisico totale) danni fisici e rallenta i nemici del 30% per 0,66 secondi. Lanciare questa abilità attiva immediatamente la Maestria nell'Arma.",
       "cooldown": [
         60
       ],
@@ -4226,7 +4262,7 @@
     },
     {
       "name": "Dragon Tail",
-      "description": "Yu Zhong infonde il suo potere nel suo mantello e lo trasforma in un'arma, che inizia ad attaccare i nemici vicini dopo un breve ritardo. L'area interna del mantello infligge 220 (+1 attacco fisico extra) danni fisici, mentre il bordo affilato infligge il 275% di danni e applica 2 accumuli di Sha Residuo.",
+      "description": "Yu Zhong infonde il suo potere nel suo mantello e lo trasforma in un'arma, che inizia ad attaccare i nemici vicini dopo un breve ritardo. L'area interna del mantello infligge 200 (+1 attacco fisico extra) danni fisici, mentre il bordo affilato infligge il 275% di danni e applica 2 accumuli di Sha Residuo.",
       "cooldown": [
         6
       ]
@@ -4325,7 +4361,7 @@
     },
     {
       "name": "Nightmaric Spawn",
-      "description": "Zhask evoca una Progenie Incubo che eredita il 55% dei suoi HP massimi, Difesa ibrida e Potere magico. Spara automaticamente il raggio della morte contro i nemici vicini, infliggendo 55 (+ 20% potere magico) (+ 20% velocità di attacco extra) danni magici e rallentandoli fino al 30%. Scompare quando Zhask si allontana troppo. Death Ray è considerato un attacco base ma non può essere critico. Fusione migliorata: Nightmaric Spawn infligge il 180% di danni e può essere riposizionata.",
+      "description": "Zhask evoca una Progenie Incubo che eredita il 55% dei suoi HP massimi, Difesa ibrida e Potere magico. Spara automaticamente Death Ray contro i nemici, infliggendo 55 (+ 20% velocità di attacco extra) (+ 20% potere magico) danni magici e rallentandoli fino al 30%. Scompare quando Zhask si allontana troppo. Death Ray è considerato un attacco base ma non può essere critico. Fusione migliorata: Nightmaric Spawn infligge il 180% di danni e può essere riposizionata.",
       "cooldown": [
         13
       ],
@@ -4335,7 +4371,7 @@
     },
     {
       "name": "Mind Eater",
-      "description": "Zhask spara un raggio psichico penetrante nella direzione del bersaglio, infliggendo 300 (+1 potere magico totale) danni magici. Successivamente, la Progenie Incubo attacca i nemici colpiti da Mind Eater, infliggendo 120 (+0,8 Potere Magico Totale) danni magici e stordendoli per 0,5 secondi. Fusione migliorata: il danno del Mangiatore di mente è aumentato a 540 (+1,8 Potere magico totale).",
+      "description": "Zhask spara un raggio psichico penetrante nella direzione del bersaglio, infliggendo 300 (+1 potere magico totale) danni magici ai nemici sul suo percorso. Successivamente, la Progenie Incubo attacca i nemici colpiti da Mind Eater, infliggendo 120 (+0,8 Potere Magico Totale) danni magici e stordendoli per 0,5 secondi. Fusione migliorata: il danno del Mangiatore di mente è aumentato a 540 (+1,8 Potere magico totale).",
       "cooldown": [
         8
       ],
@@ -4345,7 +4381,7 @@
     },
     {
       "name": "Dominator's Descent",
-      "description": "Zhask seleziona un'area bersaglio per evocare una Progenie Incubo potenziata e si fonde con essa. Nightmaric Spawn può ereditare il 100% dei suoi attributi e ottenere attributi extra. Le sue abilità vengono potenziate durante il periodo di fusione. Usa di nuovo: Zhask abbandona immediatamente la Progenie Incubo e perde il potenziamento.",
+      "description": "Zhask seleziona un'area bersaglio per evocare una Progenie Incubo potenziata e si fonde con essa. La Progenie Incubo eredita il 100% dei suoi attributi con bonus aggiuntivi. Le sue abilità vengono migliorate durante la fusione. Usa di nuovo: Zhask lascia immediatamente la Progenie Incubo e perde i potenziamenti delle abilità.",
       "cooldown": [
         48
       ],
@@ -4357,7 +4393,7 @@
   "zhuxin": [
     {
       "name": "Crimson Butterflies",
-      "description": "Ogni volta che Zhuxin canalizza Bagliore di Lanterna, converte il Mana speso in un massimo di 15 Farfalle Cremisi per seguire la sua Lanterna Spirituale. Dopo che Zhuxin smette di incanalare il Bagliore della Lanterna, le Farfalle Cremisi scompariranno gradualmente, ripristinando ciascuna il 5% del suo Mana massimo. Zhuxin ha un Mana massimo di base naturalmente alto, ma non si adatta al suo livello."
+      "description": "Ogni volta che Zhuxin colpisce un bersaglio mentre canalizza il Bagliore della Lanterna, il Mana speso viene convertito in Farfalle Cremisi che seguono la sua Lanterna Spirituale (fino a 15). Quando smette di incanalare il Bagliore della Lanterna, le Farfalle Cremisi scompaiono gradualmente, ripristinando ciascuna il 5% del suo Mana massimo. Zhuxin ha un Mana massimo di base elevato, ma non aumenta con il livello."
     },
     {
       "name": "Fluttering Grace",
@@ -4393,11 +4429,11 @@
   "zilong": [
     {
       "name": "Dragon Flurry",
-      "description": "Dopo aver inflitto danni 3 volte con attacchi base o abilità, Zilong attiva Dragon Flurry al successivo attacco base, colpendo il bersaglio 3 volte. Ogni colpo infligge 80 (+0,3 attacco fisico totale) danni da attacco base e si cura per 50 (+0,2 attacco fisico totale) HP. L'attacco base di Zilong infligge 100 (+0,8 attacco fisico totale) danni fisici. Se gli HP del bersaglio sono inferiori al 50%, tutti i danni inflitti dalle abilità e dagli attacchi base di Zilong aumentano di 30."
+      "description": "Dopo aver danneggiato i nemici 3 volte con attacchi base o abilità, Zilong attiva Dragon Flurry con il suo successivo attacco base, colpendo il bersaglio 3 volte. Ogni colpo infligge 70 (+0,2 attacco fisico totale) (+5*livello eroe) danni da attacco base e recupera 50 (+0,15 attacco fisico totale) (+3*livello eroe) HP. Gli attacchi base di Zilong infliggono 100 (+0,6 attacco fisico totale) (+7*livello eroe) danni fisici. Zilong infligge 30 danni in più con abilità e attacchi base ai bersagli con meno del 50% di HP."
     },
     {
       "name": "Spear Flip",
-      "description": "Zilong scaglia il nemico bersaglio sopra la sua testa, infliggendo 250 (+0,8 Total Physical Attack) danni fisici.",
+      "description": "Zilong scaglia il nemico bersaglio sopra la sua testa, infliggendo 250 (+0,6 Total Physical Attack) danni fisici.",
       "cooldown": [
         12
       ],
@@ -4407,7 +4443,7 @@
     },
     {
       "name": "Spear Strike",
-      "description": "Zilong si lancia contro il nemico bersaglio, infliggendo 250 (+0,6 attacco fisico totale) danni fisici e riducendo la sua difesa fisica di 15 per 2 secondi. Il tempo di recupero di Spear Strike viene ripristinato ogni volta che Zilong uccide un nemico.",
+      "description": "Zilong si lancia contro il nemico bersaglio, infliggendo 250 (+0,8 attacco fisico totale) danni fisici e riducendo la sua difesa fisica di 15 per 2 secondi. Il tempo di recupero di Spear Strike viene azzerato ogni volta che Zilong uccide un nemico.",
       "cooldown": [
         12
       ],
@@ -4417,7 +4453,7 @@
     },
     {
       "name": "Supreme Warrior",
-      "description": "Zilong rimuove tutti gli effetti di rallentamento su se stesso e ottiene il 40% di velocità di movimento, il 35% di velocità di attacco e l'immunità al rallentamento per 7,5 secondi. Durante questo periodo, Dragon Flurry si attiva ogni 2 attacchi (invece dei 3 precedenti).",
+      "description": "Zilong rimuove tutti gli effetti di rallentamento e ottiene il 40% di velocità di movimento, il 35% di velocità di attacco e l'immunità al rallentamento per 7,5 secondi. Durante questo periodo, Dragon Flurry si attiva ogni 2 attacchi invece che ogni 3 attacchi.",
       "cooldown": [
         35
       ],

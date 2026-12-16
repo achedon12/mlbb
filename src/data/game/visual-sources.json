@@ -237,6 +237,13 @@
     "width": 100,
     "height": 100
   },
+  "public/visuels/competences/banner-twirl.webp": {
+    "file": "File:Banner Twirl.png",
+    "sha1": "ff81df618a57b64f0b68d28790ef802e58bf47a9",
+    "timestamp": "2026-12-16T16:53:20Z",
+    "width": 100,
+    "height": 100
+  },
   "public/visuels/competences/bastion-of-stone.webp": {
     "file": "File:Bastion of Stone.png",
     "sha1": "a2b714811d32f6ee7b6229ada1f4f3267ba673d2",
@@ -1973,6 +1980,13 @@
     "width": 100,
     "height": 100
   },
+  "public/visuels/competences/merry-mark.webp": {
+    "file": "File:Merry Mark.png",
+    "sha1": "2d0f5e388802b0ccffeb6f61bcba11c7494ced62",
+    "timestamp": "2026-12-16T16:51:30Z",
+    "width": 100,
+    "height": 100
+  },
   "public/visuels/competences/meteor-shower.webp": {
     "file": "File:Meteor Shower.png",
     "sha1": "c0f13359bcd410fca31bc0350b8f3befaf18e2ea",
@@ -3065,6 +3079,13 @@
     "width": 100,
     "height": 100
   },
+  "public/visuels/competences/starlit-parade.webp": {
+    "file": "File:Starlit Parade.png",
+    "sha1": "15eb8a40312aa544d5c69575f59c597647f5cedf",
+    "timestamp": "2026-12-16T16:54:28Z",
+    "width": 100,
+    "height": 100
+  },
   "public/visuels/competences/starlium-beam.webp": {
     "file": "File:Starlium Beam.png",
     "sha1": "aa278abf5b6bb2f308ec4265d0cd41b6be1f32a8",
@@ -3314,6 +3335,13 @@
     "file": "File:Time Journey.png",
     "sha1": "810305d9047110e69ae64b5cb8af31ae7b11fe8f",
     "timestamp": "2021-10-02T14:59:17Z",
+    "width": 100,
+    "height": 100
+  },
+  "public/visuels/competences/timid-courage.webp": {
+    "file": "File:Timid Courage.png",
+    "sha1": "c998b5ced49191194b7500598b54d555b2f9cd5b",
+    "timestamp": "2026-12-16T16:52:29Z",
     "width": 100,
     "height": 100
   },
@@ -7792,6 +7820,27 @@
     "file": "File:Hero486-portrait.png",
     "sha1": "ac01f3aedf03700ea5b9954209acb32dcba932bf",
     "timestamp": "2024-02-28T06:27:39Z",
+    "width": 240,
+    "height": 390
+  },
+  "public/visuels/heros/dori/illustrations/shepherd-of-smiles.webp": {
+    "file": "File:Dori (Shepherd of Smiles).jpg",
+    "sha1": "eba66ae90524ee19edb6c439d6909542fa0ca741",
+    "timestamp": "2026-11-01T13:48:14Z",
+    "width": 1640,
+    "height": 1020
+  },
+  "public/visuels/heros/dori/portrait.webp": {
+    "file": "File:Hero1341-portrait.png",
+    "sha1": "e2efb0f19ca8c684c29cb69405d8ad4b9f7e8f60",
+    "timestamp": "2026-12-16T16:41:24Z",
+    "width": 240,
+    "height": 390
+  },
+  "public/visuels/heros/dori/skins/1341-shepherd-of-smiles.webp": {
+    "file": "File:Hero1341-portrait.png",
+    "sha1": "e2efb0f19ca8c684c29cb69405d8ad4b9f7e8f60",
+    "timestamp": "2026-12-16T16:41:24Z",
     "width": 240,
     "height": 390
   },

@@ -1,6 +1,6 @@
 {
   "aamon": {
-    "tagline": "O distante duque do Castelo de Aberleen.",
+    "tagline": "O herdeiro da Casa Paxley, um assassino sombrio disposto a sujar as mãos com sangue para proteger sua família.",
     "lore": [
       "O distante duque do Castelo de Aberleen.",
       "Duque dos Fragmentos",
@@ -58,7 +58,7 @@
     }
   },
   "akai": {
-    "tagline": "O todo-poderoso herói panda de Stream Valley.",
+    "tagline": "Um Panda que sonhava em ser herói e se tornou o maior campeão de sua terra natal.",
     "lore": [
       "Não havia heróis em Stream Valley, apenas pandas gordinhos.",
       "Entre eles estava Akai, um vendedor de peixes com uma rotina monótona que girava em torno da pesca e da venda do pescado. Com o passar dos dias, uma ideia estimulante gradualmente se formou em sua mente: Tornar-se um Herói!",
@@ -137,7 +137,7 @@
     }
   },
   "aldous": {
-    "tagline": "O guardião do Labirinto Minóico.",
+    "tagline": "Um guardião solitário que dedica sua vida a honrar uma promessa e proteger o labirinto do reino.",
     "lore": [
       "Lendas da Terra do Amanhecer dizem que o Reino Minóico do Deserto Ocidental possui um labirinto misterioso. No labirinto está uma estátua de um minotauro gigante, que as pessoas consideram a meca do Reino Minóico. Alguns dizem que existe um grupo de mercenários que guarda todo o labirinto. O Reino produziu muito jade precioso, que trouxe grande riqueza ao povo minóico. Muito rapidamente, todo o reino se perdeu no fascínio inebriante das pedras preciosas. Até mesmo muitos mercenários encarregados de guardar o labirinto sagrado foram corrompidos, abandonando seu dever. Apenas um ficou - Aldous, que nunca esqueceu seu dever e guarda o Labirinto Minóico.",
       "Até que um dia, um deus veio dos céus para punir estas terras. Os poderes da luz e das trevas dizimaram todo o Reino Minóico, do qual nem mesmo Aldous conseguiu escapar. As duas correntes de energia escura e luminosa surgiram em seu corpo. Aldous pensei que estava prestes a morrer. Porém, as duas correntes de energia colidiram, causando grandes mudanças em seu corpo. Sua pele desenvolveu longas escamas pretas que podiam resistir à maioria dos ataques e braços monstruosamente grandes que poderiam facilmente causar medo nos corações das pessoas.",
@@ -174,7 +174,7 @@
     }
   },
   "alice": {
-    "tagline": "Rainha dos Demônios de Sangue e um dos dois poderes dominantes no Abismo.",
+    "tagline": "Ela reina sobre os Demônios de Sangue do Abismo, seu poder forjado em sangue.",
     "lore": [
       "A Rainha do Abismo que arruinou a vida de outras pessoas.",
       "O amor já foi tudo para Alice - seus sonhos de solteira, a medida de seu valor e a fé que a levou a proteger sua família mesmo enquanto estava presa no Mosteiro da Luz. No final, o amor se tornou as algemas que a ligavam à família. Quando as mentiras foram finalmente expostas, Alice viu com clareza que poder e autoridade eram as únicas verdades neste mundo. Ela abriu um caminho de ossos para se tornar a Rainha do Sangue do Abismo. Alice nunca mais se permitiria ser um peão - de seu novo trono, seria ela quem moveria as peças.",
@@ -250,7 +250,7 @@
     }
   },
   "alpha": {
-    "tagline": "Um ciborgue puro feito pelo Laboratório 1718.",
+    "tagline": "Um Android que se tornou autoconsciente apesar de sua programação fria e agora procura desesperadamente por uma alma.",
     "lore": [
       "O nascimento da vida humana costuma ser uma questão que marca a esperança. No entanto, para a vida artificial criada pelo Laboratório 1718, o que estava por trás de seu início era pouco mais do que conspiração maligna e assassinato, sem bênçãos nem alegria. E o ciborgue puro Alpha é a forma extrema da blasfêmia contra a vida forjada pelo Laboratório 1718.",
       "Há cinquenta anos, como resultado da sua divergência de ideias sobre a experimentação humana, o grande cientista Dr. Baker separou-se da Eruditio. Alimentado por sonhos de aumento humano como meio de avançar a raça humana, ele fundou o Laboratório 1718 em uma ilha.",
@@ -310,7 +310,7 @@
     }
   },
   "alucard": {
-    "tagline": "Caçador de demônios que detesta a escuridão.",
+    "tagline": "Um Caçador de Demônios sobrecarregado pelo legado de um suposto rebelde, lutando nas sombras para proteger os outros.",
     "lore": [
       "A última grande guerra é uma memória gloriosa para os Moniyanos. A poderosa Ordem da Luz, junto com os Guardas Imperiais da Fronteira, destruiu as fortalezas demoníacas em Moniyan e na passagem das Terras Estéreis, expulsando os demônios de volta ao interior de Forsaken Wastes. Mas para os jovens Alucard, a guerra não passava de uma terrível memória de dor e miséria. O segundo regimento de seu pai sofreu pesadas perdas devido a um avanço precipitado e solitário. O pai de Alucard desapareceu na batalha e mais tarde foi declarado morto pela Ordem da Luz.",
       "Por terem desobedecido às ordens, o segundo regimento não foi homenageado e elogiado pelo seu sacrifício, mas rotulado de \"desobediente\" e criticado pela sua falta de disciplina. Este foi um grande golpe para Alucard, que sempre considerou seu pai um herói e um modelo. Enfrentando a vergonha e o ridículo onde quer que fosse, as chamas da vingança queimaram em seu peito, e ele ficou determinado a honrar o nome de seu pai e eliminar todos os demônios da Terra do Amanhecer. E assim, ele deixou sua cidade natal e viajou para o antigo e misterioso Mosteiro da Luz. Como filho órfão de um soldado morto, Alucard logo foi aceito no Mosteiro da Luz.",
@@ -363,7 +363,7 @@
     }
   },
   "angela": {
-    "tagline": "Humano artificial feito no Laboratório 1718.",
+    "tagline": "Uma garota andróide bondosa e autoconsciente determinada a encontrar o criador que ela chama de pai.",
     "lore": [
       "Dr. Baker foi um dos cofundadores do Laboratório 1718, instituição criada com o objetivo de trazer a paz ao mundo. Mas à medida que os seus colegas, isto é, os outros cientistas, mergulhavam cada vez mais fundo nas suas depravadas experiências de armamento humano, o Dr. Baker sentiu que não tinha outra escolha senão deixar tudo isto para trás e prosseguir um novo projecto. Renunciando à ética questionável da experimentação humana, ele se esforçou para criar um novo tipo de forma de vida, exclusivamente a partir de um esqueleto mecânico, cordas de marionetes e pele sintética. Finalmente, nasceu uma nova geração de vida artificial. Dr. Baker acreditava firmemente que o amor e a esperança eram as maiores invenções da humanidade. Então, ele programou as histórias mais comoventes do mundo no coração de sua nova criação, transformando-a em um robô baseado em andróide, destinado a ajudar os outros.",
       "Em uma manhã ensolarada, Peace Android Prototype 1 acordou de sua cama e o Dr. Baker concedeu a este adorável anjo mecânico o nome Angela. Angela seguiu a tutela do Dr. Baker, estudando muito para entender o mundo e esperando atender às altas expectativas do inventor. No entanto, sua vida pacífica juntos logo foi interrompida. Quando o cientista louco do Laboratório 1718 ouviu rumores de que o Dr. Baker havia criado uma alma viva fora do corpo humano, o que não correspondia às suas idéias de criar armas de carne, eles não suportaram acreditar. Eles estavam convencidos entre si de que Baker os havia traído, mantendo esse conhecimento para si antes de fugir, e então ordenaram que as criações anteriores do Dr. Baker, Alpha e Beta, caçassem o Dr. Baker e sua criação. Quando seus perseguidores estavam prestes a se aproximar deles, o Dr. Baker colocou Angela em uma cápsula de vôo, instruindo-a a procurar seu bom amigo Rooney."
@@ -401,7 +401,7 @@
     }
   },
   "argus": {
-    "tagline": "O anjo que caiu da luz para as trevas.",
+    "tagline": "Um Dark Angel caído consumido pela maldição de uma espada demoníaca.",
     "lore": [
       "Argus e sua irmã, Rafaela, foram criados pela mãe. Ambas as crianças foram abençoadas com uma aparência impecável e uma linhagem promissora; ainda assim, nessas terras, ele foi tratado de maneira muito diferente de sua irmã.",
       "Exaltação, flores, glória e respeito...",
@@ -466,7 +466,7 @@
     }
   },
   "arlott": {
-    "tagline": "Um demônio híbrido humano empunhando duas lanças com sede de vingança contra a Igreja e os demônios.",
+    "tagline": "Um ranger meio humano e meio demônio empunhando armas gêmeas de luz e escuridão.",
     "lore": [
       "Um demônio híbrido humano empunhando duas lanças com sede de vingança contra a Igreja e os demônios. Ostracizado por esta linhagem meio-demônio e meio-humana, o jovem Arlott juntou-se aos Demônios nas Terras Estéreis, mas foi traído por seus irmãos demoníacos durante a batalha. No entanto, depois de ser gravemente ferido, ele foi salvo por uma garota humana chamada Mila. Durante o tempo que passaram juntos, a inocência e a sinceridade de Mila mudaram gradualmente sua visão sobre os humanos. Isso não duraria, entretanto, já que a Igreja da Luz executou Mila por heresia. Arlott massacrou todas as almas vivas da Igreja antes de colocar o corpo de Mila para descansar na floresta à beira do lago.",
       "Quo Vadis?",
@@ -583,7 +583,7 @@
     }
   },
   "aulus": {
-    "tagline": "Um guerreiro leonino que herdou a determinação de seu antecessor, abrindo seu próprio caminho com ferocidade ardente.",
+    "tagline": "Um jovem leonino que pega o machado de batalha de um herói e constrói sua própria lenda através da ferocidade e da fúria.",
     "lore": [
       "Um guerreiro leonino que herdou a determinação de seu antecessor, abrindo seu próprio caminho com ferocidade ardente. De um filhote determinado a um guerreiro temperado pela batalha, o coração deste jovem Leonin sempre ardeu com uma chama feroz. Quando ele finalmente pegou o Machado de Guerra de Aulus, não foi para viver como sua sombra, mas para abrir seu próprio caminho.",
       "Tendo trilhado o caminho do herói e herdado a determinação de um herói, a glória de “Aulus” brilhará intensamente dentro de ambos.",
@@ -773,7 +773,7 @@
     }
   },
   "balmond": {
-    "tagline": "Um dia, os Orcs se libertarão de suas algemas.",
+    "tagline": "Um guerreiro Orc que despertou seu poder primordial, determinado a levar seu povo de volta à glória.",
     "lore": [
       "Líder da Legião Orc Um dia, os Orcs se libertarão de suas algemas.",
       "Através da planície sem limites, os Orcs lutaram com unhas e dentes em nome da “esperança”, uma ideia que se espalhou como fogo pela terra ensanguentada. Essa esperança contaminada era o seu veneno – uma doce toxina que os embalava em direção à morte, mas os Orcs a abraçaram, convencidos de que esse era o seu destino. Balmond não havia esquecido a verdade. Mesmo enquanto servia sob o comando do Abismo, uma ferocidade indomada corria em suas veias. Sob a máscara, a ambição agitava-se por dentro. Para Balmond, apenas duas coisas importavam: liberdade e vingança. E ninguém poderia ficar em seu caminho. Então, ele espera, antecipando pacientemente o momento de atacar – de eliminar seus inimigos de uma só vez e depois beber seu sangue.",
@@ -820,7 +820,7 @@
     }
   },
   "bane": {
-    "tagline": "Líder pirata cruel, inimigo jurado de Franco.",
+    "tagline": "Um capitão pirata ambicioso e implacável que se fundiu com um monstro do fundo do mar durante uma batalha de vida ou morte e renasceu como o Rei Congelado.",
     "lore": [
       "As excelentes jóias e produtos de couro do povo do Norte Vale não só deram origem à sua economia comercial marítima em expansão, mas também provocaram muitos negócios ilegais, como com os notórios piratas do Norte Vale. Por muito tempo, os piratas dos Mares Congelados e de outras regiões marítimas existiram como bandos. Dividiram territórios entre si e seguiram o princípio da não interferência, saqueando apenas os navios mercantes que passavam pelos seus próprios territórios, para enriquecerem. Esta se tornou a regra de facto da comunidade pirata.",
       "Esta ordem amplamente respeitada durou até a chegada de Bane e seus homens. Cruel, astuto, violento e tirânico… Nenhuma lista de adjetivos comumente dados aos piratas seria suficiente para descrever a terrível reputação de Bane. Nascido em uma família de piratas, Bane foi criado e treinado da maneira mais rigorosa desde a infância. Quando se tornou adulto, Bane já era o pirata mais temido de seu tempo.",
@@ -868,7 +868,7 @@
     }
   },
   "barats": {
-    "tagline": "Aventureiro montando um lagarto dragão.",
+    "tagline": "Um malandro de Polita que vaga pelo deserto montado no dragão lagarto Detona. Astuto e ganancioso como é, ele ainda valoriza a amizade e a lealdade.",
     "lore": [
       "Os Politanos que vivem entre Albata e o Império Moniyan são muito semelhantes à humanidade. Eles são criaturas pequenas, mas extraordinariamente inteligentes. Esses anões construíram sua terra natal em uma bacia montanhosa baixa e estão constantemente obcecados por dinheiro e riquezas.",
       "Barats nasceu em uma vila politana e nasceu um menino travesso. Todos na aldeia ficaram irritados com sua dificuldade em criar a natureza. E uma personalidade tão infantil não mudou mesmo depois que Barats cresceu. Ele tinha o mesmo desejo por dinheiro que sua espécie, mas Barats odiava aprender e trabalhar. Ele passava o dia inteiro e o tempo livre sonhando que poderia milagrosamente ficar rico da noite para o dia.",
@@ -987,7 +987,7 @@
     }
   },
   "beatrix": {
-    "tagline": "Uma garota inventora confiante.",
+    "tagline": "Uma jovem brilhante de uma rica família de comerciantes de Castle Gorge, obcecada por tecnologia.",
     "lore": [
       "Há um ano e meio, o Sindicato dos Acadêmicos da Eruditio deu as boas-vindas a um novo aluno em suas fileiras. Ao contrário dos outros recém-chegados, esta jovem chamada Beatrix parecia possuir um profundo conhecimento e um talento surpreendente para a ciência. Em pouco tempo ela ficou muito acima de seus colegas, tornando-se uma das acadêmicas mais promissoras de todo o Sindicato dos Acadêmicos. Até o Dr. Rooney, que a observava silenciosamente de longe, ficou impressionado com seu progresso. Ele acreditava que, se ela se dedicasse aos estudos, Beatrix poderia um dia se tornar o maior cientista que Eruditio já havia visto.",
       "No entanto, tornar-se a melhor cientista não era algo em que Beatrix atribuísse grande importância. Ela nasceu em Castle Gorge, no Império Moniyan, em uma família de comerciantes. Por gerações, sua família já estava bem estabelecida como uma rica empresa familiar de comerciantes no império. Para manter sua enorme rede comercial, os pais de Beatrix muitas vezes não tinham escolha a não ser viajar por toda a Terra do Amanhecer a negócios, deixando o jovem Beatrix aos cuidados de seu leal mordomo, Morgan.",
@@ -1071,7 +1071,7 @@
     }
   },
   "belerick": {
-    "tagline": "Uma criatura elemental gentil e fraterna.",
+    "tagline": "Um Espírito da Natureza criado pelos Antigos, protegendo todas as vidas vulneráveis ​​através de repetidos sacrifícios e renascimentos.",
     "lore": [
       "Criaturas elementais gentis e fraternas Muitas raças ascenderam e caíram ao longo da extensa história da Terra do Amanhecer. Belerick é um dos poucos que testemunhou tudo isso através das brumas do tempo. Quando o mundo foi formado, os misteriosos Antigos ajudaram os Antepassados ​​enquanto eles criavam todas as coisas neste universo. Juntos, eles construíram o grande e maciço Palácio Celestial e as inúmeras criaturas elementais, que viveriam como sucessores de suas linhagens.",
       "Quando Belerick era apenas um jovem rebento, foi escolhido pelos Antigos e recebeu a essência da vida e da Mãe Natureza; isso concedeu-lhe os poderes do pensamento inteligente, da sabedoria profunda e da maravilhosa capacidade de reencarnação. Sob a proteção dos Antigos, ele viveu junto com as criaturas elementais nas cordilheiras das Montanhas Lantis, um lugar repleto de vida e vitalidade.",
@@ -1123,7 +1123,7 @@
     }
   },
   "benedetta": {
-    "tagline": "Guerreira defendendo as Terras Estéreis contra a invasão demoníaca.",
+    "tagline": "Um ranger que abre um caminho para a esperança e a dignidade com uma lâmina.",
     "lore": [
       "Vingança contra os monstros",
       "A biografia de Benedetta, o 100º herói conhecido como “Shadow Ranger”, é revelada pela primeira vez. Sob as montanhas Rantha, seu \"\" Alecto \"\" simboliza honra e vingança. Após o retorno do Abismo, nossa terra fica infestada e toda a parte sul da Terra do Amanhecer se transforma em um lugar árido. Embora as altas Montanhas Rantha bloqueiem a corrupção do Abismo, a Mãe Natureza no reino do sul continua a definhar. Esta terra outrora próspera agora nada mais é do que um lugar silencioso cheio de morte, e as pessoas o chamam de “Lugar do Desespero”. A única passagem que liga o Império Moniyan está quebrada, separando os refugiados presos e os andarilhos exilados do resto do mundo. Eles agora vivem com medo e desespero, assombrados por monstros, mas ainda lutando para sobreviver.",
@@ -1246,7 +1246,7 @@
     }
   },
   "bruno": {
-    "tagline": "O capitão dos Eruditio Rangers que regressou ao “campo” graças a próteses avançadas.",
+    "tagline": "O capitão do Eruditio Rangers perdeu as pernas, mas nunca o amor pelo jogo. Agora ele defende a cidade com próteses de alta tecnologia e táticas extraídas do campo de futebol.",
     "lore": [
       "O capitão dos Eruditio Rangers que regressou ao “campo” graças a próteses avançadas. Numa cidade deserta nos limites de Eruditio, as crianças crescem perseguindo bolas de futebol pelas dunas. Para eles, é mais do que um jogo – é um sonho que nunca para de avançar.",
       "Bruno veio desse ambiente - ele não tinha treinamento formal, mas conseguia executar chutes de canto de longo alcance, dribles ágeis e desarmes ousados. Quando as pessoas elogiavam seu talento, ele sorria com a bola de futebol nas mãos. Só a bola sabia: a cada amanhecer e a cada anoitecer, a areia ficava encharcada com seu suor.",
@@ -1305,7 +1305,7 @@
     }
   },
   "carmilla": {
-    "tagline": "A garota que se tornou um Demônio de Sangue por amor.",
+    "tagline": "Uma noiva que morreu por amor e renasceu como um Demônio de Sangue. Agora ela abraça a noite eterna com seu amado.",
     "lore": [
       "Há muitos anos, Carmilla nasceu na Casa Ansaac no Castelo de Aberleen. Como filha única do conde, ela foi amada por toda a família desde o nascimento. Quando ela cresceu, sua origem familiar eminente, juntamente com sua beleza cativante, fizeram dela uma das damas nobres mais populares de todo o Castelo de Aberleen, e talvez até de todo o Império. No entanto, sua origem real estava inevitavelmente ligada à tragédia, pois se tornaria uma ferramenta política de seu pai, o conde Ansaac, consolidando o poder ao desposá-la com outra família de poder.",
       "Embora inúmeros aristocratas tentassem cortejar Carmilla, nenhum deles a agradou. Seu orgulho inato a fez recusar-se a se curvar à mediocridade. O que ela queria era alguém que pudesse se conectar com sua alma. Mas seu pai, Earl Ansaac, já havia tomado sua decisão. À medida que a ameaça do Abismo se aproximava, ele sabia que a nova classe de nobres militares dominaria a política do país. Assim, ele teve que estabelecer boas relações com eles para sustentar o status social de sua família.",
@@ -1356,7 +1356,7 @@
     }
   },
   "cecilion": {
-    "tagline": "Amante do Demônio de Sangue de Carmilla.",
+    "tagline": "Um Demônio de Sangue escondido entre os humanos como uma estrela de ópera, abraçando a noite eterna com sua amada.",
     "lore": [
       "Há muitos anos, desfrutar da ópera noturna apresentada por Cecilion era a forma de entretenimento mais popular para o povo de Avalor. O teatro estava sempre lotado, cada vez que esse famoso ator de ópera se apresentava. Todos foram atraídos por sua beleza e talento indescritíveis. Porém, os aplausos, o amor e os aplausos dos seres humanos não deixaram Cecilion feliz. Ele era um Demônio de Sangue e era difícil para ele abrir sua mente para os humanos. Ele sempre se esforçou para esconder sua verdadeira identidade e se misturar com a sociedade humana.",
       "Desde que Cecilion se lembrava, sua espécie vivia longe dos seres humanos. A opressão de Lord Lava contra os Demônios de Sangue significou um futuro sombrio para eles. Como tal, alguns demônios decidiram deixar o Lugar do Desespero e passaram a viver entre os humanos. Eles estavam ansiosos para buscar o perdão do Deus da Luz, viver normalmente e integrar-se à sociedade humana. Mas o fato é que eles não apenas sofreram hostilidade por parte da sociedade humana, mas também foram caçados pelo Abismo. Quando Cecilion se tornou adulto, ele foi o único que sobrou entre sua espécie.",
@@ -1499,7 +1499,7 @@
     }
   },
   "chou": {
-    "tagline": "Um lutador talentoso com um coração cavalheiresco.",
+    "tagline": "Um jovem artista marcial que luta contra o mal, defende o que é certo e vive de acordo com os princípios do kung fu.",
     "lore": [
       "Chou nasceu em uma favela isolada, no meio da pobreza, vivendo a mais baixa qualidade de vida. Apesar das condições terríveis, Chou manteve o seu coração bondoso, pois dia após dia ele continuava a cuidar dos velhos e dos jovens com paixão. Durante este tempo, houve grande turbulência e agitação na Terra do Amanhecer; o caos se espalhou por toda a terra e eventualmente começou a afetar esta pequena área remota.",
       "Um dia, Chou resgatou um monge místico que estava sendo perseguido por seus captores e o levou de volta à sua favela para cuidar dele. Em troca, o monge transmitiu a antiga habilidade asiática de Kung-Fu a Chou e disse-lhe que o mundo precisava de um verdadeiro herói para se levantar e acabar com o caos. Chou fez uma promessa naquele momento de que começaria sua jornada na Terra do Amanhecer para se tornar um verdadeiro herói sem olhar para trás. Quando Chou estava saindo, o monge assentiu e desapareceu nas sombras."
@@ -1622,7 +1622,7 @@
     }
   },
   "claude": {
-    "tagline": "Um excelente ladrão que vai e vem sem deixar rastros.",
+    "tagline": "Um ladrão esquivo de Los Pecados que treinou com um ladrão lendário e agora viaja com o macaco Dexter, determinado a se vingar.",
     "lore": [
       "Claude nasceu em Los Pecados, uma cidade ocidental da Terra do Amanhecer. Uma cidade infame de pecados, sem governante ou ordem, sem lei e devastada pelo crime.",
       "Crescendo em um lugar como órfão, Claude logo aprendeu a lutar, mentir, jogar e roubar: truques do comércio nos quais ele teve que confiar para sobreviver. Ele era especialmente talentoso neste último caso, e nenhum ladrão que ele conheceu se comparava a ele quando se tratava de seu olhar aguçado e dedos ágeis.",
@@ -1747,7 +1747,7 @@
     }
   },
   "cyclops": {
-    "tagline": "Um viajante celestial no universo.",
+    "tagline": "Um mago alienígena caolho que persegue incansavelmente inimigos poderosos com a luz das estrelas, determinado a derrotar todos eles.",
     "lore": [
       "No extremo leste da Terra do Amanhecer, fica a inexplorada Terra dos Gigantes, lar de Cyclops, um gigante anão caolho e com uma estrutura surpreendentemente pequena. À medida que Cyclops crescia, ele se tornou muito diferente dos outros gigantes, não apenas era pequeno em proporções, mas também único. Como tal, ao contrário dos outros Gigantes, ele não podia confiar na força bruta.",
       "No entanto, Cyclops era obcecado por estrelas e céus desde pequeno. Ele olhava para o céu dia e noite e, conseqüentemente, descobriu a verdade, que os planetas estavam sempre em movimento orbital. E ele também percebeu que esse tipo de movimento continha um poder mágico inacreditável. Com uma ampulheta para carregar e controlar esse tipo de poder, ele se tornou o famoso “Mágico da Alma Estelar” de sua terra natal, concedendo-lhe a capacidade de viajar entre o espaço. O movimento planetário nunca pararia, tornando Cyclops extremamente poderoso e invencível. Infelizmente, essa constatação o fez sentir-se bastante solitário.",
@@ -1776,7 +1776,7 @@
     }
   },
   "diggie": {
-    "tagline": "O estudioso coruja que pode controlar o tempo.",
+    "tagline": "Uma coruja estudiosa da Eruditio que pode controlar o tempo.",
     "lore": [
       "Sabe-se que estudiosos e pensadores de todo o mundo finalmente se reuniram na cidade de Antoinerei. É aqui que vive o comumente esquecido Diggie. Muitos não demoram cinco segundos para olhar para Diggie devido ao seu pequeno corpo, até que se deparam com sua pesquisa em cronociência. Diggie adora relógios, acredita que dentro destes pequenos brinquedos mecânicos há muitos mais segredos ainda por descobrir.",
       "Através do uso de seu “Ninho do Tempo”, Diggie pode controlar o fluxo do tempo. Ele também é capaz de libertar seus amigos das algemas físicas do tempo, levando-os junto com ele. Porém, tenha cuidado, pois se você o irritar, esteja preparado para o sabor de uma \"bomba-relógio\" Hoot Hoot!"
@@ -1815,6 +1815,32 @@
         "Manipulação do tempo",
         "Controlar a imunidade e remover a negatividade"
       ]
+    }
+  },
+  "dori": {
+    "tagline": "A encenadora que agita sua bandeira para proteger sua trupe e os sorrisos em todos os rostos.",
+    "lore": [
+      "Dori foi um Espírito da Natureza que nasceu com o dom de acalmar o coração dos outros. Certa vez, ela acreditou que as orações do Monastério da Luz poderiam aliviar o sofrimento das pessoas, mas depois de se juntar inesperadamente à trupe das Maravilhas Excêntricas, ela descobriu que a alegria poderia fazer as pessoas sorrirem novamente de uma forma que palavras elevadas nunca poderiam. Agora, com seu estandarte mágico, “Waggy”, em mãos, ela atua como a feliz gerente de palco e protetora da trupe. Tímida por natureza, suas orelhas sempre tremiam quando ela estava nervosa. Mas sempre que alguém tentava atrapalhar a apresentação, Dori era sempre a primeira a levantar sua bandeira e ficar na frente e no centro. Com o incentivo caloroso de Cici e do resto de sua nova família, Dori finalmente encontrou o que queria proteger: os sorrisos brilhantes no rosto de todos."
+    ],
+    "headings": [],
+    "trivia": [
+      "Ela originalmente se chamaria Collie."
+    ],
+    "profile": {
+      "fullName": null,
+      "title": "Pastor dos Sorrisos",
+      "species": "Meio cachorro, meio humano",
+      "gender": null,
+      "age": null,
+      "origin": null,
+      "birthday": null,
+      "affiliations": [],
+      "relations": [
+        "Cici (confidentes)",
+        "Gloo, Cyclops (colegas intérpretes)",
+        "Lukas (modelo)"
+      ],
+      "powers": []
     }
   },
   "dyrroth": {
@@ -1889,7 +1915,7 @@
     }
   },
   "edith": {
-    "tagline": "Diretor Abandonado com memórias seladas.",
+    "tagline": "Uma pobre garota de uma pequena vila de pescadores, mas na verdade uma antiga sacerdotisa de Primal Lightning com suas memórias seladas.",
     "lore": [
       "Num passado muito distante, quando o mundo acabou de ser criado, os Anciões construíram o Palácio Celestial acima da Ilha Sanctum, no Mar da Esperança.",
       "A ilha fazia parte de um vulcão submarino. Rochas e atóis submersos estavam espalhados por toda a vizinhança da ilha, e as águas próximas eram muitas vezes envoltas em densa neblina marítima, o que causou os destroços de muitos navios que se aventuraram a passar.",
@@ -1965,7 +1991,7 @@
     }
   },
   "esmeralda": {
-    "tagline": "Um astrólogo misterioso.",
+    "tagline": "Um Astrólogo que guarda o Caixão de Starmoon e segue sua orientação de volta à cidade antiga, determinado a selar pessoalmente o tirano Khufra mais uma vez.",
     "lore": [
       "Os astrólogos, que observam constantemente o astroespaço, possuem habilidades ocultas para explicar e prever tudo no mundo, inclusive sobre seus processos e resultados. Para se tornar um astrólogo, os candidatos devem passar por avaliações rigorosas, que testarão tanto sua força de vontade quanto suas habilidades astrológicas. Passando de geração em geração, os mais velhos finalmente selecionam Esmeralda, uma jovem que vive no Deserto Ocidental, para ser a nova sucessora na Terra do Amanhecer.",
       "Depois de se tornar o sucessor dos astrólogos, Esmeralda guarda o caixão Starmoon que foi transmitido por gerações. Com a esperança de abri-lo e obter o poder misterioso dos tempos antigos, Esmeralda parte para o Labirinto de Minos para descobrir os segredos do Caixão Starmoon. Mas infelizmente, a caminho do Labirinto de Minos, o chão treme de repente e o deserto cai em pedaços, seguido por uma tempestade de areia negra. De repente, o Starmoon Casket se abre e um fluxo de poder misterioso preenche Esmeralda. Sob a proteção do poder misterioso, Esmeralda não sofre nenhum dano e sente velhas memórias passando por sua mente. Ela sente que o Starmoon Casket está chamando por ela, lembrando-a de que Khufra, o implacável tirano do Deserto Ocidental há muito tempo, se recuperou. Seguindo o exemplo do Starmoon Casket, Esmeralda muda de direção para o deserto profundo, onde fica uma cidade antiga. Depois que o Starmoon Casket se abre, dois fluxos de poder vindos dele começam a se concentrar em Esmeralda - Frostmoon, enriquecido com magia, e Stardust, cheio de grande poder. Impressionado com o poder do caixão Starmoon, do qual só se falava em contos antes, Esmeralda relembra as memórias da primeira geração de astrólogos. Quando Esmeralda se aproxima da cidade antiga, ela sente vagamente uma história de amor desconhecida entre Khufra e alguns astrólogos. Vendo o fim de seu amor, Esmeralda de alguma forma se sente triste e arrependido. Mas a missão dela é selar Khufra e devolver a paz ao Deserto Ocidental."
@@ -2005,7 +2031,7 @@
     }
   },
   "estes": {
-    "tagline": "Rei Elfo que governa os Elfos da Lua.",
+    "tagline": "O rei dos Elfos da Lua, despertou em sua hora mais sombria.",
     "lore": [
       "No habitat dos elfos da lua, em algum lugar a oeste do Lago da Lua, fica a lendária Floresta Esmeralda, que foi o local de nascimento da primeira geração de elfos. Cada rei élfico nasceu na Árvore da Vida, no centro da Floresta Esmeralda.",
       "O rei élfico da geração atual é o único Estes, que foi gravemente ferido durante a segunda guerra plana e teve que dormir profundamente na Floresta Esmeralda. Os elfos da lua perderam a orientação de seu rei desde aquele dia. Quando as chamas das guerras entre humanos e orcs queimaram nesta floresta pacífica, o jovem Arqueiro do Luar, Miya, levantou-se e reuniu o resto dos elfos para proteger sua terra natal.",
@@ -2112,7 +2138,7 @@
     }
   },
   "fanny": {
-    "tagline": "Uma dançarina de lâminas no campo de batalha.",
+    "tagline": "Um guardião voando sobre o campo de batalha com asas de lâminas.",
     "lore": [
       "Uma dançarina de lâminas no campo de batalha. Fanny é a irmã mais nova de Tigreal, que cresceu sob a proteção de sua família e de seu irmão mais velho desde criança. Mas Tigreal assumiu a culpa por um erro na batalha e saiu de casa. Desconsiderando as obstruções de sua família, Fanny juntou-se ao exército e, através de suas próprias armas projetadas, completou com sucesso uma tarefa após a outra, tornando-se uma excelente lutadora que sabe cuidar de si mesma.",
       "História",
@@ -2164,7 +2190,7 @@
     }
   },
   "faramis": {
-    "tagline": "Um necromante em Necrokeep que está determinado a encontrar uma cura para a Névoa.",
+    "tagline": "Um necromante que voluntariamente deixou a Névoa corrompê-lo para desvendar os mistérios da vida e da morte e retribuir uma gentileza.",
     "lore": [
       "Um necromante em Necrokeep que está determinado a encontrar uma cura para a Névoa. Um médico talentoso que veio para Necrokeep para estudar a misteriosa praga. Em vez de encontrar a chave para controlar a vida e a morte, ele conheceu Vexana, a duquesa da terra amaldiçoada e a garota que trouxe a luz do sol para sua vida sombria duas vezes. Prometendo encontrar uma maneira de reverter a maldição e retribuir a gentileza de Vexana, Faramis foi voluntariamente corroído pela Névoa e se usou como espécime para sua pesquisa.",
       "A alma destemida",
@@ -2226,7 +2252,7 @@
     }
   },
   "floryn": {
-    "tagline": "Uma garota de bom coração que está determinada a espalhar a vegetação pelo mundo.",
+    "tagline": "Um emissário do Oasis, determinado a espalhar vegetação pelo deserto e trazer esperança ao mundo.",
     "lore": [
       "Belerick tropeçou no declínio das Terras Secas de Agelta durante um meandro de suas muitas luas atrás.",
       "O desespero e a tristeza quase o consumiram, quando uma pequena flor desabrochando de repente apareceu em sua vista. \"Ainda há vida!\" Movido por essa vitalidade tenaz, o ente decidiu criar no local o que mais tarde ficou conhecido como O Oásis.",
@@ -2288,7 +2314,7 @@
     }
   },
   "franco": {
-    "tagline": "Bravo guerreiro do permafrost, inimigo jurado de Bane.",
+    "tagline": "Ele pode ter a menor estatura do Norte Vale, mas pode derrotar até os piratas mais poderosos.",
     "lore": [
       "O ambiente natural hostil do distante e invernal Norte Vale transformou aqueles que lá vivem em um povo corajoso e marcial. Eles reverenciavam os fortes e se orgulhavam de sua aparência alta e robusta. Eles acreditavam que seus físicos robustos foram herdados de seu ancestral comum – o Golem da Islândia, que já governou essas terras.",
       "Para os jovens Franco, porém, esta forma tradicional de pensar não passava de opressiva. Sua tribo viveu na costa do Mar Congelado por gerações e dependia de sua grande frota de navios para o comércio e a pesca para sustentar sua subsistência. Mas o passar dos anos não fez com que o jovem Franco quisesse se tornar um homem adulto. Eles apenas o fizeram notar a maneira estranha como os outros olhavam para ele. Embora seu pai fosse um arpoador famoso em toda a costa e seus irmãos fossem todos altos e fortes, Franco era pequeno e inexpressivo para um nórdico. Alguns até disseram brincando que, dada a estatura de Franco, seu ancestral não era o Golem da Islândia, mas os anões da lenda.",
@@ -2413,7 +2439,7 @@
     }
   },
   "freya": {
-    "tagline": "A Valquíria que guarda o Norte Vale.",
+    "tagline": "A espada que atravessa a geada eterna, o escudo que persegue o amanhecer: uma verdadeira Valquíria.",
     "lore": [
       "O que é a Valquíria?",
       "\"O que é a Valquíria?\" À medida que a fumaça começou a subir dos salões sagrados de Sessrumnir, esta questão – que havia assombrado os pensamentos de Freya por tanto tempo – emergiu mais uma vez em seu coração perturbado.",
@@ -2575,7 +2601,7 @@
     }
   },
   "gord": {
-    "tagline": "Reitor da Escola Ícaro da Academia de Magia.",
+    "tagline": "Um professor dos místicos que busca a síntese perfeita da energia mística e da própria vida.",
     "lore": [
       "Reitor da Escola Ícaro da Academia de Magia Gord sempre foi a prova viva de excelência na academia de magia. Ele nasceu com o dom de manipular os poderes místicos, o que lhe permitiu dominar vários feitiços sofisticados desde cedo. Mas esta é claramente uma faca de dois gumes, pois Gord tornou-se cada vez mais arrogante com o tempo. Uma vez ele se deparou com um livro proibido na academia que registrava o método para forjar a pura existência mística do corpo humano usando poderes místicos.",
       "O jovem bruxo mergulhou no livro e iniciou seu estudo sem respeitar as opiniões externas. Funcionou com sucesso no começo, a pura energia mística começou a fluir nas veias de Gord, assim ele foi capaz de lançar feitiços ainda mais poderosos. Infelizmente, Gord não foi capaz de controlar esse poder e ficou dominado pela energia mística. Gord então tentou buscar uma solução em fontes mágicas antigas. Com a combinação das duas energias diferentes, o corpo de Gord ficou quase devastado. Graças à ajuda de Elward, o mago-chefe, a turbulência em seu corpo finalmente pôde ser controlada. O incidente teve um grande impacto em Gord, deixando seu corpo meio vermelho e meio azul. Enquanto estiver salvo, Gord nunca mais poderá controlar a magia contida na pura energia mística.",
@@ -2613,7 +2639,7 @@
     }
   },
   "granger": {
-    "tagline": "Um misterioso caçador de demônios que opera fora das convenções da Igreja da Luz. Sempre visto com um estojo de violino na mão, ele caça demônios com suas duas armas devoradoras de almas.",
+    "tagline": "Um caçador de demônios que transforma os gritos dos monstros em um réquiem.",
     "lore": [
       "Um bardo, um famoso Caçador de Demônios Granger, um caçador de demônios que caminha na linha entre o humano e o demônio, sempre preferiu ficar sozinho. Mas se alguém pudesse entrar em seu mundo, perceberia o quão aterrorizante ele é – os uivos incessantes e os gritos estridentes ensurdecendo constantemente seus ouvidos e coração. Quando ele saca suas armas devoradoras de demônios e dispara uma saraivada de balas, os uivos agonizantes dos demônios se tornam um réquiem tocando nas profundezas de sua alma. Somente o entrelaçamento de seus gritos de morte e o som dos tiros podem abafar o barulho que o atormenta diariamente. Cada tiro disparado por Granger não é apenas sua atuação contra o Abismo, mas também uma expressão de seu lamento.",
       "Sonata de Balas",
@@ -2730,7 +2756,7 @@
     }
   },
   "guinevere": {
-    "tagline": "Garota aristocrática de temperamento estranho, amada pelo irmão mais velho Lancelot.",
+    "tagline": "Nascida em uma família conhecida pela esgrima, esta talentosa jovem nobre é obcecada por magia. Ela fugiu de casa para escapar de um casamento arranjado e buscar a liberdade.",
     "lore": [
       "A família Barroca é uma dos poucos nobres da Terra do Amanhecer. A habilidade de maior prestígio deles, a esgrima, o forte da família, desencoraja inúmeros oponentes de sequer pensarem em atacar. Além disso, a beleza e a sabedoria são também os sinais genéticos mais perfeitos da família Barroca, assim como a eterna beleza e o amor da Violeta.",
       "Por mais famosa que seja a esgrima da família barroca, o jovem Guinevere não gosta nada disso. Assim como as outras garotas, ela gosta naturalmente de coisas lindas. Desde a juventude ela foi enviada para a Academia de Magia. Confiando em sua própria percepção espiritual sensível e magia antigravidade, quando Guinevere tinha 10 anos, ela combinou com sucesso a percepção mental com superenergia e inventou vários efeitos mágicos – superpoder mágico. Tal avanço tornou Guinevere mais apaixonada por magia, e ela frequentemente experimentava sua nova magia em seu irmão, Lancelot. Não importa o quanto Lancelot se esconda, ele será encontrado por sua irmã. Portanto, Lancelot é frequentemente pego por uma emoção desconhecida. Em sua infância, sua irmã sempre lhe causava dor de cabeça. Mas de qualquer forma, Lancelot ainda ama Guinevere. Ele sempre mostra um sorriso para sua amada irmã. Mas toda vez que Lancelot pensava no experimento mágico de sua irmã mais nova, ele exibia um sorriso amargo.",
@@ -2776,7 +2802,7 @@
     }
   },
   "gusion": {
-    "tagline": "Filho rebelde da Casa Paxley.",
+    "tagline": "Nascido em uma família de magos, este jovem talentoso escolheu o aço em vez dos feitiços e partiu em uma jornada com uma espada curta.",
     "lore": [
       "Filho rebelde da Casa Paxley Embora tenha nascido na família mágica mais poderosa do continente, Gusion não está interessado em magia. Ele deseja se inspirar na luz sagrada para desenvolver novas habilidades de luta. No final, Gusion deixou a família.",
       "Patriarcas e irmão mais velho... Vocês... realmente me conhecem?",
@@ -2847,7 +2873,7 @@
     }
   },
   "hanabi": {
-    "tagline": "Líder da Seita Escarlate, na Sombra Escarlate das Terras Fluviais de Cadia.",
+    "tagline": "A líder da Seita Escarlate que uma vez sonhou em se tornar a ninja mais forte, mas aprendeu que vencer não era tudo e abraçou seu verdadeiro eu.",
     "lore": [
       "Líder da Seita Escarlate, na Sombra Escarlate nas Terras Fluviais de Cadia. Como dono do Higanbana, um dos sete grandes armamentos do clã Scarlet Shadow, Hanabi é o orgulho da Seita Escarlate. Para cumprir a vontade do pai, ela busca o poder desde a infância. Como resultado de seu objetivo obstinado, ela se fechou a todos os sentimentos e emoções. Mesmo assim, ela nunca foi verdadeiramente aceita por Higanbana. Certa vez, quando ela estava perseguindo um espião inimigo e perdendo terreno, ela acidentalmente entrou no mundo dentro de Higanbana e permaneceu entre a ilusão e a realidade. Eventualmente, ela compreendeu que o poder sem emoção era volátil e passageiro. Ela chegou a um acordo consigo mesma e abraçou seus sentimentos e desejos ao se tornar uma com Higanbana.",
       "A costa",
@@ -2911,7 +2937,7 @@
     }
   },
   "hanzo": {
-    "tagline": "Ninja genial da Seita das Sombras que está em uma encruzilhada.",
+    "tagline": "Hanzo já foi o ninja mais mortal da Seita das Sombras. Quando ele descobriu que a seita estava sacrificando seus próprios discípulos para fortalecer uma lâmina demoníaca, ele agarrou Ame no Habakiri em fúria. Agora um ninja formidável, ele está determinado a derrubar o corrupto Scarlet Shadow.",
     "lore": [
       "Ninja genial da Seita das Sombras que está na encruzilhada Um ninja genial da Seita das Sombras na Sombra Escarlate. A fim de buscar grande poder, ele absorveu o “Hanekage” em seu corpo e usou a carne e o sangue do inimigo para fornecer alimento para o “Hanekage”. Depois de ganhar o poder, ele tirou o ninjutsu supremo mais poderoso e Ame no Habakiri na Sombra Escarlate, e foi cada vez mais longe no caminho da morte.",
       "O Fim do Nindo",
@@ -2973,7 +2999,7 @@
     }
   },
   "harith": {
-    "tagline": "Menino leonino que veio de Azrya para o Império Moniyan.",
+    "tagline": "Não querendo se contentar com uma vida tranquila, este prodígio leonino deixou a pacífica Floresta Encantada e agora usa a magia do tempo e do espaço para selar o mal por conta própria. Ele está determinado a provar seu valor para o mundo.",
     "lore": [
       "As lendas dizem que uma antiga raça de elfos reside na Floresta Encantada da Terra do Amanhecer. As histórias muitas vezes retratam essa raça felina como pequena em estatura, ágil, brincalhona, independente e altamente inteligente. No entanto, poucos estão cientes da aliança de longa data entre os Elfos Leoninos e os Elfos da Lua.",
       "Desde tenra idade, Harith superou seus pares em talento e sabedoria. Ele rapidamente se tornou o mago mais forte entre os Leoninos, talvez tão forte quanto outros na Terra do Amanhecer. Embora os Leoninos nunca pisem fora da Floresta Encantada, vivendo uma vida pacífica e segura por conta própria. Os Leoninos tornaram-se tão complacentes com a sua existência feliz que já não praticavam as artes mágicas, uma marca distintiva do seu povo. Harith ficou muito descontente com esta tendência e partiu com confiança da Floresta Encantada para ver o mundo exterior aos 15 anos de idade. Harith foi movido por sua paixão pelas artes mágicas, aspirando a se tornar o líder de seu povo em magia.",
@@ -3164,7 +3190,7 @@
     }
   },
   "helcurt": {
-    "tagline": "O pesadelo do Abismo que está disposto a trair qualquer um para sobreviver.",
+    "tagline": "Um traidor do Abismo que se esconde nas sombras, colocando a sobrevivência acima de tudo.",
     "lore": [
       "O pesadelo do Abismo que está disposto a trair qualquer um para sobreviver. Nascido no Clã Styx do Abismo, Helcurt carregou o estigma da traição de seu clã contra o Soberano do Abismo. No entanto, ele se juntou ao Tribunal, executando traidores do mesmo Soberano – até mesmo seus próprios parentes. O Clã Styx traiu seu mestre, mas para sobreviver, Helcurt trairia até mesmo seu próprio povo. E quando os clãs do Abismo se levantaram contra o Soberano, foi Helcurt quem desferiu o golpe fatal... Na verdade, ele nasceu nas trevas e caminhou entre as trevas. Traidor de nascimento, porém, até mesmo um traidor tem o direito de viver. Ele sobreviverá e ninguém o impedirá.",
       "Nascido na escuridão",
@@ -3225,7 +3251,7 @@
     }
   },
   "hilda": {
-    "tagline": "Herdeiro do Poder do Megálito.",
+    "tagline": "Um guerreiro das terras devastadas que empunha o Poder do Megálito. Ela busca seu verdadeiro significado: um coração tão resiliente e indomável quanto o Megálito.",
     "lore": [
       "Aninhada entre as tundras do Norte Vale e a Planície Moniyan encontra-se uma terra única com uma enorme e antiga formação rochosa que lhe dá o nome de Megalith Wasteland. O Megalith Wasteland deve ser ultrapassado se quisermos chegar ao Norte Vale. Foi também a pátria de Hilda.",
       "No Norte Vale, escasso em recursos, o conflito tribal era tão constante quanto o gelo e a neve que duravam o ano inteiro. As tribos mais fortes ganhariam o direito de possuir os maiores e mais fáceis campos de caça. Isso foi ainda mais verdadeiro para a tribo Garland de Megalith Wasteland. A geografia perigosa e o solo árido de Wasteland Jad tornaram-no incrivelmente inóspito para habitação humana. No entanto, com a proteção do Poder do Megálito, esta tribo sobreviveu tenazmente lá por muitos anos.",
@@ -3321,7 +3347,7 @@
     }
   },
   "hylos": {
-    "tagline": "Centauro guardando as Montanhas Nebulosas.",
+    "tagline": "Um Centauro guardando os segredos das Montanhas Nebulosas.",
     "lore": [
       "Em meio às montanhas enevoadas no extremo norte da Terra do Amanhecer, reside a antiga e misteriosa raça dos Centauros, criaturas meio-homens, meio-cavalos. Os Centauros guardam uma fonte que fica no pico mais alto da montanha. Diz-se que esta fonte dá o dom da imortalidade e da sabedoria infinita. As forças das trevas tentaram incansavelmente obter o poder encontrado nas águas desta fonte, mas apenas para serem frustradas repetidamente pelos centauros.",
       "No entanto, com o passar do tempo, os centauros ficaram cansados ​​e o desgaste logo tomou conta. Só quando Hylos chegou, onde lançou seu domínio sobre a ira da natureza, ele foi capaz de esmagar e punir todos os invasores da fonte. Ele se tornou uma figura lendária nos anais da Terra do Amanhecer."
@@ -3460,7 +3486,7 @@
     }
   },
   "jawhead": {
-    "tagline": "Robô inteligente usado para proteger a pequena Ailee.",
+    "tagline": "Uma menina e seu companheiro robô partem juntos em uma jornada para encontrar sua família.",
     "lore": [
       "Organizações clandestinas existiram ao longo de muitas épocas da história da Terra do Amanhecer. Ninguém sabe o verdadeiro propósito destas organizações, mas uma coisa é certa: sempre que uma crise se aproxima, figuras misteriosas emergem das sombras para restaurar a ordem no mundo.",
       "O professor Henry e sua esposa trabalharam para o Dawn Council, conhecido por suas pesquisas em tecnologia de ponta, fornecendo um fluxo interminável e variado de produtos de alta tecnologia para agências governamentais e clientes misteriosos e anônimos. Mas quando finalmente terminaram de desenvolver o “SMART-01”, tudo isso mudou, pois sua nova criação era mais inteligente e poderosa do que qualquer andróide que o mundo já tinha visto. Ele foi projetado para que, uma vez que um hospedeiro geneticamente compatível o controlasse, ele pudesse agir de acordo com a consciência do controlador. Os líderes do Conselho Dawn viram o potencial desta tecnologia para a guerra e ordenaram que os Henrys transferissem a tecnologia para agências governamentais selecionadas para um programa de produção em massa. Os Henry recusaram.",
@@ -3489,7 +3515,7 @@
     }
   },
   "johnson": {
-    "tagline": "Um superciborgue que pode se transformar em um carro e liderar seus companheiros na batalha.",
+    "tagline": "Um ciborgue que acelerou para deixar seu universo para trás, apenas para se encontrar em Eruditio, uma cidade na Terra do Amanhecer.",
     "lore": [
       "Johnson era uma lenda no mundo de Varis, um lugar onde a velocidade é tudo. Aqui, o automobilismo foi monopolizado pelos ricos e pela elite até que Johnson se tornou o primeiro plebeu a quebrar esse molde. Mas justamente quando chocou o mundo ao vencer sua primeira corrida oficial, ele desapareceu sem deixar vestígios.",
       "A única pessoa que tinha ideia do paradeiro de Johnson era um velho que alegou ter andado de carro. Segundo ele, Johnson dirigiu tão rápido que rasgou a estrutura do espaço e foi além das estrelas. No entanto, todos aqueles que ouviram a história simplesmente consideraram o velho senil.",
@@ -3623,7 +3649,7 @@
     }
   },
   "julian": {
-    "tagline": "Um Raven assassino da Igreja da Luz, um menino que está em busca de sua casa…",
+    "tagline": "Um jovem assassino Raven da Igreja da Luz, em busca de um lugar para chamar de lar.",
     "lore": [
       "Um Raven assassino da Igreja da Luz, um menino que está em busca de seu lar... Um membro da força secreta da Igreja da Luz em seu caminho de autodespertar. Julian era filho de Terizla, o líder da Guilda dos Ferreiros Livres. A guilda foi exterminada pela Igreja da Luz sob a acusação de heresia quando Julian era ainda jovem. A pobre criança foi então adotada pelo arcebispo, treinada e moldada para ser um membro de elite dos Ravens, uma força secreta que ouvia apenas as ordens do arcebispo. Mais tarde, em sua missão de “purificar” Xavier, ele teve um vislumbre do segredo enterrado no tempo…",
       "Despertar: Nirvana",
@@ -3712,7 +3738,7 @@
     }
   },
   "kadita": {
-    "tagline": "A Deusa do Oceano que empunha o Tridente dos Mares para limpar os mares.",
+    "tagline": "Guardiã do mar, ela se aventurou nas profundezas para salvar sua terra natal. Ela renasceu quando o Tridente das Marés e o poder do oceano responderam ao seu chamado.",
     "lore": [
       "A vida de Kadita já foi como a suave brisa do mar – serena e bela.",
       "Como uma princesa reverenciada, ela entendia a linguagem do oceano – quando as marés subiam e desciam, e quando as tempestades iam e vinham. Ela transmitiu esse conhecimento aos pescadores, protegendo-os das tempestades e ganhando-lhe o carinhoso título de “Filha do Oceano”.",
@@ -3772,7 +3798,7 @@
     }
   },
   "kagura": {
-    "tagline": "Um espírito jovem nascido dos anseios profundos armazenados no guarda-chuva Seimei, ela finalmente saiu de seu sonho, como uma flor radiante, desafiando a noite escura.",
+    "tagline": "Um jovem espírito guarda-chuva que vagueia pelo mundo humano com o guarda-chuva Seimei, em busca das alegrias simples da vida.",
     "lore": [
       "Embora a Sombra Escarlate tenha lhe dado um nome e Hayabusa a ensinado sobre a paz, a jovem Kagura permaneceu incerta sobre seu verdadeiro caminho. Quando ela abriu o guarda-chuva em contemplação, ela não viu uma chuva suave, mas visões de calamidade, eternidades de arrependimento e um passado visto através do guarda-chuva. Finalmente, Kagura compreendeu: embora nascesse de apegos persistentes, o seu caminho conduzia à liberdade. Ela carregaria os arrependimentos e as esperanças daqueles que passaram a experimentar a beleza do reino mortal que nunca foram capazes, e abraçaria o futuro do qual foram roubados, mas graciosamente concedido a ela.",
       "A primavera agita-se enquanto os sonhos desaparecem",
@@ -3832,7 +3858,7 @@
     }
   },
   "kaja": {
-    "tagline": "Líder de Nazar que guarda o Palácio Celestial.",
+    "tagline": "O Rei Nazar, nascido do trovão, já serviu como a lâmina mais leal dos Anciões nos céus. Depois que os deuses caíram e a cidade desabou, ele acordou de um longo sono e descobriu o verdadeiro significado da proteção. Agora ele promete deixar a justiça ressoar como um trovão por toda a terra mais uma vez.",
     "lore": [
       "Líder de Nazar que guarda o Palácio Celestial Nascido do trovão, Kaja, o Rei Nazar, já foi a lâmina mais leal dos Anciões. Com o chicote elétrico na mão, ele julgou os pecados de todas as criaturas e protegeu a santidade da Ilha Sanctum. Mas depois da guerra contra os dois deuses, ele caiu num longo sono. Quando ele finalmente acordou, os aliados e inimigos que ele conheceu haviam se perdido no tempo. Diante de um mundo desconhecido, Kaja abriu suas asas – ainda brilhando como antes. Os Antigos podem ter desaparecido, mas a sua justiça rugirá pelos céus como um trovão mais uma vez.",
       "Trovão Celestial",
@@ -3951,7 +3977,7 @@
     }
   },
   "karina": {
-    "tagline": "Assassina da tribo Dark Elf que está lutando para resgatar sua irmã Selena.",
+    "tagline": "Uma Dark Elf vagando pela Terra do Desespero para libertar sua irmã mais nova do controle do Abismo.",
     "lore": [
       "Karina mal conseguia parar de tremer enquanto olhava para Selena à sua frente, uma mulher agora quase irreconhecível. Raiva, arrependimento, desespero... Mil emoções diferentes inundaram-na. No entanto, ela sabia que o que importava é que, neste momento, sua irmã mais nova estava contra ela assim. Ela nunca imaginou que isso pudesse acontecer.",
       "Karina já acreditou firmemente ser capaz de proteger sua irmã, Selena. Eles sempre foram inseparáveis, dependendo um do outro desde que ela conseguia se lembrar: jovens Elfos elegantes e gentis que vagavam pelas florestas exuberantes. No entanto, com a propagação da corrupção do Abismo, o Pântano das Sombras que eles chamavam de lar foi contaminado e sucumbiu ao seu mal; todos os Elfos que permaneceram foram igualmente corrompidos quando se tornaram Elfos Negros em servidão ao Abismo.",
@@ -4004,7 +4030,7 @@
     }
   },
   "karrie": {
-    "tagline": "Yasson indiferente e poderoso.",
+    "tagline": "Um guerreiro de outra raça que veio para a Terra do Amanhecer para salvar seu reino.",
     "lore": [
       "Alaghat é um misterioso império técnico. Lá vive uma estranha raça humanóide - Yasson. Eles estão na forma humana e têm um par de pés deformados. Eles são ágeis e nasceram para lutar. Eles também são bons em técnicas que lhes permitem criar uma civilização significativa e invadir outras. Desde que Karrie era criança, ela era muito talentosa e treinada para se tornar uma excelente e arrogante líder guerreira. Mas, ao mesmo tempo, ela perdeu os sentimentos e se tornou uma máquina. Durante uma batalha, ela estava confiante demais e ficou gravemente ferida. Mas um profeta de outra raça a salvou e injetou sua consciência em seu cérebro. Desde então, houve uma voz na sua cabeça; o profeta disse a ela que a ruína de seu império está prestes a acontecer e que não haverá mais Yasson. Após escapar da morte, Karrie não acreditou na voz em sua cabeça. Mas ela começou a suspeitar que foi logo após retornar ao seu império. Para salvar seu império e para sua própria redenção, Karrie escolheu acreditar e veio para a Terra do Amanhecer. Que tipo de destino está esperando por ela?"
     ],
@@ -4030,7 +4056,7 @@
     }
   },
   "khaleed": {
-    "tagline": "Um intrépido líder do clã que anda na areia.",
+    "tagline": "A Cimitarra do Deserto, que transforma areia em lâminas e assume a responsabilidade de defender seu povo.",
     "lore": [
       "Havia uma antiga tribo que vivia nos intermináveis ​​desertos das Terras Secas de Agelta. Eles construíram vilas ao longo da Estrada Esmeralda e foram capazes de transmitir sua civilização e legado através de inúmeras gerações.",
       "Como príncipe do Clã Artha, Khaleed adorava aventuras. Ele ansiava por experimentar a outrora gloriosa cultura da Estrada Esmeralda, sonhando que um dia poderia visitar as vastas Terras Secas de Agelta e testemunhar sua prosperidade. Desde jovem, Khaleed costumava levar seus escudeiros consigo, em uma aventura ao longo da Estrada Esmeralda.",
@@ -4074,7 +4100,7 @@
     }
   },
   "khufra": {
-    "tagline": "Antigo tirano selado.",
+    "tagline": "Um conquistador implacável que já governou a Expansão Ocidental voltou. Movido pelo amor e pelo ódio, ele promete recuperar tudo o que perdeu.",
     "lore": [
       "Antigo tirano selado O governante da antiga cidade de Tivacan estava furioso, de sangue frio e ganancioso. Para obter a ajuda dos astrólogos, o astrólogo Esmeralda lançou uma perseguição maluca. Esmeralda foi enfeitiçada por ele no início, mas ela acordou e o selou. Agora ele está prestes a acordar e continuar a batalha do destino com os descendentes dos astrólogos.",
       "Biografia",
@@ -4292,7 +4318,7 @@
     }
   },
   "layla": {
-    "tagline": "A espinha dorsal dos Eruditio Rangers, também conhecida como Shining Star.",
+    "tagline": "A estrela dos Eruditio Rangers, com grande poder de fogo.",
     "lore": [
       "\"Layla Grant, um membro proeminente dos Eruditio Rangers, protegeu bravamente o núcleo da tecnologia Eruditio - o Starlium Reactor durante um ataque cruel a Eruditio apenas um dia antes. Embora suas ações protegessem a civilização, também provou que os jovens da cidade possuíam resiliência e perseverança e que o amor e pertencimento a esta casa que eles compartilhavam era a força vital fluindo nas veias dos Eruditianos. Assim, o título honorário de \"Estrela Brilhante\" foi dado a ela. \"",
       "Este ano, o título de Estrela Brilhante não foi concedido a um Acadêmico, mas a um membro dos Eruditio Rangers. e não era outra senão a “filha da Eruditio”. Ela cresceu nas ruas da Eruditio, e todos os estudiosos do Pináculo do Conhecimento experimentaram sua natureza travessa de uma forma ou de outra. De alguma forma, porém, o problema que ela causou ajudaria milagrosamente um estudioso a avançar em sua pesquisa. Outras vezes, Layla tentava repentinamente fechar um acordo em nome dos comerciantes com seu sotaque engraçado quando eles achavam difícil conversar com visitantes estrangeiros. Todos os carregadores nas docas também gostaram de sua ajuda de uma forma ou de outra. Como um vigia sempre diligente, ela zela pela cidade como uma estrela brilhante.",
@@ -4356,7 +4382,7 @@
     }
   },
   "leomord": {
-    "tagline": "Um cavaleiro juramentado que jurou proteger Necrokeep até seu último suspiro.",
+    "tagline": "Um cavaleiro leal que matou o senhor que ele amava com a lâmina que simbolizava seu juramento. Agora ele mantém uma vigilância eterna sobre Necrokeep.",
     "lore": [
       "Um cavaleiro juramentado que jurou proteger Necrokeep até seu último suspiro. Outrora um cavaleiro juramentado de Ridgeburg, Leomord foi forçado a quebrar o juramento que fez com sua própria espada em uma infeliz reviravolta nos acontecimentos. Desde então, ele suportou a maldição da Névoa e guardou a terra abandonada até pela morte. A luz havia desaparecido, mas seu relógio estava apenas começando...",
       "O juramento",
@@ -4433,7 +4459,7 @@
     }
   },
   "lesley": {
-    "tagline": "Filha adotiva da Casa Vance, um atirador clandestino.",
+    "tagline": "Uma jovem atiradora de elite empunhando a arma de seu falecido pai para proteger seu irmão adotivo mais novo e sua família das sombras.",
     "lore": [
       "Lesley cresceu na casa dos Vance, onde seu pai presidia a segurança da família nobre. Durante um ataque inesperado de uma família rival, o pai de Lesley foi morto. Quando os agressores se aproximaram da casa dos Vance, Lesley pegou o longo rifle preto de seu pai e cumpriu a missão de seu falecido pai. Lágrimas rolaram pelo rosto de Lesley enquanto ela disparava tiro após tiro, surpreendentemente, cada um derrubando um assassino. A lágrima final veio quando o tiro final derrubou o último homem da família rival.",
       "Lesley foi adotado pela família Vance, com o patriarca da casa nobre inclusive colocando seu único herdeiro, Harley sob sua tutela. Harley, era um encrenqueiro natural, que usava seus talentos em magia para causar problemas involuntariamente para a família Vance. Apenas Lesley poderia manter Harley sob controle. A série de problemas de Harley foi a última parte do calor na consciência de Lesley.",
@@ -4476,7 +4502,7 @@
     }
   },
   "ling": {
-    "tagline": "Um tentilhão gracioso e voador e o lutador oriental que herdou o poder do pássaro vermelho.",
+    "tagline": "Um menino que se libertou da Seita Finch e despertou como o Finch Ciano. Sabendo que seu coração nunca poderá ser enjaulado, ele sobe aos céus, determinado a viver livre.",
     "lore": [
       "Um tentilhão gracioso e voador e o lutador oriental que herdou o poder do pássaro Vermillion. Ling já pertenceu à Seita Finch, uma misteriosa e temida ordem de assassinos das Terras Fluviais de Cadia. Durante uma missão, ele quase perdeu a vida, mas foi salvo pelo Pássaro Escarlate; foi um encontro que despertaria seu desejo de liberdade. Em uma barganha para deixar a Seita Finch, ele empreendeu uma última missão para se infiltrar no Altar do Dragão.",
       "Só quando ele se aliou a Yu Zhong, a reencarnação do Dragão Negro, para quebrar o selo do Altar do Dragão, é que o espírito do Pássaro Escarlate mais uma vez salvou sua vida. Só então ele viu a verdade e compreendeu o significado da liberdade. Neste mundo, o Pássaro Escarlate desapareceu, deixando apenas Ling, um jovem com asas para voar livremente entre as nuvens como o Passarinho Ciano.",
@@ -4691,7 +4717,7 @@
     }
   },
   "lunox": {
-    "tagline": "Uma criatura milagrosa nascida em Twilight Orb.",
+    "tagline": "Uma garota misteriosa acordou de fragmentos do Twilight Orb. Com asas de luz e escuridão, ela mantém o equilíbrio do mundo.",
     "lore": [
       "Criaturas milagrosas nascidas em Twilight Orb Lunox nasceram com poderes mágicos, e seu mundo de sonhos reflete e muda o mundo real. Com este poder, ela usa seu mundo dos sonhos para manter temporariamente o equilíbrio de energia entre a ordem e o caos. Mas quando o poder da ordem e o poder do caos invadiram seus sonhos, Lunox caiu em um longo sono e se transformou em um dos “Twilight Orbs”.",
       "Biografia",
@@ -4996,7 +5022,7 @@
     }
   },
   "masha": {
-    "tagline": "Guardião dos Direbears.",
+    "tagline": "Uma mercenária solitária que exerce o poder do Espírito do Urso para defender tanto o Norte Vale quanto sua tribo Direbear.",
     "lore": [
       "Guardião dos Direbears O Vale do Norte fala frequentemente de uma mercenária solitária que trabalha como bem entende, mas nunca por dinheiro – pois as terras congeladas já fornecem tudo o que ela precisa. Bem conhecida, mas raramente vista, ela pode ser encontrada lutando com Franco na praça perto da Baía Everfrost ou compartilhando histórias da tundra com viajantes na selva.",
       "Mas uma coisa é certa: sempre que houver empregos ou novidades relacionadas aos Direbears, esse poderoso guerreiro certamente aparecerá. Poucos, porém, sabem que ela costuma visitar os reclusos Direbears. O Rei Urso a dá as boas-vindas; os guerreiros Direbear apreciam a chance de treinar com ela. Mais frequentemente ainda, ela pode ser encontrada brincando com os filhotes, compartilhando pequenos tesouros curiosos do mundo exterior.",
@@ -5059,7 +5085,7 @@
     }
   },
   "mathilda": {
-    "tagline": "Uma garota corajosa que se levanta e não teme o poder.",
+    "tagline": "Uma jovem de uma tribo do Deserto Ocidental que se levantou para defender sua terra natal contra forças poderosas que a cobiçavam. Ela herdou o poder misterioso da montanha sagrada, não reclamado durante um século, e agora navega no vento em busca de justiça.",
     "lore": [
       "No vasto Deserto Ocidental, em uma terra árida com as costas voltadas para as montanhas, vivia uma tribo antiga e simples. Durante gerações, eles mantiveram as tradições de seus ancestrais, guardaram suas montanhas sagradas e viveram vidas difíceis, mas tranquilas. Mathilda e sua família eram membros desta tribo.",
       "O pai de Mathilda, Thasgard, era o líder de toda a tribo. Ele foi corajoso, íntegro e responsável, e carregou firmemente sobre seus ombros o fardo da sobrevivência da tribo. Sob sua influência, a pequena Mathilda desenvolveu uma personalidade semelhante à de seu pai e estava profundamente orgulhosa dele.",
@@ -5111,7 +5137,7 @@
     }
   },
   "melissa": {
-    "tagline": "Uma garota com agulhas amaldiçoadas que dirige uma alfaiataria e resolve problemas de clientes.",
+    "tagline": "Uma garota dotada de maldição mágica que dirige uma alfaiataria e resolve problemas de clientes.",
     "lore": [
       "Uma garota com agulha amaldiçoada que dirige uma alfaiataria e resolve problemas de clientes. Uma garota com agulha amaldiçoada que dirige uma alfaiataria e resolve problemas de clientes de seu jeito \"único\". Filha ilegítima de um nobre, Melissa cresceu na cidade de Lumina, capital do Império Moniyan, onde dirige uma pequena alfaiataria. Dotada de magia negra, ela usa agulhas amaldiçoadas para lutar, resolvendo problemas de seus clientes de maneiras únicas.",
       "A Agulha: Boneca Quebrada",
@@ -5377,7 +5403,7 @@
     }
   },
   "nana": {
-    "tagline": "Pequeno Leonin sem preocupações.",
+    "tagline": "Uma pequena Leonin carregando as bênçãos e os poderes de sua melhor amiga, ainda aprendendo a controlar suas novas habilidades.",
     "lore": [
       "Após a Guerra Sem Fim, a Terra do Amanhecer estava coberta de cicatrizes, mas a Floresta Enluarada de Azrya ainda estava banhada pela luz da Deusa da Lua. Além dos elfos, havia várias outras criaturas estranhas vivendo nesta densa floresta com um porte desenfreado. Houve muito poucas disputas.",
       "Os Leoninos eram a raça mais peculiar desta floresta. Eles eram poucos, mas nasceram com uma aparência fofa, comportamento ágil e algum talento para usar o poder espiritual. Eles usaram seu poder espiritual para assar tortas de maçã, pescar e pular na floresta… Enquanto os Leoninos estavam acordados, a Floresta Enluarada ficava especialmente animada.",
@@ -5431,7 +5457,7 @@
     }
   },
   "natalia": {
-    "tagline": "Um assassino exilado pelo Império.",
+    "tagline": "Uma assassina de elite que escolheu se exilar após uma missão fracassada que levou à morte de seus companheiros.",
     "lore": [
       "Natalia ficou órfã da guerra e foi criada ainda criança no Mosteiro da Luz. Natalia foi treinado para se tornar um dos assassinos da Luz. Este jovem fenômeno se tornou o principal assassino do Monastério, através de seus talentos excepcionais. No entanto, em uma missão de assassinato, ela falhou em sua execução, fazendo com que seus companheiros enfrentassem um desastre e morte sem precedentes. Embora ela tenha conseguido escapar do perigo, com a ajuda de Tigreal, este foi sem dúvida um duro golpe para o orgulho de Natalia. Para provar seu valor novamente, ela se exilou nos arredores do país, longe do Império Moniyan e do Mosteiro da Luz, para realizar missões mais perigosas. Nunca se sabe quem é seu alvo ou onde ela poderá atacar em seguida. Tudo o que as pessoas sabem é que Natalia pretende reconquistar tudo o que já possuiu."
     ],
@@ -5466,7 +5492,7 @@
     }
   },
   "natan": {
-    "tagline": "O salvador que viaja no tempo e no espaço.",
+    "tagline": "Ele é um salvador que atravessou o tempo e o espaço, carregando a última esperança de um continente.",
     "lore": [
       "A Terra do Amanhecer nasceu do vazio e ao vazio retornará.",
       "Ao longo dos últimos séculos, o selo que retém o Senhor do Abismo foi perdendo poder, enquanto as rachaduras no Abismo cresciam constantemente. As Montanhas Lantis não podiam mais resistir à corrupção paralisante do Abismo, e a humanidade foi forçada cada vez mais ao norte para sobreviver.",
@@ -5629,7 +5655,7 @@
     }
   },
   "novaria": {
-    "tagline": "A jovem que busca reconstruir a Estrela Atlas para desvendar os segredos das Estrelas.",
+    "tagline": "Uma jovem astróloga que pôde vislumbrar o destino reescreveu a Estrela Atlas para salvar sua mãe. Ela vagou dentro dele durante anos, despojada de suas memórias e de seu senso de identidade. Finalmente, uma “Estrela Mortal” quebrada a despertou.",
     "lore": [
       "A nova",
       "A jovem que busca reconstruir a Estrela Atlas para desvendar os segredos das Estrelas.",
@@ -5816,7 +5842,7 @@
     }
   },
   "paquito": {
-    "tagline": "Um herói mortal que luta contra demônios com nada além de seus punhos – e a vontade de ferro para proteger sua tribo.",
+    "tagline": "Um guerreiro resiliente que luta contra demônios com nada além de seus punhos e a vontade de ferro para proteger seu povo.",
     "lore": [
       "Um herói mortal que luta contra demônios com nada além de seus punhos – e a vontade de ferro para proteger sua tribo. Os anciões tribais estavam refletindo silenciosamente sobre sua situação: Qual tatuagem honraria melhor a bravura de Paquito em derrotar a legião demoníaca? “Basta tatuar o navio que nos trouxe aqui”, disse Paquito com um sorriso. Claro, ele estava se referindo ao poderoso balangay – um navio do qual ele ainda se lembra vividamente.",
       "Quando Paquito era criança, seu povo embarcou em uma grande migração através do Mar Vonetis. O que os carregou pelas águas foi o balangay – mas não qualquer balangay; este era maior do que qualquer navio que Paquito já tinha visto – grande o suficiente para acomodar uma tribo inteira. Então veio a tempestade. Ventos fortes rasgaram as velas, ondas esmagadoras quebraram o leme e a água do mar jorrou de todos os lados. Um Paquito aterrorizado só conseguia segurar sua mãe com a maior força que podia. Enquanto o navio balançava violentamente, ele viu homens amarrando mastros quebrados e mulheres retirando água com baldes – mas as ondas eram grandes demais e os baldes muito pequenos. Seus esforços pareciam sem sentido diante da fúria da tempestade. Oh, como Paquito gostaria de poder invocar um herói poderoso ou dissipar a tempestade com um gesto mágico - mas isso eram apenas mitos e lendas... Quando a tempestade finalmente passou, o navio danificado foi levado para uma costa desconhecida. Eles podiam ver uma grande cordilheira ao longe. Paquito mais tarde saberia que eram as Montanhas Lantis, e foi lá que sua tribo faria seu novo lar.",
@@ -5854,7 +5880,7 @@
     }
   },
   "pharsa": {
-    "tagline": "Princesa Corvo da Floresta Askati.",
+    "tagline": "Uma princesa Crow cujos poderes despertaram em um casamento manchado de sangue. Seu amante, agora um corvo branco, serve como seu olhar enquanto ela busca vingança.",
     "lore": [
       "Princesa Corvo da Floresta Askati Como princesa do Clã Corvo da Floresta Askati, ela nasceu com sangue mutante. A mutação pode ganhar suas incríveis habilidades se ela for despertada. Quando Alice invadiu a Floresta Askati, o Pharsa acordado afastou Alice e perdeu a visão. Depois disso, seu amante se transformou em um corvo para substituir os olhos dela.",
       "Biografia",
@@ -5955,7 +5981,7 @@
     }
   },
   "popol-and-kupa": {
-    "tagline": "Boy e um Icefield Wolf, parceiros que se entendem bem.",
+    "tagline": "O jovem caçador mais corajoso e o mais feroz Rei Lobo Gélido já foram inimigos mortais. Agora eles vagam pelas planícies nevadas como parceiros de caça inseparáveis.",
     "lore": [
       "Os Feldans são uma tribo nômade comum no meio do norte de Vale. Como muitas pessoas locais, eles residem perto da floresta e vivem uma vida pacífica e lenta como caçadores.",
       "Mas houve uma exceção. Popol, um menino travesso conhecido como o brincalhão experiente e o pequeno aventureiro da tribo, sempre parecia estar no centro das atenções. Ao contrário dos outros Valers do Norte, calmos e serenos, ele era cheio de vigor e imaginação. Graças à tradição guerreira do Norte Vale, Popol dominou a arte do lançamento de lanças desde a infância. Muitas vezes ele se juntava aos adultos em suas caçadas e voltava com uma carroça cheia de presas.",
@@ -6004,7 +6030,7 @@
     }
   },
   "rafaela": {
-    "tagline": "Um anjo amado e respeitado pelas pessoas deste mundo.",
+    "tagline": "Um anjo compassivo, celebrado por outros, mas sempre assombrado por sua incapacidade de salvar seu irmão mais velho caído.",
     "lore": [
       "Com o fim da Era Dourada, uma monstruosa fissura Abissal foi mais uma vez aberta na Terra do Amanhecer, e de suas profundezas as energias escuras surgiram novamente.",
       "A escuridão da noite cairia mais uma vez. O Abismo apareceu ameaçadoramente.",
@@ -6062,7 +6088,7 @@
     }
   },
   "roger": {
-    "tagline": "Um lobisomem vagando pela floresta escura em busca de vingança.",
+    "tagline": "Um caçador de lobos que se transformou em lobisomem.",
     "lore": [
       "Ignorando os avisos dos aldeões, Roger decidiu se estabelecer bem na orla da Floresta Negra, a poucos quilômetros a leste de Megalith Wastelands. Os seus incontáveis ​​anos no exército imperial fizeram dele um homem de forte determinação... e talvez demasiado teimoso para o seu próprio bem. Apesar de tudo, agora que seus dias como soldado haviam passado, ele estava determinado a caçar nas florestas escuras e viver de sua recompensa.",
       "A Floresta Negra era o lar de todos os tipos de vermes desagradáveis. Mas nada era mais assustador do que centenas de lobos rondando nas sombras. Com seu novo Rei Lobo, Presa Branca, tendo despertado antigas habilidades mágicas dentro dele, eles se tornaram ainda mais ferozes. E com a floresta ficando sem presas, os lobos gradualmente expandiram suas áreas de caça e começaram a aparecer fora das florestas. Sempre caçando em matilhas, passaram a atacar viajantes incautos que ousavam passar por ali.",
@@ -6107,7 +6133,7 @@
     }
   },
   "ruby": {
-    "tagline": "Uma garota que cresceu com a ajuda de Roger.",
+    "tagline": "Uma garota enlouquecida de raiva depois de perder sua família no ataque de uma matilha de lobos, agora decidida a se vingar dos lobos.",
     "lore": [
       "Poderia ter sido apenas mais uma noite tranquila em um vilarejo remoto, próximo aos arredores da Floresta Negra, mas foram interrompidos pelo uivo cruel dos lobos vindos de longe. Numa pequena cabana, uma menina estava ajoelhada ao lado da cama, orando. Ao lado dela estava uma foice desproporcionalmente gigante. Na verdade, ela estava orando pelo retorno do lendário Caçador – Roger. Só ele poderia salvar a aldeia de ser vandalizada pelos lobos.",
       "Anos antes, Roger salvou sua família de uma matilha de lobos selvagens, que eles encontraram acidentalmente enquanto vagavam pela Terra do Amanhecer. Sua bravura teve um grande impacto sobre os lobos. A pedido dos mais velhos da aldeia, Roger finalmente ficou para treinar os aldeões. Um dia, ele saiu da aldeia sem aviso prévio e nenhum vestígio foi encontrado.",
@@ -6148,7 +6174,7 @@
     }
   },
   "saber": {
-    "tagline": "Um espadachim em busca da invencibilidade, usado pelo Laboratório 1718.",
+    "tagline": "Um espadachim ciborgue dedicado ao caminho da espada, em busca de sua identidade e memórias.",
     "lore": [
       "Um espadachim em busca da invencibilidade, usado pelo Laboratório 1718 Outrora chamado de Duan Meng e obcecado por kendo, Saber veio ao Laboratório 1718 para se transformar em busca da perfeição, mas sua memória foi apagada e ele foi transformado em uma máquina de matar. A tortura de suas memórias o levou a finalmente destruir o laboratório e partir em busca do passado.",
       "História",
@@ -6205,7 +6231,7 @@
     }
   },
   "selena": {
-    "tagline": "Garota Elfa Negra que caiu no Abismo.",
+    "tagline": "Sacrificada ao Abismo por seu povo, ela foi escolhida pelo Deus das Trevas pelo poder em seu sangue. Agora a Bruxa Abissal comanda os demônios do Abismo, alternando entre a inocência e a crueldade em um instante.",
     "lore": [
       "Garota Elfa Negra que caiu no Abismo No Império Moniyan do Sul, um abismo sem fundo é esculpido em uma paisagem árida – como se um demônio antigo usasse uma lâmina poderosa para deixar uma cicatriz permanente na Terra do Amanhecer. A população local chama este lugar de Abismo. Nos tempos antigos, este era o reino do Deus das Trevas. Nos últimos tempos, na ausência do deus, os seus seguidores anseiam pelo seu regresso. Os demônios que habitavam as profundezas mais sombrias do Abismo planejaram incansavelmente para fortalecer seu poder sobre as trevas. Muitos crentes equivocados ofereceram sacrifícios ao Abismo, alimentando sem saber os demônios, formados de energia escura em sua forma mais pura, sempre à espreita nas trevas esperando para devorar as carcaças para os sacrifícios. Eles então usaram os sacrifícios para criar os “Demônios Abissais”, criaturas demoníacas formadas pela mais pura energia escura, que poderiam perfeitamente se misturar à escuridão para esperar e engolir a presa.",
       "Um dia, Selena, um jovem elfo negro, foi sacrificado por fanáticos elfos negros em troca de energia negra. Sendo os elfos o sacrifício favorito do demônio, Selena foi impiedosamente jogado no Abismo. Os Demônios Abissais encheram Selena de dor e desespero, que percorriam todas as veias de seu corpo. Assim como Selena estava prestes a ser consumido pela escuridão, um milagre aconteceu. Uma misteriosa luz azul quente a envolveu e parecia estar lutando com a escuridão pelo controle de seu corpo. Quando Selena acordou, ela ainda estava deitada no Abismo, mas sua pele agora exalava um estranho brilho azul, e seus olhos antes lilases estavam cheios de um majestoso brilho escarlate. Era o Demônio Abissal descansando dentro dela. Os demônios se perguntaram freneticamente o que aconteceu.",
@@ -6241,7 +6267,7 @@
     }
   },
   "silvanna": {
-    "tagline": "Princesa do Império Moniyan e rainha regente.",
+    "tagline": "A princesa mais velha do império e uma destemida Cavaleira Imperial.",
     "lore": [
       "O príncipe havia desaparecido e ninguém sabia se ele estava vivo ou morto! Para o bem do país e a segurança do seu povo, o Rei Aurélio II decretou a expansão da Ordem dos Cavaleiros Imperial e a criação de fortalezas nos arredores de Moniyan, para reforçar a defesa do império. Nesse ínterim, os Cavaleiros Imperiais continuaram sua busca por quaisquer pistas ou paradeiro do príncipe. O Cavaleiro Imperial é revistado dia após noite. Eles quase cruzaram toda a Terra do Amanhecer, mas tudo o que encontraram foi uma espera interminável. A família real Aurélio estava se afogando em tristeza. Para o jovem Silvanna, a memória trágica daquela época era muito pesada. Como princesa, Silvanna sempre teve um coração de justiça e compaixão desde pequena. Após o desaparecimento do irmão, ela fazia companhia à rainha quase todos os dias. Durante anos, os dois esperaram que um milagre acontecesse no castelo imperial. No entanto, esperando, dia após dia, e ano após ano, a rainha acabou ficando doente e acamada devido à exaustão física e mental.",
       "Dez anos se passaram após o trágico acontecimento. À medida que a rainha e o rei envelheciam, a princesa Silvanna, que se tornara uma bela adulta, sempre quis fazer algo pelo seu império. Ela queria deixar de lado a tristeza, mas sempre que pensava em seu irmão, a tristeza e a frustração sempre voltavam para ela. Todas as noites em seu sonho, Silvanna sentia como se seu irmão estivesse ao seu alcance, mas ela simplesmente não conseguia segurá-lo. Pouco depois, no dia da cerimônia de maioridade de Silvanna, ela decidiu desconsiderar seu status de princesa e se juntar aos Cavaleiros Imperiais. Talvez esta fosse a única maneira de ela suportar a dor! Na Ordem dos Cavaleiros, Silvanna teria que passar por um treinamento duro. Ela não seria mais tratada como uma realeza. Silvanna possuíam uma fé forte e trabalhavam mais que os outros. Sua fé a tornou cada vez mais poderosa. Todas as cicatrizes em seu corpo foram a melhor prova de seu caminho para o treinamento. Em pouco tempo, ela se tornou a cavaleira mais poderosa entre os Cavaleiros Imperiais. Mas mesmo assim, Silvanna ainda não conseguiu aprovação especial de Tigreal. Tigreal conhecia a crueldade do verdadeiro campo de batalha e como não havia espaço para erros. No fundo, Tigreal viu que Silvanna já havia adquirido todas as habilidades de um cavaleiro. Ele também pôde ver a determinação de Silvanna. Mas ela era uma realeza do império, afinal. Tigreal não queria que outro sucessor do império corresse qualquer risco novamente.",
@@ -6355,7 +6381,7 @@
     }
   },
   "sun": {
-    "tagline": "O imortal Rei Macaco, resoluto e inflexível como a montanha que o gerou.",
+    "tagline": "Um antigo macaco nascido de pedra que acordou de eras de esquecimento, eventualmente encontrando a iluminação e recebendo seu nome.",
     "lore": [
       "O imortal Rei Macaco, resoluto e inflexível como a montanha que o gerou. Sun, o espírito imortal da montanha nascido de uma pedra mágica, vagou livremente entre o céu e a terra até que um dia, quando os gritos de um grupo de pandas chamaram sua atenção. Foi com eles que ele aprendeu a existência da morte. Embora confuso com esta revelação repentina, ele foi confundido pelos pandas com a divindade da montanha. Em particular, um pequeno panda chamado Li Li ficou apaixonado por Sun e dedicou seus dias a colher pêssegos para o Rei Macaco. Mas um dia, quando uma enchente atingiu a vila dos pandas, Li Li se perdeu nas torrentes enquanto procurava pêssegos. Sun chegou tarde demais e, apesar dos apelos dos outros pandas, ele não conseguiu trazer seu amigo de volta dos mortos. Foi então que Sun sofreu perdas pela primeira vez. Incapaz de compreender sua dor, ele caiu em um sono profundo. Milênios se passaram e muitos mais teriam passado se Sun não tivesse sido acordado por uma batalha entre dragões. Depois de matar o Dragão Negro e, sem saber, salvar as Terras Fluviais de Cadia, ele perguntou ao Dragão de Prata sobre a imortalidade e como encontrar o propósito de alguém. Em vez da resposta que procurava, o dragão deu-lhe o nome Sun e a tarefa de ser o guardião da terra. Mas o que isso implica? Sun estava mais uma vez perdido em pensamentos...",
       "Uma existência imortal",
@@ -6463,7 +6489,7 @@
     }
   },
   "terizla": {
-    "tagline": "Outrora um excêntrico mestre ferreiro, mas agora um vingador do lado do Abismo.",
+    "tagline": "Depois de cair no Abismo, ele começou a forjar armas demoníacas por Alice. Seu único objetivo é se vingar destruindo a Igreja com as próprias mãos.",
     "lore": [
       "Outrora um excêntrico mestre ferreiro, mas agora um vingador do lado do Abismo. O outrora reverenciado mestre artesão agora era conhecido como o notório Executor do Abismo, mas Terizla não se importava. Desde o momento em que foi considerado herege pela Igreja, ele empunhava seu martelo apenas para vingança, para o dia em que pudesse finalmente acalmar as almas inquietas de seus parentes.",
       "O ferreiro caído",
@@ -6530,7 +6556,7 @@
     }
   },
   "thamuz": {
-    "tagline": "O senhor dos Demônios do Fogo que busca reacender as chamas do Abismo através da guerra e da violência.",
+    "tagline": "O senhor dos Demônios do Fogo Abissal, defendendo o futuro de seu povo com lava e punho de ferro.",
     "lore": [
       "No evento Determinação, Thamuz afirma ser o Senhor das Trevas e quer que Lunox se junte a ele. Thamuz aparece na tradição de Helcurt, onde quando Helcurt foi encarregado de defender o Soberano do Abismo, Obsidia, as forças opostas marchando em direção ao seu palácio foram lideradas por ninguém menos que o próprio Lord Lava. No trailer de Dyrroth, Thamuz elogia Dyrroth, vendo uma parte de si mesmo no príncipe demônio, mencionando que ele “herdou sua brutalidade e valor”. Dyrroth também menciona Thamuz em uma de suas falas, zombando de como seu inimigo deveria ter sido ensinado por Thamuz, elogiando sua própria técnica. Thamuz também é mencionado sem entusiasmo em duas das falas de Helcurt, descrevendo-o como uma \"poça de lava ambulante com um par de lâminas cegas\", ao mesmo tempo que o chama zombeteiramente. O relacionamento deles pode ser atribuído ao de um pai e de um animal de estimação. Thamuz parece mostrar empatia genuína por sua espécie, retratando-o como um governante rigoroso, mas bem-intencionado, priorizando a sobrevivência de sua tribo acima de tudo, como mostrado em várias obras de arte publicadas em contas oficiais. Uma silhueta que se parece muito com Thamuz aparece na cinemática de Nolan, onde ele fala sobre as origens da Luz e das Trevas e da Era do Conflito. Considerando que está implícito que os eventos ocorreram em um período de tempo desconhecido no passado, pode-se teorizar que Thamuz está lutando pelo Abismo há mais tempo do que se supõe. Com a recente mudança na tradição de Thamuz mencionando um antigo Senhor da Lava, também pode ser que esta figura fosse um dos antigos Senhores da Lava. Em Mobile Legends Adventure, Thamuz encontrou Uranus várias vezes durante um período indefinido. Cada vez que Uranus o vê, seu ódio por ele aumenta a cada vez."
     ],
@@ -6615,7 +6641,7 @@
     }
   },
   "tigreal": {
-    "tagline": "Líder da Ordem da Luz, guardião do Império Moniyan.",
+    "tagline": "Um cavaleiro e escudo do Império Moniyan, trazendo a luz do amanhecer para todos.",
     "lore": [
       "Tigreal nasceu na nobre família Wertz. Desde o estabelecimento do Império Moniyan, a Casa Wertz tem fornecido continuamente talentos militares para o império e tem guardado o poder imperial e a segurança nacional de Moniyan durante gerações. A geração de Tigreal não é exceção. Seu pai, Gareth, é o Ministro da Defesa do império e o braço direito do imperador, enquanto seu tio Eckert está encarregado dos guardas de fronteira estacionados na área mais perigosa entre a parte sul do império e a terra do desespero.",
       "Embora milhares de anos tenham se passado desde as mudanças chocantes que dividiram o império, os rumores e ameaças sobre o Abismo, os hereges e as criaturas terríveis nunca estiveram longe. Desde criança, Tigreal recebeu treinamento militar sistemático na cidade de Lumina, aprendendo constantemente várias habilidades de combate, como luta, esgrima e equitação. Toda a família tinha grandes esperanças nele, esperando que um dia ele pudesse assumir a bandeira da geração de seu pai e se tornar o guardião mais firme e leal de Moniyan.",
@@ -6702,7 +6728,7 @@
     }
   },
   "vale": {
-    "tagline": "O herdeiro do Forte do Vento, um mago do vento.",
+    "tagline": "O Rei do Forte do Vento, aguardando o dia em que ele e seu melhor amigo cumprirão seu voto.",
     "lore": [
       "[“]Valir, meu amado irmão. Você perdeu tudo no dia em que fizemos o pacto. Vou fazer com que o Reino do Fogo restaure tudo como era antes. Mesmo que você ainda queira vingar seu pai cruel, eu não o culpo, contanto que você possa afastar a tempestade dentro de seu coração. Nada é tão importante quanto sua felicidade, nem mesmo minha vida.[”] Vale caiu em profunda contemplação enquanto escrevia sua carta para Valir. Essas primeiras linhas trouxeram Vale de volta aos dias de sua juventude, quando ele e Valir eram amigos mais próximos.",
       "À medida que Vale caía ainda mais na nostalgia, ele se lembrou do dia em que se conheceram em uma festa real. Desde então, ambos sentiram uma forte afinidade com a magia um do outro. Por muito tempo, Vale e Valir foram inseparáveis. Juntos eles deixaram muitas lembranças no Vale dos Ventos, no Reino do Fogo e em muitas outras terras exóticas. Quando a agitação inundou o Reino do Fogo, Valir rapidamente partiu. Apenas Vale sabe exatamente quanto Valir sacrificou naquele dia.",
@@ -6796,7 +6822,7 @@
     }
   },
   "valir": {
-    "tagline": "Herdeiro da Garganta de Fogo, mago do fogo.",
+    "tagline": "O príncipe do Reino Garganta de Fogo, preso entre a vingança e a redenção.",
     "lore": [
       "No sudoeste da Terra do Amanhecer existe um vulcão ativo que trouxe perigo mortal a todos que ousassem se aproximar. “Inferno de Fogo”, era como as pessoas chamavam esse lugar. Também era conhecido como o local de julgamento para magos ansiosos por dominar feitiços de chamas. Depois de deixar a academia de magia, Valir morou lá por cinco anos enquanto carregava uma promessa de dez anos com Vale. Ele esperava que esse dia chegasse mais rápido, mas, ao mesmo tempo, também esperava que esse dia nunca chegasse. Um dia, Valir lançou sua magia de chama arcana em direção ao vulcão, mas o resultado não correspondeu às suas expectativas.",
       "No deserto ocidental, havia um homem que procurava Valir. A traição de anos era algo que ele nunca poderia perdoar. Com muita raiva e ódio, e para manter a reputação da academia de magia, ele decidiu rastrear o traidor. No momento em que sentiu um poder arcano incomum sendo liberado do vulcão, ele sorriu.",
@@ -6833,7 +6859,7 @@
     }
   },
   "vexana": {
-    "tagline": "A jovem duquesa que guarda Necrokeep.",
+    "tagline": "O gentil governante de Necrokeep, mantendo uma vigília eterna ao lado dos mortos.",
     "lore": [
       "A jovem duquesa que guarda Necrokeep. Vexana era a majestosa governante de Necrokeep, a gentil mãe dos mortos-vivos, mas também o único raio de luz que penetrou na Névoa, trazendo esperança a esta terra amaldiçoada evitada tanto pela vida quanto pela morte.",
       "Esperança eterna",
@@ -7026,7 +7052,7 @@
     }
   },
   "x-borg": {
-    "tagline": "Uma chama incontrolável que está determinada a se vingar de Eruditio.",
+    "tagline": "Vestido com a Armadura Firaga, o Pesadelo de Eruditio empunha chamas para se vingar da cidade.",
     "lore": [
       "Então você finalmente saiu do esconderijo, Rooney. É uma pena que eu tenha que queimar seu precioso laboratório para trazê-lo até aqui.",
       "Ah, certo, você está amarrado e não pode falar. Não importa, você não precisa conversar. Já ouvi o suficiente de suas mentiras. Hoje você ouve.",
@@ -7086,7 +7112,7 @@
     }
   },
   "xavier": {
-    "tagline": "Ex-membro dos Cavaleiros da Luz que está determinado a trilhar seu próprio caminho.",
+    "tagline": "O mais jovem Árbitro da Luz, que finalmente escolheu a consciência em vez do dever de punir os hereges.",
     "lore": [
       "Ex-membro dos Cavaleiros da Luz que está determinado a trilhar seu próprio caminho. Xavier foi um membro dos Cavaleiros da Luz que recebeu o título de \"Árbitro da Luz\". Depois de suprimir a Guilda dos Ferreiros Livres de Terizla, Xavier passou por uma década de luta interna e desânimo. E quando recebeu a ordem de capturar os dois “hereges”, Yin e Melissa, ele foi mais uma vez forçado a escolher entre o dever e a consciência…",
       "O Cavaleiro: Trevas Antes do Amanhecer",
@@ -7163,7 +7189,7 @@
     }
   },
   "yi-sun-shin": {
-    "tagline": "Líder da Cidade da Frota do Dragão.",
+    "tagline": "Um general vestido com armadura de dragão que guarda as águas costeiras.",
     "lore": [
       "A Cidade do Dragão está localizada a nordeste das Terras Fluviais de Cadia, conectando o Mar Congelado e o Mar da Esperança. É a única passagem permitida para todos os navios que navegam do Norte Vale para as Terras Fluviais de Cadia e mais ao sul. A vantagem geológica permitiu que esta cidade desenvolvesse negócios de comércio exterior, tornando-a um porto próspero e uma cidade portuária em expansão.",
       "Mas esta cidade em expansão nunca teve um dia de paz, desde a sua criação. Piratas do Mar Congelado e do Mar da Esperança estavam invadindo esta cidade, invadindo o porto e saqueando os navios mercantes. Após anos de resistência fracassada contra os piratas, o povo da cidade construiu uma poderosa marinha, a Frota Paenlong, para combater os piratas e proteger a sua terra natal e as rotas comerciais.",
@@ -7322,7 +7348,7 @@
     }
   },
   "yve": {
-    "tagline": "Guardião do equilíbrio do universo.",
+    "tagline": "Um caçador de dimensões superiores de Mithlora que exerce o poder das estrelas para preservar o equilíbrio cósmico.",
     "lore": [
       "Aurora foi a primeira pessoa a descobrir Yve. Esta foi a primeira vez que uma criatura tão misteriosa, fria e sem emoção apareceu na Terra do Amanhecer.",
       "Flutuações maciças de energia vieram da fenda temporal. Aurora pensou que Zhask havia retornado e que ela finalmente teria a chance de vingar seu amado. Mas no final das contas, ela viu alguém que parecia ser ainda mais poderoso.",
@@ -7367,7 +7393,7 @@
     }
   },
   "zetian": {
-    "tagline": "Reconhecida pelos Céus e querida por seu povo, a Imperatriz Celestial das Terras Fluviais de Cadia ascende para trazer paz ao reino mortal.",
+    "tagline": "Reconhecida pelos céus e querida por seu povo, a Imperatriz Celestial das Terras Fluviais de Cadia ascende para trazer paz ao reino mortal.",
     "lore": [
       "Reconhecida pelos Céus e querida por seu povo, a Imperatriz Celestial das Terras Fluviais de Cadia ascende para trazer paz ao reino mortal. Zetian é a Imperatriz de Shendu, Capital Divina das Terras Fluviais de Cadia, bem como a \"Guardiã da Tumba\" que ergueu o monumento sem identificação em memória dos Antigos. Milênios atrás, ela usou o que restava do poder de seu espírito fênix para criar Shendu, um santuário para os mortais das Terras Fluviais de Cadia. Exausta com essa façanha, ela caiu em um sono profundo. Mil anos se passaram antes que ela reencarnasse no Lago da Reflexão e retornasse à Capital Divina como mortal para ascender mais uma vez à divindade. Ao longo de milénios de introspecção, a sua determinação permaneceu inabalável; a fênix encontrou seu poleiro eterno na Capital Divina. Agora, ela ascende ao trono como Imperatriz mais uma vez para inaugurar uma era de paz e prosperidade sem precedentes para um reino em flor.",
       "Pelo Decreto do Céu",

@@ -455,6 +455,13 @@
         "486": "/visuels/heros/diggie/skins/486-underwood-steward.webp"
       }
     },
+    "dori": {
+      "portrait": "/visuels/heros/dori/portrait.webp",
+      "icon": null,
+      "skins": {
+        "1341": "/visuels/heros/dori/skins/1341-shepherd-of-smiles.webp"
+      }
+    },
     "dyrroth": {
       "portrait": "/visuels/heros/dyrroth/portrait.webp",
       "icon": "/visuels/heros/dyrroth/icone.webp",
@@ -2199,6 +2206,9 @@
       "Fairytaler": "/visuels/heros/diggie/illustrations/fairytaler.webp",
       "Underwood Steward": "/visuels/heros/diggie/illustrations/underwood-steward.webp"
     },
+    "dori": {
+      "Shepherd of Smiles": "/visuels/heros/dori/illustrations/shepherd-of-smiles.webp"
+    },
     "dyrroth": {
       "Prince of the Abyss": "/visuels/heros/dyrroth/illustrations/prince-of-the-abyss.webp",
       "Scalebore": "/visuels/heros/dyrroth/illustrations/scalebore.webp",
@@ -3419,6 +3429,12 @@
       "Auto Alarm Bomb": "/visuels/competences/auto-alarm-bomb.webp",
       "Reverse Time": "/visuels/competences/reverse-time.webp",
       "Time Journey": "/visuels/competences/time-journey.webp"
+    },
+    "dori": {
+      "Merry Mark": "/visuels/competences/merry-mark.webp",
+      "Timid Courage": "/visuels/competences/timid-courage.webp",
+      "Banner Twirl": "/visuels/competences/banner-twirl.webp",
+      "Starlit Parade": "/visuels/competences/starlit-parade.webp"
     },
     "dyrroth": {
       "Wrath of the Abyss": "/visuels/competences/wrath-of-the-abyss.webp",
