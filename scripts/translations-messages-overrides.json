@@ -8701,8 +8701,8 @@
       "text": "Visitors online"
     },
     "pages.admin.liveActions": {
-      "fr": "Actions en cours",
-      "text": "Current actions"
+      "fr": "Actions récentes",
+      "text": "Recent actions"
     },
     "pages.admin.visitsToday": {
       "fr": "Visites aujourd'hui",

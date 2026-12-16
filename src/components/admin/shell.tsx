@@ -103,8 +103,8 @@ export function AdminShell<P extends AdminPanel>({
   const name = (p: AdminPanel, key: string) => t(`pages.admin.nav.${p}.${key}`);
   const currentOf = (p: AdminPanel, key: string) => (p === panel && key === section ? "page" : undefined);
   return (
-    <div data-untracked="">
-      <div className="page-wrap flex flex-wrap gap-2 pt-4 lg:hidden">
+    <div data-untracked="" className="admin-panel">
+      <div className="page-wrap grid auto-cols-fr grid-flow-col gap-2 pt-4 lg:hidden">
         {panels().map(({ key, icon: Icon }) => (
           <Link
             key={key}
@@ -112,20 +112,20 @@ export function AdminShell<P extends AdminPanel>({
             prefetch={false}
             aria-current={key === panel ? "true" : undefined}
             className={cn(
-              "bevel-sm inline-flex min-h-11 flex-1 items-center justify-center gap-2 border px-3 text-sm font-semibold",
+              "bevel-sm inline-flex min-h-11 items-center justify-center gap-2 border px-1.5 text-center text-sm font-semibold",
               key === panel ? "border-gold-500/70 bg-gold-500/15 text-gold-400" : "border-night-700 text-chalk-300",
             )}
           >
-            <Icon aria-hidden className="size-4" />
+            <Icon aria-hidden className="size-4 shrink-0 max-sm:hidden" />
             {t(`pages.admin.panels.${key}`)}
           </Link>
         ))}
         <Link
           href={MODERATION}
           prefetch={false}
-          className="bevel-sm inline-flex min-h-11 flex-1 items-center justify-center gap-2 border border-night-700 px-3 text-sm font-semibold text-chalk-300"
+          className="bevel-sm inline-flex min-h-11 items-center justify-center gap-2 border border-night-700 px-1.5 text-center text-sm font-semibold text-chalk-300"
         >
-          <ShieldCheck aria-hidden className="size-4" />
+          <ShieldCheck aria-hidden className="size-4 shrink-0 max-sm:hidden" />
           {t("pages.admin.moderation")}
         </Link>
       </div>
@@ -190,7 +190,9 @@ export function AdminShell<P extends AdminPanel>({
 
         <div className="min-w-0">
           <header className="mb-6">
-            <UserBar t={t} locale={locale} user={user} />
+            <div className="[&>div]:flex-nowrap [&_button]:whitespace-nowrap">
+              <UserBar t={t} locale={locale} user={user} />
+            </div>
             {back && (
               <Link href={back.href} prefetch={false} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-gold-400 hover:text-gold-300">
                 <span aria-hidden className="mr-1.5">←</span>

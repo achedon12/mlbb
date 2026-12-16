@@ -28,7 +28,7 @@ const URLS = [
   ["/es/a-very-long-address/that-has-to-break/on-a-narrow-phone/without-widening-the-page", 2, 1],
 ];
 
-const REPORTS = {
+const REPORTS = new Map(Object.entries({
   "VisitsSummary.get": (p) =>
     p.get("period") === "day" && p.get("date") === "today"
       ? { nb_uniq_visitors: 512, nb_visits: 640, nb_actions: 2100, bounce_count: 250, sum_visit_length: 90_000 }
@@ -96,13 +96,13 @@ const REPORTS = {
     { label: "patches", nb_events: share(scaleOf(p), 10), subtable: [{ label: "200", nb_events: share(scaleOf(p), 10) }] },
   ],
   "Live.getCounters": () => [{ visits: "18", actions: "64", visitors: "17", visitsConverted: "2" }],
-};
+}));
 
 /** One report, from its query string. */
 export function matomoReport(query) {
   const params = new URLSearchParams(query);
-  const report = REPORTS[params.get("method")];
-  return report ? report(params) : { result: "error", message: `The method '${params.get("method")}' does not exist.` };
+  const report = REPORTS.get(params.get("method"));
+  return typeof report === "function" ? report(params) : { result: "error", message: `The method '${params.get("method")}' does not exist.` };
 }
 
 /** The answer to a bulk request's body. `refuses` names the sites the token cannot see. */

@@ -992,6 +992,24 @@ body {
     .cards-table-cards > tbody > tr.cards-table-empty > td::before {
       content: none;
     }
+    /* The admin panels' tables mix names, states and reasons, and sort by a
+       form: the headings (not buttons there) go, the row's name takes its
+       own line, and each value sits under its label, on two columns. */
+    .admin-panel .cards-table-cards > thead {
+      @apply sr-only;
+    }
+    .admin-panel .cards-table-cards > tbody > tr:not(.cards-table-empty) {
+      @apply grid grid-cols-2 items-start gap-x-4 gap-y-2 px-3 py-2.5;
+    }
+    .admin-panel .cards-table-cards > tbody > tr > th {
+      @apply col-span-2;
+    }
+    .admin-panel .cards-table-cards > tbody > tr:not(.cards-table-empty) > td {
+      @apply block min-w-0 break-words text-left;
+    }
+    .admin-panel .cards-table-cards > tbody > tr:not(.cards-table-empty) > td::before {
+      @apply block text-xs normal-case tracking-normal text-chalk-400;
+    }
   }
 
   .stats-table tbody th > a {

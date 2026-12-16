@@ -48789,5 +48789,13 @@
   "pt|Il manque MATOMO_API_TOKEN, l'adresse ou l'identifiant du site Matomo dans le fichier .env du serveur. Le reste de l'administration fonctionne sans lui.": "",
   "pt|Le jeton MATOMO_API_TOKEN est faux ou périmé, ou son utilisateur n'a pas l'accès en lecture à ce site Matomo.": "",
   "ru|Il manque MATOMO_API_TOKEN, l'adresse ou l'identifiant du site Matomo dans le fichier .env du serveur. Le reste de l'administration fonctionne sans lui.": "",
-  "ru|Le jeton MATOMO_API_TOKEN est faux ou périmé, ou son utilisateur n'a pas l'accès en lecture à ce site Matomo.": ""
+  "ru|Le jeton MATOMO_API_TOKEN est faux ou périmé, ou son utilisateur n'a pas l'accès en lecture à ce site Matomo.": "",
+  "en|Actions récentes": "Recent actions",
+  "it|Actions récentes": "Azioni recenti",
+  "es|Actions récentes": "Acciones recientes",
+  "id|Actions récentes": "Tindakan terbaru",
+  "fil|Actions récentes": "Mga kamakailang aksyon",
+  "th|Actions récentes": "การดำเนินการล่าสุด",
+  "pt|Actions récentes": "Ações recentes",
+  "ru|Actions récentes": "Недавние действия"
 }

@@ -86,7 +86,7 @@ function Gridlines({ max, format, half = true }: { max: number; format: (n: numb
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 flex flex-col justify-between">
       {lines.map((v) => (
-        <div key={v} className="flex items-center gap-2">
+        <div key={v} className="flex h-0 items-center gap-2">
           <span className="w-7 shrink-0 text-right text-[0.65rem] tabular-nums text-chalk-600">{format(v)}</span>
           <span className="h-px flex-1 bg-night-700/80" />
         </div>
@@ -234,7 +234,7 @@ export function FlowColumns({
       <div className="relative mt-3 h-44">
         <div aria-hidden className="pointer-events-none absolute inset-0 flex flex-col justify-between">
           {[max, 0, max].map((v, i) => (
-            <div key={i} className="flex items-center gap-2">
+            <div key={i} className="flex h-0 items-center gap-2">
               <span className="w-7 shrink-0 text-right text-[0.65rem] tabular-nums text-chalk-600">{i === 2 ? `−${format(v)}` : format(v)}</span>
               <span className={cn("h-px flex-1", i === 1 ? "bg-chalk-600/60" : "bg-night-700/80")} />
             </div>
@@ -491,7 +491,7 @@ export function Kpi({
             flat ? "text-chalk-500" : good ? "text-azure-300" : "text-blood-400",
           )}
         >
-          {change !== undefined && <Icon aria-hidden className="size-3.5" />}
+          {change !== undefined && change !== null && <Icon aria-hidden className="size-3.5" />}
           {change === undefined ? <span>{changeLabel}</span> : change === null ? noBase : <span className="font-semibold tabular-nums">{percent.format(change)}</span>}
           {change !== undefined && change !== null && <span className="text-chalk-500">{changeLabel}</span>}
         </span>
