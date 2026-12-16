@@ -8,7 +8,8 @@ import { releasedSkins } from "@/lib/skin-catalog-server";
 import { dayUtc } from "@/lib/quiz";
 import { Prisma } from "@/generated/prisma/client";
 import { detect, pendingTargets, plan, PENDING_DAYS, type GuildTarget, type Sources } from "./announcements";
-import { ANNOUNCEMENT_TYPES, type AnnouncementType } from "./kinds";
+import { ANNOUNCEMENT_TYPES, BOT_UPDATES, DAILY_CHANNEL_FIELDS, type AnnouncementType } from "./kinds";
+import { BOT_UPDATE_NOTES } from "./updates";
 
 /**
  * Announcements against the database: the sources read from the site's data
@@ -40,6 +41,7 @@ export function announcementSources(): Sources {
       starlight: m.starlight.map((s) => `${heroesBySlug.get(s.hero)?.name ?? s.hero} — ${s.name}`),
     })),
     advance: advanceVersions("en").map((v) => ({ version: v.version, title: v.title, date: v.date })),
+    updates: BOT_UPDATE_NOTES,
     tournaments: tournaments.map((t) => ({
       slug: t.slug,
       name: t.name,
@@ -71,7 +73,12 @@ export async function recordAnnouncements(now = new Date()): Promise<number> {
 
 /** Settings columns `pendingTargets` reads: channel, role and failing flag of each type. */
 const TARGET_COLUMNS = Object.fromEntries(
-  ANNOUNCEMENT_TYPES.flatMap((t) => [`${t}ChannelId`, `${t}RoleId`, `${t}Failing`].map((c) => [c, true])),
+  [
+    ...ANNOUNCEMENT_TYPES.flatMap((t) => [`${t}ChannelId`, `${t}RoleId`, `${t}Failing`]),
+    ...DAILY_CHANNEL_FIELDS,
+    "botUpdatesOff",
+    "botUpdatesChannelId",
+  ].map((c) => [c, true]),
 ) as Prisma.GuildSettingsSelect;
 
 /**
@@ -79,7 +86,8 @@ const TARGET_COLUMNS = Object.fromEntries(
  *
  * Only the servers that can receive one of these announcements are read:
  * present, already there when the newest one was made, and with a working
- * channel for at least one of their types; only the columns the targets
+ * channel for at least one of their types (a bot update needs no channel:
+ * every server but those that turned it off); only the columns the targets
  * need. The recorded deliveries are read for those servers only.
  */
 export async function pendingAnnouncements(now = new Date()) {
@@ -94,13 +102,19 @@ export async function pendingAnnouncements(now = new Date()) {
   const types = [...new Set(announcements.map((a) => a.type))].filter((t): t is AnnouncementType =>
     (ANNOUNCEMENT_TYPES as readonly string[]).includes(t),
   );
-  if (!types.length) return [];
+  const update = announcements.some((a) => a.type === BOT_UPDATES);
+  if (!types.length && !update) return [];
   const newest = announcements[announcements.length - 1].createdAt;
   const guilds = await db().guild.findMany({
     where: {
       leftAt: null,
       joinedAt: { lte: newest },
-      settings: { is: { OR: types.map((t) => ({ [`${t}ChannelId`]: { not: null }, [`${t}Failing`]: false })) } },
+      OR: [
+        ...(types.length
+          ? [{ settings: { is: { OR: types.map((t) => ({ [`${t}ChannelId`]: { not: null }, [`${t}Failing`]: false })) } } }]
+          : []),
+        ...(update ? [{ settings: { is: null } }, { settings: { is: { botUpdatesOff: false } } }] : []),
+      ],
     },
     select: { id: true, locale: true, joinedAt: true, settings: { select: TARGET_COLUMNS } },
   });

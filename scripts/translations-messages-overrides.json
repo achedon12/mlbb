@@ -8539,6 +8539,18 @@
     "pages.botUI.dailyExactGold": {
       "fr": "Salon de Bourse pleine",
       "text": "Exact Gold channel"
+    },
+    "pages.botUI.botUpdates": {
+      "fr": "Nouveautés du bot",
+      "text": "What's new in the bot"
+    },
+    "pages.botUI.defaultChannel": {
+      "fr": "Salon par défaut du serveur",
+      "text": "The server's default channel"
+    },
+    "pages.botUI.botUpdatesHelp": {
+      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
+      "text": "A short message when the bot gains features, with no mention. The default channel is the one Discord uses for system messages; if it is unavailable, the bot uses a channel already chosen here."
     }
   },
   "es": {
@@ -13941,6 +13953,18 @@
     "pages.botUI.dailyExactGold": {
       "fr": "Salon de Bourse pleine",
       "text": "Canal de Exact Gold"
+    },
+    "pages.botUI.botUpdates": {
+      "fr": "Nouveautés du bot",
+      "text": "Novedades del bot"
+    },
+    "pages.botUI.defaultChannel": {
+      "fr": "Salon par défaut du serveur",
+      "text": "Canal predeterminado del servidor"
+    },
+    "pages.botUI.botUpdatesHelp": {
+      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
+      "text": "Un mensaje corto cuando el bot gana funciones, sin menciones. El canal predeterminado es el de los mensajes del sistema de Discord; si no está disponible, el bot usa un canal ya elegido aquí."
     }
   },
   "id": {
@@ -21487,6 +21511,18 @@
     "pages.botUI.dailyExactGold": {
       "fr": "Salon de Bourse pleine",
       "text": "Channel Exact Gold"
+    },
+    "pages.botUI.botUpdates": {
+      "fr": "Nouveautés du bot",
+      "text": "Yang baru di bot"
+    },
+    "pages.botUI.defaultChannel": {
+      "fr": "Salon par défaut du serveur",
+      "text": "Channel default server"
+    },
+    "pages.botUI.botUpdatesHelp": {
+      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
+      "text": "Pesan singkat saat bot punya fitur baru, tanpa mention. Channel default adalah channel pesan sistem Discord; jika tidak tersedia, bot memakai channel yang sudah dipilih di sini."
     }
   },
   "it": {
@@ -26893,6 +26929,18 @@
     "pages.botUI.dailyExactGold": {
       "fr": "Salon de Bourse pleine",
       "text": "Canale di Exact Gold"
+    },
+    "pages.botUI.botUpdates": {
+      "fr": "Nouveautés du bot",
+      "text": "Novità del bot"
+    },
+    "pages.botUI.defaultChannel": {
+      "fr": "Salon par défaut du serveur",
+      "text": "Canale predefinito del server"
+    },
+    "pages.botUI.botUpdatesHelp": {
+      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
+      "text": "Un breve messaggio quando il bot ha nuove funzioni, senza menzioni. Il canale predefinito è quello dei messaggi di sistema di Discord; se non è disponibile, il bot usa un canale già scelto qui."
     }
   },
   "fil": {
@@ -42719,6 +42767,18 @@
     "pages.botUI.dailyExactGold": {
       "fr": "Salon de Bourse pleine",
       "text": "Channel ng Exact Gold"
+    },
+    "pages.botUI.botUpdates": {
+      "fr": "Nouveautés du bot",
+      "text": "Ano ang bago sa bot"
+    },
+    "pages.botUI.defaultChannel": {
+      "fr": "Salon par défaut du serveur",
+      "text": "Default na channel ng server"
+    },
+    "pages.botUI.botUpdatesHelp": {
+      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
+      "text": "Maikling mensahe kapag may bagong feature ang bot, walang mention. Ang default na channel ay ang ginagamit ng Discord para sa system messages; kung hindi ito magamit, gagamitin ng bot ang channel na napili na rito."
     }
   },
   "th": {
@@ -57437,6 +57497,18 @@
     "pages.botUI.dailyExactGold": {
       "fr": "Salon de Bourse pleine",
       "text": "ช่อง Exact Gold"
+    },
+    "pages.botUI.botUpdates": {
+      "fr": "Nouveautés du bot",
+      "text": "มีอะไรใหม่ในบอท"
+    },
+    "pages.botUI.defaultChannel": {
+      "fr": "Salon par défaut du serveur",
+      "text": "ช่องเริ่มต้นของเซิร์ฟเวอร์"
+    },
+    "pages.botUI.botUpdatesHelp": {
+      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
+      "text": "ข้อความสั้นๆ เมื่อบอทมีฟีเจอร์ใหม่ โดยไม่แท็กใคร ช่องเริ่มต้นคือช่องข้อความระบบของ Discord หากใช้ไม่ได้ บอทจะใช้ช่องที่เลือกไว้แล้วที่นี่"
     }
   },
   "pt": {
@@ -70091,6 +70163,18 @@
     "pages.botUI.dailyExactGold": {
       "fr": "Salon de Bourse pleine",
       "text": "Canal do Exact Gold"
+    },
+    "pages.botUI.botUpdates": {
+      "fr": "Nouveautés du bot",
+      "text": "Novidades do bot"
+    },
+    "pages.botUI.defaultChannel": {
+      "fr": "Salon par défaut du serveur",
+      "text": "Canal padrão do servidor"
+    },
+    "pages.botUI.botUpdatesHelp": {
+      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
+      "text": "Uma mensagem curta quando o bot ganha funções, sem menções. O canal padrão é o das mensagens do sistema do Discord; se não estiver disponível, o bot usa um canal já escolhido aqui."
     }
   },
   "ru": {
@@ -84245,6 +84329,18 @@
     "pages.botUI.dailyExactGold": {
       "fr": "Salon de Bourse pleine",
       "text": "Канал Exact Gold"
+    },
+    "pages.botUI.botUpdates": {
+      "fr": "Nouveautés du bot",
+      "text": "Новое в боте"
+    },
+    "pages.botUI.defaultChannel": {
+      "fr": "Salon par défaut du serveur",
+      "text": "Канал сервера по умолчанию"
+    },
+    "pages.botUI.botUpdatesHelp": {
+      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
+      "text": "Короткое сообщение о новых функциях бота, без упоминаний. Канал по умолчанию — канал системных сообщений Discord; если он недоступен, бот использует канал, уже выбранный здесь."
     }
   }
 }

@@ -125,6 +125,35 @@ describe.skipIf(!url)("bot database paths", async () => {
     expect(pending[0].targets).toEqual([{ guildId: g(1), channelId: g(901), roleId: null, locale: "it" }]);
   });
 
+  it("offers a bot update to every server but those that turned it off", async () => {
+    const DAY = 86_400_000;
+    const ids = [g(9_001), g(9_002), g(9_003), g(9_004)];
+    // There before the update, unlike the servers synced by this run.
+    await db().guild.createMany({ data: ids.map((id) => ({ id, name: "S", locale: "es", joinedAt: new Date(Date.now() - 6 * DAY) })) });
+    await db().guildSettings.createMany({
+      data: [
+        { guildId: ids[1], botUpdatesOff: true },
+        { guildId: ids[2], botUpdatesChannelId: g(77) },
+        { guildId: ids[3], dailyQuizChannelId: g(78) },
+      ],
+    });
+    const { id } = await db().announcement.create({ data: { type: "botUpdates", key: "9.9.9", payload: {}, createdAt: new Date(Date.now() - 5 * DAY) } });
+    const mine = async () =>
+      ((await pendingAnnouncements()).find((p) => p.type === "botUpdates")?.targets ?? [])
+        .filter((t) => ids.includes(t.guildId))
+        .map((t) => [t.guildId, t.channelId, t.fallbackChannelId])
+        .sort();
+    expect(await mine()).toEqual([
+      [ids[0], null, null],
+      [ids[2], g(77), null],
+      [ids[3], null, g(78)],
+    ]);
+    await recordDeliveries([{ announcementId: id, guildId: ids[0], status: "forbidden" }]);
+    expect((await mine()).map((t) => t[0])).toEqual([ids[2], ids[3]]);
+    await db().announcement.delete({ where: { id } });
+    await db().guild.deleteMany({ where: { id: { in: ids } } });
+  });
+
   it("lists one hour's daily servers, paged by id", async () => {
     const ids = Array.from({ length: DAILY_PAGE + 5 }, (_, i) => g(10 + i));
     await db().guildSettings.createMany({
@@ -223,6 +252,7 @@ describe.skipIf(!url)("bot database paths", async () => {
       dailyMlbbdleChannelId: null,
       dailyQuizChannelId: null, dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null,
       dailyHourUtc: 12,
+      botUpdates: { off: false, channelId: null },
       welcome: { channelId: g(77), message: null },
       goodbye: { channelId: null, message: "Bye {username}" },
       autoRoles: { roleIds: [], botRoleIds: [] },

@@ -14,6 +14,14 @@ export type BotLocale = (typeof BOT_LOCALES)[number];
 export const ANNOUNCEMENT_TYPES = ["patches", "skins", "events", "advanceServer", "esports"] as const;
 export type AnnouncementType = (typeof ANNOUNCEMENT_TYPES)[number];
 
+/**
+ * What's new in the bot itself (`updates.ts`): not an announcement type of
+ * the dashboard's list. It needs no channel: it goes to the server's
+ * default channel unless the owner picked another or turned it off.
+ */
+export const BOT_UPDATES = "botUpdates";
+export type PostType = AnnouncementType | typeof BOT_UPDATES;
+
 export const DAILY_GAMES = ["mlbbdle-classic", "mlbbdle-skill", "quiz"] as const;
 export type DailyGame = (typeof DAILY_GAMES)[number];
 

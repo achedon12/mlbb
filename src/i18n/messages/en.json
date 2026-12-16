@@ -4316,7 +4316,10 @@
       },
       "dailyPickBan": "Pick & Ban channel",
       "dailyDraftSpy": "Draft Spy channel",
-      "dailyExactGold": "Exact Gold channel"
+      "dailyExactGold": "Exact Gold channel",
+      "botUpdates": "What's new in the bot",
+      "defaultChannel": "The server's default channel",
+      "botUpdatesHelp": "A short message when the bot gains features, with no mention. The default channel is the one Discord uses for system messages; if it is unavailable, the bot uses a channel already chosen here."
     },
     "botAdmin": {
       "title": "Bot administration",

@@ -71,6 +71,8 @@ export type GuildSettingsView = {
   dailyDraftSpyChannelId: string | null;
   dailyExactGoldChannelId: string | null;
   dailyHourUtc: number;
+  /** What's new in the bot: `channelId` null for the server's default channel. */
+  botUpdates: { off: boolean; channelId: string | null };
   autoRoles: AutoRoleSetting;
 } & Record<AnnouncementType, AnnouncementSetting> &
   Record<GreetingKind, GreetingSetting>;
@@ -83,6 +85,8 @@ export type SettingsRow = {
   dailyDraftSpyChannelId: string | null;
   dailyExactGoldChannelId: string | null;
   dailyHourUtc: number;
+  botUpdatesOff: boolean;
+  botUpdatesChannelId: string | null;
   autoRoleIds: string[];
   botAutoRoleIds: string[];
   autoRoleFailing: boolean;
@@ -130,6 +134,7 @@ export function settingsView(guildId: string, locale: string, row: SettingsRow |
     dailyDraftSpyChannelId: row?.dailyDraftSpyChannelId ?? null,
     dailyExactGoldChannelId: row?.dailyExactGoldChannelId ?? null,
     dailyHourUtc: row?.dailyHourUtc ?? DEFAULT_DAILY_HOUR,
+    botUpdates: { off: row?.botUpdatesOff ?? false, channelId: row?.botUpdatesChannelId ?? null },
     autoRoles: {
       roleIds: row?.autoRoleIds ?? [],
       botRoleIds: row?.botAutoRoleIds ?? [],
@@ -177,6 +182,8 @@ export const settingsInput = z
     dailyDraftSpyChannelId: optionalId.default(null),
     dailyExactGoldChannelId: optionalId.default(null),
     dailyHourUtc: z.number().int().min(0).max(23),
+    // Absent from a dashboard page opened before this setting: the default.
+    botUpdates: z.object({ off: z.boolean(), channelId: optionalId }).strict().default({ off: false, channelId: null }),
     welcome: greetingInput,
     goodbye: greetingInput,
     /** `roleIds` for the people who join, `botRoleIds` for the bots added. */
@@ -213,6 +220,8 @@ export function checkAgainstGuild(
     const id = value[field];
     if (id && !channels.has(id)) return { ok: false, field };
   }
+  const updates = value.botUpdates.channelId;
+  if (updates && !channels.has(updates)) return { ok: false, field: "botUpdates.channelId" };
   for (const kind of GREETING_KINDS) {
     const id = value[kind].channelId;
     if (id && !channels.has(id)) return { ok: false, field: `${kind}.channelId` };
@@ -292,6 +301,8 @@ export function settingsRow(input: SettingsInput, autoRoles: AutoRoleWrite = OFF
     dailyDraftSpyChannelId: input.dailyDraftSpyChannelId,
     dailyExactGoldChannelId: input.dailyExactGoldChannelId,
     dailyHourUtc: input.dailyHourUtc,
+    botUpdatesOff: input.botUpdates.off,
+    botUpdatesChannelId: input.botUpdates.channelId,
     autoRoleIds: input.autoRoles.roleIds,
     botAutoRoleIds: input.autoRoles.botRoleIds,
     autoRoleFailing: autoRoles.failing,

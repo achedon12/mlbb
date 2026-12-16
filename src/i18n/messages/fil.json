@@ -4316,7 +4316,10 @@
       },
       "dailyPickBan": "Channel ng Pick & Ban",
       "dailyDraftSpy": "Channel ng Draft Spy",
-      "dailyExactGold": "Channel ng Exact Gold"
+      "dailyExactGold": "Channel ng Exact Gold",
+      "botUpdates": "Ano ang bago sa bot",
+      "defaultChannel": "Default na channel ng server",
+      "botUpdatesHelp": "Maikling mensahe kapag may bagong feature ang bot, walang mention. Ang default na channel ay ang ginagamit ng Discord para sa system messages; kung hindi ito magamit, gagamitin ng bot ang channel na napili na rito."
     },
     "botAdmin": {
       "title": "Administration ng bot",

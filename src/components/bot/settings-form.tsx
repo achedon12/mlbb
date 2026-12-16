@@ -62,6 +62,7 @@ function toInput(view: GuildSettingsView): SettingsInput {
     dailyDraftSpyChannelId: view.dailyDraftSpyChannelId,
     dailyExactGoldChannelId: view.dailyExactGoldChannelId,
     dailyHourUtc: view.dailyHourUtc,
+    botUpdates: { off: view.botUpdates.off, channelId: view.botUpdates.channelId },
     welcome: { channelId: view.welcome.channelId, message: view.welcome.message },
     goodbye: { channelId: view.goodbye.channelId, message: view.goodbye.message },
     autoRoles: { roleIds: view.autoRoles.roleIds, botRoleIds: view.autoRoles.botRoleIds },
@@ -370,6 +371,25 @@ export function SettingsForm({
               );
             })}
           </ul>
+          <div className="mt-5 max-w-md space-y-2 border-t border-night-700 pt-5">
+            <Select
+              id={`${ids}-bot-updates`}
+              label={t("pages.botUI.botUpdates")}
+              value={value.botUpdates.off ? "off" : (value.botUpdates.channelId ?? "default")}
+              onChange={(id) =>
+                setValue((v) => ({ ...v, botUpdates: { off: id === "off", channelId: id === "off" || id === "default" ? null : id } }))
+              }
+            >
+              <option value="default">{t("pages.botUI.defaultChannel")}</option>
+              <option value="off">{t("pages.botUI.off")}</option>
+              {channels.map((c) => (
+                <option key={c.id} value={c.id}>
+                  #{c.name}
+                </option>
+              ))}
+            </Select>
+            <p className={HELP}>{t("pages.botUI.botUpdatesHelp")}</p>
+          </div>
         </Section>
 
         <Section id="daily" icon={CalendarClock} title={section("daily").title} lead={t("pages.botUI.dailyLead")} state={count(dailyOn, DAILY_CHANNEL_FIELDS.length)}>

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   detect,
@@ -10,6 +11,9 @@ import {
   type StoredAnnouncement,
 } from "@/lib/bot/announcements";
 import { announcementSources } from "@/lib/bot/announcement-store";
+
+import { BOT_LOCALES } from "@/lib/bot/kinds";
+import { BOT_UPDATE_NOTES } from "@/lib/bot/updates";
 
 const TODAY = "2026-11-14";
 
@@ -32,6 +36,7 @@ function sources(): Sources {
       { month: "2026-10", total: 4, starlight: [] },
     ],
     advance: [{ version: "2.2.20", title: "Advance 2.2.20", date: "2026-11-01" }],
+    updates: [],
     tournaments: [
       { slug: "mpl-id-s18", name: "MPL ID S18", champion: "Bigetron", endDate: "2026-11-08", lastMatch: "2026-11-08" },
       { slug: "msc-2026", name: "MSC 2026", champion: "Team Spirit", endDate: "2026-08-01", lastMatch: "2026-08-01" },
@@ -135,5 +140,52 @@ describe("pending deliveries", () => {
     expect(pendingTargets([announcement], guilds, new Set(), 4)[0].targets).toHaveLength(4);
     const all = new Set(guilds.map((g) => `7|${g.guildId}`));
     expect(pendingTargets([announcement], guilds, all)).toEqual([]);
+  });
+});
+
+describe("bot updates", () => {
+  const note = { version: "1.1.0", date: "2026-11-10", url: "/games", items: BOT_UPDATE_NOTES[0].items };
+
+  it("announces the newest update while it is recent, and never as a silent baseline", () => {
+    const rows = plan(detect({ ...sources(), updates: [note, { ...note, version: "1.0.0" }] }, TODAY), new Set());
+    expect(rows.filter((r) => r.type === "botUpdates")).toEqual([
+      { type: "botUpdates", key: "1.1.0", payload: { version: "1.1.0", url: "/games", items: note.items }, silent: false },
+    ]);
+    expect(detect({ ...sources(), updates: [{ ...note, date: "2026-09-01" }] }, TODAY).some((c) => c.type === "botUpdates")).toBe(false);
+  });
+
+  it("goes to every server that did not turn it off, with or without settings", () => {
+    const update: StoredAnnouncement = { id: 9, type: "botUpdates", key: "1.1.0", payload: {}, createdAt: new Date("2026-11-10T00:00:00Z") };
+    const guild = (guildId: string, settings: GuildTarget["settings"], joinedAt = "2026-11-01T00:00:00Z") => ({ guildId, locale: "en", joinedAt: new Date(joinedAt), settings });
+    const targets = pendingTargets(
+      [update],
+      [
+        guild("1", {}),
+        guild("2", { botUpdatesOff: true }),
+        guild("3", { botUpdatesOff: false, botUpdatesChannelId: "c3" }),
+        guild("4", { patchesChannelId: "broken", patchesFailing: true, dailyQuizChannelId: "quiz" }),
+        guild("5", {}, "2026-11-12T00:00:00Z"),
+        guild("6", {}),
+      ],
+      new Set(["9|6"]),
+    )[0].targets;
+    expect(targets.map((t) => [t.guildId, t.channelId, t.fallbackChannelId])).toEqual([
+      ["1", null, null],
+      ["3", "c3", null],
+      ["4", null, "quiz"],
+    ]);
+  });
+
+  it("has notes for the bot's current version, short and in each of its languages", () => {
+    const { version } = JSON.parse(readFileSync("bot/package.json", "utf8")) as { version: string };
+    expect(BOT_UPDATE_NOTES[0].version).toBe(version);
+    expect(new Set(BOT_UPDATE_NOTES.map((n) => n.version)).size).toBe(BOT_UPDATE_NOTES.length);
+    for (const n of BOT_UPDATE_NOTES) {
+      for (const locale of BOT_LOCALES) {
+        expect(n.items[locale].length).toBe(n.items.en.length);
+        expect(n.items[locale].length).toBeLessThanOrEqual(6);
+        for (const line of n.items[locale]) expect(line.length).toBeLessThanOrEqual(120);
+      }
+    }
   });
 });
