@@ -14,7 +14,7 @@ import { ARENA, createArenaClient } from "./arena-client.mjs";
 import { slugify } from "./heroes.mjs";
 import * as liquipedia from "./liquipedia.mjs";
 import { infoboxFields } from "./liquipedia-game.mjs";
-import { isReleasedHero, releaseState } from "./release.mjs";
+import { isReleasedHero, releaseStart, releaseState } from "./release.mjs";
 
 /** Hero names in an answer of the community API's hero list. */
 export const listedNames = (answer) => (answer?.data?.records ?? []).map((r) => r?.data?.hero?.data?.name).filter(Boolean);
@@ -38,6 +38,12 @@ export async function liquipediaReleaseDates(names, client = liquipedia) {
   return dates;
 }
 
+/** "2026-12-16" written as the catalogue's other dates, "16 December 2026"; anything else as it is. */
+const wikiDate = (text) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(text)
+    ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(releaseStart(text))
+    : text;
+
 /**
  * Gives a hero the wiki has not dated yet ("TBA", often for days after the
  * release) the date on Liquipedia. A hero already dated is left alone.
@@ -48,7 +54,7 @@ export async function fillReleaseDates(heroes, client = liquipedia) {
   for (const h of undated) {
     const date = dates.get(h.name);
     if (!date || releaseState(date) === "unknown") continue;
-    h.release = date;
+    h.release = wikiDate(date);
     h.year = date.match(/\d{4}/)?.[0] ?? h.year;
   }
   return heroes;

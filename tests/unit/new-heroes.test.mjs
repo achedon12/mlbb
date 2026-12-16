@@ -34,6 +34,6 @@ describe("new heroes", () => {
       { name: "Miya", release: "14 July 2016", year: "2016" },
     ];
     await fillReleaseDates(heroes, client({ Dori: page("2026-12-16"), Miya: page("2000-01-01") }));
-    expect(heroes.map((h) => [h.release, h.year])).toEqual([["2026-12-16", "2026"], ["14 July 2016", "2016"]]);
+    expect(heroes.map((h) => [h.release, h.year])).toEqual([["16 December 2026", "2026"], ["14 July 2016", "2016"]]);
   });
 });
