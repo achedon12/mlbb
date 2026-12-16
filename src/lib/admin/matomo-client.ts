@@ -64,8 +64,8 @@ const runtimeEnv = () => ({
   NEXT_PUBLIC_MATOMO_SITE_ID: process.env.NEXT_PUBLIC_MATOMO_SITE_ID,
 });
 
-/** A long period is computed by Matomo on its first request. */
-const TIMEOUT_MS = 12_000;
+/** A long period is computed by Matomo on its first request: 16 s measured for a week of the API site. */
+const TIMEOUT_MS = 40_000;
 
 /** Every report this site reads. All of them only read: nothing else of Matomo's API can be called from here. */
 export const METHODS = [
