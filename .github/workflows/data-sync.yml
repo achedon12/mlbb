@@ -69,6 +69,20 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
+      # Answers of the community API (scripts/arena-client.mjs): a retried step
+      # or a second run the same day reuses them instead of asking again; the
+      # catalogue (hero list, items, emblems, spells) is kept for days, the
+      # measures until the next daily run (the age of each answer is checked by
+      # the client, not by the key). Each run saves its own copy and the next
+      # restores the latest. Never committed: the commit step only adds the
+      # data paths.
+      - name: Community API answers cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/arena
+          key: arena-${{ github.run_id }}
+          restore-keys: arena-
+
       # The community API refuses its ranking endpoint (HTTP 403) to cloud
       # runners and answers the production server: fetch the six ranks through
       # it (six small requests). Without the deploy secrets, or if the server
