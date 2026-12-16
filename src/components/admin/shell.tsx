@@ -190,7 +190,7 @@ export function AdminShell<P extends AdminPanel>({
 
         <div className="min-w-0">
           <header className="mb-6">
-            <div className="[&>div]:flex-nowrap [&_button]:whitespace-nowrap">
+            <div className="[&>div]:flex-nowrap [&_button]:whitespace-nowrap [&_p>span]:whitespace-normal">
               <UserBar t={t} locale={locale} user={user} />
             </div>
             {back && (

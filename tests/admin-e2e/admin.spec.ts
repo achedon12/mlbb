@@ -94,7 +94,7 @@ test("the account page shows the way in to the admin, and no trace of it to othe
   const page = await admin.newPage();
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/fr/account");
-  await page.locator("#account-admin").scrollIntoViewIfNeeded();
+  await expect(page.locator("#account-admin")).toBeVisible();
   await page.screenshot({ path: "test-results/visual/admin-account-entry-360.png", fullPage: true });
   await page.locator('a[href="/fr/account/admin"]').click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Administration du site");
