@@ -202,8 +202,6 @@ export default async function CountersPage({ params }: Params) {
 
   const rankTierList = rankMain && rankMain !== "all" && RANKS_CLASSES.includes(rankMain) ? rankMain : null;
   const links = [
-    { href: `/heroes/${slug}#counters`, label: t("pages.heroCounters.sheetLink", n) },
-    { href: `/heroes/${slug}#builds`, label: t("pages.heroCounters.buildsLink", n) },
     ...(first
       ? [{ href: pathPair(slug, first), label: t("pages.heroCounters.compareLink", { name: h.name, other: nameOf(first) }) }]
       : []),

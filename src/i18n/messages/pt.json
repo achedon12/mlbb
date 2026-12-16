@@ -484,7 +484,8 @@
         "faqBuild": "Qual é a melhor build para {name}?",
         "build": "A versão mais jogada é {name}, todas as classificações combinadas: {items}.",
         "buildEmblem": "O mais jogado é baseado em {name}, todas as classificações combinadas: {items}, com o emblema {emblem}."
-      }
+      },
+      "nextTitle": "Mais sobre {name}"
     },
     "items": {
       "title": "Itens",
@@ -1480,8 +1481,6 @@
       "overview": "{context}, {name} sofre mais contra {weakAgainst} e leva vantagem sobre {strongAgainst}.",
       "overviewNoStrong": "{context}, {name} sofre mais contra {weakAgainst}.",
       "noMeasure": "Nenhuma contramedida para {name} ainda.",
-      "sheetLink": "Página de {name}",
-      "buildsLink": "Builds de {name}",
       "compareLink": "{name} vs {other}",
       "shortLink": "Counters",
       "bestCounters": "Os melhores counters de {name}",
@@ -1672,7 +1671,8 @@
       "altPortrait": "{name} com a skin {skin}, retrato no jogo",
       "others": "Skins de outros heróis",
       "sheetLink": "Ver todas as {n} skins e artes",
-      "collaboration": "Skin de colaboração: {franchise} © seus detentores de direitos, sob licença concedida à Moonton; visual © Moonton. Apenas o retrato é exibido."
+      "collaboration": "Skin de colaboração: {franchise} © seus detentores de direitos, sob licença concedida à Moonton; visual © Moonton. Apenas o retrato é exibido.",
+      "popular": "Skins dos heróis mais jogados"
     },
     "duos": {
       "title": "Melhores duplas com {name}",
@@ -2520,7 +2520,9 @@
       "sourceShop": "Wiki de MLBB: loja (Rename Card)",
       "sourceGuide": "1v9: como mudar o nick em MLBB (guia de terceiros, janeiro de 2025)",
       "drawLink": "Juntando diamantes para uma skin de evento?",
-      "drawLinkAction": "Calcule suas chances de sorteio"
+      "drawLinkAction": "Calcule suas chances de sorteio",
+      "nextTitle": "Apelido pronto? Hora de jogar",
+      "nextLead": "Os três melhores heróis do momento e os jogos de hoje."
     },
     "nicknameUI": {
       "example": "Sombra",

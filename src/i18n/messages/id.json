@@ -484,7 +484,8 @@
         "faqBuild": "Apa build terbaik untuk {name}?",
         "build": "Build yang paling banyak dimainkan di {name}, semua peringkat digabungkan: {items}.",
         "buildEmblem": "Build yang paling banyak dimainkan di {name}, semua peringkat digabungkan: {items}, dengan emblem {emblem}."
-      }
+      },
+      "nextTitle": "Selengkapnya tentang {name}"
     },
     "items": {
       "title": "Item",
@@ -1480,8 +1481,6 @@
       "overview": "{context}, {name} paling menderita dibandingkan {weakAgainst} dan mengambil keuntungan dari {strongAgainst}.",
       "overviewNoStrong": "{context}, {name} paling menderita dibandingkan {weakAgainst}.",
       "noMeasure": "Belum ada tindakan balasan untuk {name}.",
-      "sheetLink": "Halaman hero {name}",
-      "buildsLink": "Build {name}",
       "compareLink": "{name} vs {other}",
       "shortLink": "Counter",
       "bestCounters": "Counter terbaik {name}",
@@ -1672,7 +1671,8 @@
       "altPortrait": "{name} dengan skin {skin}, potret dalam game",
       "others": "Skin hero lainnya",
       "sheetLink": "Lihat {n} skin dan ilustrasi",
-      "collaboration": "Skin kolaborasi: {franchise} © pemegang haknya, berdasarkan lisensi yang diberikan kepada Moonton; visual © Moonton. Hanya potretnya yang ditampilkan."
+      "collaboration": "Skin kolaborasi: {franchise} © pemegang haknya, berdasarkan lisensi yang diberikan kepada Moonton; visual © Moonton. Hanya potretnya yang ditampilkan.",
+      "popular": "Skin hero yang paling banyak dimainkan"
     },
     "duos": {
       "title": "Duo terbaik untuk {name}",
@@ -2520,7 +2520,9 @@
       "sourceShop": "MLBB Wiki: Belanja (Ganti Nama Kartu)",
       "sourceGuide": "1v9: ubah nama panggilan di MLBB (panduan pihak ketiga, Januari 2025)",
       "drawLink": "Menyimpan diamond untuk skin event?",
-      "drawLinkAction": "Hitung peluang draw Anda"
+      "drawLinkAction": "Hitung peluang draw Anda",
+      "nextTitle": "Nickname sudah siap? Saatnya main",
+      "nextLead": "Tiga hero terbaik saat ini, lalu game hari ini."
     },
     "nicknameUI": {
       "example": "Bayangan",

@@ -484,7 +484,8 @@
         "faqBuild": "Qual è la build migliore per {name}?",
         "build": "La build più giocata su {name}, tutti i gradi combinati: {items}.",
         "buildEmblem": "La build più giocata su {name}, tutti i gradi combinati: {items}, con l'emblema {emblem}."
-      }
+      },
+      "nextTitle": "Altro su {name}"
     },
     "items": {
       "title": "Oggetti",
@@ -1480,8 +1481,6 @@
       "overview": "{context}, {name} soffre di più contro {weakAgainst} e prende il vantaggio su {strongAgainst}.",
       "overviewNoStrong": "{context}, {name} soffre di più contro {weakAgainst}.",
       "noMeasure": "Ancora nessuna contromisura per {name}.",
-      "sheetLink": "Scheda di {name}",
-      "buildsLink": "Build di {name}",
       "compareLink": "{name} contro {other}",
       "shortLink": "Counter",
       "bestCounters": "I migliori contatori {name}",
@@ -1672,7 +1671,8 @@
       "altPortrait": "{name} con la skin {skin}, ritratto in gioco",
       "others": "Skin degli altri eroi",
       "sheetLink": "Vedi tutte le {n} skin e illustrazioni",
-      "collaboration": "Skin di collaborazione: {franchise} © dei suoi titolari dei diritti, su licenza concessa a Moonton; immagine © Moonton. Viene visualizzato solo il ritratto."
+      "collaboration": "Skin di collaborazione: {franchise} © dei suoi titolari dei diritti, su licenza concessa a Moonton; immagine © Moonton. Viene visualizzato solo il ritratto.",
+      "popular": "Skin degli eroi più giocati"
     },
     "duos": {
       "title": "Migliori duo con {name}",
@@ -2520,7 +2520,9 @@
       "sourceShop": "Wiki MLBB: negozio (Rename Card)",
       "sourceGuide": "1v9: come cambiare nome in MLBB (guida di terzi, gennaio 2025)",
       "drawLink": "Stai risparmiando diamanti per una skin evento?",
-      "drawLinkAction": "Calcola le tue probabilità di estrazione"
+      "drawLinkAction": "Calcola le tue probabilità di estrazione",
+      "nextTitle": "Nickname pronto? Ora si gioca",
+      "nextLead": "I tre migliori eroi del momento e i giochi di oggi."
     },
     "nicknameUI": {
       "example": "Ombra",

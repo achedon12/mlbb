@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "@/components/link";
+import { ClickTrack } from "@/components/click-track";
+import { GameTiles } from "@/components/game-tiles";
+import { HeroTile } from "@/components/hero-tile";
 import { NicknameGenerator } from "@/components/nickname-generator";
 import { ToolHeader } from "@/components/tool-header";
 import { Foldable } from "@/components/foldable";
@@ -9,6 +12,7 @@ import { dataTool, metaPage } from "@/i18n/seo";
 import { createT, messagesPage } from "@/i18n/translations";
 import { serializeJsonLd } from "@/lib/html";
 import { GUIDE_LENGTH, SHOP_SOURCE, STYLES } from "@/lib/nicknames";
+import { leadersOf, rankingFull } from "@/lib/tier-list";
 import { ToolLayout } from "@/components/tool-layout";
 
 type Params = { params: Promise<{ locale: Locale }> };
@@ -48,6 +52,7 @@ export default async function NicknamePage({ params }: Params) {
     category: "UtilitiesApplication",
   });
   const questions = ["1", "2", "3"] as const;
+  const top = leadersOf(rankingFull, 3);
 
   return (
     <ExtendMessages messages={messagesPage(locale, ["pages.nicknameUI"])}>
@@ -133,6 +138,42 @@ export default async function NicknamePage({ params }: Params) {
         }
       >
         <NicknameGenerator />
+        {/* Nickname in hand: the ranking, then the day's games. */}
+        <ClickTrack category="Nickname">
+          <section aria-labelledby="nickname-next" className="mt-12 border-t border-night-800 pt-8">
+            <h2 id="nickname-next" className="type-section text-chalk-100">
+              {t("pages.nickname.nextTitle")}
+            </h2>
+            <div aria-hidden className="eclat mt-3 h-[3px] w-24" />
+            <p className="mt-3 text-sm text-chalk-400">{t("pages.nickname.nextLead")}</p>
+            <ul className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
+              {top.map((e) => (
+                <li key={e.hero.slug}>
+                  <HeroTile
+                    href={`/heroes/${e.hero.slug}`}
+                    name={e.hero.name}
+                    portrait={e.hero.images.portrait ?? e.hero.images.icon}
+                    sizes="(min-width: 640px) 14rem, 33vw"
+                  />
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-3">
+              <li>
+                <Link
+                  href="/tier-list"
+                  data-track="Also see"
+                  data-track-name="tier-list"
+                  className="group bevel-lg flex h-full flex-col justify-end bg-night-900 p-4 transition-colors hover:bg-night-850"
+                >
+                  <span className="block font-heading text-lg font-bold text-chalk-100 group-hover:text-gold-300">{t("nav.tierList.label")}</span>
+                  <span className="block text-sm text-chalk-400">{t("nav.tierList.desc")}</span>
+                </Link>
+              </li>
+              <GameTiles t={t} silhouette={top[0]?.hero.images.portrait ?? null} />
+            </ul>
+          </section>
+        </ClickTrack>
       </ToolLayout>
     </ExtendMessages>
   );

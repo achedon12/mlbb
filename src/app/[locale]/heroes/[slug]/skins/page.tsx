@@ -12,6 +12,7 @@ import { heroesBySlug, sync } from "@/lib/data";
 import { serializeJsonLd } from "@/lib/html";
 import { rarity, presentRarities } from "@/lib/rarities";
 import { site } from "@/lib/site";
+import { rankingFull } from "@/lib/tier-list";
 import { formatRelease, CURRENCIES, type SkinFull } from "@/lib/skins";
 import { anchorsGallery, elide, heroGallery, heroesWithSkins, titleGallery, type HeroGallery } from "@/lib/hero-skins";
 import type { Hero } from "@/lib/types";
@@ -128,6 +129,14 @@ export default async function HeroSkinsPage({ params }: Params) {
   const previous = neighbours[(position - 1 + neighbours.length) % neighbours.length];
   const next = neighbours[(position + 1) % neighbours.length];
 
+  // The most played heroes of the same role: the galleries a visitor of this one opens next.
+  const popular = rankingFull
+    .filter((e) => e.hero.slug !== h.slug && e.hero.roles.some((r) => h.roles.includes(r)))
+    .filter((e) => heroGallery(e.hero).total > 0 && heroArt(e.hero.slug))
+    .sort((a, b) => b.pickRate - a.pickRate)
+    .slice(0, 4)
+    .map((e) => e.hero);
+
   const image = (path: string, name: string, legend: string, extra: Record<string, string> = {}) => ({
     "@type": "ImageObject",
     contentUrl: absolute(path),
@@ -202,11 +211,6 @@ export default async function HeroSkinsPage({ params }: Params) {
               </li>
             ))}
           </ul>
-          <p>
-            <Link href={`/heroes/${h.slug}`} className="font-semibold text-gold-400 underline-offset-4 hover:underline">
-              ← {t("pages.heroDetail.titleSheet", { name: h.name })}
-            </Link>
-          </p>
         </div>
       </PosterHeader>
 
@@ -299,6 +303,39 @@ export default async function HeroSkinsPage({ params }: Params) {
             </li>
           ))}
         </ol>
+
+        {popular.length > 0 && (
+          <section aria-labelledby="popular-skins" className="mt-12">
+            <h2 id="popular-skins" className="type-section text-chalk-100">
+              {t("pages.heroSkins.popular")}
+            </h2>
+            <div aria-hidden className="eclat mt-3 h-[3px] w-24" />
+            <ul className="mt-5 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+              {popular.map((x) => (
+                <li key={x.slug}>
+                  <Link
+                    href={`/heroes/${x.slug}/skins`}
+                    data-track="Other gallery"
+                    data-track-name={x.slug}
+                    className="scheme-dark group bevel relative block aspect-video overflow-hidden bg-night-800"
+                  >
+                    <Image
+                      src={heroArt(x.slug)!}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 20vw, 50vw"
+                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
+                    <span aria-hidden className="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-night-950 to-transparent" />
+                    <span className="display-caps absolute inset-x-0 bottom-0 truncate px-3 pb-2 text-xl text-chalk-100 group-hover:text-gold-300">
+                      {x.name}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <nav
           aria-label={t("pages.heroSkins.others")}

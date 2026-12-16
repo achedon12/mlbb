@@ -484,7 +484,8 @@
         "faqBuild": "What is the best build for {name}?",
         "build": "The most played {name} build, all ranks combined: {items}.",
         "buildEmblem": "The most played {name} build, all ranks combined: {items}, with the {emblem} emblem."
-      }
+      },
+      "nextTitle": "More on {name}"
     },
     "items": {
       "title": "Items",
@@ -1480,8 +1481,6 @@
       "overview": "{context}, {name} struggles most against {weakAgainst}, and has the edge over {strongAgainst}.",
       "overviewNoStrong": "{context}, {name} struggles most against {weakAgainst}.",
       "noMeasure": "No measured counter for {name} yet.",
-      "sheetLink": "{name} hero page",
-      "buildsLink": "{name} builds",
       "compareLink": "{name} vs {other}",
       "shortLink": "Counters",
       "bestCounters": "Best counters for {name}",
@@ -1672,7 +1671,8 @@
       "altPortrait": "{name} wearing the {skin} skin, in-game portrait",
       "others": "Other heroes' skins",
       "sheetLink": "See all {n} skins and artworks",
-      "collaboration": "Collaboration skin: {franchise} © its rights holders, licensed to Moonton; artwork © Moonton. Only the portrait is shown."
+      "collaboration": "Collaboration skin: {franchise} © its rights holders, licensed to Moonton; artwork © Moonton. Only the portrait is shown.",
+      "popular": "Skins of the most played heroes"
     },
     "duos": {
       "title": "Best {name} duos",
@@ -2520,7 +2520,9 @@
       "sourceShop": "MLBB wiki: Shop (Rename Card)",
       "sourceGuide": "1v9: how to change your name in MLBB (third-party guide, January 2025)",
       "drawLink": "Saving diamonds for an event skin?",
-      "drawLinkAction": "Work out your draw odds"
+      "drawLinkAction": "Work out your draw odds",
+      "nextTitle": "Nickname ready? Time to play",
+      "nextLead": "The three best heroes right now, then today’s games."
     },
     "nicknameUI": {
       "example": "Shadow",

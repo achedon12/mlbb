@@ -92,6 +92,9 @@ const THEMED = [
   { name: "home", path: "/fr", widths: [360, 1440] },
   { name: "hero-layla", path: "/fr/heroes/layla", widths: [360, 1440] },
   { name: "tier-list", path: "/fr/tier-list", widths: [1440] },
+  { name: "hero-skins", path: "/fr/heroes/layla/skins", widths: [360, 1440] },
+  { name: "hero-counters", path: "/fr/heroes/layla/counters", widths: [360, 1440] },
+  { name: "nickname", path: "/fr/tools/nickname", widths: [360, 1440] },
 ];
 
 for (const scheme of ["light", "dark"] as const) {
