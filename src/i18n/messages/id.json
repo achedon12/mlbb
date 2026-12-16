@@ -5797,7 +5797,7 @@
       "change": "Perubahan",
       "noGoal": "Tidak ada gol yang ditentukan di Matomo.",
       "gamesTitle": "Permainan situs",
-      "gamesLead": "Permainan dimulai, selesai, dan dibagikan. Nama-nama itu adalah nama Matomo.",
+      "gamesLead": "Permainan dimulai dan selesai. Nama-nama itu adalah nama Matomo.",
       "otherEvents": "Acara lainnya",
       "apiLead": "Panggilan ke API publik, dihitung oleh server di situs Matomo terpisah.",
       "calls": "Panggilan",

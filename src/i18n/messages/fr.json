@@ -5797,7 +5797,7 @@
       "change": "Variation",
       "noGoal": "Aucun objectif n'est défini dans Matomo.",
       "gamesTitle": "Jeux du site",
-      "gamesLead": "Parties commencées, finies et partagées. Les noms sont ceux de Matomo.",
+      "gamesLead": "Parties commencées et finies. Les noms sont ceux de Matomo.",
       "otherEvents": "Autres événements",
       "apiLead": "Les appels à l'API publique, comptés par le serveur sur un site Matomo à part.",
       "calls": "Appels",

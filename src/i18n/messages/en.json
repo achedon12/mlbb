@@ -5797,7 +5797,7 @@
       "change": "Change",
       "noGoal": "No goal is set up in Matomo.",
       "gamesTitle": "Games on the site",
-      "gamesLead": "Games started, finished and shared. The names are Matomo's own.",
+      "gamesLead": "Games started and finished. The names are Matomo's own.",
       "otherEvents": "Other events",
       "apiLead": "Calls to the public API, counted by the server on a separate Matomo site.",
       "calls": "Calls",

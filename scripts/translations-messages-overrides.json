@@ -8889,8 +8889,8 @@
       "text": "Games on the site"
     },
     "pages.admin.gamesLead": {
-      "fr": "Parties commencées, finies et partagées. Les noms sont ceux de Matomo.",
-      "text": "Games started, finished and shared. The names are Matomo's own."
+      "fr": "Parties commencées et finies. Les noms sont ceux de Matomo.",
+      "text": "Games started and finished. The names are Matomo's own."
     },
     "pages.admin.otherEvents": {
       "fr": "Autres événements",

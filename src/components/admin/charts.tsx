@@ -82,7 +82,8 @@ function TimeTicks({ labels }: { labels: string[] }) {
 }
 
 function Gridlines({ max, format, half = true }: { max: number; format: (n: number) => string; half?: boolean }) {
-  const lines = half ? [max, max / 2, 0] : [max, 0];
+  // No middle line at a half: counts are whole, its label would be rounded wrong.
+  const lines = half && Number.isInteger(max / 2) ? [max, max / 2, 0] : [max, 0];
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 flex flex-col justify-between">
       {lines.map((v) => (
