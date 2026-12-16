@@ -487,6 +487,8 @@
       "advanceBody": "The next changes are on the test server.",
       "esportsTitle": "Esports: {name}",
       "esportsWinner": "Winner: {winner}",
+      "updateTitle": "What's new in MLBBDex",
+      "updateSettings": "Change the channel or turn this off: /setup",
       "testTitle": "MLBBDex test post",
       "testBody": "Announcements will be posted in this channel."
     },

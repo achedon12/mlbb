@@ -12,7 +12,7 @@ const PATCH: Announcement = {
   type: "patches",
   key: "2.1.90",
   payload: { version: "2.1.90", url: "/patch-notes/2.1.90", counts: { buff: 1, nerf: 1, adjust: 0 }, heroes: [] },
-  targets: [{ guildId: GUILD, channelId: CHANNEL, roleId: null, locale: "en" }],
+  targets: [{ guildId: GUILD, channelId: CHANNEL, fallbackChannelId: null, roleId: null, locale: "en" }],
 };
 
 const apiError = (status: number, code?: number) => Object.assign(new Error(`HTTP ${status}`), { status, code });
@@ -188,5 +188,49 @@ describe("daily posts", () => {
     const old = new DailyPoster({ site: make({ number: 65, quiz: null, games: null }), poster: none, siteUrl: "https://mlbbdex.com", botId: "1" });
     expect(await old.run(12, "2026-12-18")).toBe(0);
     expect(none.post).not.toHaveBeenCalled();
+  });
+});
+
+describe("bot updates", () => {
+  const OTHER = "333333333333333333";
+  const update = (target: Partial<Announcement["targets"][number]> = {}): Announcement => ({
+    id: "u1",
+    type: "botUpdates",
+    key: "1.1.0",
+    payload: { version: "1.1.0", url: "/games", items: { en: ["A new game"], fr: ["Un nouveau jeu"] } },
+    targets: [{ guildId: GUILD, channelId: null, fallbackChannelId: null, roleId: null, locale: "fr", ...target }],
+  });
+  const run = async (announcement: Announcement, defaultChannel: string | null) => {
+    const reports: DeliveryReport[] = [];
+    const post = vi.fn(async (_channel: string, _message: unknown) => ({ id: "999999999999999999" }));
+    const service = new DeliveryService({
+      site: { pendingAnnouncements: async () => [announcement], reportDeliveries: async (r) => void reports.push(...r) },
+      poster: { post },
+      siteUrl: "https://mlbbdex.com",
+      ownsChannel: async (_guild, channel) => channel === CHANNEL || channel === OTHER,
+      defaultChannel: async () => defaultChannel,
+    });
+    await service.flush();
+    return { post, reports };
+  };
+
+  it("posts once in the server's default channel, in its language, pinging nobody", async () => {
+    const { post } = await run(update({ fallbackChannelId: OTHER }), CHANNEL);
+    expect(post).toHaveBeenCalledTimes(1);
+    const [channel, message] = post.mock.calls[0]!;
+    expect(channel).toBe(CHANNEL);
+    expect(JSON.stringify(message)).toContain("Un nouveau jeu");
+    expect(message).toMatchObject({ allowed_mentions: { parse: [], roles: [] } });
+  });
+
+  it("prefers the owner's channel, and falls back to one they already chose", async () => {
+    expect((await run(update({ channelId: OTHER }), CHANNEL)).post.mock.calls[0]![0]).toBe(OTHER);
+    expect((await run(update({ fallbackChannelId: OTHER }), null)).post.mock.calls[0]![0]).toBe(OTHER);
+  });
+
+  it("posts nowhere without a usable channel, and says so", async () => {
+    const { post, reports } = await run(update(), null);
+    expect(post).not.toHaveBeenCalled();
+    expect(reports).toEqual([{ announcementId: "u1", guildId: GUILD, status: "forbidden", error: "no default channel" }]);
   });
 });

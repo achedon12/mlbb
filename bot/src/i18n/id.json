@@ -487,6 +487,8 @@
       "advanceBody": "Perubahan berikutnya ada di server uji.",
       "esportsTitle": "Esports: {name}",
       "esportsWinner": "Pemenang: {winner}",
+      "updateTitle": "Yang baru di MLBBDex",
+      "updateSettings": "Ganti channel atau matikan: /pengaturan",
       "testTitle": "Pesan uji MLBBDex",
       "testBody": "Pengumuman akan diposting di channel ini."
     },

@@ -1,6 +1,6 @@
 {
   "name": "mlbbdex-bot",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "MLBBDex Discord bot: heroes, builds, counters, tier lists, patch notes and the daily MLBBdle and quiz from mlbbdex.com, in five languages.",
   "author": "achedon12 <82544800+achedon12@users.noreply.github.com> (https://github.com/achedon12)",

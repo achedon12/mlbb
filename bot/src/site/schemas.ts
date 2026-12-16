@@ -18,6 +18,10 @@ export const unwrap = <T extends z.ZodType>(schema: T) =>
 export const ANNOUNCEMENT_TYPES = ["patches", "skins", "events", "advanceServer", "esports"] as const;
 export type AnnouncementType = (typeof ANNOUNCEMENT_TYPES)[number];
 
+/** The dashboard's types, and the bot's own updates (no channel of their own, see `delivery.ts`). */
+export const POST_TYPES = [...ANNOUNCEMENT_TYPES, "botUpdates"] as const;
+export type PostType = (typeof POST_TYPES)[number];
+
 const channelSetting = z
   .object({ channelId: snowflake.nullable().catch(null), roleId: snowflake.nullable().catch(null), failing: z.boolean().catch(false) })
   .catch({ channelId: null, roleId: null, failing: false });
@@ -245,7 +249,9 @@ export const roleMenuList = unwrap(
 
 export const announcementTarget = z.object({
   guildId: snowflake,
-  channelId: snowflake,
+  /** Null: the server's default channel (bot updates only). */
+  channelId: snowflake.nullable(),
+  fallbackChannelId: snowflake.nullable().catch(null).default(null),
   roleId: snowflake.nullable().catch(null),
   locale,
 });
@@ -253,7 +259,7 @@ export type AnnouncementTarget = z.infer<typeof announcementTarget>;
 
 export const announcement = z.object({
   id: z.union([z.string().min(1).max(64), z.number().int()]).transform(String),
-  type: z.enum(ANNOUNCEMENT_TYPES),
+  type: z.enum(POST_TYPES),
   key: z.string().max(200),
   payload: z.unknown(),
   targets: z.array(announcementTarget).max(10_000),
@@ -306,7 +312,13 @@ export const PAYLOADS = {
     url: path,
     winner: z.string().max(120).nullable().optional(),
   }),
-} satisfies Record<AnnouncementType, z.ZodType>;
+  /** The update's lines, per language; English always there. */
+  botUpdates: z.object({
+    version: text(20),
+    url: path,
+    items: z.object({ en: z.array(text(300)).min(1).max(6) }).catchall(z.array(text(300)).min(1).max(6)),
+  }),
+} satisfies Record<PostType, z.ZodType>;
 
 // ─── Daily games ───────────────────────────────────────────────────────
 

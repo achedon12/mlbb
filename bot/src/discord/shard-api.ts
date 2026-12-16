@@ -46,6 +46,8 @@ export interface VoiceChannelChoice {
  * need it), Manage Channels and Move Members (temporary voice channels).
  */
 export interface GuildLists {
+  /** Discord's system channel of the server, when the bot may post in it. */
+  defaultChannelId: string | null;
   channels: ChannelChoice[];
   roles: RoleChoice[];
   manageRoles: boolean;
@@ -196,6 +198,7 @@ export function createShardApi(client: Client, hooks: ShardHooks = {}): ShardApi
         .sort((a, b) => ("rawPosition" in a && "rawPosition" in b ? a.rawPosition - b.rawPosition : 0))
         .map((c) => ({ id: c.id, name: c.name, category: c.parent?.name ?? null }));
       return {
+        defaultChannelId: channels.some((c) => c.id === guild.systemChannelId) ? guild.systemChannelId : null,
         channels: channels.slice(0, 500),
         roles,
         manageRoles: me.permissions.has(PermissionFlagsBits.ManageRoles),
