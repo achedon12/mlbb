@@ -118,6 +118,17 @@ async function readSubscribers(): Promise<Subscriber[]> {
   return Array.isArray(registry?.abonnes) ? registry.abonnes : [];
 }
 
+/** Who is subscribed, as figures: creation dates and languages, never an address or a key. */
+export async function subscriberFigures(): Promise<{ created: string[]; locales: { locale: string; count: number }[] }> {
+  const subscribers = await readSubscribers();
+  const locales = new Map<string, number>();
+  for (const s of subscribers) locales.set(s.langue, (locales.get(s.langue) ?? 0) + 1);
+  return {
+    created: subscribers.map((s) => s.cree),
+    locales: [...locales].map(([locale, count]) => ({ locale, count })).sort((a, b) => b.count - a.count),
+  };
+}
+
 function editSubscribers<R>(edit: (subscribers: Subscriber[]) => { subscribers: Subscriber[] | null; result: R }): Promise<R> {
   return serially(async () => {
     const { subscribers, result } = edit(await readSubscribers());

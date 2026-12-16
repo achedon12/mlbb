@@ -107,7 +107,8 @@ describe("client catalog per page", () => {
     expect([...requiredSections(layout)]).toEqual([]);
   });
 
-  it("each page provides the page sections of its client components", () => {
+  // Reads the import graph of every page: several seconds on a busy machine.
+  it("each page provides the page sections of its client components", { timeout: 30_000 }, () => {
     const missing = pages.flatMap((page) => {
       const data = provided(page);
       return [...requiredSections(page)]

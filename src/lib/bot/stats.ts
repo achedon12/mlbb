@@ -128,7 +128,7 @@ export function pivot(rows: { key: string; name: string; value: number }[], keys
  * which a request waits five seconds for. A panel firing twenty at once
  * would hold the pool from the bot's own calls.
  */
-async function limited<T extends readonly (() => Promise<unknown>)[]>(
+export async function limited<T extends readonly (() => Promise<unknown>)[]>(
   tasks: T,
   concurrency = 3,
 ): Promise<{ [K in keyof T]: Awaited<ReturnType<T[K]>> }> {
@@ -167,7 +167,8 @@ type KindRow = { kind: "join" | "leave"; key: string; value: number };
 type CurrentRow<T> = T & { current: boolean };
 type CommandTotals = { total: number; errors: number; p95: number; guilds: number };
 
-const GUILD_FAILING = [
+/** Settings the bot could not act on since they were saved. */
+export const GUILD_FAILING = [
   "patchesFailing",
   "skinsFailing",
   "eventsFailing",
@@ -175,35 +176,16 @@ const GUILD_FAILING = [
   "esportsFailing",
   "welcomeFailing",
   "goodbyeFailing",
+  "autoRoleFailing",
 ] as const;
 
-export async function adminStats(window: StatsWindow, now = new Date()) {
-  const p = periodOf(window, now);
-  const { since, previousSince: before, pattern } = p;
-  // Daily games are per puzzle day: the window's days, and a week at least
-  // for the chart (two bars for "24 h" say nothing).
-  const days = daysBetween(since, now);
-  const previousDays = daysBetween(before, new Date(since.getTime() - 1));
-  const chartDays = days.length >= 7 ? days : daysBetween(new Date(now.getTime() - 6 * DAY_MS), now);
-
-  const [
-    guildTotals,
-    flowRows,
-    biggest,
-    locales,
-    commandTotals,
-    byCommand,
-    commandRows,
-    p95Rows,
-    topGuilds,
-    commandLocales,
-    deliveryRows,
-    recentFailures,
-    failing,
-    playerRows,
-    playerTotals,
-    voteRows,
-  ] = await limited([
+/**
+ * The figures by subject, one function each, so that a section of the panel
+ * runs its own queries only; the overview runs them all (`adminStats`).
+ */
+export async function serverStats(window: StatsWindow, now = new Date()) {
+  const { since, previousSince: before, pattern, keys } = periodOf(window, now);
+  const [totals, flowRows, biggest, locales, failing] = await limited([
     () => db().$queryRaw<GuildTotals[]>`
       SELECT
         (COUNT(*) FILTER (WHERE "leftAt" IS NULL))::int AS "active",
@@ -230,6 +212,29 @@ export async function adminStats(window: StatsWindow, now = new Date()) {
         select: { id: true, name: true, icon: true, memberCount: true, locale: true },
       }),
     () => db().guild.groupBy({ by: ["locale"], where: { leftAt: null }, _count: { _all: true } }),
+    () => db().guildSettings.count({ where: { OR: GUILD_FAILING.map((f) => ({ [f]: true })), guild: { leftAt: null } } }),
+  ] as const);
+  const g = totals[0];
+  return {
+    active: g.active,
+    activeBefore: g.activeBefore,
+    members: { current: g.members, previous: g.membersBefore },
+    left: g.left,
+    failing,
+    joins: { current: g.joins, previous: g.joinsBefore },
+    leaves: { current: g.leaves, previous: g.leavesBefore },
+    flow: pivot(
+      flowRows.map((r) => ({ key: r.key, name: r.kind, value: r.value })),
+      keys,
+    ).map((r) => ({ key: r.key, joins: r.values.join ?? 0, leaves: r.values.leave ?? 0 })),
+    biggest,
+    locales: locales.map((l) => ({ locale: l.locale, count: l._count._all })).sort((a, b) => b.count - a.count),
+  };
+}
+
+export async function commandStats(window: StatsWindow, now = new Date()) {
+  const { since, previousSince: before, pattern, keys } = periodOf(window, now);
+  const [commandTotals, byCommand, commandRows, p95Rows, topGuilds, commandLocales] = await limited([
     () => db().$queryRaw<CurrentRow<CommandTotals>[]>`
       SELECT ("createdAt" >= ${since}) AS "current", COUNT(*)::int AS "total",
              (COUNT(*) FILTER (WHERE NOT "ok"))::int AS "errors",
@@ -262,6 +267,34 @@ export async function adminStats(window: StatsWindow, now = new Date()) {
         orderBy: { _count: { locale: "desc" } },
         take: 8,
       }),
+  ] as const);
+  const totalsOf = (current: boolean): CommandTotals =>
+    commandTotals.find((r) => r.current === current) ?? { total: 0, errors: 0, p95: 0, guilds: 0 };
+  const cmd = totalsOf(true);
+  const cmdBefore = totalsOf(false);
+  const rate = (t: CommandTotals) => (t.total ? t.errors / t.total : 0);
+  const series = byCommand.slice(0, STACKED_COMMANDS).map((c) => c.command);
+  const p95ByKey = new Map(p95Rows.map((r) => [r.key, Number(r.value)]));
+  const perBucket = stackCommands(commandRows, keys, series).map((b) => ({ ...b, p95: p95ByKey.get(b.key) ?? 0 }));
+  const hasOther = perBucket.some((b) => (b.values[OTHER] ?? 0) > 0);
+  return {
+    total: cmd.total,
+    errors: cmd.errors,
+    errorRate: rate(cmd),
+    p95: cmd.p95,
+    previous: { total: cmdBefore.total, errorRate: rate(cmdBefore), p95: cmdBefore.p95 },
+    activeGuilds: { current: cmd.guilds, previous: cmdBefore.guilds },
+    top: byCommand,
+    series: hasOther ? [...series, OTHER] : series,
+    perBucket,
+    locales: commandLocales.map((l) => ({ locale: l.locale, count: l._count._all })),
+    topGuilds: topGuilds.map((t) => ({ ...t, name: t.name ?? t.id })),
+  };
+}
+
+export async function announcementStats(window: StatsWindow, now = new Date()) {
+  const { since, previousSince: before, pattern, keys } = periodOf(window, now);
+  const [deliveryRows, recentFailures, bucketRows] = await limited([
     () => db().$queryRaw<CurrentRow<{ type: string; status: string; count: number }>[]>`
       SELECT (d."sentAt" >= ${since}) AS "current", a."type", d."status", COUNT(*)::int AS "count"
       FROM "Delivery" d JOIN "Announcement" a ON a."id" = d."announcementId"
@@ -279,35 +312,10 @@ export async function adminStats(window: StatsWindow, now = new Date()) {
           announcement: { select: { type: true, key: true } },
         },
       }),
-    () => db().guildSettings.count({ where: { OR: GUILD_FAILING.map((f) => ({ [f]: true })), guild: { leftAt: null } } }),
     () => db().$queryRaw<{ key: string; name: string; value: number }[]>`
-      SELECT "day" AS "key", "game" AS "name", COUNT(DISTINCT "discordUserId")::int AS "value"
-      FROM "DailyResult" WHERE "day" >= ${chartDays[0]} GROUP BY 1, 2`,
-    () => db().$queryRaw<CurrentRow<{ players: number; results: number }>[]>`
-      SELECT ("day" >= ${days[0]}) AS "current", COUNT(DISTINCT "discordUserId")::int AS "players", COUNT(*)::int AS "results"
-      FROM "DailyResult" WHERE "day" >= ${previousDays[0] ?? days[0]} GROUP BY 1`,
-    () => db().$queryRaw<CurrentRow<{ list: string; count: number }>[]>`
-      SELECT ("createdAt" >= ${since}) AS "current", "list", COUNT(*)::int AS "count"
-      FROM "Vote" WHERE "createdAt" >= ${before} GROUP BY 1, 2`,
+      SELECT to_char("sentAt", ${pattern}) AS "key", "status" AS "name", COUNT(*)::int AS "value"
+      FROM "Delivery" WHERE "sentAt" >= ${since} GROUP BY 1, 2`,
   ] as const);
-
-  const g = guildTotals[0];
-  const totalsOf = (current: boolean): CommandTotals =>
-    commandTotals.find((r) => r.current === current) ?? { total: 0, errors: 0, p95: 0, guilds: 0 };
-  const cmd = totalsOf(true);
-  const cmdBefore = totalsOf(false);
-  const playersOf = (current: boolean) => playerTotals.find((r) => r.current === current) ?? { players: 0, results: 0 };
-
-  const flow = pivot(
-    flowRows.map((r) => ({ key: r.key, name: r.kind, value: r.value })),
-    p.keys,
-  ).map((r) => ({ key: r.key, joins: r.values.join ?? 0, leaves: r.values.leave ?? 0 }));
-
-  const series = byCommand.slice(0, STACKED_COMMANDS).map((c) => c.command);
-  const p95ByKey = new Map(p95Rows.map((r) => [r.key, Number(r.value)]));
-  const perBucket = stackCommands(commandRows, p.keys, series).map((b) => ({ ...b, p95: p95ByKey.get(b.key) ?? 0 }));
-  const hasOther = perBucket.some((b) => (b.values[OTHER] ?? 0) > 0);
-
   const types = new Map<string, { type: string; sent: number; failed: number; forbidden: number }>();
   let sentBefore = 0;
   let failedBefore = 0;
@@ -326,69 +334,92 @@ export async function adminStats(window: StatsWindow, now = new Date()) {
   const sent = byType.reduce((n, t) => n + t.sent, 0);
   const failed = byType.reduce((n, t) => n + t.failed + t.forbidden, 0);
 
-  const games = [...new Set(playerRows.map((r) => r.name))].sort();
-  const votesOf = (current: boolean) => voteRows.filter((r) => r.current === current).reduce((n, r) => n + r.count, 0);
+  return {
+    sent,
+    failed,
+    previous: { sent: sentBefore, failed: failedBefore },
+    perBucket: pivot(bucketRows, keys),
+    byType,
+    recentFailures: recentFailures.map((f) => ({
+      status: f.status,
+      error: f.error,
+      sentAt: f.sentAt.toISOString(),
+      guild: f.guild.name,
+      type: f.announcement.type,
+      key: f.announcement.key,
+    })),
+  };
+}
 
+export async function dailyStats(window: StatsWindow, now = new Date()) {
+  const { since, previousSince: before } = periodOf(window, now);
+  // Daily games are per puzzle day: the window's days, and a week at least
+  // for the chart (two bars for "24 h" say nothing).
+  const days = daysBetween(since, now);
+  const previousDays = daysBetween(before, new Date(since.getTime() - 1));
+  const chartDays = days.length >= 7 ? days : daysBetween(new Date(now.getTime() - 6 * DAY_MS), now);
+  const [playerRows, playerTotals, topGuilds] = await limited([
+    () => db().$queryRaw<{ key: string; name: string; value: number }[]>`
+      SELECT "day" AS "key", "game" AS "name", COUNT(DISTINCT "discordUserId")::int AS "value"
+      FROM "DailyResult" WHERE "day" >= ${chartDays[0]} GROUP BY 1, 2`,
+    () => db().$queryRaw<CurrentRow<{ players: number; results: number; guilds: number }>[]>`
+      SELECT ("day" >= ${days[0]}) AS "current", COUNT(DISTINCT "discordUserId")::int AS "players", COUNT(*)::int AS "results",
+             COUNT(DISTINCT "guildId")::int AS "guilds"
+      FROM "DailyResult" WHERE "day" >= ${previousDays[0] ?? days[0]} GROUP BY 1`,
+    () => db().$queryRaw<{ id: string; name: string | null; players: number; results: number }[]>`
+      SELECT r."guildId" AS "id", g."name", COUNT(DISTINCT r."discordUserId")::int AS "players", COUNT(*)::int AS "results"
+      FROM "DailyResult" r LEFT JOIN "Guild" g ON g."id" = r."guildId"
+      WHERE r."day" >= ${days[0]} GROUP BY 1, 2 ORDER BY "results" DESC, 1 ASC LIMIT 8`,
+  ] as const);
+  const of = (current: boolean) => playerTotals.find((r) => r.current === current) ?? { players: 0, results: 0, guilds: 0 };
+  return {
+    games: [...new Set(playerRows.map((r) => r.name))].sort(),
+    perDay: pivot(playerRows, chartDays).map((r) => ({ day: r.key, values: r.values })),
+    players: of(true).players,
+    playersBefore: of(false).players,
+    results: { current: of(true).results, previous: of(false).results },
+    guilds: { current: of(true).guilds, previous: of(false).guilds },
+    topGuilds: topGuilds.map((t) => ({ ...t, name: t.name ?? t.id })),
+  };
+}
+
+async function voteStats(window: StatsWindow, now = new Date()) {
+  const { since, previousSince: before } = periodOf(window, now);
+  const [rows] = await limited([
+    () => db().$queryRaw<CurrentRow<{ list: string; count: number }>[]>`
+      SELECT ("createdAt" >= ${since}) AS "current", "list", COUNT(*)::int AS "count"
+      FROM "Vote" WHERE "createdAt" >= ${before} GROUP BY 1, 2`,
+  ] as const);
+  const of = (current: boolean) => rows.filter((r) => r.current === current).reduce((n, r) => n + r.count, 0);
+  return { current: of(true), previous: of(false), byList: rows.filter((r) => r.current).map((r) => ({ list: r.list, count: r.count })) };
+}
+
+/** Every figure of the overview. One subject after the other: at most three queries at a time, as ever. */
+export async function adminStats(window: StatsWindow, now = new Date()) {
+  const p = periodOf(window, now);
+  const servers = await serverStats(window, now);
+  const commands = await commandStats(window, now);
+  const announcements = await announcementStats(window, now);
+  const daily = await dailyStats(window, now);
+  const votes = await voteStats(window, now);
   return {
     window,
     bucket: p.bucket,
     keys: p.keys,
-    since: since.toISOString(),
+    since: p.since.toISOString(),
     kpis: {
-      servers: { current: g.active, previous: g.activeBefore },
-      members: { current: g.members, previous: g.membersBefore },
-      commands: { current: cmd.total, previous: cmdBefore.total },
-      players: { current: playersOf(true).players, previous: playersOf(false).players },
-      errorRate: { current: cmd.total ? cmd.errors / cmd.total : 0, previous: cmdBefore.total ? cmdBefore.errors / cmdBefore.total : 0 },
-      p95: { current: cmd.p95, previous: cmdBefore.p95 },
+      servers: { current: servers.active, previous: servers.activeBefore },
+      members: servers.members,
+      commands: { current: commands.total, previous: commands.previous.total },
+      players: { current: daily.players, previous: daily.playersBefore },
+      errorRate: { current: commands.errorRate, previous: commands.previous.errorRate },
+      p95: { current: commands.p95, previous: commands.previous.p95 },
     },
-    servers: {
-      active: g.active,
-      left: g.left,
-      failing,
-      joins: { current: g.joins, previous: g.joinsBefore },
-      leaves: { current: g.leaves, previous: g.leavesBefore },
-      flow,
-      biggest,
-      locales: locales.map((l) => ({ locale: l.locale, count: l._count._all })).sort((a, b) => b.count - a.count),
-    },
-    commands: {
-      total: cmd.total,
-      errors: cmd.errors,
-      errorRate: cmd.total ? cmd.errors / cmd.total : 0,
-      p95: cmd.p95,
-      activeGuilds: { current: cmd.guilds, previous: cmdBefore.guilds },
-      top: byCommand,
-      series: hasOther ? [...series, OTHER] : series,
-      perBucket,
-      locales: commandLocales.map((l) => ({ locale: l.locale, count: l._count._all })),
-      topGuilds: topGuilds.map((t) => ({ ...t, name: t.name ?? t.id })),
-    },
-    announcements: {
-      sent,
-      failed,
-      previous: { sent: sentBefore, failed: failedBefore },
-      byType,
-      recentFailures: recentFailures.map((f) => ({
-        status: f.status,
-        error: f.error,
-        sentAt: f.sentAt.toISOString(),
-        guild: f.guild.name,
-        type: f.announcement.type,
-        key: f.announcement.key,
-      })),
-    },
-    daily: {
-      games,
-      perDay: pivot(playerRows, chartDays).map((r) => ({ day: r.key, values: r.values })),
-      players: playersOf(true).players,
-      results: { current: playersOf(true).results, previous: playersOf(false).results },
-    },
-    votes: {
-      current: votesOf(true),
-      previous: votesOf(false),
-      byList: voteRows.filter((r) => r.current).map((r) => ({ list: r.list, count: r.count })),
-    },
+    servers,
+    commands,
+    announcements,
+    daily,
+    votes,
   };
 }
 

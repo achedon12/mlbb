@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { DexHead } from "@/components/dex-states";
 import { useT } from "@/i18n/provider";
 import { cn } from "@/lib/utils";
+import { HELP } from "./form-classes";
 
 /**
  * Building blocks of the bot dashboard's settings form: the section cards,
@@ -16,15 +17,7 @@ import { cn } from "@/lib/utils";
  * (over 7:1 and 6:1), errors blood-400 (5.6:1), never below WCAG AA.
  */
 
-/** A select or text field: 16 px text (no zoom on phones), 44 px tall. */
-export const FIELD =
-  "bevel-sm min-h-11 w-full border border-night-600 bg-night-850 px-3 py-2 text-base text-chalk-100 transition-colors hover:border-night-600 focus-visible:border-gold-400 disabled:cursor-not-allowed disabled:opacity-60";
-export const LABEL = "block text-sm font-semibold text-chalk-200";
-export const HELP = "text-sm leading-relaxed text-chalk-400";
-export const BUTTON =
-  "bevel-sm inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60";
-export const PRIMARY = cn(BUTTON, "bg-gold-400 text-night-950 hover:bg-gold-300");
-export const SECONDARY = cn(BUTTON, "border border-night-600 bg-night-800 text-chalk-100 hover:border-gold-500/70 hover:bg-night-700");
+export { BUTTON, FIELD, HELP, LABEL, PRIMARY, SECONDARY } from "./form-classes";
 
 export type SectionState = { kind: "on" | "off" | "attention"; text: string };
 

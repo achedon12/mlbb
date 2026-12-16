@@ -1384,10 +1384,6 @@
       "fr": "commandes",
       "text": "commands"
     },
-    "pages.botAdmin.failingServers": {
-      "fr": "Réglages en échec",
-      "text": "Failing settings"
-    },
     "pages.botAdmin.kpi.activeGuilds": {
       "fr": "Serveurs où le bot est utilisé",
       "text": "Servers using the bot"
@@ -1428,10 +1424,6 @@
       "fr": "Node",
       "text": "Node"
     },
-    "pages.botAdmin.opsTitle": {
-      "fr": "Exploitation",
-      "text": "Operations"
-    },
     "pages.botAdmin.perBucket.day": {
       "fr": "Commandes par jour",
       "text": "Commands per day"
@@ -1463,10 +1455,6 @@
     "pages.botAdmin.status.degraded": {
       "fr": "Dégradé",
       "text": "Degraded"
-    },
-    "pages.botAdmin.updated": {
-      "fr": "Chiffres de {time} UTC",
-      "text": "Figures as of {time} UTC"
     },
     "pages.botDashboard.addBotLead": {
       "fr": "Un serveur que vous gérez n'apparaît pas ? Invitez-y MLBBDex, puis revenez ici.",
@@ -8551,6 +8539,1054 @@
     "pages.botUI.botUpdatesHelp": {
       "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
       "text": "A short message when the bot gains features, with no mention. The default channel is the one Discord uses for system messages; if it is unavailable, the bot uses a channel already chosen here."
+    },
+    "pages.admin.title": {
+      "fr": "Administration du site",
+      "text": "Site administration"
+    },
+    "pages.admin.loading": {
+      "fr": "Chargement des chiffres…",
+      "text": "Loading the figures…"
+    },
+    "pages.admin.moderation": {
+      "fr": "Modération",
+      "text": "Moderation"
+    },
+    "pages.admin.panels.site": {
+      "fr": "Site",
+      "text": "Site"
+    },
+    "pages.admin.panels.bot": {
+      "fr": "Bot Discord",
+      "text": "Discord bot"
+    },
+    "pages.admin.nav.site.overview": {
+      "fr": "Vue d'ensemble",
+      "text": "Overview"
+    },
+    "pages.admin.nav.site.audience": {
+      "fr": "Audience",
+      "text": "Audience"
+    },
+    "pages.admin.nav.site.pages": {
+      "fr": "Pages",
+      "text": "Pages"
+    },
+    "pages.admin.nav.site.events": {
+      "fr": "Événements",
+      "text": "Events"
+    },
+    "pages.admin.nav.site.api": {
+      "fr": "API publique",
+      "text": "Public API"
+    },
+    "pages.admin.nav.site.community": {
+      "fr": "Communauté",
+      "text": "Community"
+    },
+    "pages.admin.nav.bot.overview": {
+      "fr": "Vue d'ensemble",
+      "text": "Overview"
+    },
+    "pages.admin.nav.bot.servers": {
+      "fr": "Serveurs",
+      "text": "Servers"
+    },
+    "pages.admin.nav.bot.commands": {
+      "fr": "Commandes",
+      "text": "Commands"
+    },
+    "pages.admin.nav.bot.announcements": {
+      "fr": "Annonces",
+      "text": "Announcements"
+    },
+    "pages.admin.nav.bot.games": {
+      "fr": "Jeux du jour",
+      "text": "Daily games"
+    },
+    "pages.admin.nav.bot.system": {
+      "fr": "Système",
+      "text": "System"
+    },
+    "pages.admin.entry.site": {
+      "fr": "Audience, pages, API, communauté",
+      "text": "Audience, pages, API, community"
+    },
+    "pages.admin.entry.bot": {
+      "fr": "État, serveurs, annonces, sauvegardes",
+      "text": "Status, servers, announcements, backups"
+    },
+    "pages.admin.entry.moderation": {
+      "fr": "Rien à traiter",
+      "text": "Nothing to handle"
+    },
+    "pages.admin.entry.open": {
+      "fr": "À traiter : {count}",
+      "text": "To handle: {count}"
+    },
+    "pages.admin.attention": {
+      "fr": "À surveiller",
+      "text": "Needs attention"
+    },
+    "pages.admin.allClear": {
+      "fr": "Rien à signaler : tout fonctionne.",
+      "text": "Nothing to report: everything is running."
+    },
+    "pages.admin.nothingWaiting": {
+      "fr": "Aucun signalement en attente.",
+      "text": "No report is waiting."
+    },
+    "pages.admin.oldest": {
+      "fr": "(le plus ancien date de {age})",
+      "text": "(the oldest is {age} old)"
+    },
+    "pages.admin.openReports": {
+      "fr": "Signalements à modérer",
+      "text": "Reports to moderate"
+    },
+    "pages.admin.openDataReports": {
+      "fr": "Erreurs signalées sur les données",
+      "text": "Data errors reported"
+    },
+    "pages.admin.figures": {
+      "fr": "Chiffres de la période",
+      "text": "Figures for the period"
+    },
+    "pages.admin.details": {
+      "fr": "Détails",
+      "text": "Details"
+    },
+    "pages.admin.windows.7d": {
+      "fr": "7 jours",
+      "text": "7 days"
+    },
+    "pages.admin.windows.28d": {
+      "fr": "28 jours",
+      "text": "28 days"
+    },
+    "pages.admin.windows.13w": {
+      "fr": "13 semaines",
+      "text": "13 weeks"
+    },
+    "pages.admin.period": {
+      "fr": "Du {from} au {to}, comparé à : du {previousFrom} au {previousTo}.",
+      "text": "{from} to {to}, compared with {previousFrom} to {previousTo}."
+    },
+    "pages.admin.vsPrevious": {
+      "fr": "vs la période d'avant",
+      "text": "vs the period before"
+    },
+    "pages.admin.weekOf": {
+      "fr": "Semaine du {date}",
+      "text": "Week of {date}"
+    },
+    "pages.admin.weekly": {
+      "fr": "Une colonne par semaine.",
+      "text": "One column per week."
+    },
+    "pages.admin.newRow": {
+      "fr": "nouveau",
+      "text": "new"
+    },
+    "pages.admin.now": {
+      "fr": "En ce moment",
+      "text": "Right now"
+    },
+    "pages.admin.last30": {
+      "fr": "ces 30 dernières minutes",
+      "text": "in the last 30 minutes"
+    },
+    "pages.admin.liveVisitors": {
+      "fr": "Visiteurs en ligne",
+      "text": "Visitors online"
+    },
+    "pages.admin.liveActions": {
+      "fr": "Actions en cours",
+      "text": "Current actions"
+    },
+    "pages.admin.visitsToday": {
+      "fr": "Visites aujourd'hui",
+      "text": "Visits today"
+    },
+    "pages.admin.sinceMidnight": {
+      "fr": "depuis minuit",
+      "text": "since midnight"
+    },
+    "pages.admin.traffic": {
+      "fr": "Fréquentation",
+      "text": "Traffic"
+    },
+    "pages.admin.visits": {
+      "fr": "Visites",
+      "text": "Visits"
+    },
+    "pages.admin.visitsUnit": {
+      "fr": "visites",
+      "text": "visits"
+    },
+    "pages.admin.dailyVisitors": {
+      "fr": "Visiteurs par jour, en moyenne",
+      "text": "Visitors per day, on average"
+    },
+    "pages.admin.newVisits": {
+      "fr": "Premières visites",
+      "text": "First visits"
+    },
+    "pages.admin.returningVisits": {
+      "fr": "Visites d'habitués",
+      "text": "Returning visits"
+    },
+    "pages.admin.actions": {
+      "fr": "Actions",
+      "text": "Actions"
+    },
+    "pages.admin.actionsPerVisit": {
+      "fr": "Actions par visite",
+      "text": "Actions per visit"
+    },
+    "pages.admin.averageTime": {
+      "fr": "Temps moyen",
+      "text": "Average time"
+    },
+    "pages.admin.bounceRate": {
+      "fr": "Taux de rebond",
+      "text": "Bounce rate"
+    },
+    "pages.admin.visitsOverTime": {
+      "fr": "Visites sur la période",
+      "text": "Visits over the period"
+    },
+    "pages.admin.sources": {
+      "fr": "Provenance et appareils",
+      "text": "Sources and devices"
+    },
+    "pages.admin.sourcesLead": {
+      "fr": "En visites. La variation compare chaque ligne à la période d'avant.",
+      "text": "In visits. The change compares each row with the period before."
+    },
+    "pages.admin.channelsTitle": {
+      "fr": "Canaux",
+      "text": "Channels"
+    },
+    "pages.admin.channels.direct": {
+      "fr": "Accès direct",
+      "text": "Direct"
+    },
+    "pages.admin.channels.search": {
+      "fr": "Moteurs de recherche",
+      "text": "Search engines"
+    },
+    "pages.admin.channels.website": {
+      "fr": "Autres sites",
+      "text": "Other websites"
+    },
+    "pages.admin.channels.campaign": {
+      "fr": "Campagnes",
+      "text": "Campaigns"
+    },
+    "pages.admin.channels.social": {
+      "fr": "Réseaux sociaux",
+      "text": "Social networks"
+    },
+    "pages.admin.referrers": {
+      "fr": "Sites et moteurs",
+      "text": "Sites and search engines"
+    },
+    "pages.admin.countries": {
+      "fr": "Pays",
+      "text": "Countries"
+    },
+    "pages.admin.unknown": {
+      "fr": "Inconnu",
+      "text": "Unknown"
+    },
+    "pages.admin.devicesTitle": {
+      "fr": "Appareils",
+      "text": "Devices"
+    },
+    "pages.admin.devices.phone": {
+      "fr": "Téléphone",
+      "text": "Phone"
+    },
+    "pages.admin.devices.desktop": {
+      "fr": "Ordinateur",
+      "text": "Computer"
+    },
+    "pages.admin.devices.tablet": {
+      "fr": "Tablette",
+      "text": "Tablet"
+    },
+    "pages.admin.devices.other": {
+      "fr": "Autre",
+      "text": "Other"
+    },
+    "pages.admin.browsers": {
+      "fr": "Navigateurs",
+      "text": "Browsers"
+    },
+    "pages.admin.topPages": {
+      "fr": "Pages les plus vues",
+      "text": "Most viewed pages"
+    },
+    "pages.admin.page": {
+      "fr": "Page",
+      "text": "Page"
+    },
+    "pages.admin.views": {
+      "fr": "Vues",
+      "text": "Views"
+    },
+    "pages.admin.exitRate": {
+      "fr": "Taux de sortie",
+      "text": "Exit rate"
+    },
+    "pages.admin.entryPages": {
+      "fr": "Pages d'entrée",
+      "text": "Entry pages"
+    },
+    "pages.admin.entryPagesNote": {
+      "fr": "Les pages par lesquelles les visites commencent, et la part qui s'arrête là.",
+      "text": "The pages visits start on, and the share that ends there."
+    },
+    "pages.admin.entries": {
+      "fr": "Entrées",
+      "text": "Entries"
+    },
+    "pages.admin.searches": {
+      "fr": "Recherches sur le site",
+      "text": "Searches on the site"
+    },
+    "pages.admin.emptySearches": {
+      "fr": "Recherches sans résultat",
+      "text": "Searches without a result"
+    },
+    "pages.admin.emptySearchesNote": {
+      "fr": "Ce que les joueurs cherchent et ne trouvent pas.",
+      "text": "What players look for and do not find."
+    },
+    "pages.admin.goals": {
+      "fr": "Objectifs",
+      "text": "Goals"
+    },
+    "pages.admin.goal": {
+      "fr": "Objectif",
+      "text": "Goal"
+    },
+    "pages.admin.conversions": {
+      "fr": "Conversions",
+      "text": "Conversions"
+    },
+    "pages.admin.change": {
+      "fr": "Variation",
+      "text": "Change"
+    },
+    "pages.admin.noGoal": {
+      "fr": "Aucun objectif n'est défini dans Matomo.",
+      "text": "No goal is set up in Matomo."
+    },
+    "pages.admin.gamesTitle": {
+      "fr": "Jeux du site",
+      "text": "Games on the site"
+    },
+    "pages.admin.gamesLead": {
+      "fr": "Parties commencées, finies et partagées. Les noms sont ceux de Matomo.",
+      "text": "Games started, finished and shared. The names are Matomo's own."
+    },
+    "pages.admin.otherEvents": {
+      "fr": "Autres événements",
+      "text": "Other events"
+    },
+    "pages.admin.apiLead": {
+      "fr": "Les appels à l'API publique, comptés par le serveur sur un site Matomo à part.",
+      "text": "Calls to the public API, counted by the server on a separate Matomo site."
+    },
+    "pages.admin.calls": {
+      "fr": "Appels",
+      "text": "Calls"
+    },
+    "pages.admin.callsUnit": {
+      "fr": "appels",
+      "text": "calls"
+    },
+    "pages.admin.callsOverTime": {
+      "fr": "Appels sur la période",
+      "text": "Calls over the period"
+    },
+    "pages.admin.apiErrors": {
+      "fr": "Réponses en erreur",
+      "text": "Error responses"
+    },
+    "pages.admin.errorCount": {
+      "fr": "sur la période : {count}",
+      "text": "over the period: {count}"
+    },
+    "pages.admin.errors": {
+      "fr": "Erreurs",
+      "text": "Errors"
+    },
+    "pages.admin.endpoints": {
+      "fr": "Points d'accès",
+      "text": "Endpoints"
+    },
+    "pages.admin.endpoint": {
+      "fr": "Point d'accès",
+      "text": "Endpoint"
+    },
+    "pages.admin.statuses": {
+      "fr": "Codes de réponse",
+      "text": "Response codes"
+    },
+    "pages.admin.accounts": {
+      "fr": "Comptes",
+      "text": "Accounts"
+    },
+    "pages.admin.accountsUnit": {
+      "fr": "comptes",
+      "text": "accounts"
+    },
+    "pages.admin.newAccounts": {
+      "fr": "Nouveaux comptes",
+      "text": "New accounts"
+    },
+    "pages.admin.totalAccounts": {
+      "fr": "Comptes au total",
+      "text": "Total accounts"
+    },
+    "pages.admin.accountsOverTime": {
+      "fr": "Nouveaux comptes sur la période",
+      "text": "New accounts over the period"
+    },
+    "pages.admin.allTime": {
+      "fr": "depuis le début",
+      "text": "since the beginning"
+    },
+    "pages.admin.newSyncs": {
+      "fr": "Nouvelles synchronisations",
+      "text": "New syncs"
+    },
+    "pages.admin.activeSyncs": {
+      "fr": "Synchronisations actives",
+      "text": "Active syncs"
+    },
+    "pages.admin.ofTotal": {
+      "fr": "sur {total} au total",
+      "text": "out of {total} in total"
+    },
+    "pages.admin.byLogin": {
+      "fr": "Mode de connexion",
+      "text": "Sign-in method"
+    },
+    "pages.admin.gameLogin": {
+      "fr": "Compte du jeu",
+      "text": "Game account"
+    },
+    "pages.admin.today": {
+      "fr": "À ce jour",
+      "text": "To date"
+    },
+    "pages.admin.linked": {
+      "fr": "Comptes du jeu et Discord reliés",
+      "text": "Linked game and Discord accounts"
+    },
+    "pages.admin.publicProfiles": {
+      "fr": "Profils publics",
+      "text": "Public profiles"
+    },
+    "pages.admin.collections": {
+      "fr": "Collections d'apparences",
+      "text": "Skin collections"
+    },
+    "pages.admin.discordCards": {
+      "fr": "Cartes de profil Discord",
+      "text": "Discord profile cards"
+    },
+    "pages.admin.forum": {
+      "fr": "Forum",
+      "text": "Forum"
+    },
+    "pages.admin.newThreads": {
+      "fr": "Nouveaux sujets",
+      "text": "New topics"
+    },
+    "pages.admin.newReplies": {
+      "fr": "Nouvelles réponses",
+      "text": "New replies"
+    },
+    "pages.admin.newVotes": {
+      "fr": "Nouveaux votes",
+      "text": "New votes"
+    },
+    "pages.admin.teammateCards": {
+      "fr": "Annonces de coéquipiers",
+      "text": "Teammate cards"
+    },
+    "pages.admin.onlineNow": {
+      "fr": "en ligne maintenant",
+      "text": "online now"
+    },
+    "pages.admin.forumOverTime": {
+      "fr": "Messages sur la période",
+      "text": "Messages over the period"
+    },
+    "pages.admin.messagesUnit": {
+      "fr": "messages",
+      "text": "messages"
+    },
+    "pages.admin.threads": {
+      "fr": "Sujets",
+      "text": "Topics"
+    },
+    "pages.admin.replies": {
+      "fr": "Réponses",
+      "text": "Replies"
+    },
+    "pages.admin.banned": {
+      "fr": "Comptes suspendus",
+      "text": "Suspended accounts"
+    },
+    "pages.admin.builds": {
+      "fr": "Builds des joueurs",
+      "text": "Player builds"
+    },
+    "pages.admin.newBuilds": {
+      "fr": "Nouveaux builds",
+      "text": "New builds"
+    },
+    "pages.admin.totalBuilds": {
+      "fr": "Builds publiés",
+      "text": "Published builds"
+    },
+    "pages.admin.buildVotes": {
+      "fr": "Votes sur les builds",
+      "text": "Votes on builds"
+    },
+    "pages.admin.totalVotes": {
+      "fr": "Votes au total",
+      "text": "Total votes"
+    },
+    "pages.admin.buildHeroes": {
+      "fr": "Héros les plus représentés",
+      "text": "Most represented heroes"
+    },
+    "pages.admin.notifications": {
+      "fr": "Notifications",
+      "text": "Notifications"
+    },
+    "pages.admin.newSubscribers": {
+      "fr": "Nouveaux abonnés",
+      "text": "New subscribers"
+    },
+    "pages.admin.subscribers": {
+      "fr": "Abonnés",
+      "text": "Subscribers"
+    },
+    "pages.admin.reminders": {
+      "fr": "Rappels demandés",
+      "text": "Reminders requested"
+    },
+    "pages.admin.waiting": {
+      "fr": "en attente d'envoi",
+      "text": "waiting to be sent"
+    },
+    "pages.admin.subscriberLocales": {
+      "fr": "Langue des abonnés",
+      "text": "Subscriber language"
+    },
+    "pages.admin.reminderMonths": {
+      "fr": "Rappels par mois",
+      "text": "Reminders per month"
+    },
+    "pages.admin.filesUnreadable": {
+      "fr": "Les fichiers de données du site n'ont pas pu être lus.",
+      "text": "The site's data files could not be read."
+    },
+    "pages.admin.matomo.unconfigured.title": {
+      "fr": "Matomo n'est pas configuré",
+      "text": "Matomo is not configured"
+    },
+    "pages.admin.matomo.unconfigured.text": {
+      "fr": "Il manque MATOMO_API_TOKEN, l'adresse ou l'identifiant du site Matomo dans le fichier .env du serveur. Le reste de l'administration fonctionne sans lui.",
+      "text": "MATOMO_API_TOKEN, the address or the Matomo site id is missing from the server's .env file. The rest of the administration works without it."
+    },
+    "pages.admin.matomo.refused.title": {
+      "fr": "Matomo refuse l'accès",
+      "text": "Matomo denies access"
+    },
+    "pages.admin.matomo.refused.text": {
+      "fr": "Le jeton MATOMO_API_TOKEN est faux ou périmé, ou son utilisateur n'a pas l'accès en lecture à ce site Matomo.",
+      "text": "The MATOMO_API_TOKEN token is wrong or expired, or its user does not have view access to this Matomo site."
+    },
+    "pages.admin.matomo.unavailable.title": {
+      "fr": "Matomo ne répond pas",
+      "text": "Matomo is not responding"
+    },
+    "pages.admin.matomo.unavailable.text": {
+      "fr": "Les chiffres d'audience reviendront avec lui. Recharge la page dans une minute.",
+      "text": "The audience figures will return when it does. Reload the page in a minute."
+    },
+    "pages.admin.matomo.unreadable.title": {
+      "fr": "Réponse de Matomo illisible",
+      "text": "Unreadable answer from Matomo"
+    },
+    "pages.admin.matomo.unreadable.text": {
+      "fr": "Matomo a répondu dans un format inattendu, peut-être après une mise à jour. Le détail est dans le journal du site.",
+      "text": "Matomo answered in an unexpected format, perhaps after an update. The details are in the site's log."
+    },
+    "pages.admin.matomo.stale": {
+      "fr": "Matomo ne répond pas : chiffres lus à {time} UTC.",
+      "text": "Matomo is not responding: figures read at {time} UTC."
+    },
+    "pages.admin.matomo.readAt": {
+      "fr": "Lu dans Matomo à {time} UTC.",
+      "text": "Read from Matomo at {time} UTC."
+    },
+    "pages.admin.matomo.partMissing": {
+      "fr": "Matomo n'a pas donné ce rapport.",
+      "text": "Matomo did not provide this report."
+    },
+    "pages.botAdmin.alerts.botDown": {
+      "fr": "Le bot ne répond pas",
+      "text": "The bot is not responding"
+    },
+    "pages.botAdmin.alerts.shards": {
+      "fr": "Shards qui ne sont pas prêts",
+      "text": "Shards that are not ready"
+    },
+    "pages.botAdmin.alerts.errorRate": {
+      "fr": "Commandes en erreur, 5 % ou plus du total",
+      "text": "Failed commands, 5% or more of the total"
+    },
+    "pages.botAdmin.alerts.failingSettings": {
+      "fr": "Serveurs avec un réglage en échec",
+      "text": "Servers with a failing setting"
+    },
+    "pages.botAdmin.alerts.failedDeliveries": {
+      "fr": "Annonces non publiées sur la période",
+      "text": "Announcements not posted over the period"
+    },
+    "pages.botAdmin.alerts.backupFailed": {
+      "fr": "La dernière sauvegarde a échoué",
+      "text": "The last backup failed"
+    },
+    "pages.botAdmin.alerts.backupOld": {
+      "fr": "Aucune sauvegarde récente de la base",
+      "text": "No recent database backup"
+    },
+    "pages.botAdmin.commandsLead": {
+      "fr": "Ce que les membres lancent, les échecs et les temps de réponse.",
+      "text": "What members run, the failures and the response times."
+    },
+    "pages.botAdmin.command": {
+      "fr": "Commande",
+      "text": "Command"
+    },
+    "pages.botAdmin.runs": {
+      "fr": "Utilisations",
+      "text": "Uses"
+    },
+    "pages.botAdmin.share": {
+      "fr": "Part",
+      "text": "Share"
+    },
+    "pages.botAdmin.errorsPerBucket.hour": {
+      "fr": "Échecs par heure",
+      "text": "Failures per hour"
+    },
+    "pages.botAdmin.errorsPerBucket.day": {
+      "fr": "Échecs par jour",
+      "text": "Failures per day"
+    },
+    "pages.botAdmin.serversLead": {
+      "fr": "Tous les serveurs qui ont le bot, et ceux qui l'ont retiré depuis moins de 30 jours.",
+      "text": "Every server that has the bot, and those that removed it less than 30 days ago."
+    },
+    "pages.botAdmin.server": {
+      "fr": "Serveur",
+      "text": "Server"
+    },
+    "pages.botAdmin.search": {
+      "fr": "Rechercher",
+      "text": "Search"
+    },
+    "pages.botAdmin.searchHint": {
+      "fr": "Nom ou identifiant",
+      "text": "Name or ID"
+    },
+    "pages.botAdmin.state": {
+      "fr": "État",
+      "text": "State"
+    },
+    "pages.botAdmin.states.active": {
+      "fr": "Présents",
+      "text": "Present"
+    },
+    "pages.botAdmin.states.failing": {
+      "fr": "Réglage en échec",
+      "text": "Failing setting"
+    },
+    "pages.botAdmin.states.left": {
+      "fr": "Partis",
+      "text": "Left"
+    },
+    "pages.botAdmin.states.all": {
+      "fr": "Tous",
+      "text": "All"
+    },
+    "pages.botAdmin.sort": {
+      "fr": "Trier par",
+      "text": "Sort by"
+    },
+    "pages.botAdmin.sorts.members": {
+      "fr": "Membres",
+      "text": "Members"
+    },
+    "pages.botAdmin.sorts.activity": {
+      "fr": "Activité",
+      "text": "Activity"
+    },
+    "pages.botAdmin.sorts.joined": {
+      "fr": "Arrivée récente",
+      "text": "Recently joined"
+    },
+    "pages.botAdmin.sorts.name": {
+      "fr": "Nom",
+      "text": "Name"
+    },
+    "pages.botAdmin.show": {
+      "fr": "Afficher",
+      "text": "Show"
+    },
+    "pages.botAdmin.shown": {
+      "fr": "{first} à {last} sur {total}",
+      "text": "{first} to {last} of {total}"
+    },
+    "pages.botAdmin.noServer": {
+      "fr": "Aucun serveur ne correspond.",
+      "text": "No server matches."
+    },
+    "pages.botAdmin.leftOn": {
+      "fr": "Parti le {date}",
+      "text": "Left on {date}"
+    },
+    "pages.botAdmin.present": {
+      "fr": "Présent",
+      "text": "Present"
+    },
+    "pages.botAdmin.settingFailing": {
+      "fr": "Un réglage est en échec",
+      "text": "A setting is failing"
+    },
+    "pages.botAdmin.memberCount": {
+      "fr": "Membres",
+      "text": "Members"
+    },
+    "pages.botAdmin.commands30": {
+      "fr": "Commandes (30 j)",
+      "text": "Commands (30 d)"
+    },
+    "pages.botAdmin.language": {
+      "fr": "Langue",
+      "text": "Language"
+    },
+    "pages.botAdmin.joinedOn": {
+      "fr": "Ajouté le",
+      "text": "Added on"
+    },
+    "pages.botAdmin.movement": {
+      "fr": "Évolution sur 30 jours",
+      "text": "The last 30 days"
+    },
+    "pages.botAdmin.serversUnit": {
+      "fr": "serveurs",
+      "text": "servers"
+    },
+    "pages.botAdmin.allServers": {
+      "fr": "Tous les serveurs",
+      "text": "All servers"
+    },
+    "pages.botAdmin.serverId": {
+      "fr": "Identifiant",
+      "text": "ID"
+    },
+    "pages.botAdmin.settings": {
+      "fr": "Réglages",
+      "text": "Settings"
+    },
+    "pages.botAdmin.settingsLead": {
+      "fr": "En lecture seule : les responsables du serveur les changent depuis leur tableau de bord.",
+      "text": "Read only: the server's managers change them from their dashboard."
+    },
+    "pages.botAdmin.off": {
+      "fr": "Désactivé",
+      "text": "Off"
+    },
+    "pages.botAdmin.failing": {
+      "fr": "en échec",
+      "text": "failing"
+    },
+    "pages.botAdmin.defaultChannel": {
+      "fr": "Salon par défaut",
+      "text": "Default channel"
+    },
+    "pages.botAdmin.channelGone": {
+      "fr": "Salon introuvable",
+      "text": "Channel not found"
+    },
+    "pages.botAdmin.namesUnavailable": {
+      "fr": "Le bot ne répond pas : les salons sont affichés par leur identifiant.",
+      "text": "The bot is not responding: channels are shown by their ID."
+    },
+    "pages.botAdmin.daily.mlbbdle": {
+      "fr": "MLBBdle du jour",
+      "text": "Daily MLBBdle"
+    },
+    "pages.botAdmin.daily.quiz": {
+      "fr": "Quiz du jour",
+      "text": "Daily quiz"
+    },
+    "pages.botAdmin.daily.pickBan": {
+      "fr": "Pick & Ban du jour",
+      "text": "Daily Pick & Ban"
+    },
+    "pages.botAdmin.daily.draftSpy": {
+      "fr": "Draft Spy du jour",
+      "text": "Daily Draft Spy"
+    },
+    "pages.botAdmin.daily.exactGold": {
+      "fr": "Exact Gold du jour",
+      "text": "Daily Exact Gold"
+    },
+    "pages.botAdmin.features.welcome": {
+      "fr": "Message de bienvenue",
+      "text": "Welcome message"
+    },
+    "pages.botAdmin.features.goodbye": {
+      "fr": "Message de départ",
+      "text": "Goodbye message"
+    },
+    "pages.botAdmin.features.autoRoles": {
+      "fr": "Rôles automatiques",
+      "text": "Automatic roles"
+    },
+    "pages.botAdmin.features.roleMenus": {
+      "fr": "Menus de rôles",
+      "text": "Role menus"
+    },
+    "pages.botAdmin.features.tempVoice": {
+      "fr": "Salons vocaux temporaires",
+      "text": "Temporary voice channels"
+    },
+    "pages.botAdmin.use30": {
+      "fr": "Utilisation sur 30 jours",
+      "text": "Use over 30 days"
+    },
+    "pages.botAdmin.game": {
+      "fr": "Jeu",
+      "text": "Game"
+    },
+    "pages.botAdmin.playersLabel": {
+      "fr": "Joueurs",
+      "text": "Players"
+    },
+    "pages.botAdmin.lastDeliveries": {
+      "fr": "Dernières publications",
+      "text": "Latest posts"
+    },
+    "pages.botAdmin.noDelivery": {
+      "fr": "Rien n'a encore été publié sur ce serveur.",
+      "text": "Nothing has been posted on this server yet."
+    },
+    "pages.botAdmin.announcement": {
+      "fr": "Annonce",
+      "text": "Announcement"
+    },
+    "pages.botAdmin.outcome": {
+      "fr": "Résultat",
+      "text": "Outcome"
+    },
+    "pages.botAdmin.outcomes.sent": {
+      "fr": "Publiée",
+      "text": "Posted"
+    },
+    "pages.botAdmin.outcomes.forbidden": {
+      "fr": "Refusée (permissions)",
+      "text": "Denied (permissions)"
+    },
+    "pages.botAdmin.outcomes.failed": {
+      "fr": "Échec",
+      "text": "Failed"
+    },
+    "pages.botAdmin.reason": {
+      "fr": "Raison",
+      "text": "Reason"
+    },
+    "pages.botAdmin.when": {
+      "fr": "Date",
+      "text": "Date"
+    },
+    "pages.botAdmin.announcementsLead": {
+      "fr": "Ce que le bot a publié, ce qui reste à publier et ce qui a échoué.",
+      "text": "What the bot posted, what is left to post and what failed."
+    },
+    "pages.botAdmin.deliveriesPerBucket.hour": {
+      "fr": "Publications par heure",
+      "text": "Posts per hour"
+    },
+    "pages.botAdmin.deliveriesPerBucket.day": {
+      "fr": "Publications par jour",
+      "text": "Posts per day"
+    },
+    "pages.botAdmin.deliveriesUnit": {
+      "fr": "publications",
+      "text": "posts"
+    },
+    "pages.botAdmin.lastAnnouncements": {
+      "fr": "Dernières annonces",
+      "text": "Latest announcements"
+    },
+    "pages.botAdmin.noAnnouncement": {
+      "fr": "Aucune annonce pour l'instant.",
+      "text": "No announcement yet."
+    },
+    "pages.botAdmin.detected": {
+      "fr": "Détectée le",
+      "text": "Detected on"
+    },
+    "pages.botAdmin.pending": {
+      "fr": "À publier",
+      "text": "To post"
+    },
+    "pages.botAdmin.failuresTitle": {
+      "fr": "Publications en échec",
+      "text": "Failed posts"
+    },
+    "pages.botAdmin.failuresLead": {
+      "fr": "Sur la période choisie, de la plus récente à la plus ancienne.",
+      "text": "Over the chosen period, most recent first."
+    },
+    "pages.botAdmin.failureStates.all": {
+      "fr": "Tous",
+      "text": "All"
+    },
+    "pages.botAdmin.failureStates.forbidden": {
+      "fr": "Permissions",
+      "text": "Permissions"
+    },
+    "pages.botAdmin.failureStates.failed": {
+      "fr": "Erreurs",
+      "text": "Errors"
+    },
+    "pages.botAdmin.postType": {
+      "fr": "Type d'annonce",
+      "text": "Announcement type"
+    },
+    "pages.botAdmin.allTypes": {
+      "fr": "Tous les types",
+      "text": "All types"
+    },
+    "pages.botAdmin.botUpdates": {
+      "fr": "Nouveautés du bot",
+      "text": "Bot updates"
+    },
+    "pages.botAdmin.subscriptionsTitle": {
+      "fr": "Serveurs abonnés par type",
+      "text": "Subscribed servers by type"
+    },
+    "pages.botAdmin.subscriptionsLead": {
+      "fr": "Les serveurs présents qui ont activé chaque type d'annonce.",
+      "text": "Present servers that turned on each type of announcement."
+    },
+    "pages.botAdmin.flushTitle": {
+      "fr": "Publier sans attendre",
+      "text": "Post now"
+    },
+    "pages.botAdmin.flushLead": {
+      "fr": "Vérifie s'il y a des nouveautés, puis demande au bot de publier ce qui est en attente.",
+      "text": "Checks for news, then asks the bot to post what is pending."
+    },
+    "pages.botAdmin.gamesLead": {
+      "fr": "Qui joue aux jeux du jour sur Discord, et quels serveurs les publient.",
+      "text": "Who plays the daily games on Discord, and which servers post them."
+    },
+    "pages.botAdmin.playingServers": {
+      "fr": "Serveurs où l'on joue",
+      "text": "Servers with players"
+    },
+    "pages.botAdmin.playersPerDayNote": {
+      "fr": "Une personne qui joue à deux jeux compte une fois dans chacun.",
+      "text": "Someone who plays two games counts once in each."
+    },
+    "pages.botAdmin.topPlaying": {
+      "fr": "Serveurs qui jouent le plus",
+      "text": "Servers that play the most"
+    },
+    "pages.botAdmin.postedGames": {
+      "fr": "Jeux publiés",
+      "text": "Games posted"
+    },
+    "pages.botAdmin.postedGamesNote": {
+      "fr": "Nombre de serveurs qui ont choisi un salon pour chaque jeu.",
+      "text": "Number of servers that chose a channel for each game."
+    },
+    "pages.botAdmin.postHours": {
+      "fr": "Heure de publication",
+      "text": "Posting time"
+    },
+    "pages.botAdmin.postHoursNote": {
+      "fr": "Nombre de serveurs par heure UTC.",
+      "text": "Number of servers per UTC hour."
+    },
+    "pages.botAdmin.systemLead": {
+      "fr": "Le processus du bot, le journal et les sauvegardes de la base.",
+      "text": "The bot's process, the log and the database backups."
+    },
+    "pages.botAdmin.logsLead": {
+      "fr": "Les erreurs du site et les alertes du bot, hier et aujourd'hui.",
+      "text": "The site's errors and the bot's alerts, yesterday and today."
+    },
+    "pages.botAdmin.backupsUnreadable": {
+      "fr": "Le dossier des sauvegardes n'a pas pu être lu.",
+      "text": "The backups folder could not be read."
+    },
+    "pages.adminUI.flush": {
+      "fr": "Publier les annonces en attente",
+      "text": "Post pending announcements"
+    },
+    "pages.adminUI.flushing": {
+      "fr": "Publication des annonces…",
+      "text": "Posting the announcements…"
+    },
+    "pages.adminUI.flushed.one": {
+      "fr": "Annonces vérifiées : {count} nouvelle, publication demandée au bot.",
+      "text": "Announcements checked: {count} new, the bot was asked to post."
+    },
+    "pages.adminUI.flushed.other": {
+      "fr": "Annonces vérifiées : {count} nouvelles, publication demandée au bot.",
+      "text": "Announcements checked: {count} new, the bot was asked to post."
+    },
+    "pages.adminUI.flushFailed": {
+      "fr": "Le bot n'a pas répondu.",
+      "text": "The bot did not answer."
+    },
+    "pages.adminUI.backup": {
+      "fr": "Sauvegarder maintenant",
+      "text": "Back up now"
+    },
+    "pages.adminUI.backingUp": {
+      "fr": "Sauvegarde en cours…",
+      "text": "Backup in progress…"
+    },
+    "pages.adminUI.backedUp": {
+      "fr": "Sauvegarde terminée.",
+      "text": "Backup complete."
+    },
+    "pages.adminUI.backupBusy": {
+      "fr": "Une sauvegarde est déjà en cours.",
+      "text": "A backup is already running."
+    },
+    "pages.adminUI.backupFailed": {
+      "fr": "La sauvegarde a échoué : voir le journal.",
+      "text": "The backup failed: see the log."
     }
   },
   "es": {
@@ -9574,10 +10610,6 @@
       "fr": "Rédiger l'analyse d'un héros, corriger une donnée, proposer une idée.",
       "text": "Escribir el análisis de un héroe, corregir un dato, proponer una idea."
     },
-    "pages.botAdmin.updated": {
-      "fr": "Chiffres de {time} UTC",
-      "text": "Datos de las {time} UTC"
-    },
     "pages.botAdmin.noBase": {
       "fr": "aucune donnée antérieure pour comparer",
       "text": "sin periodo anterior"
@@ -9646,17 +10678,9 @@
       "fr": "Publications par type",
       "text": "Publicaciones por tipo"
     },
-    "pages.botAdmin.failingServers": {
-      "fr": "Réglages en échec",
-      "text": "Ajustes con fallos"
-    },
     "pages.botAdmin.results": {
       "fr": "Parties jouées",
       "text": "Partidas jugadas"
-    },
-    "pages.botAdmin.opsTitle": {
-      "fr": "Exploitation",
-      "text": "Operaciones"
     },
     "pages.botAdmin.logsTitle": {
       "fr": "Journal récent",
@@ -13965,6 +14989,138 @@
     "pages.botUI.botUpdatesHelp": {
       "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
       "text": "Un mensaje corto cuando el bot gana funciones, sin menciones. El canal predeterminado es el de los mensajes del sistema de Discord; si no está disponible, el bot usa un canal ya elegido aquí."
+    },
+    "pages.botAdmin.failed": {
+      "fr": "Échecs",
+      "text": "Fallos"
+    },
+    "pages.botAdmin.outcomes.failed": {
+      "fr": "Échec",
+      "text": "Error"
+    },
+    "pages.botAdmin.msUnit": {
+      "fr": "ms (p95)",
+      "text": "ms (p95)"
+    },
+    "pages.botAdmin.daily.mlbbdle": {
+      "fr": "MLBBdle du jour",
+      "text": "MLBBdle del día"
+    },
+    "pages.botAdmin.daily.quiz": {
+      "fr": "Quiz du jour",
+      "text": "Quiz del día"
+    },
+    "pages.botAdmin.daily.pickBan": {
+      "fr": "Pick & Ban du jour",
+      "text": "Pick & Ban del día"
+    },
+    "pages.botAdmin.daily.draftSpy": {
+      "fr": "Draft Spy du jour",
+      "text": "Draft Spy del día"
+    },
+    "pages.botAdmin.daily.exactGold": {
+      "fr": "Exact Gold du jour",
+      "text": "Exact Gold del día"
+    },
+    "pages.botAdmin.defaultChannel": {
+      "fr": "Salon par défaut",
+      "text": "Canal predeterminado"
+    },
+    "pages.botAdmin.channelGone": {
+      "fr": "Salon introuvable",
+      "text": "Canal no encontrado"
+    },
+    "pages.botAdmin.failing": {
+      "fr": "en échec",
+      "text": "con errores"
+    },
+    "pages.botAdmin.command": {
+      "fr": "Commande",
+      "text": "Comando"
+    },
+    "pages.botAdmin.commands30": {
+      "fr": "Commandes (30 j)",
+      "text": "Comandos (30 d)"
+    },
+    "pages.admin.nav.bot.commands": {
+      "fr": "Commandes",
+      "text": "Comandos"
+    },
+    "pages.admin.nav.bot.games": {
+      "fr": "Jeux du jour",
+      "text": "Juegos del día"
+    },
+    "pages.admin.nav.site.audience": {
+      "fr": "Audience",
+      "text": "Audiencia"
+    },
+    "pages.admin.panels.site": {
+      "fr": "Site",
+      "text": "Sitio"
+    },
+    "pages.admin.panels.bot": {
+      "fr": "Bot Discord",
+      "text": "Bot de Discord"
+    },
+    "pages.admin.title": {
+      "fr": "Administration du site",
+      "text": "Administración del sitio"
+    },
+    "pages.admin.actions": {
+      "fr": "Actions",
+      "text": "Acciones"
+    },
+    "pages.admin.attention": {
+      "fr": "À surveiller",
+      "text": "Por revisar"
+    },
+    "pages.admin.discordCards": {
+      "fr": "Cartes de profil Discord",
+      "text": "Tarjetas de perfil de Discord"
+    },
+    "pages.admin.builds": {
+      "fr": "Builds des joueurs",
+      "text": "Builds de los jugadores"
+    },
+    "pages.admin.newBuilds": {
+      "fr": "Nouveaux builds",
+      "text": "Builds nuevos"
+    },
+    "pages.admin.totalBuilds": {
+      "fr": "Builds publiés",
+      "text": "Builds publicados"
+    },
+    "pages.admin.buildVotes": {
+      "fr": "Votes sur les builds",
+      "text": "Votos en los builds"
+    },
+    "pages.admin.reminders": {
+      "fr": "Rappels demandés",
+      "text": "Recordatorios pedidos"
+    },
+    "pages.admin.traffic": {
+      "fr": "Fréquentation",
+      "text": "Tráfico"
+    },
+    "pages.admin.matomo.readAt": {
+      "fr": "Lu dans Matomo à {time} UTC.",
+      "text": "Leído en Matomo a las {time} UTC."
+    },
+    "pages.botAdmin.botUpdates": {
+      "fr": "Nouveautés du bot",
+      "text": "Novedades del bot"
+    },
+    "pages.botAdmin.states.left": {
+      "fr": "Partis",
+      "text": "Se fueron"
+    },
+    "pages.botAdmin.leftOn": {
+      "fr": "Parti le {date}",
+      "text": "Se fue el {date}"
+    },
+    "pages.botAdmin.alerts.errorRate": {
+      "fr": "Commandes en erreur, 5 % ou plus du total",
+      "text": "Comandos con error, 5 % o más del total"
     }
   },
   "id": {
@@ -16896,10 +18052,6 @@
       "fr": "Rédiger l'analyse d'un héros, corriger une donnée, proposer une idée.",
       "text": "Tulis analisis hero, perbaiki data, usulkan ide."
     },
-    "pages.botAdmin.updated": {
-      "fr": "Chiffres de {time} UTC",
-      "text": "Data pukul {time} UTC"
-    },
     "pages.botAdmin.noBase": {
       "fr": "aucune donnée antérieure pour comparer",
       "text": "tidak ada periode sebelumnya"
@@ -16968,17 +18120,9 @@
       "fr": "Publications par type",
       "text": "Kiriman per jenis"
     },
-    "pages.botAdmin.failingServers": {
-      "fr": "Réglages en échec",
-      "text": "Pengaturan bermasalah"
-    },
     "pages.botAdmin.results": {
       "fr": "Parties jouées",
       "text": "Permainan dimainkan"
-    },
-    "pages.botAdmin.opsTitle": {
-      "fr": "Exploitation",
-      "text": "Operasional"
     },
     "pages.botAdmin.logsTitle": {
       "fr": "Journal récent",
@@ -21523,6 +22667,138 @@
     "pages.botUI.botUpdatesHelp": {
       "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
       "text": "Pesan singkat saat bot punya fitur baru, tanpa mention. Channel default adalah channel pesan sistem Discord; jika tidak tersedia, bot memakai channel yang sudah dipilih di sini."
+    },
+    "pages.botAdmin.failed": {
+      "fr": "Échecs",
+      "text": "Gagal"
+    },
+    "pages.botAdmin.outcomes.failed": {
+      "fr": "Échec",
+      "text": "Gagal"
+    },
+    "pages.botAdmin.msUnit": {
+      "fr": "ms (p95)",
+      "text": "ms (p95)"
+    },
+    "pages.botAdmin.daily.mlbbdle": {
+      "fr": "MLBBdle du jour",
+      "text": "MLBBdle harian"
+    },
+    "pages.botAdmin.daily.quiz": {
+      "fr": "Quiz du jour",
+      "text": "Kuis harian"
+    },
+    "pages.botAdmin.daily.pickBan": {
+      "fr": "Pick & Ban du jour",
+      "text": "Pick & Ban harian"
+    },
+    "pages.botAdmin.daily.draftSpy": {
+      "fr": "Draft Spy du jour",
+      "text": "Draft Spy harian"
+    },
+    "pages.botAdmin.daily.exactGold": {
+      "fr": "Exact Gold du jour",
+      "text": "Exact Gold harian"
+    },
+    "pages.botAdmin.defaultChannel": {
+      "fr": "Salon par défaut",
+      "text": "Channel bawaan"
+    },
+    "pages.botAdmin.channelGone": {
+      "fr": "Salon introuvable",
+      "text": "Channel tidak ditemukan"
+    },
+    "pages.botAdmin.failing": {
+      "fr": "en échec",
+      "text": "gagal"
+    },
+    "pages.botAdmin.command": {
+      "fr": "Commande",
+      "text": "Perintah"
+    },
+    "pages.botAdmin.commands30": {
+      "fr": "Commandes (30 j)",
+      "text": "Perintah (30 hari)"
+    },
+    "pages.admin.nav.bot.commands": {
+      "fr": "Commandes",
+      "text": "Perintah"
+    },
+    "pages.admin.nav.bot.games": {
+      "fr": "Jeux du jour",
+      "text": "Game harian"
+    },
+    "pages.admin.nav.site.audience": {
+      "fr": "Audience",
+      "text": "Pengunjung"
+    },
+    "pages.admin.panels.site": {
+      "fr": "Site",
+      "text": "Situs"
+    },
+    "pages.admin.panels.bot": {
+      "fr": "Bot Discord",
+      "text": "Bot Discord"
+    },
+    "pages.admin.title": {
+      "fr": "Administration du site",
+      "text": "Administrasi situs"
+    },
+    "pages.admin.actions": {
+      "fr": "Actions",
+      "text": "Tindakan"
+    },
+    "pages.admin.attention": {
+      "fr": "À surveiller",
+      "text": "Perlu perhatian"
+    },
+    "pages.admin.discordCards": {
+      "fr": "Cartes de profil Discord",
+      "text": "Kartu profil Discord"
+    },
+    "pages.admin.builds": {
+      "fr": "Builds des joueurs",
+      "text": "Build pemain"
+    },
+    "pages.admin.newBuilds": {
+      "fr": "Nouveaux builds",
+      "text": "Build baru"
+    },
+    "pages.admin.totalBuilds": {
+      "fr": "Builds publiés",
+      "text": "Build yang dipublikasikan"
+    },
+    "pages.admin.buildVotes": {
+      "fr": "Votes sur les builds",
+      "text": "Suara untuk build"
+    },
+    "pages.admin.reminders": {
+      "fr": "Rappels demandés",
+      "text": "Pengingat yang diminta"
+    },
+    "pages.admin.traffic": {
+      "fr": "Fréquentation",
+      "text": "Lalu lintas"
+    },
+    "pages.admin.matomo.readAt": {
+      "fr": "Lu dans Matomo à {time} UTC.",
+      "text": "Dibaca dari Matomo pukul {time} UTC."
+    },
+    "pages.botAdmin.botUpdates": {
+      "fr": "Nouveautés du bot",
+      "text": "Pembaruan bot"
+    },
+    "pages.botAdmin.states.left": {
+      "fr": "Partis",
+      "text": "Keluar"
+    },
+    "pages.botAdmin.leftOn": {
+      "fr": "Parti le {date}",
+      "text": "Keluar pada {date}"
+    },
+    "pages.botAdmin.alerts.errorRate": {
+      "fr": "Commandes en erreur, 5 % ou plus du total",
+      "text": "Perintah gagal, 5% atau lebih dari total"
     }
   },
   "it": {
@@ -22594,10 +23870,6 @@
       "fr": "Rédiger l'analyse d'un héros, corriger une donnée, proposer une idée.",
       "text": "Scrivere l'analisi di un eroe, correggere un dato, proporre un'idea."
     },
-    "pages.botAdmin.updated": {
-      "fr": "Chiffres de {time} UTC",
-      "text": "Dati delle {time} UTC"
-    },
     "pages.botAdmin.noBase": {
       "fr": "aucune donnée antérieure pour comparer",
       "text": "nessun periodo precedente"
@@ -22666,17 +23938,9 @@
       "fr": "Publications par type",
       "text": "Pubblicazioni per tipo"
     },
-    "pages.botAdmin.failingServers": {
-      "fr": "Réglages en échec",
-      "text": "Impostazioni in errore"
-    },
     "pages.botAdmin.results": {
       "fr": "Parties jouées",
       "text": "Partite giocate"
-    },
-    "pages.botAdmin.opsTitle": {
-      "fr": "Exploitation",
-      "text": "Gestione"
     },
     "pages.botAdmin.logsTitle": {
       "fr": "Journal récent",
@@ -26941,6 +28205,138 @@
     "pages.botUI.botUpdatesHelp": {
       "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
       "text": "Un breve messaggio quando il bot ha nuove funzioni, senza menzioni. Il canale predefinito è quello dei messaggi di sistema di Discord; se non è disponibile, il bot usa un canale già scelto qui."
+    },
+    "pages.botAdmin.failed": {
+      "fr": "Échecs",
+      "text": "Errori"
+    },
+    "pages.botAdmin.outcomes.failed": {
+      "fr": "Échec",
+      "text": "Errore"
+    },
+    "pages.botAdmin.msUnit": {
+      "fr": "ms (p95)",
+      "text": "ms (p95)"
+    },
+    "pages.botAdmin.daily.mlbbdle": {
+      "fr": "MLBBdle du jour",
+      "text": "MLBBdle del giorno"
+    },
+    "pages.botAdmin.daily.quiz": {
+      "fr": "Quiz du jour",
+      "text": "Quiz del giorno"
+    },
+    "pages.botAdmin.daily.pickBan": {
+      "fr": "Pick & Ban du jour",
+      "text": "Pick & Ban del giorno"
+    },
+    "pages.botAdmin.daily.draftSpy": {
+      "fr": "Draft Spy du jour",
+      "text": "Draft Spy del giorno"
+    },
+    "pages.botAdmin.daily.exactGold": {
+      "fr": "Exact Gold du jour",
+      "text": "Exact Gold del giorno"
+    },
+    "pages.botAdmin.defaultChannel": {
+      "fr": "Salon par défaut",
+      "text": "Canale predefinito"
+    },
+    "pages.botAdmin.channelGone": {
+      "fr": "Salon introuvable",
+      "text": "Canale non trovato"
+    },
+    "pages.botAdmin.failing": {
+      "fr": "en échec",
+      "text": "in errore"
+    },
+    "pages.botAdmin.command": {
+      "fr": "Commande",
+      "text": "Comando"
+    },
+    "pages.botAdmin.commands30": {
+      "fr": "Commandes (30 j)",
+      "text": "Comandi (30 g)"
+    },
+    "pages.admin.nav.bot.commands": {
+      "fr": "Commandes",
+      "text": "Comandi"
+    },
+    "pages.admin.nav.bot.games": {
+      "fr": "Jeux du jour",
+      "text": "Giochi del giorno"
+    },
+    "pages.admin.nav.site.audience": {
+      "fr": "Audience",
+      "text": "Pubblico"
+    },
+    "pages.admin.panels.site": {
+      "fr": "Site",
+      "text": "Sito"
+    },
+    "pages.admin.panels.bot": {
+      "fr": "Bot Discord",
+      "text": "Bot Discord"
+    },
+    "pages.admin.title": {
+      "fr": "Administration du site",
+      "text": "Amministrazione del sito"
+    },
+    "pages.admin.actions": {
+      "fr": "Actions",
+      "text": "Azioni"
+    },
+    "pages.admin.attention": {
+      "fr": "À surveiller",
+      "text": "Da controllare"
+    },
+    "pages.admin.discordCards": {
+      "fr": "Cartes de profil Discord",
+      "text": "Schede profilo Discord"
+    },
+    "pages.admin.builds": {
+      "fr": "Builds des joueurs",
+      "text": "Build dei giocatori"
+    },
+    "pages.admin.newBuilds": {
+      "fr": "Nouveaux builds",
+      "text": "Nuove build"
+    },
+    "pages.admin.totalBuilds": {
+      "fr": "Builds publiés",
+      "text": "Build pubblicate"
+    },
+    "pages.admin.buildVotes": {
+      "fr": "Votes sur les builds",
+      "text": "Voti sulle build"
+    },
+    "pages.admin.reminders": {
+      "fr": "Rappels demandés",
+      "text": "Promemoria richiesti"
+    },
+    "pages.admin.traffic": {
+      "fr": "Fréquentation",
+      "text": "Traffico"
+    },
+    "pages.admin.matomo.readAt": {
+      "fr": "Lu dans Matomo à {time} UTC.",
+      "text": "Letto da Matomo alle {time} UTC."
+    },
+    "pages.botAdmin.botUpdates": {
+      "fr": "Nouveautés du bot",
+      "text": "Novità del bot"
+    },
+    "pages.botAdmin.states.left": {
+      "fr": "Partis",
+      "text": "Usciti"
+    },
+    "pages.botAdmin.leftOn": {
+      "fr": "Parti le {date}",
+      "text": "Uscito il {date}"
+    },
+    "pages.botAdmin.alerts.errorRate": {
+      "fr": "Commandes en erreur, 5 % ou plus du total",
+      "text": "Comandi in errore, 5% o più del totale"
     }
   },
   "fil": {
@@ -30308,10 +31704,6 @@
       "fr": "Une par jour à 03:30 UTC ; les 3 plus récentes sont gardées.",
       "text": "Isa bawat araw sa 03:30 UTC; itinatago ang 3 pinakabago."
     },
-    "pages.botAdmin.biggest": {
-      "fr": "Plus grands serveurs",
-      "text": "Mga pinakamalaking server"
-    },
     "pages.botAdmin.botUnreachable": {
       "fr": "Le bot ne répond pas. Les chiffres ci-dessous viennent de la base de données.",
       "text": "Hindi sumasagot ang bot. Galing sa database ang mga numero sa ibaba."
@@ -30327,10 +31719,6 @@
     "pages.botAdmin.commandLocales": {
       "fr": "Langue des utilisateurs",
       "text": "Wika ng user"
-    },
-    "pages.botAdmin.commandsTitle": {
-      "fr": "Commandes",
-      "text": "Mga command"
     },
     "pages.botAdmin.commandsUnit": {
       "fr": "commandes",
@@ -30348,17 +31736,9 @@
       "fr": "Publiées",
       "text": "Nai-post"
     },
-    "pages.botAdmin.errorsShort": {
-      "fr": "{count} err.",
-      "text": "{count} error"
-    },
     "pages.botAdmin.failed": {
       "fr": "Échecs",
       "text": "Nabigo"
-    },
-    "pages.botAdmin.failingServers": {
-      "fr": "Réglages en échec",
-      "text": "Mga setting na pumapalya"
     },
     "pages.botAdmin.flowTitle": {
       "fr": "Arrivées et départs",
@@ -30383,10 +31763,6 @@
     "pages.botAdmin.guildCount": {
       "fr": "Serveurs vus",
       "text": "Mga server na nakita"
-    },
-    "pages.botAdmin.guilds": {
-      "fr": "{count} serveurs",
-      "text": "{count} server"
     },
     "pages.botAdmin.healthTitle": {
       "fr": "Santé du bot",
@@ -30432,10 +31808,6 @@
       "fr": "Départs",
       "text": "Umalis"
     },
-    "pages.botAdmin.leftServers": {
-      "fr": "Quittés (gardés 30 jours)",
-      "text": "Umalis (itinatago nang 30 araw)"
-    },
     "pages.botAdmin.logsEmpty": {
       "fr": "Aucune erreur ni alerte du bot ces deux derniers jours.",
       "text": "Walang error o alerto mula sa bot sa nakalipas na dalawang araw."
@@ -30443,10 +31815,6 @@
     "pages.botAdmin.logsTitle": {
       "fr": "Journal récent",
       "text": "Kamakailang log"
-    },
-    "pages.botAdmin.members": {
-      "fr": "{count} membres",
-      "text": "{count} member"
     },
     "pages.botAdmin.memory": {
       "fr": "Mémoire",
@@ -30463,10 +31831,6 @@
     "pages.botAdmin.node": {
       "fr": "Node",
       "text": "Node"
-    },
-    "pages.botAdmin.opsTitle": {
-      "fr": "Exploitation",
-      "text": "Mga operasyon"
     },
     "pages.botAdmin.p95PerBucket.day": {
       "fr": "Temps de réponse p95 par jour",
@@ -30495,10 +31859,6 @@
     "pages.botAdmin.playersUnit": {
       "fr": "joueurs",
       "text": "player"
-    },
-    "pages.botAdmin.recentFailures": {
-      "fr": "Derniers échecs",
-      "text": "Mga pinakabagong pagkabigo"
     },
     "pages.botAdmin.results": {
       "fr": "Parties jouées",
@@ -30547,10 +31907,6 @@
     "pages.botAdmin.uniquePlayers": {
       "fr": "Joueurs uniques",
       "text": "Mga unique player"
-    },
-    "pages.botAdmin.updated": {
-      "fr": "Chiffres de {time} UTC",
-      "text": "Mga numero hanggang {time} UTC"
     },
     "pages.botAdmin.uptime": {
       "fr": "Démarré depuis",
@@ -30840,15 +32196,15 @@
       "fr": "Donner des rôles aux membres qui arrivent",
       "text": "Bigyan ng role ang mga sumasaling member"
     },
-    "pages.botUI.backingUp": {
+    "pages.adminUI.backingUp": {
       "fr": "Sauvegarde en cours…",
       "text": "Nagba-backup…"
     },
-    "pages.botUI.backupBusy": {
+    "pages.adminUI.backupBusy": {
       "fr": "Une sauvegarde est déjà en cours.",
       "text": "May backup nang tumatakbo."
     },
-    "pages.botUI.backupFailed": {
+    "pages.adminUI.backupFailed": {
       "fr": "La sauvegarde a échoué : voir le journal.",
       "text": "Nabigo ang backup: tingnan ang log."
     },
@@ -30892,11 +32248,11 @@
       "fr": "Le bot n'a pas pu publier dans ce salon : vérifiez ses permissions, puis enregistrez.",
       "text": "Hindi nakapag-post ang bot sa channel na ito: tingnan ang mga permission nito, tapos i-save."
     },
-    "pages.botUI.flush": {
+    "pages.adminUI.flush": {
       "fr": "Publier les annonces en attente",
       "text": "I-post ang mga nakabinbing anunsyo"
     },
-    "pages.botUI.flushing": {
+    "pages.adminUI.flushing": {
       "fr": "Publication des annonces…",
       "text": "Nagpo-post…"
     },
@@ -41896,11 +43252,11 @@
       "fr": "{n} jours",
       "text": "{n} araw"
     },
-    "pages.botUI.flushed.one": {
+    "pages.adminUI.flushed.one": {
       "fr": "Annonces vérifiées : {count} nouvelle, publication demandée au bot.",
       "text": "Nasuri ang mga anunsyo: {count} bago, pinag-post na ang bot."
     },
-    "pages.botUI.flushed.other": {
+    "pages.adminUI.flushed.other": {
       "fr": "Annonces vérifiées : {count} nouvelles, publication demandée au bot.",
       "text": "Nasuri ang mga anunsyo: {count} bago, pinag-post na ang bot."
     },
@@ -42779,6 +44135,134 @@
     "pages.botUI.botUpdatesHelp": {
       "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
       "text": "Maikling mensahe kapag may bagong feature ang bot, walang mention. Ang default na channel ay ang ginagamit ng Discord para sa system messages; kung hindi ito magamit, gagamitin ng bot ang channel na napili na rito."
+    },
+    "pages.botAdmin.outcomes.failed": {
+      "fr": "Échec",
+      "text": "Nabigo"
+    },
+    "pages.botAdmin.msUnit": {
+      "fr": "ms (p95)",
+      "text": "ms (p95)"
+    },
+    "pages.botAdmin.daily.mlbbdle": {
+      "fr": "MLBBdle du jour",
+      "text": "MLBBdle ng araw"
+    },
+    "pages.botAdmin.daily.quiz": {
+      "fr": "Quiz du jour",
+      "text": "Quiz ng araw"
+    },
+    "pages.botAdmin.daily.pickBan": {
+      "fr": "Pick & Ban du jour",
+      "text": "Pick & Ban ng araw"
+    },
+    "pages.botAdmin.daily.draftSpy": {
+      "fr": "Draft Spy du jour",
+      "text": "Draft Spy ng araw"
+    },
+    "pages.botAdmin.daily.exactGold": {
+      "fr": "Exact Gold du jour",
+      "text": "Exact Gold ng araw"
+    },
+    "pages.botAdmin.defaultChannel": {
+      "fr": "Salon par défaut",
+      "text": "Default na channel"
+    },
+    "pages.botAdmin.channelGone": {
+      "fr": "Salon introuvable",
+      "text": "Hindi mahanap ang channel"
+    },
+    "pages.botAdmin.failing": {
+      "fr": "en échec",
+      "text": "pumapalya"
+    },
+    "pages.botAdmin.command": {
+      "fr": "Commande",
+      "text": "Command"
+    },
+    "pages.botAdmin.commands30": {
+      "fr": "Commandes (30 j)",
+      "text": "Mga command (30 araw)"
+    },
+    "pages.admin.nav.bot.commands": {
+      "fr": "Commandes",
+      "text": "Mga command"
+    },
+    "pages.admin.nav.bot.games": {
+      "fr": "Jeux du jour",
+      "text": "Mga laro ng araw"
+    },
+    "pages.admin.nav.site.audience": {
+      "fr": "Audience",
+      "text": "Mga bisita"
+    },
+    "pages.admin.panels.site": {
+      "fr": "Site",
+      "text": "Site"
+    },
+    "pages.admin.panels.bot": {
+      "fr": "Bot Discord",
+      "text": "Discord bot"
+    },
+    "pages.admin.title": {
+      "fr": "Administration du site",
+      "text": "Pangangasiwa ng site"
+    },
+    "pages.admin.actions": {
+      "fr": "Actions",
+      "text": "Mga aksyon"
+    },
+    "pages.admin.attention": {
+      "fr": "À surveiller",
+      "text": "Kailangang tingnan"
+    },
+    "pages.admin.discordCards": {
+      "fr": "Cartes de profil Discord",
+      "text": "Mga profile card ng Discord"
+    },
+    "pages.admin.builds": {
+      "fr": "Builds des joueurs",
+      "text": "Mga build ng manlalaro"
+    },
+    "pages.admin.newBuilds": {
+      "fr": "Nouveaux builds",
+      "text": "Mga bagong build"
+    },
+    "pages.admin.totalBuilds": {
+      "fr": "Builds publiés",
+      "text": "Mga nai-publish na build"
+    },
+    "pages.admin.buildVotes": {
+      "fr": "Votes sur les builds",
+      "text": "Mga boto sa build"
+    },
+    "pages.admin.reminders": {
+      "fr": "Rappels demandés",
+      "text": "Mga hiniling na paalala"
+    },
+    "pages.admin.traffic": {
+      "fr": "Fréquentation",
+      "text": "Trapiko"
+    },
+    "pages.admin.matomo.readAt": {
+      "fr": "Lu dans Matomo à {time} UTC.",
+      "text": "Binasa mula sa Matomo noong {time} UTC."
+    },
+    "pages.botAdmin.botUpdates": {
+      "fr": "Nouveautés du bot",
+      "text": "Mga update ng bot"
+    },
+    "pages.botAdmin.states.left": {
+      "fr": "Partis",
+      "text": "Umalis"
+    },
+    "pages.botAdmin.leftOn": {
+      "fr": "Parti le {date}",
+      "text": "Umalis noong {date}"
+    },
+    "pages.botAdmin.alerts.errorRate": {
+      "fr": "Commandes en erreur, 5 % ou plus du total",
+      "text": "Mga pumalyang command, 5% o higit pa ng kabuuan"
     }
   },
   "th": {
@@ -45926,10 +47410,6 @@
       "fr": "Aucune donnée sur la période.",
       "text": "ไม่มีข้อมูลในช่วงเวลานี้"
     },
-    "pages.botAdmin.commandsTitle": {
-      "fr": "Commandes",
-      "text": "คำสั่ง"
-    },
     "pages.botAdmin.commandsUnit": {
       "fr": "commandes",
       "text": "คำสั่ง"
@@ -45942,17 +47422,9 @@
       "fr": "Publiées",
       "text": "โพสต์แล้ว"
     },
-    "pages.botAdmin.errorsShort": {
-      "fr": "{count} err.",
-      "text": "ผิดพลาด {count}"
-    },
     "pages.botAdmin.failed": {
       "fr": "Échecs",
       "text": "ล้มเหลว"
-    },
-    "pages.botAdmin.failingServers": {
-      "fr": "Réglages en échec",
-      "text": "การตั้งค่าที่มีปัญหา"
     },
     "pages.botAdmin.flowTitle": {
       "fr": "Arrivées et départs",
@@ -46010,10 +47482,6 @@
       "fr": "Départs",
       "text": "ออก"
     },
-    "pages.botAdmin.leftServers": {
-      "fr": "Quittés (gardés 30 jours)",
-      "text": "ออกแล้ว (เก็บไว้ 30 วัน)"
-    },
     "pages.botAdmin.levels.warning": {
       "fr": "Alerte",
       "text": "คำเตือน"
@@ -46021,10 +47489,6 @@
     "pages.botAdmin.logsTitle": {
       "fr": "Journal récent",
       "text": "บันทึกล่าสุด"
-    },
-    "pages.botAdmin.members": {
-      "fr": "{count} membres",
-      "text": "สมาชิก {count} คน"
     },
     "pages.botAdmin.msUnit": {
       "fr": "ms (p95)",
@@ -46046,10 +47510,6 @@
       "fr": "Autres",
       "text": "อื่นๆ"
     },
-    "pages.botAdmin.p95Short": {
-      "fr": "p95 {ms} ms",
-      "text": "p95 {ms} ms"
-    },
     "pages.botAdmin.perBucket.day": {
       "fr": "Commandes par jour",
       "text": "คำสั่งต่อวัน"
@@ -46069,10 +47529,6 @@
     "pages.botAdmin.playersPerDay": {
       "fr": "Joueurs par jour et par jeu",
       "text": "ผู้เล่นต่อวันในแต่ละเกม"
-    },
-    "pages.botAdmin.recentFailures": {
-      "fr": "Derniers échecs",
-      "text": "ข้อผิดพลาดล่าสุด"
     },
     "pages.botAdmin.results": {
       "fr": "Parties jouées",
@@ -46125,10 +47581,6 @@
     "pages.botAdmin.uniquePlayers": {
       "fr": "Joueurs uniques",
       "text": "ผู้เล่นไม่ซ้ำ"
-    },
-    "pages.botAdmin.updated": {
-      "fr": "Chiffres de {time} UTC",
-      "text": "ข้อมูล ณ {time} UTC"
     },
     "pages.botAdmin.uptime": {
       "fr": "Démarré depuis",
@@ -46394,7 +47846,7 @@
       "fr": "Donner des rôles aux membres qui arrivent",
       "text": "มอบบทบาทให้สมาชิกที่เข้าร่วม"
     },
-    "pages.botUI.backingUp": {
+    "pages.adminUI.backingUp": {
       "fr": "Sauvegarde en cours…",
       "text": "กำลังสำรองข้อมูล…"
     },
@@ -46434,11 +47886,11 @@
       "fr": "Le bot n'a pas pu publier dans ce salon : vérifiez ses permissions, puis enregistrez.",
       "text": "บอทโพสต์ในช่องนี้ไม่ได้: ตรวจสอบสิทธิ์ของบอทแล้วบันทึก"
     },
-    "pages.botUI.flush": {
+    "pages.adminUI.flush": {
       "fr": "Publier les annonces en attente",
       "text": "โพสต์ประกาศที่ค้างอยู่"
     },
-    "pages.botUI.flushing": {
+    "pages.adminUI.flushing": {
       "fr": "Publication des annonces…",
       "text": "กำลังโพสต์…"
     },
@@ -56718,11 +58170,11 @@
       "fr": "{n} joueurs disponibles",
       "text": "ผู้เล่นที่ว่าง {n} คน"
     },
-    "pages.botUI.flushed.one": {
+    "pages.adminUI.flushed.one": {
       "fr": "Annonces vérifiées : {count} nouvelle, publication demandée au bot.",
       "text": "ตรวจสอบประกาศแล้ว: ใหม่ {count} รายการ ส่งคำขอให้บอทโพสต์แล้ว"
     },
-    "pages.botUI.flushed.other": {
+    "pages.adminUI.flushed.other": {
       "fr": "Annonces vérifiées : {count} nouvelles, publication demandée au bot.",
       "text": "ตรวจสอบประกาศแล้ว: ใหม่ {count} รายการ ส่งคำขอให้บอทโพสต์แล้ว"
     },
@@ -57509,6 +58961,130 @@
     "pages.botUI.botUpdatesHelp": {
       "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
       "text": "ข้อความสั้นๆ เมื่อบอทมีฟีเจอร์ใหม่ โดยไม่แท็กใคร ช่องเริ่มต้นคือช่องข้อความระบบของ Discord หากใช้ไม่ได้ บอทจะใช้ช่องที่เลือกไว้แล้วที่นี่"
+    },
+    "pages.botAdmin.outcomes.failed": {
+      "fr": "Échec",
+      "text": "ล้มเหลว"
+    },
+    "pages.botAdmin.daily.mlbbdle": {
+      "fr": "MLBBdle du jour",
+      "text": "MLBBdle ประจำวัน"
+    },
+    "pages.botAdmin.daily.quiz": {
+      "fr": "Quiz du jour",
+      "text": "ควิซประจำวัน"
+    },
+    "pages.botAdmin.daily.pickBan": {
+      "fr": "Pick & Ban du jour",
+      "text": "Pick & Ban ประจำวัน"
+    },
+    "pages.botAdmin.daily.draftSpy": {
+      "fr": "Draft Spy du jour",
+      "text": "Draft Spy ประจำวัน"
+    },
+    "pages.botAdmin.daily.exactGold": {
+      "fr": "Exact Gold du jour",
+      "text": "Exact Gold ประจำวัน"
+    },
+    "pages.botAdmin.defaultChannel": {
+      "fr": "Salon par défaut",
+      "text": "ช่องเริ่มต้น"
+    },
+    "pages.botAdmin.channelGone": {
+      "fr": "Salon introuvable",
+      "text": "ไม่พบช่อง"
+    },
+    "pages.botAdmin.failing": {
+      "fr": "en échec",
+      "text": "ล้มเหลว"
+    },
+    "pages.botAdmin.command": {
+      "fr": "Commande",
+      "text": "คำสั่ง"
+    },
+    "pages.botAdmin.commands30": {
+      "fr": "Commandes (30 j)",
+      "text": "คำสั่ง (30 วัน)"
+    },
+    "pages.admin.nav.bot.commands": {
+      "fr": "Commandes",
+      "text": "คำสั่ง"
+    },
+    "pages.admin.nav.bot.games": {
+      "fr": "Jeux du jour",
+      "text": "เกมประจำวัน"
+    },
+    "pages.admin.nav.site.audience": {
+      "fr": "Audience",
+      "text": "ผู้เข้าชม"
+    },
+    "pages.admin.panels.site": {
+      "fr": "Site",
+      "text": "เว็บไซต์"
+    },
+    "pages.admin.panels.bot": {
+      "fr": "Bot Discord",
+      "text": "บอต Discord"
+    },
+    "pages.admin.title": {
+      "fr": "Administration du site",
+      "text": "การจัดการเว็บไซต์"
+    },
+    "pages.admin.actions": {
+      "fr": "Actions",
+      "text": "การกระทำ"
+    },
+    "pages.admin.attention": {
+      "fr": "À surveiller",
+      "text": "ต้องตรวจสอบ"
+    },
+    "pages.admin.discordCards": {
+      "fr": "Cartes de profil Discord",
+      "text": "การ์ดโปรไฟล์ Discord"
+    },
+    "pages.admin.builds": {
+      "fr": "Builds des joueurs",
+      "text": "บิลด์ของผู้เล่น"
+    },
+    "pages.admin.newBuilds": {
+      "fr": "Nouveaux builds",
+      "text": "บิลด์ใหม่"
+    },
+    "pages.admin.totalBuilds": {
+      "fr": "Builds publiés",
+      "text": "บิลด์ที่เผยแพร่"
+    },
+    "pages.admin.buildVotes": {
+      "fr": "Votes sur les builds",
+      "text": "โหวตบิลด์"
+    },
+    "pages.admin.reminders": {
+      "fr": "Rappels demandés",
+      "text": "การแจ้งเตือนที่ขอไว้"
+    },
+    "pages.admin.traffic": {
+      "fr": "Fréquentation",
+      "text": "การเข้าชม"
+    },
+    "pages.admin.matomo.readAt": {
+      "fr": "Lu dans Matomo à {time} UTC.",
+      "text": "อ่านจาก Matomo เวลา {time} UTC"
+    },
+    "pages.botAdmin.botUpdates": {
+      "fr": "Nouveautés du bot",
+      "text": "อัปเดตของบอต"
+    },
+    "pages.botAdmin.states.left": {
+      "fr": "Partis",
+      "text": "ออกแล้ว"
+    },
+    "pages.botAdmin.leftOn": {
+      "fr": "Parti le {date}",
+      "text": "ออกเมื่อ {date}"
+    },
+    "pages.botAdmin.alerts.errorRate": {
+      "fr": "Commandes en erreur, 5 % ou plus du total",
+      "text": "คำสั่งที่ล้มเหลว 5% ขึ้นไปของทั้งหมด"
     }
   },
   "pt": {
@@ -60132,10 +61708,6 @@
       "fr": "Aucune donnée sur la période.",
       "text": "Nenhum dado no período."
     },
-    "pages.botAdmin.commandsTitle": {
-      "fr": "Commandes",
-      "text": "Comandos"
-    },
     "pages.botAdmin.commandsUnit": {
       "fr": "commandes",
       "text": "comandos"
@@ -60144,17 +61716,9 @@
       "fr": "Publiées",
       "text": "Publicados"
     },
-    "pages.botAdmin.errorsShort": {
-      "fr": "{count} err.",
-      "text": "{count} erros"
-    },
     "pages.botAdmin.failed": {
       "fr": "Échecs",
       "text": "Falhas"
-    },
-    "pages.botAdmin.failingServers": {
-      "fr": "Réglages en échec",
-      "text": "Configurações com falha"
     },
     "pages.botAdmin.flowTitle": {
       "fr": "Arrivées et départs",
@@ -60208,10 +61772,6 @@
       "fr": "Départs",
       "text": "Saídas"
     },
-    "pages.botAdmin.leftServers": {
-      "fr": "Quittés (gardés 30 jours)",
-      "text": "Saiu (mantidos por 30 dias)"
-    },
     "pages.botAdmin.logsTitle": {
       "fr": "Journal récent",
       "text": "Log recente"
@@ -60231,10 +61791,6 @@
     "pages.botAdmin.node": {
       "fr": "Node",
       "text": "Node"
-    },
-    "pages.botAdmin.opsTitle": {
-      "fr": "Exploitation",
-      "text": "Operações"
     },
     "pages.botAdmin.p95PerBucket.day": {
       "fr": "Temps de réponse p95 par jour",
@@ -60299,10 +61855,6 @@
     "pages.botAdmin.title": {
       "fr": "Administration du bot",
       "text": "Administração do bot"
-    },
-    "pages.botAdmin.updated": {
-      "fr": "Chiffres de {time} UTC",
-      "text": "Números de {time} UTC"
     },
     "pages.botAdmin.uptime": {
       "fr": "Démarré depuis",
@@ -60540,19 +62092,19 @@
       "fr": "Donner des rôles aux membres qui arrivent",
       "text": "Dar cargos aos membros que entram"
     },
-    "pages.botUI.backedUp": {
+    "pages.adminUI.backedUp": {
       "fr": "Sauvegarde terminée.",
       "text": "Backup concluído."
     },
-    "pages.botUI.backingUp": {
+    "pages.adminUI.backingUp": {
       "fr": "Sauvegarde en cours…",
       "text": "Backup em andamento…"
     },
-    "pages.botUI.backup": {
+    "pages.adminUI.backup": {
       "fr": "Sauvegarder maintenant",
       "text": "Fazer backup agora"
     },
-    "pages.botUI.backupFailed": {
+    "pages.adminUI.backupFailed": {
       "fr": "La sauvegarde a échoué : voir le journal.",
       "text": "O backup falhou: veja o log."
     },
@@ -60588,7 +62140,7 @@
       "fr": "Le bot n'a pas pu publier dans ce salon : vérifiez ses permissions, puis enregistrez.",
       "text": "O bot não conseguiu publicar neste canal: verifique as permissões dele e salve."
     },
-    "pages.botUI.flushing": {
+    "pages.adminUI.flushing": {
       "fr": "Publication des annonces…",
       "text": "Publicando…"
     },
@@ -70175,6 +71727,130 @@
     "pages.botUI.botUpdatesHelp": {
       "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
       "text": "Uma mensagem curta quando o bot ganha funções, sem menções. O canal padrão é o das mensagens do sistema do Discord; se não estiver disponível, o bot usa um canal já escolhido aqui."
+    },
+    "pages.botAdmin.outcomes.failed": {
+      "fr": "Échec",
+      "text": "Falha"
+    },
+    "pages.botAdmin.daily.mlbbdle": {
+      "fr": "MLBBdle du jour",
+      "text": "MLBBdle do dia"
+    },
+    "pages.botAdmin.daily.quiz": {
+      "fr": "Quiz du jour",
+      "text": "Quiz do dia"
+    },
+    "pages.botAdmin.daily.pickBan": {
+      "fr": "Pick & Ban du jour",
+      "text": "Pick & Ban do dia"
+    },
+    "pages.botAdmin.daily.draftSpy": {
+      "fr": "Draft Spy du jour",
+      "text": "Draft Spy do dia"
+    },
+    "pages.botAdmin.daily.exactGold": {
+      "fr": "Exact Gold du jour",
+      "text": "Exact Gold do dia"
+    },
+    "pages.botAdmin.defaultChannel": {
+      "fr": "Salon par défaut",
+      "text": "Canal padrão"
+    },
+    "pages.botAdmin.channelGone": {
+      "fr": "Salon introuvable",
+      "text": "Canal não encontrado"
+    },
+    "pages.botAdmin.failing": {
+      "fr": "en échec",
+      "text": "com falha"
+    },
+    "pages.botAdmin.command": {
+      "fr": "Commande",
+      "text": "Comando"
+    },
+    "pages.botAdmin.commands30": {
+      "fr": "Commandes (30 j)",
+      "text": "Comandos (30 d)"
+    },
+    "pages.admin.nav.bot.commands": {
+      "fr": "Commandes",
+      "text": "Comandos"
+    },
+    "pages.admin.nav.bot.games": {
+      "fr": "Jeux du jour",
+      "text": "Jogos do dia"
+    },
+    "pages.admin.nav.site.audience": {
+      "fr": "Audience",
+      "text": "Audiência"
+    },
+    "pages.admin.panels.site": {
+      "fr": "Site",
+      "text": "Site"
+    },
+    "pages.admin.panels.bot": {
+      "fr": "Bot Discord",
+      "text": "Bot do Discord"
+    },
+    "pages.admin.title": {
+      "fr": "Administration du site",
+      "text": "Administração do site"
+    },
+    "pages.admin.actions": {
+      "fr": "Actions",
+      "text": "Ações"
+    },
+    "pages.admin.attention": {
+      "fr": "À surveiller",
+      "text": "A verificar"
+    },
+    "pages.admin.discordCards": {
+      "fr": "Cartes de profil Discord",
+      "text": "Cartões de perfil do Discord"
+    },
+    "pages.admin.builds": {
+      "fr": "Builds des joueurs",
+      "text": "Builds dos jogadores"
+    },
+    "pages.admin.newBuilds": {
+      "fr": "Nouveaux builds",
+      "text": "Novas builds"
+    },
+    "pages.admin.totalBuilds": {
+      "fr": "Builds publiés",
+      "text": "Builds publicadas"
+    },
+    "pages.admin.buildVotes": {
+      "fr": "Votes sur les builds",
+      "text": "Votos nas builds"
+    },
+    "pages.admin.reminders": {
+      "fr": "Rappels demandés",
+      "text": "Lembretes pedidos"
+    },
+    "pages.admin.traffic": {
+      "fr": "Fréquentation",
+      "text": "Tráfego"
+    },
+    "pages.admin.matomo.readAt": {
+      "fr": "Lu dans Matomo à {time} UTC.",
+      "text": "Lido no Matomo às {time} UTC."
+    },
+    "pages.botAdmin.botUpdates": {
+      "fr": "Nouveautés du bot",
+      "text": "Novidades do bot"
+    },
+    "pages.botAdmin.states.left": {
+      "fr": "Partis",
+      "text": "Saíram"
+    },
+    "pages.botAdmin.leftOn": {
+      "fr": "Parti le {date}",
+      "text": "Saiu em {date}"
+    },
+    "pages.botAdmin.alerts.errorRate": {
+      "fr": "Commandes en erreur, 5 % ou plus du total",
+      "text": "Comandos com erro, 5% ou mais do total"
     }
   },
   "ru": {
@@ -73146,10 +74822,6 @@
       "fr": "Langue des utilisateurs",
       "text": "Язык пользователей"
     },
-    "pages.botAdmin.commandsTitle": {
-      "fr": "Commandes",
-      "text": "Команды"
-    },
     "pages.botAdmin.commandsUnit": {
       "fr": "commandes",
       "text": "команды"
@@ -73158,17 +74830,9 @@
       "fr": "Jeux du jour",
       "text": "Ежедневные игры"
     },
-    "pages.botAdmin.errorsShort": {
-      "fr": "{count} err.",
-      "text": "ошиб.: {count}"
-    },
     "pages.botAdmin.failed": {
       "fr": "Échecs",
       "text": "Ошибки"
-    },
-    "pages.botAdmin.failingServers": {
-      "fr": "Réglages en échec",
-      "text": "Настройки с ошибками"
     },
     "pages.botAdmin.flowTitle": {
       "fr": "Arrivées et départs",
@@ -73189,10 +74853,6 @@
     "pages.botAdmin.guildCount": {
       "fr": "Serveurs vus",
       "text": "Известно серверов"
-    },
-    "pages.botAdmin.guilds": {
-      "fr": "{count} serveurs",
-      "text": "Серверов: {count}"
     },
     "pages.botAdmin.healthTitle": {
       "fr": "Santé du bot",
@@ -73246,10 +74906,6 @@
       "fr": "Départs",
       "text": "Удаления"
     },
-    "pages.botAdmin.leftServers": {
-      "fr": "Quittés (gardés 30 jours)",
-      "text": "Покинутые (хранятся 30 дней)"
-    },
     "pages.botAdmin.levels.warning": {
       "fr": "Alerte",
       "text": "Предупреждение"
@@ -73261,10 +74917,6 @@
     "pages.botAdmin.logsTitle": {
       "fr": "Journal récent",
       "text": "Недавний журнал"
-    },
-    "pages.botAdmin.members": {
-      "fr": "{count} membres",
-      "text": "Участников: {count}"
     },
     "pages.botAdmin.msUnit": {
       "fr": "ms (p95)",
@@ -73281,10 +74933,6 @@
     "pages.botAdmin.node": {
       "fr": "Node",
       "text": "Node"
-    },
-    "pages.botAdmin.opsTitle": {
-      "fr": "Exploitation",
-      "text": "Эксплуатация"
     },
     "pages.botAdmin.p95PerBucket.day": {
       "fr": "Temps de réponse p95 par jour",
@@ -73309,10 +74957,6 @@
     "pages.botAdmin.playersPerDay": {
       "fr": "Joueurs par jour et par jeu",
       "text": "Игроков в день по играм"
-    },
-    "pages.botAdmin.recentFailures": {
-      "fr": "Derniers échecs",
-      "text": "Последние ошибки"
     },
     "pages.botAdmin.serverLocales": {
       "fr": "Langue des serveurs",
@@ -73349,10 +74993,6 @@
     "pages.botAdmin.topCommands": {
       "fr": "Commandes les plus utilisées",
       "text": "Самые используемые команды"
-    },
-    "pages.botAdmin.updated": {
-      "fr": "Chiffres de {time} UTC",
-      "text": "Данные на {time} UTC"
     },
     "pages.botAdmin.uptime": {
       "fr": "Démarré depuis",
@@ -73570,11 +75210,11 @@
       "fr": "Donner des rôles aux membres qui arrivent",
       "text": "Выдавать роли новым участникам"
     },
-    "pages.botUI.backingUp": {
+    "pages.adminUI.backingUp": {
       "fr": "Sauvegarde en cours…",
       "text": "Резервное копирование…"
     },
-    "pages.botUI.backup": {
+    "pages.adminUI.backup": {
       "fr": "Sauvegarder maintenant",
       "text": "Создать резервную копию"
     },
@@ -73614,7 +75254,7 @@
       "fr": "Le bot n'a pas pu publier dans ce salon : vérifiez ses permissions, puis enregistrez.",
       "text": "Бот не смог опубликовать сообщение в этом канале: проверьте его права и сохраните."
     },
-    "pages.botUI.flushing": {
+    "pages.adminUI.flushing": {
       "fr": "Publication des annonces…",
       "text": "Публикация…"
     },
@@ -83458,11 +85098,11 @@
       "fr": "{n} jours",
       "text": "Дней: {n}"
     },
-    "pages.botUI.flushed.one": {
+    "pages.adminUI.flushed.one": {
       "fr": "Annonces vérifiées : {count} nouvelle, publication demandée au bot.",
       "text": "Объявления проверены, новых: {count}; бот получил запрос на публикацию."
     },
-    "pages.botUI.flushed.other": {
+    "pages.adminUI.flushed.other": {
       "fr": "Annonces vérifiées : {count} nouvelles, publication demandée au bot.",
       "text": "Объявления проверены, новых: {count}; бот получил запрос на публикацию."
     },
@@ -84341,6 +85981,130 @@
     "pages.botUI.botUpdatesHelp": {
       "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
       "text": "Короткое сообщение о новых функциях бота, без упоминаний. Канал по умолчанию — канал системных сообщений Discord; если он недоступен, бот использует канал, уже выбранный здесь."
+    },
+    "pages.botAdmin.outcomes.failed": {
+      "fr": "Échec",
+      "text": "Ошибка"
+    },
+    "pages.botAdmin.daily.mlbbdle": {
+      "fr": "MLBBdle du jour",
+      "text": "MLBBdle дня"
+    },
+    "pages.botAdmin.daily.quiz": {
+      "fr": "Quiz du jour",
+      "text": "Квиз дня"
+    },
+    "pages.botAdmin.daily.pickBan": {
+      "fr": "Pick & Ban du jour",
+      "text": "Pick & Ban дня"
+    },
+    "pages.botAdmin.daily.draftSpy": {
+      "fr": "Draft Spy du jour",
+      "text": "Draft Spy дня"
+    },
+    "pages.botAdmin.daily.exactGold": {
+      "fr": "Exact Gold du jour",
+      "text": "Exact Gold дня"
+    },
+    "pages.botAdmin.defaultChannel": {
+      "fr": "Salon par défaut",
+      "text": "Канал по умолчанию"
+    },
+    "pages.botAdmin.channelGone": {
+      "fr": "Salon introuvable",
+      "text": "Канал не найден"
+    },
+    "pages.botAdmin.failing": {
+      "fr": "en échec",
+      "text": "с ошибкой"
+    },
+    "pages.botAdmin.command": {
+      "fr": "Commande",
+      "text": "Команда"
+    },
+    "pages.botAdmin.commands30": {
+      "fr": "Commandes (30 j)",
+      "text": "Команды (30 д)"
+    },
+    "pages.admin.nav.bot.commands": {
+      "fr": "Commandes",
+      "text": "Команды"
+    },
+    "pages.admin.nav.bot.games": {
+      "fr": "Jeux du jour",
+      "text": "Игры дня"
+    },
+    "pages.admin.nav.site.audience": {
+      "fr": "Audience",
+      "text": "Аудитория"
+    },
+    "pages.admin.panels.site": {
+      "fr": "Site",
+      "text": "Сайт"
+    },
+    "pages.admin.panels.bot": {
+      "fr": "Bot Discord",
+      "text": "Бот Discord"
+    },
+    "pages.admin.title": {
+      "fr": "Administration du site",
+      "text": "Управление сайтом"
+    },
+    "pages.admin.actions": {
+      "fr": "Actions",
+      "text": "Действия"
+    },
+    "pages.admin.attention": {
+      "fr": "À surveiller",
+      "text": "Требует внимания"
+    },
+    "pages.admin.discordCards": {
+      "fr": "Cartes de profil Discord",
+      "text": "Карточки профиля Discord"
+    },
+    "pages.admin.builds": {
+      "fr": "Builds des joueurs",
+      "text": "Сборки игроков"
+    },
+    "pages.admin.newBuilds": {
+      "fr": "Nouveaux builds",
+      "text": "Новые сборки"
+    },
+    "pages.admin.totalBuilds": {
+      "fr": "Builds publiés",
+      "text": "Опубликованные сборки"
+    },
+    "pages.admin.buildVotes": {
+      "fr": "Votes sur les builds",
+      "text": "Голоса за сборки"
+    },
+    "pages.admin.reminders": {
+      "fr": "Rappels demandés",
+      "text": "Запрошенные напоминания"
+    },
+    "pages.admin.traffic": {
+      "fr": "Fréquentation",
+      "text": "Посещаемость"
+    },
+    "pages.admin.matomo.readAt": {
+      "fr": "Lu dans Matomo à {time} UTC.",
+      "text": "Прочитано из Matomo в {time} UTC."
+    },
+    "pages.botAdmin.botUpdates": {
+      "fr": "Nouveautés du bot",
+      "text": "Обновления бота"
+    },
+    "pages.botAdmin.states.left": {
+      "fr": "Partis",
+      "text": "Ушли"
+    },
+    "pages.botAdmin.leftOn": {
+      "fr": "Parti le {date}",
+      "text": "Ушёл {date}"
+    },
+    "pages.botAdmin.alerts.errorRate": {
+      "fr": "Commandes en erreur, 5 % ou plus du total",
+      "text": "Команды с ошибкой, 5 % и более от общего числа"
     }
   }
 }

@@ -27,6 +27,9 @@ function push(...commands: Command[]) {
   queue.push(...commands);
 }
 
+/** A page marked `data-untracked` counts nothing: neither its view nor what is done on it. */
+export const untracked = () => typeof document !== "undefined" && document.querySelector("[data-untracked]") !== null;
+
 /** Raw Matomo commands, for the consent calls (`lib/consent.ts`). */
 export const pushCommands = push;
 
@@ -36,6 +39,7 @@ export const pushCommands = push;
  * the visitor came from.
  */
 export function trackPageView({ url, referrer, title }: { url: string; referrer?: string; title: string }) {
+  if (untracked()) return;
   push(
     ...(referrer ? [["setReferrerUrl", referrer] as Command] : []),
     ["setCustomUrl", url],
@@ -53,6 +57,7 @@ export function notFoundTitle(url: string, referrer: string): string {
 }
 
 export function trackEvent(category: string, action: string, name?: string, value?: number) {
+  if (untracked()) return;
   const command: Command = ["trackEvent", category, action];
   if (name !== undefined || value !== undefined) command.push(name ?? "");
   if (value !== undefined) command.push(value);

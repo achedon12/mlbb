@@ -37,7 +37,7 @@ const DiscordPopupCard = dynamic(() => import("./discord-popup-card").then((m) =
 });
 
 // `hidden` is how the mobile menu closes: a hidden element does not count.
-const BLOCKING = "[data-bottom-ui]:not([hidden]), [data-not-found]";
+const BLOCKING = "[data-bottom-ui]:not([hidden]), [data-not-found], [data-untracked]";
 
 /** Whether something the card must give way to is on the page, watched only while `active`. */
 function useBlocked(active: boolean): boolean {

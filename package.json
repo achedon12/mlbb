@@ -50,6 +50,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
+    "test:e2e:admin": "playwright test --config playwright.admin.config.ts",
     "watch": "node scripts/watch.mjs",
     "translate:messages": "node scripts/translate-messages.mjs",
     "translate:data": "node scripts/translate-data.mjs",

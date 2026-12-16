@@ -40,7 +40,8 @@ function staticRoutes(): string[] {
       const path = join(dir, name);
       if (statSync(path).isDirectory()) visit(path);
       else if (name === "page.tsx") {
-        const route = relative(root, dir).split(sep).filter(Boolean);
+        // A `(group)` folder is not part of the address.
+        const route = relative(root, dir).split(sep).filter((s) => s && !s.startsWith("("));
         if (!route.some((s) => s.startsWith("["))) found.push(`/${route.join("/")}`);
       }
     }
@@ -61,6 +62,17 @@ const NOT_IN_MENUS: Record<string, string> = {
   "/community/search": "the forum's search field",
   "/bot": "the community panel, only when the bot is deployed",
   "/bot/admin": "bot administrators only",
+  "/bot/admin/servers": "the bot's admin panel",
+  "/bot/admin/commands": "the bot's admin panel",
+  "/bot/admin/announcements": "the bot's admin panel",
+  "/bot/admin/games": "the bot's admin panel",
+  "/bot/admin/system": "the bot's admin panel",
+  "/account/admin": "administrators only, from their account page",
+  "/account/admin/audience": "the site's admin panel",
+  "/account/admin/pages": "the site's admin panel",
+  "/account/admin/events": "the site's admin panel",
+  "/account/admin/api": "the site's admin panel",
+  "/account/admin/community": "the site's admin panel",
   "/bot/dashboard": "the bot page, once signed in with Discord",
   "/bot/privacy": "the bot page",
   "/bot/terms": "the bot page",
