@@ -275,6 +275,22 @@
     },
     "emblemsByRole": {
       "label": "Emblems by role"
+    },
+    "pickBan": {
+      "label": "Pick & Ban",
+      "desc": "Nine cells, nine heroes, five bans"
+    },
+    "draftSpy": {
+      "label": "Draft Spy",
+      "desc": "Work out the enemy draft"
+    },
+    "exactGold": {
+      "label": "Exact Gold",
+      "desc": "Three items, the exact gold"
+    },
+    "games": {
+      "label": "MLBB games",
+      "desc": "Five daily games"
     }
   },
   "account": {
@@ -1369,6 +1385,22 @@
       "quizDuel": {
         "title": "Can you beat {score} on MLBB Quiz #{n}?",
         "description": "A friend scored {score} on the MLBBDex daily quiz. Same questions: skill, skin, lore, item and a win-rate duel. Your turn."
+      },
+      "pickBan": {
+        "title": "Pick & Ban: the daily Mobile Legends hero grid",
+        "description": "Fill a 9-cell grid with 9 different Mobile Legends heroes by lane, region, role or release year, without the 5 bans. A new MLBB grid every day, free."
+      },
+      "draftSpy": {
+        "title": "Draft Spy: the daily Mobile Legends logic puzzle",
+        "description": "Three suspects per lane, a few clues and only one possible draft: find the enemy team in three tries. A free MLBB logic game with a new puzzle every day."
+      },
+      "exactGold": {
+        "title": "Exact Gold: the Mobile Legends item price game",
+        "description": "Find the three MLBB items that cost exactly the day's gold, prices hidden, in four tries. A one-minute daily game to learn Mobile Legends item prices."
+      },
+      "games": {
+        "title": "Mobile Legends games: 5 free daily MLBB games",
+        "description": "Five free MLBB browser games: MLBBdle, the daily quiz, the Pick & Ban grid, Draft Spy and Exact Gold. New challenges every day, no sign-up."
       }
     },
     "sources": {
@@ -4155,7 +4187,7 @@
       "autoRolesNotGrantable": "You cannot give one of these roles yourself (Manage Roles permission, role above yours): the bot will not give it for you.",
       "languageTitle": "Language",
       "languageLead": "The language the bot replies and posts in on this server, welcome messages included.",
-      "dailyLead": "Today's MLBBdle and quiz, posted once a day with a Play button.",
+      "dailyLead": "The daily games, posted once a day with a button to play. One channel per game.",
       "statusOn": "On",
       "statusOff": "Off",
       "statusAttention": "Needs fixing",
@@ -4281,7 +4313,10 @@
           "rateLimited": "Too many saves in a row: wait a minute.",
           "failed": "Saving didn't go through. Try again."
         }
-      }
+      },
+      "dailyPickBan": "Pick & Ban channel",
+      "dailyDraftSpy": "Draft Spy channel",
+      "dailyExactGold": "Exact Gold channel"
     },
     "botAdmin": {
       "title": "Bot administration",
@@ -5436,6 +5471,116 @@
       "publicCtaLink": "My account",
       "publicBadges": "Badges: {n}",
       "publicBestStreak": "Best streak: {n}"
+    },
+    "games": {
+      "title": "Mobile Legends games",
+      "lead": "Five short games about the heroes and items of Mobile Legends: Bang Bang. Each one changes every day at midnight UTC, plays free in the browser and takes a few minutes.",
+      "listTitle": "Today's games"
+    },
+    "dailyGame": {
+      "mode": "Mode",
+      "daily": "Today's game",
+      "practice": "Practice",
+      "practiceNumber": "Practice · game {n}",
+      "loading": "Setting up the game…",
+      "loadError": "I can't load the game. Check your connection, then try again.",
+      "retry": "Try again",
+      "number": "No. {n} · {date}",
+      "share": "Share my result",
+      "copied": "Result copied: paste it anywhere.",
+      "shared": "Result shared.",
+      "error": "I couldn't copy it: select the result by hand.",
+      "next": "Next game in",
+      "newPuzzle": "Play the new game",
+      "another": "Another game",
+      "attempt": "Try {n} of {max}",
+      "stats": {
+        "played": "Games played",
+        "streak": "Day streak",
+        "best": "Best streak"
+      },
+      "rulesTitle": "How to play",
+      "ruleDaily": "A new game every day at midnight UTC, the same for everyone. Practice mode has more, without touching your stats.",
+      "moreTitle": "More Mobile Legends games",
+      "faqTitle": "Frequently asked questions",
+      "q1": "When does the new game arrive?",
+      "a1": "Every day at midnight UTC: 8 a.m. in Manila and Singapore, 7 a.m. in Jakarta. A countdown shows at the end of your game.",
+      "q2": "Do I need an account or an app?",
+      "a2": "No. The game is free and opens in the browser, on phone and computer. Your games and streaks are saved in this browser."
+    },
+    "pickBan": {
+      "lead": "Three lanes, three criteria, five banned heroes: fill the nine cells with nine different Mobile Legends heroes. One try per cell.",
+      "rule1": "Choose a cell, then a hero who plays the row's lane and matches the column's criterion.",
+      "rule2": "Each hero can only be used once, and the day's five bans are off limits.",
+      "rule3": "One try per cell: a wrong pick closes it.",
+      "rule4": "Lanes are those of the hero's page on MLBBDex, not the surprise picks of the pro scene.",
+      "q1": "Is there only one right answer per cell?",
+      "a1": "No, at least three heroes fit every cell once the bans are out. When the game ends, the cells you missed show one possible answer.",
+      "q2": "How do I get 9 out of 9?",
+      "a2": "Start with the narrowest cell, often a region, and keep heroes who play several lanes for the end: they fit almost anywhere.",
+      "since": "{year} or later",
+      "until": "{year} or earlier",
+      "banned": "Banned",
+      "caption": "Nine-cell grid: lanes in rows, criteria in columns",
+      "right": "Right",
+      "wrong": "Missed",
+      "goodPick": "{name}: nice pick!",
+      "badPick": "{name} doesn't fit. Their page says: {lanes} · {value}.",
+      "input": "Hero name…",
+      "noResult": "No hero matches.",
+      "left": "{score} found · {left} cells to play",
+      "stop": "Finish the grid",
+      "perfect": "Perfect draft!",
+      "result": "{score} out of 9",
+      "solution": "Red cells show one possible answer."
+    },
+    "draftSpy": {
+      "lead": "Three suspects per lane, a few clues, only one possible draft. Find the five enemy heroes by logic: everything you need is on screen.",
+      "rule1": "Tap one suspect per lane to build the enemy team. Their traits are written under their name.",
+      "rule2": "Every clue is true, and only one team fits them all.",
+      "rule3": "You have three tries. A wrong one tells how many heroes are right, not which ones.",
+      "rule4": "It gets harder from Monday to Sunday. Tap a clue to cross it out.",
+      "q1": "Do I need to know every Mobile Legends hero?",
+      "a1": "No. Gender, role, region, resource, damage, range and release year are shown for every suspect. A beginner can win by deduction alone.",
+      "q2": "Which clue should I start with?",
+      "a2": "The one that rules out the most suspects: \"None\" and \"5 of 5\" cross out names at once. Then combine the clues about two lanes.",
+      "cluesTitle": "The clues",
+      "clues": {
+        "none": "None of the five · {field}: {value}",
+        "count": "Exactly {n} of 5 · {field}: {value}",
+        "is": "{lane} · {field}: {value}",
+        "same": "{a} and {b} · in common: {field}",
+        "before": "{a}: released in an earlier year than {b}"
+      },
+      "submit": "Accuse this team",
+      "feedback": "Right heroes: {n} of 5. Go over the clues again.",
+      "won": "Draft exposed!",
+      "lost": "The spy got away"
+    },
+    "exactGold": {
+      "lead": "Choose three items that cost exactly the day's gold. Prices are hidden: remember them, or work them out.",
+      "rule1": "Tap three items, then pay: their total must land exactly on the budget.",
+      "rule2": "After each try, the game tells how much gold you are over or short.",
+      "rule3": "You have four tries, and only one trio is right.",
+      "rule4": "Prices are those of the in-game shop; they are shown at the end.",
+      "q1": "Where do the item prices come from?",
+      "a1": "From the MLBBDex item database, checked every week. The day's game keeps its prices even if a patch lands in the meantime.",
+      "q2": "Any tip to find it in fewer tries?",
+      "a2": "On your second try, change a single item: the change in the gap is the price difference between the old item and the new one.",
+      "budget": "Today's budget",
+      "themes": {
+        "all": "The whole shop",
+        "Attack": "Attack shelf",
+        "Magic": "Magic shelf",
+        "Defense": "Defense shelf"
+      },
+      "submit": "Pay ({n}/{max})",
+      "over": "{n} gold over",
+      "under": "{n} gold short",
+      "exact": "Exact amount",
+      "attempts": "Your tries",
+      "won": "Exact amount!",
+      "lost": "Out of tries"
     }
   },
   "modeSheet": {
@@ -5562,7 +5707,8 @@
       "title": "Daily games",
       "lead": "A new round every day, the same for every player.",
       "playDle": "Play MLBBdle",
-      "playQuiz": "Start today's quiz"
+      "playQuiz": "Start today's quiz",
+      "more": "All daily games"
     },
     "readNotes": "Read the notes",
     "trends": {
@@ -7189,13 +7335,11 @@
   },
   "dailyNext": {
     "label": "Next day game",
-    "quiz": "Today's quiz has not yet been played",
-    "mlbbdle": "Today's MLBBdle has not yet been played",
     "mlbbdleOne": "Another MLBBdle riddle today",
     "allDone": "All the games of the day are done. See you tomorrow !",
     "streak": "{n} days in a row on today's games",
-    "playQuiz": "Play the quiz",
-    "playMlbbdle": "Play MLBBdle"
+    "game": "{game}: not played yet today",
+    "play": "Play"
   },
   "comeback": {
     "title": "Since your last visit, {date}",

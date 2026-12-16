@@ -135,6 +135,9 @@ export const guildSettings = unwrap(
       ),
       dailyMlbbdleChannelId: snowflake.nullable().catch(null),
       dailyQuizChannelId: snowflake.nullable().catch(null),
+      dailyPickBanChannelId: snowflake.nullable().catch(null),
+      dailyDraftSpyChannelId: snowflake.nullable().catch(null),
+      dailyExactGoldChannelId: snowflake.nullable().catch(null),
       dailyHourUtc: z.number().int().min(0).max(23).catch(12),
       // Absent from an older site: off.
       welcome: greetingSetting.default({ channelId: null, message: null, failing: false }),
@@ -153,6 +156,9 @@ export const DEFAULT_SETTINGS: GuildSettings = {
   ) as GuildSettings["announcements"],
   dailyMlbbdleChannelId: null,
   dailyQuizChannelId: null,
+  dailyPickBanChannelId: null,
+  dailyDraftSpyChannelId: null,
+  dailyExactGoldChannelId: null,
   dailyHourUtc: 12,
   welcome: { channelId: null, message: null, failing: false },
   goodbye: { channelId: null, message: null, failing: false },
@@ -348,6 +354,10 @@ const quizRound = z.discriminatedUnion("type", [
 ]);
 export type QuizRound = z.infer<typeof quizRound>;
 
+/** The games played on the site only: the bot announces them. */
+export const SITE_GAMES = ["pick-ban", "draft-spy", "exact-gold"] as const;
+export type SiteGame = (typeof SITE_GAMES)[number];
+
 export const daily = unwrap(
   z.object({
     day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -359,6 +369,11 @@ export const daily = unwrap(
       roster: z.array(mlbbdleHero),
       labels: z.record(z.string(), z.string()).catch({}),
     }),
+    // Absent from an older site: nothing to post.
+    games: z
+      .object({ number: z.number().int(), "pick-ban": z.string(), "draft-spy": z.string(), "exact-gold": z.string() })
+      .nullable()
+      .catch(null),
     quiz: z
       .object({
         numero: z.number().int().optional(),
@@ -410,6 +425,10 @@ export const dailyGuildsPage = unwrap(
           locale,
           dailyMlbbdleChannelId: snowflake.nullable().catch(null),
           dailyQuizChannelId: snowflake.nullable().catch(null),
+          // Absent from an older site: off.
+          dailyPickBanChannelId: snowflake.nullable().catch(null),
+          dailyDraftSpyChannelId: snowflake.nullable().catch(null),
+          dailyExactGoldChannelId: snowflake.nullable().catch(null),
         }),
       )
       .max(5_000),

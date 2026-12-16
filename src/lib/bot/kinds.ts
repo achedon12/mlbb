@@ -113,3 +113,6 @@ export function tempVoicePreview(template: string | null, fallback: string, user
   const name = (template && render(template)) || render(fallback) || user;
   return [...name].slice(0, 100).join("").trim();
 }
+
+/** One channel per daily game; null is off. */
+export const DAILY_CHANNEL_FIELDS = ["dailyMlbbdleChannelId", "dailyQuizChannelId", "dailyPickBanChannelId", "dailyDraftSpyChannelId", "dailyExactGoldChannelId"] as const;

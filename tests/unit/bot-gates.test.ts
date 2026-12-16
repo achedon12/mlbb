@@ -185,7 +185,7 @@ describe("dashboard settings write", () => {
       ]),
     ),
     dailyMlbbdleChannelId: null,
-    dailyQuizChannelId: null,
+    dailyQuizChannelId: null, dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null,
     dailyHourUtc: 12,
     welcome: { channelId: o.welcome ?? null, message: "Hi {user}" },
     goodbye: { channelId: null, message: null },

@@ -66,6 +66,9 @@ model GuildSettings {
 
   dailyMlbbdleChannelId String? @db.VarChar(20)
   dailyQuizChannelId    String? @db.VarChar(20)
+  dailyPickBanChannelId   String? @db.VarChar(20)
+  dailyDraftSpyChannelId  String? @db.VarChar(20)
+  dailyExactGoldChannelId String? @db.VarChar(20)
   /// Hour of the daily games post, 0 to 23, UTC.
   dailyHourUtc          Int     @default(12)
 

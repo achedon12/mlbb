@@ -147,7 +147,7 @@ describe("daily posts", () => {
   const site = {
     dailyGuilds: vi.fn(async (hour: number) =>
       hour === settings.dailyHourUtc
-        ? [{ guildId: GUILD, locale: settings.locale, dailyMlbbdleChannelId: settings.dailyMlbbdleChannelId, dailyQuizChannelId: null }]
+        ? [{ guildId: GUILD, locale: settings.locale, dailyMlbbdleChannelId: settings.dailyMlbbdleChannelId, dailyQuizChannelId: null, dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null }]
         : [],
     ),
     daily: vi.fn(async () => ({ number: 65, quiz: { numero: 65, manches: [] } }) as never),
@@ -169,5 +169,24 @@ describe("daily posts", () => {
     const daily = new DailyPoster({ site, poster: p, siteUrl: "https://mlbbdex.com", botId: "1" });
     expect(await daily.run(12, "2026-11-14")).toBe(0);
     expect(p.post).not.toHaveBeenCalled();
+  });
+
+  it("posts a game played on the site with today's question, its link and the rules button", async () => {
+    const games = { number: 3, "pick-ban": "**EXP · Mid · Roam**", "draft-spy": "spy", "exact-gold": "gold" };
+    const channel = { guildId: GUILD, locale: "fr" as const, dailyMlbbdleChannelId: null, dailyQuizChannelId: null, dailyPickBanChannelId: CHANNEL, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: CHANNEL };
+    const make = (d: unknown) => ({ dailyGuilds: vi.fn(async () => [channel]), daily: vi.fn(async () => d as never) });
+    const p = poster();
+    const daily = new DailyPoster({ site: make({ number: 65, quiz: null, games }), poster: p, siteUrl: "https://mlbbdex.com", botId: "1" });
+    expect(await daily.run(12, "2026-12-18")).toBe(2);
+    const first = JSON.stringify(p.post.mock.calls[0]);
+    expect(first).toContain("daily:pick-ban:2026-12-18");
+    expect(first).toContain("https://mlbbdex.com/fr/pick-ban");
+    expect(first).toContain("Pick & Ban n° 3");
+    expect(first).toContain("EXP · Mid · Roam");
+    // An older site sends no game: nothing is posted.
+    const none = poster();
+    const old = new DailyPoster({ site: make({ number: 65, quiz: null, games: null }), poster: none, siteUrl: "https://mlbbdex.com", botId: "1" });
+    expect(await old.run(12, "2026-12-18")).toBe(0);
+    expect(none.post).not.toHaveBeenCalled();
   });
 });

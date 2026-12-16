@@ -8,7 +8,8 @@ name: Data sync
 # rereads the wiki catalogue (heroes, skins, items, patches, combos), translates
 # it, and checks that the site builds. The patch list (Liquipedia, with the
 # Fandom wiki's notes) is also refreshed every day, translated and
-# build-checked only when it changed.
+# build-checked only when it changed. A hero released since the last sync
+# brings the full one forward to the same day.
 #
 # The data is committed straight to main, production, with no human step: a
 # daily pull request would never be reviewed, and two data branches would
@@ -119,6 +120,23 @@ jobs:
           echo "RANKING_RELAY_DIR=$dir" >> "$GITHUB_ENV"
           rm -f ~/.ssh/relay_key
 
+      # A hero released between two Mondays: run the full sync today, which is
+      # the only one that adds a hero. COMPLETE drives every step below.
+      - name: New hero since the last sync?
+        id: heroes
+        if: env.COMPLETE != 'true'
+        continue-on-error: true
+        run: |
+          # main's code may predate this check.
+          if [ -f scripts/new-heroes.mjs ]; then node scripts/new-heroes.mjs; fi
+      - name: Full sync for the new hero
+        if: steps.heroes.outputs.names != ''
+        env:
+          NAMES: ${{ steps.heroes.outputs.names }}
+        run: |
+          echo "::notice::New hero: $NAMES. Full sync today."
+          echo "COMPLETE=true" >> "$GITHUB_ENV"
+
       - name: Reread the sources and download the images
         id: complete
         if: env.COMPLETE == 'true'
@@ -209,6 +227,14 @@ jobs:
           if ! npm run build; then
             echo "::warning::The site does not build with the new patch notes: previous patch data kept."
             git checkout -- src/data/game/patches.json src/data/game/patches scripts/patches-cache.json
+          fi
+
+      # Sixty days of puzzles ahead, frozen from the day before they are played.
+      # Later ones that no longer hold (repriced item, moved hero) are redrawn.
+      - name: Puzzles of the daily games
+        run: |
+          if [ -f scripts/daily-games.mjs ]; then
+            node scripts/daily-games.mjs || echo "::warning::Daily games: puzzles kept as they were."
           fi
 
       - name: Discard an unreadable data file

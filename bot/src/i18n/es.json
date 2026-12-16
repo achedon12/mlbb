@@ -519,6 +519,24 @@
     },
     "tempVoice": {
       "defaultName": "🎯 Sala de {user}"
+    },
+    "siteGames": {
+      "rules": "Reglas",
+      "pick-ban": {
+        "title": "Ya está el Pick & Ban n.º {number}",
+        "body": "Nueve casillas, nueve héroes distintos, cinco baneados. ¿Quién hará 9 de 9 hoy?",
+        "rules": "Completa cada casilla con un héroe que juegue la línea de la fila y cumpla el criterio de la columna. Cada héroe sirve una vez, los baneados están prohibidos y tienes un intento por casilla. ¡Publica aquí tu cuadrícula al terminar!"
+      },
+      "draft-spy": {
+        "title": "Ya está el Draft Spy n.º {number}",
+        "body": "Tres sospechosos por línea y un solo draft rival posible. Las pistas están en el sitio.",
+        "rules": "Usa las pistas para encontrar el único equipo que las cumple todas: un sospechoso por línea, tres intentos. Uno fallido te dice cuántos héroes son correctos. ¡No des la respuesta aquí hasta mañana, por favor!"
+      },
+      "exact-gold": {
+        "title": "Ya está el Exact Gold n.º {number}",
+        "body": "Tres de estos objetos cuestan justo el oro del día. ¿Cuáles?",
+        "rules": "Elige tres objetos cuyo total coincida con el presupuesto. Tienes cuatro intentos y cada uno indica cuánto oro sobra o falta. ¡No des la respuesta aquí hasta mañana, por favor!"
+      }
     }
   },
   "labels": {

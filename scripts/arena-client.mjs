@@ -9,7 +9,7 @@
  * - answers kept on disk, so a retried step or a second run the same day does
  *   not ask again: the hero catalogue (hero list and sheets, items, emblems,
  *   spells, roles, ranks, combos) for days, since it only changes with a
- *   patch; the measures (academy counters, builds, trends, teammates, the
+ *   patch; the list of heroes, which tells a release, and the measures (academy counters, builds, trends, teammates, the
  *   ranking, duos) until the next daily run;
  * - requests spaced out: at most `inFlight` at once, and never two starting
  *   closer than `minInterval` ms. With the defaults (3 at once, 350 ms apart),
@@ -32,8 +32,9 @@ export const MEASURES_TTL = 20 * HOUR;
 /** Catalogue: only changes with a game patch. */
 export const CATALOGUE_TTL = 72 * HOUR;
 
-/** Addresses whose answer changes every day: ranked measurements. */
+/** Addresses asked again every day: ranked measurements, and the hero list (a release shows there first). */
 const MEASURES = [
+  /\/api\/heroes\/?$/,
   /\/academy\/heroes\/[^/]+\/(counters|builds|teammates|trends|recommended|win-rate)\b/,
   /\/heroes\/rank\b/,
   /\/heroes\/[^/]+\/compatibility\b/,

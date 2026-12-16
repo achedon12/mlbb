@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "@/i18n/config";
-import { dailyDayAllowed, dailyPayload } from "@/lib/bot/daily";
+import { dailyDayAllowed, dailyPayload, gameTeasers } from "@/lib/bot/daily";
+import { DAILY_GAMES, GAMES_EPOCH } from "@/lib/daily-games";
 import { GET as mlbbdleRoute } from "@/app/mlbbdle/day/[file]/route";
 import { GET as quizRoute } from "@/app/quiz/day/[file]/route";
 import { dayUtc, shiftDay } from "@/lib/quiz";
@@ -46,5 +47,18 @@ describe("daily games for the bot", () => {
     expect(dailyDayAllowed("2026-09-10")).toBe(false);
     expect(dailyDayAllowed("2026-13-01")).toBe(false);
     expect(dailyDayAllowed("not a day")).toBe(false);
+  });
+
+  it("announces the site's games without giving an answer away", () => {
+    for (const locale of LOCALES) {
+      const games = gameTeasers(locale, GAMES_EPOCH)!;
+      expect(games.number).toBe(1);
+      for (const id of DAILY_GAMES) {
+        expect(games[id].length).toBeGreaterThan(20);
+        // A label missing in this language would leave its key.
+        expect(games[id]).not.toMatch(/pages\.|undefined|\{\w+\}/);
+      }
+    }
+    expect(gameTeasers("en", shiftDay(GAMES_EPOCH, -1))).toBeNull();
   });
 });

@@ -519,6 +519,24 @@
     },
     "tempVoice": {
       "defaultName": "🎯 {user}'s lobby"
+    },
+    "siteGames": {
+      "rules": "Rules",
+      "pick-ban": {
+        "title": "Pick & Ban #{number} is out",
+        "body": "Nine cells, nine different heroes, five bans. Who gets 9 out of 9 today?",
+        "rules": "Fill each cell with a hero who plays the row's lane and matches the column's criterion. Each hero can be used once, bans are off limits, and you get one try per cell. Post your grid here when you're done!"
+      },
+      "draft-spy": {
+        "title": "Draft Spy #{number} is out",
+        "body": "Three suspects per lane, and only one possible enemy draft. The clues are on the site.",
+        "rules": "Use the clues to find the only team that fits them all: one suspect per lane, three tries. A wrong try tells how many heroes are right. Please keep the answer out of this channel until tomorrow!"
+      },
+      "exact-gold": {
+        "title": "Exact Gold #{number} is out",
+        "body": "Three of these items cost exactly today's gold. Which ones?",
+        "rules": "Pick three items whose total lands exactly on the budget. You have four tries, and each one tells how much gold you are over or short. Please keep the answer out of this channel until tomorrow!"
+      }
     }
   },
   "labels": {
