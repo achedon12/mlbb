@@ -6125,7 +6125,7 @@
       "code": "O código deve ter quatro dígitos.",
       "unknown": "Nenhuma conta corresponde a este ID e servidor.",
       "unavailable": "O serviço está temporariamente indisponível.",
-      "slow": "O serviço de jogo demora muito para responder. Tente novamente em alguns instantes.",
+      "slow": "O serviço do jogo está demorando demais para responder. Tente de novo daqui a pouco.",
       "wrongCode": "Código incorreto ou expirado.",
       "tooMany": "Muitas tentativas. Aguarde alguns minutos e tente novamente.",
       "tooManyAttempts": "Muitos códigos ruins. Solicite um novo código para tentar novamente."

@@ -6125,7 +6125,7 @@
       "code": "Apat na digit ang code.",
       "unknown": "Walang account na tugma sa ID at server na ito.",
       "unavailable": "Pansamantalang hindi available ang serbisyo.",
-      "slow": "Masyadong matagal bago tumugon ang serbisyo ng laro. Subukan muli sa isang sandali.",
+      "slow": "Masyadong matagal sumagot ang serbisyo ng laro. Subukan ulit maya-maya.",
       "wrongCode": "Mali o expired na ang code.",
       "tooMany": "Masyadong maraming pagtatangka. Maghintay ng ilang minuto, pagkatapos ay subukang muli.",
       "tooManyAttempts": "Masyadong maraming masamang code. Humiling ng bagong code upang subukang muli."

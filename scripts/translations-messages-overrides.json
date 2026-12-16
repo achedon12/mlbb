@@ -8071,6 +8071,10 @@
     "pages.nickname.nextLead": {
       "fr": "Les trois meilleurs héros du moment, puis les jeux du jour.",
       "text": "The three best heroes right now, then today’s games."
+    },
+    "loginForm.errors.slow": {
+      "fr": "Le service du jeu met trop de temps à répondre. Réessayez dans un instant.",
+      "text": "The game's service is taking too long to answer. Try again in a moment."
     }
   },
   "es": {
@@ -20087,6 +20091,10 @@
     "pages.nickname.nextLead": {
       "fr": "Les trois meilleurs héros du moment, puis les jeux du jour.",
       "text": "Tiga hero terbaik saat ini, lalu game hari ini."
+    },
+    "loginForm.errors.slow": {
+      "fr": "Le service du jeu met trop de temps à répondre. Réessayez dans un instant.",
+      "text": "Layanan game terlalu lama merespons. Coba lagi sebentar lagi."
     }
   },
   "it": {
@@ -25025,6 +25033,10 @@
     "pages.nickname.nextLead": {
       "fr": "Les trois meilleurs héros du moment, puis les jeux du jour.",
       "text": "I tre migliori eroi del momento e i giochi di oggi."
+    },
+    "loginForm.errors.slow": {
+      "fr": "Le service du jeu met trop de temps à répondre. Réessayez dans un instant.",
+      "text": "Il servizio del gioco impiega troppo a rispondere. Riprova tra un attimo."
     }
   },
   "fil": {
@@ -40383,6 +40395,10 @@
     "pages.nickname.nextLead": {
       "fr": "Les trois meilleurs héros du moment, puis les jeux du jour.",
       "text": "Ang tatlong pinakamahusay na hero ngayon, at ang mga laro ngayong araw."
+    },
+    "loginForm.errors.slow": {
+      "fr": "Le service du jeu met trop de temps à répondre. Réessayez dans un instant.",
+      "text": "Masyadong matagal sumagot ang serbisyo ng laro. Subukan ulit maya-maya."
     }
   },
   "th": {
@@ -54633,6 +54649,10 @@
     "pages.nickname.nextLead": {
       "fr": "Les trois meilleurs héros du moment, puis les jeux du jour.",
       "text": "ฮีโร่ที่ดีที่สุดสามตัวในตอนนี้ และเกมประจำวันนี้"
+    },
+    "loginForm.errors.slow": {
+      "fr": "Le service du jeu met trop de temps à répondre. Réessayez dans un instant.",
+      "text": "บริการของเกมตอบสนองช้าเกินไป โปรดลองใหม่อีกครั้งในอีกสักครู่"
     }
   },
   "pt": {
@@ -66819,6 +66839,10 @@
     "pages.nickname.nextLead": {
       "fr": "Les trois meilleurs héros du moment, puis les jeux du jour.",
       "text": "Os três melhores heróis do momento e os jogos de hoje."
+    },
+    "loginForm.errors.slow": {
+      "fr": "Le service du jeu met trop de temps à répondre. Réessayez dans un instant.",
+      "text": "O serviço do jogo está demorando demais para responder. Tente de novo daqui a pouco."
     }
   },
   "ru": {
@@ -80505,6 +80529,10 @@
     "pages.nickname.nextLead": {
       "fr": "Les trois meilleurs héros du moment, puis les jeux du jour.",
       "text": "Три лучших героя сейчас и игры дня."
+    },
+    "loginForm.errors.slow": {
+      "fr": "Le service du jeu met trop de temps à répondre. Réessayez dans un instant.",
+      "text": "Сервис игры слишком долго отвечает. Попробуйте ещё раз чуть позже."
     }
   }
 }
