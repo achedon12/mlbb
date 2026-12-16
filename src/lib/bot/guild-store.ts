@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { Prisma } from "@/generated/prisma/client";
+import { DAILY_CHANNEL_FIELDS } from "./kinds";
 import { asLocale, snowflake } from "./settings";
 
 /**
@@ -121,12 +122,12 @@ export async function dailyGuilds(hour: number, after: string | null) {
     where: {
       dailyHourUtc: hour,
       guild: { leftAt: null },
-      OR: [{ dailyMlbbdleChannelId: { not: null } }, { dailyQuizChannelId: { not: null } }],
+      OR: DAILY_CHANNEL_FIELDS.map((field) => ({ [field]: { not: null } })),
       ...(after ? { guildId: { gt: after } } : {}),
     },
     orderBy: { guildId: "asc" },
     take: DAILY_PAGE + 1,
-    select: { guildId: true, dailyMlbbdleChannelId: true, dailyQuizChannelId: true, guild: { select: { locale: true } } },
+    select: { guildId: true, dailyMlbbdleChannelId: true, dailyQuizChannelId: true, dailyPickBanChannelId: true, dailyDraftSpyChannelId: true, dailyExactGoldChannelId: true, guild: { select: { locale: true } } },
   });
   const page = rows.slice(0, DAILY_PAGE);
   return {
@@ -136,6 +137,9 @@ export async function dailyGuilds(hour: number, after: string | null) {
       locale: asLocale(r.guild.locale),
       dailyMlbbdleChannelId: r.dailyMlbbdleChannelId,
       dailyQuizChannelId: r.dailyQuizChannelId,
+      dailyPickBanChannelId: r.dailyPickBanChannelId,
+      dailyDraftSpyChannelId: r.dailyDraftSpyChannelId,
+      dailyExactGoldChannelId: r.dailyExactGoldChannelId,
     })),
     next: rows.length > DAILY_PAGE ? page[page.length - 1].guildId : null,
   };

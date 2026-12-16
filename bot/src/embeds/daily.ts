@@ -1,7 +1,7 @@
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, escapeMarkdown, type EmbedBuilder } from "discord.js";
 import { emojiRow, nextClue, unlockedClues, yearHint, type Mode } from "../games/mlbbdle.js";
 import type { Step } from "../games/quiz.js";
-import type { Game, Leaderboard, MlbbdleHero, Period, SkillPuzzle } from "../site/schemas.js";
+import type { Game, Leaderboard, MlbbdleHero, Period, SiteGame, SkillPuzzle } from "../site/schemas.js";
 import { baseEmbed, clip, COLORS, FAMILY_COLORS, linkButton, listOr, plain, roleLabels, withDex, type View } from "./common.js";
 
 /** Embeds of the daily games: MLBBdle, quiz, leaderboards, and the daily post. */
@@ -136,6 +136,25 @@ export function dailyPost(view: View, game: "mlbbdle" | "quiz", day: string, num
   const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
     new ButtonBuilder().setCustomId(`daily:${game}:${day}`).setStyle(ButtonStyle.Success).setLabel(view.t("ui.mlbbdle.play")),
     linkButton(view.t("ui.mlbbdle.playOnSite"), view.link(`/${game}`)),
+  );
+  return { embeds: [embed.toJSON()], components: [row.toJSON()], allowed_mentions: { parse: [] } };
+}
+
+/**
+ * The daily post of a game played on the site: today's question, a link to
+ * play and its rules. The rules button carries the marker that keeps a
+ * restart from posting twice.
+ */
+export function siteGamePost(view: View, game: SiteGame, day: string, number: number, teaser: string) {
+  const link = view.link(`/${game}`);
+  const embed = baseEmbed(view, FAMILY_COLORS.games)
+    .setTitle(view.t(`ui.siteGames.${game}.title`, { number }))
+    .setDescription(clip(`${view.t(`ui.siteGames.${game}.body`)}\n\n${teaser}`, 4096))
+    .setURL(link);
+  withDex(view, embed, "salut");
+  const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
+    linkButton(view.t("ui.mlbbdle.playOnSite"), link),
+    new ButtonBuilder().setCustomId(`daily:${game}:${day}`).setStyle(ButtonStyle.Secondary).setLabel(view.t("ui.siteGames.rules")),
   );
   return { embeds: [embed.toJSON()], components: [row.toJSON()], allowed_mentions: { parse: [] } };
 }

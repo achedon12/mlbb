@@ -275,6 +275,22 @@
     },
     "emblemsByRole": {
       "label": "Mga emblem ayon sa role"
+    },
+    "pickBan": {
+      "label": "Pick & Ban",
+      "desc": "Siyam na kahon, siyam na hero, limang ban"
+    },
+    "draftSpy": {
+      "label": "Draft Spy",
+      "desc": "Tuklasin ang draft ng kalaban"
+    },
+    "exactGold": {
+      "label": "Exact Gold",
+      "desc": "Tatlong item, saktong gold"
+    },
+    "games": {
+      "label": "Mga larong MLBB",
+      "desc": "Limang larong araw-araw"
     }
   },
   "account": {
@@ -1369,6 +1385,22 @@
       "quizDuel": {
         "title": "Kaya mo bang talunin ang {score} sa MLBB Quiz #{n}?",
         "description": "Nakakuha ng {score} ang kaibigan mo sa daily quiz ng MLBBDex. Parehong mga tanong: skill, skin, lore, item at win-rate duel. Ikaw na."
+      },
+      "pickBan": {
+        "title": "Pick & Ban: araw-araw na grid ng Mobile Legends heroes",
+        "description": "Punuin ang 9 na kahon ng 9 na magkakaibang Mobile Legends hero ayon sa lane, rehiyon, role o taon, wala ang 5 naka-ban. Bagong MLBB grid araw-araw."
+      },
+      "draftSpy": {
+        "title": "Draft Spy: araw-araw na logic puzzle ng Mobile Legends",
+        "description": "Tatlong suspek bawat lane, ilang clue at iisang posibleng draft: hanapin ang kalabang team sa tatlong subok. Libreng MLBB logic game araw-araw."
+      },
+      "exactGold": {
+        "title": "Exact Gold: hulaan ang presyo ng Mobile Legends items",
+        "description": "Hanapin ang tatlong MLBB item na sakto sa gold ng araw, nakatago ang presyo, apat na subok. Isang minuto araw-araw para matandaan ang presyo ng items."
+      },
+      "games": {
+        "title": "Mobile Legends games: 5 libreng laro araw-araw",
+        "description": "Limang libreng MLBB game sa browser: MLBBdle, araw-araw na quiz, Pick & Ban grid, Draft Spy at Exact Gold. Bagong hamon araw-araw, walang sign-up."
       }
     },
     "sources": {
@@ -4155,7 +4187,7 @@
       "autoRolesNotGrantable": "Hindi mo kayang ibigay mismo ang isa sa mga role na ito (Manage Roles permission, role na mas mataas sa iyo): hindi rin ito ibibigay ng bot para sa iyo.",
       "languageTitle": "Wika",
       "languageLead": "Ang wika kung saan tumutugon at nagpo-post ang bot sa server na ito, kasama ang mga welcome message.",
-      "dailyLead": "Ang MLBBdle at quiz ngayong araw, ipino-post isang beses kada araw na may Play button.",
+      "dailyLead": "Ang mga laro ngayong araw, pino-post isang beses sa isang araw na may button para maglaro. Isang channel bawat laro.",
       "statusOn": "Naka-on",
       "statusOff": "Naka-off",
       "statusAttention": "Kailangang ayusin",
@@ -4281,7 +4313,10 @@
           "rateLimited": "Masyadong maraming save nang sunod-sunod: maghintay ng isang minuto.",
           "failed": "Hindi natuloy ang recording. Subukan muli."
         }
-      }
+      },
+      "dailyPickBan": "Channel ng Pick & Ban",
+      "dailyDraftSpy": "Channel ng Draft Spy",
+      "dailyExactGold": "Channel ng Exact Gold"
     },
     "botAdmin": {
       "title": "Administration ng bot",
@@ -5436,6 +5471,116 @@
       "publicCtaLink": "Ang aking account",
       "publicBadges": "Mga Badge: {n}",
       "publicBestStreak": "Pinakamahusay na serye: {n}"
+    },
+    "games": {
+      "title": "Mga larong Mobile Legends",
+      "lead": "Limang maiikling laro tungkol sa mga hero at item ng Mobile Legends: Bang Bang. Nagbabago araw-araw sa hatinggabi UTC, libre sa browser, at ilang minuto lang.",
+      "listTitle": "Mga laro ngayong araw"
+    },
+    "dailyGame": {
+      "mode": "Mode",
+      "daily": "Laro ngayong araw",
+      "practice": "Practice",
+      "practiceNumber": "Practice · laro {n}",
+      "loading": "Inihahanda ang laro…",
+      "loadError": "Hindi ko ma-load ang laro. Tingnan ang koneksyon mo, saka subukan ulit.",
+      "retry": "Subukan ulit",
+      "number": "Blg. {n} · {date}",
+      "share": "Ibahagi ang resulta ko",
+      "copied": "Nakopya ang resulta: i-paste kahit saan.",
+      "shared": "Naibahagi ang resulta.",
+      "error": "Hindi ko makopya: piliin ang resulta nang mano-mano.",
+      "next": "Susunod na laro sa loob ng",
+      "newPuzzle": "Laruin ang bagong laro",
+      "another": "Isa pang laro",
+      "attempt": "Subok {n} ng {max}",
+      "stats": {
+        "played": "Mga nalaro",
+        "streak": "Sunod-sunod na araw",
+        "best": "Rekord"
+      },
+      "rulesTitle": "Paano maglaro",
+      "ruleDaily": "May bagong laro araw-araw sa hatinggabi UTC, pareho para sa lahat. May iba pa sa practice mode na hindi nagbabago ng stats mo.",
+      "moreTitle": "Iba pang larong Mobile Legends",
+      "faqTitle": "Mga madalas itanong",
+      "q1": "Anong oras dumarating ang bagong laro?",
+      "a1": "Araw-araw sa hatinggabi UTC, ibig sabihin 8:00 ng umaga sa Pilipinas. May countdown na lalabas pagkatapos ng laro mo.",
+      "q2": "Kailangan ba ng account o app?",
+      "a2": "Hindi. Libre ang laro at nagbubukas sa browser, sa phone man o computer. Naka-save sa browser na ito ang mga laro at streak mo."
+    },
+    "pickBan": {
+      "lead": "Tatlong lane, tatlong criteria, limang naka-ban na hero: punuin ang siyam na kahon ng siyam na magkakaibang Mobile Legends hero. Isang subok bawat kahon.",
+      "rule1": "Pumili ng kahon, saka ng hero na naglalaro sa lane ng hilera at tugma sa criteria ng hanay.",
+      "rule2": "Isang beses lang magagamit ang bawat hero, at bawal ang limang naka-ban ngayong araw.",
+      "rule3": "Isang subok bawat kahon: kapag mali, sarado na ito.",
+      "rule4": "Ang mga lane ay ayon sa page ng hero sa MLBBDex, hindi sa mga sorpresang pick ng pro scene.",
+      "q1": "Iisa lang ba ang tamang sagot sa bawat kahon?",
+      "a1": "Hindi, may tatlo o higit pang hero na bagay sa bawat kahon bukod sa mga naka-ban. Sa dulo, ipinapakita ng mga namaling kahon ang isang posibleng sagot.",
+      "q2": "Paano makakuha ng 9 sa 9?",
+      "a2": "Unahin ang pinakamahigpit na kahon, madalas ay rehiyon, at itira sa huli ang mga hero na may ilang lane: bagay sila halos kahit saan.",
+      "since": "{year} o mas bago",
+      "until": "{year} o mas luma",
+      "banned": "Naka-ban",
+      "caption": "Grid na may siyam na kahon: lane sa mga hilera, criteria sa mga hanay",
+      "right": "Tama",
+      "wrong": "Mali",
+      "goodPick": "{name}: magandang pick!",
+      "badPick": "Hindi bagay si {name}. Ayon sa page: {lanes} · {value}.",
+      "input": "Pangalan ng hero…",
+      "noResult": "Walang tugmang hero.",
+      "left": "{score} tama · {left} kahon pa",
+      "stop": "Tapusin ang grid",
+      "perfect": "Perpektong draft!",
+      "result": "{score} sa 9",
+      "solution": "Ipinapakita ng mga pulang kahon ang isang posibleng sagot."
+    },
+    "draftSpy": {
+      "lead": "Tatlong suspek bawat lane, ilang clue, iisang posibleng draft. Hanapin ang limang kalabang hero gamit ang lohika: nasa screen na ang lahat.",
+      "rule1": "I-tap ang isang suspek bawat lane para mabuo ang kalabang team. Nakasulat ang mga katangian sa ilalim ng pangalan.",
+      "rule2": "Totoo ang lahat ng clue, at iisang team lang ang tugma sa lahat.",
+      "rule3": "May tatlong subok ka. Sinasabi ng maling subok kung ilan ang tamang hero, hindi kung sino.",
+      "rule4": "Humihirap mula Lunes hanggang Linggo. I-tap ang clue para ma-cross out.",
+      "q1": "Kailangan bang kilala ko ang lahat ng hero ng Mobile Legends?",
+      "a1": "Hindi. Nakasulat sa bawat suspek ang kasarian, role, rehiyon, resource, damage, range at taon ng labas. Mananalo ang baguhan sa deduksiyon lang.",
+      "q2": "Saang clue magsisimula?",
+      "a2": "Sa clue na nag-aalis ng pinakamaraming suspek: agad nagtatanggal ng pangalan ang \"Wala\" at \"5 sa 5\". Saka pagsamahin ang mga clue tungkol sa dalawang lane.",
+      "cluesTitle": "Mga clue",
+      "clues": {
+        "none": "Wala sa lima · {field}: {value}",
+        "count": "Eksaktong {n} sa 5 · {field}: {value}",
+        "is": "{lane} · {field}: {value}",
+        "same": "{a} at {b} · magkapareho: {field}",
+        "before": "{a}: mas naunang taon lumabas kaysa {b}"
+      },
+      "submit": "Akusahan ang team na ito",
+      "feedback": "Tamang hero: {n} sa 5. Balikan ang mga clue.",
+      "won": "Buking ang draft!",
+      "lost": "Nakatakas ang espiya"
+    },
+    "exactGold": {
+      "lead": "Pumili ng tatlong item na sakto sa gold ng araw. Nakatago ang presyo: alalahanin, o hulaan sa pamamagitan ng lohika.",
+      "rule1": "I-tap ang tatlong item, saka magbayad: dapat saktong-sakto ang kabuuan sa budget.",
+      "rule2": "Pagkatapos ng bawat subok, sinasabi ng laro kung ilang gold ang sobra o kulang.",
+      "rule3": "May apat na subok ka, at iisang trio lang ang tama.",
+      "rule4": "Presyo sa shop ng laro ang gamit; ipinapakita ito sa dulo.",
+      "q1": "Saan galing ang presyo ng mga item?",
+      "a1": "Sa item database ng MLBBDex na sinusuri linggo-linggo. Hindi nagbabago ang presyo sa laro ng araw kahit may lumabas na patch.",
+      "q2": "May tip ba para mas kaunti ang subok?",
+      "a2": "Sa ikalawang subok, palitan ang isang item lang: ang nabago sa agwat ay ang diperensiya ng presyo ng luma at bagong item.",
+      "budget": "Budget ngayong araw",
+      "themes": {
+        "all": "Buong shop",
+        "Attack": "Mga attack item",
+        "Magic": "Mga magic item",
+        "Defense": "Mga defense item"
+      },
+      "submit": "Magbayad ({n}/{max})",
+      "over": "Sobra ng {n} gold",
+      "under": "Kulang ng {n} gold",
+      "exact": "Saktong halaga",
+      "attempts": "Mga subok mo",
+      "won": "Saktong halaga!",
+      "lost": "Ubos na ang subok"
     }
   },
   "modeSheet": {
@@ -5562,7 +5707,8 @@
       "title": "Mga daily game",
       "lead": "Bagong round araw-araw, pareho para sa bawat player.",
       "playDle": "Maglaro ng MLBBdle",
-      "playQuiz": "Simulan ang pagsusulit ngayong araw"
+      "playQuiz": "Simulan ang pagsusulit ngayong araw",
+      "more": "Lahat ng laro ngayong araw"
     },
     "readNotes": "Basahin ang patch notes",
     "trends": {
@@ -7189,13 +7335,11 @@
   },
   "dailyNext": {
     "label": "Sa susunod na araw na laro",
-    "quiz": "Hindi pa nalalaro ang pagsusulit ngayon",
-    "mlbbdle": "Ang MLBBdle ngayon ay hindi pa nilalaro",
     "mlbbdleOne": "Isa na namang MLBBdle bugtong ngayon",
     "allDone": "Ang lahat ng mga laro ng araw ay tapos na. See you bukas!",
     "streak": "{n} araw na magkakasunod sa mga laro ngayon",
-    "playQuiz": "I-play ang pagsusulit",
-    "playMlbbdle": "Maglaro ng MLBBdle"
+    "game": "{game}: hindi pa nalalaro ngayon",
+    "play": "Maglaro"
   },
   "comeback": {
     "title": "Mula noong huli mong pagbisita, {date}",

@@ -1,14 +1,15 @@
 import { makeView } from "../embeds/common.js";
-import { dailyPost } from "../embeds/daily.js";
+import { dailyPost, siteGamePost } from "../embeds/daily.js";
 import { dayUtc } from "../games/state.js";
 import { isLocale } from "../i18n/index.js";
 import { log } from "../log.js";
 import type { SiteClient } from "../site/internal-api.js";
+import { SITE_GAMES, type Daily, type SiteGame } from "../site/schemas.js";
 import { runLimited } from "./delivery.js";
 import { classifyError, type Poster } from "./poster.js";
 
 /**
- * The daily MLBBdle and quiz posts, at each server's chosen UTC hour.
+ * The daily posts (MLBBdle, quiz, and the games played on the site), at each server's chosen UTC hour.
  *
  * Checked every minute; the work runs once per hour, on the servers the
  * site lists for that hour (`GET /api/bot/daily/guilds?hour=`), not on
@@ -19,6 +20,15 @@ import { classifyError, type Poster } from "./poster.js";
 
 const CHECK_INTERVAL_MS = 60 * 1000;
 const POST_CONCURRENCY = 4;
+
+type DailyGame = "mlbbdle" | "quiz" | SiteGame;
+const isSiteGame = (game: DailyGame): game is SiteGame => (SITE_GAMES as readonly string[]).includes(game);
+
+/** Null when the site has nothing for this game that day. */
+function postOf(view: ReturnType<typeof makeView>, game: DailyGame, day: string, d: Daily) {
+  if (isSiteGame(game)) return d.games ? siteGamePost(view, game, day, d.games.number, d.games[game]) : null;
+  return dailyPost(view, game, day, game === "quiz" ? (d.quiz?.numero ?? d.number) : d.number);
+}
 
 export interface DailyPosterDeps {
   site: Pick<SiteClient, "dailyGuilds" | "daily">;
@@ -69,25 +79,19 @@ export class DailyPoster {
     for (const key of this.posted) if (!key.startsWith(day)) this.posted.delete(key);
     const guilds = await this.deps.site.dailyGuilds(hour);
     let count = 0;
-    let number: { mlbbdle: number; quiz: number } | null = null;
-    const numbers = async () => {
-      if (!number) {
-        const d = await this.deps.site.daily(day, "en");
-        number = { mlbbdle: d.number, quiz: d.quiz?.numero ?? d.number };
-      }
-      return number;
-    };
-
     await runLimited(
       guilds.map(({ guildId, ...settings }) => async () => {
         const locale = isLocale(settings.locale) ? settings.locale : "en";
         for (const [game, channelId] of [
           ["mlbbdle", settings.dailyMlbbdleChannelId],
           ["quiz", settings.dailyQuizChannelId],
+          ["pick-ban", settings.dailyPickBanChannelId],
+          ["draft-spy", settings.dailyDraftSpyChannelId],
+          ["exact-gold", settings.dailyExactGoldChannelId],
         ] as const) {
           if (!channelId) continue;
           if (this.deps.ownsChannel && !(await this.deps.ownsChannel(guildId, channelId).catch(() => false))) continue;
-          if (await this.postOnce(game, day, channelId, locale, numbers)) count++;
+          if (await this.postOnce(game, day, channelId, locale)) count++;
         }
       }),
       POST_CONCURRENCY,
@@ -97,11 +101,10 @@ export class DailyPoster {
   }
 
   private async postOnce(
-    game: "mlbbdle" | "quiz",
+    game: DailyGame,
     day: string,
     channelId: string,
     locale: Parameters<typeof makeView>[0],
-    numbers: () => Promise<{ mlbbdle: number; quiz: number }>,
   ): Promise<boolean> {
     const key = `${day}:${game}:${channelId}`;
     if (this.posted.has(key)) return false;
@@ -112,8 +115,10 @@ export class DailyPoster {
         this.posted.add(key);
         return false;
       }
-      const n = await numbers();
-      await this.deps.poster.post(channelId, dailyPost(makeView(locale, this.deps.siteUrl, `daily-${game}`), game, day, n[game]));
+      // Cached by the site client: one request per language and day.
+      const post = postOf(makeView(locale, this.deps.siteUrl, `daily-${game}`), game, day, await this.deps.site.daily(day, locale));
+      if (!post) return false;
+      await this.deps.poster.post(channelId, post);
       this.posted.add(key);
       return true;
     } catch (error) {

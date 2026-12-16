@@ -89,7 +89,7 @@ test.describe("MLBBdle", () => {
     await expect(mode.getByRole("button", { name: /classique.*r[ée]solu/i })).toBeVisible();
     // The quiz, still to play today, is offered next.
     const next = page.getByRole("region", { name: /jeu du jour suivant/i });
-    await expect(next.getByRole("link", { name: /jouer au quiz/i })).toHaveAttribute("href", /\/fr\/quiz$/);
+    await expect(next.getByRole("link", { name: /jouer.*quiz/i })).toHaveAttribute("href", /\/fr\/quiz$/);
 
     // The share copies a grid without any hero name.
     await page.getByRole("button", { name: /partager mon r[ée]sultat/i }).click();

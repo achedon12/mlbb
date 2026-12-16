@@ -519,6 +519,24 @@
     },
     "tempVoice": {
       "defaultName": "🎯 Salon de {user}"
+    },
+    "siteGames": {
+      "rules": "Règles",
+      "pick-ban": {
+        "title": "Le Pick & Ban n° {number} est en ligne",
+        "body": "Neuf cases, neuf héros différents, cinq bannis. Qui fera 9 sur 9 aujourd'hui ?",
+        "rules": "Remplis chaque case avec un héros qui joue la lane de la ligne et répond au critère de la colonne. Chaque héros ne sert qu'une fois, les bannis sont interdits, et tu as un seul essai par case. Poste ta grille ici quand tu as fini !"
+      },
+      "draft-spy": {
+        "title": "L'espion n° {number} est en ligne",
+        "body": "Trois suspects par lane, et une seule draft adverse possible. Les indices sont sur le site.",
+        "rules": "Sers-toi des indices pour trouver la seule équipe qui les respecte tous : un suspect par lane, trois essais. Un essai raté dit combien de héros sont justes. Merci de ne pas donner la réponse ici avant demain !"
+      },
+      "exact-gold": {
+        "title": "La Bourse pleine n° {number} est en ligne",
+        "body": "Trois de ces objets coûtent exactement l'or du jour. Lesquels ?",
+        "rules": "Choisis trois objets dont le total tombe pile sur le budget. Tu as quatre essais, et chacun donne l'écart en or. Merci de ne pas donner la réponse ici avant demain !"
+      }
     }
   },
   "labels": {

@@ -275,6 +275,22 @@
     },
     "emblemsByRole": {
       "label": "Emblem per role"
+    },
+    "pickBan": {
+      "label": "Pick & Ban",
+      "desc": "Sembilan kotak, sembilan hero, lima ban"
+    },
+    "draftSpy": {
+      "label": "Draft Spy",
+      "desc": "Bongkar draft lawan"
+    },
+    "exactGold": {
+      "label": "Exact Gold",
+      "desc": "Tiga item, gold yang pas"
+    },
+    "games": {
+      "label": "Game MLBB",
+      "desc": "Lima game harian"
     }
   },
   "account": {
@@ -1369,6 +1385,22 @@
       "quizDuel": {
         "title": "Bisakah kamu mengalahkan {score} di Kuis MLBB #{n}?",
         "description": "Temanmu mendapat skor {score} di kuis harian MLBBDex. Pertanyaannya sama: skill, skin, lore, item, dan duel win rate. Giliranmu."
+      },
+      "pickBan": {
+        "title": "Pick & Ban: grid hero Mobile Legends harian",
+        "description": "Isi 9 kotak dengan 9 hero Mobile Legends berbeda menurut lane, wilayah, role, atau tahun rilis, tanpa 5 hero yang di-ban. Grid MLBB baru setiap hari."
+      },
+      "draftSpy": {
+        "title": "Draft Spy: game logika Mobile Legends harian",
+        "description": "Tiga tersangka per lane, beberapa petunjuk, dan hanya satu draft yang mungkin: temukan tim lawan dalam tiga percobaan. Game logika MLBB gratis tiap hari."
+      },
+      "exactGold": {
+        "title": "Exact Gold: tebak harga item Mobile Legends",
+        "description": "Temukan tiga item MLBB yang harganya pas dengan gold hari ini, harga disembunyikan, empat percobaan. Satu menit sehari untuk hafal harga item."
+      },
+      "games": {
+        "title": "Game Mobile Legends: 5 game harian gratis",
+        "description": "Lima game MLBB gratis di browser: MLBBdle, kuis harian, grid Pick & Ban, Draft Spy, dan Exact Gold. Tantangan baru setiap hari, tanpa daftar."
       }
     },
     "sources": {
@@ -4155,7 +4187,7 @@
       "autoRolesNotGrantable": "Anda tidak bisa memberikan salah satu peran ini sendiri (izin Kelola Peran, peran di atas peran Anda): bot tidak akan memberikannya untuk Anda.",
       "languageTitle": "Bahasa",
       "languageLead": "Bahasa yang digunakan bot untuk merespons dan memposting ke server ini, termasuk pesan selamat datang.",
-      "dailyLead": "MLBBdle dan kuis hari ini, diposting sekali sehari dengan tombol Main.",
+      "dailyLead": "Game harian, dikirim sekali sehari dengan tombol untuk bermain. Satu channel per game.",
       "statusOn": "Aktif",
       "statusOff": "Nonaktif",
       "statusAttention": "Perlu diperbaiki",
@@ -4281,7 +4313,10 @@
           "rateLimited": "Terlalu banyak penyimpanan berturut-turut: tunggu satu menit.",
           "failed": "Rekamannya tidak berhasil. Coba lagi."
         }
-      }
+      },
+      "dailyPickBan": "Channel Pick & Ban",
+      "dailyDraftSpy": "Channel Draft Spy",
+      "dailyExactGold": "Channel Exact Gold"
     },
     "botAdmin": {
       "title": "Administrasi bot",
@@ -5436,6 +5471,116 @@
       "publicCtaLink": "Akun saya",
       "publicBadges": "Lencana: {n}",
       "publicBestStreak": "Seri terbaik: {n}"
+    },
+    "games": {
+      "title": "Game Mobile Legends",
+      "lead": "Lima game singkat tentang hero dan item Mobile Legends: Bang Bang. Semuanya berganti setiap hari pukul 00.00 UTC, gratis di browser, dan selesai dalam beberapa menit.",
+      "listTitle": "Game hari ini"
+    },
+    "dailyGame": {
+      "mode": "Mode",
+      "daily": "Game hari ini",
+      "practice": "Latihan",
+      "practiceNumber": "Latihan · game {n}",
+      "loading": "Menyiapkan game…",
+      "loadError": "Aku tidak bisa memuat game. Periksa koneksimu, lalu coba lagi.",
+      "retry": "Coba lagi",
+      "number": "No. {n} · {date}",
+      "share": "Bagikan hasilku",
+      "copied": "Hasil disalin: tempel di mana saja.",
+      "shared": "Hasil dibagikan.",
+      "error": "Aku gagal menyalin: pilih hasilnya secara manual.",
+      "next": "Game berikutnya dalam",
+      "newPuzzle": "Mainkan game baru",
+      "another": "Game lain",
+      "attempt": "Percobaan {n} dari {max}",
+      "stats": {
+        "played": "Game dimainkan",
+        "streak": "Hari beruntun",
+        "best": "Rekor"
+      },
+      "rulesTitle": "Cara bermain",
+      "ruleDaily": "Game baru setiap hari pukul 00.00 UTC, sama untuk semua orang. Mode latihan punya game lain tanpa mengubah statistikmu.",
+      "moreTitle": "Game Mobile Legends lainnya",
+      "faqTitle": "Pertanyaan umum",
+      "q1": "Jam berapa game baru muncul?",
+      "a1": "Setiap hari pukul 00.00 UTC, yaitu pukul 07.00 WIB, 08.00 WITA, dan 09.00 WIT. Hitung mundur tampil di akhir game.",
+      "q2": "Perlu akun atau aplikasi?",
+      "a2": "Tidak. Game ini gratis dan terbuka di browser, di HP maupun komputer. Game dan hari beruntunmu tersimpan di browser ini."
+    },
+    "pickBan": {
+      "lead": "Tiga lane, tiga kriteria, lima hero di-ban: isi sembilan kotak dengan sembilan hero Mobile Legends yang berbeda. Satu percobaan per kotak.",
+      "rule1": "Pilih kotak, lalu hero yang bermain di lane barisnya dan cocok dengan kriteria kolomnya.",
+      "rule2": "Setiap hero hanya bisa dipakai sekali, dan lima hero yang di-ban hari ini dilarang.",
+      "rule3": "Satu percobaan per kotak: salah pilih, kotaknya tertutup.",
+      "rule4": "Lane mengikuti halaman hero di MLBBDex, bukan pick kejutan dari ajang pro.",
+      "q1": "Apakah hanya ada satu jawaban benar per kotak?",
+      "a1": "Tidak, minimal tiga hero cocok di setiap kotak di luar yang di-ban. Saat game selesai, kotak yang meleset menampilkan satu jawaban yang mungkin.",
+      "q2": "Bagaimana cara dapat 9 dari 9?",
+      "a2": "Mulai dari kotak tersempit, sering kali wilayah, dan simpan hero yang bisa main di beberapa lane untuk akhir: mereka cocok hampir di mana saja.",
+      "since": "{year} atau sesudahnya",
+      "until": "{year} atau sebelumnya",
+      "banned": "Di-ban",
+      "caption": "Grid sembilan kotak: lane di baris, kriteria di kolom",
+      "right": "Benar",
+      "wrong": "Meleset",
+      "goodPick": "{name}: pick yang bagus!",
+      "badPick": "{name} tidak cocok. Datanya: {lanes} · {value}.",
+      "input": "Nama hero…",
+      "noResult": "Tidak ada hero yang cocok.",
+      "left": "{score} benar · {left} kotak tersisa",
+      "stop": "Selesaikan grid",
+      "perfect": "Draft sempurna!",
+      "result": "{score} dari 9",
+      "solution": "Kotak merah menampilkan satu jawaban yang mungkin."
+    },
+    "draftSpy": {
+      "lead": "Tiga tersangka per lane, beberapa petunjuk, hanya satu draft yang mungkin. Temukan lima hero lawan dengan logika: semuanya ada di layar.",
+      "rule1": "Ketuk satu tersangka per lane untuk menyusun tim lawan. Ciri-cirinya tertulis di bawah namanya.",
+      "rule2": "Semua petunjuk benar, dan hanya satu tim yang cocok dengan semuanya.",
+      "rule3": "Kamu punya tiga percobaan. Percobaan yang salah memberi tahu berapa hero yang benar, bukan yang mana.",
+      "rule4": "Makin sulit dari Senin sampai Minggu. Ketuk petunjuk untuk mencoretnya.",
+      "q1": "Harus kenal semua hero Mobile Legends?",
+      "a1": "Tidak. Gender, role, wilayah, sumber daya, damage, jangkauan, dan tahun rilis tertulis untuk setiap tersangka. Pemula pun bisa menang lewat deduksi.",
+      "q2": "Mulai dari petunjuk yang mana?",
+      "a2": "Yang paling banyak menyingkirkan tersangka: \"Tidak ada\" dan \"5 dari 5\" langsung mencoret nama. Lalu gabungkan petunjuk tentang dua lane.",
+      "cluesTitle": "Petunjuk",
+      "clues": {
+        "none": "Tidak ada dari kelimanya · {field}: {value}",
+        "count": "Tepat {n} dari 5 · {field}: {value}",
+        "is": "{lane} · {field}: {value}",
+        "same": "{a} dan {b} · sama: {field}",
+        "before": "{a}: rilis di tahun lebih awal daripada {b}"
+      },
+      "submit": "Tuduh tim ini",
+      "feedback": "Hero yang benar: {n} dari 5. Baca lagi petunjuknya.",
+      "won": "Draft terbongkar!",
+      "lost": "Mata-matanya lolos"
+    },
+    "exactGold": {
+      "lead": "Pilih tiga item yang harganya pas dengan gold hari ini. Harga disembunyikan: ingat-ingat, atau simpulkan sendiri.",
+      "rule1": "Ketuk tiga item, lalu bayar: totalnya harus tepat sama dengan anggaran.",
+      "rule2": "Setelah setiap percobaan, game memberi tahu kelebihan atau kekurangan gold.",
+      "rule3": "Kamu punya empat percobaan, dan hanya satu trio yang benar.",
+      "rule4": "Harga mengikuti toko di dalam game; ditampilkan di akhir.",
+      "q1": "Dari mana harga itemnya?",
+      "a1": "Dari database item MLBBDex yang dicek setiap minggu. Game hari ini tetap memakai harganya walau ada patch baru.",
+      "q2": "Ada tips agar lebih cepat ketemu?",
+      "a2": "Di percobaan kedua, ganti satu item saja: perubahan selisihnya adalah beda harga antara item lama dan yang baru.",
+      "budget": "Anggaran hari ini",
+      "themes": {
+        "all": "Seluruh toko",
+        "Attack": "Rak attack",
+        "Magic": "Rak magic",
+        "Defense": "Rak defense"
+      },
+      "submit": "Bayar ({n}/{max})",
+      "over": "Kelebihan {n} gold",
+      "under": "Kurang {n} gold",
+      "exact": "Jumlah pas",
+      "attempts": "Percobaanmu",
+      "won": "Jumlah pas!",
+      "lost": "Percobaan habis"
     }
   },
   "modeSheet": {
@@ -5562,7 +5707,8 @@
       "title": "Game harian",
       "lead": "Ronde baru setiap hari, sama untuk semua pemain.",
       "playDle": "Mainkan MLBBdle",
-      "playQuiz": "Mulai kuis hari ini"
+      "playQuiz": "Mulai kuis hari ini",
+      "more": "Semua game harian"
     },
     "readNotes": "Baca catatannya",
     "trends": {
@@ -7189,13 +7335,11 @@
   },
   "dailyNext": {
     "label": "Pertandingan hari berikutnya",
-    "quiz": "Kuis hari ini belum dimainkan",
-    "mlbbdle": "MLBBdle hari ini belum dimainkan",
     "mlbbdleOne": "Satu lagi teka-teki MLBBdle hari ini",
     "allDone": "Semua pertandingan hari ini telah selesai. Sampai jumpa besok!",
     "streak": "{n} hari berturut-turut pada pertandingan hari ini",
-    "playQuiz": "Mainkan kuisnya",
-    "playMlbbdle": "Mainkan MLBBdle"
+    "game": "{game}: belum dimainkan hari ini",
+    "play": "Main"
   },
   "comeback": {
     "title": "Sejak kunjungan terakhir Anda, {date}",

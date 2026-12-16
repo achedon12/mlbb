@@ -22,10 +22,6 @@ const iconOf = (slug: string) => {
   return h?.images.icon ?? h?.images.portrait ?? usualIcon(slug);
 };
 const nameOf = (slug: string) => heroesBySlug.get(slug)?.name ?? slug;
-const portraitOf = (slug: string) => {
-  const h = heroesBySlug.get(slug);
-  return h?.images.portrait ?? h?.images.icon ?? null;
-};
 
 /**
  * The question the page is searched for, and its answer in one plain
@@ -209,7 +205,6 @@ export function AlsoSee({
   const withCounters = picks.filter((p) => p.counters.length > 0);
   const withItems = picks.filter((p) => p.items.length > 0);
   const heading = "display-caps text-[1.5rem] text-chalk-100 sm:text-[1.75rem]";
-  const top = picks[0]?.slug;
 
   return (
     <section aria-labelledby="tier-next" className="mt-14">
@@ -328,7 +323,7 @@ export function AlsoSee({
             </span>
           </Link>
         </li>
-        <GameTiles t={t} silhouette={top ? portraitOf(top) : null} />
+        <GameTiles t={t} />
       </ul>
 
       {lists.length > 0 && (

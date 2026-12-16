@@ -25,6 +25,10 @@ export const TOOL_ART: Record<string, { hero: string; dex: DexPose }> = {
   "/tools/retribution": { hero: "hayabusa", dex: "surpris" },
   "/tools/server-time": { hero: "natan", dex: "dodo" },
   "/mlbbdle": { hero: "eudora", dex: "salut" },
+  "/games": { hero: "claude", dex: "joie" },
+  "/pick-ban": { hero: "fanny", dex: "reflexion" },
+  "/draft-spy": { hero: "natalia", dex: "pointe" },
+  "/exact-gold": { hero: "paquito", dex: "idee" },
   "/quiz": { hero: "harley", dex: "reflexion" },
   "/tools/nickname": { hero: "wanwan", dex: "idee" },
 };

@@ -134,7 +134,7 @@ describe.skipIf(!url)("bot database paths", async () => {
     await db().guildSettings.create({ data: { guildId: g(2_100), dailyHourUtc: 8, dailyQuizChannelId: g(5) } });
     const first = await dailyGuilds(7, null);
     expect(first.guilds).toHaveLength(DAILY_PAGE);
-    expect(first.guilds[0]).toEqual({ guildId: g(11), locale: "fr", dailyMlbbdleChannelId: null, dailyQuizChannelId: g(5) });
+    expect(first.guilds[0]).toEqual({ guildId: g(11), locale: "fr", dailyMlbbdleChannelId: null, dailyQuizChannelId: g(5), dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null });
     const second = await dailyGuilds(7, first.next);
     // g(10) has no daily channel; servers marked as left are skipped too.
     const left = await db().guild.count({ where: { id: { in: ids }, leftAt: { not: null } } });
@@ -221,7 +221,7 @@ describe.skipIf(!url)("bot database paths", async () => {
         esports: { channelId: null, roleId: null },
       },
       dailyMlbbdleChannelId: null,
-      dailyQuizChannelId: null,
+      dailyQuizChannelId: null, dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null,
       dailyHourUtc: 12,
       welcome: { channelId: g(77), message: null },
       goodbye: { channelId: null, message: "Bye {username}" },

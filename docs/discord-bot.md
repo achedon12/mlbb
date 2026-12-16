@@ -123,7 +123,9 @@ Everything is free: no plans, no paywall, no payment code.
 - `GuildSettings` (1:1 Guild): for each announcement type —
   `patches`, `skins`, `events`, `advanceServer`, `esports` — a channel id
   (nullable = off) and an optional role id to mention; `dailyMlbbdleChannelId`,
-  `dailyQuizChannelId`, `dailyHourUtc` (0–23, default 12); for the
+  `dailyQuizChannelId`, `dailyPickBanChannelId`, `dailyDraftSpyChannelId`,
+  `dailyExactGoldChannelId` (games played on the site, announced with a link
+  and their rules), `dailyHourUtc` (0–23, default 12); for the
   welcome and goodbye messages, `welcomeChannelId` / `goodbyeChannelId`
   (nullable = off, the default), `welcomeMessage` / `goodbyeMessage`
   (nullable = the default text, at most 500 characters) and
@@ -204,7 +206,7 @@ Everything is free: no plans, no paywall, no payment code.
   skill) and quiz rounds, computed with `src/lib/mlbbdle.ts` / `quiz.ts`
   exactly like the site, so Discord and site share the same daily puzzle.
 - `GET  /api/bot/daily/guilds?hour=0..23[&after=<guild id>]` →
-  `{ hour, guilds: [{guildId, locale, dailyMlbbdleChannelId, dailyQuizChannelId}], next }`:
+  `{ hour, guilds: [{guildId, locale, dailyMlbbdleChannelId, dailyQuizChannelId, …one per game}], next }`:
   the servers whose daily post goes out at that hour, a thousand per page
   (`next` = the `after` of the following page, null on the last). The
   bot's hourly round reads this, never every server's settings.

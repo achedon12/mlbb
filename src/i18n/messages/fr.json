@@ -275,6 +275,22 @@
     },
     "emblemsByRole": {
       "label": "Emblèmes par rôle"
+    },
+    "pickBan": {
+      "label": "Pick & Ban",
+      "desc": "Neuf cases, neuf héros, cinq bannis"
+    },
+    "draftSpy": {
+      "label": "L'espion",
+      "desc": "Retrouvez la draft adverse"
+    },
+    "exactGold": {
+      "label": "Bourse pleine",
+      "desc": "Trois objets, l'or exact"
+    },
+    "games": {
+      "label": "Jeux MLBB",
+      "desc": "Cinq jeux quotidiens"
     }
   },
   "account": {
@@ -1369,6 +1385,22 @@
       "quizDuel": {
         "title": "Ferez-vous mieux que {score} au quiz MLBB n° {n} ?",
         "description": "Un ami a fait {score} au quiz quotidien MLBBDex. Mêmes questions : compétence, apparence, histoire, objet et duel de taux de victoire. À vous de jouer."
+      },
+      "pickBan": {
+        "title": "Pick & Ban : la grille de héros Mobile Legends du jour",
+        "description": "Remplissez 9 cases avec 9 héros Mobile Legends différents, selon la lane, la région, le rôle ou l'année, sans les 5 bannis. Nouvelle grille MLBB chaque jour."
+      },
+      "draftSpy": {
+        "title": "L'espion : le jeu de logique Mobile Legends du jour",
+        "description": "Trois suspects par lane, quelques indices et une seule draft possible : retrouvez l'équipe adverse en trois essais. Jeu de logique MLBB gratuit, chaque jour."
+      },
+      "exactGold": {
+        "title": "Bourse pleine : devinez le prix des objets Mobile Legends",
+        "description": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets."
+      },
+      "games": {
+        "title": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
+        "description": "Cinq jeux MLBB gratuits dans le navigateur : MLBBdle, quiz, grille Pick & Ban, L'espion et Bourse pleine. De nouveaux défis chaque jour, sans inscription."
       }
     },
     "sources": {
@@ -4155,7 +4187,7 @@
       "autoRolesNotGrantable": "Vous ne pouvez pas donner l'un de ces rôles vous-même (permission Gérer les rôles, rôle au-dessus du vôtre) : le bot ne le donnera pas à votre place.",
       "languageTitle": "Langue",
       "languageLead": "La langue dans laquelle le bot répond et publie sur ce serveur, messages de bienvenue compris.",
-      "dailyLead": "Le MLBBdle et le quiz du jour, publiés une fois par jour avec un bouton Jouer.",
+      "dailyLead": "Les jeux du jour, publiés une fois par jour avec un bouton pour jouer. Un salon par jeu.",
       "statusOn": "Activé",
       "statusOff": "Désactivé",
       "statusAttention": "À corriger",
@@ -4281,7 +4313,10 @@
           "rateLimited": "Trop d'enregistrements d'affilée : patientez une minute.",
           "failed": "L'enregistrement n'est pas passé. Réessaie."
         }
-      }
+      },
+      "dailyPickBan": "Salon du Pick & Ban",
+      "dailyDraftSpy": "Salon de L'espion",
+      "dailyExactGold": "Salon de Bourse pleine"
     },
     "botAdmin": {
       "title": "Administration du bot",
@@ -5436,6 +5471,116 @@
       "publicCtaLink": "Mon compte",
       "publicBadges": "Badges : {n}",
       "publicBestStreak": "Meilleure série : {n}"
+    },
+    "games": {
+      "title": "Jeux Mobile Legends",
+      "lead": "Cinq petits jeux sur les héros et les objets de Mobile Legends: Bang Bang. Chacun change tous les jours à minuit UTC, se joue gratuitement dans le navigateur et tient en quelques minutes.",
+      "listTitle": "Les jeux du jour"
+    },
+    "dailyGame": {
+      "mode": "Mode",
+      "daily": "Partie du jour",
+      "practice": "Entraînement",
+      "practiceNumber": "Entraînement · partie {n}",
+      "loading": "Je prépare la partie…",
+      "loadError": "Je n'arrive pas à charger la partie. Vérifie ta connexion, puis réessaie.",
+      "retry": "Réessayer",
+      "number": "N° {n} · {date}",
+      "share": "Partager mon résultat",
+      "copied": "Résultat copié : collez-le où vous voulez.",
+      "shared": "Résultat partagé.",
+      "error": "Je n'ai pas pu copier : sélectionne le résultat à la main.",
+      "next": "Prochaine partie dans",
+      "newPuzzle": "Jouer la nouvelle partie",
+      "another": "Une autre partie",
+      "attempt": "Essai {n} sur {max}",
+      "stats": {
+        "played": "Parties jouées",
+        "streak": "Jours d'affilée",
+        "best": "Record"
+      },
+      "rulesTitle": "Comment jouer",
+      "ruleDaily": "Une nouvelle partie chaque jour à minuit UTC, la même pour tout le monde. Le mode entraînement en propose d'autres, sans toucher à vos statistiques.",
+      "moreTitle": "D'autres jeux Mobile Legends",
+      "faqTitle": "Questions fréquentes",
+      "q1": "À quelle heure arrive la nouvelle partie ?",
+      "a1": "Chaque jour à minuit UTC, soit 1 h du matin à Paris en hiver et 2 h en été. Le compte à rebours s'affiche à la fin de la partie.",
+      "q2": "Faut-il un compte ou une application ?",
+      "a2": "Non. Le jeu est gratuit et s'ouvre dans le navigateur, sur téléphone comme sur ordinateur. Vos parties et vos séries restent enregistrées dans ce navigateur."
+    },
+    "pickBan": {
+      "lead": "Trois lanes, trois critères, cinq héros bannis : remplissez les neuf cases avec neuf héros de Mobile Legends différents. Un seul essai par case.",
+      "rule1": "Choisissez une case, puis un héros qui joue la lane de la ligne et répond au critère de la colonne.",
+      "rule2": "Chaque héros ne sert qu'une fois, et les cinq bannis du jour sont interdits.",
+      "rule3": "Un essai par case : un mauvais choix la ferme.",
+      "rule4": "Les lanes sont celles de la fiche du héros sur MLBBDex, pas les picks surprises de la scène pro.",
+      "q1": "Y a-t-il une seule bonne réponse par case ?",
+      "a1": "Non, au moins trois héros conviennent à chaque case, bannis exclus. Quand la partie se termine, une réponse possible s'affiche dans les cases manquées.",
+      "q2": "Comment réussir un 9 sur 9 ?",
+      "a2": "Commencez par la case la plus étroite, souvent une région, et gardez les héros qui jouent plusieurs lanes pour la fin : ils dépannent partout.",
+      "since": "{year} ou après",
+      "until": "{year} ou avant",
+      "banned": "Bannis",
+      "caption": "Grille de neuf cases : les lanes en lignes, les critères en colonnes",
+      "right": "Juste",
+      "wrong": "Manqué",
+      "goodPick": "{name} : bien joué !",
+      "badPick": "{name}, c'est non. Sa fiche : {lanes} · {value}.",
+      "input": "Nom d'un héros…",
+      "noResult": "Aucun héros ne correspond.",
+      "left": "{score} trouvés · {left} cases à jouer",
+      "stop": "Terminer la grille",
+      "perfect": "Draft parfaite !",
+      "result": "{score} sur 9",
+      "solution": "Les cases rouges montrent une réponse possible."
+    },
+    "draftSpy": {
+      "lead": "Trois suspects par lane, quelques indices, une seule draft possible. Retrouvez les cinq héros adverses par la logique : tout est affiché à l'écran.",
+      "rule1": "Touchez un suspect par lane pour composer l'équipe adverse. Ses caractéristiques sont écrites sous son nom.",
+      "rule2": "Tous les indices sont vrais, et une seule équipe les respecte tous.",
+      "rule3": "Vous avez trois essais. Un essai raté dit combien de héros sont justes, sans dire lesquels.",
+      "rule4": "La difficulté monte du lundi au dimanche. Touchez un indice pour le barrer.",
+      "q1": "Faut-il connaître tous les héros de Mobile Legends ?",
+      "a1": "Non. Genre, rôle, région, ressource, dégâts, portée et année de sortie sont affichés pour chaque suspect. Un débutant peut trouver par simple déduction.",
+      "q2": "Par quel indice commencer ?",
+      "a2": "Par celui qui élimine le plus de suspects : « Aucun » et « 5 sur 5 » barrent des noms tout de suite. Croisez ensuite les indices qui parlent de deux lanes.",
+      "cluesTitle": "Les indices",
+      "clues": {
+        "none": "Aucun des cinq · {field} : {value}",
+        "count": "{n} sur 5 exactement · {field} : {value}",
+        "is": "{lane} · {field} : {value}",
+        "same": "{a} et {b} · en commun : {field}",
+        "before": "{a} : sorti une année avant {b}"
+      },
+      "submit": "Accuser cette équipe",
+      "feedback": "Héros justes : {n} sur 5. Reprenez les indices.",
+      "won": "Draft démasquée !",
+      "lost": "L'espion s'est échappé"
+    },
+    "exactGold": {
+      "lead": "Choisissez trois objets qui coûtent exactement l'or du jour. Les prix sont cachés : à vous de vous en souvenir, ou de les déduire.",
+      "rule1": "Touchez trois objets, puis payez : leur total doit tomber pile sur le budget.",
+      "rule2": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
+      "rule3": "Vous avez quatre essais, et un seul trio est juste.",
+      "rule4": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
+      "q1": "D'où viennent les prix des objets ?",
+      "a1": "De la base d'objets de MLBBDex, relue chaque semaine. La partie du jour garde ses prix même si un patch sort entre-temps.",
+      "q2": "Une astuce pour trouver en moins d'essais ?",
+      "a2": "Au deuxième essai, ne changez qu'un objet : la différence entre les deux écarts donne l'écart de prix entre l'ancien et le nouveau.",
+      "budget": "Budget du jour",
+      "themes": {
+        "all": "Toute la boutique",
+        "Attack": "Rayon attaque",
+        "Magic": "Rayon magie",
+        "Defense": "Rayon défense"
+      },
+      "submit": "Payer ({n}/{max})",
+      "over": "{n} or de trop",
+      "under": "Il manque {n} or",
+      "exact": "Compte exact",
+      "attempts": "Vos essais",
+      "won": "Compte exact !",
+      "lost": "Bourse vide"
     }
   },
   "modeSheet": {
@@ -5562,7 +5707,8 @@
       "title": "Les jeux du jour",
       "lead": "Une nouvelle partie chaque jour, la même pour tous les joueurs.",
       "playDle": "Jouer au MLBBdle",
-      "playQuiz": "Lancer le quiz du jour"
+      "playQuiz": "Lancer le quiz du jour",
+      "more": "Tous les jeux du jour"
     },
     "readNotes": "Lire les notes",
     "trends": {
@@ -7189,13 +7335,11 @@
   },
   "dailyNext": {
     "label": "Jeu du jour suivant",
-    "quiz": "Le quiz du jour n'est pas encore joué",
-    "mlbbdle": "Le MLBBdle du jour n'est pas encore joué",
     "mlbbdleOne": "Encore une énigme MLBBdle aujourd'hui",
     "allDone": "Tous les jeux du jour sont faits. À demain !",
     "streak": "{n} jours d'affilée sur les jeux du jour",
-    "playQuiz": "Jouer au quiz",
-    "playMlbbdle": "Jouer au MLBBdle"
+    "game": "{game} : pas encore joué aujourd'hui",
+    "play": "Jouer"
   },
   "comeback": {
     "title": "Depuis votre dernière visite, le {date}",

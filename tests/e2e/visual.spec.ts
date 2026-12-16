@@ -95,6 +95,10 @@ const THEMED = [
   { name: "hero-skins", path: "/fr/heroes/layla/skins", widths: [360, 1440] },
   { name: "hero-counters", path: "/fr/heroes/layla/counters", widths: [360, 1440] },
   { name: "nickname", path: "/fr/tools/nickname", widths: [360, 1440] },
+  { name: "games", path: "/fr/games", widths: [360, 1440] },
+  { name: "pick-ban", path: "/fr/pick-ban", widths: [360, 1440] },
+  { name: "draft-spy", path: "/fr/draft-spy", widths: [360, 1440] },
+  { name: "exact-gold", path: "/fr/exact-gold", widths: [360, 1440] },
 ];
 
 for (const scheme of ["light", "dark"] as const) {
