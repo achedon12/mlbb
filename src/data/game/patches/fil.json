@@ -1,4 +1,1839 @@
 {
+  "2.2.38": {
+    "version": "2.2.38",
+    "title": "Patch 2.2.38",
+    "date": "2026-12-16",
+    "link": "https://liquipedia.net/mobilelegends/Patch_2.2.38",
+    "source": "liquipedia",
+    "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.38",
+    "toc": [
+      {
+        "level": 2,
+        "title": "Mula sa The Designers",
+        "anchor": "from-the-designers"
+      },
+      {
+        "level": 2,
+        "title": "I. Bagong Hero",
+        "anchor": "i-new-hero"
+      },
+      {
+        "level": 2,
+        "title": "II. Mga Pagsasaayos ng Hero",
+        "anchor": "ii-hero-adjustments"
+      },
+      {
+        "level": 2,
+        "title": "III. Mga Pagsasaayos sa larangan ng digmaan",
+        "anchor": "iii-battlefield-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "Mga Pagsasaayos ng Mekanismo ng Battlefield",
+        "anchor": "battlefield-mechanism-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "Mythical Honor Battlefield Adjustments",
+        "anchor": "mythical-honor-battlefield-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "Mga Pagpapahusay sa Paglalarawan ng Kakayahang Hero (Buong Mode)",
+        "anchor": "hero-skill-description-improvements-full-mode"
+      },
+      {
+        "level": 3,
+        "title": "Mga Pagsasaayos ng Mga Epekto sa Battlefield",
+        "anchor": "battlefield-effects-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "Kontrolin ang Optimization",
+        "anchor": "control-optimization"
+      },
+      {
+        "level": 3,
+        "title": "Mga Pagsasaayos ng Hero Skill Vision Effect",
+        "anchor": "hero-skill-vision-effect-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "Lumulutang na Teksto at Damage Animation Mga Pagpapabuti",
+        "anchor": "floating-text-and-damage-animation-improvements"
+      },
+      {
+        "level": 2,
+        "title": "IV. Mga Pagsasaayos ng System",
+        "anchor": "iv-system-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "Iba pang mga Bagong Tampok at Pagpapabuti",
+        "anchor": "other-new-features-and-improvements"
+      },
+      {
+        "level": 2,
+        "title": "V. Mga Pagsasaayos ng Mode",
+        "anchor": "v-mode-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "awayan",
+        "anchor": "brawl"
+      },
+      {
+        "level": 3,
+        "title": "Bagong Mode: Bang Bang Mode",
+        "anchor": "new-mode-bang-bang-mode"
+      },
+      {
+        "level": 3,
+        "title": "Frozen Sea Showdown: Idinagdag ang Custom na Mode",
+        "anchor": "frozen-sea-showdown-custom-mode-added"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<p>Mga highlight ng patch 2.2.38:</p>\n<ul><li>Bagong Hero: Dori, Kilalanin ang masayang troupe floor captain ng Whimsical Wonders, isang Nature Spirit na ipinanganak na may kakayahang makadama ng mga emosyon at isang Mage na may hawak na banner bilang kanyang sandata.</li><li>Mga Pagsasaayos ng Hero</li><li>Mga Pagsasaayos sa larangan ng digmaan</li><li>Mga Pagsasaayos ng System</li><li>Mga Pagsasaayos ng Mode</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "from-the-designers",
+        "title": "Mula sa The Designers",
+        "html": "<p>Napansin namin na sa kasalukuyang meta, ang mga hero ng EXP Lane ay madalas na hindi ang pinakamataas na antas na mga hero, na sumusunod sa Junglers. Lubos naming tataasan ang EXP na available sa EXP Lane at babawasan ang kinikita ng EXP Junglers, habang binabayaran sila sa ibang mga paraan. Karamihan sa mga hero sa EXP Lane ay makakakuha din ng higit pa mula sa bawat antas ng skill: ang kanilang mga skill ay makakatanggap ng mas kaunting damage sa simula ngunit higit pa sa kalagitnaan at huling bahagi ng laro. Ito ay magpapalakas sa kanila sa EXP Lane habang pinipigilan silang lampasan ang Gold Lane Marksmen na may sobrang mataas na early-game base na mga value ng skill.</p>\n<p>Sa patch na ito, inayos din namin ang mga bounty, proteksyon sa jungle area, Retribution damage, at mga oras ng respawn, bukod sa iba pang mekanika. Ang layunin ay upang bigyan ang mga koponan na nasa likod ng mas maraming pagkakataon na iikot ang laban.</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-new-hero",
+        "title": "I. Bagong Hero",
+        "html": "",
+        "role": "newHeroes"
+      },
+      {
+        "anchor": "ii-hero-adjustments",
+        "title": "II. Mga Pagsasaayos ng Hero",
+        "html": "",
+        "role": "adjustments"
+      },
+      {
+        "anchor": "iii-battlefield-adjustments",
+        "title": "III. Mga Pagsasaayos sa larangan ng digmaan",
+        "html": "<h3 id=\"battlefield-mechanism-adjustments\">Mga Pagsasaayos ng Mekanismo ng Battlefield</h3>\n<h4 id=\"exp-lane-siege-minion\">Exp Lane Siege Minion</h4>\n<p>Malaking pagtaas ng EXP mula sa Exp Lane siege minions sa pagitan ng 2 at 5 minuto.</p>\n<h4 id=\"retribution\">Retribution</h4>\n<p>Aktibong Damage: 750 (+ 150 * Hero Level) → 1,000 (+ 200 * Tagal ng Pagtutugma) (binulong pababa sa buong minuto)<br>Inalis na Epekto: Tumaas ng 60% ang mga reward sa creep pagkalipas ng 5 minuto.<br>Blessing Adjustment: Makakuha ng 10 HP na Kabuuang Pag-atake, 10 Kabuuang Pag-atake sa HP, at 10 na Kabuuang Pag-atake sa HP creep kills, hero kills, o assists → Makakuha ng 2 Adaptive Attack (Marksman / Mage / Fighter / Assassin) o 25 Max HP (Tank / Support) para sa bawat creep na napatay, hero kill, o assist (hanggang 40 stack).</p>\n<h4 id=\"jungle-area\">Lugar ng Kagubatan</h4>\n<p>Pagsasaayos ng Panuntunan: Ang mga kaalyadong hero ay nakakakuha ng 20% ​​higit na damage sa lugar ng jungle ng kaaway sa unang 2 minuto ng isang laban → Ang mga kaalyadong hero ay nakakuha ng 20% ​​na higit pang damage sa lugar ng jungle ng kaaway sa loob ng unang 5 minuto ng isang laban.</p>\n<h4 id=\"turtle\">Turtle</h4>\n<p>Mga Stat Bonus Habang Naka-shielded: (20 + 2 * hero level) Physical Attack at (25 + 4 * hero level) Magic Power → (25 + 3 * hero level) Adaptive Attack</p>\n<h4 id=\"bounty-calculation\">Pagkalkula ng Bounty</h4>\n<p>Inayos ang mga kalkulasyon ng bounty upang mabawasan ang pagkakataon ng mga gantimpala ng bounty na mabilis na mabura ang maliliit na Gold lead. Ang bagong kalkulasyon ay nagbibigay din sa mga koponan na malayo sa likod ng isang mas mahusay na pagkakataon na bumalik, na naghihikayat sa kanila na maghanap ng mga pagbubukas at gumawa ng inisyatiba.</p>\n<h4 id=\"respawn-time\">Oras ng Respawn</h4>\n<p>Bahagyang nabawasan ang mga oras ng respawn para sa mga bayaning namamatay sa unang 18 minuto ng laro.</p>\n<h4 id=\"potions\">Mga gayuma</h4>\n<p>Nagdagdag ng mga rekomendasyon sa potion para sa buong build. Pagkatapos bumili ng 6 na advanced na item ng kagamitan, makikita ng mga manlalaro ang kasalukuyang rekomendasyon ng potion sa tab na [Inirerekomenda] ng Equipment Shop.</p>\n<h3 id=\"mythical-honor-battlefield-adjustments\">Mythical Honor Battlefield Adjustments</h3>\n<p>Inalis ang mga pagsasaayos sa Melissa.</p>\n<h4 id=\"ixia\">Ixia</h4>\n<h4 id=\"star-helix\">Star Helix</h4>\n<p>Cooldown: 11-9s → 9-7s</p>\n<h3 id=\"hero-skill-description-improvements-full-mode\">Mga Pagpapahusay sa Paglalarawan ng Kakayahang Hero (Buong Mode)</h3>\n<p>Over the next few patches, we'll continue refining hero skill descriptions to make terminology more consistent and easier to understand. We'll also add descriptions for some previously omitted effects.<br>We've refined the descriptions for 70 heroes, including Bruno, Alpha, Yi Sun-shin, Argus, Pharsa, Gusion, and Belerick.</p>\n<h3 id=\"battlefield-effects-adjustments\">Mga Pagsasaayos ng Mga Epekto sa Battlefield</h3>\n<p><b>Golden Turret</b> <strong>◆ Inayos</strong></p>\n<p><i>Layunin naming mapanatili ang matataas na nakuhang Gold ng mode na ito habang pinabagal pa ang snowballing ng nangungunang koponan.</i></p>\n<p>Inalis na Epekto: Dagdag na HP para sa Inner Turrets at Base Turrets.<br>Bagong Epekto: Lubos na tumaas ang Hybrid Defense ng lahat ng Turrets. Ang bonus na ito ay unti-unting bumababa habang umuusad ang laban, na umaabot sa 0 malapit sa 20 minutong marka.</p>\n<p><b>Healing Turtle</b> <strong>◆ Adjusted</strong></p>\n<p><i>Pagkatapos naming taasan ang mga reward mula sa lane Turtle sa nakaraang Official Server patch, napansin namin na ang bentahe na nakuha ng team na nagse-secure sa Healing Turtle ay nabawasan nang malaki. Kaya't dinagdagan namin ang mga gantimpala para sa pagtulak bilang isang grupo sa paligid ng Healing Turtle, na nagbibigay sa koponan na nagsisiguro nito ng pagkakataong bumuo ng mas malaking lead.</i></p>\n<p>Tunay na Damage sa Mga Turret bawat Kasamang Turtle: 1000 → 1500</p>\n<h3 id=\"control-optimization\">Kontrolin ang Optimization</h3>\n<p>Nag-enable ng directional aiming indicator para sa ilang hero, kahit na naka-disable ang Basic Attack Smart Targeting. I-hold at i-drag ang Basic Attack para ipakita ito.</p>\n<h4 id=\"fixed-panning\">Nakapirming Panning</h4>\n<p>Nagdagdag ng opsyon na nakapirming offset ng camera upang panatilihing nakikita ang larangan ng digmaan sa isang piniling direksyon. Dapat nitong bawasan ang pangangailangang paulit-ulit na i-drag ang screen.<br>I-tap ang maliit na button ng camera upang i-offset ang camera sa direksyon ng paggalaw ng hero. I-tap muli para recenter.<br>I-hold ang maliit na camera button para buksan ang direction wheel. I-drag upang piliin ang direksyon ng offset ng camera, pagkatapos ay bitawan upang i-lock ito.</p>\n<h4 id=\"gatotkaca\">Gatotkaca</h4>\n<p>Napansin namin na ang pagpapanatiling nakikita ang landing area ay mas mahalaga kaysa sa pagsubaybay sa posisyon ni Gatotkaca sa panahon ng kanyang Ultimate. Kapag sinimulan na niyang i-cast ang kanyang Ultimate, nananatili na ngayon ang camera sa landing area sa halip na bumalik sa kanya. Pinapanatili nitong nakikita ang buong landing area sa buong cast. Hindi na pinipili ng matalinong pag-target ang ilang kalapit na kaaway sa isang mabilis na cast.</p>\n<h3 id=\"hero-skill-vision-effect-adjustments\">Mga Pagsasaayos ng Hero Skill Vision Effect</h3>\n<h4 id=\"bug-fixes\">Mga Pag-aayos ng Bug</h4>\n<p>Yu Zhong: Inayos ang isang isyu kung saan ang Skill 2 ay hindi inaasahang nagsiwalat ng mga target sa mga palumpong kapag natamaan.<br>Barats: Naayos ang isang isyu kung saan ang mga missiles ng Skill 2 ay hindi inaasahang nagsiwalat ng mga kaaway sa mga palumpong.<br>Ixia: Naayos ang isang isyu sa kanyang mga passive-stack kung saan nananatili ang kanyang Passive-stack effect. na-trigger. Nagbigay-daan ito sa kanya na patuloy na atakehin sila gamit ang Mga Basic Attack mula sa labas ng mga palumpong.<br>Beatrix: Inayos ang isang isyu kung saan ang kanyang Sniper Rifle Ultimate ay hindi inaasahang nagsiwalat ng mga target sa mga palumpong kapag natamaan.<br>Nag-ayos ng isyu kung saan ang mga target na wala sa paningin ay maaari pa ring maging sanhi ng paglabas ng target na HP bar sa itaas ng screen sa ilang mga kaso.</p>\n<h4 id=\"skill-description-optimization\">Pag-optimize ng Paglalarawan ng Skill</h4>\n<p>Cici: Nilinaw na pinapanatili ng kanyang Ultimate ang mga target na inilalantad habang naka-link ang mga ito.<br>Gloo: Nilinaw na pinapanatili ni Sticky ang mga target na inihayag sa tagal nito.<br>Xavier: Nilinaw na ang kanyang Ultimate ay nagpapakita ng mga target kapag natamaan.</p>\n<h3 id=\"floating-text-and-damage-animation-improvements\">Lumulutang na Teksto at Damage Animation Mga Pagpapabuti</h3>\n<p>Na-optimize ang regular na lumulutang na text at pinag-isa ang mga animation at icon para sa normal na damage, mataas na damage, at kritikal na mga hit.</p>",
+        "role": null
+      },
+      {
+        "anchor": "iv-system-adjustments",
+        "title": "IV. Mga Pagsasaayos ng System",
+        "html": "<p><b>Ranked Mode</b><br>S42 ay magtatapos sa 21:59:59 sa 12/15 (Server Time).<br>S43 ay magsisimula sa 00:00:00 sa 12/16 (Server Time). Kumpletuhin ang mga laban sa Ranggo para mag-claim ng mga reward, kabilang ang S43 Seasonal Skin: Khufra \"Count of Curses\" at ang S43 Avatar Border \"Whimsical Tour\".<br><b>Mythic Rank Skin</b><br>Valentina magiging available ang S340 My rank na skin, ang S340 Myrank na skin, \"Jewel of 44⟧\" exchange simula 12/16 (Server Time).<br>Ang pagboto para sa S44–S47 Mythic rank skin heroes ay magbubukas sa 12/16 (Server Time). Iboto ang iyong boto!<br><b>Reparation Revamp</b><br>Na-streamline namin ang feature na Paghahanda na may mas intuitive na pakikipag-ugnayan para sa mas madaling paggamit.<br>1. Binago ang lahat ng screen gamit ang bagong visual na istilo ng UI.<br>2. Nagdagdag ng blur effect sa likod ng lahat ng pop-up at side-panel na notification para gawing mas nakaka-engganyo ang mga in-game na pakikipag-ugnayan.<br>3. Nagdagdag ng mga tag ng lane sa [Battle Setup]. Maaari ka na ngayong magtalaga ng lane sa iyong setup. Kapag tumitingin o nag-a-apply ng Pro Setup, makikita mo rin kung saang lane ginamit ng player ang hero.<br>4. Pinalitan ang pangalan ng tab na [Battle Effect] sa [In-Match Custom] at nagdagdag ng bagong home screen. Pini-preview nito ang lahat ng item sa pag-customize na nilagyan ng mga piling hero sa isang screen, na ginagawang mas madaling mahanap ang mga uri ng item.<br>5. Pinagsama-sama ang mga subtab sa ilalim ng [In-Match Custom] sa mas malawak na kategorya gaya ng [Character Effect] at [Expressions], na ginagawang mas madaling mahanap ang mga item nang hindi nagna-navigate sa isang napakahabang listahan ng tab.<br>6. Na-optimize ang mga panuntunan at pakikipag-ugnayan para sa paggamit ng mga in-match na item sa pag-customize sa maraming hero.<br>7. Pinalitan ang pangalan ng tab na [Customization] sa [Non-Match Custom] at nagdagdag ng bagong home screen. Pini-preview nito ang lahat ng hindi tugmang item sa pag-customize na kasalukuyang nilagyan ng iyong account sa isang screen, na ginagawang mas madaling mahanap ang mga uri ng item.<br>8. Pinagsama-samang access sa pag-edit ng lahat ng hindi tugmang item sa pag-customize, na ginagawang mas madaling isaayos ang Mga Avatar Border, Mga Background ng Namecard, at higit pa.<br>9. Nagdagdag ng bagong home screen ng Battlefield Guide na pinagsasama ang Battle Equipment, Battlefield Map, Battle Spells, at Skill Layout. Nakakatulong ito sa mga bagong manlalaro na matutunan ang mga mekanika ng battlefield ng MLBB nang mas mabilis.<br><b>Lane Optimizations</b><br>1. Pinalitan ang Needed Lane ng tampok na Bounty Lane. Isang lane ang random na pinili bilang Bounty Lane. Ang pagpila para sa lane na iyon ay nagpapabilis ng matchmaking at nagbibigay ng access sa mga mas mataas na antas na emblem.<br>2. Idinagdag ang tampok na Hero Namecard. I-tap ang portrait ng isang hero sa loob o labas ng isang laban para mabilis na makita ang kanilang mga linya, skill, at iba pang detalye.<br>3. Na-update ang screen ng preselection ng lane upang ipakita ang mga portrait ng hero sa ilalim ng kanilang mga kaukulang lane. I-tap ang isang portrait para mabilis na makita ang mga detalye ng bayaning iyon.<br>4. Na-update ang listahan ng hero ng bawat lane sa panahon ng Pick &amp; Ban upang tumugma sa impormasyon ng lane na ipinapakita sa labas ng mga laban.<br>5. Idinagdag ang lane navigation sa screen ng pagpili ng hero sa mga tugma na hindi Draft Pick, screen ng [Mga Hero], at mga tab na [Mga Hero] at [Mga Skin] ng Shop. Maaari na ngayong mabilis na i-filter ng mga manlalaro ang mga hero ayon sa lane sa mga screen na ito.<br>6. Nagdagdag ng mga indicator ng lane upang gabayan ang mga manlalaro sa kanilang mga nakatalagang lane sa mga rank ng Warrior, Elite, at Master. Maaaring i-off ang mga indicator na ito sa [Settings].<br><b>Main Interface Optimizations</b><br>Ang bagong hero na si Dori ay itinatampok na ngayon sa Main Screen sa isang bagong-bagong format ng video (ang ilang device ay magpapakita na lang ng pinasimpleng modelo).<br>Malilinis at i-clear ang lahat ng pangunahing interface. dina-download ang mga mapagkukunan. Maa-access pa rin ang page sa pamamagitan ng Settings &gt; Manage Resources.<br><b>Share Feature Optimizations</b><br>1. Idinagdag ang opsyong mag-record at magbahagi ng mga video kapag nag-unlock ka ng skin, nag-unlock ng hero, o nag-rank up.<br>2. Maaari ka na ngayong magdagdag ng mga emote sa mga larawang ibinabahagi mo.<br>3. Nagdagdag ng [Share] button sa iyong Profile.<br>4. Nagdagdag ng mga gawain sa pagbabahagi sa [Aking Mga Video]. Kumpletuhin ang mga ito upang makakuha ng Highlight Ticket. Gamitin ang mga tiket na ito para humiling ng Mga Highlight na Video.</p>\n<h3 id=\"other-new-features-and-improvements\">Iba pang mga Bagong Tampok at Pagpapabuti</h3>\n<p><b>Koleksyon ng Battle Emote</b><br>Mga Paboritong Battle Emote para i-pin ang mga ito sa itaas ng listahan sa ilalim ng Preparation &gt; In-Match Custom &gt; Battle Emotes.<br><b>Bahay ng Auction</b><br>1. I-streamline ang proseso ng pagbili ng item sa Auction House.<br>2. Nagdagdag ng mga preview ng skin sa screen ng listahan ng pagbili ng item.<br><b>kasikatan</b><br>Na-update kung paano kinakalkula ang kasikatan at nagdagdag ng isang kinakailangan sa antas para sa pagpapadala ng regalong Agate.<br><b>Season Achievement: Style Plate</b><br>Isinasaayos kapag ang Season Achievement Style Plate ay maaaring ibahagi sa panahon ng Pick &amp; Ban. Lalabas lang ngayon ang share button pagkatapos mong i-lock ang isang hero.<br>Idinagdag ang [Master of All] bilang isang kategorya ng Style Plate para sa pagbabahagi sa Pick &amp; Ban. Magbubukas ito kapag pinili mo ang [Flex Pro] sa Rank.<br>Na-update kung paano ipinapakita ang pag-unlad patungo sa susunod na antas ng Achievement sa Season.<br><b>Mga Bagong Custom na Setup</b><br>Upang mas mahusay na matugunan ang mga kagustuhan ng manlalaro, nagdagdag kami ng mga custom na Setup para sa kaliwang kamay na daluyan at malalaking button sa Custom na UI.<br><b>Beginner Mode</b><br>Idinagdag ang Beginner Mode sa ilalim ng Mga Setting - Mga Kontrol - Auto Function. Kapag pinagana ang Beginner Mode, ang laro ay maaaring awtomatikong bumili ng kagamitan sa panahon ng mga laban. Ang mga bagong manlalaro ay maaaring gumugol ng mas kaunting oras sa pagbili ng kagamitan at tumuon sa pagkontrol sa kanilang hero at paglalaro ng laban.</p>",
+        "role": null
+      },
+      {
+        "anchor": "v-mode-adjustments",
+        "title": "V. Mga Pagsasaayos ng Mode",
+        "html": "<h3 id=\"brawl\">awayan</h3>\n<p><b>Hero Balance Adjustments</b><br>Based on recent Brawl hero win and pick rates, we've made the following balance adjustments.<br>[Sun] New: Damage Dealt -4%, Damage Taken: +2% → +4%<br>[Yu Zhong] New: Damage Dealt -2%, Damage Taken: -2% → +2%<br>[Edith] Damage Dealt: -16% → -18%, Damage Taken: +8% → +12%.<br>[Cici] Removed: Damage Taken -4%<br>[Lapu-Lapu] Damage Dealt: -6% → -10%<br>[Julian] New: Damage Dealt -2%, New: Damage Taken +2%<br>[Sora] Damage Dealt: -2% → -4%, Damage Taken: +12% → +14%<br>[Paquito] Damage Dealt: +4% → +2%, Damage Taken: -6% → -4%<br>[Nana] Damage Dealt: -10% → -8%<br>[Bruno] Damage Dealt: -12% → -14%, Damage Taken: +4% → +8%<br>[Kalea] Damage Dealt: +18% → +16%<br>[Roger] Damage Dealt: +6% → +4%<br>[Eudora] Damage Dealt: -8% → -6%<br>[Hilda] Damage Taken: -6% → -4%<br>[Pharsa] Damage Taken: -4% → -6%<br>[Lunox] Damage Dealt: +10% → +6%<br>[Cecilion] Damage Dealt: -4% → -2%<br>[Luo Yi] Damage Taken: -4% → -6%<br>[Brody] Damage Dealt: -10% → -12%, Damage Taken: +2% → +4%<br>[Natan] Damage Dealt: -14% → -16%, Damage Taken: +10% → +12%<br>[Gloo] New: Damage Dealt +2%, Damage Taken -2% → -4%<br>[Obsidia] Damage Dealt -4% → -6%, New: Damage Taken +2%</p>\n<h3 id=\"new-mode-bang-bang-mode\">Bagong Mode: Bang Bang Mode</h3>\n<p>Minamahal na Manlalaro, para bigyan ka ng mas magkakaibang at mabilis na karanasan sa 5VS5, plano naming ilunsad ang bagong [Bang Bang Mode] sa 12/24.<br><b>Mode Guide</b><br>Welcome sa Bang Bang Mode! Ito ay isang mabilis na 5VS5 mode na walang mga paghihigpit sa pagpili ng tungkulin. Ang Gold at EXP mula sa mga creep at minions ay ibinibigay nang buo hanggang sa 3 mga manlalaro na nasa loob ng saklaw.<br>Sa 10 minutong marka, ang parehong mga koponan ay nagpatawag ng isang Golem, at lahat ng mga manlalaro ay nakakulong sa isang maliit na lugar sa Mid Lane. Talunin ang kalaban na si Golem para manalo sa huling teamfight at sa laban!<br>Nagtatampok ang Bang Bang Mode ng ibang variant ng gameplay bawat linggo, na ipinapakita sa pasukan ng mode. Bang Bang: Nagsisimula ang overdrive sa unang linggo! Ang bawat laban ay may kasama ring random na Easter egg upang mapanatili ang mga sorpresa!<br><b>Gabay</b><br><b>Bang Bang: Overdrive</b><br>Sa Bang Bang: Overdrive, lahat ng manlalaro ay nagsisimula sa pinataas na Cooldown Reduction at Attack para sa parehong Bilis. Ang antas ng cap ay nadagdagan din. Bawat minuto pagkatapos ng unang pagpatay, ang isang random na manlalaro ay nakakakuha ng Overdrive Core sa loob ng 1 minuto! Ang Overdrive Core ay lalong nagpapataas sa kanilang Cooldown Reduction, Attack Speed, at sa kanilang mga cap! Pagkatapos ng 6 na minuto, lahat ng manlalaro ay makakakuha ng Overdrive Core para sa walang tigil na pagkilos!<br><b>Bang Bang: Skill Draft</b><br>Ang mga hero ay natututo sa isa't isa sa buong larangan ng digmaan! Sa Bang Bang: Skill Draft, ang mga hero ay nakakakuha ng 1 skill mula sa isa pang hero sa parehong 1- at 6 na minutong marka. Nakukuha ang mga skill sa pamamagitan ng paghahalo ng mga random na draw at pagpili ng manlalaro. Paghaluin at pagtugmain ang nakakatuwang, makapangyarihang mga skill upang lumikha ng sarili mong one-of-a-kind Mobile Legend! Ang mga kasanayang nakuha sa mga susunod na round ay magsisimula sa mas mataas na antas!</p>\n<h3 id=\"frozen-sea-showdown-custom-mode-added\">Frozen Sea Showdown: Idinagdag ang Custom na Mode</h3>\n<p><b>Mode Guide</b><br>Welcome sa Frozen Sea Showdown! Ito ay isang mabilis na labanan sa 4VS4 kung saan lahat ay naglalaro ng Franco. Panalo ang unang team na umabot sa 30 kills!<br>Ang Iron Hook ng lahat ay may mas mahabang hanay. Maaari din nitong iligtas ang mga kaalyado at kakabit ng mga kalaban sa pagbabalik nito!<br>Sirain ang isang dibdib upang bigyan ang iyong buong koponan ng passive na kakayahan. Pumatay ng alimango para makakuha ng espesyal na skill mula sa Frozen Sea!<br>Ang bawat hero ng kaaway na mapapatay mo ay nagtataas ng iyong level, na nagbibigay sa iyo ng mas mahabang chain, mas malaking hook, at mas mataas na Movement speed. Durogin ang iyong mga kalaban!<br>Kunin ang iyong kawit, daigin ang iyong mga kalaban, at maging susunod na Frozen King! Sa ngayon, ang mga Custom na Frozen Sea Showdown ay hindi pinupuno ng mga bot ang mga walang laman na slot.</p>",
+        "role": null
+      }
+    ],
+    "newHeroes": [
+      {
+        "name": "Dori",
+        "epithet": "Shepherd of Smiles",
+        "anchor": "new-shepherd-of-smiles-dori",
+        "lore": [],
+        "feature": "Ikinaway ni Dori ang kanyang banner para gumawa ng mga magic ring na may iba't ibang laki, pinoprotektahan ang kanyang tropa at, higit sa lahat, ang ngiti ng lahat.",
+        "skills": [
+          {
+            "role": "Passive",
+            "name": "Merry Mark",
+            "description": [
+              "Ang mga skill ni Dori ay naglalagay ng marka sa target. Ang paghampas muli sa isang markadong kaaway na may skill ay nagdudulot ng karagdagang damage.",
+              "Nagkakaroon ng Movement Speed ​​si Dori sa tuwing nag-cast siya ng skill."
+            ]
+          },
+          {
+            "role": "Skill 1",
+            "name": "Timid Courage",
+            "description": [
+              "Hinarap ni Dori ang damage sa mga kalapit na kalaban, pinatumba sila pabalik, at nakakuha ng isang kalasag."
+            ]
+          },
+          {
+            "role": "Skill 2",
+            "name": "Banner Twirl",
+            "description": [
+              "Hinarap ni Dori ang damage sa mga kaaway sa loob ng isang ring area at pinapabagal ang mga ito."
+            ]
+          },
+          {
+            "role": "Ultimate",
+            "name": "Starlit Parade",
+            "description": [
+              "Damage ni Dori at na-stun ang mga kaaway sa loob ng mas malaking ring area."
+            ]
+          }
+        ],
+        "slug": "dori"
+      }
+    ],
+    "adjustments": [
+      {
+        "name": "Masha",
+        "type": "nerf",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Ancient Strength",
+            "category": "Passive",
+            "type": "buff",
+            "changes": [
+              {
+                "text": "Ang pagharap sa damage sa mga kilabot ay hindi na nagbibigay ng Feral."
+              },
+              {
+                "text": "Bagong Epekto: Maaari na ngayong basagin ng mga skill ang Sugat ng target."
+              },
+              {
+                "label": "Pinahusay na Basic Attack Pagkatapos Makabasag ng Sugat",
+                "before": "3",
+                "after": "2"
+              },
+              {
+                "label": "Pinahusay na Pangunahing Damage sa Pag-atake",
+                "before": "2 (+ 0.2 * Hero Level + 0.5% Extra Physical Attack)% of the target's Max HP",
+                "after": "3 (+ 0.1 * Hero Level + 1% Extra Physical Attack)% of the target's Max HP"
+              },
+              {
+                "label": "Pinahusay na Basic Attack HP Recovery",
+                "before": "(3% + 0.2 * Hero Level)% of own Max HP",
+                "after": "100 + 100 * Hero Level (Restores only 50% for non-hero units)"
+              },
+              {
+                "text": "Bagong Epekto: Ang mga skill ni Masha ngayon ay nagdudulot din ng mga Sugat kapag nagdudulot ng damage sa mga minions."
+              },
+              {
+                "text": "Inalis na Epekto: Masha hindi na nakakakuha ng Resilience habang Feral."
+              },
+              {
+                "label": "Bonus sa Movement speed Habang Feral",
+                "before": "15% (+ 1% * Hero Level)",
+                "after": "15% at all levels"
+              },
+              {
+                "label": "Attack Speed ​​Bonus Habang Feral",
+                "before": "15% + (1% * Hero Level)",
+                "after": "60% at all levels"
+              }
+            ]
+          },
+          {
+            "name": "Wild Power",
+            "category": "Skill 1",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Damage",
+                "before": "250/290/330/370/410/450 (+ 55% Total Physical Attack)",
+                "after": "200/230/270/320/380/450 (+ 80% Total Physical Attack)"
+              },
+              {
+                "text": "Inalis na Epekto: Dagdag na damage sa mga minions."
+              }
+            ]
+          },
+          {
+            "name": "Howl Shock",
+            "category": "Skill 2",
+            "type": "nerf",
+            "changes": [
+              {
+                "text": "Inalis na Epekto: Ang pagkawala ng isang HP bar ay hindi na nagre-reset ng mga cooldown ng skill."
+              },
+              {
+                "label": "Mabagal na Epekto",
+                "before": "50% for 1s",
+                "after": "30% for 1.5s"
+              },
+              {
+                "label": "Damage",
+                "before": "60-240 (+ 40% Extra Physical Attack)",
+                "after": "100-175 (+ 25% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Thunderclap",
+            "category": "Ultimate",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Damage",
+                "before": "300/450/600 (+ 50% Extra HP)",
+                "after": "200/350/600 (+ 120% Total Physical Attack)"
+              },
+              {
+                "label": "Tagal ng Stun",
+                "before": "1s",
+                "after": "0.5s"
+              }
+            ]
+          }
+        ],
+        "slug": "masha"
+      },
+      {
+        "name": "Ruby",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Be Good!",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage ng Scythe",
+                "before": "280/320/360/400/440/480 (+ 110% Total Physical Attack)",
+                "after": "250/290/340/400/470/550 (+ 120% Total Physical Attack)"
+              },
+              {
+                "label": "Damage ng Shockwave",
+                "before": "140/160/180/200/220/240 (+ 55% Total Physical Attack)",
+                "after": "125/145/170/200/235/275 (+ 60% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Don't Run, Wolf King!",
+            "category": "Skill 2",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Damage Bawat Hit",
+                "before": "60-185 (+ 55% Total Physical Attack)",
+                "after": "85-185 (+ 35% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "I'm Offended!",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "600/900/1,200",
+                "after": "600/825/1,200"
+              },
+              {
+                "label": "Cooldown",
+                "before": "40-30s",
+                "after": "36-24s"
+              }
+            ]
+          }
+        ],
+        "slug": "ruby"
+      },
+      {
+        "name": "Argus",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Meteoric Sword",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage",
+                "before": "120/132/144/156/168/180 (+ 100% Total Physical Attack)",
+                "after": "130/150/175/205/240/280 (+ 80% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Eternal Evil",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "300/450/600",
+                "after": "300/450/700"
+              }
+            ]
+          }
+        ],
+        "slug": "argus"
+      },
+      {
+        "name": "Uranus",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Ionic Edge",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "155/175/195/215/235/255",
+                "after": "140/165/195/230/270/315"
+              },
+              {
+                "label": "Magic Bonus",
+                "before": "30%",
+                "after": "60%"
+              }
+            ]
+          },
+          {
+            "name": "Consecration",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Pangunahing Regen",
+                "before": "200/300/400",
+                "after": "200/350/600"
+              }
+            ]
+          }
+        ],
+        "slug": "uranus"
+      },
+      {
+        "name": "Freya",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Spirit Combo",
+            "category": "Skill 2",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "150/180/210/240/270/300",
+                "after": "130/155/185/220/260/305"
+              }
+            ]
+          },
+          {
+            "name": "Valkyrie Descent",
+            "category": "Ultimate",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "300/425/550",
+                "after": "300/425/600"
+              },
+              {
+                "label": "Pinahusay na Pangunahing Damage sa Pag-atake",
+                "before": "100/150/200 (+ 70% Total Physical Attack)",
+                "after": "100/150/240 (+ 60% Total Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "freya"
+      },
+      {
+        "name": "Barats",
+        "type": "nerf",
+        "intro": "",
+        "sections": [
+          {
+            "name": "So-Called Teamwork",
+            "category": "Skill 1",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Damage ng Oil Base",
+                "before": "60/80/100/120/140/160",
+                "after": "60/75/92/112/135/160"
+              },
+              {
+                "label": "Damage ng Pagsabog",
+                "before": "120/160/200/240/280/320 (+ 180% Total Physical Attack)",
+                "after": "120/150/185/225/270/320 (+ 150% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Detona's Welcome",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base ng Epekto",
+                "before": "120/160/200",
+                "after": "120/160/240"
+              },
+              {
+                "label": "Damage sa Base ng Pagsabog",
+                "before": "180/240/300",
+                "after": "180/240/360"
+              }
+            ]
+          }
+        ],
+        "slug": "barats"
+      },
+      {
+        "name": "Lukas",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Flash Combo",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage ang Damage",
+                "before": "400/480/560/640/720/800",
+                "after": "400/464/544/640/752/880"
+              }
+            ]
+          }
+        ],
+        "slug": "lukas"
+      },
+      {
+        "name": "Aldous",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Contract: Soul Steal",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "200/250/300/350/400/450",
+                "after": "200/250/310/380/460/550"
+              }
+            ]
+          }
+        ],
+        "slug": "aldous"
+      },
+      {
+        "name": "X.Borg",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Fire Missiles",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "25/40/55/70/85/100",
+                "after": "60/75/95/120/150/185"
+              },
+              {
+                "label": "Pisikal na Bonus",
+                "before": "60% Total Physical Attack",
+                "after": "40% Total Physical Attack"
+              }
+            ]
+          },
+          {
+            "name": "Last Insanity",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage ng Sunog bawat Hit",
+                "before": "90/100/110 (+ 60% Extra Physical Attack) (+ 45% Magic Power)",
+                "after": "40/55/80 (+ 40% Total Physical Attack) (+ 40% Magic Power)"
+              },
+              {
+                "label": "Tunay na Damage ng Detonation Base",
+                "before": "300/500/700",
+                "after": "300/500/800"
+              }
+            ]
+          }
+        ],
+        "slug": "x-borg"
+      },
+      {
+        "name": "Dyrroth",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Wrath of the Abyss",
+            "category": "Passive",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Pinahusay na Basic Attack Circle Strike Damage",
+                "before": "152%-180% Total Physical Attack",
+                "after": "100 (+ 25 * Hero Level) (+ 75% Total Physical Attack)"
+              },
+              {
+                "label": "Pagbawi ng HP sa Pagtama ng mga Hero",
+                "before": "7.2%-10% of Dyrroth's Max HP",
+                "after": "5%-12% of Dyrroth's Max HP (scales with Hero Level)"
+              }
+            ]
+          },
+          {
+            "name": "Burst Strike",
+            "category": "Skill 1",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Bahagyang nabawasan ang oras ng backswing ng Skill 1."
+              },
+              {
+                "text": "Bahagyang napataas ang bilis ng projectile ng pinahusay na Skill 1."
+              },
+              {
+                "label": "Damage",
+                "before": "240/296/352/408/464/520 (+ 60% Total Physical Attack)",
+                "after": "200/270/315/365/420/480 (+ 70% Total Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "dyrroth"
+      },
+      {
+        "name": "Silvanna",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Spiral Strangling",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "165/183/201/219/237/255",
+                "after": "150/170/195/225/260/300"
+              }
+            ]
+          },
+          {
+            "name": "Imperial Justice",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "350/500/650",
+                "after": "350/500/700"
+              }
+            ]
+          }
+        ],
+        "slug": "silvanna"
+      },
+      {
+        "name": "Yu Zhong",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Dragon Tail",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Inner Circle Base",
+                "before": "220/280/340/400",
+                "after": "200/260/340/440"
+              }
+            ]
+          },
+          {
+            "name": "Black Dragon Form",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Pagtaas ng Base Max HP",
+                "before": "1,000/1,500/2,000",
+                "after": "1,000/1,500/2,250"
+              }
+            ]
+          }
+        ],
+        "slug": "yu-zhong"
+      },
+      {
+        "name": "Paquito",
+        "type": "nerf",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Jab",
+            "category": "Skill 2",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Damage sa Jab Base",
+                "before": "200/250/300/350/400/450",
+                "after": "300/330/360/390/420/450"
+              },
+              {
+                "label": "Pisikal na Bonus",
+                "before": "165%",
+                "after": "80%/95%/113%/134%/158%/185%"
+              },
+              {
+                "label": "Pinahusay na Damage sa Jab Base",
+                "before": "300/400/500/600/700/800",
+                "after": "450/520/590/660/730/800"
+              },
+              {
+                "label": "Pisikal na Bonus",
+                "before": "210%",
+                "after": "100%/120%/144%/172%/204%/240%"
+              }
+            ]
+          },
+          {
+            "name": "Knockout Strike",
+            "category": "Ultimate",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Cooldown",
+                "before": "15-12s",
+                "after": "18-12s"
+              }
+            ]
+          }
+        ],
+        "slug": "paquito"
+      },
+      {
+        "name": "Phoveus",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Demonic Intuition",
+            "category": "Passive",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Pinahusay na Basic Attack Bonus Damage",
+                "before": "Around 4%-6%",
+                "after": "4%-8% of the target's Max HP (scales with Hero Level)"
+              },
+              {
+                "label": "kalasag",
+                "before": "Around 8%-12%",
+                "after": "8%-16% of the hero's Max HP (scales with Hero Level)"
+              }
+            ]
+          },
+          {
+            "name": "Malefic Terror",
+            "category": "Skill 1",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "200/260/320/380/440/500",
+                "after": "200/240/290/350/420/500"
+              },
+              {
+                "label": "Damage sa Phantom Seer Base",
+                "before": "100/130/160/190/220/250",
+                "after": "100/120/145/175/210/250"
+              }
+            ]
+          },
+          {
+            "name": "Infernal Pursuit",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "250/375/500",
+                "after": "250/325/525"
+              },
+              {
+                "label": "Bonus na Damage Batay sa Max HP ng Target",
+                "before": "5%/7.5%/10%",
+                "after": "5%/7%/10%"
+              },
+              {
+                "label": "Base Regen",
+                "before": "50/50/50",
+                "after": "50/70/100"
+              }
+            ]
+          }
+        ],
+        "slug": "phoveus"
+      },
+      {
+        "name": "Edith",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Earth Shatter",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "225/270/315/360/405/450",
+                "after": "210/255/308/369/438/515"
+              }
+            ]
+          },
+          {
+            "name": "Primal Wrath",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Pangunahing Damage sa Pag-atake",
+                "before": "35/50/65 (+ 75% Total Physical Attack) (+ 25% Magic Power)",
+                "after": "130/160/210 (+ 25% Magic Power)"
+              },
+              {
+                "label": "Base Shield",
+                "before": "350/500/650",
+                "after": "350/500/750"
+              }
+            ]
+          }
+        ],
+        "slug": "edith"
+      },
+      {
+        "name": "Arlott",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Vengeance",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "135/165/195/225/255/285",
+                "after": "135/160/190/225/265/310"
+              },
+              {
+                "label": "Pangunahing Regen",
+                "before": "70/110/150/190/230/270",
+                "after": "70/100/135/175/220/270"
+              }
+            ]
+          },
+          {
+            "name": "Final Slash",
+            "category": "Ultimate",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Damage",
+                "before": "400/600/800 (+ 80% Total Physical Attack)",
+                "after": "325/475/725 (+ 100% Total Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "arlott"
+      },
+      {
+        "name": "Cici",
+        "type": "nerf",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Yo-Yo Blitz",
+            "category": "Skill 1",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "65/70/75/80/85/90",
+                "after": "65/70/76/83/91/100"
+              },
+              {
+                "label": "Damage Batay sa Max HP ng Target",
+                "before": "3.5%/3.8%/4.1%/4.4%/4.7%/5%",
+                "after": "3%/3.3%/3.7%/4.2%/4.8%/5.5%"
+              }
+            ]
+          },
+          {
+            "name": "Curtain Call",
+            "category": "Ultimate",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Pangalawang Hit Damage Ratio (Single Target)",
+                "before": "25%/35%/45%",
+                "after": "25%/32.5%/45%"
+              }
+            ]
+          }
+        ],
+        "slug": "cici"
+      },
+      {
+        "name": "Sora",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Sundering Strike - Thunderflash",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base ng Strike",
+                "before": "140/156/172/188/204/220",
+                "after": "130/150/175/205/240/280"
+              },
+              {
+                "label": "Damage sa Base ng Lunge",
+                "before": "240/280/320/360/400/440",
+                "after": "220/260/308/364/428/500"
+              }
+            ]
+          },
+          {
+            "name": "Sundering Strike - Overwhelm",
+            "category": "Ultimate",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Base Damage sa bawat Hit Kapag Umakyat sa Kulog",
+                "before": "140/170/200",
+                "after": "120/165/240"
+              },
+              {
+                "label": "Strike Damage Bawat Hit (Form ng Kulog)",
+                "before": "60/80/100 (+ 40% Total Physical Attack)",
+                "after": "88/121/176 (+ 30% Total Physical Attack)"
+              },
+              {
+                "label": "Base Damage sa bawat Hit Kapag Umakyat sa Torrent",
+                "before": "250/350/450",
+                "after": "250/350/500"
+              },
+              {
+                "label": "Strike Damage Bawat Hit (Torrent Form)",
+                "before": "100/125/150 (+ 6% Total HP)",
+                "after": "120/165/240 (+ 5% Total HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "sora"
+      },
+      {
+        "name": "Alice",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Blood Awe",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "350/390/430/470/510/550",
+                "after": "300/350/410/480/560/650"
+              }
+            ]
+          },
+          {
+            "name": "Blood Ode",
+            "category": "Ultimate",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "500/600/700",
+                "after": "475/650/950"
+              },
+              {
+                "label": "Damage Batay sa Dagdag na HP",
+                "before": "20%",
+                "after": "15%"
+              }
+            ]
+          }
+        ],
+        "slug": "alice"
+      },
+      {
+        "name": "Zilong",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Dragon Flurry",
+            "category": "Passive",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Pangunahing Damage sa Pag-atake",
+                "before": "100 (+ 80% Total Physical Attack)",
+                "after": "100 (+ 7 * Hero Level) (+ 60% Total Physical Attack)"
+              },
+              {
+                "label": "Pinahusay na Basic Attack Damage sa bawat Hit",
+                "before": "80 (+ 30% Total Physical Attack)",
+                "after": "70 (+ 5 * Hero Level) (+ 20% Total Physical Attack)"
+              },
+              {
+                "label": "Pinahusay na Basic Attack HP Regen per Hit",
+                "before": "50 (+ 20% Total Physical Attack)",
+                "after": "50 (+ 3 * Hero Level) (+ 15% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Spear Flip",
+            "category": "Skill 1",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Pisikal na Bonus",
+                "before": "80% Total Physical Attack",
+                "after": "60% Total Physical Attack"
+              }
+            ]
+          },
+          {
+            "name": "Spear Strike",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage",
+                "before": "250/290/330/370/410/450 (+ 60% Total Physical Attack)",
+                "after": "250/290/340/400/470/550 (+ 80% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Supreme Warrior",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Bonus sa Attack speed",
+                "before": "35%/45%/55%",
+                "after": "35%/50%/75%"
+              }
+            ]
+          }
+        ],
+        "slug": "zilong"
+      },
+      {
+        "name": "Sun",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Mga Katangian",
+            "category": null,
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Base Pisikal na Pag-atake",
+                "before": "114",
+                "after": "121"
+              },
+              {
+                "label": "Max HP",
+                "before": "2500",
+                "after": "2600"
+              }
+            ]
+          },
+          {
+            "name": "Endless Variety",
+            "category": "Skill 1",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Damage ng Doppelganger",
+                "before": "60%",
+                "after": "35%/39%/44%/50%/57%/65%"
+              },
+              {
+                "label": "Saklaw ng Cast",
+                "before": "5",
+                "after": "4.5"
+              },
+              {
+                "label": "Damage na Kinuha ng Doppelganger",
+                "before": "150%",
+                "after": "180%"
+              }
+            ]
+          },
+          {
+            "name": "Swift Exchange",
+            "category": "Skill 2",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Damage ng Doppelganger",
+                "before": "60%",
+                "after": "35%/39%/44%/50%/57%/65%"
+              },
+              {
+                "label": "Saklaw ng Cast",
+                "before": "5",
+                "after": "4.5"
+              },
+              {
+                "label": "Damage na Kinuha ng Doppelganger",
+                "before": "150%",
+                "after": "180%"
+              }
+            ]
+          },
+          {
+            "name": "Instantaneous Move",
+            "category": "Skill 3",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Ang kasanayang ito ay hindi na itinuturing na Basic Attack."
+              },
+              {
+                "label": "Damage",
+                "before": "270-300 (+ 40%-55% Total Physical Attack)",
+                "after": "270-320 (+ 60% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Clone Techniques",
+            "category": "Ultimate",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Damage ng Doppelganger",
+                "before": "80%/90%/100%",
+                "after": "50%/70%/100%"
+              }
+            ]
+          }
+        ],
+        "slug": "sun"
+      },
+      {
+        "name": "Chou",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Only Fast",
+            "category": "Passive",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Pinahusay na Pangunahing Damage sa Pag-atake",
+                "before": "180% Total Physical Attack",
+                "after": "100 (+ 16 * Hero Level + 120% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Jeet Kune Do",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Base Damage Bawat Hit",
+                "before": "180/200/220/240/260/280",
+                "after": "165/190/220/255/295/340"
+              }
+            ]
+          },
+          {
+            "name": "The Way of Dragon",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage ng Roundhouse Kick",
+                "before": "400/500/600 (+ 200% Extra Physical Attack)",
+                "after": "175/240/350 (+ 160% Total Physical Attack)"
+              },
+              {
+                "label": "Chase Damage",
+                "before": "480/580/680 (+ 240% Extra Physical Attack)",
+                "after": "215/280/390 (+ 200% Total Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "chou"
+      },
+      {
+        "name": "Lapu-Lapu",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Justice Blades",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "140/165/190/215/240/265",
+                "after": "130/155/185/220/260/305"
+              },
+              {
+                "label": "Base Damage ng Pinahusay na Skill 1",
+                "before": "250/280/310/340/370/400",
+                "after": "230/280/330/380/430/480"
+              }
+            ]
+          },
+          {
+            "name": "Bravest Fighter",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Paglukso ng Slash Base",
+                "before": "300/400/500",
+                "after": "300/420/600"
+              },
+              {
+                "label": "Malakas na Damage ng Sword Slash (Unang 2 Hit)",
+                "before": "345/445/545",
+                "after": "340/470/680"
+              },
+              {
+                "label": "Malakas na Damage ng Sword Slash (Third Hit)",
+                "before": "440/580/720",
+                "after": "440/605/880"
+              }
+            ]
+          }
+        ],
+        "slug": "lapu-lapu"
+      },
+      {
+        "name": "Jawhead",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Smart Missiles",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage Bawat Hit",
+                "before": "135/160/185/210/235/260 (+ 30% Total Physical Attack)",
+                "after": "115/135/160/190/225/265 (+ 50% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Unstoppable Force",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "350/475/600",
+                "after": "350/480/700"
+              }
+            ]
+          }
+        ],
+        "slug": "jawhead"
+      },
+      {
+        "name": "Thamuz",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Grand Lord Lava",
+            "category": "Passive",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Damage ng Lava",
+                "before": "55 (+ 8 * Hero Level) (+ 60% Total Physical Attack)",
+                "after": "60 (+ 10 * Hero Level) (+ 50% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Molten Scythes",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage ng Itapon sa Base",
+                "before": "120/150/180/210/240/270",
+                "after": "120/140/165/195/230/270"
+              },
+              {
+                "label": "Patuloy na Damage sa Base",
+                "before": "45/52/59/66/73/80",
+                "after": "40/48/58/70/84/100"
+              }
+            ]
+          },
+          {
+            "name": "Cauterant Inferno",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage ng Burst Base",
+                "before": "300/390/480",
+                "after": "300/425/600"
+              },
+              {
+                "label": "Patuloy na Damage sa Base",
+                "before": "30/45/60",
+                "after": "30/42/60"
+              },
+              {
+                "label": "Max na Pagtaas ng HP",
+                "before": "800/1,000/1,200",
+                "after": "800/1,100/1,600"
+              },
+              {
+                "label": "Bonus sa Attack speed",
+                "before": "60%/80%/100%",
+                "after": "50%/70%/100%"
+              }
+            ]
+          }
+        ],
+        "slug": "thamuz"
+      },
+      {
+        "name": "Minsitthar",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Mark of the King",
+            "category": "Passive",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage ng Pagsabog",
+                "before": "400 (+ 6% of own Max HP)",
+                "after": "300 (+ 20 * Hero Level) (+ 6% of own Max HP)"
+              }
+            ]
+          },
+          {
+            "name": "Shield Assault",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Skill at Pinahusay na Basic Attack Base Damage",
+                "before": "100/120/140/160/180/200",
+                "after": "100/120/145/175/210/250"
+              }
+            ]
+          }
+        ],
+        "slug": "minsitthar"
+      },
+      {
+        "name": "Guinevere",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Energy Wave",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "300/345/390/435/480/525",
+                "after": "280/325/380/445/520/605"
+              }
+            ]
+          },
+          {
+            "name": "Violet Requiem",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Kabuuang Base Damage",
+                "before": "880/1,100/1,320",
+                "after": "880/1,210/1,760"
+              }
+            ]
+          }
+        ],
+        "slug": "guinevere"
+      },
+      {
+        "name": "Esmeralda",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Stardust Dance",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Base Pisikal na Damage",
+                "before": "240/280/320/360/400/440",
+                "after": "220/255/300/355/420/495"
+              },
+              {
+                "label": "Base Magic Damage",
+                "before": "300/350/400/450/500/550",
+                "after": "280/325/380/445/520/605"
+              }
+            ]
+          },
+          {
+            "name": "Falling Starmoon",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Base Pisikal at Mahika na Damage",
+                "before": "350/500/650",
+                "after": "350/500/750"
+              }
+            ]
+          }
+        ],
+        "slug": "esmeralda"
+      },
+      {
+        "name": "Terizla",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Execution Strike",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage ng Third Strike Base",
+                "before": "225/270/315/360/405/450",
+                "after": "225/270/320/375/435/500"
+              }
+            ]
+          },
+          {
+            "name": "Penalty Zone",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Ground Slam Base",
+                "before": "300/450/600",
+                "after": "300/450/700"
+              },
+              {
+                "label": "Pull Base Damage",
+                "before": "150/200/250",
+                "after": "150/200/300"
+              }
+            ]
+          }
+        ],
+        "slug": "terizla"
+      },
+      {
+        "name": "Benedetta",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Phantom Slash",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage ng anino",
+                "before": "200/240/280/320/360/400",
+                "after": "200/240/290/350/420/500"
+              },
+              {
+                "label": "Damage ng Slash",
+                "before": "75/100/125/150/175/200",
+                "after": "75/90/110/135/165/200"
+              }
+            ]
+          },
+          {
+            "name": "Alecto: Final Blow",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "1560/1820/2080",
+                "after": "1560/1885/2405"
+              }
+            ]
+          }
+        ],
+        "slug": "benedetta"
+      },
+      {
+        "name": "Lancelot",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Soul Cutter",
+            "category": "Passive",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": null,
+                "before": "Increases all damage",
+                "after": "Increases skill and Basic Attack damage only"
+              }
+            ]
+          },
+          {
+            "name": "Puncture",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Cooldown",
+                "before": "14-10s",
+                "after": "10-8s"
+              }
+            ]
+          },
+          {
+            "name": "Thorned Rose",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "220-370",
+                "after": "220-420"
+              }
+            ]
+          },
+          {
+            "name": "Phantom Execution",
+            "category": "Ultimate",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Cooldown",
+                "before": "36-28s",
+                "after": "27-21s"
+              },
+              {
+                "label": "Damage sa Base",
+                "before": "350-500",
+                "after": "300-500"
+              }
+            ]
+          }
+        ],
+        "slug": "lancelot"
+      },
+      {
+        "name": "Nolan",
+        "type": "nerf",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Dimensional Rift",
+            "category": "Passive",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Damage sa Rift Activation",
+                "before": "240 (+ 140% Extra Physical Attack)",
+                "after": "210 (+ 125% Extra Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Expansion",
+            "category": "Skill 1",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "230-480",
+                "after": "230-430"
+              }
+            ]
+          }
+        ],
+        "slug": "nolan"
+      },
+      {
+        "name": "Obsidia",
+        "type": "nerf",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Mga Katangian",
+            "category": null,
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Base Pisikal na Pag-atake",
+                "before": "120",
+                "after": "112"
+              }
+            ]
+          },
+          {
+            "name": "Return to Bone",
+            "category": "Skill 1",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Damage",
+                "before": "325-500 (+ 80% Total Physical Attack)",
+                "after": "275-450 (+ 70% Total Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "obsidia"
+      },
+      {
+        "name": "Melissa",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Falling!",
+            "category": "Skill 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Cooldown",
+                "before": "5-3.5s",
+                "after": "4-2.5s"
+              }
+            ]
+          },
+          {
+            "name": "Eyes on You!",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Cooldown",
+                "before": "9-6s",
+                "after": "7.5-6s"
+              }
+            ]
+          }
+        ],
+        "slug": "melissa"
+      },
+      {
+        "name": "Wanwan",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Tiger Pace",
+            "category": "Passive",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Karagdagang Damage Kapag Naglalantad ng Kahinaan",
+                "before": "67 + 3 * Hero Level",
+                "after": "65 + 5 * Hero Level"
+              }
+            ]
+          },
+          {
+            "name": "Crossbow of Tang",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Kabuuang Pisikal na Pag-atake na Bonus",
+                "before": "35%",
+                "after": "40%"
+              }
+            ]
+          }
+        ],
+        "slug": "wanwan"
+      },
+      {
+        "name": "Natan",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Theory of Everything",
+            "category": "Passive",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Ang Natan ay nakakakuha ng 2 stack ng Entanglement kapag ang kanyang mga skill ay tumama sa mga hero ng kaaway o mga summoned unit."
+              },
+              {
+                "label": "Attack speed na ibinibigay sa bawat stack ng Entanglement",
+                "before": "7.5% at all levels",
+                "after": "4.5% + 0.2% Hero Level"
+              },
+              {
+                "label": "Movement speed na ibinibigay sa bawat stack ng Entanglement",
+                "before": "5% at all levels",
+                "after": "3.5% + 0.1% Hero Level"
+              }
+            ]
+          }
+        ],
+        "slug": "natan"
+      },
+      {
+        "name": "Kalea",
+        "type": "nerf",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Surge of Life",
+            "category": "Passive",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Pangatlong Pinahusay na Basic Attack Base Damage",
+                "before": "120",
+                "after": "100"
+              },
+              {
+                "label": "HP Regen",
+                "before": "12% of Max HP",
+                "after": "9 (+ 0.2 * Hero Level)% of Max HP"
+              }
+            ]
+          },
+          {
+            "name": "Wavebreaker",
+            "category": "Skill 1",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "200-450",
+                "after": "150-400"
+              }
+            ]
+          }
+        ],
+        "slug": "kalea"
+      },
+      {
+        "name": "Fredrinn",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Mga Katangian",
+            "category": null,
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Tungkulin",
+                "before": "Fighter / Tank",
+                "after": "Tank / Fighter"
+              }
+            ]
+          }
+        ],
+        "slug": "fredrinn"
+      },
+      {
+        "name": "Angela",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Heartguard",
+            "category": "Ultimate",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Pinahusay ang minimap display kapag ang Angela ay nakakabit sa isang kaalyado sa kanyang Ultimate."
+              },
+              {
+                "text": "Kapag ang Angela ay nakakabit sa isang kaalyado, agad na mawawala ang kanyang minimap na larawan. May lalabas na espesyal na marker sa portrait ng kaalyado para ipakita kung kanino siya naka-attach."
+              }
+            ]
+          }
+        ],
+        "slug": "angela"
+      },
+      {
+        "name": "Khufra",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Spell Curse",
+            "category": "Passive",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Binago ang pinahusay na Basic Attack upang maubos kaagad kapag ginamit sa halip na matapos ang damage."
+              }
+            ]
+          }
+        ],
+        "slug": "khufra"
+      }
+    ],
+    "balance": {
+      "buff": 27,
+      "nerf": 7,
+      "adjust": 6
+    }
+  },
   "2.2.32": {
     "version": "2.2.32",
     "title": "Patch Notes 2.2.32 (Advanced Server)",

@@ -1,4 +1,1839 @@
 {
+  "2.2.38": {
+    "version": "2.2.38",
+    "title": "Patch 2.2.38",
+    "date": "2026-12-16",
+    "link": "https://liquipedia.net/mobilelegends/Patch_2.2.38",
+    "source": "liquipedia",
+    "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.38",
+    "toc": [
+      {
+        "level": 2,
+        "title": "Dai designer",
+        "anchor": "from-the-designers"
+      },
+      {
+        "level": 2,
+        "title": "I. Nuovo eroe",
+        "anchor": "i-new-hero"
+      },
+      {
+        "level": 2,
+        "title": "II. Aggiustamenti dell'eroe",
+        "anchor": "ii-hero-adjustments"
+      },
+      {
+        "level": 2,
+        "title": "III. Aggiustamenti del campo di battaglia",
+        "anchor": "iii-battlefield-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "Modifiche al meccanismo del campo di battaglia",
+        "anchor": "battlefield-mechanism-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "Modifiche al campo di battaglia dell'Onore Mitico",
+        "anchor": "mythical-honor-battlefield-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "Miglioramenti alla descrizione delle abilità dell'eroe (modalità completa)",
+        "anchor": "hero-skill-description-improvements-full-mode"
+      },
+      {
+        "level": 3,
+        "title": "Modifiche agli effetti del campo di battaglia",
+        "anchor": "battlefield-effects-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "Ottimizzazione del controllo",
+        "anchor": "control-optimization"
+      },
+      {
+        "level": 3,
+        "title": "Modifiche all'effetto visivo dell'abilità dell'eroe",
+        "anchor": "hero-skill-vision-effect-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "Miglioramenti al testo mobile e all'animazione dei danni",
+        "anchor": "floating-text-and-damage-animation-improvements"
+      },
+      {
+        "level": 2,
+        "title": "IV. Aggiustamenti del sistema",
+        "anchor": "iv-system-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "Altre nuove funzionalità e miglioramenti",
+        "anchor": "other-new-features-and-improvements"
+      },
+      {
+        "level": 2,
+        "title": "V. Regolazioni della modalità",
+        "anchor": "v-mode-adjustments"
+      },
+      {
+        "level": 3,
+        "title": "Rissa",
+        "anchor": "brawl"
+      },
+      {
+        "level": 3,
+        "title": "Nuova modalità: modalità Bang Bang",
+        "anchor": "new-mode-bang-bang-mode"
+      },
+      {
+        "level": 3,
+        "title": "Resa dei conti nel Mare Ghiacciato: aggiunta la modalità personalizzata",
+        "anchor": "frozen-sea-showdown-custom-mode-added"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<p>Punti salienti della patch 2.2.38:</p>\n<ul><li>Nuovo eroe: Dori. Incontra l'allegro capitano della troupe di Whimsical Wonders, uno spirito della natura nato con la capacità di percepire le emozioni e un mago che brandisce uno stendardo come arma.</li><li>Aggiustamenti dell'eroe</li><li>Aggiustamenti del campo di battaglia</li><li>Aggiustamenti del sistema</li><li>Regolazioni della modalità</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "from-the-designers",
+        "title": "Dai designer",
+        "html": "<p>Abbiamo notato che nel meta attuale, gli eroi della corsia EXP spesso non erano gli eroi di livello più alto, dietro ai Jungler. Aumenteremo significativamente l'EXP disponibile nella corsia EXP e ridurremo l'EXP guadagnata dai Jungler, compensandoli in altri modi. La maggior parte degli eroi della corsia EXP otterrà anche di più da ogni livello di abilità: le loro abilità infliggeranno meno danni all'inizio ma più a metà e fine partita. Ciò li renderà più forti nella corsia EXP e allo stesso tempo impedirà loro di sopraffare i tiratori della Gold Lane con valori di abilità base eccessivamente alti a inizio partita.</p>\n<p>In questa patch, tra le altre meccaniche, abbiamo anche modificato le taglie, la protezione dell'area della giungla, i danni Retribution e i tempi di rigenerazione. L’obiettivo è dare più possibilità alle squadre in svantaggio di ribaltare la situazione.</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-new-hero",
+        "title": "I. Nuovo eroe",
+        "html": "",
+        "role": "newHeroes"
+      },
+      {
+        "anchor": "ii-hero-adjustments",
+        "title": "II. Aggiustamenti dell'eroe",
+        "html": "",
+        "role": "adjustments"
+      },
+      {
+        "anchor": "iii-battlefield-adjustments",
+        "title": "III. Aggiustamenti del campo di battaglia",
+        "html": "<h3 id=\"battlefield-mechanism-adjustments\">Modifiche al meccanismo del campo di battaglia</h3>\n<h4 id=\"exp-lane-siege-minion\">Exp servitore d'assedio in corsia</h4>\n<p>EXP aumentata significativamente dai servitori d'assedio di Exp Lane tra 2 e 5 minuti.</p>\n<h4 id=\"retribution\">Retribution</h4>\n<p>Danno attivo: 750 (+ 150 * Livello eroe) → 1.000 (+ 200 * Durata partita) (arrotondato per difetto ai minuti interi)<br>Rimosso Effetto: ricompense creep aumentate del 60% dopo 5 minuti.<br>Regolazione benedizione: ottieni 10 attacco fisico, 10 potere magico e 100 HP massimi dopo 15 uccisioni totali di creep, uccisioni di eroi o assist → Ottieni 2 attacchi adattivi (tiratore scelto/mago/combattente/assassino) o 25 HP massimi (carro armato/supporto) per ogni mostro ucciso, uccisione di eroe o assistenza (fino a 40 stack).</p>\n<h4 id=\"jungle-area\">Zona della giungla</h4>\n<p>Modifica delle regole: gli eroi alleati subiscono il 20% di danni in più nell'area della giungla nemica durante i primi 2 minuti di una partita → Gli eroi alleati subiscono il 20% di danni in più nell'area della giungla nemica durante i primi 5 minuti di una partita.</p>\n<h4 id=\"turtle\">Tartaruga</h4>\n<p>Bonus statistiche mentre è protetto: (20 + 2 * livello eroe) Attacco fisico e (25 + 4 * livello eroe) Potere magico → (25 + 3 * livello eroe) Attacco adattivo</p>\n<h4 id=\"bounty-calculation\">Calcolo della taglia</h4>\n<p>Calcoli delle taglie modificati per ridurre la possibilità che le ricompense delle taglie cancellino rapidamente piccoli lead d'oro. Il nuovo calcolo offre inoltre alle squadre che sono molto indietro maggiori possibilità di rimonta, incoraggiandole a cercare aperture e a prendere l’iniziativa.</p>\n<h4 id=\"respawn-time\">Tempo di rigenerazione</h4>\n<p>Tempi di rigenerazione leggermente ridotti per gli eroi che muoiono durante i primi 18 minuti di gioco.</p>\n<h4 id=\"potions\">Pozioni</h4>\n<p>Aggiunti consigli sulle pozioni per build complete. Dopo aver acquistato 6 articoli di equipaggiamento avanzato, i giocatori possono visualizzare i consigli attuali sulle pozioni nella scheda [Consigliati] del Negozio di equipaggiamento.</p>\n<h3 id=\"mythical-honor-battlefield-adjustments\">Modifiche al campo di battaglia dell'Onore Mitico</h3>\n<p>Rimosse le modifiche a Melissa.</p>\n<h4 id=\"ixia\">Ixia</h4>\n<h4 id=\"star-helix\">Stella Elica</h4>\n<p>Tempo di recupero: 11-9 secondi → 9-7 secondi</p>\n<h3 id=\"hero-skill-description-improvements-full-mode\">Miglioramenti alla descrizione delle abilità dell'eroe (modalità completa)</h3>\n<p>Nelle prossime patch continueremo a perfezionare le descrizioni delle abilità degli eroi per rendere la terminologia più coerente e più facile da comprendere. Aggiungeremo anche le descrizioni per alcuni effetti precedentemente omessi.<br>Abbiamo perfezionato le descrizioni di 70 eroi, tra cui Bruno, Alpha, Yi Sun-shin, Argus, Pharsa, Gusion e Belerick.</p>\n<h3 id=\"battlefield-effects-adjustments\">Modifiche agli effetti del campo di battaglia</h3>\n<p><b>Torretta dorata</b> <strong>◆ Modificato</strong></p>\n<p><i>Il nostro obiettivo è mantenere gli elevati guadagni di oro di questa modalità, rallentando ulteriormente l'espansione della squadra in testa.</i></p>\n<p>Effetto rimosso: HP extra per torrette interne e torrette di base.<br>Nuovo effetto: aumentata notevolmente la difesa ibrida di tutte le torrette. Questo bonus diminuisce gradualmente man mano che la partita procede, raggiungendo lo 0 intorno ai 20 minuti.</p>\n<p><b>Tartaruga Curativa</b> <strong>◆ Modificato</strong></p>\n<p><i>Dopo aver aumentato le ricompense della Tartaruga in corsia nella precedente patch del server ufficiale, abbiamo notato che il vantaggio ottenuto dalla squadra che si assicurava la Tartaruga curativa era diminuito in modo significativo. Abbiamo quindi aumentato le ricompense per chi si spinge in gruppo attorno alla Tartaruga Curativa, dando alla squadra che la assicura la possibilità di costruire un vantaggio maggiore.</i></p>\n<p>Danno reale alle torrette per compagno tartaruga: 1000 → 1500</p>\n<h3 id=\"control-optimization\">Ottimizzazione del controllo</h3>\n<p>Abilitato un indicatore di mira direzionale per alcuni eroi, anche con il targeting intelligente dell'attacco base disabilitato. Tieni premuto e trascina Attacco base per visualizzarlo.</p>\n<h4 id=\"fixed-panning\">Panoramica fissa</h4>\n<p>Aggiunta un'opzione di spostamento fisso della telecamera per mantenere il campo di battaglia in vista nella direzione scelta. Ciò dovrebbe ridurre la necessità di trascinare ripetutamente lo schermo. <br>Tocca il piccolo pulsante della telecamera per spostare la telecamera nella direzione di movimento dell'eroe. Tocca di nuovo per ricentrare.<br>Tieni premuto il piccolo pulsante della fotocamera per aprire la rotella di direzione. Trascina per scegliere la direzione di spostamento della telecamera, quindi rilascia per bloccarla.</p>\n<h4 id=\"gatotkaca\">Gatotkaca</h4>\n<p>Abbiamo notato che tenere in vista l'area di atterraggio è molto più importante che monitorare la posizione di Gatotkaca durante la sua Ultimate. Una volta che inizia a lanciare la sua Ultimate, la telecamera ora rimane sull'area di atterraggio invece di tornare su di lui. Ciò mantiene visibile l'intera area di atterraggio durante il lancio. Il targeting intelligente non seleziona più determinati nemici vicini con un lancio rapido.</p>\n<h3 id=\"hero-skill-vision-effect-adjustments\">Modifiche all'effetto visivo dell'abilità dell'eroe</h3>\n<h4 id=\"bug-fixes\">Correzioni di bug</h4>\n<p>Yu Zhong: Risolto un problema per cui l'Abilità 2 rivelava inaspettatamente i bersagli nei cespugli al momento del colpo. <br>Barats: Risolto un problema per cui i missili dell'Abilità 2 rivelavano inaspettatamente i nemici nei cespugli. <br>Ixia: Risolto un problema per cui i bersagli nei cespugli rimanevano rivelati dopo l'attivazione dell'effetto a 3 stack della sua Passiva. Ciò le permetteva di continuare ad attaccarli con attacchi base dall'esterno dei cespugli.<br>Beatrix: risolto un problema per cui il suo fucile di precisione Ultimate rivelava inaspettatamente i bersagli nei cespugli al momento del colpo.<br>Risolto un problema per cui in alcuni casi i bersagli fuori dalla vista potevano ancora far apparire la barra HP del bersaglio nella parte superiore dello schermo.</p>\n<h4 id=\"skill-description-optimization\">Abilità Descrizione Ottimizzazione</h4>\n<p>Cici: Chiarito che la sua Ultimate mantiene i bersagli rivelati mentre sono collegati.<br>Gloo: Chiarito che Sticky mantiene i bersagli rivelati per la sua durata.<br>Xavier: Chiarito che la sua Ultimate rivela i bersagli quando viene colpito.</p>\n<h3 id=\"floating-text-and-damage-animation-improvements\">Miglioramenti al testo mobile e all'animazione dei danni</h3>\n<p>Testo mobile regolare ottimizzato e unificate le animazioni e le icone per danni normali, danni elevati e colpi critici.</p>",
+        "role": null
+      },
+      {
+        "anchor": "iv-system-adjustments",
+        "title": "IV. Aggiustamenti del sistema",
+        "html": "<p><b>Modalità classificata</b><br>S42 terminerà alle 21:59:59 del 15/12 (ora del server).<br>S43 inizierà alle 00:00:00 del 16/12 (ora del server). Completa le partite classificate per ottenere ricompense, tra cui la skin stagionale S43: Khufra \"Conte di maledizioni\" e il bordo avatar S43 \"Tour capriccioso\".<br><b>Skin grado mitico</b><br>Valentina \"Gioiello dell'invidia\", la skin grado mitico S40–S43, sarà disponibile per lo scambio a partire 16/12 (ora del server).<br>Le votazioni per gli eroi con skin di grado mitico S44–S47 si apriranno il 16/12 (ora del server). Dai il tuo voto!<br><b>Rinnovamento della preparazione</b><br>Abbiamo semplificato la funzione di preparazione con interazioni più intuitive per un utilizzo più semplice.<br>1. Rinnovati tutti gli schermi con il nuovo stile visivo dell'interfaccia utente.<br>2. Aggiunto un effetto sfocato dietro tutte le notifiche pop-up e sul pannello laterale per rendere le interazioni di gioco più coinvolgenti.<br>3. Aggiunti tag di corsia a [Impostazione battaglia]. Ora puoi assegnare una corsia alla tua configurazione. Quando visualizzi o applichi un'impostazione Pro, puoi anche vedere in quale corsia il giocatore ha utilizzato l'eroe.<br>4. Rinominata la scheda [Effetto battaglia] in [Personalizzato in partita] e aggiunta una nuova schermata iniziale. Visualizza in anteprima tutti gli oggetti di personalizzazione equipaggiati dagli eroi selezionati su una schermata, rendendo più facile trovare i tipi di oggetti.<br>5. Consolidate le sottoschede in [Personalizzato in partita] in categorie più ampie come [Effetto personaggio] ed [Espressioni], rendendo gli elementi più facili da trovare senza dover navigare in un elenco di schede troppo lungo.<br>6. Ottimizzate le regole e le interazioni per l'utilizzo di oggetti di personalizzazione durante la partita su più eroi.<br>7. Rinominata la scheda [Personalizzazione] in [Personalizzato non corrispondente] e aggiunta una nuova schermata iniziale. Visualizza in anteprima tutti gli oggetti di personalizzazione non corrispondenti attualmente equipaggiati sul tuo account su un'unica schermata, rendendo i tipi di oggetti più facili da trovare.<br>8. Accesso consolidato alla modifica di tutti gli elementi di personalizzazione non corrispondenti, semplificando la regolazione dei bordi dell'avatar, degli sfondi dei biglietti da visita e altro ancora.<br>9. Aggiunta una nuova schermata iniziale della Guida al campo di battaglia che combina equipaggiamento da battaglia, mappa del campo di battaglia, incantesimi da battaglia e disposizione delle abilità. Aiuta i nuovi giocatori ad apprendere più rapidamente le meccaniche del campo di battaglia di MLBB.<br><b>Ottimizzazioni della corsia</b><br>1. Sostituita la corsia necessaria con la funzione corsia taglie. Una corsia viene selezionata casualmente come Bounty Lane. Fare la fila per quella corsia accelera il matchmaking e garantisce l'accesso agli emblemi di livello superiore.<br>2. Aggiunta la funzione Biglietto da visita dell'eroe. Tocca il ritratto di un eroe dentro o fuori una partita per visualizzare rapidamente le sue corsie, abilità e altri dettagli.<br>3. Aggiornata la schermata di preselezione della corsia per mostrare i ritratti degli eroi sotto le corsie corrispondenti. Tocca un ritratto per visualizzare rapidamente i dettagli dell'eroe.<br>4. Aggiornato l'elenco degli eroi di ciascuna corsia durante Pick &amp; Ban per corrispondere alle informazioni sulla corsia mostrate al di fuori delle partite.<br>5. Aggiunta la navigazione in corsia alla schermata di selezione dell'eroe nelle partite non di scelta del Draft, alla schermata [Eroi] e alle schede [Eroi] e [Aspetti] del Negozio. I giocatori ora possono filtrare rapidamente gli eroi per corsia su queste schermate.<br>6. Aggiunti indicatori di corsia per guidare i giocatori verso le corsie assegnate nei gradi Guerriero, Elite e Maestro. Questi indicatori possono essere disattivati ​​in [Impostazioni].<br><b>Ottimizzazioni dell'interfaccia principale</b><br>Il nuovo eroe Dori è ora presente nella schermata principale in un formato video completamente nuovo (alcuni dispositivi visualizzeranno invece un modello semplificato).<br>Per mantenere l'interfaccia principale pulita e chiara, il collegamento [Gestisci risorse] verrà nascosto una volta scaricate tutte le risorse aggiuntive. La pagina sarà ancora accessibile tramite Impostazioni &gt; Gestisci risorse.<br><b>Ottimizzazioni funzionalità di condivisione</b><br>1. Aggiunta l'opzione per registrare e condividere video quando sblocchi una skin, sblocchi un eroe o sali di grado.<br>2. Ora puoi aggiungere emoticon alle immagini che condividi.<br>3. Aggiunto un pulsante [Condividi] al tuo profilo.<br>4. Aggiunte attività di condivisione a [I miei video]. Completali per guadagnare biglietti Highlight. Utilizza questi biglietti per richiedere video in evidenza.</p>\n<h3 id=\"other-new-features-and-improvements\">Altre nuove funzionalità e miglioramenti</h3>\n<p><b>Raccolta emote di battaglia</b><br>Emote di battaglia preferite per fissarle in cima all'elenco in Preparazione &gt; Personalizzazioni durante la partita &gt; Emote di battaglia.<br><b>Casa d'aste</b><br>1. Semplificato il processo di acquisto degli oggetti della Casa d'Aste.<br>2. Aggiunte anteprime delle skin alla schermata dell'elenco di acquisto degli oggetti.<br><b>Popolarità</b><br>Aggiornato il modo in cui viene calcolata la popolarità e aggiunto un requisito di livello per l'invio del regalo Agata.<br><b>Season Achievement: Style Plate</b><br>Regolato quando viene raggiunto l'obiettivo stagionale La Piastra Stile può essere condivisa durante Pick &amp; Ban. Il pulsante di condivisione ora appare solo dopo aver bloccato un eroe.<br>Aggiunto [Master of All] come categoria Style Plate per la condivisione in Pick &amp; Ban. Si sblocca quando selezioni [Flex Pro] nelle classificate.<br>Aggiornato il modo in cui vengono mostrati i progressi verso il livello di obiettivi stagione successivo.<br><b>Nuove configurazioni personalizzate</b><br>Per soddisfare meglio le preferenze dei giocatori, abbiamo aggiunto configurazioni personalizzate per i pulsanti medi e grandi a sinistra nella schermata Personalizzata UI.<br><b>Modalità Principiante</b><br>Aggiunta Modalità Principiante in Impostazioni - Controlli - Funzione Automatica. Con la modalità Principiante abilitata, il gioco può acquistare automaticamente l'equipaggiamento durante le partite. I nuovi giocatori possono dedicare meno tempo all'acquisto dell'equipaggiamento e concentrarsi sul controllo del proprio eroe e sul gioco.</p>",
+        "role": null
+      },
+      {
+        "anchor": "v-mode-adjustments",
+        "title": "V. Regolazioni della modalità",
+        "html": "<h3 id=\"brawl\">Rissa</h3>\n<p><b>Regolazioni del bilanciamento degli eroi</b><br>In base alle recenti percentuali di vittoria e scelta degli eroi di Brawl, abbiamo apportato le seguenti modifiche al bilanciamento.<br>[Sun] Novità: danni inflitti -4%, danni subiti: +2% → +4%<br>[Yu Zhong] Novità: danni inflitti -2%, danni subiti: -2% → +2%<br>[Edith] Danno inflitto: -16% → -18%, Danno subito: +8% → +12%.<br>[Cici] Rimosso: Danno subito -4%<br>[Lapu-Lapu] Danno inflitto: -6% → -10%<br>[Julian] Novità: Danni inflitti -2%, Novità: Danni subiti +2%<br>[Sora] Danni inflitti: -2% → -4%, Danni subiti: +12% → +14%<br>[Paquito] Danni inflitti: +4% → +2%, Danni subiti: -6% → -4%<br>[Nana] Danni Inflitto: -10% → -8%<br>[Bruno] Danno inflitto: -12% → -14%, Danno subito: +4% → +8%<br>[Kalea] Danno inflitto: +18% → +16%<br>[Roger] Danno inflitto: +6% → +4%<br>[Eudora] Danni inflitti: -8% → -6%<br>[Hilda] Danni subiti: -6% → -4%<br>[Pharsa] Danni subiti: -4% → -6%<br>[Lunox] Danni inflitti: +10% → +6%<br>[Cecilion] Danno inflitto: -4% → -2%<br>[Luo Yi] Danno subito: -4% → -6%<br>[Brody] Danno inflitto: -10% → -12%, Danno subito: +2% → +4%<br>[Natan] Danno inflitto: -14% → -16%, Danno subito: +10% → +12%<br>[Gloo] Novità: Danno inflitto +2%, Danno subito -2% → -4%<br>[Obsidia] Danno inflitto -4% → -6%, Novità: Danno subito +2%</p>\n<h3 id=\"new-mode-bang-bang-mode\">Nuova modalità: modalità Bang Bang</h3>\n<p>Caro giocatore, per offrirti un'esperienza 5VS5 più diversificata e frenetica, prevediamo di lanciare la nuova [Modalità Bang Bang] il 24/12.<br><b>Modalità Guida</b><br>Benvenuto nella modalità Bang Bang! Questa è una modalità 5VS5 dal ritmo serrato senza restrizioni sulla selezione del ruolo. Oro ed EXP provenienti da creep e servitori vengono concessi per intero fino a un massimo di 3 giocatori nel raggio d'azione.<br> Allo scadere dei 10 minuti, entrambe le squadre evocano un Golem e tutti i giocatori sono confinati in una piccola area nella corsia centrale. Sconfiggi il Golem nemico per vincere il combattimento di squadra finale e la partita! <br>La modalità Bang Bang presenta una variante di gioco diversa ogni settimana, mostrata all'ingresso della modalità. Bang Bang: Overdrive inizia nella prima settimana! Ogni partita include anche uova di Pasqua casuali per continue sorprese! <br><b>Guida</b><br><b>Bang Bang: Overdrive</b><br>In Bang Bang: Overdrive, tutti i giocatori iniziano con una maggiore riduzione del tempo di recupero e velocità di attacco, con limiti più alti per entrambi. Anche il livello massimo è aumentato. Ogni minuto dopo la prima uccisione, un giocatore casuale ottiene Overdrive Core per 1 minuto! L'Overdrive Core aumenta ulteriormente la riduzione del tempo di recupero, la velocità d'attacco e i limiti! Dopo 6 minuti, tutti i giocatori ottengono Overdrive Core per un'azione senza sosta! <br><b>Bang Bang: Skill Draft</b><br>Gli eroi stanno imparando gli uni dagli altri sul campo di battaglia! In Bang Bang: Skill Draft, gli eroi ottengono 1 abilità da un altro eroe sia al minuto 1 che al minuto 6. Le abilità vengono acquisite attraverso un mix di estrazioni casuali e scelte dei giocatori. Mescola e abbina abilità potenti e divertenti per creare la tua leggenda mobile unica nel suo genere! Le abilità acquisite nei round successivi iniziano a un livello più alto!</p>\n<h3 id=\"frozen-sea-showdown-custom-mode-added\">Resa dei conti nel Mare Ghiacciato: aggiunta la modalità personalizzata</h3>\n<p><b>Guida alle modalità</b><br>Benvenuti a Frozen Sea Showdown! Questa è una battaglia 4VS4 dal ritmo frenetico in cui tutti giocano a Franco. Vince la prima squadra che raggiunge 30 uccisioni! <br>L'Uncino di ferro di tutti ha una portata più lunga. Può anche salvare gli alleati e agganciare i nemici sulla via del ritorno! <br>Distruggi un forziere per garantire a tutta la tua squadra un'abilità passiva. Uccidi un granchio per ottenere un'abilità speciale dal Mare Ghiacciato! <br>Ogni eroe nemico che uccidi aumenta il tuo livello, dandoti una catena più lunga, un gancio più grande e una velocità di movimento più elevata. Schiaccia i tuoi avversari! <br>Afferra il tuo gancio, sconfiggi i tuoi avversari e diventa il prossimo Re di Frozen! Per ora, le partite personalizzate Frozen Sea Showdown non riempiono gli slot vuoti con i bot.</p>",
+        "role": null
+      }
+    ],
+    "newHeroes": [
+      {
+        "name": "Dori",
+        "epithet": "Shepherd of Smiles",
+        "anchor": "new-shepherd-of-smiles-dori",
+        "lore": [],
+        "feature": "Dori sventola il suo stendardo per evocare anelli magici di diverse dimensioni, proteggendo la sua troupe e, soprattutto, il sorriso di tutti.",
+        "skills": [
+          {
+            "role": "Passivo",
+            "name": "Merry Mark",
+            "description": [
+              "Le abilità di Dori applicano un marchio al bersaglio. Colpire nuovamente un nemico marchiato con un'abilità infligge danni extra.",
+              "Dori guadagna velocità di movimento ogni volta che lancia un'abilità."
+            ]
+          },
+          {
+            "role": "Abilità 1",
+            "name": "Timid Courage",
+            "description": [
+              "Dori infligge danni ai nemici vicini, li respinge e ottiene uno scudo."
+            ]
+          },
+          {
+            "role": "Abilità 2",
+            "name": "Banner Twirl",
+            "description": [
+              "Dori infligge danni ai nemici all'interno dell'area dell'anello e li rallenta."
+            ]
+          },
+          {
+            "role": "Definitivo",
+            "name": "Starlit Parade",
+            "description": [
+              "Dori infligge danni e stordisce i nemici all'interno di un'area dell'anello più ampia."
+            ]
+          }
+        ],
+        "slug": "dori"
+      }
+    ],
+    "adjustments": [
+      {
+        "name": "Masha",
+        "type": "nerf",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Ancient Strength",
+            "category": "Passivo",
+            "type": "buff",
+            "changes": [
+              {
+                "text": "Infliggere danni ai creep non conferisce più Feral."
+              },
+              {
+                "text": "Nuovo effetto: ora le abilità possono spezzare la ferita del bersaglio."
+              },
+              {
+                "label": "Attacchi base potenziati dopo aver rotto una ferita",
+                "before": "3",
+                "after": "2"
+              },
+              {
+                "label": "Danni degli attacchi base migliorati",
+                "before": "2 (+ 0.2 * Hero Level + 0.5% Extra Physical Attack)% of the target's Max HP",
+                "after": "3 (+ 0.1 * Hero Level + 1% Extra Physical Attack)% of the target's Max HP"
+              },
+              {
+                "label": "Recupero HP degli attacchi base migliorato",
+                "before": "(3% + 0.2 * Hero Level)% of own Max HP",
+                "after": "100 + 100 * Hero Level (Restores only 50% for non-hero units)"
+              },
+              {
+                "text": "Nuovo effetto: le abilità di Masha ora infliggono anche ferite quando infliggono danni ai servitori."
+              },
+              {
+                "text": "Effetto rimosso: Masha non ottiene più Resilienza mentre è Ferale."
+              },
+              {
+                "label": "Bonus velocità di movimento mentre sei selvaggio",
+                "before": "15% (+ 1% * Hero Level)",
+                "after": "15% at all levels"
+              },
+              {
+                "label": "Bonus velocità d'attacco mentre sei selvaggio",
+                "before": "15% + (1% * Hero Level)",
+                "after": "60% at all levels"
+              }
+            ]
+          },
+          {
+            "name": "Wild Power",
+            "category": "Abilità 1",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Danno",
+                "before": "250/290/330/370/410/450 (+ 55% Total Physical Attack)",
+                "after": "200/230/270/320/380/450 (+ 80% Total Physical Attack)"
+              },
+              {
+                "text": "Effetto rimosso: danni extra ai servitori."
+              }
+            ]
+          },
+          {
+            "name": "Howl Shock",
+            "category": "Abilità 2",
+            "type": "nerf",
+            "changes": [
+              {
+                "text": "Effetto rimosso: la perdita di una barra HP non ripristina più i tempi di recupero delle abilità."
+              },
+              {
+                "label": "Effetto lento",
+                "before": "50% for 1s",
+                "after": "30% for 1.5s"
+              },
+              {
+                "label": "Danno",
+                "before": "60-240 (+ 40% Extra Physical Attack)",
+                "after": "100-175 (+ 25% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Thunderclap",
+            "category": "Definitivo",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Danno",
+                "before": "300/450/600 (+ 50% Extra HP)",
+                "after": "200/350/600 (+ 120% Total Physical Attack)"
+              },
+              {
+                "label": "Durata dello stordimento",
+                "before": "1s",
+                "after": "0.5s"
+              }
+            ]
+          }
+        ],
+        "slug": "masha"
+      },
+      {
+        "name": "Ruby",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Be Good!",
+            "category": "Abilità 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno della falce",
+                "before": "280/320/360/400/440/480 (+ 110% Total Physical Attack)",
+                "after": "250/290/340/400/470/550 (+ 120% Total Physical Attack)"
+              },
+              {
+                "label": "Danno dell'onda d'urto",
+                "before": "140/160/180/200/220/240 (+ 55% Total Physical Attack)",
+                "after": "125/145/170/200/235/275 (+ 60% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Don't Run, Wolf King!",
+            "category": "Abilità 2",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Danno per colpo",
+                "before": "60-185 (+ 55% Total Physical Attack)",
+                "after": "85-185 (+ 35% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "I'm Offended!",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "600/900/1,200",
+                "after": "600/825/1,200"
+              },
+              {
+                "label": "Raffreddare",
+                "before": "40-30s",
+                "after": "36-24s"
+              }
+            ]
+          }
+        ],
+        "slug": "ruby"
+      },
+      {
+        "name": "Argus",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Meteoric Sword",
+            "category": "Abilità 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno",
+                "before": "120/132/144/156/168/180 (+ 100% Total Physical Attack)",
+                "after": "130/150/175/205/240/280 (+ 80% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Eternal Evil",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "300/450/600",
+                "after": "300/450/700"
+              }
+            ]
+          }
+        ],
+        "slug": "argus"
+      },
+      {
+        "name": "Uranus",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Ionic Edge",
+            "category": "Abilità 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "155/175/195/215/235/255",
+                "after": "140/165/195/230/270/315"
+              },
+              {
+                "label": "Bonus magico",
+                "before": "30%",
+                "after": "60%"
+              }
+            ]
+          },
+          {
+            "name": "Consecration",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Rigenerazione di base",
+                "before": "200/300/400",
+                "after": "200/350/600"
+              }
+            ]
+          }
+        ],
+        "slug": "uranus"
+      },
+      {
+        "name": "Freya",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Spirit Combo",
+            "category": "Abilità 2",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "150/180/210/240/270/300",
+                "after": "130/155/185/220/260/305"
+              }
+            ]
+          },
+          {
+            "name": "Valkyrie Descent",
+            "category": "Definitivo",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "300/425/550",
+                "after": "300/425/600"
+              },
+              {
+                "label": "Danni degli attacchi base migliorati",
+                "before": "100/150/200 (+ 70% Total Physical Attack)",
+                "after": "100/150/240 (+ 60% Total Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "freya"
+      },
+      {
+        "name": "Barats",
+        "type": "nerf",
+        "intro": "",
+        "sections": [
+          {
+            "name": "So-Called Teamwork",
+            "category": "Abilità 1",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Danni alla base dell'olio",
+                "before": "60/80/100/120/140/160",
+                "after": "60/75/92/112/135/160"
+              },
+              {
+                "label": "Danni da detonazione",
+                "before": "120/160/200/240/280/320 (+ 180% Total Physical Attack)",
+                "after": "120/150/185/225/270/320 (+ 150% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Detona's Welcome",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base da impatto",
+                "before": "120/160/200",
+                "after": "120/160/240"
+              },
+              {
+                "label": "Danni alla base dell'esplosione",
+                "before": "180/240/300",
+                "after": "180/240/360"
+              }
+            ]
+          }
+        ],
+        "slug": "barats"
+      },
+      {
+        "name": "Lukas",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Flash Combo",
+            "category": "Abilità 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Polverizzare il danno",
+                "before": "400/480/560/640/720/800",
+                "after": "400/464/544/640/752/880"
+              }
+            ]
+          }
+        ],
+        "slug": "lukas"
+      },
+      {
+        "name": "Aldous",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Contract: Soul Steal",
+            "category": "Abilità 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "200/250/300/350/400/450",
+                "after": "200/250/310/380/460/550"
+              }
+            ]
+          }
+        ],
+        "slug": "aldous"
+      },
+      {
+        "name": "X.Borg",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Fire Missiles",
+            "category": "Abilità 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "25/40/55/70/85/100",
+                "after": "60/75/95/120/150/185"
+              },
+              {
+                "label": "Bonus fisico",
+                "before": "60% Total Physical Attack",
+                "after": "40% Total Physical Attack"
+              }
+            ]
+          },
+          {
+            "name": "Last Insanity",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danni da fuoco per colpo",
+                "before": "90/100/110 (+ 60% Extra Physical Attack) (+ 45% Magic Power)",
+                "after": "40/55/80 (+ 40% Total Physical Attack) (+ 40% Magic Power)"
+              },
+              {
+                "label": "Danno vero base di detonazione",
+                "before": "300/500/700",
+                "after": "300/500/800"
+              }
+            ]
+          }
+        ],
+        "slug": "x-borg"
+      },
+      {
+        "name": "Dyrroth",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Wrath of the Abyss",
+            "category": "Passivo",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Danno del colpo circolare dell'attacco base migliorato",
+                "before": "152%-180% Total Physical Attack",
+                "after": "100 (+ 25 * Hero Level) (+ 75% Total Physical Attack)"
+              },
+              {
+                "label": "Recupero HP nel colpire gli eroi",
+                "before": "7.2%-10% of Dyrroth's Max HP",
+                "after": "5%-12% of Dyrroth's Max HP (scales with Hero Level)"
+              }
+            ]
+          },
+          {
+            "name": "Burst Strike",
+            "category": "Abilità 1",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Tempo di backswing dell'abilità 1 leggermente ridotto."
+              },
+              {
+                "text": "Aumentata leggermente la velocità del proiettile dell'abilità potenziata 1."
+              },
+              {
+                "label": "Danno",
+                "before": "240/296/352/408/464/520 (+ 60% Total Physical Attack)",
+                "after": "200/270/315/365/420/480 (+ 70% Total Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "dyrroth"
+      },
+      {
+        "name": "Silvanna",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Spiral Strangling",
+            "category": "Abilità 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "165/183/201/219/237/255",
+                "after": "150/170/195/225/260/300"
+              }
+            ]
+          },
+          {
+            "name": "Imperial Justice",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "350/500/650",
+                "after": "350/500/700"
+              }
+            ]
+          }
+        ],
+        "slug": "silvanna"
+      },
+      {
+        "name": "Yu Zhong",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Dragon Tail",
+            "category": "Abilità 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base del Cerchio Interno",
+                "before": "220/280/340/400",
+                "after": "200/260/340/440"
+              }
+            ]
+          },
+          {
+            "name": "Black Dragon Form",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Aumento HP massimi di base",
+                "before": "1,000/1,500/2,000",
+                "after": "1,000/1,500/2,250"
+              }
+            ]
+          }
+        ],
+        "slug": "yu-zhong"
+      },
+      {
+        "name": "Paquito",
+        "type": "nerf",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Jab",
+            "category": "Abilità 2",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Danno base del jab",
+                "before": "200/250/300/350/400/450",
+                "after": "300/330/360/390/420/450"
+              },
+              {
+                "label": "Bonus fisico",
+                "before": "165%",
+                "after": "80%/95%/113%/134%/158%/185%"
+              },
+              {
+                "label": "Danno base del Jab migliorato",
+                "before": "300/400/500/600/700/800",
+                "after": "450/520/590/660/730/800"
+              },
+              {
+                "label": "Bonus fisico",
+                "before": "210%",
+                "after": "100%/120%/144%/172%/204%/240%"
+              }
+            ]
+          },
+          {
+            "name": "Knockout Strike",
+            "category": "Definitivo",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Raffreddare",
+                "before": "15-12s",
+                "after": "18-12s"
+              }
+            ]
+          }
+        ],
+        "slug": "paquito"
+      },
+      {
+        "name": "Phoveus",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Demonic Intuition",
+            "category": "Passivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno bonus attacco base migliorato",
+                "before": "Around 4%-6%",
+                "after": "4%-8% of the target's Max HP (scales with Hero Level)"
+              },
+              {
+                "label": "Scudo",
+                "before": "Around 8%-12%",
+                "after": "8%-16% of the hero's Max HP (scales with Hero Level)"
+              }
+            ]
+          },
+          {
+            "name": "Malefic Terror",
+            "category": "Abilità 1",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "200/260/320/380/440/500",
+                "after": "200/240/290/350/420/500"
+              },
+              {
+                "label": "Danni alla base del Veggente Fantasma",
+                "before": "100/130/160/190/220/250",
+                "after": "100/120/145/175/210/250"
+              }
+            ]
+          },
+          {
+            "name": "Infernal Pursuit",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "250/375/500",
+                "after": "250/325/525"
+              },
+              {
+                "label": "Danno bonus basato sugli HP massimi del bersaglio",
+                "before": "5%/7.5%/10%",
+                "after": "5%/7%/10%"
+              },
+              {
+                "label": "Rigenerazione base",
+                "before": "50/50/50",
+                "after": "50/70/100"
+              }
+            ]
+          }
+        ],
+        "slug": "phoveus"
+      },
+      {
+        "name": "Edith",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Earth Shatter",
+            "category": "Abilità 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "225/270/315/360/405/450",
+                "after": "210/255/308/369/438/515"
+              }
+            ]
+          },
+          {
+            "name": "Primal Wrath",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno da attacco base",
+                "before": "35/50/65 (+ 75% Total Physical Attack) (+ 25% Magic Power)",
+                "after": "130/160/210 (+ 25% Magic Power)"
+              },
+              {
+                "label": "Scudo di base",
+                "before": "350/500/650",
+                "after": "350/500/750"
+              }
+            ]
+          }
+        ],
+        "slug": "edith"
+      },
+      {
+        "name": "Arlott",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Vengeance",
+            "category": "Abilità 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "135/165/195/225/255/285",
+                "after": "135/160/190/225/265/310"
+              },
+              {
+                "label": "Rigenerazione di base",
+                "before": "70/110/150/190/230/270",
+                "after": "70/100/135/175/220/270"
+              }
+            ]
+          },
+          {
+            "name": "Final Slash",
+            "category": "Definitivo",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Danno",
+                "before": "400/600/800 (+ 80% Total Physical Attack)",
+                "after": "325/475/725 (+ 100% Total Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "arlott"
+      },
+      {
+        "name": "Cici",
+        "type": "nerf",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Yo-Yo Blitz",
+            "category": "Abilità 1",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "65/70/75/80/85/90",
+                "after": "65/70/76/83/91/100"
+              },
+              {
+                "label": "Danno basato sugli HP massimi del bersaglio",
+                "before": "3.5%/3.8%/4.1%/4.4%/4.7%/5%",
+                "after": "3%/3.3%/3.7%/4.2%/4.8%/5.5%"
+              }
+            ]
+          },
+          {
+            "name": "Curtain Call",
+            "category": "Definitivo",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Rapporto danni secondo colpo (bersaglio singolo)",
+                "before": "25%/35%/45%",
+                "after": "25%/32.5%/45%"
+              }
+            ]
+          }
+        ],
+        "slug": "cici"
+      },
+      {
+        "name": "Sora",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Sundering Strike - Thunderflash",
+            "category": "Abilità 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base dell'attacco",
+                "before": "140/156/172/188/204/220",
+                "after": "130/150/175/205/240/280"
+              },
+              {
+                "label": "Danno base dell'affondo",
+                "before": "240/280/320/360/400/440",
+                "after": "220/260/308/364/428/500"
+              }
+            ]
+          },
+          {
+            "name": "Sundering Strike - Overwhelm",
+            "category": "Definitivo",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Danno base per colpo quando si sale nel tuono",
+                "before": "140/170/200",
+                "after": "120/165/240"
+              },
+              {
+                "label": "Danno da colpo per colpo (forma tuono)",
+                "before": "60/80/100 (+ 40% Total Physical Attack)",
+                "after": "88/121/176 (+ 30% Total Physical Attack)"
+              },
+              {
+                "label": "Danno base per colpo durante la risalita nel torrente",
+                "before": "250/350/450",
+                "after": "250/350/500"
+              },
+              {
+                "label": "Danno da colpo per colpo (forma torrent)",
+                "before": "100/125/150 (+ 6% Total HP)",
+                "after": "120/165/240 (+ 5% Total HP)"
+              }
+            ]
+          }
+        ],
+        "slug": "sora"
+      },
+      {
+        "name": "Alice",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Blood Awe",
+            "category": "Abilità 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "350/390/430/470/510/550",
+                "after": "300/350/410/480/560/650"
+              }
+            ]
+          },
+          {
+            "name": "Blood Ode",
+            "category": "Definitivo",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "500/600/700",
+                "after": "475/650/950"
+              },
+              {
+                "label": "Danno basato sugli HP extra",
+                "before": "20%",
+                "after": "15%"
+              }
+            ]
+          }
+        ],
+        "slug": "alice"
+      },
+      {
+        "name": "Zilong",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Dragon Flurry",
+            "category": "Passivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno da attacco base",
+                "before": "100 (+ 80% Total Physical Attack)",
+                "after": "100 (+ 7 * Hero Level) (+ 60% Total Physical Attack)"
+              },
+              {
+                "label": "Danni degli attacchi base migliorati per colpo",
+                "before": "80 (+ 30% Total Physical Attack)",
+                "after": "70 (+ 5 * Hero Level) (+ 20% Total Physical Attack)"
+              },
+              {
+                "label": "Rigenerazione HP dell'attacco base potenziata per colpo",
+                "before": "50 (+ 20% Total Physical Attack)",
+                "after": "50 (+ 3 * Hero Level) (+ 15% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Spear Flip",
+            "category": "Abilità 1",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Bonus fisico",
+                "before": "80% Total Physical Attack",
+                "after": "60% Total Physical Attack"
+              }
+            ]
+          },
+          {
+            "name": "Spear Strike",
+            "category": "Abilità 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno",
+                "before": "250/290/330/370/410/450 (+ 60% Total Physical Attack)",
+                "after": "250/290/340/400/470/550 (+ 80% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Supreme Warrior",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Bonus velocità d'attacco",
+                "before": "35%/45%/55%",
+                "after": "35%/50%/75%"
+              }
+            ]
+          }
+        ],
+        "slug": "zilong"
+      },
+      {
+        "name": "Sun",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Attributi",
+            "category": null,
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Attacco fisico base",
+                "before": "114",
+                "after": "121"
+              },
+              {
+                "label": "HP massimi",
+                "before": "2500",
+                "after": "2600"
+              }
+            ]
+          },
+          {
+            "name": "Endless Variety",
+            "category": "Abilità 1",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Danno del doppelgänger",
+                "before": "60%",
+                "after": "35%/39%/44%/50%/57%/65%"
+              },
+              {
+                "label": "Gamma di lancio",
+                "before": "5",
+                "after": "4.5"
+              },
+              {
+                "label": "Danni subiti dal Doppelganger",
+                "before": "150%",
+                "after": "180%"
+              }
+            ]
+          },
+          {
+            "name": "Swift Exchange",
+            "category": "Abilità 2",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Danno del doppelgänger",
+                "before": "60%",
+                "after": "35%/39%/44%/50%/57%/65%"
+              },
+              {
+                "label": "Gamma di lancio",
+                "before": "5",
+                "after": "4.5"
+              },
+              {
+                "label": "Danni subiti dal Doppelganger",
+                "before": "150%",
+                "after": "180%"
+              }
+            ]
+          },
+          {
+            "name": "Instantaneous Move",
+            "category": "Abilità 3",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Questa abilità non è più considerata un attacco base."
+              },
+              {
+                "label": "Danno",
+                "before": "270-300 (+ 40%-55% Total Physical Attack)",
+                "after": "270-320 (+ 60% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Clone Techniques",
+            "category": "Definitivo",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Danno del doppelgänger",
+                "before": "80%/90%/100%",
+                "after": "50%/70%/100%"
+              }
+            ]
+          }
+        ],
+        "slug": "sun"
+      },
+      {
+        "name": "Chou",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Only Fast",
+            "category": "Passivo",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Danni degli attacchi base migliorati",
+                "before": "180% Total Physical Attack",
+                "after": "100 (+ 16 * Hero Level + 120% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Jeet Kune Do",
+            "category": "Abilità 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base per colpo",
+                "before": "180/200/220/240/260/280",
+                "after": "165/190/220/255/295/340"
+              }
+            ]
+          },
+          {
+            "name": "The Way of Dragon",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno da calcio circolare",
+                "before": "400/500/600 (+ 200% Extra Physical Attack)",
+                "after": "175/240/350 (+ 160% Total Physical Attack)"
+              },
+              {
+                "label": "Insegui il danno",
+                "before": "480/580/680 (+ 240% Extra Physical Attack)",
+                "after": "215/280/390 (+ 200% Total Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "chou"
+      },
+      {
+        "name": "Lapu-Lapu",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Justice Blades",
+            "category": "Abilità 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "140/165/190/215/240/265",
+                "after": "130/155/185/220/260/305"
+              },
+              {
+                "label": "Danno base dell'abilità 1 migliorato",
+                "before": "250/280/310/340/370/400",
+                "after": "230/280/330/380/430/480"
+              }
+            ]
+          },
+          {
+            "name": "Bravest Fighter",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danni base del taglio in salto",
+                "before": "300/400/500",
+                "after": "300/420/600"
+              },
+              {
+                "label": "Danno da taglio con spada pesante (primi 2 colpi)",
+                "before": "345/445/545",
+                "after": "340/470/680"
+              },
+              {
+                "label": "Danno da taglio con spada pesante (terzo colpo)",
+                "before": "440/580/720",
+                "after": "440/605/880"
+              }
+            ]
+          }
+        ],
+        "slug": "lapu-lapu"
+      },
+      {
+        "name": "Jawhead",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Smart Missiles",
+            "category": "Abilità 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno per colpo",
+                "before": "135/160/185/210/235/260 (+ 30% Total Physical Attack)",
+                "after": "115/135/160/190/225/265 (+ 50% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Unstoppable Force",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "350/475/600",
+                "after": "350/480/700"
+              }
+            ]
+          }
+        ],
+        "slug": "jawhead"
+      },
+      {
+        "name": "Thamuz",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Grand Lord Lava",
+            "category": "Passivo",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Danni alla lava",
+                "before": "55 (+ 8 * Hero Level) (+ 60% Total Physical Attack)",
+                "after": "60 (+ 10 * Hero Level) (+ 50% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Molten Scythes",
+            "category": "Abilità 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Lancia danni base",
+                "before": "120/150/180/210/240/270",
+                "after": "120/140/165/195/230/270"
+              },
+              {
+                "label": "Danno base continuo",
+                "before": "45/52/59/66/73/80",
+                "after": "40/48/58/70/84/100"
+              }
+            ]
+          },
+          {
+            "name": "Cauterant Inferno",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base scoppiato",
+                "before": "300/390/480",
+                "after": "300/425/600"
+              },
+              {
+                "label": "Danno base continuo",
+                "before": "30/45/60",
+                "after": "30/42/60"
+              },
+              {
+                "label": "Aumento HP massimo",
+                "before": "800/1,000/1,200",
+                "after": "800/1,100/1,600"
+              },
+              {
+                "label": "Bonus velocità d'attacco",
+                "before": "60%/80%/100%",
+                "after": "50%/70%/100%"
+              }
+            ]
+          }
+        ],
+        "slug": "thamuz"
+      },
+      {
+        "name": "Minsitthar",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Mark of the King",
+            "category": "Passivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danni da detonazione",
+                "before": "400 (+ 6% of own Max HP)",
+                "after": "300 (+ 20 * Hero Level) (+ 6% of own Max HP)"
+              }
+            ]
+          },
+          {
+            "name": "Shield Assault",
+            "category": "Abilità 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Abilità e danno base attacco base potenziato",
+                "before": "100/120/140/160/180/200",
+                "after": "100/120/145/175/210/250"
+              }
+            ]
+          }
+        ],
+        "slug": "minsitthar"
+      },
+      {
+        "name": "Guinevere",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Energy Wave",
+            "category": "Abilità 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "300/345/390/435/480/525",
+                "after": "280/325/380/445/520/605"
+              }
+            ]
+          },
+          {
+            "name": "Violet Requiem",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base totale",
+                "before": "880/1,100/1,320",
+                "after": "880/1,210/1,760"
+              }
+            ]
+          }
+        ],
+        "slug": "guinevere"
+      },
+      {
+        "name": "Esmeralda",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Stardust Dance",
+            "category": "Abilità 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno fisico base",
+                "before": "240/280/320/360/400/440",
+                "after": "220/255/300/355/420/495"
+              },
+              {
+                "label": "Danno magico base",
+                "before": "300/350/400/450/500/550",
+                "after": "280/325/380/445/520/605"
+              }
+            ]
+          },
+          {
+            "name": "Falling Starmoon",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danni fisici e magici base",
+                "before": "350/500/650",
+                "after": "350/500/750"
+              }
+            ]
+          }
+        ],
+        "slug": "esmeralda"
+      },
+      {
+        "name": "Terizla",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Execution Strike",
+            "category": "Abilità 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base del terzo colpo",
+                "before": "225/270/315/360/405/450",
+                "after": "225/270/320/375/435/500"
+              }
+            ]
+          },
+          {
+            "name": "Penalty Zone",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base dello schianto al suolo",
+                "before": "300/450/600",
+                "after": "300/450/700"
+              },
+              {
+                "label": "Ritira il danno base",
+                "before": "150/200/250",
+                "after": "150/200/300"
+              }
+            ]
+          }
+        ],
+        "slug": "terizla"
+      },
+      {
+        "name": "Benedetta",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Phantom Slash",
+            "category": "Abilità 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno ombra",
+                "before": "200/240/280/320/360/400",
+                "after": "200/240/290/350/420/500"
+              },
+              {
+                "label": "Danno da Taglio",
+                "before": "75/100/125/150/175/200",
+                "after": "75/90/110/135/165/200"
+              }
+            ]
+          },
+          {
+            "name": "Alecto: Final Blow",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "1560/1820/2080",
+                "after": "1560/1885/2405"
+              }
+            ]
+          }
+        ],
+        "slug": "benedetta"
+      },
+      {
+        "name": "Lancelot",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Soul Cutter",
+            "category": "Passivo",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": null,
+                "before": "Increases all damage",
+                "after": "Increases skill and Basic Attack damage only"
+              }
+            ]
+          },
+          {
+            "name": "Puncture",
+            "category": "Abilità 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Raffreddare",
+                "before": "14-10s",
+                "after": "10-8s"
+              }
+            ]
+          },
+          {
+            "name": "Thorned Rose",
+            "category": "Abilità 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "220-370",
+                "after": "220-420"
+              }
+            ]
+          },
+          {
+            "name": "Phantom Execution",
+            "category": "Definitivo",
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Raffreddare",
+                "before": "36-28s",
+                "after": "27-21s"
+              },
+              {
+                "label": "Danno base",
+                "before": "350-500",
+                "after": "300-500"
+              }
+            ]
+          }
+        ],
+        "slug": "lancelot"
+      },
+      {
+        "name": "Nolan",
+        "type": "nerf",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Dimensional Rift",
+            "category": "Passivo",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Danni da attivazione del varco",
+                "before": "240 (+ 140% Extra Physical Attack)",
+                "after": "210 (+ 125% Extra Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Expansion",
+            "category": "Abilità 1",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "230-480",
+                "after": "230-430"
+              }
+            ]
+          }
+        ],
+        "slug": "nolan"
+      },
+      {
+        "name": "Obsidia",
+        "type": "nerf",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Attributi",
+            "category": null,
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Attacco fisico base",
+                "before": "120",
+                "after": "112"
+              }
+            ]
+          },
+          {
+            "name": "Return to Bone",
+            "category": "Abilità 1",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Danno",
+                "before": "325-500 (+ 80% Total Physical Attack)",
+                "after": "275-450 (+ 70% Total Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "obsidia"
+      },
+      {
+        "name": "Melissa",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Falling!",
+            "category": "Abilità 1",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Raffreddare",
+                "before": "5-3.5s",
+                "after": "4-2.5s"
+              }
+            ]
+          },
+          {
+            "name": "Eyes on You!",
+            "category": "Abilità 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Raffreddare",
+                "before": "9-6s",
+                "after": "7.5-6s"
+              }
+            ]
+          }
+        ],
+        "slug": "melissa"
+      },
+      {
+        "name": "Wanwan",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Tiger Pace",
+            "category": "Passivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Danno extra quando si espone una debolezza",
+                "before": "67 + 3 * Hero Level",
+                "after": "65 + 5 * Hero Level"
+              }
+            ]
+          },
+          {
+            "name": "Crossbow of Tang",
+            "category": "Definitivo",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Bonus Attacco Fisico Totale",
+                "before": "35%",
+                "after": "40%"
+              }
+            ]
+          }
+        ],
+        "slug": "wanwan"
+      },
+      {
+        "name": "Natan",
+        "type": "buff",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Theory of Everything",
+            "category": "Passivo",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Natan ottiene 2 accumuli di Intrappolamento quando le sue abilità colpiscono eroi nemici o unità evocate."
+              },
+              {
+                "label": "Velocità d'attacco concessa per stack di Entanglement",
+                "before": "7.5% at all levels",
+                "after": "4.5% + 0.2% Hero Level"
+              },
+              {
+                "label": "Velocità di movimento concessa per stack di Entanglement",
+                "before": "5% at all levels",
+                "after": "3.5% + 0.1% Hero Level"
+              }
+            ]
+          }
+        ],
+        "slug": "natan"
+      },
+      {
+        "name": "Kalea",
+        "type": "nerf",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Surge of Life",
+            "category": "Passivo",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Terzo danno base dell'attacco base potenziato",
+                "before": "120",
+                "after": "100"
+              },
+              {
+                "label": "HP rigenerazione",
+                "before": "12% of Max HP",
+                "after": "9 (+ 0.2 * Hero Level)% of Max HP"
+              }
+            ]
+          },
+          {
+            "name": "Wavebreaker",
+            "category": "Abilità 1",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Danno base",
+                "before": "200-450",
+                "after": "150-400"
+              }
+            ]
+          }
+        ],
+        "slug": "kalea"
+      },
+      {
+        "name": "Fredrinn",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Attributi",
+            "category": null,
+            "type": "adjust",
+            "changes": [
+              {
+                "label": "Ruolo",
+                "before": "Fighter / Tank",
+                "after": "Tank / Fighter"
+              }
+            ]
+          }
+        ],
+        "slug": "fredrinn"
+      },
+      {
+        "name": "Angela",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Heartguard",
+            "category": "Definitivo",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Migliorata la visualizzazione sulla minimappa quando Angela si attacca a un alleato con la sua Ultimate."
+              },
+              {
+                "text": "Una volta che Angela si attacca a un alleato, il suo ritratto sulla minimappa scompare immediatamente. Sul ritratto dell'alleato appare un contrassegno speciale per mostrare a chi è affezionato."
+              }
+            ]
+          }
+        ],
+        "slug": "angela"
+      },
+      {
+        "name": "Khufra",
+        "type": "adjust",
+        "intro": "",
+        "sections": [
+          {
+            "name": "Spell Curse",
+            "category": "Passivo",
+            "type": "adjust",
+            "changes": [
+              {
+                "text": "Modificato l'attacco base potenziato in modo che venga consumato immediatamente dopo l'uso invece che dopo aver inflitto danni."
+              }
+            ]
+          }
+        ],
+        "slug": "khufra"
+      }
+    ],
+    "balance": {
+      "buff": 27,
+      "nerf": 7,
+      "adjust": 6
+    }
+  },
   "2.2.32": {
     "version": "2.2.32",
     "title": "Patch Notes 2.2.32 (Advanced Server)",

@@ -1,6 +1,6 @@
 {
   "rankings": {
-    "measuredAt": "2026-12-15T23:50:41.142Z",
+    "measuredAt": "2026-12-16T14:56:00.299Z",
     "rates": {
       "masha": {
         "winRate": 59.14,
@@ -14468,6 +14468,61 @@
         ],
         "winRate": 48.2
       },
+      "mythic": {
+        "strong": [
+          {
+            "slug": "lolita",
+            "advantage": 4.9
+          },
+          {
+            "slug": "karina",
+            "advantage": 3.5
+          },
+          {
+            "slug": "baxia",
+            "advantage": 2.3
+          },
+          {
+            "slug": "natalia",
+            "advantage": 1.9
+          },
+          {
+            "slug": "hanabi",
+            "advantage": 1.6
+          },
+          {
+            "slug": "irithel",
+            "advantage": 1.5
+          }
+        ],
+        "weak": [
+          {
+            "slug": "fanny",
+            "advantage": -2.4
+          },
+          {
+            "slug": "gloo",
+            "advantage": -1.8
+          },
+          {
+            "slug": "popol-and-kupa",
+            "advantage": -1.3
+          },
+          {
+            "slug": "moskov",
+            "advantage": -1.3
+          },
+          {
+            "slug": "harith",
+            "advantage": -1.3
+          },
+          {
+            "slug": "saber",
+            "advantage": -1.2
+          }
+        ],
+        "winRate": 48.9
+      },
       "honor": {
         "strong": [
           {
@@ -14799,6 +14854,61 @@
           }
         ],
         "winRate": 52.6
+      },
+      "honor": {
+        "strong": [
+          {
+            "slug": "natalia",
+            "advantage": 4.9
+          },
+          {
+            "slug": "mathilda",
+            "advantage": 3.8
+          },
+          {
+            "slug": "wanwan",
+            "advantage": 3.6
+          },
+          {
+            "slug": "joy",
+            "advantage": 3.1
+          },
+          {
+            "slug": "ling",
+            "advantage": 2.9
+          },
+          {
+            "slug": "marcel",
+            "advantage": 2.9
+          }
+        ],
+        "weak": [
+          {
+            "slug": "lolita",
+            "advantage": -8.2
+          },
+          {
+            "slug": "estes",
+            "advantage": -4
+          },
+          {
+            "slug": "ixia",
+            "advantage": -2.5
+          },
+          {
+            "slug": "edith",
+            "advantage": -2.3
+          },
+          {
+            "slug": "popol-and-kupa",
+            "advantage": -2.2
+          },
+          {
+            "slug": "minotaur",
+            "advantage": -2.1
+          }
+        ],
+        "winRate": 52.4
       },
       "glory": {
         "strong": [
@@ -17567,61 +17677,6 @@
           }
         ],
         "winRate": 54.2
-      },
-      "epic": {
-        "strong": [
-          {
-            "slug": "belerick",
-            "advantage": 2.4
-          },
-          {
-            "slug": "valir",
-            "advantage": 2.3
-          },
-          {
-            "slug": "natalia",
-            "advantage": 2.3
-          },
-          {
-            "slug": "aulus",
-            "advantage": 2.3
-          },
-          {
-            "slug": "aldous",
-            "advantage": 2.2
-          },
-          {
-            "slug": "hilda",
-            "advantage": 2.2
-          }
-        ],
-        "weak": [
-          {
-            "slug": "faramis",
-            "advantage": -6
-          },
-          {
-            "slug": "valentina",
-            "advantage": -5
-          },
-          {
-            "slug": "lolita",
-            "advantage": -4.9
-          },
-          {
-            "slug": "wanwan",
-            "advantage": -4.7
-          },
-          {
-            "slug": "khaleed",
-            "advantage": -3.8
-          },
-          {
-            "slug": "beatrix",
-            "advantage": -3.6
-          }
-        ],
-        "winRate": 55.7
       },
       "legend": {
         "strong": [
@@ -25314,6 +25369,61 @@
         ],
         "winRate": 52.1
       },
+      "mythic": {
+        "strong": [
+          {
+            "slug": "layla",
+            "advantage": 2.3
+          },
+          {
+            "slug": "zilong",
+            "advantage": 2
+          },
+          {
+            "slug": "ixia",
+            "advantage": 1.7
+          },
+          {
+            "slug": "yi-sun-shin",
+            "advantage": 1.7
+          },
+          {
+            "slug": "franco",
+            "advantage": 1.6
+          },
+          {
+            "slug": "bruno",
+            "advantage": 1.5
+          }
+        ],
+        "weak": [
+          {
+            "slug": "gloo",
+            "advantage": -3.1
+          },
+          {
+            "slug": "alice",
+            "advantage": -2.7
+          },
+          {
+            "slug": "natan",
+            "advantage": -2.3
+          },
+          {
+            "slug": "marcel",
+            "advantage": -2.2
+          },
+          {
+            "slug": "alpha",
+            "advantage": -2.1
+          },
+          {
+            "slug": "belerick",
+            "advantage": -2.1
+          }
+        ],
+        "winRate": 51.5
+      },
       "honor": {
         "strong": [
           {
@@ -27086,6 +27196,61 @@
       }
     },
     "kalea": {
+      "all": {
+        "strong": [
+          {
+            "slug": "fanny",
+            "advantage": 2.5
+          },
+          {
+            "slug": "yve",
+            "advantage": 2.4
+          },
+          {
+            "slug": "khufra",
+            "advantage": 2.3
+          },
+          {
+            "slug": "valentina",
+            "advantage": 2.1
+          },
+          {
+            "slug": "mathilda",
+            "advantage": 2
+          },
+          {
+            "slug": "lunox",
+            "advantage": 1.9
+          }
+        ],
+        "weak": [
+          {
+            "slug": "hanabi",
+            "advantage": -2.4
+          },
+          {
+            "slug": "miya",
+            "advantage": -2.1
+          },
+          {
+            "slug": "phoveus",
+            "advantage": -2.1
+          },
+          {
+            "slug": "balmond",
+            "advantage": -2
+          },
+          {
+            "slug": "tigreal",
+            "advantage": -1.9
+          },
+          {
+            "slug": "minsitthar",
+            "advantage": -1.8
+          }
+        ],
+        "winRate": 51.8
+      },
       "epic": {
         "strong": [
           {
@@ -34058,61 +34223,6 @@
         ],
         "winRate": 50.9
       },
-      "epic": {
-        "strong": [
-          {
-            "slug": "chip",
-            "advantage": 5.8
-          },
-          {
-            "slug": "lolita",
-            "advantage": 4.6
-          },
-          {
-            "slug": "valentina",
-            "advantage": 4.3
-          },
-          {
-            "slug": "ling",
-            "advantage": 3.7
-          },
-          {
-            "slug": "aldous",
-            "advantage": 3.4
-          },
-          {
-            "slug": "leomord",
-            "advantage": 3.1
-          }
-        ],
-        "weak": [
-          {
-            "slug": "khaleed",
-            "advantage": -2.9
-          },
-          {
-            "slug": "edith",
-            "advantage": -2.8
-          },
-          {
-            "slug": "phoveus",
-            "advantage": -2.3
-          },
-          {
-            "slug": "diggie",
-            "advantage": -1.7
-          },
-          {
-            "slug": "jawhead",
-            "advantage": -1.7
-          },
-          {
-            "slug": "x-borg",
-            "advantage": -1.5
-          }
-        ],
-        "winRate": 48.5
-      },
       "legend": {
         "strong": [
           {
@@ -40531,6 +40641,61 @@
         ],
         "winRate": 50.9
       },
+      "honor": {
+        "strong": [
+          {
+            "slug": "natalia",
+            "advantage": 4
+          },
+          {
+            "slug": "ling",
+            "advantage": 3.8
+          },
+          {
+            "slug": "nolan",
+            "advantage": 3.5
+          },
+          {
+            "slug": "hayabusa",
+            "advantage": 2.8
+          },
+          {
+            "slug": "irithel",
+            "advantage": 2.5
+          },
+          {
+            "slug": "karrie",
+            "advantage": 2.4
+          }
+        ],
+        "weak": [
+          {
+            "slug": "fredrinn",
+            "advantage": -3.4
+          },
+          {
+            "slug": "baxia",
+            "advantage": -3.2
+          },
+          {
+            "slug": "aulus",
+            "advantage": -3
+          },
+          {
+            "slug": "leomord",
+            "advantage": -2.9
+          },
+          {
+            "slug": "miya",
+            "advantage": -2.7
+          },
+          {
+            "slug": "balmond",
+            "advantage": -2.5
+          }
+        ],
+        "winRate": 50.7
+      },
       "glory": {
         "strong": [
           {
@@ -43963,6 +44128,61 @@
         ],
         "winRate": 43.8
       },
+      "epic": {
+        "strong": [
+          {
+            "slug": "joy",
+            "advantage": 16.8
+          },
+          {
+            "slug": "benedetta",
+            "advantage": 10.9
+          },
+          {
+            "slug": "kaja",
+            "advantage": 10.2
+          },
+          {
+            "slug": "ruby",
+            "advantage": 8.6
+          },
+          {
+            "slug": "harith",
+            "advantage": 8.5
+          },
+          {
+            "slug": "x-borg",
+            "advantage": 6
+          }
+        ],
+        "weak": [
+          {
+            "slug": "chip",
+            "advantage": -15.7
+          },
+          {
+            "slug": "faramis",
+            "advantage": -12.1
+          },
+          {
+            "slug": "khufra",
+            "advantage": -11.8
+          },
+          {
+            "slug": "guinevere",
+            "advantage": -10.4
+          },
+          {
+            "slug": "fredrinn",
+            "advantage": -9.2
+          },
+          {
+            "slug": "arlott",
+            "advantage": -5.9
+          }
+        ],
+        "winRate": 42.5
+      },
       "legend": {
         "strong": [
           {
@@ -47227,61 +47447,6 @@
           }
         ],
         "winRate": 50.7
-      },
-      "epic": {
-        "strong": [
-          {
-            "slug": "zhuxin",
-            "advantage": 2.2
-          },
-          {
-            "slug": "natalia",
-            "advantage": 2
-          },
-          {
-            "slug": "wanwan",
-            "advantage": 1.4
-          },
-          {
-            "slug": "chip",
-            "advantage": 1.2
-          },
-          {
-            "slug": "zhask",
-            "advantage": 1.2
-          },
-          {
-            "slug": "hylos",
-            "advantage": 1.1
-          }
-        ],
-        "weak": [
-          {
-            "slug": "baxia",
-            "advantage": -2.1
-          },
-          {
-            "slug": "floryn",
-            "advantage": -2
-          },
-          {
-            "slug": "hilda",
-            "advantage": -1.4
-          },
-          {
-            "slug": "marcel",
-            "advantage": -1.4
-          },
-          {
-            "slug": "diggie",
-            "advantage": -1.3
-          },
-          {
-            "slug": "mathilda",
-            "advantage": -1.1
-          }
-        ],
-        "winRate": 50.5
       },
       "legend": {
         "strong": [
@@ -52395,56 +52560,6 @@
             "winRate": 56.55,
             "pickRate": 2.09
           }
-        ],
-        "glory": [
-          {
-            "items": [
-              "War Axe",
-              "Brute Force Breastplate",
-              "Malefic Roar"
-            ],
-            "emblem": "Fighter",
-            "talents": [
-              "Rupture",
-              "Seasoned Hunter",
-              "Killing Spree"
-            ],
-            "spell": "Vengeance",
-            "winRate": 52.64,
-            "pickRate": 3.64
-          },
-          {
-            "items": [
-              "War Axe",
-              "Brute Force Breastplate",
-              "Rose Gold Meteor"
-            ],
-            "emblem": "Fighter",
-            "talents": [
-              "Thrill",
-              "Festival of Blood",
-              "Killing Spree"
-            ],
-            "spell": "Vengeance",
-            "winRate": 57.85,
-            "pickRate": 2.26
-          },
-          {
-            "items": [
-              "War Axe",
-              "Brute Force Breastplate",
-              "Malefic Roar"
-            ],
-            "emblem": "Fighter",
-            "talents": [
-              "Rupture",
-              "Festival of Blood",
-              "Killing Spree"
-            ],
-            "spell": "Vengeance",
-            "winRate": 57.31,
-            "pickRate": 1.48
-          }
         ]
       }
     },
@@ -55427,6 +55542,56 @@
             "winRate": 41.94,
             "pickRate": 0.89
           }
+        ],
+        "glory": [
+          {
+            "items": [
+              "Cursed Helmet",
+              "Chastise Pauldron",
+              "Radiant Armor"
+            ],
+            "emblem": "Tank",
+            "talents": [
+              "Vitality",
+              "Seasoned Hunter",
+              "Concussive Blast"
+            ],
+            "spell": "Revitalize",
+            "winRate": 45.81,
+            "pickRate": 1.3
+          },
+          {
+            "items": [
+              "Cursed Helmet",
+              "Chastise Pauldron",
+              "Radiant Armor"
+            ],
+            "emblem": "Tank",
+            "talents": [
+              "Vitality",
+              "Seasoned Hunter",
+              "Concussive Blast"
+            ],
+            "spell": "Vengeance",
+            "winRate": 43.87,
+            "pickRate": 1.17
+          },
+          {
+            "items": [
+              "Cursed Helmet",
+              "Chastise Pauldron",
+              "Radiant Armor"
+            ],
+            "emblem": "Tank",
+            "talents": [
+              "Thrill",
+              "Seasoned Hunter",
+              "Concussive Blast"
+            ],
+            "spell": "Petrify",
+            "winRate": 48.03,
+            "pickRate": 0.55
+          }
         ]
       }
     },
@@ -57821,6 +57986,56 @@
             "winRate": 54.74,
             "pickRate": 2.16
           }
+        ],
+        "glory": [
+          {
+            "items": [
+              "Sky Piercer",
+              "Glowing Wand",
+              "Holy Crystal"
+            ],
+            "emblem": "Mage",
+            "talents": [
+              "Thrill",
+              "Weapons Master",
+              "Impure Rage"
+            ],
+            "spell": "Flicker",
+            "winRate": 55.07,
+            "pickRate": 3.25
+          },
+          {
+            "items": [
+              "Sky Piercer",
+              "Glowing Wand",
+              "Divine Glaive"
+            ],
+            "emblem": "Mage",
+            "talents": [
+              "Thrill",
+              "Bargain Hunter",
+              "Impure Rage"
+            ],
+            "spell": "Flicker",
+            "winRate": 50.8,
+            "pickRate": 2.99
+          },
+          {
+            "items": [
+              "Lightning Truncheon",
+              "Glowing Wand",
+              "Divine Glaive"
+            ],
+            "emblem": "Mage",
+            "talents": [
+              "Thrill",
+              "Bargain Hunter",
+              "Impure Rage"
+            ],
+            "spell": "Flicker",
+            "winRate": 53.15,
+            "pickRate": 2.31
+          }
         ]
       }
     },
@@ -57974,6 +58189,56 @@
             "spell": "Flicker",
             "winRate": 50.38,
             "pickRate": 3.44
+          }
+        ],
+        "mythic": [
+          {
+            "items": [
+              "Fleeting Time",
+              "Chastise Pauldron",
+              "Antique Cuirass"
+            ],
+            "emblem": "Support",
+            "talents": [
+              "Inspire",
+              "Tenacity",
+              "Concussive Blast"
+            ],
+            "spell": "Flicker",
+            "winRate": 52.42,
+            "pickRate": 8.46
+          },
+          {
+            "items": [
+              "Fleeting Time",
+              "Chastise Pauldron",
+              "Antique Cuirass"
+            ],
+            "emblem": "Support",
+            "talents": [
+              "Inspire",
+              "Wilderness Blessing",
+              "Concussive Blast"
+            ],
+            "spell": "Flicker",
+            "winRate": 51.34,
+            "pickRate": 4.15
+          },
+          {
+            "items": [
+              "Fleeting Time",
+              "Dominance Ice",
+              "Immortality"
+            ],
+            "emblem": "Support",
+            "talents": [
+              "Agility",
+              "Wilderness Blessing",
+              "Concussive Blast"
+            ],
+            "spell": "Flicker",
+            "winRate": 50.92,
+            "pickRate": 3.49
           }
         ],
         "honor": [
@@ -60706,56 +60971,6 @@
             "spell": "Retribution",
             "winRate": 53.93,
             "pickRate": 1.44
-          }
-        ],
-        "honor": [
-          {
-            "items": [
-              "War Axe",
-              "Hunter Strike",
-              "Rose Gold Meteor"
-            ],
-            "emblem": "Assassin",
-            "talents": [
-              "Thrill",
-              "Seasoned Hunter",
-              "Killing Spree"
-            ],
-            "spell": "Retribution",
-            "winRate": 55.79,
-            "pickRate": 9
-          },
-          {
-            "items": [
-              "Sea Halberd",
-              "Rose Gold Meteor",
-              "Blade of the Heptaseas"
-            ],
-            "emblem": "Assassin",
-            "talents": [
-              "Rupture",
-              "Festival of Blood",
-              "Lethal Ignition"
-            ],
-            "spell": "Retribution",
-            "winRate": 57.99,
-            "pickRate": 4.32
-          },
-          {
-            "items": [
-              "Blade of the Heptaseas",
-              "Sky Piercer",
-              "Hunter Strike"
-            ],
-            "emblem": "Assassin",
-            "talents": [
-              "Rupture",
-              "Master Assassin",
-              "Lethal Ignition"
-            ],
-            "spell": "Retribution",
-            "winRate": 55.81,
-            "pickRate": 1.58
           }
         ],
         "glory": [
@@ -74628,56 +74843,6 @@
             "pickRate": 5.05
           }
         ],
-        "mythic": [
-          {
-            "items": [
-              "Oracle",
-              "Flask of the Oasis",
-              "Guardian Helmet"
-            ],
-            "emblem": "Tank",
-            "talents": [
-              "Vitality",
-              "Pull Yourself Together",
-              "Concussive Blast"
-            ],
-            "spell": "Flicker",
-            "winRate": 54.59,
-            "pickRate": 10.77
-          },
-          {
-            "items": [
-              "Fleeting Time",
-              "Dominance Ice",
-              "Oracle"
-            ],
-            "emblem": "Tank",
-            "talents": [
-              "Firmness",
-              "Pull Yourself Together",
-              "Concussive Blast"
-            ],
-            "spell": "Flicker",
-            "winRate": 51.19,
-            "pickRate": 5.6
-          },
-          {
-            "items": [
-              "Oracle",
-              "Dominance Ice",
-              "Fleeting Time"
-            ],
-            "emblem": "Tank",
-            "talents": [
-              "Firmness",
-              "Pull Yourself Together",
-              "Concussive Blast"
-            ],
-            "spell": "Flicker",
-            "winRate": 52.12,
-            "pickRate": 4.33
-          }
-        ],
         "honor": [
           {
             "items": [
@@ -75890,6 +76055,56 @@
             "spell": "Flicker",
             "winRate": 56.63,
             "pickRate": 1.6
+          }
+        ],
+        "honor": [
+          {
+            "items": [
+              "Thunder Belt",
+              "Dominance Ice",
+              "Chastise Pauldron"
+            ],
+            "emblem": "Tank",
+            "talents": [
+              "Thrill",
+              "Wilderness Blessing",
+              "Concussive Blast"
+            ],
+            "spell": "Revitalize",
+            "winRate": 56.76,
+            "pickRate": 5.85
+          },
+          {
+            "items": [
+              "Thunder Belt",
+              "Dominance Ice",
+              "Chastise Pauldron"
+            ],
+            "emblem": "Tank",
+            "talents": [
+              "Thrill",
+              "Wilderness Blessing",
+              "Concussive Blast"
+            ],
+            "spell": "Flicker",
+            "winRate": 56.27,
+            "pickRate": 3.75
+          },
+          {
+            "items": [
+              "Thunder Belt",
+              "Dominance Ice",
+              "Oracle"
+            ],
+            "emblem": "Tank",
+            "talents": [
+              "Thrill",
+              "Wilderness Blessing",
+              "Concussive Blast"
+            ],
+            "spell": "Flicker",
+            "winRate": 57.69,
+            "pickRate": 1.87
           }
         ],
         "glory": [
@@ -78625,56 +78840,6 @@
             "winRate": 8.23,
             "pickRate": 3.99
           }
-        ],
-        "glory": [
-          {
-            "items": [
-              "Berserker's Fury",
-              "Haas' Claws",
-              "Endless Battle"
-            ],
-            "emblem": "Assassin",
-            "talents": [
-              "Fatal",
-              "Seasoned Hunter",
-              "War Cry"
-            ],
-            "spell": "Retribution",
-            "winRate": 57.11,
-            "pickRate": 40.86
-          },
-          {
-            "items": [
-              "Berserker's Fury",
-              "Haas' Claws",
-              "Endless Battle"
-            ],
-            "emblem": "Assassin",
-            "talents": [
-              "Fatal",
-              "Seasoned Hunter",
-              "Killing Spree"
-            ],
-            "spell": "Retribution",
-            "winRate": 58.76,
-            "pickRate": 5.23
-          },
-          {
-            "items": [
-              "Berserker's Fury",
-              "Haas' Claws",
-              "Endless Battle"
-            ],
-            "emblem": "Marksman",
-            "talents": [
-              "Fatal",
-              "Seasoned Hunter",
-              "War Cry"
-            ],
-            "spell": "Retribution",
-            "winRate": 58.63,
-            "pickRate": 4.47
-          }
         ]
       }
     },
@@ -79182,56 +79347,6 @@
             "spell": "Vengeance",
             "winRate": 61.61,
             "pickRate": 1.51
-          }
-        ],
-        "honor": [
-          {
-            "items": [
-              "Hunter Strike",
-              "War Axe",
-              "Queen's Wings"
-            ],
-            "emblem": "Assassin",
-            "talents": [
-              "Thrill",
-              "Seasoned Hunter",
-              "Temporal Reign"
-            ],
-            "spell": "Vengeance",
-            "winRate": 54.53,
-            "pickRate": 7.41
-          },
-          {
-            "items": [
-              "Hunter Strike",
-              "War Axe",
-              "Queen's Wings"
-            ],
-            "emblem": "Assassin",
-            "talents": [
-              "Thrill",
-              "Seasoned Hunter",
-              "Temporal Reign"
-            ],
-            "spell": "Flicker",
-            "winRate": 53.37,
-            "pickRate": 2.99
-          },
-          {
-            "items": [
-              "Hunter Strike",
-              "War Axe",
-              "Queen's Wings"
-            ],
-            "emblem": "Assassin",
-            "talents": [
-              "Thrill",
-              "Festival of Blood",
-              "Temporal Reign"
-            ],
-            "spell": "Vengeance",
-            "winRate": 62.12,
-            "pickRate": 2.08
           }
         ],
         "glory": [
@@ -85011,56 +85126,6 @@
             "winRate": 53.78,
             "pickRate": 5.76
           }
-        ],
-        "glory": [
-          {
-            "items": [
-              "Hunter Strike",
-              "Blade of the Heptaseas",
-              "Malefic Roar"
-            ],
-            "emblem": "Assassin",
-            "talents": [
-              "Thrill",
-              "Seasoned Hunter",
-              "Lethal Ignition"
-            ],
-            "spell": "Retribution",
-            "winRate": 53.03,
-            "pickRate": 20.96
-          },
-          {
-            "items": [
-              "Blade of the Heptaseas",
-              "Hunter Strike",
-              "Malefic Roar"
-            ],
-            "emblem": "Assassin",
-            "talents": [
-              "Thrill",
-              "Seasoned Hunter",
-              "Lethal Ignition"
-            ],
-            "spell": "Retribution",
-            "winRate": 53.7,
-            "pickRate": 8.08
-          },
-          {
-            "items": [
-              "Hunter Strike",
-              "Blade of the Heptaseas",
-              "Malefic Roar"
-            ],
-            "emblem": "Assassin",
-            "talents": [
-              "Thrill",
-              "Seasoned Hunter",
-              "Impure Rage"
-            ],
-            "spell": "Retribution",
-            "winRate": 53.45,
-            "pickRate": 7.5
-          }
         ]
       }
     },
@@ -85164,56 +85229,6 @@
             "spell": "Flameshot",
             "winRate": 55.72,
             "pickRate": 2.46
-          }
-        ],
-        "legend": [
-          {
-            "items": [
-              "Sky Piercer",
-              "Lightning Truncheon",
-              "Holy Crystal"
-            ],
-            "emblem": "Mage",
-            "talents": [
-              "Inspire",
-              "Weapons Master",
-              "Impure Rage"
-            ],
-            "spell": "Flameshot",
-            "winRate": 53.55,
-            "pickRate": 4.08
-          },
-          {
-            "items": [
-              "Sky Piercer",
-              "Lightning Truncheon",
-              "Holy Crystal"
-            ],
-            "emblem": "Assassin",
-            "talents": [
-              "Rupture",
-              "Wilderness Blessing",
-              "Impure Rage"
-            ],
-            "spell": "Flameshot",
-            "winRate": 53.6,
-            "pickRate": 3.96
-          },
-          {
-            "items": [
-              "Sky Piercer",
-              "Lightning Truncheon",
-              "Holy Crystal"
-            ],
-            "emblem": "Assassin",
-            "talents": [
-              "Rupture",
-              "Weapons Master",
-              "Impure Rage"
-            ],
-            "spell": "Flameshot",
-            "winRate": 55.01,
-            "pickRate": 2.75
           }
         ],
         "mythic": [
@@ -88200,6 +88215,56 @@
             "spell": "Retribution",
             "winRate": 58.69,
             "pickRate": 4.59
+          }
+        ],
+        "legend": [
+          {
+            "items": [
+              "Windtalker",
+              "Sky Piercer",
+              "Rose Gold Meteor"
+            ],
+            "emblem": "Assassin",
+            "talents": [
+              "Swift",
+              "Seasoned Hunter",
+              "Killing Spree"
+            ],
+            "spell": "Retribution",
+            "winRate": 57,
+            "pickRate": 17.44
+          },
+          {
+            "items": [
+              "Windtalker",
+              "Haas' Claws",
+              "Berserker's Fury"
+            ],
+            "emblem": "Assassin",
+            "talents": [
+              "Swift",
+              "Seasoned Hunter",
+              "Killing Spree"
+            ],
+            "spell": "Retribution",
+            "winRate": 59.16,
+            "pickRate": 6.98
+          },
+          {
+            "items": [
+              "Windtalker",
+              "Sky Piercer",
+              "Haas' Claws"
+            ],
+            "emblem": "Assassin",
+            "talents": [
+              "Thrill",
+              "Seasoned Hunter",
+              "Killing Spree"
+            ],
+            "spell": "Retribution",
+            "winRate": 59.5,
+            "pickRate": 3.84
           }
         ],
         "mythic": [
@@ -95303,56 +95368,6 @@
             "spell": "Retribution",
             "winRate": 52.07,
             "pickRate": 1.13
-          }
-        ],
-        "glory": [
-          {
-            "items": [
-              "Hunter Strike",
-              "Sea Halberd",
-              "War Axe"
-            ],
-            "emblem": "Assassin",
-            "talents": [
-              "Thrill",
-              "Weapons Master",
-              "Impure Rage"
-            ],
-            "spell": "Retribution",
-            "winRate": 53.64,
-            "pickRate": 15.18
-          },
-          {
-            "items": [
-              "Hunter Strike",
-              "Sea Halberd",
-              "Ogre Tomahawk"
-            ],
-            "emblem": "Assassin",
-            "talents": [
-              "Thrill",
-              "Weapons Master",
-              "Impure Rage"
-            ],
-            "spell": "Retribution",
-            "winRate": 6.56,
-            "pickRate": 1.28
-          },
-          {
-            "items": [
-              "Sea Halberd",
-              "Hunter Strike",
-              "War Axe"
-            ],
-            "emblem": "Assassin",
-            "talents": [
-              "Thrill",
-              "Weapons Master",
-              "Impure Rage"
-            ],
-            "spell": "Retribution",
-            "winRate": 55.5,
-            "pickRate": 0.99
           }
         ]
       },
@@ -105339,63 +105354,63 @@
       "Jungle": {
         "all": {
           "items": [
-            "Flame Hunter's Arcane Boots",
-            "Genius Wand",
+            "Tough Boots - Favor",
+            "Thunder Belt",
             "Sky Piercer",
-            "Divine Glaive",
-            "Holy Crystal",
-            "Immortality"
+            "Brute Force Breastplate",
+            "Queen's Wings",
+            "Blood Wings"
           ],
-          "emblem": "Mage",
+          "emblem": "All",
           "talents": [
-            "Rupture",
+            "Vitality",
             "Seasoned Hunter",
-            "Lethal Ignition"
+            "Brave Smite"
           ],
           "spell": "Retribution",
-          "authorRank": 241,
-          "votes": 7,
-          "views": 27
+          "authorRank": 317,
+          "votes": 35,
+          "views": 1013
         },
         "epic": {
           "items": [
-            "Flame Hunter's Arcane Boots",
-            "Genius Wand",
+            "Tough Boots - Favor",
+            "Thunder Belt",
             "Sky Piercer",
-            "Divine Glaive",
-            "Holy Crystal",
-            "Immortality"
+            "Brute Force Breastplate",
+            "Queen's Wings",
+            "Blood Wings"
           ],
-          "emblem": "Mage",
+          "emblem": "All",
           "talents": [
-            "Rupture",
+            "Vitality",
             "Seasoned Hunter",
-            "Lethal Ignition"
+            "Brave Smite"
           ],
           "spell": "Retribution",
-          "authorRank": 241,
-          "votes": 7,
-          "views": 27
+          "authorRank": 317,
+          "votes": 35,
+          "views": 1013
         },
         "legend": {
           "items": [
-            "Flame Hunter's Arcane Boots",
-            "Genius Wand",
+            "Tough Boots - Favor",
+            "Thunder Belt",
             "Sky Piercer",
-            "Divine Glaive",
-            "Holy Crystal",
-            "Immortality"
+            "Brute Force Breastplate",
+            "Queen's Wings",
+            "Blood Wings"
           ],
-          "emblem": "Mage",
+          "emblem": "All",
           "talents": [
-            "Rupture",
+            "Vitality",
             "Seasoned Hunter",
-            "Lethal Ignition"
+            "Brave Smite"
           ],
           "spell": "Retribution",
-          "authorRank": 241,
-          "votes": 7,
-          "views": 27
+          "authorRank": 317,
+          "votes": 35,
+          "views": 1013
         },
         "mythic": {
           "items": [
@@ -105439,23 +105454,23 @@
         },
         "glory": {
           "items": [
-            "Flame Hunter's Arcane Boots",
-            "Genius Wand",
+            "Tough Boots - Favor",
+            "Thunder Belt",
             "Sky Piercer",
-            "Divine Glaive",
-            "Holy Crystal",
-            "Immortality"
+            "Brute Force Breastplate",
+            "Queen's Wings",
+            "Blood Wings"
           ],
-          "emblem": "Mage",
+          "emblem": "All",
           "talents": [
-            "Rupture",
+            "Vitality",
             "Seasoned Hunter",
-            "Lethal Ignition"
+            "Brave Smite"
           ],
           "spell": "Retribution",
-          "authorRank": 241,
-          "votes": 7,
-          "views": 27
+          "authorRank": 317,
+          "votes": 35,
+          "views": 1013
         }
       },
       "Mid": {
@@ -109603,23 +109618,23 @@
         },
         "honor": {
           "items": [
-            "Warrior Boots",
-            "War Axe",
             "Hunter Strike",
+            "Tough Boots",
+            "War Axe",
+            "Malefic Roar",
             "Queen's Wings",
-            "Oracle",
-            "Brute Force Breastplate"
+            "Oracle"
           ],
           "emblem": "Fighter",
           "talents": [
-            "Thrill",
-            "Festival of Blood",
+            "Rupture",
+            "Master Assassin",
             "Brave Smite"
           ],
           "spell": "Flicker",
-          "authorRank": 163,
+          "authorRank": 173,
           "votes": 1,
-          "views": 8
+          "views": 16
         },
         "glory": {
           "items": [
@@ -115539,23 +115554,23 @@
         },
         "honor": {
           "items": [
-            "Magic Boots",
+            "Tough Boots",
             "Corrosion Scythe",
-            "Fleeting Time",
-            "Brute Force Breastplate",
-            "Windtalker",
-            "Queen's Wings"
+            "War Axe",
+            "Oracle",
+            "Queen's Wings",
+            "Guardian Helmet"
           ],
           "emblem": "Fighter",
           "talents": [
             "Swift",
             "Festival of Blood",
-            "Temporal Reign"
+            "Brave Smite"
           ],
           "spell": "Retribution",
-          "authorRank": 183,
-          "votes": 0,
-          "views": 19
+          "authorRank": 184,
+          "votes": 1,
+          "views": 17
         },
         "glory": {
           "items": [
@@ -117083,7 +117098,7 @@
             "Brave Smite"
           ],
           "spell": "Flicker",
-          "authorRank": 178,
+          "authorRank": 181,
           "votes": 19,
           "views": 19
         },
@@ -117103,7 +117118,7 @@
             "Brave Smite"
           ],
           "spell": "Flicker",
-          "authorRank": 178,
+          "authorRank": 181,
           "votes": 19,
           "views": 19
         },
@@ -117123,7 +117138,7 @@
             "Brave Smite"
           ],
           "spell": "Flicker",
-          "authorRank": 178,
+          "authorRank": 181,
           "votes": 19,
           "views": 19
         },
@@ -117163,7 +117178,7 @@
             "Brave Smite"
           ],
           "spell": "Flicker",
-          "authorRank": 178,
+          "authorRank": 181,
           "votes": 19,
           "views": 19
         },
