@@ -103,6 +103,20 @@ describe("arena.rone.dev behind the breaker", () => {
     expect(ok).toHaveBeenCalledTimes(1);
   });
 
+  it("calls a timed-out login slow, gives it 20 seconds, and does not pause the breaker", async () => {
+    const timeout = Object.assign(new Error("The operation was aborted due to timeout"), { name: "TimeoutError" });
+    const slow = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(async () => {
+      throw timeout;
+    });
+    vi.stubGlobal("fetch", slow);
+    const timeoutSpy = vi.spyOn(AbortSignal, "timeout");
+    expect(await sendCode(1, 2)).toEqual({ ok: false, reason: "loginForm.errors.slow" });
+    expect(await connect(1, 2, "1234")).toEqual({ ok: false, reason: "loginForm.errors.slow" });
+    expect(timeoutSpy).toHaveBeenCalledWith(20000);
+    expect(slow).toHaveBeenCalledTimes(2);
+    timeoutSpy.mockRestore();
+  });
+
   it("stops calling the service while paused", async () => {
     const busy = vi.fn(async () => answer(503, {}, { "retry-after": "30" }));
     vi.stubGlobal("fetch", busy);

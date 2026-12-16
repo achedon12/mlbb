@@ -66,6 +66,18 @@ export interface Profile {
 const READ_TIMEOUT_MS = 7000;
 
 /**
+ * Sending the code and checking it go through the relay to Moonton, which
+ * can take well over seven seconds when the game's service is busy. The
+ * player is waiting on a form, not loading a page, so they get more time.
+ */
+const LOGIN_TIMEOUT_MS = 20000;
+
+/** True for the abort of `AbortSignal.timeout`: slow, not down. */
+function isTimeout(e: unknown): boolean {
+  return e instanceof Error && e.name === "TimeoutError";
+}
+
+/**
  * One breaker per host: arena.rone.dev (login, profile, matches) and
  * Moonton's own account service (friends) fail independently.
  */
@@ -82,7 +94,11 @@ export function resetBreakers(): void {
  * A call to arena.rone.dev, or null without touching the network while the
  * breaker is open after a 429 or a 5xx.
  */
-async function apiCall(path: string, options: RequestInit = {}): Promise<Response | null> {
+async function apiCall(
+  path: string,
+  options: RequestInit = {},
+  timeoutMs = READ_TIMEOUT_MS,
+): Promise<Response | null> {
   if (arena.paused()) return null;
   const response = await fetch(`${BASE}${path}`, {
     ...options,
@@ -91,7 +107,7 @@ async function apiCall(path: string, options: RequestInit = {}): Promise<Respons
       "User-Agent": UA,
       ...options.headers,
     },
-    signal: AbortSignal.timeout(READ_TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeoutMs),
     cache: "no-store",
   });
   arena.record(response.status, response.headers.get("retry-after"));
@@ -108,10 +124,11 @@ export async function sendCode(
   zoneId: number,
 ): Promise<{ ok: boolean; reason?: string }> {
   try {
-    const response = await apiCall("/auth/send-vc", {
-      method: "POST",
-      body: JSON.stringify({ role_id: roleId, zone_id: zoneId }),
-    });
+    const response = await apiCall(
+      "/auth/send-vc",
+      { method: "POST", body: JSON.stringify({ role_id: roleId, zone_id: zoneId }) },
+      LOGIN_TIMEOUT_MS,
+    );
     // Overloaded or down: not a verdict on the account.
     if (!response || isOutage(response.status)) return { ok: false, reason: "loginForm.errors.unavailable" };
 
@@ -122,7 +139,9 @@ export async function sendCode(
     // Reasons are catalogue keys: the form translates them.
     return { ok: false, reason: "loginForm.errors.unknown" };
   } catch (e) {
-    void logError("sending the verification code", e);
+    void logError("sending the verification code (arena.rone.dev)", e);
+    // Moonton may still deliver the code after we stop waiting.
+    if (isTimeout(e)) return { ok: false, reason: "loginForm.errors.slow" };
     return { ok: false, reason: "loginForm.errors.unavailable" };
   }
 }
@@ -141,10 +160,11 @@ export async function connect(
 ): Promise<{ ok: true; token: string } | { ok: false; reason: string }> {
   if (!/^\d{4}$/.test(code)) return { ok: false, reason: "loginForm.errors.code" };
   try {
-    const response = await apiCall("/auth/login", {
-      method: "POST",
-      body: JSON.stringify({ role_id: roleId, zone_id: zoneId, vc: Number(code) }),
-    });
+    const response = await apiCall(
+      "/auth/login",
+      { method: "POST", body: JSON.stringify({ role_id: roleId, zone_id: zoneId, vc: Number(code) }) },
+      LOGIN_TIMEOUT_MS,
+    );
     // Overloaded or down: not a verdict on the code.
     if (!response || isOutage(response.status)) return { ok: false, reason: "loginForm.errors.unavailable" };
 
@@ -158,7 +178,8 @@ export async function connect(
     }
     return { ok: false, reason: "loginForm.errors.wrongCode" };
   } catch (e) {
-    void logError("exchanging the code for a token", e);
+    void logError("exchanging the code for a token (arena.rone.dev)", e);
+    if (isTimeout(e)) return { ok: false, reason: "loginForm.errors.slow" };
     return { ok: false, reason: "loginForm.errors.unavailable" };
   }
 }
@@ -199,7 +220,7 @@ async function authenticated<T>(
 
     return { status: "ok", data: transform(envelope.data) };
   } catch (e) {
-    void logError("authenticated call to the Moonton service", e);
+    void logError(`authenticated call to arena.rone.dev (${path.split("?")[0]})`, e);
     return { status: "unavailable" };
   }
 }
@@ -530,7 +551,7 @@ export async function friends(token: string): Promise<Result<Friend[]>> {
     }));
     return { status: "ok", data: list };
   } catch (e) {
-    void logError("authenticated call to the Moonton service", e);
+    void logError("friends list from Moonton's account service (direct)", e);
     return { status: "unavailable" };
   }
 }
