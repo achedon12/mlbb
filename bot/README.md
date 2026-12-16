@@ -123,7 +123,8 @@ address is rate limited. The bot signs its calls to the site the same way.
   setting as failing.
 - Mentions are locked: `allowed_mentions` parses nothing and allows only the
   role the server configured. A payload cannot ping @everyone or @here.
-- The daily MLBBdle and quiz posts go out at each server's chosen UTC hour;
+- The daily game posts (MLBBdle, quiz, Pick & Ban, Draft Spy, Exact Gold), one
+  channel per game, go out at each server's chosen UTC hour;
   the bot checks its recent messages for today's post before sending one.
 
 ## Welcome and goodbye messages

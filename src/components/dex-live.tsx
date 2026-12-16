@@ -71,7 +71,7 @@ const SECTIONS: [RegExp, string][] = [
   [/^\/heroes\/[^/]+/, "hero"], [/^\/heroes|^\/compare|^\/lore/, "heroes"],
   [/^\/tier-list|^\/meta/, "tierList"], [/^\/statistics/, "statistics"],
   [/^\/items|^\/emblems|^\/spells/, "items"], [/^\/guides|^\/game-modes|^\/ranks/, "guides"], [/^\/map/, "map"],
-  [/^\/draft/, "draft"], [/^\/mlbbdle|^\/quiz/, "games"], [/^\/tools|^\/builds/, "tools"],
+  [/^\/draft/, "draft"], [/^\/(mlbbdle|quiz|games|pick-ban|draft-spy|exact-gold)/, "games"], [/^\/tools|^\/builds/, "tools"],
   [/^\/patch-notes|^\/news|^\/watch/, "patch"], [/^\/esports/, "esports"], [/^\/community|^\/account|^\/login/, "community"],
   [/^\/skins|^\/events/, "skins"], [/^\/?$/, "home"],
 ];

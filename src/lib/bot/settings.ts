@@ -6,7 +6,7 @@ import { z } from "zod";
  * database: the validation is tested on its own.
  */
 
-import {
+import { DAILY_CHANNEL_FIELDS,
   ANNOUNCEMENT_TYPES,
   GREETING_KINDS,
   GREETING_MAX_LENGTH,
@@ -67,6 +67,9 @@ export type GuildSettingsView = {
   locale: BotLocale;
   dailyMlbbdleChannelId: string | null;
   dailyQuizChannelId: string | null;
+  dailyPickBanChannelId: string | null;
+  dailyDraftSpyChannelId: string | null;
+  dailyExactGoldChannelId: string | null;
   dailyHourUtc: number;
   autoRoles: AutoRoleSetting;
 } & Record<AnnouncementType, AnnouncementSetting> &
@@ -76,6 +79,9 @@ export type GuildSettingsView = {
 export type SettingsRow = {
   dailyMlbbdleChannelId: string | null;
   dailyQuizChannelId: string | null;
+  dailyPickBanChannelId: string | null;
+  dailyDraftSpyChannelId: string | null;
+  dailyExactGoldChannelId: string | null;
   dailyHourUtc: number;
   autoRoleIds: string[];
   botAutoRoleIds: string[];
@@ -120,6 +126,9 @@ export function settingsView(guildId: string, locale: string, row: SettingsRow |
     ...greetings,
     dailyMlbbdleChannelId: row?.dailyMlbbdleChannelId ?? null,
     dailyQuizChannelId: row?.dailyQuizChannelId ?? null,
+    dailyPickBanChannelId: row?.dailyPickBanChannelId ?? null,
+    dailyDraftSpyChannelId: row?.dailyDraftSpyChannelId ?? null,
+    dailyExactGoldChannelId: row?.dailyExactGoldChannelId ?? null,
     dailyHourUtc: row?.dailyHourUtc ?? DEFAULT_DAILY_HOUR,
     autoRoles: {
       roleIds: row?.autoRoleIds ?? [],
@@ -163,6 +172,10 @@ export const settingsInput = z
     ),
     dailyMlbbdleChannelId: optionalId,
     dailyQuizChannelId: optionalId,
+    // Absent from a dashboard page opened before these games: off.
+    dailyPickBanChannelId: optionalId.default(null),
+    dailyDraftSpyChannelId: optionalId.default(null),
+    dailyExactGoldChannelId: optionalId.default(null),
     dailyHourUtc: z.number().int().min(0).max(23),
     welcome: greetingInput,
     goodbye: greetingInput,
@@ -196,7 +209,7 @@ export function checkAgainstGuild(
     if (setting.roleId && !roles.has(setting.roleId)) return { ok: false, field: `${type}.roleId` };
     if (!setting.channelId) setting.roleId = null;
   }
-  for (const field of ["dailyMlbbdleChannelId", "dailyQuizChannelId"] as const) {
+  for (const field of DAILY_CHANNEL_FIELDS) {
     const id = value[field];
     if (id && !channels.has(id)) return { ok: false, field };
   }
@@ -275,6 +288,9 @@ export function settingsRow(input: SettingsInput, autoRoles: AutoRoleWrite = OFF
   const row = {
     dailyMlbbdleChannelId: input.dailyMlbbdleChannelId,
     dailyQuizChannelId: input.dailyQuizChannelId,
+    dailyPickBanChannelId: input.dailyPickBanChannelId,
+    dailyDraftSpyChannelId: input.dailyDraftSpyChannelId,
+    dailyExactGoldChannelId: input.dailyExactGoldChannelId,
     dailyHourUtc: input.dailyHourUtc,
     autoRoleIds: input.autoRoles.roleIds,
     botAutoRoleIds: input.autoRoles.botRoleIds,

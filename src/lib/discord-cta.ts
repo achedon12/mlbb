@@ -36,7 +36,7 @@ export function discordContext(pathname: string): DiscordContext {
   if (/^\/(tier-list|meta|statistics)(\/|$)/.test(path)) return "tier";
   if (/^\/community(\/|$)/.test(path)) return "teammates";
   if (/^\/(patch-notes|news|events)(\/|$)/.test(path)) return "patch";
-  if (/^\/(mlbbdle|quiz)(\/|$)/.test(path)) return "daily";
+  if (/^\/(mlbbdle|quiz|games|pick-ban|draft-spy|exact-gold)(\/|$)/.test(path)) return "daily";
   if (/^\/esports(\/|$)/.test(path)) return "esports";
   return "default";
 }
@@ -53,7 +53,7 @@ export function bandContext(pathname: string): DiscordContext | null {
     /^\/$/.test(path) ||
     /^\/heroes\/[^/]+$/.test(path) ||
     /^\/tier-list(\/|$)/.test(path) ||
-    /^\/mlbbdle(\/|$)/.test(path) ||
+    /^\/(mlbbdle|games|pick-ban|draft-spy|exact-gold)(\/|$)/.test(path) ||
     /^\/patch-notes\/[^/]+/.test(path) ||
     /^\/community(\/|$)/.test(path) ||
     /^\/bot(\/|$)/.test(path);

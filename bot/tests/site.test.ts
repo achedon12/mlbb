@@ -88,8 +88,8 @@ describe("internal API client", () => {
     );
     const client = new SiteClient("http://mlbb:3001", SECRET, fetch);
     expect(await client.dailyGuilds(7)).toEqual([
-      { guildId: A, locale: "en", dailyMlbbdleChannelId: B, dailyQuizChannelId: null },
-      { guildId: B, locale: "fr", dailyMlbbdleChannelId: null, dailyQuizChannelId: A },
+      { guildId: A, locale: "en", dailyMlbbdleChannelId: B, dailyQuizChannelId: null, dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null },
+      { guildId: B, locale: "fr", dailyMlbbdleChannelId: null, dailyQuizChannelId: A, dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null },
     ]);
     expect(fetch.mock.calls.map(([url]) => new URL(url).pathname + new URL(url).search)).toEqual([
       "/api/bot/daily/guilds?hour=7",

@@ -111,7 +111,7 @@ describe("daily servers by hour", () => {
     fake.state.settingsRows = Array.from({ length: DAILY_PAGE + 1 }, (_, i) => ({
       guildId: id(i),
       dailyMlbbdleChannelId: null,
-      dailyQuizChannelId: id(9),
+      dailyQuizChannelId: id(9), dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null,
       guild: { locale: "xx" },
     }));
     const page = await dailyGuilds(7, id(0));

@@ -183,6 +183,10 @@ export const PAGES = [
   { path: "/events", locales: EN_FR },
   { path: "/quiz", locales: EN_FR, browser: true },
   { path: "/mlbbdle", locales: EN_FR },
+  { path: "/games", locales: ALL },
+  { path: "/pick-ban", locales: EN_FR },
+  { path: "/draft-spy", locales: EN_FR },
+  { path: "/exact-gold", locales: EN_FR },
   { path: "/about", locales: ALL, browser: true, minWords: 150 },
   // Every figure of the rules is a variable: a lost one would read "{tierS}".
   { path: "/methodology", locales: ALL, browser: true, minWords: 400 },

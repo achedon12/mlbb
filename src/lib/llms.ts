@@ -126,7 +126,8 @@ ${FILTERS_ROLE.map(filterLine).join("\n")}
 - [Build simulator](${link("/tools/build")}) and [damage calculator](${link("/tools/damage-calculator")}): stats of an equipped hero, and what a hit deals after defense and penetration.
 - [Collection value](${link("/tools/collection")}) and [account value estimator](${link("/tools/account-value")}): what a collection cost at shop prices, and an indicative, clearly approximate account estimate in USD, EUR, PHP, IDR and MYR.
 - [Nickname generator](${link("/tools/nickname")}), [draw odds calculator](${link("/tools/draw-calculator")}) and [all tools](${link("/tools")}).
-- [Daily quiz](${link("/quiz")}) and [MLBBdle](${link("/mlbbdle")}): a daily hero-guessing game.
+- [Daily quiz](${link("/quiz")}) and [MLBBdle](${link("/mlbbdle")}): daily hero-guessing games. [All daily games](${link("/games")}).
+- [Pick & Ban](${link("/pick-ban")}): a daily nine-cell hero grid (lanes by criteria, five bans). [Draft Spy](${link("/draft-spy")}): a daily logic puzzle to find the enemy draft from clues. [Exact Gold](${link("/exact-gold")}): pick three items that cost exactly the day's gold, prices hidden.
 
 ## Guides
 

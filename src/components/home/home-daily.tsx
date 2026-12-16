@@ -1,4 +1,5 @@
 import { DailyGames } from "@/components/daily-dle";
+import Link from "@/components/link";
 import { Dex } from "@/components/mascot";
 import type { Locale } from "@/i18n/config";
 import { createT } from "@/i18n/translations";
@@ -30,6 +31,11 @@ export function HomeDaily({ locale, className }: { locale: Locale; className?: s
             playDle={t("home.daily.playDle")}
             playQuiz={t("home.daily.playQuiz")}
           />
+          <p className="mt-5">
+            <Link href="/games" className="inline-flex min-h-11 items-center font-semibold text-night-950 underline decoration-2 underline-offset-4 hover:decoration-4">
+              {t("home.daily.more")} →
+            </Link>
+          </p>
         </div>
       </div>
     </section>

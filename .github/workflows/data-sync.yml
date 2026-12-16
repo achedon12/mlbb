@@ -229,6 +229,14 @@ jobs:
             git checkout -- src/data/game/patches.json src/data/game/patches scripts/patches-cache.json
           fi
 
+      # Sixty days of puzzles ahead, frozen from the day before they are played.
+      # Later ones that no longer hold (repriced item, moved hero) are redrawn.
+      - name: Puzzles of the daily games
+        run: |
+          if [ -f scripts/daily-games.mjs ]; then
+            node scripts/daily-games.mjs || echo "::warning::Daily games: puzzles kept as they were."
+          fi
+
       - name: Discard an unreadable data file
         run: |
           # A run interrupted in the middle of a write must not break anything on main.

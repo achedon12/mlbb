@@ -1625,8 +1625,8 @@
       "text": "Custom message (optional)"
     },
     "pages.botUI.dailyLead": {
-      "fr": "Le MLBBdle et le quiz du jour, publiés une fois par jour avec un bouton Jouer.",
-      "text": "Today's MLBBdle and quiz, posted once a day with a Play button."
+      "fr": "Les jeux du jour, publiés une fois par jour avec un bouton pour jouer. Un salon par jeu.",
+      "text": "The daily games, posted once a day with a button to play. One channel per game."
     },
     "pages.botUI.discard": {
       "fr": "Annuler les modifications",
@@ -8075,6 +8075,470 @@
     "loginForm.errors.slow": {
       "fr": "Le service du jeu met trop de temps à répondre. Réessayez dans un instant.",
       "text": "The game's service is taking too long to answer. Try again in a moment."
+    },
+    "nav.pickBan.label": {
+      "fr": "Pick & Ban",
+      "text": "Pick & Ban"
+    },
+    "nav.pickBan.desc": {
+      "fr": "Neuf cases, neuf héros, cinq bannis",
+      "text": "Nine cells, nine heroes, five bans"
+    },
+    "nav.draftSpy.label": {
+      "fr": "L'espion",
+      "text": "Draft Spy"
+    },
+    "nav.draftSpy.desc": {
+      "fr": "Retrouvez la draft adverse",
+      "text": "Work out the enemy draft"
+    },
+    "nav.exactGold.label": {
+      "fr": "Bourse pleine",
+      "text": "Exact Gold"
+    },
+    "nav.exactGold.desc": {
+      "fr": "Trois objets, l'or exact",
+      "text": "Three items, the exact gold"
+    },
+    "nav.games.label": {
+      "fr": "Jeux MLBB",
+      "text": "MLBB games"
+    },
+    "nav.games.desc": {
+      "fr": "Cinq jeux quotidiens",
+      "text": "Five daily games"
+    },
+    "dailyNext.game": {
+      "fr": "{game} : pas encore joué aujourd'hui",
+      "text": "{game}: not played yet today"
+    },
+    "dailyNext.play": {
+      "fr": "Jouer",
+      "text": "Play"
+    },
+    "home.daily.more": {
+      "fr": "Tous les jeux du jour",
+      "text": "All daily games"
+    },
+    "pages.seo.pickBan.title": {
+      "fr": "Pick & Ban : la grille de héros Mobile Legends du jour",
+      "text": "Pick & Ban: the daily Mobile Legends hero grid"
+    },
+    "pages.seo.pickBan.description": {
+      "fr": "Remplissez 9 cases avec 9 héros Mobile Legends différents, selon la lane, la région, le rôle ou l'année, sans les 5 bannis. Nouvelle grille MLBB chaque jour.",
+      "text": "Fill a 9-cell grid with 9 different Mobile Legends heroes by lane, region, role or release year, without the 5 bans. A new MLBB grid every day, free."
+    },
+    "pages.seo.draftSpy.title": {
+      "fr": "L'espion : le jeu de logique Mobile Legends du jour",
+      "text": "Draft Spy: the daily Mobile Legends logic puzzle"
+    },
+    "pages.seo.draftSpy.description": {
+      "fr": "Trois suspects par lane, quelques indices et une seule draft possible : retrouvez l'équipe adverse en trois essais. Jeu de logique MLBB gratuit, chaque jour.",
+      "text": "Three suspects per lane, a few clues and only one possible draft: find the enemy team in three tries. A free MLBB logic game with a new puzzle every day."
+    },
+    "pages.seo.exactGold.title": {
+      "fr": "Bourse pleine : devinez le prix des objets Mobile Legends",
+      "text": "Exact Gold: the Mobile Legends item price game"
+    },
+    "pages.seo.exactGold.description": {
+      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets.",
+      "text": "Find the three MLBB items that cost exactly the day's gold, prices hidden, in four tries. A one-minute daily game to learn Mobile Legends item prices."
+    },
+    "pages.seo.games.title": {
+      "fr": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
+      "text": "Mobile Legends games: 5 free daily MLBB games"
+    },
+    "pages.seo.games.description": {
+      "fr": "Cinq jeux MLBB gratuits dans le navigateur : MLBBdle, quiz, grille Pick & Ban, L'espion et Bourse pleine. De nouveaux défis chaque jour, sans inscription.",
+      "text": "Five free MLBB browser games: MLBBdle, the daily quiz, the Pick & Ban grid, Draft Spy and Exact Gold. New challenges every day, no sign-up."
+    },
+    "pages.games.title": {
+      "fr": "Jeux Mobile Legends",
+      "text": "Mobile Legends games"
+    },
+    "pages.games.lead": {
+      "fr": "Cinq petits jeux sur les héros et les objets de Mobile Legends: Bang Bang. Chacun change tous les jours à minuit UTC, se joue gratuitement dans le navigateur et tient en quelques minutes.",
+      "text": "Five short games about the heroes and items of Mobile Legends: Bang Bang. Each one changes every day at midnight UTC, plays free in the browser and takes a few minutes."
+    },
+    "pages.games.listTitle": {
+      "fr": "Les jeux du jour",
+      "text": "Today's games"
+    },
+    "pages.dailyGame.mode": {
+      "fr": "Mode",
+      "text": "Mode"
+    },
+    "pages.dailyGame.daily": {
+      "fr": "Partie du jour",
+      "text": "Today's game"
+    },
+    "pages.dailyGame.practice": {
+      "fr": "Entraînement",
+      "text": "Practice"
+    },
+    "pages.dailyGame.practiceNumber": {
+      "fr": "Entraînement · partie {n}",
+      "text": "Practice · game {n}"
+    },
+    "pages.dailyGame.loading": {
+      "fr": "Je prépare la partie…",
+      "text": "Setting up the game…"
+    },
+    "pages.dailyGame.loadError": {
+      "fr": "Je n'arrive pas à charger la partie. Vérifie ta connexion, puis réessaie.",
+      "text": "I can't load the game. Check your connection, then try again."
+    },
+    "pages.dailyGame.retry": {
+      "fr": "Réessayer",
+      "text": "Try again"
+    },
+    "pages.dailyGame.number": {
+      "fr": "N° {n} · {date}",
+      "text": "No. {n} · {date}"
+    },
+    "pages.dailyGame.share": {
+      "fr": "Partager mon résultat",
+      "text": "Share my result"
+    },
+    "pages.dailyGame.copied": {
+      "fr": "Résultat copié : collez-le où vous voulez.",
+      "text": "Result copied: paste it anywhere."
+    },
+    "pages.dailyGame.shared": {
+      "fr": "Résultat partagé.",
+      "text": "Result shared."
+    },
+    "pages.dailyGame.error": {
+      "fr": "Je n'ai pas pu copier : sélectionne le résultat à la main.",
+      "text": "I couldn't copy it: select the result by hand."
+    },
+    "pages.dailyGame.next": {
+      "fr": "Prochaine partie dans",
+      "text": "Next game in"
+    },
+    "pages.dailyGame.newPuzzle": {
+      "fr": "Jouer la nouvelle partie",
+      "text": "Play the new game"
+    },
+    "pages.dailyGame.another": {
+      "fr": "Une autre partie",
+      "text": "Another game"
+    },
+    "pages.dailyGame.attempt": {
+      "fr": "Essai {n} sur {max}",
+      "text": "Try {n} of {max}"
+    },
+    "pages.dailyGame.stats.played": {
+      "fr": "Parties jouées",
+      "text": "Games played"
+    },
+    "pages.dailyGame.stats.streak": {
+      "fr": "Jours d'affilée",
+      "text": "Day streak"
+    },
+    "pages.dailyGame.stats.best": {
+      "fr": "Record",
+      "text": "Best streak"
+    },
+    "pages.dailyGame.rulesTitle": {
+      "fr": "Comment jouer",
+      "text": "How to play"
+    },
+    "pages.dailyGame.ruleDaily": {
+      "fr": "Une nouvelle partie chaque jour à minuit UTC, la même pour tout le monde. Le mode entraînement en propose d'autres, sans toucher à vos statistiques.",
+      "text": "A new game every day at midnight UTC, the same for everyone. Practice mode has more, without touching your stats."
+    },
+    "pages.dailyGame.moreTitle": {
+      "fr": "D'autres jeux Mobile Legends",
+      "text": "More Mobile Legends games"
+    },
+    "pages.dailyGame.faqTitle": {
+      "fr": "Questions fréquentes",
+      "text": "Frequently asked questions"
+    },
+    "pages.dailyGame.q1": {
+      "fr": "À quelle heure arrive la nouvelle partie ?",
+      "text": "When does the new game arrive?"
+    },
+    "pages.dailyGame.a1": {
+      "fr": "Chaque jour à minuit UTC, soit 1 h du matin à Paris en hiver et 2 h en été. Le compte à rebours s'affiche à la fin de la partie.",
+      "text": "Every day at midnight UTC: 8 a.m. in Manila and Singapore, 7 a.m. in Jakarta. A countdown shows at the end of your game."
+    },
+    "pages.dailyGame.q2": {
+      "fr": "Faut-il un compte ou une application ?",
+      "text": "Do I need an account or an app?"
+    },
+    "pages.dailyGame.a2": {
+      "fr": "Non. Le jeu est gratuit et s'ouvre dans le navigateur, sur téléphone comme sur ordinateur. Vos parties et vos séries restent enregistrées dans ce navigateur.",
+      "text": "No. The game is free and opens in the browser, on phone and computer. Your games and streaks are saved in this browser."
+    },
+    "pages.pickBan.lead": {
+      "fr": "Trois lanes, trois critères, cinq héros bannis : remplissez les neuf cases avec neuf héros de Mobile Legends différents. Un seul essai par case.",
+      "text": "Three lanes, three criteria, five banned heroes: fill the nine cells with nine different Mobile Legends heroes. One try per cell."
+    },
+    "pages.pickBan.rule1": {
+      "fr": "Choisissez une case, puis un héros qui joue la lane de la ligne et répond au critère de la colonne.",
+      "text": "Choose a cell, then a hero who plays the row's lane and matches the column's criterion."
+    },
+    "pages.pickBan.rule2": {
+      "fr": "Chaque héros ne sert qu'une fois, et les cinq bannis du jour sont interdits.",
+      "text": "Each hero can only be used once, and the day's five bans are off limits."
+    },
+    "pages.pickBan.rule3": {
+      "fr": "Un essai par case : un mauvais choix la ferme.",
+      "text": "One try per cell: a wrong pick closes it."
+    },
+    "pages.pickBan.rule4": {
+      "fr": "Les lanes sont celles de la fiche du héros sur MLBBDex, pas les picks surprises de la scène pro.",
+      "text": "Lanes are those of the hero's page on MLBBDex, not the surprise picks of the pro scene."
+    },
+    "pages.pickBan.q1": {
+      "fr": "Y a-t-il une seule bonne réponse par case ?",
+      "text": "Is there only one right answer per cell?"
+    },
+    "pages.pickBan.a1": {
+      "fr": "Non, au moins trois héros conviennent à chaque case, bannis exclus. Quand la partie se termine, une réponse possible s'affiche dans les cases manquées.",
+      "text": "No, at least three heroes fit every cell once the bans are out. When the game ends, the cells you missed show one possible answer."
+    },
+    "pages.pickBan.q2": {
+      "fr": "Comment réussir un 9 sur 9 ?",
+      "text": "How do I get 9 out of 9?"
+    },
+    "pages.pickBan.a2": {
+      "fr": "Commencez par la case la plus étroite, souvent une région, et gardez les héros qui jouent plusieurs lanes pour la fin : ils dépannent partout.",
+      "text": "Start with the narrowest cell, often a region, and keep heroes who play several lanes for the end: they fit almost anywhere."
+    },
+    "pages.pickBan.since": {
+      "fr": "{year} ou après",
+      "text": "{year} or later"
+    },
+    "pages.pickBan.until": {
+      "fr": "{year} ou avant",
+      "text": "{year} or earlier"
+    },
+    "pages.pickBan.banned": {
+      "fr": "Bannis",
+      "text": "Banned"
+    },
+    "pages.pickBan.caption": {
+      "fr": "Grille de neuf cases : les lanes en lignes, les critères en colonnes",
+      "text": "Nine-cell grid: lanes in rows, criteria in columns"
+    },
+    "pages.pickBan.right": {
+      "fr": "Juste",
+      "text": "Right"
+    },
+    "pages.pickBan.wrong": {
+      "fr": "Manqué",
+      "text": "Missed"
+    },
+    "pages.pickBan.goodPick": {
+      "fr": "{name} : bien joué !",
+      "text": "{name}: nice pick!"
+    },
+    "pages.pickBan.badPick": {
+      "fr": "{name}, c'est non. Sa fiche : {lanes} · {value}.",
+      "text": "{name} doesn't fit. Their page says: {lanes} · {value}."
+    },
+    "pages.pickBan.input": {
+      "fr": "Nom d'un héros…",
+      "text": "Hero name…"
+    },
+    "pages.pickBan.noResult": {
+      "fr": "Aucun héros ne correspond.",
+      "text": "No hero matches."
+    },
+    "pages.pickBan.left": {
+      "fr": "{score} trouvés · {left} cases à jouer",
+      "text": "{score} found · {left} cells to play"
+    },
+    "pages.pickBan.stop": {
+      "fr": "Terminer la grille",
+      "text": "Finish the grid"
+    },
+    "pages.pickBan.perfect": {
+      "fr": "Draft parfaite !",
+      "text": "Perfect draft!"
+    },
+    "pages.pickBan.result": {
+      "fr": "{score} sur 9",
+      "text": "{score} out of 9"
+    },
+    "pages.pickBan.solution": {
+      "fr": "Les cases rouges montrent une réponse possible.",
+      "text": "Red cells show one possible answer."
+    },
+    "pages.draftSpy.lead": {
+      "fr": "Trois suspects par lane, quelques indices, une seule draft possible. Retrouvez les cinq héros adverses par la logique : tout est affiché à l'écran.",
+      "text": "Three suspects per lane, a few clues, only one possible draft. Find the five enemy heroes by logic: everything you need is on screen."
+    },
+    "pages.draftSpy.rule1": {
+      "fr": "Touchez un suspect par lane pour composer l'équipe adverse. Ses caractéristiques sont écrites sous son nom.",
+      "text": "Tap one suspect per lane to build the enemy team. Their traits are written under their name."
+    },
+    "pages.draftSpy.rule2": {
+      "fr": "Tous les indices sont vrais, et une seule équipe les respecte tous.",
+      "text": "Every clue is true, and only one team fits them all."
+    },
+    "pages.draftSpy.rule3": {
+      "fr": "Vous avez trois essais. Un essai raté dit combien de héros sont justes, sans dire lesquels.",
+      "text": "You have three tries. A wrong one tells how many heroes are right, not which ones."
+    },
+    "pages.draftSpy.rule4": {
+      "fr": "La difficulté monte du lundi au dimanche. Touchez un indice pour le barrer.",
+      "text": "It gets harder from Monday to Sunday. Tap a clue to cross it out."
+    },
+    "pages.draftSpy.q1": {
+      "fr": "Faut-il connaître tous les héros de Mobile Legends ?",
+      "text": "Do I need to know every Mobile Legends hero?"
+    },
+    "pages.draftSpy.a1": {
+      "fr": "Non. Genre, rôle, région, ressource, dégâts, portée et année de sortie sont affichés pour chaque suspect. Un débutant peut trouver par simple déduction.",
+      "text": "No. Gender, role, region, resource, damage, range and release year are shown for every suspect. A beginner can win by deduction alone."
+    },
+    "pages.draftSpy.q2": {
+      "fr": "Par quel indice commencer ?",
+      "text": "Which clue should I start with?"
+    },
+    "pages.draftSpy.a2": {
+      "fr": "Par celui qui élimine le plus de suspects : « Aucun » et « 5 sur 5 » barrent des noms tout de suite. Croisez ensuite les indices qui parlent de deux lanes.",
+      "text": "The one that rules out the most suspects: \"None\" and \"5 of 5\" cross out names at once. Then combine the clues about two lanes."
+    },
+    "pages.draftSpy.cluesTitle": {
+      "fr": "Les indices",
+      "text": "The clues"
+    },
+    "pages.draftSpy.clues.none": {
+      "fr": "Aucun des cinq · {field} : {value}",
+      "text": "None of the five · {field}: {value}"
+    },
+    "pages.draftSpy.clues.count": {
+      "fr": "{n} sur 5 exactement · {field} : {value}",
+      "text": "Exactly {n} of 5 · {field}: {value}"
+    },
+    "pages.draftSpy.clues.is": {
+      "fr": "{lane} · {field} : {value}",
+      "text": "{lane} · {field}: {value}"
+    },
+    "pages.draftSpy.clues.same": {
+      "fr": "{a} et {b} · en commun : {field}",
+      "text": "{a} and {b} · in common: {field}"
+    },
+    "pages.draftSpy.clues.before": {
+      "fr": "{a} : sorti une année avant {b}",
+      "text": "{a}: released in an earlier year than {b}"
+    },
+    "pages.draftSpy.submit": {
+      "fr": "Accuser cette équipe",
+      "text": "Accuse this team"
+    },
+    "pages.draftSpy.feedback": {
+      "fr": "Héros justes : {n} sur 5. Reprenez les indices.",
+      "text": "Right heroes: {n} of 5. Go over the clues again."
+    },
+    "pages.draftSpy.won": {
+      "fr": "Draft démasquée !",
+      "text": "Draft exposed!"
+    },
+    "pages.draftSpy.lost": {
+      "fr": "L'espion s'est échappé",
+      "text": "The spy got away"
+    },
+    "pages.exactGold.lead": {
+      "fr": "Choisissez trois objets qui coûtent exactement l'or du jour. Les prix sont cachés : à vous de vous en souvenir, ou de les déduire.",
+      "text": "Choose three items that cost exactly the day's gold. Prices are hidden: remember them, or work them out."
+    },
+    "pages.exactGold.rule1": {
+      "fr": "Touchez trois objets, puis payez : leur total doit tomber pile sur le budget.",
+      "text": "Tap three items, then pay: their total must land exactly on the budget."
+    },
+    "pages.exactGold.rule2": {
+      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
+      "text": "After each try, the game tells how much gold you are over or short."
+    },
+    "pages.exactGold.rule3": {
+      "fr": "Vous avez quatre essais, et un seul trio est juste.",
+      "text": "You have four tries, and only one trio is right."
+    },
+    "pages.exactGold.rule4": {
+      "fr": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
+      "text": "Prices are those of the in-game shop; they are shown at the end."
+    },
+    "pages.exactGold.q1": {
+      "fr": "D'où viennent les prix des objets ?",
+      "text": "Where do the item prices come from?"
+    },
+    "pages.exactGold.a1": {
+      "fr": "De la base d'objets de MLBBDex, relue chaque semaine. La partie du jour garde ses prix même si un patch sort entre-temps.",
+      "text": "From the MLBBDex item database, checked every week. The day's game keeps its prices even if a patch lands in the meantime."
+    },
+    "pages.exactGold.q2": {
+      "fr": "Une astuce pour trouver en moins d'essais ?",
+      "text": "Any tip to find it in fewer tries?"
+    },
+    "pages.exactGold.a2": {
+      "fr": "Au deuxième essai, ne changez qu'un objet : la différence entre les deux écarts donne l'écart de prix entre l'ancien et le nouveau.",
+      "text": "On your second try, change a single item: the change in the gap is the price difference between the old item and the new one."
+    },
+    "pages.exactGold.budget": {
+      "fr": "Budget du jour",
+      "text": "Today's budget"
+    },
+    "pages.exactGold.themes.all": {
+      "fr": "Toute la boutique",
+      "text": "The whole shop"
+    },
+    "pages.exactGold.themes.Attack": {
+      "fr": "Rayon attaque",
+      "text": "Attack shelf"
+    },
+    "pages.exactGold.themes.Magic": {
+      "fr": "Rayon magie",
+      "text": "Magic shelf"
+    },
+    "pages.exactGold.themes.Defense": {
+      "fr": "Rayon défense",
+      "text": "Defense shelf"
+    },
+    "pages.exactGold.submit": {
+      "fr": "Payer ({n}/{max})",
+      "text": "Pay ({n}/{max})"
+    },
+    "pages.exactGold.over": {
+      "fr": "{n} or de trop",
+      "text": "{n} gold over"
+    },
+    "pages.exactGold.under": {
+      "fr": "Il manque {n} or",
+      "text": "{n} gold short"
+    },
+    "pages.exactGold.exact": {
+      "fr": "Compte exact",
+      "text": "Exact amount"
+    },
+    "pages.exactGold.attempts": {
+      "fr": "Vos essais",
+      "text": "Your tries"
+    },
+    "pages.exactGold.won": {
+      "fr": "Compte exact !",
+      "text": "Exact amount!"
+    },
+    "pages.exactGold.lost": {
+      "fr": "Bourse vide",
+      "text": "Out of tries"
+    },
+    "pages.botUI.dailyPickBan": {
+      "fr": "Salon du Pick & Ban",
+      "text": "Pick & Ban channel"
+    },
+    "pages.botUI.dailyDraftSpy": {
+      "fr": "Salon de L'espion",
+      "text": "Draft Spy channel"
+    },
+    "pages.botUI.dailyExactGold": {
+      "fr": "Salon de Bourse pleine",
+      "text": "Exact Gold channel"
     }
   },
   "es": {
@@ -8827,8 +9291,8 @@
       "text": "necesitas Gestionar roles"
     },
     "pages.botUI.dailyLead": {
-      "fr": "Le MLBBdle et le quiz du jour, publiés une fois par jour avec un bouton Jouer.",
-      "text": "El MLBBdle y el quiz del día, publicados una vez al día con un botón Jugar."
+      "fr": "Les jeux du jour, publiés une fois par jour avec un bouton pour jouer. Un salon par jeu.",
+      "text": "Los juegos del día, publicados una vez al día con un botón para jugar. Un canal por juego."
     },
     "pages.botUI.statusAttention": {
       "fr": "À corriger",
@@ -13013,6 +13477,470 @@
     "pages.nickname.nextLead": {
       "fr": "Les trois meilleurs héros du moment, puis les jeux du jour.",
       "text": "Los tres mejores héroes del momento y los juegos de hoy."
+    },
+    "nav.pickBan.label": {
+      "fr": "Pick & Ban",
+      "text": "Pick & Ban"
+    },
+    "nav.pickBan.desc": {
+      "fr": "Neuf cases, neuf héros, cinq bannis",
+      "text": "Nueve casillas, nueve héroes, cinco baneados"
+    },
+    "nav.draftSpy.label": {
+      "fr": "L'espion",
+      "text": "Draft Spy"
+    },
+    "nav.draftSpy.desc": {
+      "fr": "Retrouvez la draft adverse",
+      "text": "Descubre el draft rival"
+    },
+    "nav.exactGold.label": {
+      "fr": "Bourse pleine",
+      "text": "Exact Gold"
+    },
+    "nav.exactGold.desc": {
+      "fr": "Trois objets, l'or exact",
+      "text": "Tres objetos, el oro exacto"
+    },
+    "nav.games.label": {
+      "fr": "Jeux MLBB",
+      "text": "Juegos MLBB"
+    },
+    "nav.games.desc": {
+      "fr": "Cinq jeux quotidiens",
+      "text": "Cinco juegos diarios"
+    },
+    "dailyNext.game": {
+      "fr": "{game} : pas encore joué aujourd'hui",
+      "text": "{game}: aún sin jugar hoy"
+    },
+    "dailyNext.play": {
+      "fr": "Jouer",
+      "text": "Jugar"
+    },
+    "home.daily.more": {
+      "fr": "Tous les jeux du jour",
+      "text": "Todos los juegos del día"
+    },
+    "pages.seo.pickBan.title": {
+      "fr": "Pick & Ban : la grille de héros Mobile Legends du jour",
+      "text": "Pick & Ban: la cuadrícula diaria de héroes de Mobile Legends"
+    },
+    "pages.seo.pickBan.description": {
+      "fr": "Remplissez 9 cases avec 9 héros Mobile Legends différents, selon la lane, la région, le rôle ou l'année, sans les 5 bannis. Nouvelle grille MLBB chaque jour.",
+      "text": "Completa 9 casillas con 9 héroes distintos de Mobile Legends según línea, región, rol o año, sin los 5 baneados. Una cuadrícula MLBB nueva cada día."
+    },
+    "pages.seo.draftSpy.title": {
+      "fr": "L'espion : le jeu de logique Mobile Legends du jour",
+      "text": "Draft Spy: el juego de lógica diario de Mobile Legends"
+    },
+    "pages.seo.draftSpy.description": {
+      "fr": "Trois suspects par lane, quelques indices et une seule draft possible : retrouvez l'équipe adverse en trois essais. Jeu de logique MLBB gratuit, chaque jour.",
+      "text": "Tres sospechosos por línea, unas pistas y un solo draft posible: descubre al equipo rival en tres intentos. Juego de lógica MLBB gratis, cada día."
+    },
+    "pages.seo.exactGold.title": {
+      "fr": "Bourse pleine : devinez le prix des objets Mobile Legends",
+      "text": "Exact Gold: adivina el precio de los objetos de Mobile Legends"
+    },
+    "pages.seo.exactGold.description": {
+      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets.",
+      "text": "Encuentra los tres objetos de MLBB que cuestan justo el oro del día, con precios ocultos y cuatro intentos. Un minuto al día para aprender los precios."
+    },
+    "pages.seo.games.title": {
+      "fr": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
+      "text": "Juegos de Mobile Legends: 5 juegos diarios gratis"
+    },
+    "pages.seo.games.description": {
+      "fr": "Cinq jeux MLBB gratuits dans le navigateur : MLBBdle, quiz, grille Pick & Ban, L'espion et Bourse pleine. De nouveaux défis chaque jour, sans inscription.",
+      "text": "Cinco juegos MLBB gratis en el navegador: MLBBdle, el quiz, la cuadrícula Pick & Ban, Draft Spy y Exact Gold. Retos nuevos cada día, sin registro."
+    },
+    "pages.games.title": {
+      "fr": "Jeux Mobile Legends",
+      "text": "Juegos de Mobile Legends"
+    },
+    "pages.games.lead": {
+      "fr": "Cinq petits jeux sur les héros et les objets de Mobile Legends: Bang Bang. Chacun change tous les jours à minuit UTC, se joue gratuitement dans le navigateur et tient en quelques minutes.",
+      "text": "Cinco juegos cortos sobre los héroes y objetos de Mobile Legends: Bang Bang. Cambian cada día a medianoche UTC, son gratis, se juegan en el navegador y duran unos minutos."
+    },
+    "pages.games.listTitle": {
+      "fr": "Les jeux du jour",
+      "text": "Los juegos de hoy"
+    },
+    "pages.dailyGame.mode": {
+      "fr": "Mode",
+      "text": "Modo"
+    },
+    "pages.dailyGame.daily": {
+      "fr": "Partie du jour",
+      "text": "Partida del día"
+    },
+    "pages.dailyGame.practice": {
+      "fr": "Entraînement",
+      "text": "Práctica"
+    },
+    "pages.dailyGame.practiceNumber": {
+      "fr": "Entraînement · partie {n}",
+      "text": "Práctica · partida {n}"
+    },
+    "pages.dailyGame.loading": {
+      "fr": "Je prépare la partie…",
+      "text": "Preparo la partida…"
+    },
+    "pages.dailyGame.loadError": {
+      "fr": "Je n'arrive pas à charger la partie. Vérifie ta connexion, puis réessaie.",
+      "text": "No consigo cargar la partida. Revisa tu conexión y vuelve a intentarlo."
+    },
+    "pages.dailyGame.retry": {
+      "fr": "Réessayer",
+      "text": "Reintentar"
+    },
+    "pages.dailyGame.number": {
+      "fr": "N° {n} · {date}",
+      "text": "N.º {n} · {date}"
+    },
+    "pages.dailyGame.share": {
+      "fr": "Partager mon résultat",
+      "text": "Compartir mi resultado"
+    },
+    "pages.dailyGame.copied": {
+      "fr": "Résultat copié : collez-le où vous voulez.",
+      "text": "Resultado copiado: pégalo donde quieras."
+    },
+    "pages.dailyGame.shared": {
+      "fr": "Résultat partagé.",
+      "text": "Resultado compartido."
+    },
+    "pages.dailyGame.error": {
+      "fr": "Je n'ai pas pu copier : sélectionne le résultat à la main.",
+      "text": "No he podido copiarlo: selecciona el resultado a mano."
+    },
+    "pages.dailyGame.next": {
+      "fr": "Prochaine partie dans",
+      "text": "Próxima partida en"
+    },
+    "pages.dailyGame.newPuzzle": {
+      "fr": "Jouer la nouvelle partie",
+      "text": "Jugar la nueva partida"
+    },
+    "pages.dailyGame.another": {
+      "fr": "Une autre partie",
+      "text": "Otra partida"
+    },
+    "pages.dailyGame.attempt": {
+      "fr": "Essai {n} sur {max}",
+      "text": "Intento {n} de {max}"
+    },
+    "pages.dailyGame.stats.played": {
+      "fr": "Parties jouées",
+      "text": "Partidas jugadas"
+    },
+    "pages.dailyGame.stats.streak": {
+      "fr": "Jours d'affilée",
+      "text": "Días seguidos"
+    },
+    "pages.dailyGame.stats.best": {
+      "fr": "Record",
+      "text": "Récord"
+    },
+    "pages.dailyGame.rulesTitle": {
+      "fr": "Comment jouer",
+      "text": "Cómo se juega"
+    },
+    "pages.dailyGame.ruleDaily": {
+      "fr": "Une nouvelle partie chaque jour à minuit UTC, la même pour tout le monde. Le mode entraînement en propose d'autres, sans toucher à vos statistiques.",
+      "text": "Una partida nueva cada día a medianoche UTC, la misma para todos. El modo práctica ofrece más, sin tocar tus estadísticas."
+    },
+    "pages.dailyGame.moreTitle": {
+      "fr": "D'autres jeux Mobile Legends",
+      "text": "Más juegos de Mobile Legends"
+    },
+    "pages.dailyGame.faqTitle": {
+      "fr": "Questions fréquentes",
+      "text": "Preguntas frecuentes"
+    },
+    "pages.dailyGame.q1": {
+      "fr": "À quelle heure arrive la nouvelle partie ?",
+      "text": "¿A qué hora llega la nueva partida?"
+    },
+    "pages.dailyGame.a1": {
+      "fr": "Chaque jour à minuit UTC, soit 1 h du matin à Paris en hiver et 2 h en été. Le compte à rebours s'affiche à la fin de la partie.",
+      "text": "Cada día a medianoche UTC: las 19:00 en Lima y Bogotá, las 18:00 en Ciudad de México. Al terminar verás una cuenta atrás."
+    },
+    "pages.dailyGame.q2": {
+      "fr": "Faut-il un compte ou une application ?",
+      "text": "¿Hace falta una cuenta o una aplicación?"
+    },
+    "pages.dailyGame.a2": {
+      "fr": "Non. Le jeu est gratuit et s'ouvre dans le navigateur, sur téléphone comme sur ordinateur. Vos parties et vos séries restent enregistrées dans ce navigateur.",
+      "text": "No. El juego es gratis y se abre en el navegador, en móvil y en ordenador. Tus partidas y rachas se guardan en este navegador."
+    },
+    "pages.pickBan.lead": {
+      "fr": "Trois lanes, trois critères, cinq héros bannis : remplissez les neuf cases avec neuf héros de Mobile Legends différents. Un seul essai par case.",
+      "text": "Tres líneas, tres criterios, cinco héroes baneados: completa las nueve casillas con nueve héroes distintos de Mobile Legends. Un solo intento por casilla."
+    },
+    "pages.pickBan.rule1": {
+      "fr": "Choisissez une case, puis un héros qui joue la lane de la ligne et répond au critère de la colonne.",
+      "text": "Elige una casilla y luego un héroe que juegue la línea de la fila y cumpla el criterio de la columna."
+    },
+    "pages.pickBan.rule2": {
+      "fr": "Chaque héros ne sert qu'une fois, et les cinq bannis du jour sont interdits.",
+      "text": "Cada héroe solo sirve una vez, y los cinco baneados del día están prohibidos."
+    },
+    "pages.pickBan.rule3": {
+      "fr": "Un essai par case : un mauvais choix la ferme.",
+      "text": "Un intento por casilla: si fallas, se cierra."
+    },
+    "pages.pickBan.rule4": {
+      "fr": "Les lanes sont celles de la fiche du héros sur MLBBDex, pas les picks surprises de la scène pro.",
+      "text": "Las líneas son las de la ficha del héroe en MLBBDex, no los picks sorpresa de la escena profesional."
+    },
+    "pages.pickBan.q1": {
+      "fr": "Y a-t-il une seule bonne réponse par case ?",
+      "text": "¿Hay una sola respuesta correcta por casilla?"
+    },
+    "pages.pickBan.a1": {
+      "fr": "Non, au moins trois héros conviennent à chaque case, bannis exclus. Quand la partie se termine, une réponse possible s'affiche dans les cases manquées.",
+      "text": "No, al menos tres héroes encajan en cada casilla sin contar los baneados. Al terminar, las casillas falladas muestran una respuesta posible."
+    },
+    "pages.pickBan.q2": {
+      "fr": "Comment réussir un 9 sur 9 ?",
+      "text": "¿Cómo conseguir un 9 de 9?"
+    },
+    "pages.pickBan.a2": {
+      "fr": "Commencez par la case la plus étroite, souvent une région, et gardez les héros qui jouent plusieurs lanes pour la fin : ils dépannent partout.",
+      "text": "Empieza por la casilla más difícil, a menudo una región, y guarda para el final a los héroes que juegan varias líneas: encajan casi en todas partes."
+    },
+    "pages.pickBan.since": {
+      "fr": "{year} ou après",
+      "text": "{year} o después"
+    },
+    "pages.pickBan.until": {
+      "fr": "{year} ou avant",
+      "text": "{year} o antes"
+    },
+    "pages.pickBan.banned": {
+      "fr": "Bannis",
+      "text": "Baneados"
+    },
+    "pages.pickBan.caption": {
+      "fr": "Grille de neuf cases : les lanes en lignes, les critères en colonnes",
+      "text": "Cuadrícula de nueve casillas: líneas en filas, criterios en columnas"
+    },
+    "pages.pickBan.right": {
+      "fr": "Juste",
+      "text": "Correcto"
+    },
+    "pages.pickBan.wrong": {
+      "fr": "Manqué",
+      "text": "Fallado"
+    },
+    "pages.pickBan.goodPick": {
+      "fr": "{name} : bien joué !",
+      "text": "{name}: ¡buen pick!"
+    },
+    "pages.pickBan.badPick": {
+      "fr": "{name}, c'est non. Sa fiche : {lanes} · {value}.",
+      "text": "{name} no encaja. Su ficha: {lanes} · {value}."
+    },
+    "pages.pickBan.input": {
+      "fr": "Nom d'un héros…",
+      "text": "Nombre de un héroe…"
+    },
+    "pages.pickBan.noResult": {
+      "fr": "Aucun héros ne correspond.",
+      "text": "Ningún héroe coincide."
+    },
+    "pages.pickBan.left": {
+      "fr": "{score} trouvés · {left} cases à jouer",
+      "text": "{score} acertadas · {left} casillas por jugar"
+    },
+    "pages.pickBan.stop": {
+      "fr": "Terminer la grille",
+      "text": "Terminar la cuadrícula"
+    },
+    "pages.pickBan.perfect": {
+      "fr": "Draft parfaite !",
+      "text": "¡Draft perfecto!"
+    },
+    "pages.pickBan.result": {
+      "fr": "{score} sur 9",
+      "text": "{score} de 9"
+    },
+    "pages.pickBan.solution": {
+      "fr": "Les cases rouges montrent une réponse possible.",
+      "text": "Las casillas rojas muestran una respuesta posible."
+    },
+    "pages.draftSpy.lead": {
+      "fr": "Trois suspects par lane, quelques indices, une seule draft possible. Retrouvez les cinq héros adverses par la logique : tout est affiché à l'écran.",
+      "text": "Tres sospechosos por línea, unas pistas, un solo draft posible. Descubre a los cinco héroes rivales con lógica: todo está en pantalla."
+    },
+    "pages.draftSpy.rule1": {
+      "fr": "Touchez un suspect par lane pour composer l'équipe adverse. Ses caractéristiques sont écrites sous son nom.",
+      "text": "Toca un sospechoso por línea para formar el equipo rival. Sus rasgos aparecen bajo su nombre."
+    },
+    "pages.draftSpy.rule2": {
+      "fr": "Tous les indices sont vrais, et une seule équipe les respecte tous.",
+      "text": "Todas las pistas son ciertas y solo un equipo las cumple todas."
+    },
+    "pages.draftSpy.rule3": {
+      "fr": "Vous avez trois essais. Un essai raté dit combien de héros sont justes, sans dire lesquels.",
+      "text": "Tienes tres intentos. Uno fallido te dice cuántos héroes son correctos, no cuáles."
+    },
+    "pages.draftSpy.rule4": {
+      "fr": "La difficulté monte du lundi au dimanche. Touchez un indice pour le barrer.",
+      "text": "La dificultad sube de lunes a domingo. Toca una pista para tacharla."
+    },
+    "pages.draftSpy.q1": {
+      "fr": "Faut-il connaître tous les héros de Mobile Legends ?",
+      "text": "¿Hay que conocer a todos los héroes de Mobile Legends?"
+    },
+    "pages.draftSpy.a1": {
+      "fr": "Non. Genre, rôle, région, ressource, dégâts, portée et année de sortie sont affichés pour chaque suspect. Un débutant peut trouver par simple déduction.",
+      "text": "No. Género, rol, región, recurso, daño, alcance y año de salida aparecen en cada sospechoso. Un principiante puede ganar solo por deducción."
+    },
+    "pages.draftSpy.q2": {
+      "fr": "Par quel indice commencer ?",
+      "text": "¿Por qué pista empezar?"
+    },
+    "pages.draftSpy.a2": {
+      "fr": "Par celui qui élimine le plus de suspects : « Aucun » et « 5 sur 5 » barrent des noms tout de suite. Croisez ensuite les indices qui parlent de deux lanes.",
+      "text": "Por la que descarte más sospechosos: «Ninguno» y «5 de 5» tachan nombres al momento. Después cruza las pistas que hablan de dos líneas."
+    },
+    "pages.draftSpy.cluesTitle": {
+      "fr": "Les indices",
+      "text": "Las pistas"
+    },
+    "pages.draftSpy.clues.none": {
+      "fr": "Aucun des cinq · {field} : {value}",
+      "text": "Ninguno de los cinco · {field}: {value}"
+    },
+    "pages.draftSpy.clues.count": {
+      "fr": "{n} sur 5 exactement · {field} : {value}",
+      "text": "Exactamente {n} de 5 · {field}: {value}"
+    },
+    "pages.draftSpy.clues.is": {
+      "fr": "{lane} · {field} : {value}",
+      "text": "{lane} · {field}: {value}"
+    },
+    "pages.draftSpy.clues.same": {
+      "fr": "{a} et {b} · en commun : {field}",
+      "text": "{a} y {b} · en común: {field}"
+    },
+    "pages.draftSpy.clues.before": {
+      "fr": "{a} : sorti une année avant {b}",
+      "text": "{a}: salió en un año anterior a {b}"
+    },
+    "pages.draftSpy.submit": {
+      "fr": "Accuser cette équipe",
+      "text": "Acusar a este equipo"
+    },
+    "pages.draftSpy.feedback": {
+      "fr": "Héros justes : {n} sur 5. Reprenez les indices.",
+      "text": "Héroes correctos: {n} de 5. Repasa las pistas."
+    },
+    "pages.draftSpy.won": {
+      "fr": "Draft démasquée !",
+      "text": "¡Draft descubierto!"
+    },
+    "pages.draftSpy.lost": {
+      "fr": "L'espion s'est échappé",
+      "text": "El espía ha escapado"
+    },
+    "pages.exactGold.lead": {
+      "fr": "Choisissez trois objets qui coûtent exactement l'or du jour. Les prix sont cachés : à vous de vous en souvenir, ou de les déduire.",
+      "text": "Elige tres objetos que cuesten justo el oro del día. Los precios están ocultos: recuérdalos o dedúcelos."
+    },
+    "pages.exactGold.rule1": {
+      "fr": "Touchez trois objets, puis payez : leur total doit tomber pile sur le budget.",
+      "text": "Toca tres objetos y paga: el total debe coincidir con el presupuesto."
+    },
+    "pages.exactGold.rule2": {
+      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
+      "text": "Tras cada intento, el juego indica cuánto oro sobra o falta."
+    },
+    "pages.exactGold.rule3": {
+      "fr": "Vous avez quatre essais, et un seul trio est juste.",
+      "text": "Tienes cuatro intentos y solo un trío es correcto."
+    },
+    "pages.exactGold.rule4": {
+      "fr": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
+      "text": "Los precios son los de la tienda del juego; se muestran al final."
+    },
+    "pages.exactGold.q1": {
+      "fr": "D'où viennent les prix des objets ?",
+      "text": "¿De dónde salen los precios de los objetos?"
+    },
+    "pages.exactGold.a1": {
+      "fr": "De la base d'objets de MLBBDex, relue chaque semaine. La partie du jour garde ses prix même si un patch sort entre-temps.",
+      "text": "De la base de objetos de MLBBDex, revisada cada semana. La partida del día conserva sus precios aunque salga un parche."
+    },
+    "pages.exactGold.q2": {
+      "fr": "Une astuce pour trouver en moins d'essais ?",
+      "text": "¿Algún truco para acertar en menos intentos?"
+    },
+    "pages.exactGold.a2": {
+      "fr": "Au deuxième essai, ne changez qu'un objet : la différence entre les deux écarts donne l'écart de prix entre l'ancien et le nouveau.",
+      "text": "En el segundo intento cambia un solo objeto: lo que varía la diferencia es la distancia de precio entre el antiguo y el nuevo."
+    },
+    "pages.exactGold.budget": {
+      "fr": "Budget du jour",
+      "text": "Presupuesto del día"
+    },
+    "pages.exactGold.themes.all": {
+      "fr": "Toute la boutique",
+      "text": "Toda la tienda"
+    },
+    "pages.exactGold.themes.Attack": {
+      "fr": "Rayon attaque",
+      "text": "Sección de ataque"
+    },
+    "pages.exactGold.themes.Magic": {
+      "fr": "Rayon magie",
+      "text": "Sección de magia"
+    },
+    "pages.exactGold.themes.Defense": {
+      "fr": "Rayon défense",
+      "text": "Sección de defensa"
+    },
+    "pages.exactGold.submit": {
+      "fr": "Payer ({n}/{max})",
+      "text": "Pagar ({n}/{max})"
+    },
+    "pages.exactGold.over": {
+      "fr": "{n} or de trop",
+      "text": "Sobran {n} de oro"
+    },
+    "pages.exactGold.under": {
+      "fr": "Il manque {n} or",
+      "text": "Faltan {n} de oro"
+    },
+    "pages.exactGold.exact": {
+      "fr": "Compte exact",
+      "text": "Cuenta exacta"
+    },
+    "pages.exactGold.attempts": {
+      "fr": "Vos essais",
+      "text": "Tus intentos"
+    },
+    "pages.exactGold.won": {
+      "fr": "Compte exact !",
+      "text": "¡Cuenta exacta!"
+    },
+    "pages.exactGold.lost": {
+      "fr": "Bourse vide",
+      "text": "Sin más intentos"
+    },
+    "pages.botUI.dailyPickBan": {
+      "fr": "Salon du Pick & Ban",
+      "text": "Canal de Pick & Ban"
+    },
+    "pages.botUI.dailyDraftSpy": {
+      "fr": "Salon de L'espion",
+      "text": "Canal de Draft Spy"
+    },
+    "pages.botUI.dailyExactGold": {
+      "fr": "Salon de Bourse pleine",
+      "text": "Canal de Exact Gold"
     }
   },
   "id": {
@@ -15661,8 +16589,8 @@
       "text": "Anda perlu Kelola Peran"
     },
     "pages.botUI.dailyLead": {
-      "fr": "Le MLBBdle et le quiz du jour, publiés une fois par jour avec un bouton Jouer.",
-      "text": "MLBBdle dan kuis hari ini, diposting sekali sehari dengan tombol Main."
+      "fr": "Les jeux du jour, publiés une fois par jour avec un bouton pour jouer. Un salon par jeu.",
+      "text": "Game harian, dikirim sekali sehari dengan tombol untuk bermain. Satu channel per game."
     },
     "pages.botUI.statusOn": {
       "fr": "Activé",
@@ -20095,6 +21023,470 @@
     "loginForm.errors.slow": {
       "fr": "Le service du jeu met trop de temps à répondre. Réessayez dans un instant.",
       "text": "Layanan game terlalu lama merespons. Coba lagi sebentar lagi."
+    },
+    "nav.pickBan.label": {
+      "fr": "Pick & Ban",
+      "text": "Pick & Ban"
+    },
+    "nav.pickBan.desc": {
+      "fr": "Neuf cases, neuf héros, cinq bannis",
+      "text": "Sembilan kotak, sembilan hero, lima ban"
+    },
+    "nav.draftSpy.label": {
+      "fr": "L'espion",
+      "text": "Draft Spy"
+    },
+    "nav.draftSpy.desc": {
+      "fr": "Retrouvez la draft adverse",
+      "text": "Bongkar draft lawan"
+    },
+    "nav.exactGold.label": {
+      "fr": "Bourse pleine",
+      "text": "Exact Gold"
+    },
+    "nav.exactGold.desc": {
+      "fr": "Trois objets, l'or exact",
+      "text": "Tiga item, gold yang pas"
+    },
+    "nav.games.label": {
+      "fr": "Jeux MLBB",
+      "text": "Game MLBB"
+    },
+    "nav.games.desc": {
+      "fr": "Cinq jeux quotidiens",
+      "text": "Lima game harian"
+    },
+    "dailyNext.game": {
+      "fr": "{game} : pas encore joué aujourd'hui",
+      "text": "{game}: belum dimainkan hari ini"
+    },
+    "dailyNext.play": {
+      "fr": "Jouer",
+      "text": "Main"
+    },
+    "home.daily.more": {
+      "fr": "Tous les jeux du jour",
+      "text": "Semua game harian"
+    },
+    "pages.seo.pickBan.title": {
+      "fr": "Pick & Ban : la grille de héros Mobile Legends du jour",
+      "text": "Pick & Ban: grid hero Mobile Legends harian"
+    },
+    "pages.seo.pickBan.description": {
+      "fr": "Remplissez 9 cases avec 9 héros Mobile Legends différents, selon la lane, la région, le rôle ou l'année, sans les 5 bannis. Nouvelle grille MLBB chaque jour.",
+      "text": "Isi 9 kotak dengan 9 hero Mobile Legends berbeda menurut lane, wilayah, role, atau tahun rilis, tanpa 5 hero yang di-ban. Grid MLBB baru setiap hari."
+    },
+    "pages.seo.draftSpy.title": {
+      "fr": "L'espion : le jeu de logique Mobile Legends du jour",
+      "text": "Draft Spy: game logika Mobile Legends harian"
+    },
+    "pages.seo.draftSpy.description": {
+      "fr": "Trois suspects par lane, quelques indices et une seule draft possible : retrouvez l'équipe adverse en trois essais. Jeu de logique MLBB gratuit, chaque jour.",
+      "text": "Tiga tersangka per lane, beberapa petunjuk, dan hanya satu draft yang mungkin: temukan tim lawan dalam tiga percobaan. Game logika MLBB gratis tiap hari."
+    },
+    "pages.seo.exactGold.title": {
+      "fr": "Bourse pleine : devinez le prix des objets Mobile Legends",
+      "text": "Exact Gold: tebak harga item Mobile Legends"
+    },
+    "pages.seo.exactGold.description": {
+      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets.",
+      "text": "Temukan tiga item MLBB yang harganya pas dengan gold hari ini, harga disembunyikan, empat percobaan. Satu menit sehari untuk hafal harga item."
+    },
+    "pages.seo.games.title": {
+      "fr": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
+      "text": "Game Mobile Legends: 5 game harian gratis"
+    },
+    "pages.seo.games.description": {
+      "fr": "Cinq jeux MLBB gratuits dans le navigateur : MLBBdle, quiz, grille Pick & Ban, L'espion et Bourse pleine. De nouveaux défis chaque jour, sans inscription.",
+      "text": "Lima game MLBB gratis di browser: MLBBdle, kuis harian, grid Pick & Ban, Draft Spy, dan Exact Gold. Tantangan baru setiap hari, tanpa daftar."
+    },
+    "pages.games.title": {
+      "fr": "Jeux Mobile Legends",
+      "text": "Game Mobile Legends"
+    },
+    "pages.games.lead": {
+      "fr": "Cinq petits jeux sur les héros et les objets de Mobile Legends: Bang Bang. Chacun change tous les jours à minuit UTC, se joue gratuitement dans le navigateur et tient en quelques minutes.",
+      "text": "Lima game singkat tentang hero dan item Mobile Legends: Bang Bang. Semuanya berganti setiap hari pukul 00.00 UTC, gratis di browser, dan selesai dalam beberapa menit."
+    },
+    "pages.games.listTitle": {
+      "fr": "Les jeux du jour",
+      "text": "Game hari ini"
+    },
+    "pages.dailyGame.mode": {
+      "fr": "Mode",
+      "text": "Mode"
+    },
+    "pages.dailyGame.daily": {
+      "fr": "Partie du jour",
+      "text": "Game hari ini"
+    },
+    "pages.dailyGame.practice": {
+      "fr": "Entraînement",
+      "text": "Latihan"
+    },
+    "pages.dailyGame.practiceNumber": {
+      "fr": "Entraînement · partie {n}",
+      "text": "Latihan · game {n}"
+    },
+    "pages.dailyGame.loading": {
+      "fr": "Je prépare la partie…",
+      "text": "Menyiapkan game…"
+    },
+    "pages.dailyGame.loadError": {
+      "fr": "Je n'arrive pas à charger la partie. Vérifie ta connexion, puis réessaie.",
+      "text": "Aku tidak bisa memuat game. Periksa koneksimu, lalu coba lagi."
+    },
+    "pages.dailyGame.retry": {
+      "fr": "Réessayer",
+      "text": "Coba lagi"
+    },
+    "pages.dailyGame.number": {
+      "fr": "N° {n} · {date}",
+      "text": "No. {n} · {date}"
+    },
+    "pages.dailyGame.share": {
+      "fr": "Partager mon résultat",
+      "text": "Bagikan hasilku"
+    },
+    "pages.dailyGame.copied": {
+      "fr": "Résultat copié : collez-le où vous voulez.",
+      "text": "Hasil disalin: tempel di mana saja."
+    },
+    "pages.dailyGame.shared": {
+      "fr": "Résultat partagé.",
+      "text": "Hasil dibagikan."
+    },
+    "pages.dailyGame.error": {
+      "fr": "Je n'ai pas pu copier : sélectionne le résultat à la main.",
+      "text": "Aku gagal menyalin: pilih hasilnya secara manual."
+    },
+    "pages.dailyGame.next": {
+      "fr": "Prochaine partie dans",
+      "text": "Game berikutnya dalam"
+    },
+    "pages.dailyGame.newPuzzle": {
+      "fr": "Jouer la nouvelle partie",
+      "text": "Mainkan game baru"
+    },
+    "pages.dailyGame.another": {
+      "fr": "Une autre partie",
+      "text": "Game lain"
+    },
+    "pages.dailyGame.attempt": {
+      "fr": "Essai {n} sur {max}",
+      "text": "Percobaan {n} dari {max}"
+    },
+    "pages.dailyGame.stats.played": {
+      "fr": "Parties jouées",
+      "text": "Game dimainkan"
+    },
+    "pages.dailyGame.stats.streak": {
+      "fr": "Jours d'affilée",
+      "text": "Hari beruntun"
+    },
+    "pages.dailyGame.stats.best": {
+      "fr": "Record",
+      "text": "Rekor"
+    },
+    "pages.dailyGame.rulesTitle": {
+      "fr": "Comment jouer",
+      "text": "Cara bermain"
+    },
+    "pages.dailyGame.ruleDaily": {
+      "fr": "Une nouvelle partie chaque jour à minuit UTC, la même pour tout le monde. Le mode entraînement en propose d'autres, sans toucher à vos statistiques.",
+      "text": "Game baru setiap hari pukul 00.00 UTC, sama untuk semua orang. Mode latihan punya game lain tanpa mengubah statistikmu."
+    },
+    "pages.dailyGame.moreTitle": {
+      "fr": "D'autres jeux Mobile Legends",
+      "text": "Game Mobile Legends lainnya"
+    },
+    "pages.dailyGame.faqTitle": {
+      "fr": "Questions fréquentes",
+      "text": "Pertanyaan umum"
+    },
+    "pages.dailyGame.q1": {
+      "fr": "À quelle heure arrive la nouvelle partie ?",
+      "text": "Jam berapa game baru muncul?"
+    },
+    "pages.dailyGame.a1": {
+      "fr": "Chaque jour à minuit UTC, soit 1 h du matin à Paris en hiver et 2 h en été. Le compte à rebours s'affiche à la fin de la partie.",
+      "text": "Setiap hari pukul 00.00 UTC, yaitu pukul 07.00 WIB, 08.00 WITA, dan 09.00 WIT. Hitung mundur tampil di akhir game."
+    },
+    "pages.dailyGame.q2": {
+      "fr": "Faut-il un compte ou une application ?",
+      "text": "Perlu akun atau aplikasi?"
+    },
+    "pages.dailyGame.a2": {
+      "fr": "Non. Le jeu est gratuit et s'ouvre dans le navigateur, sur téléphone comme sur ordinateur. Vos parties et vos séries restent enregistrées dans ce navigateur.",
+      "text": "Tidak. Game ini gratis dan terbuka di browser, di HP maupun komputer. Game dan hari beruntunmu tersimpan di browser ini."
+    },
+    "pages.pickBan.lead": {
+      "fr": "Trois lanes, trois critères, cinq héros bannis : remplissez les neuf cases avec neuf héros de Mobile Legends différents. Un seul essai par case.",
+      "text": "Tiga lane, tiga kriteria, lima hero di-ban: isi sembilan kotak dengan sembilan hero Mobile Legends yang berbeda. Satu percobaan per kotak."
+    },
+    "pages.pickBan.rule1": {
+      "fr": "Choisissez une case, puis un héros qui joue la lane de la ligne et répond au critère de la colonne.",
+      "text": "Pilih kotak, lalu hero yang bermain di lane barisnya dan cocok dengan kriteria kolomnya."
+    },
+    "pages.pickBan.rule2": {
+      "fr": "Chaque héros ne sert qu'une fois, et les cinq bannis du jour sont interdits.",
+      "text": "Setiap hero hanya bisa dipakai sekali, dan lima hero yang di-ban hari ini dilarang."
+    },
+    "pages.pickBan.rule3": {
+      "fr": "Un essai par case : un mauvais choix la ferme.",
+      "text": "Satu percobaan per kotak: salah pilih, kotaknya tertutup."
+    },
+    "pages.pickBan.rule4": {
+      "fr": "Les lanes sont celles de la fiche du héros sur MLBBDex, pas les picks surprises de la scène pro.",
+      "text": "Lane mengikuti halaman hero di MLBBDex, bukan pick kejutan dari ajang pro."
+    },
+    "pages.pickBan.q1": {
+      "fr": "Y a-t-il une seule bonne réponse par case ?",
+      "text": "Apakah hanya ada satu jawaban benar per kotak?"
+    },
+    "pages.pickBan.a1": {
+      "fr": "Non, au moins trois héros conviennent à chaque case, bannis exclus. Quand la partie se termine, une réponse possible s'affiche dans les cases manquées.",
+      "text": "Tidak, minimal tiga hero cocok di setiap kotak di luar yang di-ban. Saat game selesai, kotak yang meleset menampilkan satu jawaban yang mungkin."
+    },
+    "pages.pickBan.q2": {
+      "fr": "Comment réussir un 9 sur 9 ?",
+      "text": "Bagaimana cara dapat 9 dari 9?"
+    },
+    "pages.pickBan.a2": {
+      "fr": "Commencez par la case la plus étroite, souvent une région, et gardez les héros qui jouent plusieurs lanes pour la fin : ils dépannent partout.",
+      "text": "Mulai dari kotak tersempit, sering kali wilayah, dan simpan hero yang bisa main di beberapa lane untuk akhir: mereka cocok hampir di mana saja."
+    },
+    "pages.pickBan.since": {
+      "fr": "{year} ou après",
+      "text": "{year} atau sesudahnya"
+    },
+    "pages.pickBan.until": {
+      "fr": "{year} ou avant",
+      "text": "{year} atau sebelumnya"
+    },
+    "pages.pickBan.banned": {
+      "fr": "Bannis",
+      "text": "Di-ban"
+    },
+    "pages.pickBan.caption": {
+      "fr": "Grille de neuf cases : les lanes en lignes, les critères en colonnes",
+      "text": "Grid sembilan kotak: lane di baris, kriteria di kolom"
+    },
+    "pages.pickBan.right": {
+      "fr": "Juste",
+      "text": "Benar"
+    },
+    "pages.pickBan.wrong": {
+      "fr": "Manqué",
+      "text": "Meleset"
+    },
+    "pages.pickBan.goodPick": {
+      "fr": "{name} : bien joué !",
+      "text": "{name}: pick yang bagus!"
+    },
+    "pages.pickBan.badPick": {
+      "fr": "{name}, c'est non. Sa fiche : {lanes} · {value}.",
+      "text": "{name} tidak cocok. Datanya: {lanes} · {value}."
+    },
+    "pages.pickBan.input": {
+      "fr": "Nom d'un héros…",
+      "text": "Nama hero…"
+    },
+    "pages.pickBan.noResult": {
+      "fr": "Aucun héros ne correspond.",
+      "text": "Tidak ada hero yang cocok."
+    },
+    "pages.pickBan.left": {
+      "fr": "{score} trouvés · {left} cases à jouer",
+      "text": "{score} benar · {left} kotak tersisa"
+    },
+    "pages.pickBan.stop": {
+      "fr": "Terminer la grille",
+      "text": "Selesaikan grid"
+    },
+    "pages.pickBan.perfect": {
+      "fr": "Draft parfaite !",
+      "text": "Draft sempurna!"
+    },
+    "pages.pickBan.result": {
+      "fr": "{score} sur 9",
+      "text": "{score} dari 9"
+    },
+    "pages.pickBan.solution": {
+      "fr": "Les cases rouges montrent une réponse possible.",
+      "text": "Kotak merah menampilkan satu jawaban yang mungkin."
+    },
+    "pages.draftSpy.lead": {
+      "fr": "Trois suspects par lane, quelques indices, une seule draft possible. Retrouvez les cinq héros adverses par la logique : tout est affiché à l'écran.",
+      "text": "Tiga tersangka per lane, beberapa petunjuk, hanya satu draft yang mungkin. Temukan lima hero lawan dengan logika: semuanya ada di layar."
+    },
+    "pages.draftSpy.rule1": {
+      "fr": "Touchez un suspect par lane pour composer l'équipe adverse. Ses caractéristiques sont écrites sous son nom.",
+      "text": "Ketuk satu tersangka per lane untuk menyusun tim lawan. Ciri-cirinya tertulis di bawah namanya."
+    },
+    "pages.draftSpy.rule2": {
+      "fr": "Tous les indices sont vrais, et une seule équipe les respecte tous.",
+      "text": "Semua petunjuk benar, dan hanya satu tim yang cocok dengan semuanya."
+    },
+    "pages.draftSpy.rule3": {
+      "fr": "Vous avez trois essais. Un essai raté dit combien de héros sont justes, sans dire lesquels.",
+      "text": "Kamu punya tiga percobaan. Percobaan yang salah memberi tahu berapa hero yang benar, bukan yang mana."
+    },
+    "pages.draftSpy.rule4": {
+      "fr": "La difficulté monte du lundi au dimanche. Touchez un indice pour le barrer.",
+      "text": "Makin sulit dari Senin sampai Minggu. Ketuk petunjuk untuk mencoretnya."
+    },
+    "pages.draftSpy.q1": {
+      "fr": "Faut-il connaître tous les héros de Mobile Legends ?",
+      "text": "Harus kenal semua hero Mobile Legends?"
+    },
+    "pages.draftSpy.a1": {
+      "fr": "Non. Genre, rôle, région, ressource, dégâts, portée et année de sortie sont affichés pour chaque suspect. Un débutant peut trouver par simple déduction.",
+      "text": "Tidak. Gender, role, wilayah, sumber daya, damage, jangkauan, dan tahun rilis tertulis untuk setiap tersangka. Pemula pun bisa menang lewat deduksi."
+    },
+    "pages.draftSpy.q2": {
+      "fr": "Par quel indice commencer ?",
+      "text": "Mulai dari petunjuk yang mana?"
+    },
+    "pages.draftSpy.a2": {
+      "fr": "Par celui qui élimine le plus de suspects : « Aucun » et « 5 sur 5 » barrent des noms tout de suite. Croisez ensuite les indices qui parlent de deux lanes.",
+      "text": "Yang paling banyak menyingkirkan tersangka: \"Tidak ada\" dan \"5 dari 5\" langsung mencoret nama. Lalu gabungkan petunjuk tentang dua lane."
+    },
+    "pages.draftSpy.cluesTitle": {
+      "fr": "Les indices",
+      "text": "Petunjuk"
+    },
+    "pages.draftSpy.clues.none": {
+      "fr": "Aucun des cinq · {field} : {value}",
+      "text": "Tidak ada dari kelimanya · {field}: {value}"
+    },
+    "pages.draftSpy.clues.count": {
+      "fr": "{n} sur 5 exactement · {field} : {value}",
+      "text": "Tepat {n} dari 5 · {field}: {value}"
+    },
+    "pages.draftSpy.clues.is": {
+      "fr": "{lane} · {field} : {value}",
+      "text": "{lane} · {field}: {value}"
+    },
+    "pages.draftSpy.clues.same": {
+      "fr": "{a} et {b} · en commun : {field}",
+      "text": "{a} dan {b} · sama: {field}"
+    },
+    "pages.draftSpy.clues.before": {
+      "fr": "{a} : sorti une année avant {b}",
+      "text": "{a}: rilis di tahun lebih awal daripada {b}"
+    },
+    "pages.draftSpy.submit": {
+      "fr": "Accuser cette équipe",
+      "text": "Tuduh tim ini"
+    },
+    "pages.draftSpy.feedback": {
+      "fr": "Héros justes : {n} sur 5. Reprenez les indices.",
+      "text": "Hero yang benar: {n} dari 5. Baca lagi petunjuknya."
+    },
+    "pages.draftSpy.won": {
+      "fr": "Draft démasquée !",
+      "text": "Draft terbongkar!"
+    },
+    "pages.draftSpy.lost": {
+      "fr": "L'espion s'est échappé",
+      "text": "Mata-matanya lolos"
+    },
+    "pages.exactGold.lead": {
+      "fr": "Choisissez trois objets qui coûtent exactement l'or du jour. Les prix sont cachés : à vous de vous en souvenir, ou de les déduire.",
+      "text": "Pilih tiga item yang harganya pas dengan gold hari ini. Harga disembunyikan: ingat-ingat, atau simpulkan sendiri."
+    },
+    "pages.exactGold.rule1": {
+      "fr": "Touchez trois objets, puis payez : leur total doit tomber pile sur le budget.",
+      "text": "Ketuk tiga item, lalu bayar: totalnya harus tepat sama dengan anggaran."
+    },
+    "pages.exactGold.rule2": {
+      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
+      "text": "Setelah setiap percobaan, game memberi tahu kelebihan atau kekurangan gold."
+    },
+    "pages.exactGold.rule3": {
+      "fr": "Vous avez quatre essais, et un seul trio est juste.",
+      "text": "Kamu punya empat percobaan, dan hanya satu trio yang benar."
+    },
+    "pages.exactGold.rule4": {
+      "fr": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
+      "text": "Harga mengikuti toko di dalam game; ditampilkan di akhir."
+    },
+    "pages.exactGold.q1": {
+      "fr": "D'où viennent les prix des objets ?",
+      "text": "Dari mana harga itemnya?"
+    },
+    "pages.exactGold.a1": {
+      "fr": "De la base d'objets de MLBBDex, relue chaque semaine. La partie du jour garde ses prix même si un patch sort entre-temps.",
+      "text": "Dari database item MLBBDex yang dicek setiap minggu. Game hari ini tetap memakai harganya walau ada patch baru."
+    },
+    "pages.exactGold.q2": {
+      "fr": "Une astuce pour trouver en moins d'essais ?",
+      "text": "Ada tips agar lebih cepat ketemu?"
+    },
+    "pages.exactGold.a2": {
+      "fr": "Au deuxième essai, ne changez qu'un objet : la différence entre les deux écarts donne l'écart de prix entre l'ancien et le nouveau.",
+      "text": "Di percobaan kedua, ganti satu item saja: perubahan selisihnya adalah beda harga antara item lama dan yang baru."
+    },
+    "pages.exactGold.budget": {
+      "fr": "Budget du jour",
+      "text": "Anggaran hari ini"
+    },
+    "pages.exactGold.themes.all": {
+      "fr": "Toute la boutique",
+      "text": "Seluruh toko"
+    },
+    "pages.exactGold.themes.Attack": {
+      "fr": "Rayon attaque",
+      "text": "Rak attack"
+    },
+    "pages.exactGold.themes.Magic": {
+      "fr": "Rayon magie",
+      "text": "Rak magic"
+    },
+    "pages.exactGold.themes.Defense": {
+      "fr": "Rayon défense",
+      "text": "Rak defense"
+    },
+    "pages.exactGold.submit": {
+      "fr": "Payer ({n}/{max})",
+      "text": "Bayar ({n}/{max})"
+    },
+    "pages.exactGold.over": {
+      "fr": "{n} or de trop",
+      "text": "Kelebihan {n} gold"
+    },
+    "pages.exactGold.under": {
+      "fr": "Il manque {n} or",
+      "text": "Kurang {n} gold"
+    },
+    "pages.exactGold.exact": {
+      "fr": "Compte exact",
+      "text": "Jumlah pas"
+    },
+    "pages.exactGold.attempts": {
+      "fr": "Vos essais",
+      "text": "Percobaanmu"
+    },
+    "pages.exactGold.won": {
+      "fr": "Compte exact !",
+      "text": "Jumlah pas!"
+    },
+    "pages.exactGold.lost": {
+      "fr": "Bourse vide",
+      "text": "Percobaan habis"
+    },
+    "pages.botUI.dailyPickBan": {
+      "fr": "Salon du Pick & Ban",
+      "text": "Channel Pick & Ban"
+    },
+    "pages.botUI.dailyDraftSpy": {
+      "fr": "Salon de L'espion",
+      "text": "Channel Draft Spy"
+    },
+    "pages.botUI.dailyExactGold": {
+      "fr": "Salon de Bourse pleine",
+      "text": "Channel Exact Gold"
     }
   },
   "it": {
@@ -20895,8 +22287,8 @@
       "text": "sopra il tuo ruolo"
     },
     "pages.botUI.dailyLead": {
-      "fr": "Le MLBBdle et le quiz du jour, publiés une fois par jour avec un bouton Jouer.",
-      "text": "L'MLBBdle e il quiz del giorno, pubblicati una volta al giorno con un pulsante Gioca."
+      "fr": "Les jeux du jour, publiés une fois par jour avec un bouton pour jouer. Un salon par jeu.",
+      "text": "I giochi del giorno, pubblicati una volta al giorno con un pulsante per giocare. Un canale per gioco."
     },
     "pages.botUI.statusOn": {
       "fr": "Activé",
@@ -25037,6 +26429,470 @@
     "loginForm.errors.slow": {
       "fr": "Le service du jeu met trop de temps à répondre. Réessayez dans un instant.",
       "text": "Il servizio del gioco impiega troppo a rispondere. Riprova tra un attimo."
+    },
+    "nav.pickBan.label": {
+      "fr": "Pick & Ban",
+      "text": "Pick & Ban"
+    },
+    "nav.pickBan.desc": {
+      "fr": "Neuf cases, neuf héros, cinq bannis",
+      "text": "Nove caselle, nove eroi, cinque ban"
+    },
+    "nav.draftSpy.label": {
+      "fr": "L'espion",
+      "text": "Draft Spy"
+    },
+    "nav.draftSpy.desc": {
+      "fr": "Retrouvez la draft adverse",
+      "text": "Scopri il draft avversario"
+    },
+    "nav.exactGold.label": {
+      "fr": "Bourse pleine",
+      "text": "Exact Gold"
+    },
+    "nav.exactGold.desc": {
+      "fr": "Trois objets, l'or exact",
+      "text": "Tre oggetti, l'oro esatto"
+    },
+    "nav.games.label": {
+      "fr": "Jeux MLBB",
+      "text": "Giochi MLBB"
+    },
+    "nav.games.desc": {
+      "fr": "Cinq jeux quotidiens",
+      "text": "Cinque giochi quotidiani"
+    },
+    "dailyNext.game": {
+      "fr": "{game} : pas encore joué aujourd'hui",
+      "text": "{game}: non ancora giocato oggi"
+    },
+    "dailyNext.play": {
+      "fr": "Jouer",
+      "text": "Gioca"
+    },
+    "home.daily.more": {
+      "fr": "Tous les jeux du jour",
+      "text": "Tutti i giochi del giorno"
+    },
+    "pages.seo.pickBan.title": {
+      "fr": "Pick & Ban : la grille de héros Mobile Legends du jour",
+      "text": "Pick & Ban: la griglia di eroi Mobile Legends del giorno"
+    },
+    "pages.seo.pickBan.description": {
+      "fr": "Remplissez 9 cases avec 9 héros Mobile Legends différents, selon la lane, la région, le rôle ou l'année, sans les 5 bannis. Nouvelle grille MLBB chaque jour.",
+      "text": "Riempi 9 caselle con 9 eroi diversi di Mobile Legends per corsia, regione, ruolo o anno, senza i 5 bannati. Una nuova griglia MLBB ogni giorno."
+    },
+    "pages.seo.draftSpy.title": {
+      "fr": "L'espion : le jeu de logique Mobile Legends du jour",
+      "text": "Draft Spy: il gioco di logica Mobile Legends del giorno"
+    },
+    "pages.seo.draftSpy.description": {
+      "fr": "Trois suspects par lane, quelques indices et une seule draft possible : retrouvez l'équipe adverse en trois essais. Jeu de logique MLBB gratuit, chaque jour.",
+      "text": "Tre sospettati per corsia, pochi indizi e un solo draft possibile: trova la squadra avversaria in tre tentativi. Gioco di logica MLBB gratis, ogni giorno."
+    },
+    "pages.seo.exactGold.title": {
+      "fr": "Bourse pleine : devinez le prix des objets Mobile Legends",
+      "text": "Exact Gold: indovina i prezzi degli oggetti di Mobile Legends"
+    },
+    "pages.seo.exactGold.description": {
+      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets.",
+      "text": "Trova i tre oggetti MLBB che costano esattamente l'oro del giorno, prezzi nascosti, in quattro tentativi. Un minuto al giorno per imparare i prezzi."
+    },
+    "pages.seo.games.title": {
+      "fr": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
+      "text": "Giochi Mobile Legends: 5 giochi quotidiani gratis"
+    },
+    "pages.seo.games.description": {
+      "fr": "Cinq jeux MLBB gratuits dans le navigateur : MLBBdle, quiz, grille Pick & Ban, L'espion et Bourse pleine. De nouveaux défis chaque jour, sans inscription.",
+      "text": "Cinque giochi MLBB gratis nel browser: MLBBdle, il quiz, la griglia Pick & Ban, Draft Spy ed Exact Gold. Nuove sfide ogni giorno, senza registrazione."
+    },
+    "pages.games.title": {
+      "fr": "Jeux Mobile Legends",
+      "text": "Giochi Mobile Legends"
+    },
+    "pages.games.lead": {
+      "fr": "Cinq petits jeux sur les héros et les objets de Mobile Legends: Bang Bang. Chacun change tous les jours à minuit UTC, se joue gratuitement dans le navigateur et tient en quelques minutes.",
+      "text": "Cinque giochi brevi sugli eroi e gli oggetti di Mobile Legends: Bang Bang. Cambiano ogni giorno a mezzanotte UTC, sono gratis, si giocano nel browser e durano pochi minuti."
+    },
+    "pages.games.listTitle": {
+      "fr": "Les jeux du jour",
+      "text": "I giochi di oggi"
+    },
+    "pages.dailyGame.mode": {
+      "fr": "Mode",
+      "text": "Modalità"
+    },
+    "pages.dailyGame.daily": {
+      "fr": "Partie du jour",
+      "text": "Partita del giorno"
+    },
+    "pages.dailyGame.practice": {
+      "fr": "Entraînement",
+      "text": "Allenamento"
+    },
+    "pages.dailyGame.practiceNumber": {
+      "fr": "Entraînement · partie {n}",
+      "text": "Allenamento · partita {n}"
+    },
+    "pages.dailyGame.loading": {
+      "fr": "Je prépare la partie…",
+      "text": "Preparo la partita…"
+    },
+    "pages.dailyGame.loadError": {
+      "fr": "Je n'arrive pas à charger la partie. Vérifie ta connexion, puis réessaie.",
+      "text": "Non riesco a caricare la partita. Controlla la connessione e riprova."
+    },
+    "pages.dailyGame.retry": {
+      "fr": "Réessayer",
+      "text": "Riprova"
+    },
+    "pages.dailyGame.number": {
+      "fr": "N° {n} · {date}",
+      "text": "N. {n} · {date}"
+    },
+    "pages.dailyGame.share": {
+      "fr": "Partager mon résultat",
+      "text": "Condividi il risultato"
+    },
+    "pages.dailyGame.copied": {
+      "fr": "Résultat copié : collez-le où vous voulez.",
+      "text": "Risultato copiato: incollalo dove vuoi."
+    },
+    "pages.dailyGame.shared": {
+      "fr": "Résultat partagé.",
+      "text": "Risultato condiviso."
+    },
+    "pages.dailyGame.error": {
+      "fr": "Je n'ai pas pu copier : sélectionne le résultat à la main.",
+      "text": "Non sono riuscito a copiare: seleziona il risultato a mano."
+    },
+    "pages.dailyGame.next": {
+      "fr": "Prochaine partie dans",
+      "text": "Prossima partita tra"
+    },
+    "pages.dailyGame.newPuzzle": {
+      "fr": "Jouer la nouvelle partie",
+      "text": "Gioca la nuova partita"
+    },
+    "pages.dailyGame.another": {
+      "fr": "Une autre partie",
+      "text": "Un'altra partita"
+    },
+    "pages.dailyGame.attempt": {
+      "fr": "Essai {n} sur {max}",
+      "text": "Tentativo {n} di {max}"
+    },
+    "pages.dailyGame.stats.played": {
+      "fr": "Parties jouées",
+      "text": "Partite giocate"
+    },
+    "pages.dailyGame.stats.streak": {
+      "fr": "Jours d'affilée",
+      "text": "Giorni di fila"
+    },
+    "pages.dailyGame.stats.best": {
+      "fr": "Record",
+      "text": "Record"
+    },
+    "pages.dailyGame.rulesTitle": {
+      "fr": "Comment jouer",
+      "text": "Come si gioca"
+    },
+    "pages.dailyGame.ruleDaily": {
+      "fr": "Une nouvelle partie chaque jour à minuit UTC, la même pour tout le monde. Le mode entraînement en propose d'autres, sans toucher à vos statistiques.",
+      "text": "Una nuova partita ogni giorno a mezzanotte UTC, uguale per tutti. L'allenamento ne offre altre, senza toccare le tue statistiche."
+    },
+    "pages.dailyGame.moreTitle": {
+      "fr": "D'autres jeux Mobile Legends",
+      "text": "Altri giochi Mobile Legends"
+    },
+    "pages.dailyGame.faqTitle": {
+      "fr": "Questions fréquentes",
+      "text": "Domande frequenti"
+    },
+    "pages.dailyGame.q1": {
+      "fr": "À quelle heure arrive la nouvelle partie ?",
+      "text": "A che ora arriva la nuova partita?"
+    },
+    "pages.dailyGame.a1": {
+      "fr": "Chaque jour à minuit UTC, soit 1 h du matin à Paris en hiver et 2 h en été. Le compte à rebours s'affiche à la fin de la partie.",
+      "text": "Ogni giorno a mezzanotte UTC, cioè all'1 di notte in Italia d'inverno e alle 2 d'estate. A fine partita compare il conto alla rovescia."
+    },
+    "pages.dailyGame.q2": {
+      "fr": "Faut-il un compte ou une application ?",
+      "text": "Serve un account o un'app?"
+    },
+    "pages.dailyGame.a2": {
+      "fr": "Non. Le jeu est gratuit et s'ouvre dans le navigateur, sur téléphone comme sur ordinateur. Vos parties et vos séries restent enregistrées dans ce navigateur.",
+      "text": "No. Il gioco è gratuito e si apre nel browser, su telefono e computer. Partite e serie restano salvate in questo browser."
+    },
+    "pages.pickBan.lead": {
+      "fr": "Trois lanes, trois critères, cinq héros bannis : remplissez les neuf cases avec neuf héros de Mobile Legends différents. Un seul essai par case.",
+      "text": "Tre corsie, tre criteri, cinque eroi bannati: riempi le nove caselle con nove eroi diversi di Mobile Legends. Un solo tentativo per casella."
+    },
+    "pages.pickBan.rule1": {
+      "fr": "Choisissez une case, puis un héros qui joue la lane de la ligne et répond au critère de la colonne.",
+      "text": "Scegli una casella, poi un eroe che gioca la corsia della riga e rispetta il criterio della colonna."
+    },
+    "pages.pickBan.rule2": {
+      "fr": "Chaque héros ne sert qu'une fois, et les cinq bannis du jour sont interdits.",
+      "text": "Ogni eroe si usa una sola volta, e i cinque bannati del giorno sono vietati."
+    },
+    "pages.pickBan.rule3": {
+      "fr": "Un essai par case : un mauvais choix la ferme.",
+      "text": "Un tentativo per casella: se sbagli, si chiude."
+    },
+    "pages.pickBan.rule4": {
+      "fr": "Les lanes sont celles de la fiche du héros sur MLBBDex, pas les picks surprises de la scène pro.",
+      "text": "Le corsie sono quelle della scheda dell'eroe su MLBBDex, non i pick a sorpresa della scena pro."
+    },
+    "pages.pickBan.q1": {
+      "fr": "Y a-t-il une seule bonne réponse par case ?",
+      "text": "C'è una sola risposta giusta per casella?"
+    },
+    "pages.pickBan.a1": {
+      "fr": "Non, au moins trois héros conviennent à chaque case, bannis exclus. Quand la partie se termine, une réponse possible s'affiche dans les cases manquées.",
+      "text": "No, almeno tre eroi vanno bene in ogni casella, esclusi i bannati. A fine partita le caselle sbagliate mostrano una risposta possibile."
+    },
+    "pages.pickBan.q2": {
+      "fr": "Comment réussir un 9 sur 9 ?",
+      "text": "Come si fa 9 su 9?"
+    },
+    "pages.pickBan.a2": {
+      "fr": "Commencez par la case la plus étroite, souvent une région, et gardez les héros qui jouent plusieurs lanes pour la fin : ils dépannent partout.",
+      "text": "Parti dalla casella più stretta, spesso una regione, e tieni per ultimi gli eroi che giocano più corsie: vanno bene quasi ovunque."
+    },
+    "pages.pickBan.since": {
+      "fr": "{year} ou après",
+      "text": "{year} o dopo"
+    },
+    "pages.pickBan.until": {
+      "fr": "{year} ou avant",
+      "text": "{year} o prima"
+    },
+    "pages.pickBan.banned": {
+      "fr": "Bannis",
+      "text": "Bannati"
+    },
+    "pages.pickBan.caption": {
+      "fr": "Grille de neuf cases : les lanes en lignes, les critères en colonnes",
+      "text": "Griglia di nove caselle: corsie nelle righe, criteri nelle colonne"
+    },
+    "pages.pickBan.right": {
+      "fr": "Juste",
+      "text": "Giusto"
+    },
+    "pages.pickBan.wrong": {
+      "fr": "Manqué",
+      "text": "Sbagliato"
+    },
+    "pages.pickBan.goodPick": {
+      "fr": "{name} : bien joué !",
+      "text": "{name}: ottimo pick!"
+    },
+    "pages.pickBan.badPick": {
+      "fr": "{name}, c'est non. Sa fiche : {lanes} · {value}.",
+      "text": "{name} non va bene. La sua scheda: {lanes} · {value}."
+    },
+    "pages.pickBan.input": {
+      "fr": "Nom d'un héros…",
+      "text": "Nome di un eroe…"
+    },
+    "pages.pickBan.noResult": {
+      "fr": "Aucun héros ne correspond.",
+      "text": "Nessun eroe corrisponde."
+    },
+    "pages.pickBan.left": {
+      "fr": "{score} trouvés · {left} cases à jouer",
+      "text": "{score} trovati · {left} caselle da giocare"
+    },
+    "pages.pickBan.stop": {
+      "fr": "Terminer la grille",
+      "text": "Termina la griglia"
+    },
+    "pages.pickBan.perfect": {
+      "fr": "Draft parfaite !",
+      "text": "Draft perfetto!"
+    },
+    "pages.pickBan.result": {
+      "fr": "{score} sur 9",
+      "text": "{score} su 9"
+    },
+    "pages.pickBan.solution": {
+      "fr": "Les cases rouges montrent une réponse possible.",
+      "text": "Le caselle rosse mostrano una risposta possibile."
+    },
+    "pages.draftSpy.lead": {
+      "fr": "Trois suspects par lane, quelques indices, une seule draft possible. Retrouvez les cinq héros adverses par la logique : tout est affiché à l'écran.",
+      "text": "Tre sospettati per corsia, pochi indizi, un solo draft possibile. Trova i cinque eroi avversari con la logica: è tutto sullo schermo."
+    },
+    "pages.draftSpy.rule1": {
+      "fr": "Touchez un suspect par lane pour composer l'équipe adverse. Ses caractéristiques sont écrites sous son nom.",
+      "text": "Tocca un sospettato per corsia per comporre la squadra avversaria. Le sue caratteristiche sono sotto il nome."
+    },
+    "pages.draftSpy.rule2": {
+      "fr": "Tous les indices sont vrais, et une seule équipe les respecte tous.",
+      "text": "Tutti gli indizi sono veri e una sola squadra li rispetta tutti."
+    },
+    "pages.draftSpy.rule3": {
+      "fr": "Vous avez trois essais. Un essai raté dit combien de héros sont justes, sans dire lesquels.",
+      "text": "Hai tre tentativi. Uno sbagliato dice quanti eroi sono giusti, non quali."
+    },
+    "pages.draftSpy.rule4": {
+      "fr": "La difficulté monte du lundi au dimanche. Touchez un indice pour le barrer.",
+      "text": "La difficoltà cresce dal lunedì alla domenica. Tocca un indizio per barrarlo."
+    },
+    "pages.draftSpy.q1": {
+      "fr": "Faut-il connaître tous les héros de Mobile Legends ?",
+      "text": "Bisogna conoscere tutti gli eroi di Mobile Legends?"
+    },
+    "pages.draftSpy.a1": {
+      "fr": "Non. Genre, rôle, région, ressource, dégâts, portée et année de sortie sont affichés pour chaque suspect. Un débutant peut trouver par simple déduction.",
+      "text": "No. Genere, ruolo, regione, risorsa, danni, portata e anno di uscita sono indicati per ogni sospettato. Un principiante può vincere per pura deduzione."
+    },
+    "pages.draftSpy.q2": {
+      "fr": "Par quel indice commencer ?",
+      "text": "Da quale indizio cominciare?"
+    },
+    "pages.draftSpy.a2": {
+      "fr": "Par celui qui élimine le plus de suspects : « Aucun » et « 5 sur 5 » barrent des noms tout de suite. Croisez ensuite les indices qui parlent de deux lanes.",
+      "text": "Da quello che esclude più sospettati: «Nessuno» e «5 su 5» barrano subito dei nomi. Poi incrocia gli indizi che riguardano due corsie."
+    },
+    "pages.draftSpy.cluesTitle": {
+      "fr": "Les indices",
+      "text": "Gli indizi"
+    },
+    "pages.draftSpy.clues.none": {
+      "fr": "Aucun des cinq · {field} : {value}",
+      "text": "Nessuno dei cinque · {field}: {value}"
+    },
+    "pages.draftSpy.clues.count": {
+      "fr": "{n} sur 5 exactement · {field} : {value}",
+      "text": "Esattamente {n} su 5 · {field}: {value}"
+    },
+    "pages.draftSpy.clues.is": {
+      "fr": "{lane} · {field} : {value}",
+      "text": "{lane} · {field}: {value}"
+    },
+    "pages.draftSpy.clues.same": {
+      "fr": "{a} et {b} · en commun : {field}",
+      "text": "{a} e {b} · in comune: {field}"
+    },
+    "pages.draftSpy.clues.before": {
+      "fr": "{a} : sorti une année avant {b}",
+      "text": "{a}: uscito in un anno precedente a {b}"
+    },
+    "pages.draftSpy.submit": {
+      "fr": "Accuser cette équipe",
+      "text": "Accusa questa squadra"
+    },
+    "pages.draftSpy.feedback": {
+      "fr": "Héros justes : {n} sur 5. Reprenez les indices.",
+      "text": "Eroi giusti: {n} su 5. Rileggi gli indizi."
+    },
+    "pages.draftSpy.won": {
+      "fr": "Draft démasquée !",
+      "text": "Draft smascherato!"
+    },
+    "pages.draftSpy.lost": {
+      "fr": "L'espion s'est échappé",
+      "text": "La spia è scappata"
+    },
+    "pages.exactGold.lead": {
+      "fr": "Choisissez trois objets qui coûtent exactement l'or du jour. Les prix sont cachés : à vous de vous en souvenir, ou de les déduire.",
+      "text": "Scegli tre oggetti che costano esattamente l'oro del giorno. I prezzi sono nascosti: ricordali, oppure deducili."
+    },
+    "pages.exactGold.rule1": {
+      "fr": "Touchez trois objets, puis payez : leur total doit tomber pile sur le budget.",
+      "text": "Tocca tre oggetti, poi paga: il totale deve coincidere con il budget."
+    },
+    "pages.exactGold.rule2": {
+      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
+      "text": "Dopo ogni tentativo il gioco dice quanto oro avanza o manca."
+    },
+    "pages.exactGold.rule3": {
+      "fr": "Vous avez quatre essais, et un seul trio est juste.",
+      "text": "Hai quattro tentativi e un solo trio è giusto."
+    },
+    "pages.exactGold.rule4": {
+      "fr": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
+      "text": "I prezzi sono quelli del negozio del gioco; compaiono alla fine."
+    },
+    "pages.exactGold.q1": {
+      "fr": "D'où viennent les prix des objets ?",
+      "text": "Da dove vengono i prezzi degli oggetti?"
+    },
+    "pages.exactGold.a1": {
+      "fr": "De la base d'objets de MLBBDex, relue chaque semaine. La partie du jour garde ses prix même si un patch sort entre-temps.",
+      "text": "Dal database oggetti di MLBBDex, controllato ogni settimana. La partita del giorno mantiene i suoi prezzi anche se esce una patch."
+    },
+    "pages.exactGold.q2": {
+      "fr": "Une astuce pour trouver en moins d'essais ?",
+      "text": "Un trucco per trovare la risposta in meno tentativi?"
+    },
+    "pages.exactGold.a2": {
+      "fr": "Au deuxième essai, ne changez qu'un objet : la différence entre les deux écarts donne l'écart de prix entre l'ancien et le nouveau.",
+      "text": "Al secondo tentativo cambia un solo oggetto: la variazione dello scarto è la differenza di prezzo tra il vecchio e il nuovo."
+    },
+    "pages.exactGold.budget": {
+      "fr": "Budget du jour",
+      "text": "Budget del giorno"
+    },
+    "pages.exactGold.themes.all": {
+      "fr": "Toute la boutique",
+      "text": "Tutto il negozio"
+    },
+    "pages.exactGold.themes.Attack": {
+      "fr": "Rayon attaque",
+      "text": "Reparto attacco"
+    },
+    "pages.exactGold.themes.Magic": {
+      "fr": "Rayon magie",
+      "text": "Reparto magia"
+    },
+    "pages.exactGold.themes.Defense": {
+      "fr": "Rayon défense",
+      "text": "Reparto difesa"
+    },
+    "pages.exactGold.submit": {
+      "fr": "Payer ({n}/{max})",
+      "text": "Paga ({n}/{max})"
+    },
+    "pages.exactGold.over": {
+      "fr": "{n} or de trop",
+      "text": "{n} oro di troppo"
+    },
+    "pages.exactGold.under": {
+      "fr": "Il manque {n} or",
+      "text": "Mancano {n} oro"
+    },
+    "pages.exactGold.exact": {
+      "fr": "Compte exact",
+      "text": "Conto esatto"
+    },
+    "pages.exactGold.attempts": {
+      "fr": "Vos essais",
+      "text": "I tuoi tentativi"
+    },
+    "pages.exactGold.won": {
+      "fr": "Compte exact !",
+      "text": "Conto esatto!"
+    },
+    "pages.exactGold.lost": {
+      "fr": "Bourse vide",
+      "text": "Tentativi finiti"
+    },
+    "pages.botUI.dailyPickBan": {
+      "fr": "Salon du Pick & Ban",
+      "text": "Canale di Pick & Ban"
+    },
+    "pages.botUI.dailyDraftSpy": {
+      "fr": "Salon de L'espion",
+      "text": "Canale di Draft Spy"
+    },
+    "pages.botUI.dailyExactGold": {
+      "fr": "Salon de Bourse pleine",
+      "text": "Canale di Exact Gold"
     }
   },
   "fil": {
@@ -28965,8 +30821,8 @@
       "text": "Oras ng pag-post"
     },
     "pages.botUI.dailyLead": {
-      "fr": "Le MLBBdle et le quiz du jour, publiés une fois par jour avec un bouton Jouer.",
-      "text": "Ang MLBBdle at quiz ngayong araw, ipino-post isang beses kada araw na may Play button."
+      "fr": "Les jeux du jour, publiés une fois par jour avec un bouton pour jouer. Un salon par jeu.",
+      "text": "Ang mga laro ngayong araw, pino-post isang beses sa isang araw na may button para maglaro. Isang channel bawat laro."
     },
     "pages.botUI.dailyMlbbdle": {
       "fr": "Salon du MLBBdle",
@@ -40399,6 +42255,470 @@
     "loginForm.errors.slow": {
       "fr": "Le service du jeu met trop de temps à répondre. Réessayez dans un instant.",
       "text": "Masyadong matagal sumagot ang serbisyo ng laro. Subukan ulit maya-maya."
+    },
+    "nav.pickBan.label": {
+      "fr": "Pick & Ban",
+      "text": "Pick & Ban"
+    },
+    "nav.pickBan.desc": {
+      "fr": "Neuf cases, neuf héros, cinq bannis",
+      "text": "Siyam na kahon, siyam na hero, limang ban"
+    },
+    "nav.draftSpy.label": {
+      "fr": "L'espion",
+      "text": "Draft Spy"
+    },
+    "nav.draftSpy.desc": {
+      "fr": "Retrouvez la draft adverse",
+      "text": "Tuklasin ang draft ng kalaban"
+    },
+    "nav.exactGold.label": {
+      "fr": "Bourse pleine",
+      "text": "Exact Gold"
+    },
+    "nav.exactGold.desc": {
+      "fr": "Trois objets, l'or exact",
+      "text": "Tatlong item, saktong gold"
+    },
+    "nav.games.label": {
+      "fr": "Jeux MLBB",
+      "text": "Mga larong MLBB"
+    },
+    "nav.games.desc": {
+      "fr": "Cinq jeux quotidiens",
+      "text": "Limang larong araw-araw"
+    },
+    "dailyNext.game": {
+      "fr": "{game} : pas encore joué aujourd'hui",
+      "text": "{game}: hindi pa nalalaro ngayon"
+    },
+    "dailyNext.play": {
+      "fr": "Jouer",
+      "text": "Maglaro"
+    },
+    "home.daily.more": {
+      "fr": "Tous les jeux du jour",
+      "text": "Lahat ng laro ngayong araw"
+    },
+    "pages.seo.pickBan.title": {
+      "fr": "Pick & Ban : la grille de héros Mobile Legends du jour",
+      "text": "Pick & Ban: araw-araw na grid ng Mobile Legends heroes"
+    },
+    "pages.seo.pickBan.description": {
+      "fr": "Remplissez 9 cases avec 9 héros Mobile Legends différents, selon la lane, la région, le rôle ou l'année, sans les 5 bannis. Nouvelle grille MLBB chaque jour.",
+      "text": "Punuin ang 9 na kahon ng 9 na magkakaibang Mobile Legends hero ayon sa lane, rehiyon, role o taon, wala ang 5 naka-ban. Bagong MLBB grid araw-araw."
+    },
+    "pages.seo.draftSpy.title": {
+      "fr": "L'espion : le jeu de logique Mobile Legends du jour",
+      "text": "Draft Spy: araw-araw na logic puzzle ng Mobile Legends"
+    },
+    "pages.seo.draftSpy.description": {
+      "fr": "Trois suspects par lane, quelques indices et une seule draft possible : retrouvez l'équipe adverse en trois essais. Jeu de logique MLBB gratuit, chaque jour.",
+      "text": "Tatlong suspek bawat lane, ilang clue at iisang posibleng draft: hanapin ang kalabang team sa tatlong subok. Libreng MLBB logic game araw-araw."
+    },
+    "pages.seo.exactGold.title": {
+      "fr": "Bourse pleine : devinez le prix des objets Mobile Legends",
+      "text": "Exact Gold: hulaan ang presyo ng Mobile Legends items"
+    },
+    "pages.seo.exactGold.description": {
+      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets.",
+      "text": "Hanapin ang tatlong MLBB item na sakto sa gold ng araw, nakatago ang presyo, apat na subok. Isang minuto araw-araw para matandaan ang presyo ng items."
+    },
+    "pages.seo.games.title": {
+      "fr": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
+      "text": "Mobile Legends games: 5 libreng laro araw-araw"
+    },
+    "pages.seo.games.description": {
+      "fr": "Cinq jeux MLBB gratuits dans le navigateur : MLBBdle, quiz, grille Pick & Ban, L'espion et Bourse pleine. De nouveaux défis chaque jour, sans inscription.",
+      "text": "Limang libreng MLBB game sa browser: MLBBdle, araw-araw na quiz, Pick & Ban grid, Draft Spy at Exact Gold. Bagong hamon araw-araw, walang sign-up."
+    },
+    "pages.games.title": {
+      "fr": "Jeux Mobile Legends",
+      "text": "Mga larong Mobile Legends"
+    },
+    "pages.games.lead": {
+      "fr": "Cinq petits jeux sur les héros et les objets de Mobile Legends: Bang Bang. Chacun change tous les jours à minuit UTC, se joue gratuitement dans le navigateur et tient en quelques minutes.",
+      "text": "Limang maiikling laro tungkol sa mga hero at item ng Mobile Legends: Bang Bang. Nagbabago araw-araw sa hatinggabi UTC, libre sa browser, at ilang minuto lang."
+    },
+    "pages.games.listTitle": {
+      "fr": "Les jeux du jour",
+      "text": "Mga laro ngayong araw"
+    },
+    "pages.dailyGame.mode": {
+      "fr": "Mode",
+      "text": "Mode"
+    },
+    "pages.dailyGame.daily": {
+      "fr": "Partie du jour",
+      "text": "Laro ngayong araw"
+    },
+    "pages.dailyGame.practice": {
+      "fr": "Entraînement",
+      "text": "Practice"
+    },
+    "pages.dailyGame.practiceNumber": {
+      "fr": "Entraînement · partie {n}",
+      "text": "Practice · laro {n}"
+    },
+    "pages.dailyGame.loading": {
+      "fr": "Je prépare la partie…",
+      "text": "Inihahanda ang laro…"
+    },
+    "pages.dailyGame.loadError": {
+      "fr": "Je n'arrive pas à charger la partie. Vérifie ta connexion, puis réessaie.",
+      "text": "Hindi ko ma-load ang laro. Tingnan ang koneksyon mo, saka subukan ulit."
+    },
+    "pages.dailyGame.retry": {
+      "fr": "Réessayer",
+      "text": "Subukan ulit"
+    },
+    "pages.dailyGame.number": {
+      "fr": "N° {n} · {date}",
+      "text": "Blg. {n} · {date}"
+    },
+    "pages.dailyGame.share": {
+      "fr": "Partager mon résultat",
+      "text": "Ibahagi ang resulta ko"
+    },
+    "pages.dailyGame.copied": {
+      "fr": "Résultat copié : collez-le où vous voulez.",
+      "text": "Nakopya ang resulta: i-paste kahit saan."
+    },
+    "pages.dailyGame.shared": {
+      "fr": "Résultat partagé.",
+      "text": "Naibahagi ang resulta."
+    },
+    "pages.dailyGame.error": {
+      "fr": "Je n'ai pas pu copier : sélectionne le résultat à la main.",
+      "text": "Hindi ko makopya: piliin ang resulta nang mano-mano."
+    },
+    "pages.dailyGame.next": {
+      "fr": "Prochaine partie dans",
+      "text": "Susunod na laro sa loob ng"
+    },
+    "pages.dailyGame.newPuzzle": {
+      "fr": "Jouer la nouvelle partie",
+      "text": "Laruin ang bagong laro"
+    },
+    "pages.dailyGame.another": {
+      "fr": "Une autre partie",
+      "text": "Isa pang laro"
+    },
+    "pages.dailyGame.attempt": {
+      "fr": "Essai {n} sur {max}",
+      "text": "Subok {n} ng {max}"
+    },
+    "pages.dailyGame.stats.played": {
+      "fr": "Parties jouées",
+      "text": "Mga nalaro"
+    },
+    "pages.dailyGame.stats.streak": {
+      "fr": "Jours d'affilée",
+      "text": "Sunod-sunod na araw"
+    },
+    "pages.dailyGame.stats.best": {
+      "fr": "Record",
+      "text": "Rekord"
+    },
+    "pages.dailyGame.rulesTitle": {
+      "fr": "Comment jouer",
+      "text": "Paano maglaro"
+    },
+    "pages.dailyGame.ruleDaily": {
+      "fr": "Une nouvelle partie chaque jour à minuit UTC, la même pour tout le monde. Le mode entraînement en propose d'autres, sans toucher à vos statistiques.",
+      "text": "May bagong laro araw-araw sa hatinggabi UTC, pareho para sa lahat. May iba pa sa practice mode na hindi nagbabago ng stats mo."
+    },
+    "pages.dailyGame.moreTitle": {
+      "fr": "D'autres jeux Mobile Legends",
+      "text": "Iba pang larong Mobile Legends"
+    },
+    "pages.dailyGame.faqTitle": {
+      "fr": "Questions fréquentes",
+      "text": "Mga madalas itanong"
+    },
+    "pages.dailyGame.q1": {
+      "fr": "À quelle heure arrive la nouvelle partie ?",
+      "text": "Anong oras dumarating ang bagong laro?"
+    },
+    "pages.dailyGame.a1": {
+      "fr": "Chaque jour à minuit UTC, soit 1 h du matin à Paris en hiver et 2 h en été. Le compte à rebours s'affiche à la fin de la partie.",
+      "text": "Araw-araw sa hatinggabi UTC, ibig sabihin 8:00 ng umaga sa Pilipinas. May countdown na lalabas pagkatapos ng laro mo."
+    },
+    "pages.dailyGame.q2": {
+      "fr": "Faut-il un compte ou une application ?",
+      "text": "Kailangan ba ng account o app?"
+    },
+    "pages.dailyGame.a2": {
+      "fr": "Non. Le jeu est gratuit et s'ouvre dans le navigateur, sur téléphone comme sur ordinateur. Vos parties et vos séries restent enregistrées dans ce navigateur.",
+      "text": "Hindi. Libre ang laro at nagbubukas sa browser, sa phone man o computer. Naka-save sa browser na ito ang mga laro at streak mo."
+    },
+    "pages.pickBan.lead": {
+      "fr": "Trois lanes, trois critères, cinq héros bannis : remplissez les neuf cases avec neuf héros de Mobile Legends différents. Un seul essai par case.",
+      "text": "Tatlong lane, tatlong criteria, limang naka-ban na hero: punuin ang siyam na kahon ng siyam na magkakaibang Mobile Legends hero. Isang subok bawat kahon."
+    },
+    "pages.pickBan.rule1": {
+      "fr": "Choisissez une case, puis un héros qui joue la lane de la ligne et répond au critère de la colonne.",
+      "text": "Pumili ng kahon, saka ng hero na naglalaro sa lane ng hilera at tugma sa criteria ng hanay."
+    },
+    "pages.pickBan.rule2": {
+      "fr": "Chaque héros ne sert qu'une fois, et les cinq bannis du jour sont interdits.",
+      "text": "Isang beses lang magagamit ang bawat hero, at bawal ang limang naka-ban ngayong araw."
+    },
+    "pages.pickBan.rule3": {
+      "fr": "Un essai par case : un mauvais choix la ferme.",
+      "text": "Isang subok bawat kahon: kapag mali, sarado na ito."
+    },
+    "pages.pickBan.rule4": {
+      "fr": "Les lanes sont celles de la fiche du héros sur MLBBDex, pas les picks surprises de la scène pro.",
+      "text": "Ang mga lane ay ayon sa page ng hero sa MLBBDex, hindi sa mga sorpresang pick ng pro scene."
+    },
+    "pages.pickBan.q1": {
+      "fr": "Y a-t-il une seule bonne réponse par case ?",
+      "text": "Iisa lang ba ang tamang sagot sa bawat kahon?"
+    },
+    "pages.pickBan.a1": {
+      "fr": "Non, au moins trois héros conviennent à chaque case, bannis exclus. Quand la partie se termine, une réponse possible s'affiche dans les cases manquées.",
+      "text": "Hindi, may tatlo o higit pang hero na bagay sa bawat kahon bukod sa mga naka-ban. Sa dulo, ipinapakita ng mga namaling kahon ang isang posibleng sagot."
+    },
+    "pages.pickBan.q2": {
+      "fr": "Comment réussir un 9 sur 9 ?",
+      "text": "Paano makakuha ng 9 sa 9?"
+    },
+    "pages.pickBan.a2": {
+      "fr": "Commencez par la case la plus étroite, souvent une région, et gardez les héros qui jouent plusieurs lanes pour la fin : ils dépannent partout.",
+      "text": "Unahin ang pinakamahigpit na kahon, madalas ay rehiyon, at itira sa huli ang mga hero na may ilang lane: bagay sila halos kahit saan."
+    },
+    "pages.pickBan.since": {
+      "fr": "{year} ou après",
+      "text": "{year} o mas bago"
+    },
+    "pages.pickBan.until": {
+      "fr": "{year} ou avant",
+      "text": "{year} o mas luma"
+    },
+    "pages.pickBan.banned": {
+      "fr": "Bannis",
+      "text": "Naka-ban"
+    },
+    "pages.pickBan.caption": {
+      "fr": "Grille de neuf cases : les lanes en lignes, les critères en colonnes",
+      "text": "Grid na may siyam na kahon: lane sa mga hilera, criteria sa mga hanay"
+    },
+    "pages.pickBan.right": {
+      "fr": "Juste",
+      "text": "Tama"
+    },
+    "pages.pickBan.wrong": {
+      "fr": "Manqué",
+      "text": "Mali"
+    },
+    "pages.pickBan.goodPick": {
+      "fr": "{name} : bien joué !",
+      "text": "{name}: magandang pick!"
+    },
+    "pages.pickBan.badPick": {
+      "fr": "{name}, c'est non. Sa fiche : {lanes} · {value}.",
+      "text": "Hindi bagay si {name}. Ayon sa page: {lanes} · {value}."
+    },
+    "pages.pickBan.input": {
+      "fr": "Nom d'un héros…",
+      "text": "Pangalan ng hero…"
+    },
+    "pages.pickBan.noResult": {
+      "fr": "Aucun héros ne correspond.",
+      "text": "Walang tugmang hero."
+    },
+    "pages.pickBan.left": {
+      "fr": "{score} trouvés · {left} cases à jouer",
+      "text": "{score} tama · {left} kahon pa"
+    },
+    "pages.pickBan.stop": {
+      "fr": "Terminer la grille",
+      "text": "Tapusin ang grid"
+    },
+    "pages.pickBan.perfect": {
+      "fr": "Draft parfaite !",
+      "text": "Perpektong draft!"
+    },
+    "pages.pickBan.result": {
+      "fr": "{score} sur 9",
+      "text": "{score} sa 9"
+    },
+    "pages.pickBan.solution": {
+      "fr": "Les cases rouges montrent une réponse possible.",
+      "text": "Ipinapakita ng mga pulang kahon ang isang posibleng sagot."
+    },
+    "pages.draftSpy.lead": {
+      "fr": "Trois suspects par lane, quelques indices, une seule draft possible. Retrouvez les cinq héros adverses par la logique : tout est affiché à l'écran.",
+      "text": "Tatlong suspek bawat lane, ilang clue, iisang posibleng draft. Hanapin ang limang kalabang hero gamit ang lohika: nasa screen na ang lahat."
+    },
+    "pages.draftSpy.rule1": {
+      "fr": "Touchez un suspect par lane pour composer l'équipe adverse. Ses caractéristiques sont écrites sous son nom.",
+      "text": "I-tap ang isang suspek bawat lane para mabuo ang kalabang team. Nakasulat ang mga katangian sa ilalim ng pangalan."
+    },
+    "pages.draftSpy.rule2": {
+      "fr": "Tous les indices sont vrais, et une seule équipe les respecte tous.",
+      "text": "Totoo ang lahat ng clue, at iisang team lang ang tugma sa lahat."
+    },
+    "pages.draftSpy.rule3": {
+      "fr": "Vous avez trois essais. Un essai raté dit combien de héros sont justes, sans dire lesquels.",
+      "text": "May tatlong subok ka. Sinasabi ng maling subok kung ilan ang tamang hero, hindi kung sino."
+    },
+    "pages.draftSpy.rule4": {
+      "fr": "La difficulté monte du lundi au dimanche. Touchez un indice pour le barrer.",
+      "text": "Humihirap mula Lunes hanggang Linggo. I-tap ang clue para ma-cross out."
+    },
+    "pages.draftSpy.q1": {
+      "fr": "Faut-il connaître tous les héros de Mobile Legends ?",
+      "text": "Kailangan bang kilala ko ang lahat ng hero ng Mobile Legends?"
+    },
+    "pages.draftSpy.a1": {
+      "fr": "Non. Genre, rôle, région, ressource, dégâts, portée et année de sortie sont affichés pour chaque suspect. Un débutant peut trouver par simple déduction.",
+      "text": "Hindi. Nakasulat sa bawat suspek ang kasarian, role, rehiyon, resource, damage, range at taon ng labas. Mananalo ang baguhan sa deduksiyon lang."
+    },
+    "pages.draftSpy.q2": {
+      "fr": "Par quel indice commencer ?",
+      "text": "Saang clue magsisimula?"
+    },
+    "pages.draftSpy.a2": {
+      "fr": "Par celui qui élimine le plus de suspects : « Aucun » et « 5 sur 5 » barrent des noms tout de suite. Croisez ensuite les indices qui parlent de deux lanes.",
+      "text": "Sa clue na nag-aalis ng pinakamaraming suspek: agad nagtatanggal ng pangalan ang \"Wala\" at \"5 sa 5\". Saka pagsamahin ang mga clue tungkol sa dalawang lane."
+    },
+    "pages.draftSpy.cluesTitle": {
+      "fr": "Les indices",
+      "text": "Mga clue"
+    },
+    "pages.draftSpy.clues.none": {
+      "fr": "Aucun des cinq · {field} : {value}",
+      "text": "Wala sa lima · {field}: {value}"
+    },
+    "pages.draftSpy.clues.count": {
+      "fr": "{n} sur 5 exactement · {field} : {value}",
+      "text": "Eksaktong {n} sa 5 · {field}: {value}"
+    },
+    "pages.draftSpy.clues.is": {
+      "fr": "{lane} · {field} : {value}",
+      "text": "{lane} · {field}: {value}"
+    },
+    "pages.draftSpy.clues.same": {
+      "fr": "{a} et {b} · en commun : {field}",
+      "text": "{a} at {b} · magkapareho: {field}"
+    },
+    "pages.draftSpy.clues.before": {
+      "fr": "{a} : sorti une année avant {b}",
+      "text": "{a}: mas naunang taon lumabas kaysa {b}"
+    },
+    "pages.draftSpy.submit": {
+      "fr": "Accuser cette équipe",
+      "text": "Akusahan ang team na ito"
+    },
+    "pages.draftSpy.feedback": {
+      "fr": "Héros justes : {n} sur 5. Reprenez les indices.",
+      "text": "Tamang hero: {n} sa 5. Balikan ang mga clue."
+    },
+    "pages.draftSpy.won": {
+      "fr": "Draft démasquée !",
+      "text": "Buking ang draft!"
+    },
+    "pages.draftSpy.lost": {
+      "fr": "L'espion s'est échappé",
+      "text": "Nakatakas ang espiya"
+    },
+    "pages.exactGold.lead": {
+      "fr": "Choisissez trois objets qui coûtent exactement l'or du jour. Les prix sont cachés : à vous de vous en souvenir, ou de les déduire.",
+      "text": "Pumili ng tatlong item na sakto sa gold ng araw. Nakatago ang presyo: alalahanin, o hulaan sa pamamagitan ng lohika."
+    },
+    "pages.exactGold.rule1": {
+      "fr": "Touchez trois objets, puis payez : leur total doit tomber pile sur le budget.",
+      "text": "I-tap ang tatlong item, saka magbayad: dapat saktong-sakto ang kabuuan sa budget."
+    },
+    "pages.exactGold.rule2": {
+      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
+      "text": "Pagkatapos ng bawat subok, sinasabi ng laro kung ilang gold ang sobra o kulang."
+    },
+    "pages.exactGold.rule3": {
+      "fr": "Vous avez quatre essais, et un seul trio est juste.",
+      "text": "May apat na subok ka, at iisang trio lang ang tama."
+    },
+    "pages.exactGold.rule4": {
+      "fr": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
+      "text": "Presyo sa shop ng laro ang gamit; ipinapakita ito sa dulo."
+    },
+    "pages.exactGold.q1": {
+      "fr": "D'où viennent les prix des objets ?",
+      "text": "Saan galing ang presyo ng mga item?"
+    },
+    "pages.exactGold.a1": {
+      "fr": "De la base d'objets de MLBBDex, relue chaque semaine. La partie du jour garde ses prix même si un patch sort entre-temps.",
+      "text": "Sa item database ng MLBBDex na sinusuri linggo-linggo. Hindi nagbabago ang presyo sa laro ng araw kahit may lumabas na patch."
+    },
+    "pages.exactGold.q2": {
+      "fr": "Une astuce pour trouver en moins d'essais ?",
+      "text": "May tip ba para mas kaunti ang subok?"
+    },
+    "pages.exactGold.a2": {
+      "fr": "Au deuxième essai, ne changez qu'un objet : la différence entre les deux écarts donne l'écart de prix entre l'ancien et le nouveau.",
+      "text": "Sa ikalawang subok, palitan ang isang item lang: ang nabago sa agwat ay ang diperensiya ng presyo ng luma at bagong item."
+    },
+    "pages.exactGold.budget": {
+      "fr": "Budget du jour",
+      "text": "Budget ngayong araw"
+    },
+    "pages.exactGold.themes.all": {
+      "fr": "Toute la boutique",
+      "text": "Buong shop"
+    },
+    "pages.exactGold.themes.Attack": {
+      "fr": "Rayon attaque",
+      "text": "Mga attack item"
+    },
+    "pages.exactGold.themes.Magic": {
+      "fr": "Rayon magie",
+      "text": "Mga magic item"
+    },
+    "pages.exactGold.themes.Defense": {
+      "fr": "Rayon défense",
+      "text": "Mga defense item"
+    },
+    "pages.exactGold.submit": {
+      "fr": "Payer ({n}/{max})",
+      "text": "Magbayad ({n}/{max})"
+    },
+    "pages.exactGold.over": {
+      "fr": "{n} or de trop",
+      "text": "Sobra ng {n} gold"
+    },
+    "pages.exactGold.under": {
+      "fr": "Il manque {n} or",
+      "text": "Kulang ng {n} gold"
+    },
+    "pages.exactGold.exact": {
+      "fr": "Compte exact",
+      "text": "Saktong halaga"
+    },
+    "pages.exactGold.attempts": {
+      "fr": "Vos essais",
+      "text": "Mga subok mo"
+    },
+    "pages.exactGold.won": {
+      "fr": "Compte exact !",
+      "text": "Saktong halaga!"
+    },
+    "pages.exactGold.lost": {
+      "fr": "Bourse vide",
+      "text": "Ubos na ang subok"
+    },
+    "pages.botUI.dailyPickBan": {
+      "fr": "Salon du Pick & Ban",
+      "text": "Channel ng Pick & Ban"
+    },
+    "pages.botUI.dailyDraftSpy": {
+      "fr": "Salon de L'espion",
+      "text": "Channel ng Draft Spy"
+    },
+    "pages.botUI.dailyExactGold": {
+      "fr": "Salon de Bourse pleine",
+      "text": "Channel ng Exact Gold"
     }
   },
   "th": {
@@ -44031,8 +46351,8 @@
       "text": "ข้อความที่กำหนดเอง (ไม่บังคับ)"
     },
     "pages.botUI.dailyLead": {
-      "fr": "Le MLBBdle et le quiz du jour, publiés une fois par jour avec un bouton Jouer.",
-      "text": "MLBBdle และควิซประจำวัน โพสต์วันละครั้งพร้อมปุ่ม เล่น"
+      "fr": "Les jeux du jour, publiés une fois par jour avec un bouton pour jouer. Un salon par jeu.",
+      "text": "เกมประจำวัน โพสต์วันละครั้งพร้อมปุ่มเล่น หนึ่งช่องต่อหนึ่งเกม"
     },
     "pages.botUI.dailyMlbbdle": {
       "fr": "Salon du MLBBdle",
@@ -54653,6 +56973,470 @@
     "loginForm.errors.slow": {
       "fr": "Le service du jeu met trop de temps à répondre. Réessayez dans un instant.",
       "text": "บริการของเกมตอบสนองช้าเกินไป โปรดลองใหม่อีกครั้งในอีกสักครู่"
+    },
+    "nav.pickBan.label": {
+      "fr": "Pick & Ban",
+      "text": "Pick & Ban"
+    },
+    "nav.pickBan.desc": {
+      "fr": "Neuf cases, neuf héros, cinq bannis",
+      "text": "เก้าช่อง เก้าฮีโร่ ห้าตัวโดนแบน"
+    },
+    "nav.draftSpy.label": {
+      "fr": "L'espion",
+      "text": "Draft Spy"
+    },
+    "nav.draftSpy.desc": {
+      "fr": "Retrouvez la draft adverse",
+      "text": "ไขดราฟต์ของฝ่ายตรงข้าม"
+    },
+    "nav.exactGold.label": {
+      "fr": "Bourse pleine",
+      "text": "Exact Gold"
+    },
+    "nav.exactGold.desc": {
+      "fr": "Trois objets, l'or exact",
+      "text": "สามไอเทม ทองพอดีเป๊ะ"
+    },
+    "nav.games.label": {
+      "fr": "Jeux MLBB",
+      "text": "เกม MLBB"
+    },
+    "nav.games.desc": {
+      "fr": "Cinq jeux quotidiens",
+      "text": "ห้าเกมรายวัน"
+    },
+    "dailyNext.game": {
+      "fr": "{game} : pas encore joué aujourd'hui",
+      "text": "{game}: วันนี้ยังไม่ได้เล่น"
+    },
+    "dailyNext.play": {
+      "fr": "Jouer",
+      "text": "เล่น"
+    },
+    "home.daily.more": {
+      "fr": "Tous les jeux du jour",
+      "text": "เกมประจำวันทั้งหมด"
+    },
+    "pages.seo.pickBan.title": {
+      "fr": "Pick & Ban : la grille de héros Mobile Legends du jour",
+      "text": "Pick & Ban: ตารางฮีโร่ Mobile Legends ประจำวัน"
+    },
+    "pages.seo.pickBan.description": {
+      "fr": "Remplissez 9 cases avec 9 héros Mobile Legends différents, selon la lane, la région, le rôle ou l'année, sans les 5 bannis. Nouvelle grille MLBB chaque jour.",
+      "text": "เติม 9 ช่องด้วยฮีโร่ Mobile Legends 9 ตัวไม่ซ้ำกัน ตามเลน ภูมิภาค บทบาท หรือปีที่ออก โดยไม่ใช้ 5 ตัวที่โดนแบน ตาราง MLBB ใหม่ทุกวัน เล่นฟรี"
+    },
+    "pages.seo.draftSpy.title": {
+      "fr": "L'espion : le jeu de logique Mobile Legends du jour",
+      "text": "Draft Spy: เกมตรรกะ Mobile Legends ประจำวัน"
+    },
+    "pages.seo.draftSpy.description": {
+      "fr": "Trois suspects par lane, quelques indices et une seule draft possible : retrouvez l'équipe adverse en trois essais. Jeu de logique MLBB gratuit, chaque jour.",
+      "text": "ผู้ต้องสงสัยเลนละสามตัว คำใบ้ไม่กี่ข้อ และดราฟต์ที่เป็นไปได้เพียงหนึ่งเดียว หาทีมฝ่ายตรงข้ามให้เจอในสามครั้ง เกมตรรกะ MLBB เล่นฟรีทุกวัน"
+    },
+    "pages.seo.exactGold.title": {
+      "fr": "Bourse pleine : devinez le prix des objets Mobile Legends",
+      "text": "Exact Gold: เกมทายราคาไอเทม Mobile Legends"
+    },
+    "pages.seo.exactGold.description": {
+      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets.",
+      "text": "หาไอเทม MLBB สามชิ้นที่ราคารวมเท่ากับทองของวันพอดี โดยซ่อนราคาไว้ มีสี่ครั้ง เกมหนึ่งนาทีต่อวันที่ช่วยให้จำราคาไอเทมได้"
+    },
+    "pages.seo.games.title": {
+      "fr": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
+      "text": "เกม Mobile Legends: 5 เกมรายวันเล่นฟรี"
+    },
+    "pages.seo.games.description": {
+      "fr": "Cinq jeux MLBB gratuits dans le navigateur : MLBBdle, quiz, grille Pick & Ban, L'espion et Bourse pleine. De nouveaux défis chaque jour, sans inscription.",
+      "text": "ห้าเกม MLBB เล่นฟรีในเบราว์เซอร์: MLBBdle ควิซประจำวัน ตาราง Pick & Ban, Draft Spy และ Exact Gold โจทย์ใหม่ทุกวัน ไม่ต้องสมัครสมาชิก"
+    },
+    "pages.games.title": {
+      "fr": "Jeux Mobile Legends",
+      "text": "เกม Mobile Legends"
+    },
+    "pages.games.lead": {
+      "fr": "Cinq petits jeux sur les héros et les objets de Mobile Legends: Bang Bang. Chacun change tous les jours à minuit UTC, se joue gratuitement dans le navigateur et tient en quelques minutes.",
+      "text": "ห้าเกมสั้น ๆ เกี่ยวกับฮีโร่และไอเทมของ Mobile Legends: Bang Bang เปลี่ยนโจทย์ทุกวันตอนเที่ยงคืน UTC เล่นฟรีในเบราว์เซอร์ ใช้เวลาไม่กี่นาที"
+    },
+    "pages.games.listTitle": {
+      "fr": "Les jeux du jour",
+      "text": "เกมของวันนี้"
+    },
+    "pages.dailyGame.mode": {
+      "fr": "Mode",
+      "text": "โหมด"
+    },
+    "pages.dailyGame.daily": {
+      "fr": "Partie du jour",
+      "text": "เกมของวันนี้"
+    },
+    "pages.dailyGame.practice": {
+      "fr": "Entraînement",
+      "text": "ฝึกเล่น"
+    },
+    "pages.dailyGame.practiceNumber": {
+      "fr": "Entraînement · partie {n}",
+      "text": "ฝึกเล่น · เกมที่ {n}"
+    },
+    "pages.dailyGame.loading": {
+      "fr": "Je prépare la partie…",
+      "text": "กำลังเตรียมเกม…"
+    },
+    "pages.dailyGame.loadError": {
+      "fr": "Je n'arrive pas à charger la partie. Vérifie ta connexion, puis réessaie.",
+      "text": "โหลดเกมไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองใหม่อีกครั้ง"
+    },
+    "pages.dailyGame.retry": {
+      "fr": "Réessayer",
+      "text": "ลองใหม่"
+    },
+    "pages.dailyGame.number": {
+      "fr": "N° {n} · {date}",
+      "text": "ครั้งที่ {n} · {date}"
+    },
+    "pages.dailyGame.share": {
+      "fr": "Partager mon résultat",
+      "text": "แชร์ผลของฉัน"
+    },
+    "pages.dailyGame.copied": {
+      "fr": "Résultat copié : collez-le où vous voulez.",
+      "text": "คัดลอกผลแล้ว นำไปวางที่ไหนก็ได้"
+    },
+    "pages.dailyGame.shared": {
+      "fr": "Résultat partagé.",
+      "text": "แชร์ผลแล้ว"
+    },
+    "pages.dailyGame.error": {
+      "fr": "Je n'ai pas pu copier : sélectionne le résultat à la main.",
+      "text": "คัดลอกไม่ได้ ลองเลือกผลด้วยตัวเอง"
+    },
+    "pages.dailyGame.next": {
+      "fr": "Prochaine partie dans",
+      "text": "เกมถัดไปในอีก"
+    },
+    "pages.dailyGame.newPuzzle": {
+      "fr": "Jouer la nouvelle partie",
+      "text": "เล่นเกมใหม่"
+    },
+    "pages.dailyGame.another": {
+      "fr": "Une autre partie",
+      "text": "อีกเกม"
+    },
+    "pages.dailyGame.attempt": {
+      "fr": "Essai {n} sur {max}",
+      "text": "ครั้งที่ {n} จาก {max}"
+    },
+    "pages.dailyGame.stats.played": {
+      "fr": "Parties jouées",
+      "text": "เกมที่เล่น"
+    },
+    "pages.dailyGame.stats.streak": {
+      "fr": "Jours d'affilée",
+      "text": "วันติดต่อกัน"
+    },
+    "pages.dailyGame.stats.best": {
+      "fr": "Record",
+      "text": "สถิติสูงสุด"
+    },
+    "pages.dailyGame.rulesTitle": {
+      "fr": "Comment jouer",
+      "text": "วิธีเล่น"
+    },
+    "pages.dailyGame.ruleDaily": {
+      "fr": "Une nouvelle partie chaque jour à minuit UTC, la même pour tout le monde. Le mode entraînement en propose d'autres, sans toucher à vos statistiques.",
+      "text": "มีเกมใหม่ทุกวันตอนเที่ยงคืน UTC เหมือนกันสำหรับทุกคน โหมดฝึกเล่นมีเกมเพิ่มโดยไม่กระทบสถิติของคุณ"
+    },
+    "pages.dailyGame.moreTitle": {
+      "fr": "D'autres jeux Mobile Legends",
+      "text": "เกม Mobile Legends อื่น ๆ"
+    },
+    "pages.dailyGame.faqTitle": {
+      "fr": "Questions fréquentes",
+      "text": "คำถามที่พบบ่อย"
+    },
+    "pages.dailyGame.q1": {
+      "fr": "À quelle heure arrive la nouvelle partie ?",
+      "text": "เกมใหม่มากี่โมง"
+    },
+    "pages.dailyGame.a1": {
+      "fr": "Chaque jour à minuit UTC, soit 1 h du matin à Paris en hiver et 2 h en été. Le compte à rebours s'affiche à la fin de la partie.",
+      "text": "ทุกวันตอนเที่ยงคืน UTC หรือ 7 โมงเช้าตามเวลาประเทศไทย มีตัวนับถอยหลังแสดงเมื่อจบเกม"
+    },
+    "pages.dailyGame.q2": {
+      "fr": "Faut-il un compte ou une application ?",
+      "text": "ต้องมีบัญชีหรือแอปไหม"
+    },
+    "pages.dailyGame.a2": {
+      "fr": "Non. Le jeu est gratuit et s'ouvre dans le navigateur, sur téléphone comme sur ordinateur. Vos parties et vos séries restent enregistrées dans ce navigateur.",
+      "text": "ไม่ต้อง เกมนี้เล่นฟรีในเบราว์เซอร์ ทั้งบนมือถือและคอมพิวเตอร์ เกมและสถิติวันติดต่อกันถูกบันทึกไว้ในเบราว์เซอร์นี้"
+    },
+    "pages.pickBan.lead": {
+      "fr": "Trois lanes, trois critères, cinq héros bannis : remplissez les neuf cases avec neuf héros de Mobile Legends différents. Un seul essai par case.",
+      "text": "สามเลน สามเงื่อนไข ห้าฮีโร่ที่โดนแบน เติมทั้งเก้าช่องด้วยฮีโร่ Mobile Legends เก้าตัวไม่ซ้ำกัน ช่องละหนึ่งครั้งเท่านั้น"
+    },
+    "pages.pickBan.rule1": {
+      "fr": "Choisissez une case, puis un héros qui joue la lane de la ligne et répond au critère de la colonne.",
+      "text": "เลือกช่อง แล้วเลือกฮีโร่ที่เล่นเลนของแถวนั้นและตรงกับเงื่อนไขของคอลัมน์"
+    },
+    "pages.pickBan.rule2": {
+      "fr": "Chaque héros ne sert qu'une fois, et les cinq bannis du jour sont interdits.",
+      "text": "ฮีโร่แต่ละตัวใช้ได้ครั้งเดียว และห้ามใช้ห้าตัวที่โดนแบนของวัน"
+    },
+    "pages.pickBan.rule3": {
+      "fr": "Un essai par case : un mauvais choix la ferme.",
+      "text": "ช่องละหนึ่งครั้ง ถ้าเลือกผิดช่องนั้นจะปิด"
+    },
+    "pages.pickBan.rule4": {
+      "fr": "Les lanes sont celles de la fiche du héros sur MLBBDex, pas les picks surprises de la scène pro.",
+      "text": "เลนอ้างอิงจากหน้าฮีโร่ใน MLBBDex ไม่ใช่การเลือกแบบเซอร์ไพรส์ในวงการโปร"
+    },
+    "pages.pickBan.q1": {
+      "fr": "Y a-t-il une seule bonne réponse par case ?",
+      "text": "แต่ละช่องมีคำตอบที่ถูกเพียงข้อเดียวหรือไม่"
+    },
+    "pages.pickBan.a1": {
+      "fr": "Non, au moins trois héros conviennent à chaque case, bannis exclus. Quand la partie se termine, une réponse possible s'affiche dans les cases manquées.",
+      "text": "ไม่ใช่ มีฮีโร่อย่างน้อยสามตัวที่ใช้ได้ในทุกช่องโดยไม่นับตัวที่โดนแบน เมื่อจบเกม ช่องที่พลาดจะแสดงคำตอบที่เป็นไปได้หนึ่งตัว"
+    },
+    "pages.pickBan.q2": {
+      "fr": "Comment réussir un 9 sur 9 ?",
+      "text": "ทำอย่างไรให้ได้ 9 เต็ม 9"
+    },
+    "pages.pickBan.a2": {
+      "fr": "Commencez par la case la plus étroite, souvent une région, et gardez les héros qui jouent plusieurs lanes pour la fin : ils dépannent partout.",
+      "text": "เริ่มจากช่องที่ตัวเลือกน้อยที่สุด ซึ่งมักเป็นภูมิภาค แล้วเก็บฮีโร่ที่เล่นได้หลายเลนไว้ท้ายสุด เพราะใช้ได้แทบทุกช่อง"
+    },
+    "pages.pickBan.since": {
+      "fr": "{year} ou après",
+      "text": "ปี {year} เป็นต้นไป"
+    },
+    "pages.pickBan.until": {
+      "fr": "{year} ou avant",
+      "text": "ปี {year} หรือก่อนหน้า"
+    },
+    "pages.pickBan.banned": {
+      "fr": "Bannis",
+      "text": "โดนแบน"
+    },
+    "pages.pickBan.caption": {
+      "fr": "Grille de neuf cases : les lanes en lignes, les critères en colonnes",
+      "text": "ตารางเก้าช่อง เลนอยู่ในแถว เงื่อนไขอยู่ในคอลัมน์"
+    },
+    "pages.pickBan.right": {
+      "fr": "Juste",
+      "text": "ถูก"
+    },
+    "pages.pickBan.wrong": {
+      "fr": "Manqué",
+      "text": "พลาด"
+    },
+    "pages.pickBan.goodPick": {
+      "fr": "{name} : bien joué !",
+      "text": "{name}: เลือกได้ดี!"
+    },
+    "pages.pickBan.badPick": {
+      "fr": "{name}, c'est non. Sa fiche : {lanes} · {value}.",
+      "text": "{name} ไม่ตรง ข้อมูลฮีโร่: {lanes} · {value}"
+    },
+    "pages.pickBan.input": {
+      "fr": "Nom d'un héros…",
+      "text": "ชื่อฮีโร่…"
+    },
+    "pages.pickBan.noResult": {
+      "fr": "Aucun héros ne correspond.",
+      "text": "ไม่พบฮีโร่ที่ตรงกัน"
+    },
+    "pages.pickBan.left": {
+      "fr": "{score} trouvés · {left} cases à jouer",
+      "text": "ถูก {score} · เหลือ {left} ช่อง"
+    },
+    "pages.pickBan.stop": {
+      "fr": "Terminer la grille",
+      "text": "จบตารางนี้"
+    },
+    "pages.pickBan.perfect": {
+      "fr": "Draft parfaite !",
+      "text": "ดราฟต์สมบูรณ์แบบ!"
+    },
+    "pages.pickBan.result": {
+      "fr": "{score} sur 9",
+      "text": "{score} เต็ม 9"
+    },
+    "pages.pickBan.solution": {
+      "fr": "Les cases rouges montrent une réponse possible.",
+      "text": "ช่องสีแดงแสดงคำตอบที่เป็นไปได้หนึ่งตัว"
+    },
+    "pages.draftSpy.lead": {
+      "fr": "Trois suspects par lane, quelques indices, une seule draft possible. Retrouvez les cinq héros adverses par la logique : tout est affiché à l'écran.",
+      "text": "ผู้ต้องสงสัยเลนละสามตัว คำใบ้ไม่กี่ข้อ ดราฟต์ที่เป็นไปได้เพียงหนึ่งเดียว หาฮีโร่ฝ่ายตรงข้ามทั้งห้าด้วยตรรกะ ข้อมูลทั้งหมดอยู่บนหน้าจอ"
+    },
+    "pages.draftSpy.rule1": {
+      "fr": "Touchez un suspect par lane pour composer l'équipe adverse. Ses caractéristiques sont écrites sous son nom.",
+      "text": "แตะผู้ต้องสงสัยเลนละหนึ่งตัวเพื่อจัดทีมฝ่ายตรงข้าม คุณสมบัติเขียนไว้ใต้ชื่อ"
+    },
+    "pages.draftSpy.rule2": {
+      "fr": "Tous les indices sont vrais, et une seule équipe les respecte tous.",
+      "text": "คำใบ้ทุกข้อเป็นความจริง และมีเพียงทีมเดียวที่ตรงทุกข้อ"
+    },
+    "pages.draftSpy.rule3": {
+      "fr": "Vous avez trois essais. Un essai raté dit combien de héros sont justes, sans dire lesquels.",
+      "text": "คุณมีสามครั้ง ถ้าผิด เกมจะบอกว่าถูกกี่ตัว แต่ไม่บอกว่าตัวไหน"
+    },
+    "pages.draftSpy.rule4": {
+      "fr": "La difficulté monte du lundi au dimanche. Touchez un indice pour le barrer.",
+      "text": "ความยากเพิ่มขึ้นจากวันจันทร์ถึงวันอาทิตย์ แตะคำใบ้เพื่อขีดฆ่า"
+    },
+    "pages.draftSpy.q1": {
+      "fr": "Faut-il connaître tous les héros de Mobile Legends ?",
+      "text": "ต้องรู้จักฮีโร่ Mobile Legends ทุกตัวไหม"
+    },
+    "pages.draftSpy.a1": {
+      "fr": "Non. Genre, rôle, région, ressource, dégâts, portée et année de sortie sont affichés pour chaque suspect. Un débutant peut trouver par simple déduction.",
+      "text": "ไม่ต้อง ผู้ต้องสงสัยทุกตัวแสดงเพศ บทบาท ภูมิภาค ทรัพยากร ดาเมจ ระยะ และปีที่ออก มือใหม่ก็ชนะได้ด้วยการใช้เหตุผล"
+    },
+    "pages.draftSpy.q2": {
+      "fr": "Par quel indice commencer ?",
+      "text": "ควรเริ่มจากคำใบ้ไหน"
+    },
+    "pages.draftSpy.a2": {
+      "fr": "Par celui qui élimine le plus de suspects : « Aucun » et « 5 sur 5 » barrent des noms tout de suite. Croisez ensuite les indices qui parlent de deux lanes.",
+      "text": "ข้อที่ตัดผู้ต้องสงสัยได้มากที่สุด: \"ไม่มีเลย\" และ \"5 จาก 5\" ตัดชื่อได้ทันที จากนั้นนำคำใบ้ที่พูดถึงสองเลนมาประกอบกัน"
+    },
+    "pages.draftSpy.cluesTitle": {
+      "fr": "Les indices",
+      "text": "คำใบ้"
+    },
+    "pages.draftSpy.clues.none": {
+      "fr": "Aucun des cinq · {field} : {value}",
+      "text": "ไม่มีเลยในห้าตัว · {field}: {value}"
+    },
+    "pages.draftSpy.clues.count": {
+      "fr": "{n} sur 5 exactement · {field} : {value}",
+      "text": "{n} จาก 5 พอดี · {field}: {value}"
+    },
+    "pages.draftSpy.clues.is": {
+      "fr": "{lane} · {field} : {value}",
+      "text": "{lane} · {field}: {value}"
+    },
+    "pages.draftSpy.clues.same": {
+      "fr": "{a} et {b} · en commun : {field}",
+      "text": "{a} และ {b} · เหมือนกัน: {field}"
+    },
+    "pages.draftSpy.clues.before": {
+      "fr": "{a} : sorti une année avant {b}",
+      "text": "{a}: ออกในปีก่อนหน้า {b}"
+    },
+    "pages.draftSpy.submit": {
+      "fr": "Accuser cette équipe",
+      "text": "ชี้ตัวทีมนี้"
+    },
+    "pages.draftSpy.feedback": {
+      "fr": "Héros justes : {n} sur 5. Reprenez les indices.",
+      "text": "ฮีโร่ที่ถูก: {n} จาก 5 ลองอ่านคำใบ้อีกครั้ง"
+    },
+    "pages.draftSpy.won": {
+      "fr": "Draft démasquée !",
+      "text": "เปิดโปงดราฟต์ได้แล้ว!"
+    },
+    "pages.draftSpy.lost": {
+      "fr": "L'espion s'est échappé",
+      "text": "สายลับหนีไปได้"
+    },
+    "pages.exactGold.lead": {
+      "fr": "Choisissez trois objets qui coûtent exactement l'or du jour. Les prix sont cachés : à vous de vous en souvenir, ou de les déduire.",
+      "text": "เลือกไอเทมสามชิ้นที่ราคารวมเท่ากับทองของวันพอดี ราคาถูกซ่อนไว้ ต้องจำให้ได้หรือคิดหาเอา"
+    },
+    "pages.exactGold.rule1": {
+      "fr": "Touchez trois objets, puis payez : leur total doit tomber pile sur le budget.",
+      "text": "แตะไอเทมสามชิ้นแล้วจ่ายเงิน ยอดรวมต้องเท่ากับงบพอดี"
+    },
+    "pages.exactGold.rule2": {
+      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
+      "text": "หลังแต่ละครั้ง เกมจะบอกว่าทองเกินหรือขาดเท่าไร"
+    },
+    "pages.exactGold.rule3": {
+      "fr": "Vous avez quatre essais, et un seul trio est juste.",
+      "text": "คุณมีสี่ครั้ง และมีเพียงชุดเดียวที่ถูก"
+    },
+    "pages.exactGold.rule4": {
+      "fr": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
+      "text": "ราคาเป็นราคาในร้านค้าของเกม และจะแสดงเมื่อจบ"
+    },
+    "pages.exactGold.q1": {
+      "fr": "D'où viennent les prix des objets ?",
+      "text": "ราคาไอเทมมาจากไหน"
+    },
+    "pages.exactGold.a1": {
+      "fr": "De la base d'objets de MLBBDex, relue chaque semaine. La partie du jour garde ses prix même si un patch sort entre-temps.",
+      "text": "มาจากฐานข้อมูลไอเทมของ MLBBDex ซึ่งตรวจสอบทุกสัปดาห์ เกมของวันใช้ราคาเดิมแม้มีแพตช์ใหม่ออกมา"
+    },
+    "pages.exactGold.q2": {
+      "fr": "Une astuce pour trouver en moins d'essais ?",
+      "text": "มีเคล็ดลับให้หาเจอเร็วขึ้นไหม"
+    },
+    "pages.exactGold.a2": {
+      "fr": "Au deuxième essai, ne changez qu'un objet : la différence entre les deux écarts donne l'écart de prix entre l'ancien et le nouveau.",
+      "text": "ในครั้งที่สอง เปลี่ยนไอเทมเพียงชิ้นเดียว ส่วนต่างที่เปลี่ยนไปคือผลต่างราคาระหว่างชิ้นเก่ากับชิ้นใหม่"
+    },
+    "pages.exactGold.budget": {
+      "fr": "Budget du jour",
+      "text": "งบของวันนี้"
+    },
+    "pages.exactGold.themes.all": {
+      "fr": "Toute la boutique",
+      "text": "ทั้งร้าน"
+    },
+    "pages.exactGold.themes.Attack": {
+      "fr": "Rayon attaque",
+      "text": "หมวดโจมตี"
+    },
+    "pages.exactGold.themes.Magic": {
+      "fr": "Rayon magie",
+      "text": "หมวดเวท"
+    },
+    "pages.exactGold.themes.Defense": {
+      "fr": "Rayon défense",
+      "text": "หมวดป้องกัน"
+    },
+    "pages.exactGold.submit": {
+      "fr": "Payer ({n}/{max})",
+      "text": "จ่าย ({n}/{max})"
+    },
+    "pages.exactGold.over": {
+      "fr": "{n} or de trop",
+      "text": "เกิน {n} ทอง"
+    },
+    "pages.exactGold.under": {
+      "fr": "Il manque {n} or",
+      "text": "ขาด {n} ทอง"
+    },
+    "pages.exactGold.exact": {
+      "fr": "Compte exact",
+      "text": "พอดีเป๊ะ"
+    },
+    "pages.exactGold.attempts": {
+      "fr": "Vos essais",
+      "text": "ครั้งที่ลองแล้ว"
+    },
+    "pages.exactGold.won": {
+      "fr": "Compte exact !",
+      "text": "พอดีเป๊ะ!"
+    },
+    "pages.exactGold.lost": {
+      "fr": "Bourse vide",
+      "text": "หมดโอกาสแล้ว"
+    },
+    "pages.botUI.dailyPickBan": {
+      "fr": "Salon du Pick & Ban",
+      "text": "ช่อง Pick & Ban"
+    },
+    "pages.botUI.dailyDraftSpy": {
+      "fr": "Salon de L'espion",
+      "text": "ช่อง Draft Spy"
+    },
+    "pages.botUI.dailyExactGold": {
+      "fr": "Salon de Bourse pleine",
+      "text": "ช่อง Exact Gold"
     }
   },
   "pt": {
@@ -57713,8 +60497,8 @@
       "text": "Horário da publicação"
     },
     "pages.botUI.dailyLead": {
-      "fr": "Le MLBBdle et le quiz du jour, publiés une fois par jour avec un bouton Jouer.",
-      "text": "O MLBBdle e o quiz do dia, publicados uma vez por dia com um botão Jogar."
+      "fr": "Les jeux du jour, publiés une fois par jour avec un bouton pour jouer. Un salon par jeu.",
+      "text": "Os jogos do dia, publicados uma vez por dia com um botão para jogar. Um canal por jogo."
     },
     "pages.botUI.dailyMlbbdle": {
       "fr": "Salon du MLBBdle",
@@ -66843,6 +69627,470 @@
     "loginForm.errors.slow": {
       "fr": "Le service du jeu met trop de temps à répondre. Réessayez dans un instant.",
       "text": "O serviço do jogo está demorando demais para responder. Tente de novo daqui a pouco."
+    },
+    "nav.pickBan.label": {
+      "fr": "Pick & Ban",
+      "text": "Pick & Ban"
+    },
+    "nav.pickBan.desc": {
+      "fr": "Neuf cases, neuf héros, cinq bannis",
+      "text": "Nove casas, nove heróis, cinco banidos"
+    },
+    "nav.draftSpy.label": {
+      "fr": "L'espion",
+      "text": "Draft Spy"
+    },
+    "nav.draftSpy.desc": {
+      "fr": "Retrouvez la draft adverse",
+      "text": "Descubra o draft inimigo"
+    },
+    "nav.exactGold.label": {
+      "fr": "Bourse pleine",
+      "text": "Exact Gold"
+    },
+    "nav.exactGold.desc": {
+      "fr": "Trois objets, l'or exact",
+      "text": "Três itens, o ouro exato"
+    },
+    "nav.games.label": {
+      "fr": "Jeux MLBB",
+      "text": "Jogos MLBB"
+    },
+    "nav.games.desc": {
+      "fr": "Cinq jeux quotidiens",
+      "text": "Cinco jogos diários"
+    },
+    "dailyNext.game": {
+      "fr": "{game} : pas encore joué aujourd'hui",
+      "text": "{game}: ainda não jogado hoje"
+    },
+    "dailyNext.play": {
+      "fr": "Jouer",
+      "text": "Jogar"
+    },
+    "home.daily.more": {
+      "fr": "Tous les jeux du jour",
+      "text": "Todos os jogos do dia"
+    },
+    "pages.seo.pickBan.title": {
+      "fr": "Pick & Ban : la grille de héros Mobile Legends du jour",
+      "text": "Pick & Ban: a grade diária de heróis de Mobile Legends"
+    },
+    "pages.seo.pickBan.description": {
+      "fr": "Remplissez 9 cases avec 9 héros Mobile Legends différents, selon la lane, la région, le rôle ou l'année, sans les 5 bannis. Nouvelle grille MLBB chaque jour.",
+      "text": "Preencha 9 casas com 9 heróis diferentes de Mobile Legends por rota, região, função ou ano, sem os 5 banidos. Uma grade MLBB nova todo dia, grátis."
+    },
+    "pages.seo.draftSpy.title": {
+      "fr": "L'espion : le jeu de logique Mobile Legends du jour",
+      "text": "Draft Spy: o jogo de lógica diário de Mobile Legends"
+    },
+    "pages.seo.draftSpy.description": {
+      "fr": "Trois suspects par lane, quelques indices et une seule draft possible : retrouvez l'équipe adverse en trois essais. Jeu de logique MLBB gratuit, chaque jour.",
+      "text": "Três suspeitos por rota, algumas pistas e um único draft possível: descubra o time inimigo em três tentativas. Jogo de lógica MLBB grátis, todo dia."
+    },
+    "pages.seo.exactGold.title": {
+      "fr": "Bourse pleine : devinez le prix des objets Mobile Legends",
+      "text": "Exact Gold: adivinhe o preço dos itens de Mobile Legends"
+    },
+    "pages.seo.exactGold.description": {
+      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets.",
+      "text": "Ache os três itens de MLBB que custam exatamente o ouro do dia, com preços ocultos e quatro tentativas. Um minuto por dia para decorar os preços."
+    },
+    "pages.seo.games.title": {
+      "fr": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
+      "text": "Jogos de Mobile Legends: 5 jogos diários grátis"
+    },
+    "pages.seo.games.description": {
+      "fr": "Cinq jeux MLBB gratuits dans le navigateur : MLBBdle, quiz, grille Pick & Ban, L'espion et Bourse pleine. De nouveaux défis chaque jour, sans inscription.",
+      "text": "Cinco jogos MLBB grátis no navegador: MLBBdle, o quiz, a grade Pick & Ban, Draft Spy e Exact Gold. Desafios novos todo dia, sem cadastro."
+    },
+    "pages.games.title": {
+      "fr": "Jeux Mobile Legends",
+      "text": "Jogos de Mobile Legends"
+    },
+    "pages.games.lead": {
+      "fr": "Cinq petits jeux sur les héros et les objets de Mobile Legends: Bang Bang. Chacun change tous les jours à minuit UTC, se joue gratuitement dans le navigateur et tient en quelques minutes.",
+      "text": "Cinco jogos curtos sobre os heróis e itens de Mobile Legends: Bang Bang. Mudam todo dia à meia-noite UTC, são grátis, rodam no navegador e levam poucos minutos."
+    },
+    "pages.games.listTitle": {
+      "fr": "Les jeux du jour",
+      "text": "Os jogos de hoje"
+    },
+    "pages.dailyGame.mode": {
+      "fr": "Mode",
+      "text": "Modo"
+    },
+    "pages.dailyGame.daily": {
+      "fr": "Partie du jour",
+      "text": "Partida do dia"
+    },
+    "pages.dailyGame.practice": {
+      "fr": "Entraînement",
+      "text": "Treino"
+    },
+    "pages.dailyGame.practiceNumber": {
+      "fr": "Entraînement · partie {n}",
+      "text": "Treino · partida {n}"
+    },
+    "pages.dailyGame.loading": {
+      "fr": "Je prépare la partie…",
+      "text": "Preparando a partida…"
+    },
+    "pages.dailyGame.loadError": {
+      "fr": "Je n'arrive pas à charger la partie. Vérifie ta connexion, puis réessaie.",
+      "text": "Não consigo carregar a partida. Verifique sua conexão e tente de novo."
+    },
+    "pages.dailyGame.retry": {
+      "fr": "Réessayer",
+      "text": "Tentar de novo"
+    },
+    "pages.dailyGame.number": {
+      "fr": "N° {n} · {date}",
+      "text": "Nº {n} · {date}"
+    },
+    "pages.dailyGame.share": {
+      "fr": "Partager mon résultat",
+      "text": "Compartilhar meu resultado"
+    },
+    "pages.dailyGame.copied": {
+      "fr": "Résultat copié : collez-le où vous voulez.",
+      "text": "Resultado copiado: cole onde quiser."
+    },
+    "pages.dailyGame.shared": {
+      "fr": "Résultat partagé.",
+      "text": "Resultado compartilhado."
+    },
+    "pages.dailyGame.error": {
+      "fr": "Je n'ai pas pu copier : sélectionne le résultat à la main.",
+      "text": "Não consegui copiar: selecione o resultado à mão."
+    },
+    "pages.dailyGame.next": {
+      "fr": "Prochaine partie dans",
+      "text": "Próxima partida em"
+    },
+    "pages.dailyGame.newPuzzle": {
+      "fr": "Jouer la nouvelle partie",
+      "text": "Jogar a nova partida"
+    },
+    "pages.dailyGame.another": {
+      "fr": "Une autre partie",
+      "text": "Outra partida"
+    },
+    "pages.dailyGame.attempt": {
+      "fr": "Essai {n} sur {max}",
+      "text": "Tentativa {n} de {max}"
+    },
+    "pages.dailyGame.stats.played": {
+      "fr": "Parties jouées",
+      "text": "Partidas jogadas"
+    },
+    "pages.dailyGame.stats.streak": {
+      "fr": "Jours d'affilée",
+      "text": "Dias seguidos"
+    },
+    "pages.dailyGame.stats.best": {
+      "fr": "Record",
+      "text": "Recorde"
+    },
+    "pages.dailyGame.rulesTitle": {
+      "fr": "Comment jouer",
+      "text": "Como jogar"
+    },
+    "pages.dailyGame.ruleDaily": {
+      "fr": "Une nouvelle partie chaque jour à minuit UTC, la même pour tout le monde. Le mode entraînement en propose d'autres, sans toucher à vos statistiques.",
+      "text": "Uma partida nova todo dia à meia-noite UTC, igual para todos. O modo treino tem outras, sem mexer nas suas estatísticas."
+    },
+    "pages.dailyGame.moreTitle": {
+      "fr": "D'autres jeux Mobile Legends",
+      "text": "Mais jogos de Mobile Legends"
+    },
+    "pages.dailyGame.faqTitle": {
+      "fr": "Questions fréquentes",
+      "text": "Perguntas frequentes"
+    },
+    "pages.dailyGame.q1": {
+      "fr": "À quelle heure arrive la nouvelle partie ?",
+      "text": "A que horas chega a nova partida?"
+    },
+    "pages.dailyGame.a1": {
+      "fr": "Chaque jour à minuit UTC, soit 1 h du matin à Paris en hiver et 2 h en été. Le compte à rebours s'affiche à la fin de la partie.",
+      "text": "Todo dia à meia-noite UTC, ou seja, às 21h em Brasília. A contagem regressiva aparece no fim da partida."
+    },
+    "pages.dailyGame.q2": {
+      "fr": "Faut-il un compte ou une application ?",
+      "text": "Preciso de conta ou aplicativo?"
+    },
+    "pages.dailyGame.a2": {
+      "fr": "Non. Le jeu est gratuit et s'ouvre dans le navigateur, sur téléphone comme sur ordinateur. Vos parties et vos séries restent enregistrées dans ce navigateur.",
+      "text": "Não. O jogo é grátis e abre no navegador, no celular e no computador. Suas partidas e sequências ficam salvas neste navegador."
+    },
+    "pages.pickBan.lead": {
+      "fr": "Trois lanes, trois critères, cinq héros bannis : remplissez les neuf cases avec neuf héros de Mobile Legends différents. Un seul essai par case.",
+      "text": "Três rotas, três critérios, cinco heróis banidos: preencha as nove casas com nove heróis diferentes de Mobile Legends. Uma tentativa por casa."
+    },
+    "pages.pickBan.rule1": {
+      "fr": "Choisissez une case, puis un héros qui joue la lane de la ligne et répond au critère de la colonne.",
+      "text": "Escolha uma casa e depois um herói que jogue a rota da linha e atenda ao critério da coluna."
+    },
+    "pages.pickBan.rule2": {
+      "fr": "Chaque héros ne sert qu'une fois, et les cinq bannis du jour sont interdits.",
+      "text": "Cada herói só serve uma vez, e os cinco banidos do dia são proibidos."
+    },
+    "pages.pickBan.rule3": {
+      "fr": "Un essai par case : un mauvais choix la ferme.",
+      "text": "Uma tentativa por casa: se errar, ela fecha."
+    },
+    "pages.pickBan.rule4": {
+      "fr": "Les lanes sont celles de la fiche du héros sur MLBBDex, pas les picks surprises de la scène pro.",
+      "text": "As rotas são as da página do herói no MLBBDex, não os picks surpresa do cenário profissional."
+    },
+    "pages.pickBan.q1": {
+      "fr": "Y a-t-il une seule bonne réponse par case ?",
+      "text": "Existe só uma resposta certa por casa?"
+    },
+    "pages.pickBan.a1": {
+      "fr": "Non, au moins trois héros conviennent à chaque case, bannis exclus. Quand la partie se termine, une réponse possible s'affiche dans les cases manquées.",
+      "text": "Não, pelo menos três heróis cabem em cada casa, sem contar os banidos. No fim, as casas erradas mostram uma resposta possível."
+    },
+    "pages.pickBan.q2": {
+      "fr": "Comment réussir un 9 sur 9 ?",
+      "text": "Como conseguir 9 de 9?"
+    },
+    "pages.pickBan.a2": {
+      "fr": "Commencez par la case la plus étroite, souvent une région, et gardez les héros qui jouent plusieurs lanes pour la fin : ils dépannent partout.",
+      "text": "Comece pela casa mais restrita, muitas vezes uma região, e guarde para o fim os heróis que jogam várias rotas: eles cabem em quase tudo."
+    },
+    "pages.pickBan.since": {
+      "fr": "{year} ou après",
+      "text": "{year} ou depois"
+    },
+    "pages.pickBan.until": {
+      "fr": "{year} ou avant",
+      "text": "{year} ou antes"
+    },
+    "pages.pickBan.banned": {
+      "fr": "Bannis",
+      "text": "Banidos"
+    },
+    "pages.pickBan.caption": {
+      "fr": "Grille de neuf cases : les lanes en lignes, les critères en colonnes",
+      "text": "Grade de nove casas: rotas nas linhas, critérios nas colunas"
+    },
+    "pages.pickBan.right": {
+      "fr": "Juste",
+      "text": "Certo"
+    },
+    "pages.pickBan.wrong": {
+      "fr": "Manqué",
+      "text": "Errado"
+    },
+    "pages.pickBan.goodPick": {
+      "fr": "{name} : bien joué !",
+      "text": "{name}: bom pick!"
+    },
+    "pages.pickBan.badPick": {
+      "fr": "{name}, c'est non. Sa fiche : {lanes} · {value}.",
+      "text": "{name} não serve. Na página: {lanes} · {value}."
+    },
+    "pages.pickBan.input": {
+      "fr": "Nom d'un héros…",
+      "text": "Nome de um herói…"
+    },
+    "pages.pickBan.noResult": {
+      "fr": "Aucun héros ne correspond.",
+      "text": "Nenhum herói corresponde."
+    },
+    "pages.pickBan.left": {
+      "fr": "{score} trouvés · {left} cases à jouer",
+      "text": "{score} certos · {left} casas para jogar"
+    },
+    "pages.pickBan.stop": {
+      "fr": "Terminer la grille",
+      "text": "Encerrar a grade"
+    },
+    "pages.pickBan.perfect": {
+      "fr": "Draft parfaite !",
+      "text": "Draft perfeito!"
+    },
+    "pages.pickBan.result": {
+      "fr": "{score} sur 9",
+      "text": "{score} de 9"
+    },
+    "pages.pickBan.solution": {
+      "fr": "Les cases rouges montrent une réponse possible.",
+      "text": "As casas vermelhas mostram uma resposta possível."
+    },
+    "pages.draftSpy.lead": {
+      "fr": "Trois suspects par lane, quelques indices, une seule draft possible. Retrouvez les cinq héros adverses par la logique : tout est affiché à l'écran.",
+      "text": "Três suspeitos por rota, algumas pistas, um único draft possível. Descubra os cinco heróis inimigos pela lógica: está tudo na tela."
+    },
+    "pages.draftSpy.rule1": {
+      "fr": "Touchez un suspect par lane pour composer l'équipe adverse. Ses caractéristiques sont écrites sous son nom.",
+      "text": "Toque em um suspeito por rota para montar o time inimigo. As características dele aparecem abaixo do nome."
+    },
+    "pages.draftSpy.rule2": {
+      "fr": "Tous les indices sont vrais, et une seule équipe les respecte tous.",
+      "text": "Todas as pistas são verdadeiras e só um time cumpre todas."
+    },
+    "pages.draftSpy.rule3": {
+      "fr": "Vous avez trois essais. Un essai raté dit combien de héros sont justes, sans dire lesquels.",
+      "text": "Você tem três tentativas. Uma errada diz quantos heróis estão certos, não quais."
+    },
+    "pages.draftSpy.rule4": {
+      "fr": "La difficulté monte du lundi au dimanche. Touchez un indice pour le barrer.",
+      "text": "A dificuldade sobe de segunda a domingo. Toque em uma pista para riscá-la."
+    },
+    "pages.draftSpy.q1": {
+      "fr": "Faut-il connaître tous les héros de Mobile Legends ?",
+      "text": "É preciso conhecer todos os heróis de Mobile Legends?"
+    },
+    "pages.draftSpy.a1": {
+      "fr": "Non. Genre, rôle, région, ressource, dégâts, portée et année de sortie sont affichés pour chaque suspect. Un débutant peut trouver par simple déduction.",
+      "text": "Não. Gênero, função, região, recurso, dano, alcance e ano de lançamento aparecem em cada suspeito. Um iniciante pode vencer só por dedução."
+    },
+    "pages.draftSpy.q2": {
+      "fr": "Par quel indice commencer ?",
+      "text": "Por qual pista começar?"
+    },
+    "pages.draftSpy.a2": {
+      "fr": "Par celui qui élimine le plus de suspects : « Aucun » et « 5 sur 5 » barrent des noms tout de suite. Croisez ensuite les indices qui parlent de deux lanes.",
+      "text": "Pela que elimina mais suspeitos: \"Nenhum\" e \"5 de 5\" riscam nomes na hora. Depois cruze as pistas que falam de duas rotas."
+    },
+    "pages.draftSpy.cluesTitle": {
+      "fr": "Les indices",
+      "text": "As pistas"
+    },
+    "pages.draftSpy.clues.none": {
+      "fr": "Aucun des cinq · {field} : {value}",
+      "text": "Nenhum dos cinco · {field}: {value}"
+    },
+    "pages.draftSpy.clues.count": {
+      "fr": "{n} sur 5 exactement · {field} : {value}",
+      "text": "Exatamente {n} de 5 · {field}: {value}"
+    },
+    "pages.draftSpy.clues.is": {
+      "fr": "{lane} · {field} : {value}",
+      "text": "{lane} · {field}: {value}"
+    },
+    "pages.draftSpy.clues.same": {
+      "fr": "{a} et {b} · en commun : {field}",
+      "text": "{a} e {b} · em comum: {field}"
+    },
+    "pages.draftSpy.clues.before": {
+      "fr": "{a} : sorti une année avant {b}",
+      "text": "{a}: lançado em um ano anterior a {b}"
+    },
+    "pages.draftSpy.submit": {
+      "fr": "Accuser cette équipe",
+      "text": "Acusar este time"
+    },
+    "pages.draftSpy.feedback": {
+      "fr": "Héros justes : {n} sur 5. Reprenez les indices.",
+      "text": "Heróis certos: {n} de 5. Releia as pistas."
+    },
+    "pages.draftSpy.won": {
+      "fr": "Draft démasquée !",
+      "text": "Draft desmascarado!"
+    },
+    "pages.draftSpy.lost": {
+      "fr": "L'espion s'est échappé",
+      "text": "O espião escapou"
+    },
+    "pages.exactGold.lead": {
+      "fr": "Choisissez trois objets qui coûtent exactement l'or du jour. Les prix sont cachés : à vous de vous en souvenir, ou de les déduire.",
+      "text": "Escolha três itens que custem exatamente o ouro do dia. Os preços estão ocultos: lembre-se deles ou deduza."
+    },
+    "pages.exactGold.rule1": {
+      "fr": "Touchez trois objets, puis payez : leur total doit tomber pile sur le budget.",
+      "text": "Toque em três itens e pague: o total precisa bater com o orçamento."
+    },
+    "pages.exactGold.rule2": {
+      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
+      "text": "Depois de cada tentativa, o jogo diz quanto ouro sobra ou falta."
+    },
+    "pages.exactGold.rule3": {
+      "fr": "Vous avez quatre essais, et un seul trio est juste.",
+      "text": "Você tem quatro tentativas e só um trio está certo."
+    },
+    "pages.exactGold.rule4": {
+      "fr": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
+      "text": "Os preços são os da loja do jogo; eles aparecem no fim."
+    },
+    "pages.exactGold.q1": {
+      "fr": "D'où viennent les prix des objets ?",
+      "text": "De onde vêm os preços dos itens?"
+    },
+    "pages.exactGold.a1": {
+      "fr": "De la base d'objets de MLBBDex, relue chaque semaine. La partie du jour garde ses prix même si un patch sort entre-temps.",
+      "text": "Da base de itens do MLBBDex, conferida toda semana. A partida do dia mantém seus preços mesmo se sair um patch."
+    },
+    "pages.exactGold.q2": {
+      "fr": "Une astuce pour trouver en moins d'essais ?",
+      "text": "Alguma dica para acertar em menos tentativas?"
+    },
+    "pages.exactGold.a2": {
+      "fr": "Au deuxième essai, ne changez qu'un objet : la différence entre les deux écarts donne l'écart de prix entre l'ancien et le nouveau.",
+      "text": "Na segunda tentativa, troque um só item: a mudança na diferença é a distância de preço entre o antigo e o novo."
+    },
+    "pages.exactGold.budget": {
+      "fr": "Budget du jour",
+      "text": "Orçamento do dia"
+    },
+    "pages.exactGold.themes.all": {
+      "fr": "Toute la boutique",
+      "text": "A loja inteira"
+    },
+    "pages.exactGold.themes.Attack": {
+      "fr": "Rayon attaque",
+      "text": "Seção de ataque"
+    },
+    "pages.exactGold.themes.Magic": {
+      "fr": "Rayon magie",
+      "text": "Seção de magia"
+    },
+    "pages.exactGold.themes.Defense": {
+      "fr": "Rayon défense",
+      "text": "Seção de defesa"
+    },
+    "pages.exactGold.submit": {
+      "fr": "Payer ({n}/{max})",
+      "text": "Pagar ({n}/{max})"
+    },
+    "pages.exactGold.over": {
+      "fr": "{n} or de trop",
+      "text": "{n} de ouro a mais"
+    },
+    "pages.exactGold.under": {
+      "fr": "Il manque {n} or",
+      "text": "Faltam {n} de ouro"
+    },
+    "pages.exactGold.exact": {
+      "fr": "Compte exact",
+      "text": "Conta exata"
+    },
+    "pages.exactGold.attempts": {
+      "fr": "Vos essais",
+      "text": "Suas tentativas"
+    },
+    "pages.exactGold.won": {
+      "fr": "Compte exact !",
+      "text": "Conta exata!"
+    },
+    "pages.exactGold.lost": {
+      "fr": "Bourse vide",
+      "text": "Acabaram as tentativas"
+    },
+    "pages.botUI.dailyPickBan": {
+      "fr": "Salon du Pick & Ban",
+      "text": "Canal do Pick & Ban"
+    },
+    "pages.botUI.dailyDraftSpy": {
+      "fr": "Salon de L'espion",
+      "text": "Canal do Draft Spy"
+    },
+    "pages.botUI.dailyExactGold": {
+      "fr": "Salon de Bourse pleine",
+      "text": "Canal do Exact Gold"
     }
   },
   "ru": {
@@ -70259,8 +73507,8 @@
       "text": "Своё сообщение (необязательно)"
     },
     "pages.botUI.dailyLead": {
-      "fr": "Le MLBBdle et le quiz du jour, publiés une fois par jour avec un bouton Jouer.",
-      "text": "MLBBdle и викторина дня, публикуются раз в день с кнопкой «Играть»."
+      "fr": "Les jeux du jour, publiés une fois par jour avec un bouton pour jouer. Un salon par jeu.",
+      "text": "Игры дня публикуются раз в день с кнопкой для игры. Один канал на игру."
     },
     "pages.botUI.dailyMlbbdle": {
       "fr": "Salon du MLBBdle",
@@ -80533,6 +83781,470 @@
     "loginForm.errors.slow": {
       "fr": "Le service du jeu met trop de temps à répondre. Réessayez dans un instant.",
       "text": "Сервис игры слишком долго отвечает. Попробуйте ещё раз чуть позже."
+    },
+    "nav.pickBan.label": {
+      "fr": "Pick & Ban",
+      "text": "Pick & Ban"
+    },
+    "nav.pickBan.desc": {
+      "fr": "Neuf cases, neuf héros, cinq bannis",
+      "text": "Девять клеток, девять героев, пять банов"
+    },
+    "nav.draftSpy.label": {
+      "fr": "L'espion",
+      "text": "Draft Spy"
+    },
+    "nav.draftSpy.desc": {
+      "fr": "Retrouvez la draft adverse",
+      "text": "Раскройте драфт соперника"
+    },
+    "nav.exactGold.label": {
+      "fr": "Bourse pleine",
+      "text": "Exact Gold"
+    },
+    "nav.exactGold.desc": {
+      "fr": "Trois objets, l'or exact",
+      "text": "Три предмета, точная сумма золота"
+    },
+    "nav.games.label": {
+      "fr": "Jeux MLBB",
+      "text": "Игры MLBB"
+    },
+    "nav.games.desc": {
+      "fr": "Cinq jeux quotidiens",
+      "text": "Пять ежедневных игр"
+    },
+    "dailyNext.game": {
+      "fr": "{game} : pas encore joué aujourd'hui",
+      "text": "{game}: сегодня ещё не сыграно"
+    },
+    "dailyNext.play": {
+      "fr": "Jouer",
+      "text": "Играть"
+    },
+    "home.daily.more": {
+      "fr": "Tous les jeux du jour",
+      "text": "Все игры дня"
+    },
+    "pages.seo.pickBan.title": {
+      "fr": "Pick & Ban : la grille de héros Mobile Legends du jour",
+      "text": "Pick & Ban: ежедневная сетка героев Mobile Legends"
+    },
+    "pages.seo.pickBan.description": {
+      "fr": "Remplissez 9 cases avec 9 héros Mobile Legends différents, selon la lane, la région, le rôle ou l'année, sans les 5 bannis. Nouvelle grille MLBB chaque jour.",
+      "text": "Заполните 9 клеток 9 разными героями Mobile Legends по линии, региону, роли или году выхода, без 5 забаненных. Новая сетка MLBB каждый день."
+    },
+    "pages.seo.draftSpy.title": {
+      "fr": "L'espion : le jeu de logique Mobile Legends du jour",
+      "text": "Draft Spy: ежедневная логическая игра Mobile Legends"
+    },
+    "pages.seo.draftSpy.description": {
+      "fr": "Trois suspects par lane, quelques indices et une seule draft possible : retrouvez l'équipe adverse en trois essais. Jeu de logique MLBB gratuit, chaque jour.",
+      "text": "Три подозреваемых на линию, несколько подсказок и один возможный драфт: найдите команду соперника за три попытки. Бесплатная логическая игра MLBB."
+    },
+    "pages.seo.exactGold.title": {
+      "fr": "Bourse pleine : devinez le prix des objets Mobile Legends",
+      "text": "Exact Gold: угадайте цены предметов Mobile Legends"
+    },
+    "pages.seo.exactGold.description": {
+      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets.",
+      "text": "Найдите три предмета MLBB, которые стоят ровно золото дня: цены скрыты, попыток четыре. Минута в день, чтобы запомнить цены предметов."
+    },
+    "pages.seo.games.title": {
+      "fr": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
+      "text": "Игры Mobile Legends: 5 бесплатных игр на каждый день"
+    },
+    "pages.seo.games.description": {
+      "fr": "Cinq jeux MLBB gratuits dans le navigateur : MLBBdle, quiz, grille Pick & Ban, L'espion et Bourse pleine. De nouveaux défis chaque jour, sans inscription.",
+      "text": "Пять бесплатных игр MLBB в браузере: MLBBdle, викторина, сетка Pick & Ban, Draft Spy и Exact Gold. Новые задания каждый день, без регистрации."
+    },
+    "pages.games.title": {
+      "fr": "Jeux Mobile Legends",
+      "text": "Игры Mobile Legends"
+    },
+    "pages.games.lead": {
+      "fr": "Cinq petits jeux sur les héros et les objets de Mobile Legends: Bang Bang. Chacun change tous les jours à minuit UTC, se joue gratuitement dans le navigateur et tient en quelques minutes.",
+      "text": "Пять коротких игр о героях и предметах Mobile Legends: Bang Bang. Каждая меняется ежедневно в полночь по UTC, бесплатна, работает в браузере и занимает несколько минут."
+    },
+    "pages.games.listTitle": {
+      "fr": "Les jeux du jour",
+      "text": "Игры дня"
+    },
+    "pages.dailyGame.mode": {
+      "fr": "Mode",
+      "text": "Режим"
+    },
+    "pages.dailyGame.daily": {
+      "fr": "Partie du jour",
+      "text": "Игра дня"
+    },
+    "pages.dailyGame.practice": {
+      "fr": "Entraînement",
+      "text": "Тренировка"
+    },
+    "pages.dailyGame.practiceNumber": {
+      "fr": "Entraînement · partie {n}",
+      "text": "Тренировка · игра {n}"
+    },
+    "pages.dailyGame.loading": {
+      "fr": "Je prépare la partie…",
+      "text": "Готовлю игру…"
+    },
+    "pages.dailyGame.loadError": {
+      "fr": "Je n'arrive pas à charger la partie. Vérifie ta connexion, puis réessaie.",
+      "text": "Не получается загрузить игру. Проверь соединение и попробуй ещё раз."
+    },
+    "pages.dailyGame.retry": {
+      "fr": "Réessayer",
+      "text": "Попробовать снова"
+    },
+    "pages.dailyGame.number": {
+      "fr": "N° {n} · {date}",
+      "text": "№ {n} · {date}"
+    },
+    "pages.dailyGame.share": {
+      "fr": "Partager mon résultat",
+      "text": "Поделиться результатом"
+    },
+    "pages.dailyGame.copied": {
+      "fr": "Résultat copié : collez-le où vous voulez.",
+      "text": "Результат скопирован: вставьте его куда угодно."
+    },
+    "pages.dailyGame.shared": {
+      "fr": "Résultat partagé.",
+      "text": "Результат отправлен."
+    },
+    "pages.dailyGame.error": {
+      "fr": "Je n'ai pas pu copier : sélectionne le résultat à la main.",
+      "text": "Не удалось скопировать: выдели результат вручную."
+    },
+    "pages.dailyGame.next": {
+      "fr": "Prochaine partie dans",
+      "text": "Следующая игра через"
+    },
+    "pages.dailyGame.newPuzzle": {
+      "fr": "Jouer la nouvelle partie",
+      "text": "Сыграть в новую игру"
+    },
+    "pages.dailyGame.another": {
+      "fr": "Une autre partie",
+      "text": "Ещё одна игра"
+    },
+    "pages.dailyGame.attempt": {
+      "fr": "Essai {n} sur {max}",
+      "text": "Попытка {n} из {max}"
+    },
+    "pages.dailyGame.stats.played": {
+      "fr": "Parties jouées",
+      "text": "Сыграно игр"
+    },
+    "pages.dailyGame.stats.streak": {
+      "fr": "Jours d'affilée",
+      "text": "Дней подряд"
+    },
+    "pages.dailyGame.stats.best": {
+      "fr": "Record",
+      "text": "Рекорд"
+    },
+    "pages.dailyGame.rulesTitle": {
+      "fr": "Comment jouer",
+      "text": "Как играть"
+    },
+    "pages.dailyGame.ruleDaily": {
+      "fr": "Une nouvelle partie chaque jour à minuit UTC, la même pour tout le monde. Le mode entraînement en propose d'autres, sans toucher à vos statistiques.",
+      "text": "Новая игра каждый день в полночь по UTC, одинаковая для всех. В режиме тренировки есть другие, они не влияют на вашу статистику."
+    },
+    "pages.dailyGame.moreTitle": {
+      "fr": "D'autres jeux Mobile Legends",
+      "text": "Другие игры Mobile Legends"
+    },
+    "pages.dailyGame.faqTitle": {
+      "fr": "Questions fréquentes",
+      "text": "Частые вопросы"
+    },
+    "pages.dailyGame.q1": {
+      "fr": "À quelle heure arrive la nouvelle partie ?",
+      "text": "Во сколько появляется новая игра?"
+    },
+    "pages.dailyGame.a1": {
+      "fr": "Chaque jour à minuit UTC, soit 1 h du matin à Paris en hiver et 2 h en été. Le compte à rebours s'affiche à la fin de la partie.",
+      "text": "Каждый день в полночь по UTC, то есть в 3:00 по Москве. Обратный отсчёт показывается в конце игры."
+    },
+    "pages.dailyGame.q2": {
+      "fr": "Faut-il un compte ou une application ?",
+      "text": "Нужен ли аккаунт или приложение?"
+    },
+    "pages.dailyGame.a2": {
+      "fr": "Non. Le jeu est gratuit et s'ouvre dans le navigateur, sur téléphone comme sur ordinateur. Vos parties et vos séries restent enregistrées dans ce navigateur.",
+      "text": "Нет. Игра бесплатна и открывается в браузере на телефоне и компьютере. Игры и серии сохраняются в этом браузере."
+    },
+    "pages.pickBan.lead": {
+      "fr": "Trois lanes, trois critères, cinq héros bannis : remplissez les neuf cases avec neuf héros de Mobile Legends différents. Un seul essai par case.",
+      "text": "Три линии, три условия, пять забаненных героев: заполните девять клеток девятью разными героями Mobile Legends. Одна попытка на клетку."
+    },
+    "pages.pickBan.rule1": {
+      "fr": "Choisissez une case, puis un héros qui joue la lane de la ligne et répond au critère de la colonne.",
+      "text": "Выберите клетку, затем героя, который играет на линии этой строки и подходит под условие столбца."
+    },
+    "pages.pickBan.rule2": {
+      "fr": "Chaque héros ne sert qu'une fois, et les cinq bannis du jour sont interdits.",
+      "text": "Каждого героя можно использовать один раз, а пять забаненных героев дня запрещены."
+    },
+    "pages.pickBan.rule3": {
+      "fr": "Un essai par case : un mauvais choix la ferme.",
+      "text": "Одна попытка на клетку: ошибка закрывает её."
+    },
+    "pages.pickBan.rule4": {
+      "fr": "Les lanes sont celles de la fiche du héros sur MLBBDex, pas les picks surprises de la scène pro.",
+      "text": "Линии взяты со страницы героя на MLBBDex, а не из неожиданных пиков профессиональной сцены."
+    },
+    "pages.pickBan.q1": {
+      "fr": "Y a-t-il une seule bonne réponse par case ?",
+      "text": "В каждой клетке только один правильный ответ?"
+    },
+    "pages.pickBan.a1": {
+      "fr": "Non, au moins trois héros conviennent à chaque case, bannis exclus. Quand la partie se termine, une réponse possible s'affiche dans les cases manquées.",
+      "text": "Нет, в каждую клетку подходят минимум три героя, не считая забаненных. В конце в пропущенных клетках показан один из возможных ответов."
+    },
+    "pages.pickBan.q2": {
+      "fr": "Comment réussir un 9 sur 9 ?",
+      "text": "Как собрать 9 из 9?"
+    },
+    "pages.pickBan.a2": {
+      "fr": "Commencez par la case la plus étroite, souvent une région, et gardez les héros qui jouent plusieurs lanes pour la fin : ils dépannent partout.",
+      "text": "Начните с самой узкой клетки, часто это регион, а героев с несколькими линиями оставьте напоследок: они подходят почти везде."
+    },
+    "pages.pickBan.since": {
+      "fr": "{year} ou après",
+      "text": "{year} или позже"
+    },
+    "pages.pickBan.until": {
+      "fr": "{year} ou avant",
+      "text": "{year} или раньше"
+    },
+    "pages.pickBan.banned": {
+      "fr": "Bannis",
+      "text": "Забанены"
+    },
+    "pages.pickBan.caption": {
+      "fr": "Grille de neuf cases : les lanes en lignes, les critères en colonnes",
+      "text": "Сетка из девяти клеток: линии в строках, условия в столбцах"
+    },
+    "pages.pickBan.right": {
+      "fr": "Juste",
+      "text": "Верно"
+    },
+    "pages.pickBan.wrong": {
+      "fr": "Manqué",
+      "text": "Мимо"
+    },
+    "pages.pickBan.goodPick": {
+      "fr": "{name} : bien joué !",
+      "text": "{name}: отличный пик!"
+    },
+    "pages.pickBan.badPick": {
+      "fr": "{name}, c'est non. Sa fiche : {lanes} · {value}.",
+      "text": "{name} не подходит. На странице героя: {lanes} · {value}."
+    },
+    "pages.pickBan.input": {
+      "fr": "Nom d'un héros…",
+      "text": "Имя героя…"
+    },
+    "pages.pickBan.noResult": {
+      "fr": "Aucun héros ne correspond.",
+      "text": "Подходящих героев нет."
+    },
+    "pages.pickBan.left": {
+      "fr": "{score} trouvés · {left} cases à jouer",
+      "text": "Верно: {score} · осталось клеток: {left}"
+    },
+    "pages.pickBan.stop": {
+      "fr": "Terminer la grille",
+      "text": "Завершить сетку"
+    },
+    "pages.pickBan.perfect": {
+      "fr": "Draft parfaite !",
+      "text": "Идеальный драфт!"
+    },
+    "pages.pickBan.result": {
+      "fr": "{score} sur 9",
+      "text": "{score} из 9"
+    },
+    "pages.pickBan.solution": {
+      "fr": "Les cases rouges montrent une réponse possible.",
+      "text": "В красных клетках показан один из возможных ответов."
+    },
+    "pages.draftSpy.lead": {
+      "fr": "Trois suspects par lane, quelques indices, une seule draft possible. Retrouvez les cinq héros adverses par la logique : tout est affiché à l'écran.",
+      "text": "Три подозреваемых на линию, несколько подсказок, один возможный драфт. Найдите пятерых героев соперника с помощью логики: всё есть на экране."
+    },
+    "pages.draftSpy.rule1": {
+      "fr": "Touchez un suspect par lane pour composer l'équipe adverse. Ses caractéristiques sont écrites sous son nom.",
+      "text": "Нажмите на одного подозреваемого на каждой линии, чтобы собрать команду соперника. Его свойства написаны под именем."
+    },
+    "pages.draftSpy.rule2": {
+      "fr": "Tous les indices sont vrais, et une seule équipe les respecte tous.",
+      "text": "Все подсказки верны, и только одна команда подходит под все."
+    },
+    "pages.draftSpy.rule3": {
+      "fr": "Vous avez trois essais. Un essai raté dit combien de héros sont justes, sans dire lesquels.",
+      "text": "У вас три попытки. Неудачная сообщает, сколько героев верны, но не называет их."
+    },
+    "pages.draftSpy.rule4": {
+      "fr": "La difficulté monte du lundi au dimanche. Touchez un indice pour le barrer.",
+      "text": "Сложность растёт с понедельника по воскресенье. Нажмите на подсказку, чтобы зачеркнуть её."
+    },
+    "pages.draftSpy.q1": {
+      "fr": "Faut-il connaître tous les héros de Mobile Legends ?",
+      "text": "Нужно ли знать всех героев Mobile Legends?"
+    },
+    "pages.draftSpy.a1": {
+      "fr": "Non. Genre, rôle, région, ressource, dégâts, portée et année de sortie sont affichés pour chaque suspect. Un débutant peut trouver par simple déduction.",
+      "text": "Нет. Для каждого подозреваемого указаны пол, роль, регион, ресурс, урон, дальность и год выхода. Новичок может победить чистой дедукцией."
+    },
+    "pages.draftSpy.q2": {
+      "fr": "Par quel indice commencer ?",
+      "text": "С какой подсказки начать?"
+    },
+    "pages.draftSpy.a2": {
+      "fr": "Par celui qui élimine le plus de suspects : « Aucun » et « 5 sur 5 » barrent des noms tout de suite. Croisez ensuite les indices qui parlent de deux lanes.",
+      "text": "С той, что исключает больше всего подозреваемых: «Никто» и «5 из 5» сразу вычёркивают имена. Затем сопоставьте подсказки о двух линиях."
+    },
+    "pages.draftSpy.cluesTitle": {
+      "fr": "Les indices",
+      "text": "Подсказки"
+    },
+    "pages.draftSpy.clues.none": {
+      "fr": "Aucun des cinq · {field} : {value}",
+      "text": "Никто из пяти · {field}: {value}"
+    },
+    "pages.draftSpy.clues.count": {
+      "fr": "{n} sur 5 exactement · {field} : {value}",
+      "text": "Ровно {n} из 5 · {field}: {value}"
+    },
+    "pages.draftSpy.clues.is": {
+      "fr": "{lane} · {field} : {value}",
+      "text": "{lane} · {field}: {value}"
+    },
+    "pages.draftSpy.clues.same": {
+      "fr": "{a} et {b} · en commun : {field}",
+      "text": "{a} и {b} · общее: {field}"
+    },
+    "pages.draftSpy.clues.before": {
+      "fr": "{a} : sorti une année avant {b}",
+      "text": "{a}: год выхода раньше, чем у {b}"
+    },
+    "pages.draftSpy.submit": {
+      "fr": "Accuser cette équipe",
+      "text": "Обвинить эту команду"
+    },
+    "pages.draftSpy.feedback": {
+      "fr": "Héros justes : {n} sur 5. Reprenez les indices.",
+      "text": "Верных героев: {n} из 5. Перечитайте подсказки."
+    },
+    "pages.draftSpy.won": {
+      "fr": "Draft démasquée !",
+      "text": "Драфт раскрыт!"
+    },
+    "pages.draftSpy.lost": {
+      "fr": "L'espion s'est échappé",
+      "text": "Шпион сбежал"
+    },
+    "pages.exactGold.lead": {
+      "fr": "Choisissez trois objets qui coûtent exactement l'or du jour. Les prix sont cachés : à vous de vous en souvenir, ou de les déduire.",
+      "text": "Выберите три предмета, которые стоят ровно золото дня. Цены скрыты: вспомните их или вычислите."
+    },
+    "pages.exactGold.rule1": {
+      "fr": "Touchez trois objets, puis payez : leur total doit tomber pile sur le budget.",
+      "text": "Нажмите на три предмета и заплатите: сумма должна точно совпасть с бюджетом."
+    },
+    "pages.exactGold.rule2": {
+      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
+      "text": "После каждой попытки игра сообщает, сколько золота лишнее или не хватает."
+    },
+    "pages.exactGold.rule3": {
+      "fr": "Vous avez quatre essais, et un seul trio est juste.",
+      "text": "У вас четыре попытки, и верна только одна тройка."
+    },
+    "pages.exactGold.rule4": {
+      "fr": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
+      "text": "Цены взяты из магазина игры; они показываются в конце."
+    },
+    "pages.exactGold.q1": {
+      "fr": "D'où viennent les prix des objets ?",
+      "text": "Откуда берутся цены предметов?"
+    },
+    "pages.exactGold.a1": {
+      "fr": "De la base d'objets de MLBBDex, relue chaque semaine. La partie du jour garde ses prix même si un patch sort entre-temps.",
+      "text": "Из базы предметов MLBBDex, которая проверяется каждую неделю. Игра дня сохраняет свои цены, даже если выйдет патч."
+    },
+    "pages.exactGold.q2": {
+      "fr": "Une astuce pour trouver en moins d'essais ?",
+      "text": "Как найти ответ за меньшее число попыток?"
+    },
+    "pages.exactGold.a2": {
+      "fr": "Au deuxième essai, ne changez qu'un objet : la différence entre les deux écarts donne l'écart de prix entre l'ancien et le nouveau.",
+      "text": "Во второй попытке замените только один предмет: изменение разницы покажет, насколько отличаются цены старого и нового."
+    },
+    "pages.exactGold.budget": {
+      "fr": "Budget du jour",
+      "text": "Бюджет дня"
+    },
+    "pages.exactGold.themes.all": {
+      "fr": "Toute la boutique",
+      "text": "Весь магазин"
+    },
+    "pages.exactGold.themes.Attack": {
+      "fr": "Rayon attaque",
+      "text": "Предметы атаки"
+    },
+    "pages.exactGold.themes.Magic": {
+      "fr": "Rayon magie",
+      "text": "Предметы магии"
+    },
+    "pages.exactGold.themes.Defense": {
+      "fr": "Rayon défense",
+      "text": "Предметы защиты"
+    },
+    "pages.exactGold.submit": {
+      "fr": "Payer ({n}/{max})",
+      "text": "Заплатить ({n}/{max})"
+    },
+    "pages.exactGold.over": {
+      "fr": "{n} or de trop",
+      "text": "Лишнее золото: {n}"
+    },
+    "pages.exactGold.under": {
+      "fr": "Il manque {n} or",
+      "text": "Не хватает золота: {n}"
+    },
+    "pages.exactGold.exact": {
+      "fr": "Compte exact",
+      "text": "Точная сумма"
+    },
+    "pages.exactGold.attempts": {
+      "fr": "Vos essais",
+      "text": "Ваши попытки"
+    },
+    "pages.exactGold.won": {
+      "fr": "Compte exact !",
+      "text": "Точная сумма!"
+    },
+    "pages.exactGold.lost": {
+      "fr": "Bourse vide",
+      "text": "Попытки кончились"
+    },
+    "pages.botUI.dailyPickBan": {
+      "fr": "Salon du Pick & Ban",
+      "text": "Канал Pick & Ban"
+    },
+    "pages.botUI.dailyDraftSpy": {
+      "fr": "Salon de L'espion",
+      "text": "Канал Draft Spy"
+    },
+    "pages.botUI.dailyExactGold": {
+      "fr": "Salon de Bourse pleine",
+      "text": "Канал Exact Gold"
     }
   }
 }

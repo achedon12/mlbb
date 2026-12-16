@@ -519,6 +519,24 @@
     },
     "tempVoice": {
       "defaultName": "🎯 Lobi {user}"
+    },
+    "siteGames": {
+      "rules": "Aturan",
+      "pick-ban": {
+        "title": "Pick & Ban #{number} sudah ada",
+        "body": "Sembilan kotak, sembilan hero berbeda, lima ban. Siapa yang dapat 9 dari 9 hari ini?",
+        "rules": "Isi setiap kotak dengan hero yang bermain di lane barisnya dan cocok dengan kriteria kolomnya. Setiap hero hanya sekali pakai, hero yang di-ban dilarang, dan kamu punya satu percobaan per kotak. Kirim grid kamu di sini kalau sudah selesai!"
+      },
+      "draft-spy": {
+        "title": "Draft Spy #{number} sudah ada",
+        "body": "Tiga tersangka per lane, dan hanya satu draft lawan yang mungkin. Petunjuknya ada di situs.",
+        "rules": "Gunakan petunjuk untuk menemukan satu-satunya tim yang cocok dengan semuanya: satu tersangka per lane, tiga percobaan. Percobaan yang salah memberi tahu berapa hero yang benar. Jangan tulis jawabannya di sini sebelum besok, ya!"
+      },
+      "exact-gold": {
+        "title": "Exact Gold #{number} sudah ada",
+        "body": "Tiga dari item ini harganya pas dengan gold hari ini. Yang mana?",
+        "rules": "Pilih tiga item yang totalnya tepat sama dengan anggaran. Kamu punya empat percobaan, dan setiap percobaan memberi tahu kelebihan atau kekurangan gold. Jangan tulis jawabannya di sini sebelum besok, ya!"
+      }
     }
   },
   "labels": {

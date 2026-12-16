@@ -1,3 +1,4 @@
+import { DAILY_GAMES } from "./daily-games";
 import type { MetadataRoute } from "next";
 import watch from "@/data/game/watch.json";
 import accountValue from "@/data/editorial/account-value.json";
@@ -116,6 +117,8 @@ export function sitemapEntries(live: LiveSignals = OFFLINE): MetadataRoute.Sitem
     { path: "/tools/tier-list-maker", changeFrequency: "monthly", priority: 0.6, lastModified: measuredDate },
     { path: "/quiz", changeFrequency: "daily", priority: 0.6 },
     { path: "/mlbbdle", changeFrequency: "daily", priority: 0.6 },
+    { path: "/games", changeFrequency: "daily", priority: 0.7 },
+    ...DAILY_GAMES.map((id) => ({ path: `/${id}`, changeFrequency: "daily" as const, priority: 0.6 })),
     // Objective timings, dated by the day they were checked on the wiki.
     { path: "/tools/timer", changeFrequency: "monthly", priority: 0.6, lastModified: dateOf(CHECKED_ON) },
     { path: "/map", changeFrequency: "monthly", priority: 0.6, lastModified: dateOf(CHECKED_ON) },
