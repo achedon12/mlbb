@@ -74,14 +74,14 @@
   "aldous": [
     {
       "name": "Contract: Transform",
-      "description": "Setiap 8 detik, Aldous mendapatkan perisai setara dengan 350 (+3 per tumpukan Soul Steal) selama 3 detik pada Basic Attack berikutnya. Dia juga memperoleh 60% Kecepatan Gerakan selama 1 d.",
+      "description": "Setiap 8 detik, Aldous memperoleh perisai setara dengan 350 (+3 * tumpukan Pencurian Jiwa) selama 3 detik pada Serangan Dasar berikutnya. Dia juga memperoleh 60% Kecepatan Gerakan selama 1 d.",
       "cooldown": [
         5
       ]
     },
     {
       "name": "Contract: Soul Steal",
-      "description": "Aldous Meningkatkan Serangan Dasar berikutnya untuk menimbulkan 200 (+1 Total Serangan Fisik) (+3 per tumpukan Pencurian Jiwa) Damage Fisik. Membunuh minion pengepungan dengan serangan ini akan memberikan 12 tumpukan Soul Steal; membunuh unit non-hero lainnya akan mendapatkan 5 tumpukan. Memukul hero musuh akan menambah 5 tumpukan, sedangkan membunuh satu akan memberikan 12 (hingga 1000 tumpukan). Serangan ini memberikan 300% tambahan Base Damage kepada minion dan creep. Aldous juga memperoleh 6 tumpukan saat unit sekutu mengeliminasi minion pengepungan musuh di sekitar, dan 2 tumpukan saat mereka mengeliminasi unit non-hero terdekat lainnya. Aldous memperoleh 20% Kecepatan Pergerakan saat bergerak ke arah hero musuh selama menggunakan skill ini.",
+      "description": "Aldous meningkatkan Basic Attack berikutnya untuk memberikan 200 (+1 Total Serangan Fisik) (+3 * tumpukan Soul Steal) Damage Fisik kepada target. Damage dasarnya ditingkatkan hingga 300% terhadap minion dan creep. Membunuh minion pengepungan atau unit non-hero lainnya dengan serangan ini masing-masing akan memberikan 12/5 tumpukan Soul Steal. Memukul atau membunuh hero musuh masing-masing akan memberikan tambahan 5/12 tumpukan Soul Steal. Saat unit sekutu terdekat membunuh minion pengepungan musuh atau unit non-hero lainnya, Aldous masing-masing mendapat 6/2 tumpukan Pencurian Jiwa. Tumpukan Soul Steal dibatasi hingga 1000. Saat skill ini aktif, Aldous memperoleh 20% Kecepatan Pergerakan saat bergerak ke arah hero musuh.",
       "cooldown": [
         4
       ],
@@ -91,9 +91,9 @@
     },
     {
       "name": "Contract: Explosion",
-      "description": "Aldous mengambil posisi bertahan, memperoleh 30% Pengurangan Damage selama 2 detik atau hingga dibatalkan. Dia kemudian memberikan 200(+0.2 Total Serangan Fisik)-400(+0.4 Total Serangan Fisik) Damage Fisik kepada lawan terdekat dan membuat mereka stun selama 0.5-1 detik (skala dengan durasi posisi bertahan).",
+      "description": "Aldous mengambil posisi bertahan, memperoleh 30% Pengurangan Damage selama 2 detik atau hingga dibatalkan. Dia kemudian memberikan 200(+0.2 Total Serangan Fisik) - 400(+0.4 Total Serangan Fisik) Damage Fisik kepada musuh di dekatnya dan membuat mereka stun selama 0.5-1 detik (berskala dengan durasi posisi bertahan).",
       "cooldown": [
-        9.5
+        8
       ],
       "cost": [
         80
@@ -101,7 +101,7 @@
     },
     {
       "name": "Contract: Chase Fate",
-      "description": "Aldous memperoleh penglihatan semua hero musuh selama 5 d. Gunakan Lagi: Selama waktu ini, dia berlari ke arah hero musuh, memberikan 250(+8% Max HP target) Physical Damage dan menyebabkan efek knockback kepada target selama 1 detik. Aldous dapat mengganggu Recall target saat berlari.",
+      "description": "Aldous memperoleh penglihatan semua hero musuh selama 5 d. Gunakan Lagi: Aldous mengunci satu hero musuh dan berlari ke arah mereka. Saat terkena dampak, dia memberikan 250(+8% HP Maks target) Damage Fisik dan memberikan efek knockback kepada mereka. Tanda hubung tersebut mengganggu Recall target.",
       "cooldown": [
         60
       ],
@@ -124,14 +124,14 @@
     },
     {
       "name": "Doom Waltz",
-      "description": "Alice melakukan tarian mematikan, memberikan 350 (+1,3 Total Kekuatan Sihir) Damage Ajaib kepada musuh di sekitar dan memperlambat mereka sebesar 70% selama 1 d. Jika Blood Banquet aktif, skill ini juga akan menghanguskan musuh, menyebabkan 300% damage Blood Banquet dan memulihkan HP dalam jumlah yang sama.",
+      "description": "Alice melakukan tarian mematikan, memberikan 300 (+1,3 Total Kekuatan Sihir) Damage Ajaib kepada musuh di sekitar dan memperlambat mereka sebesar 70% selama 1 d. Jika Blood Banquet aktif, skill ini juga akan menghanguskan musuh, menyebabkan 300% damage Blood Banquet dan memulihkan HP dalam jumlah yang sama.",
       "cooldown": [
         4
       ]
     },
     {
       "name": "Throne of Ruin",
-      "description": "Alice mengelilingi dirinya dengan darah, memperoleh Kekebalan Kontrol dan 50% Pengurangan Damage sambil memperlambat dirinya sebesar 50%. Setelah 1,5 detik, dia turun dari atas, memberikan 500 (+2 Total Kekuatan Sihir) (+0,20 Ekstra Maks HP) Damage Ajaib kepada semua musuh dalam jangkauannya dan membuat mereka tidak bisa bergerak selama 1 detik. Saat mengisi Ultimate-nya, Alice tidak dapat menggunakan skill hero apa pun selain Scarlet Shadow.",
+      "description": "Alice mengelilingi dirinya dengan darah, memperoleh Kekebalan Kontrol dan 50% Pengurangan Damage sambil memperlambat dirinya sebesar 50%. Setelah 1,5 detik, dia turun dari atas, memberikan 475 (+2 Total Kekuatan Sihir) (+0,15 Ekstra Maks HP) Damage Ajaib kepada semua musuh dalam jangkauannya dan membuat mereka tidak bisa bergerak selama 1 detik. Saat mengisi Ultimate-nya, Alice tidak dapat menggunakan skill hero apa pun selain Scarlet Shadow.",
       "cooldown": [
         60
       ]
@@ -140,7 +140,7 @@
   "alpha": [
     {
       "name": "Beta, Advance!",
-      "description": "Saat Alpha menggunakan skill, Beta akan dipanggil untuk menyerang. Musuh yang terkena Beta 2 kali akan Terkunci. Terkunci Aktif: Setelah Alpha menimbulkan damage pada target, Beta akan menembakkan laser ke arah mereka, menimbulkan 60 (+0,5 Total Serangan Fisik) (+8*Level Hero) Damage Sejati dan menerapkan efek lambat yang kuat untuk sementara. Skill ini hanya memberikan 75% damage pada Creep."
+      "description": "Saat Alpha menggunakan skill, dia memanggil Beta untuk menyerang. Musuh yang terkena Beta 2 kali menjadi Terkunci. Terkunci Aktif: Setiap kali Alpha memberikan damage pada target yang terkunci, Beta menembakkan laser ke arah mereka, menimbulkan 60 (+0,5 Total Serangan Fisik) (+8*Level Hero) Damage Sejati dan memperlambat mereka sebesar 90% selama 0,2 d. Laser hanya memberikan 75% damage pada creep."
     },
     {
       "name": "Rotary Impact",
@@ -154,7 +154,7 @@
     },
     {
       "name": "Force Swing",
-      "description": "Setelah beberapa saat, Alpha mengayunkan pedangnya ke arah target, memberikan 180 (+1 Total Serangan Fisik) Damage Fisik kepada musuh dalam area berbentuk kipas dan memulihkan 80 (+0,4 Serangan Fisik Ekstra) HP pada musuh pertama yang terkena serangan (penyembuhan berkurang sebesar 40% untuk setiap pukulan musuh tambahan). Beta kemudian menyerang musuh di area yang sama, memberikan 60(+0,3 Total Serangan Fisik) True Damage.",
+      "description": "Setelah beberapa saat, Alpha mengayunkan pedangnya ke arah target, memberikan 180 (+1 Total Serangan Fisik) Damage Fisik kepada musuh dalam area berbentuk kipas dan memulihkan 80 (+0,4 Ekstra Serangan Fisik) HP untuk setiap serangan musuh (penyembuhan berkurang sebesar 40% untuk setiap pukulan musuh tambahan). Beta kemudian menyerang musuh di area yang sama, memberikan 60(+0,3 Total Serangan Fisik) True Damage.",
       "cooldown": [
         6
       ],
@@ -164,7 +164,7 @@
     },
     {
       "name": "Spear of Alpha",
-      "description": "Beta menyelam ke lokasi target, memberikan 100 (+0,2 Ekstra Serangan Fisik) Damage Fisik kepada musuh yang terkena dan membuat mereka stun selama 1 detik. Alpha lalu melompat ke lokasi yang sama, menjatuhkan musuh di lanenya ke udara dan membawa mereka ke lokasi pendaratan. Alpha lalu membanting ke bawah, menimbulkan 250 (+1 Ekstra Serangan Fisik) Damage Fisik dan memperlambat musuh sebesar 40% selama 1,5 d. Beta kemudian menyerang area yang sama sebanyak 5 kali, memberikan 15 (+0,3 Ekstra Serangan Fisik) True Damage setiap kali.",
+      "description": "Beta menyelam ke lokasi target, memberikan 100 (+0,2 Ekstra Serangan Fisik) Damage Fisik kepada musuh dan membuat mereka pingsan selama 1 detik. Alpha lalu melompat ke lokasi target, menjatuhkan musuh di lanenya ke udara dan membawa mereka ke lokasi pendaratan. Saat mendarat, dia membanting ke bawah, memberikan 250(+1 Ekstra Serangan Fisik) Damage Fisik dan menyebabkan efek Slow kepada lawan yang terkena sebesar 40% selama 1,5 detik. Beta kemudian menyerang area tersebut sebanyak 5 kali, memberikan 15 (+0,3 Ekstra Serangan Fisik) True Damage kepada musuh yang terkena pada setiap serangan.",
       "cooldown": [
         20,
         18,
@@ -207,11 +207,11 @@
   "angela": [
     {
       "name": "Smart Heart",
-      "description": "Angela memperoleh tambahan 5% Kecepatan Pergerakan selama 4 detik setiap kali dia menggunakan skill (hingga 20%). Saat dia dipasangkan pada hero sekutu, peningkatan Kecepatan Gerakan ditransfer ke hero sekutu."
+      "description": "Angela memperoleh 5% Kecepatan Gerakan ekstra selama 4 d setiap kali dia mengeluarkan skill (hingga 20%). Saat dipasangkan pada hero sekutu, peningkatan Kecepatan Gerakan ini berlaku untuk hero tersebut."
     },
     {
       "name": "Love Waves",
-      "description": "Angela mengirimkan Gelombang Cinta ke arah target, memberikan 170 (+0,8 Total Kekuatan Sihir) Magic Damage kepada musuh yang terkena, mengungkapkan posisi mereka sebentar, dan menerapkan tumpukan Lover's Mark (hingga 5 tumpukan). Setiap tumpukan Lover's Mark meningkatkan damage sebesar 20% dan memperlambat musuh yang terkena sebesar 8% selama 3 detik. Love Waves juga memulihkan 150(+0.75 Total Magic Power) HP kepada hero sekutu yang terkena serangan. Angela dapat menyimpan hingga 5 charge skill ini, dan waktu charge dipengaruhi oleh Cooldown Reduction. Saat dipasangkan pada sekutu, cooldown skill ini berkurang sebesar 50%.",
+      "description": "Angela mengirimkan Gelombang Cinta ke arah target, memberikan 170 (+0,8 Total Kekuatan Sihir) Damage Ajaib pada musuh yang terkena, mengungkapkan posisi mereka sebentar, dan menerapkan tumpukan Tanda Kekasih (hingga 5 tumpukan). Setiap tumpukan Lover's Mark bertahan selama 3 detik, meningkatkan damage sebesar 20% dan memperlambat musuh yang terkena sebesar 8%. Gelombang ini juga memulihkan 150 (+0,75 Total Kekuatan Sihir) HP untuk hero sekutu yang terkena serangan. Setiap cooldown memberikan 1 tagihan, dengan maksimal 5 tagihan disimpan. Waktu cooldown dipengaruhi oleh Pengurangan Cooldown. Saat dipasangkan pada sekutu, cooldown skill ini berkurang sebesar 50%.",
       "cooldown": [
         2
       ],
@@ -221,7 +221,7 @@
     },
     {
       "name": "Puppet-on-a-String",
-      "description": "Angela meluncurkan Puppet String ke musuh target (tidak termasuk minion), memberikan 300 (+0,4 Total Magic Power) Magic Damage dan secara bertahap memperlambat mereka hingga 80%. Jika musuh masih terhubung dengan tali setelah 3 detik, mereka akan terkena immobilize selama 1,5 detik dan menerima 450 (+0,6 Total Magic Power) Magic Damage. Setiap tumpukan Lover's Mark meningkatkan damage akhir sebesar 20%.",
+      "description": "Angela meluncurkan Puppet String ke target musuh (tidak termasuk minion), memberikan 300 (+0,4 Total Magic Power) Magic Damage. String tersebut secara bertahap memperlambat target hingga 80%. Jika musuh masih terhubung dengan tali setelah 3 detik, mereka akan terkena immobilize selama 1,5 detik dan menerima 450 (+0,6 Total Magic Power) Magic Damage. Setiap tumpukan Lover's Mark meningkatkan damage akhir sebesar 20%.",
       "cooldown": [
         13
       ],
@@ -231,7 +231,7 @@
     },
     {
       "name": "Heartguard",
-      "description": "Angela mulai menyalurkan, menerapkan perisai 600 (+1,5 Total Kekuatan Sihir) ke hero sekutu target tanpa memandang jarak. Setelah dipasang ke sekutu, perisainya tetap ada hingga terlepas. Setelah penyaluran selesai, dia menempelkan dirinya pada hero sekutu selama 20 detik, selama itu dia dapat menggunakan skill tanpa menggunakan Mana. Angela dapat menggunakan skill ini lagi untuk membatalkan penyaluran atau melepaskan dirinya dari hero sekutu. Status menempel akan berakhir lebih awal jika hero sekutu terbunuh.",
+      "description": "Angela mulai menyalurkan, menerapkan perisai 600 (+1,5 Total Kekuatan Sihir) ke hero sekutu target tanpa memandang jarak. Setelah dipasang ke sekutu, perisainya tetap ada hingga terlepas. Setelah menyalurkan, dia menempelkan dirinya pada hero sekutu selama 20 detik, selama itu dia dapat mengeluarkan semua skill tanpa biaya Mana. Gunakan Lagi: Angela terlepas dari hero sekutu. Status lampiran berakhir lebih awal jika hero sekutu terbunuh.",
       "cooldown": [
         60
       ],
@@ -243,7 +243,7 @@
   "argus": [
     {
       "name": "Warmonger",
-      "description": "Malice Energy memberikan Argus Peluang Kritik awal sebesar 30%. Daripada menimbulkan damage kritis normal, Kritik Argus diubah menjadi Tebasan Iblis, yang mengabaikan 30% Pertahanan Fisik target, memberikan 90(+0,25 Total Serangan Fisik) Damage Fisik pada target, dan memulihkan 140 HP. Demonic Slash tidak dapat melakukan Crit, namun masih dapat memicu efek yang berhubungan dengan Crit."
+      "description": "Malice Energy memberikan Argus peluang kritikal awal sebesar 30%. Serangan kritisnya memicu Demonic Slash tambahan alih-alih menimbulkan damage kritis normal. Tiap tebasan mengabaikan 30% Pertahanan Fisik target, menimbulkan 90 (+0,25 Total Serangan Fisik) Damage Fisik pada target, dan memulihkan 140 HP selama Argus. Demonic Slash tidak dapat melakukan kritik, tetapi mendapat manfaat dari efek yang dipicu oleh serangan kritis."
     },
     {
       "name": "Demonic Grip",
@@ -254,14 +254,14 @@
     },
     {
       "name": "Meteoric Sword",
-      "description": "Setelah melakukan charge singkat, Argus menusukkan Pedang Meteoriknya ke arah target, memberikan 120 (+1 Total Serangan Fisik) Damage Fisik ke target. Jika mengenai hero musuh, Argus menyebabkan efek stun selama 0,3 detik dan memperoleh 30% Kecepatan Serangan selama 3 detik. Damage Meteoric Sword juga memperoleh peningkatan 40% pada Crit Chance dan Crit Damage. Meteoric Sword dihitung sebagai Basic Attack dan dapat memicu Efek Serangan. Kecepatan Serangan mempersingkat waktu pengisian daya.",
+      "description": "Setelah serangan singkat, Argus menusukkan Pedang Meteoriknya ke arah target, memberikan 130 (+0,8 Total Serangan Fisik) Damage Fisik ke target. Jika mengenai hero musuh, Argus menyebabkan efek stun selama 0,3 detik dan memperoleh 30% Kecepatan Serangan selama 3 detik. Damage Meteoric Sword juga memperoleh peningkatan 40% pada Crit Chance dan Crit Damage. Meteoric Sword dihitung sebagai Basic Attack dan dapat memicu Efek Serangan. Kecepatan Serangan mempersingkat waktu pengisian daya.",
       "cooldown": [
         8
       ]
     },
     {
       "name": "Eternal Evil",
-      "description": "Argus menghapus semua efek kontrol, memperoleh Imunitas Kematian selama 4 d, dan memberikan 150 (+0,5 Total Serangan Fisik) Damage Fisik kepada musuh di sekitar. Damage ini meningkat seiring menurunnya HP Maks Saat Ini Argus, mencapai 150% ketika turun di bawah 30%. Ketika Imunitas Kematian berakhir, Argus memulihkan HP setara dengan seluruh damage yang diberikan kepada hero musuh selama durasinya. Pasif: Jika Argus menerima damage fatal saat Eternal Evil tidak dalam cooldown, dia menghilangkan semua efek kontrol dan secara otomatis memasuki Death Immunity tanpa memicu AOE Damage.",
+      "description": "Argus menghapus semua efek kontrol, memperoleh Imunitas Kematian selama 4 d, dan memberikan 300 (+1,8 Serangan Fisik Ekstra) Damage Fisik kepada musuh di sekitar. Damage ini meningkat seiring menurunnya HP Maks Saat Ini Argus, mencapai 150% ketika turun di bawah 30%. Ketika Imunitas Kematian berakhir, Argus memulihkan HP setara dengan seluruh damage yang diberikan kepada hero musuh selama durasinya. Pasif: Jika Argus menerima damage fatal saat Eternal Evil tidak dalam cooldown, dia menghilangkan semua efek kontrol dan secara otomatis memasuki Death Immunity tanpa memicu AOE Damage.",
       "cooldown": [
         45
       ]
@@ -288,7 +288,7 @@
     },
     {
       "name": "Final Slash",
-      "description": "Pasif: Setiap peningkatan level mengurangi interval Demon Gaze sebanyak 1 detik. Aktif: Arlott membelah ke depan, memberikan 400 (+0,8 Total Serangan Fisik) Damage Fisik kepada musuh di area tersebut, menjatuhkan mereka kembali ke tepi ayunan, dan mengungkapkan lokasi mereka secara singkat (hanya dapat diganggu oleh Penekanan).",
+      "description": "Pasif: Setiap naik level mengurangi interval Demon Gaze sebanyak 1 detik. Aktif: Arlott membelah ke depan, memberikan 325 (+1 Total Serangan Fisik) Damage Fisik kepada musuh di area tersebut, menjatuhkan mereka kembali ke tepi ayunan, dan mengungkapkan lokasi mereka secara singkat (hanya dapat diganggu oleh Penekanan).",
       "cooldown": [
         24
       ],
@@ -302,7 +302,7 @@
   "atlas": [
     {
       "name": "Frigid Breath",
-      "description": "Atlas menghasilkan Nafas Dingin di sekelilingnya selama 4 d setiap kali dia mengeluarkan skill. Musuh yang terkena Frigid Breath akan mengurangi Kecepatan Gerakannya secara bertahap selama 2 detik, setelah itu mereka akan dibekukan selama 0,5 detik. Atlas memperoleh 20 (+0,005 Ekstra Maks HP) Pertahanan Hibrid ekstra saat Frigid Breath hadir."
+      "description": "Atlas menghasilkan Nafas Dingin di sekelilingnya selama 4 d setiap kali dia mengeluarkan skill. Musuh yang terkena Frigid Breath akan mengurangi Kecepatan Gerakannya secara bertahap selama 2 detik, setelah itu mereka akan dibekukan selama 0,5 detik. Atlas memperoleh 20 (+0,007 Ekstra Maks HP) Pertahanan Hibrid ekstra saat Frigid Breath hadir."
     },
     {
       "name": "Annihilate",
@@ -365,11 +365,11 @@
   "aurora": [
     {
       "name": "Pride of Ice",
-      "description": "Setelah menerima damage fatal, Aurora membekukan dirinya selama 1,5 detik, menjadi tak terkalahkan selama waktu tersebut dan secara bertahap memulihkan 30% HP Maks. Efek ini memiliki cooldown 150 detik. Efek pembekuan Aurora juga dapat memengaruhi Turret."
+      "description": "Setelah menerima damage fatal, Aurora membekukan dirinya selama 1,5 detik, menjadi tak terkalahkan dan secara bertahap memulihkan 30% HP Maks. Masa pakai baterai: 150 detik. Efek pembekuan Aurora juga dapat memengaruhi Turret."
     },
     {
       "name": "Hailstone Blast",
-      "description": "Aurora Memanggil meteorit es untuk menyerang lokasi target, menimbulkan 400 (+0,9 Total Kekuatan Sihir) Damage Ajaib dan memperlambat target yang terkena sebesar 40% selama 1 d. Setelahnya, 5 batu es jatuh, masing-masing menimbulkan 40 (+0,1 Total Kekuatan Sihir) Magic Damage.",
+      "description": "Aurora Memanggil meteorit es di lokasi target, memberikan 400 (+0,9 Total Kekuatan Sihir) Damage Ajaib kepada musuh di area tersebut dan menyebabkan efek Slow kepada mereka sebesar 40% selama 1 d. Setelahnya, 5 hujan es jatuh di area tersebut, masing-masing memberikan 40(+0.1 Total Magic Power) Magic Damage kepada lawan yang terkena.",
       "cooldown": [
         5
       ],
@@ -379,7 +379,7 @@
     },
     {
       "name": "Frosty Breeze",
-      "description": "Aurora meniupkan Frosty Breeze di area berbentuk kipas ke arah target, memberikan 225 (+0,75 Total Magic Power) Magic Damage kepada musuh yang terkena dan menciptakan area beku di ujung jauh. Area tersebut memberikan total 225 (+0,75 Total Magic Power) Magic Damage kepada musuh di dalamnya dan membekukannya selama 1 detik (meningkat 0,06 detik untuk setiap 100 Magic Power).",
+      "description": "Aurora melepaskan Frosty Breeze ke arah target, memberikan 225 (+0,75 Total Magic Power) Magic Damage kepada musuh di area berbentuk kipas dan menciptakan area beku di ujung terjauhnya. Area beku memberikan 225(+0,75 Total Magic Power) Magic Damage kepada lawan di dalamnya dan membekukan mereka selama 1 detik (meningkat 0,06 detik untuk setiap 100 Magic Power).",
       "cooldown": [
         10
       ],
@@ -389,7 +389,7 @@
     },
     {
       "name": "Frigid Glacier",
-      "description": "Aurora menciptakan lane beku ke arah target, memberikan 100 (+0,4 Total Kekuatan Sihir) Damage Ajaib kepada musuh di lane tersebut dan memperlambat mereka sebesar 80% selama 1,2 detik. Lane es secara bertahap meluas menjadi gletser yang pecah pada ukuran maksimum, memberikan 600(+1.5 Total Magic Power) Magic Damage kepada semua musuh di area tersebut dan membekukan mereka selama 1 detik (meningkat 0.2 detik untuk setiap 100 Magic Power).",
+      "description": "Aurora menciptakan lane beku ke arah target, memberikan 100 (+0,4 Total Kekuatan Sihir) Damage Ajaib kepada musuh di lanenya dan memperlambat mereka sebesar 80% selama 1,2 detik. Lane es secara bertahap meluas menjadi gletser yang pecah pada ukuran maksimum, memberikan 600(+1.5 Total Magic Power) Magic Damage kepada musuh di area tersebut dan membekukan mereka selama 1 detik (meningkat 0.2 detik untuk setiap 100 Magic Power).",
       "cooldown": [
         50
       ],
@@ -479,7 +479,7 @@
     },
     {
       "name": "Deadly Catch",
-      "description": "Bane Memanggil sekelompok hiu untuk menyerang ke arah target, memberikan 700 (+0,8 Total Serangan Fisik) (+1,5 Total Kekuatan Sihir) Damage Ajaib pada musuh yang terkena, menyebabkan mereka terlempar ke udara selama 0,6 detik, dan memperlambat mereka sebesar 75% (meluruh selama 3 detik). Skill ini memberikan 40% damage pada turret.",
+      "description": "Bane Memanggil sekelompok hiu untuk menyerang ke arah target, memberikan 700 (+0,8 Total Serangan Fisik) (+1,5 Total Kekuatan Sihir) Damage Ajaib pada musuh yang terkena, menyebabkan mereka terlempar ke udara selama 0,6 detik, dan memperlambat mereka sebesar 75% (meluruh selama 3 detik). Skill ini hanya memberikan 40% damage normalnya ke Turret.",
       "cooldown": [
         40
       ],
@@ -495,7 +495,7 @@
     },
     {
       "name": "So-Called Teamwork",
-      "description": "Detona meludahkan minyak yang terkontaminasi ke arah target, memberikan 60 (+0,07 Max HP) Physical Damage kepada musuh dalam area berbentuk kipas. Barats lalu membakar minyak tersebut dengan petasan, memberikan 120(+1,8 Total Serangan Fisik) Damage Fisik kepada musuh di area tersebut (hanya 50% damage pada Creep). Area efek dari So-Called Teamwork meningkat seiring dengan jumlah tumpukan Big Guy.",
+      "description": "Detona meludahkan minyak yang terkontaminasi ke arah target, memberikan 60 (+0,07 Max HP) Physical Damage kepada musuh dalam area berbentuk kipas. Barats lalu membakar minyak tersebut dengan petasan, memberikan 120(+1,5 Total Serangan Fisik) Damage Fisik kepada musuh di area tersebut (hanya 50% damage pada Creep). Area efek dari So-Called Teamwork meningkat seiring dengan jumlah tumpukan Big Guy.",
       "cooldown": [
         7
       ],
@@ -597,11 +597,11 @@
   "belerick": [
     {
       "name": "Deadly Thorns",
-      "description": "Setiap kali Belerick menerima 50 damage atau lebih, dia mempunyai peluang 25% untuk menembak unit musuh terdekat, memberikan 55 (+5*Level Hero) (+1,8% dari HP Maksnya) Magic Damage (berskala sesuai level). Serangan ini dapat dipicu setiap 0,4 detik sekali. HP miliknya yang diperoleh dari perlengkapan dan emblem meningkat sebesar 30%."
+      "description": "Setiap kali Belerick menerima lebih dari 50 damage, dia mempunyai 25% peluang untuk menembak unit musuh terdekat, memberikan 55 (+5*Level Hero) (+1,8% dari Max HP-nya) Magic Damage (berskala sesuai level). Serangan ini dapat dipicu setiap 0,4 detik sekali. HP miliknya yang diperoleh dari perlengkapan dan emblem meningkat sebesar 30%."
     },
     {
       "name": "Ancient Seed",
-      "description": "Belerick melepaskan tanaman merambat ke arah yang ditentukan, memberikan 200 (+0,5 Total Kekuatan Sihir) Magic Damage kepada musuh di sepanjang lane dan menyebabkan efek Slow kepada mereka sebesar 25%. Benih Kuno yang ditinggalkan oleh tanaman merambat akan meletus menjadi duri setelah 0,8 detik, memberikan 200 (+0,5 Total Kekuatan Sihir) Damage Ajaib kepada musuh di lanenya dan memberikan efek Taunt kepada mereka selama 1,2 detik. Menimbulkan 80% damage ekstra terhadap Minion.",
+      "description": "Belerick melepaskan tanaman merambat ke arah yang ditentukan, memberikan 200 (+0,5 Total Kekuatan Sihir) Damage Ajaib kepada musuh di sepanjang lane dan memperlambat mereka sebesar 25% selama 1 d. Benih Kuno yang ditinggalkan oleh tanaman merambat akan meletus menjadi duri setelah 0,8 detik, memberikan 200 (+0,5 Total Kekuatan Sihir) Damage Ajaib kepada musuh di lanenya dan memberikan efek Taunt kepada mereka selama 1,2 detik. Skill ini memberikan 180% damage terhadap minion.",
       "cooldown": [
         8
       ],
@@ -611,7 +611,7 @@
     },
     {
       "name": "Nature's Strike",
-      "description": "Belerick memperoleh 80% Kecepatan Pergerakan (berkurang selama 2 detik) dan meningkatkan Serangan Dasar berikutnya. Basic Attack yang ditingkatkan memberikan 300(+0,6 Total Magic Power) Magic Damage dan menyebabkan efek Slow kepada target sebesar 60% selama 1,4 detik. Belerick juga memulihkan HP sebesar 240 + 10% dari HP yang Hilang. Setiap kali Deadly Thorn terpicu, cooldown skill ini berkurang 1 detik.",
+      "description": "Belerick memperoleh 80% Kecepatan Pergerakan (berkurang selama 2 detik) dan meningkatkan Serangan Dasar berikutnya. Basic Attack yang ditingkatkan memberikan 300(+0,6 Total Magic Power) Magic Damage kepada target, menyebabkan efek Slow kepada mereka sebesar 60% selama 1,4 detik. Belerick memulihkan 240(+10% HP Hilang) HP saat terkena serangan. Setiap pemicu Deadly Thorns mengurangi cooldown skill ini sebanyak 1 detik.",
       "cooldown": [
         14
       ],
@@ -621,7 +621,7 @@
     },
     {
       "name": "Wrath of Dryad",
-      "description": "Belerick memunculkan tanaman merambat di sekelilingnya, memberikan 100 (+0,3 Total Kekuatan Sihir) Damage Ajaib kepada musuh di area tersebut sebanyak 4 kali, mengejek dan memperlambat mereka selama 1,5 detik.",
+      "description": "Belerick memunculkan tanaman merambat di sekelilingnya, mengejek semua musuh yang terkena serangan selama 1,5 detik. Saat di-eun, mereka kehilangan 30% Movement Speed ​​dan menerima 100(+0.3 Total Magic Power) Magic Damage sebanyak 4 kali.",
       "cooldown": [
         50
       ],
@@ -705,11 +705,11 @@
   "bruno": [
     {
       "name": "Mecha Legs",
-      "description": "Bruno memperoleh 2,5% Crit Chance ekstra setiap kali dia memberikan damage dengan skillnya (hingga 8 tumpukan). Bruno memiliki Serangan Fisik yang lebih tinggi namun hanya memperoleh 80% Kecepatan Serangan ekstra dari semua sumber."
+      "description": "Setiap kali Bruno menimbulkan damage skill, dia memperoleh 2,5% Peluang Kritis ekstra (hingga 8 tumpukan). Bruno telah meningkatkan Serangan Fisik, namun hanya memperoleh 80% dari seluruh Kecepatan Serangan bonus."
     },
     {
       "name": "Volley Shot",
-      "description": "Bruno menendang Powerball pada Serangan Dasar berikutnya, memperoleh 1 Kecepatan Pergerakan selama 48%s. Ini memberikan 75(+1 Total Serangan Fisik) Damage Fisik kepada target, dan menyebabkan efek slow kepada mereka sebesar 30% selama 0,5 detik. Powerball kemudian memantul kembali ke arah Bruno dan mendarat di tanah. Dia atau hero sekutu dapat mengambil Powerball untuk serangan lain dan mengurangi cooldown Slide sebanyak 1 detik.",
+      "description": "Bruno menendang Powerball pada Serangan Dasar berikutnya, memperoleh 48% Kecepatan Pergerakan selama 1 d. Ini memberikan 75(+1 Total Serangan Fisik) Damage Fisik kepada target dan menyebabkan efek slow kepada mereka sebesar 30% selama 0,5 detik. Powerball kemudian memantul kembali ke arah Bruno dan mendarat di tanah. Dia atau hero sekutu dapat mengambil Powerball untuk serangan lain dan mengurangi cooldown Slide sebanyak 1 detik.",
       "cooldown": [
         10
       ],
@@ -729,7 +729,7 @@
     },
     {
       "name": "Worldie",
-      "description": "Bruno Menendang Bola Energi ke hero target, menimbulkan 200 (+0,8 Total Serangan Fisik) Damage Fisik. Ini menjatuhkan mereka kembali ke tepi jangkauan serangan Bruno, membuat mereka pingsan selama 0,5 detik, dan memperlambat mereka sebesar 80% selama 2 detik. Bola Energi kemudian memantul di antara unit musuh (hingga 10 kali), memprioritaskan hero musuh. Setiap pantulan menimbulkan 100(+0,4 Total Serangan Fisik) Damage Fisik.",
+      "description": "Bruno Menendang Bola Energi ke hero target, menimbulkan 200 (+0,8 Total Serangan Fisik) Damage Fisik. Ini menjatuhkan mereka kembali ke tepi jangkauan serangan Bruno, membuat mereka pingsan selama 0,5 detik, dan memperlambat mereka sebesar 80%, dengan cepat berkurang selama 2 detik. Bola Energi kemudian memantul di antara unit musuh (hingga 10 kali), memprioritaskan hero musuh. Setiap pantulan menimbulkan 100(+0,4 Total Serangan Fisik) Damage Fisik.",
       "cooldown": [
         38
       ],
@@ -816,11 +816,11 @@
   "chang-e": [
     {
       "name": "Trouble Maker",
-      "description": "Setiap kali Chang'e menimbulkan damage pada musuh, dia meninggalkan tanda pada musuh yang mengurangi Kecepatan Gerakannya sebesar 1% (hingga 20%)."
+      "description": "Setiap kali Chang'e memberikan damage pada musuh, dia meninggalkan bekas pada mereka. Setiap tanda memperlambat target sebesar 1% (hingga 20%)."
     },
     {
       "name": "Starmoon Shockwave",
-      "description": "Chang'e mengirimkan bola energi ke arah target, memberikan 350 (+1,3 Total Kekuatan Sihir) Damage Ajaib kepada musuh di lanenya dan memperlambat mereka sebesar 10% selama 1,5 detik. Bulan Sabit: Bulan Sabit mengirimkan 4 bola energi ekstra bersama dengan Chang'e, masing-masing menghasilkan 20% damage dan memperlambat musuh yang terkena. Efek slownya bisa di stack (hingga 20%).",
+      "description": "Chang'e mengirimkan bola energi ke arah target, memberikan 350 (+1,3 Total Kekuatan Sihir) Damage Ajaib ke target dan memperlambat mereka sebesar 10% selama 1,5 detik. Bulan Sabit: Bulan Sabit mengirimkan 4 bola energi ekstra bersama dengan Chang'e. Masing-masing menimbulkan 20% damage bola energi sebagai Damage Ajaib dan memperlambat musuh yang terkena. Efek slownya bisa di stack (hingga 20%).",
       "cooldown": [
         7
       ],
@@ -830,7 +830,7 @@
     },
     {
       "name": "Crescent Moon",
-      "description": "Chang'e Memanggil Bulan Sabit, memperoleh perisai permanen 300 (+1,5 Total Kekuatan Sihir) dan 10% Kecepatan Pergerakan hingga perisai tersebut rusak. Setiap kali dia mengeluarkan skill, dia memperoleh tambahan 50% Kecepatan Pergerakan yang berkurang selama 2,5 detik. Crescent Moon: Meningkatkan Basic Attack-nya untuk memberikan 20 (+0,35 Total Magic Power) Magic Damage tambahan sebanyak 2 kali. Setiap kali Chang'e menimbulkan Magic Damage dengan Basic Attack atau skillnya, cooldown skill ini berkurang sebesar 0,2 detik.",
+      "description": "Chang'e Memanggil Bulan Sabit, memperoleh perisai permanen 300 (+1,5 Total Kekuatan Sihir) dan 10% Kecepatan Pergerakan hingga perisai tersebut rusak. Setiap kali dia mengeluarkan skill, dia memperoleh 50% Kecepatan Gerakan ekstra yang berkurang selama 2,5 detik. Crescent Moon meningkatkan Basic Attack-nya untuk memberikan 20 (+0,35 Total Magic Power) Magic Damage tambahan sebanyak 2 kali. Setiap kali Chang'e menimbulkan Magic Damage dengan Basic Attack atau skillnya, cooldown skill ini berkurang sebesar 0,2 detik.",
       "cooldown": [
         12
       ],
@@ -840,7 +840,7 @@
     },
     {
       "name": "Meteor Shower",
-      "description": "Chang'e memperoleh 10% Kecepatan Gerakan selama 4 d. Selama waktu ini, dia menembakkan 30 meteor ke arah target, masing-masing memberikan 60 (+0,21 Total Magic Power) Magic Damage kepada musuh pertama yang terkena serangannya. Skill ini memberikan 100% damage ekstra pada minion dan creep. Bulan Sabit: Menembakkan meteor di samping Chang'e, masing-masing menimbulkan 33% damage.",
+      "description": "Chang'e memperoleh 10% Kecepatan Gerakan selama 4 d. Selama waktu ini, dia menembakkan 30 meteor ke depan, masing-masing memberikan 60 (+0,21 Total Magic Power) Magic Damage kepada musuh pertama yang terkena serangannya. Skill ini memberikan 200% damage kepada minion dan creep. Bulan Sabit: Menembakkan meteor ke depan di samping Chang'e, masing-masing menimbulkan 33% damage yang ditimbulkan oleh meteor Chang'e.",
       "cooldown": [
         24
       ],
@@ -888,11 +888,11 @@
   "chou": [
     {
       "name": "Only Fast",
-      "description": "Setelah melakukan perjalanan 5 unit, Chou memberikan 180% damage pada Basic Attack berikutnya (tidak dapat Crit), menyebabkan efek Slow kepada target sebanyak 90%, dan mengurangi Physical Defense mereka sebesar 10 (+1*Level Hero) selama 3 detik (hingga 2 tumpukan)."
+      "description": "Setelah melakukan perjalanan 5 unit, Chou menimbulkan 100 (+16*Level Hero) (+1,2 Total Serangan Fisik) damage dengan Serangan Dasar berikutnya (tidak dapat Kritik), memperlambat target sebentar sebesar 90%, dan mengurangi Pertahanan Fisik mereka sebesar 10 (+1*Level Hero) selama 3 detik (hingga 2 tumpukan)."
     },
     {
       "name": "Jeet Kune Do",
-      "description": "Chou menyerang ke arah target, memberikan 180 (+0,7 Total Serangan Fisik) Damage Fisik kepada musuh yang terkena. Skill ini dapat digunakan sebanyak 3 kali sebelum memasuki cooldown. Pada pemeran ke-3, Chou juga menyebabkan musuh terlempar ke udara. Memukul hero musuh dengan cast ke-3 akan mereset cooldown Shunpo.",
+      "description": "Chou menyerang ke depan, memberikan 165 (+0,7 Total Serangan Fisik) Damage Fisik pada musuh yang terkena. Skill ini dapat digunakan sebanyak 3 kali sebelum memasuki cooldown. Pemeran ke-3 juga menjatuhkan musuh ke udara. Memukul hero musuh dengan cast ke-3 akan mereset cooldown Shunpo.",
       "cooldown": [
         9.5
       ]
@@ -906,7 +906,7 @@
     },
     {
       "name": "The Way of Dragon",
-      "description": "Chou melancarkan tendangan memutar ke hero musuh target, memberikan 400 (+2 Serangan Fisik Ekstra) Damage Fisik dan menyebabkan efek knockback. Keluarkan skill lagi untuk mengejar target, memberikan total 480(+2.4 Ekstra Serangan Fisik) Damage Fisik.",
+      "description": "Chou Roundhouse menendang hero musuh target, memberikan 175 (+1,6 Total Serangan Fisik) Damage Fisik dan menyebabkan efek knockback. Gunakan Lagi: Chou mengejar target, menimbulkan 215(+2 Total Serangan Fisik) Damage Fisik.",
       "cooldown": [
         36
       ]
@@ -919,7 +919,7 @@
     },
     {
       "name": "Yo-Yo Blitz",
-      "description": "Cici menggunakan Yoyo untuk terus menyerang musuh terdekat dalam jangkauannya (memprioritaskan hero) selama 3,5 detik, memukul mereka hingga 10 kali, dan memberikan Damage Fisik sebesar 65 ditambah 3,5 (+0,012 Serangan Fisik Ekstra)% dari HP Maks target per pukulan. Cici dapat bergerak dan menggunakan skill lain selama serangan ini. Jika tidak ada musuh dalam jangkauannya, Yoyo akan menyerang Turret atau Base sebagai gantinya. Skill ini memberikan 20% damage ekstra pada Minion.",
+      "description": "Cici menggunakan Yoyo untuk terus menyerang musuh terdekat dalam jangkauannya (memprioritaskan hero) selama 3,5 detik, memukul mereka hingga 10 kali, dan memberikan Damage Fisik sebesar 65 ditambah 3 (+0,012 Serangan Fisik Ekstra)% dari HP Maks target per pukulan. Cici dapat bergerak dan menggunakan skill lain selama serangan ini. Jika tidak ada musuh dalam jangkauannya, Yoyo akan menyerang Turret atau Base sebagai gantinya. Skill ini memberikan 20% damage ekstra pada Minion.",
       "cooldown": [
         6.5
       ]
@@ -933,7 +933,7 @@
     },
     {
       "name": "Curtain Call",
-      "description": "Cici melemparkan Yoyo ke hero musuh target dan menghubungkannya dengan hero musuh terdekat lainnya, menimbulkan 100(+0,1 Total Serangan Fisik) Damage Fisik, memperlambat mereka sebesar 30%, dan menarik mereka bersama-sama selama 4 detik. Selama waktu ini, Cici dapat menggunakan Gumulan Yo-Yo untuk menyerang kedua target yang terhubung secara bersamaan. Jika hanya satu target yang berada dalam jangkauan Yo-Yo Blitz, Cici akan menyerang target dua kali, namun damage serangan kedua akan berkurang menjadi 25%.",
+      "description": "Cici Melemparkan Yoyo ke hero musuh target dan menghubungkannya dengan hero musuh terdekat lainnya, memberikan 100(+0.1 Total Serangan Fisik) Damage Fisik. Tautan ini bertahan selama 4 detik. Kedua hero tersebut akan terkena efek slow sebesar 30% dan tidak dapat bergerak melampaui jarak yang ditentukan satu sama lain. Posisi mereka terus terungkap di seluruh tautan. Saat terhubung, Yo-Yo Blitz dapat menyerang kedua target sekaligus. Jika hanya satu target yang terhubung yang berada dalam jangkauan Yo-Yo Blitz, Cici menyerang target tersebut dua kali, dengan serangan ke-2 menghasilkan 25% damage.",
       "cooldown": [
         40
       ]
@@ -956,7 +956,7 @@
     },
     {
       "name": "Battle Mirror Image",
-      "description": "Claude memunculkan bayangan cermin Dexter di lokasi target yang secara otomatis menyerang musuh di sekitar selama 5,5 detik. Serangan Dasar dari bayangan cermin menimbulkan 25 (+0,25 Total Serangan Fisik) Damage Fisik dan memicu Efek Serangan Claude. Gunakan Lagi: Claude bertukar tempat dengan bayangan cermin.",
+      "description": "Claude memunculkan bayangan cermin Dexter di lokasi target yang secara otomatis menyerang musuh di sekitar selama 5,5 detik. Serangan Dasar Dexter mirror image menimbulkan 25 (+0,25 Total Serangan Fisik) Damage Fisik dan memicu Efek Serangan Claude. Gunakan Lagi: Claude bertukar tempat dengan bayangan cermin Dexter.",
       "cooldown": [
         13
       ],
@@ -966,7 +966,7 @@
     },
     {
       "name": "Blazing Duet",
-      "description": "Claude dan Dexter dengan cepat menembak musuh di dekatnya selama 3 detik, menimbulkan 40 (+0,4 Total Serangan Fisik) Damage Fisik kepada hingga dua musuh pada setiap tembakan (dihitung sebagai Damage Serangan Dasar). Claude juga mendapatkan perisai 20 (+0,03 Total Serangan Fisik) setiap kali Ultimate memberikan damage ke musuh.",
+      "description": "Claude dan Dexter dengan cepat menembak musuh di dekatnya selama 3 detik, menimbulkan 40 (+0,4 Total Serangan Fisik) Damage Fisik kepada hingga dua musuh pada setiap tembakan (dihitung sebagai Damage Serangan Dasar). Claude juga mendapatkan perisai 20 (+0,03 Total Serangan Fisik) setiap kali Ultimate memberikan damage pada musuh.",
       "cooldown": [
         50
       ],
@@ -992,7 +992,7 @@
     },
     {
       "name": "Trapping Recoil",
-      "description": "Clint menembakkan jaring jebakan ke arah target, sedikit melompat ke belakang sambil memberikan 140 (+0,3 Total Serangan Fisik) (+1,5 Total Kekuatan Sihir) Damage Fisik kepada musuh pertama yang terkena serangan dan melumpuhkan mereka selama 1,2 detik. Berhasil mengenai musuh akan mengurangi cooldown skill ini sebesar 40%.",
+      "description": "Clint menembakkan jaring jebakan ke arah target, berlari mundur sambil memberikan 140 (+0,3 Total Serangan Fisik) (+1,5 Total Kekuatan Sihir) Damage Fisik kepada musuh pertama yang terkena serangan dan melumpuhkan mereka selama 1,2 detik. Berhasil mengenai musuh akan mengurangi cooldown skill ini sebesar 40%.",
       "cooldown": [
         10
       ],
@@ -1002,7 +1002,7 @@
     },
     {
       "name": "Grenade Bombardment",
-      "description": "Clint meluncurkan granat ke arah target yang meledak pada serangan pertama musuh, menimbulkan 280 (+1 Total Serangan Fisik) Damage Fisik dan memperlambat mereka sebesar 50% selama 0,5 d. Clint mendapat serangan granat setiap 10 detik (hingga 3).",
+      "description": "Clint meluncurkan granat ke arah sasaran. Meledak saat mengenai musuh pertama, menimbulkan 280(+1 Total Serangan Fisik) Damage Fisik dan menyebabkan efek Slow kepada mereka sebesar 50% selama 0,5 detik. Clint mendapat 1 serangan granat setiap 10 detik (hingga 3 serangan).",
       "cooldown": [
         1.5
       ],
@@ -1018,7 +1018,7 @@
     },
     {
       "name": "Stardust Shock",
-      "description": "Cyclops melemparkan dua Stardust Disk ke arah target, masing-masing memberikan 240 (+0,6 Total Magic Power) Magic Damage kepada musuh di lanenya.",
+      "description": "Cyclops melemparkan 2 Stardust Disk ke arah target, masing-masing memberikan 240 (+0,6 Total Magic Power) Magic Damage kepada musuh di lanenya.",
       "cooldown": [
         7.5
       ],
@@ -1038,7 +1038,7 @@
     },
     {
       "name": "Star Power Lockdown",
-      "description": "Cyclops menciptakan Planetary Sphere yang melacak hero atau creep musuh target, menimbulkan 500 (+1,2 Total Kekuatan Sihir) Magic Damage dan melumpuhkan mereka selama 0,75-1,5 detik (berskala sesuai jarak perjalanan Planetary Sphere).",
+      "description": "Cyclops menciptakan Planetary Sphere yang melacak hero atau creep musuh target, menimbulkan 500 (+1,2 Total Kekuatan Sihir) Magic Damage dan melumpuhkan mereka selama 0,75 - 1,5 detik (berskala sesuai jarak perjalanan Planetary Sphere).",
       "cooldown": [
         26
       ],
@@ -1054,7 +1054,7 @@
     },
     {
       "name": "Auto Alarm Bomb",
-      "description": "Diggie melemparkan alarm burung hantu ke lokasi target yang tetap diam selama 25 detik atau hingga bereaksi terhadap musuh pertama dalam jangkauan, mengejar mereka dan meledak saat bertabrakan. Ledakan tersebut memberikan 350(+1 Total Magic Power) Magic Damage kepada lawan yang terkena dan menyebabkan efek Slow kepada mereka sebesar 30%. Diggie Mendapatkan 2 tumpukan Dangerous Sparks setiap kali hero musuh terkena ledakan (hingga 60 tumpukan), setiap tumpukan meningkatkan damage skill sebesar 1%. Dia kehilangan setengah tumpukannya saat mati, namun bisa mendapatkan 1 tumpukan Dangerous Sparks setiap kali skillnya mengenai hero musuh saat dalam bentuk telur. Hingga 5 alarm burung hantu dapat menyala secara bersamaan.",
+      "description": "Diggie melemparkan alarm burung hantu ke lokasi target. Ia mengejar musuh pertama di dekatnya yang terdeteksi dan meledak saat bersentuhan, memberikan 350(+1 Total Magic Power) Magic Damage kepada musuh yang terkena dan menyebabkan efek Slow kepada mereka sebesar 30%. Jika tidak ada musuh di dekatnya, musuh akan tetap berada di tempatnya selama 25 detik. Setiap hero musuh yang terkena ledakan akan memberikan Diggie 2 tumpukan Percikan Berbahaya. Setiap tumpukan akan meningkatkan damage skill ini sebesar 1%, hingga 60 tumpukan. Dia kehilangan setengah tumpukannya saat mati. Saat dalam bentuk telur, memukul hero musuh dengan skill akan memberikan 1 tumpukan. Hingga 5 alarm burung hantu dapat menyala sekaligus.",
       "cooldown": [
         8
       ],
@@ -1064,7 +1064,7 @@
     },
     {
       "name": "Reverse Time",
-      "description": "Diggie menandai hero musuh target selama 4 detik dan menarik mereka kembali ke lokasi sebelumnya setelah durasi berakhir, memberikan 150(+1 Total Magic Power) Magic Damage dan menyebabkan efek Slow kepada mereka sebanyak 80%. Jika musuh keluar dari lingkaran, tarikan akan terpicu lebih awal.",
+      "description": "Diggie menandai target hero musuh selama 4 detik. Ketika tandanya habis, target akan ditarik kembali ke tempat mereka ditandai, menerima 150 (+1 Total Kekuatan Sihir) Magic Damage dan terkena efek Slow sebesar 80% selama 0,8 detik. Jika target keluar dari lingkaran, mereka akan ditarik kembali lebih awal dan langsung menerima damage.",
       "cooldown": [
         15
       ],
@@ -1083,14 +1083,50 @@
       ]
     }
   ],
+  "dori": [
+    {
+      "name": "Merry Mark",
+      "description": "Damage skill Dori memberikan tanda pada target selama 4,5 d. Memukul musuh yang ditandai dengan skill lagi akan meledakkan tanda tersebut, memberikan 215 (+15*Level Hero) (+1,1 Total Kekuatan Sihir) Damage Ajaib tambahan. Setiap kali Dori menggunakan skill, dia memperoleh 30% Kecepatan Gerakan selama 1 d."
+    },
+    {
+      "name": "Timid Courage",
+      "description": "Dori memperoleh 300 (+1,5 Total Kekuatan Sihir) perisai selama 3 d, memukul mundur musuh di sekitar dan menimbulkan 250 (+0,8 Total Kekuatan Sihir) Damage Ajaib.",
+      "cooldown": [
+        14
+      ],
+      "cost": [
+        75
+      ]
+    },
+    {
+      "name": "Banner Twirl",
+      "description": "Setelah beberapa saat, Dori menimbulkan 300 (+1,2 Total Kekuatan Sihir) Damage Ajaib kepada musuh yang berada dalam lingkaran di sekelilingnya, memperlambat mereka sebesar 15% selama 1,5 detik.",
+      "cooldown": [
+        3.5
+      ],
+      "cost": [
+        50
+      ]
+    },
+    {
+      "name": "Starlit Parade",
+      "description": "Setelah jeda singkat, Dori menimbulkan 360 (+1,5 Total Kekuatan Sihir) Damage Ajaib kepada musuh dalam area lingkaran besar, membuat mereka pingsan selama 1 detik.",
+      "cooldown": [
+        14
+      ],
+      "cost": [
+        75
+      ]
+    }
+  ],
   "dyrroth": [
     {
       "name": "Wrath of the Abyss",
-      "description": "Ketika Rage Dyrroth mencapai 50%, dia akan meningkatkan Burst Strike - Abyss Enhanced dan Spectre Step - Abyss Enhanced. Setelah setiap 2 Basic Attack, Dyrroth akan melepaskan Circle Strike, memberikan (+160% Total Physical Attack) Physical Damage kepada musuh dalam lingkaran dan meregenerasi [50 + 40% damage yang diberikan HP] (Circle Strike tidak memiliki Efek ATK). Setiap kali mengenai hero musuh, CD Burst Strike dan Spectre Step akan berkurang 1 detik."
+      "description": "Saat Rage Dyrroth mencapai 50%, dia meningkatkan Burst Strike dan Spectre Step. Setiap 2 Serangan Dasar, Dyrroth melepaskan Serangan Lingkaran, memberikan 125 (+0,75 Total Serangan Fisik) - 475 (+0,75 Total Serangan Fisik) (berskala sesuai level) Damage Fisik kepada musuh di dalam lingkaran (peningkatan damage tidak berlaku pada turret), dan memulihkan 5% - 12% Max HP (berskala sesuai level, dibagi dua terhadap minion atau turret). Serangan ini tidak memicu Efek Serangan. Setiap kali dia memberikan damage pada musuh, cooldown Burst Strike dan Spectre Step berkurang 1 detik. Dyrroth memulihkan 2% - 5% Kemarahan per detik (skala dengan level)."
     },
     {
       "name": "Burst Strike",
-      "description": "Dyrroth melepaskan serangan beruntun ke arah yang ditentukan. Setiap ledakan menimbulkan 240(+0,6 Total Serangan Fisik) Damage Fisik kepada musuh dan menyebabkan efek slow kepada mereka sebesar 25% selama 1,5 detik. (Damagenya berkurang terhadap target yang sama dan berkurang menjadi hanya 75% pada minion.) Abyss Enhanced: Burst Strike memiliki jangkauan lebih jauh, menimbulkan 140% damage asli, dan Efek Slownya berlipat ganda.",
+      "description": "Dyrroth melepaskan serangan beruntun ke arah yang ditentukan. Setiap ledakan menimbulkan 200(+0,7 Total Serangan Fisik) Damage Fisik kepada musuh dan menyebabkan efek slow kepada mereka sebesar 25% selama 1,5 detik. (Damagenya berkurang terhadap target yang sama dan berkurang menjadi hanya 75% pada minion.) Abyss Enhanced: Burst Strike memiliki jangkauan lebih jauh, menimbulkan 140% damage asli, dan Efek Slownya berlipat ganda.",
       "cooldown": [
         6
       ]
@@ -1117,7 +1153,7 @@
     },
     {
       "name": "Earth Shatter",
-      "description": "Setelah jeda 0,75 detik, Edith mengontrol Phylax untuk melancarkan serangan yang menghancurkan bumi ke arah yang ditentukan, memberikan 225 (+0,1 HP Maks) Damage Fisik kepada musuh yang terkena serangan (menimbulkan 120% damage pada minion) dan menghempaskan mereka ke udara selama 0,8 detik. Skill ini hanya dapat diinterupsi dengan Suppression.",
+      "description": "Setelah jeda 0,75 detik, Edith mengontrol Phylax untuk melancarkan serangan yang menghancurkan bumi ke arah yang ditentukan, memberikan 210 (+0,1 HP Maks) Damage Fisik kepada musuh yang terkena serangan (menimbulkan 120% damage pada minion) dan menghempaskan mereka ke udara selama 0,8 detik. Skill ini hanya dapat diinterupsi dengan Suppression.",
       "cooldown": [
         8.5
       ]
@@ -1131,7 +1167,7 @@
     },
     {
       "name": "Primal Wrath",
-      "description": "Pasif: Saat berada di dalam Phylax, Edith mengakumulasi Wrath dengan memberikan damage skill ke musuh dan menerima damage (dihitung sebelum pengurangan damage). Aktif: Edith melontarkan dirinya ke depan dari Phylax, memukul mundur musuh di sekitar dan terbang hingga 8 detik (mendapatkan 30 Kecepatan Pergerakan). Selama waktu ini, dia memperoleh skill baru dan dapat melakukan Basic Attack jarak jauh, masing-masing memberikan 35 (+0,75 Total Physical Attack) (+0,25 Total Magic Power) Magic Damage. Dia juga mendapatkan 350 (+0,05 Max HP) - 350 (+0,2 Max HP) perisai tambahan, 50% - 150% tambahan Kecepatan Serangan, dan 5% - 20% Hybrid Lifesteal berdasarkan akumulasi Wrath, dan mengubah setiap poin Pertahanan Fisik Ekstra dan Pertahanan Sihir Ekstra menjadi 3,5 Kekuatan Sihir.",
+      "description": "Pasif: Saat berada di dalam Phylax, Edith mengakumulasi Wrath dengan memberikan damage skill ke musuh dan menerima damage (dihitung sebelum pengurangan damage). Aktif: Edith melontarkan dirinya ke depan dari Phylax, memukul mundur musuh di sekitar dan terbang hingga 8 detik (mendapatkan 30 Kecepatan Pergerakan). Selama waktu ini, dia memperoleh skill baru dan dapat melakukan Basic Attack jarak jauh, masing-masing memberikan 130(+0,25 Total Magic Power) Magic Damage. Dia juga mendapatkan 350 (+0,05 Max HP) - 350 (+0,2 Max HP) perisai tambahan, 50% - 150% tambahan Kecepatan Serangan, dan 5% - 20% Hybrid Lifesteal berdasarkan akumulasi Wrath, dan mengubah setiap poin Pertahanan Fisik Ekstra dan Pertahanan Sihir Ekstra menjadi 3,5 Kekuatan Sihir.",
       "cooldown": [
         40
       ]
@@ -1154,7 +1190,7 @@
     },
     {
       "name": "Stardust Dance",
-      "description": "Esmeralda mengayunkan Stardust dan Frostmoon, memberikan 240 (+0,6 Total Serangan Fisik) Damage Fisik dan 300 (+1,2 Total Kekuatan Sihir) Damage Ajaib kepada musuh di sekitar. Setiap kali dia memberikan damage pada hero, cooldown Frostmoon Shield berkurang 1,5 detik (unit non-hero yang memberikan damage akan mendapat pengurangan 0,5 detik) dan Kecepatan Pergerakan musuh berkurang 20% ​​selama 1,5 detik.",
+      "description": "Esmeralda mengayunkan Stardust dan Frostmoon, memberikan 220 (+0,6 Total Serangan Fisik) Damage Fisik dan 280 (+1,2 Total Kekuatan Sihir) Damage Ajaib kepada musuh di sekitar. Setiap kali dia memberikan damage pada hero, cooldown Frostmoon Shield berkurang 1,5 detik (unit non-hero yang memberikan damage akan mendapat pengurangan 0,5 detik) dan Kecepatan Pergerakan musuh berkurang 20% ​​selama 1,5 detik.",
       "cooldown": [
         4.5
       ],
@@ -1200,7 +1236,7 @@
     },
     {
       "name": "Blessing of Moon Goddess",
-      "description": "Estes memberikan Moonlight Immersion yang ditingkatkan pada dirinya dan semua hero sekutu di dekatnya, menyegarkan Moonlight Immersion pada mereka dan meningkatkannya selama 8 detik. Peningkatan Perendaman Cahaya Bulan: Menggandakan Penyembuhan Dasar Instan dan Peningkatan Pertahanan Hibrid, dan menyembuhkan target sebesar 1020 (+2,25 Total Kekuatan Sihir) HP seiring berjalannya waktu.",
+      "description": "Estes memberikan Moonlight Immersion yang ditingkatkan pada dirinya dan semua hero sekutu di dekatnya, menyegarkan Moonlight Immersion pada mereka dan meningkatkannya selama 8 detik. Peningkatan Perendaman Cahaya Bulan: Menggandakan bonus penyembuhan awal dan Pertahanan Hibrid, dan menyembuhkan target sebesar 1020 (+2,25 Total Kekuatan Sihir) HP seiring berjalannya waktu.",
       "cooldown": [
         55
       ],
@@ -1212,11 +1248,11 @@
   "eudora": [
     {
       "name": "Superconductor",
-      "description": "Skill Eudora menimbulkan Superconductor selama 5 detik pada unit non-minion yang terkena dan dapat memicu efek tambahan terhadap musuh yang terkena Superconductor."
+      "description": "Skill Eudora menimbulkan Superkonduktor selama 5 d pada unit non-minion yang terkena serangan. Skillnya dapat memicu efek tambahan terhadap musuh yang terkena Superconductor."
     },
     {
       "name": "Forked Lightning",
-      "description": "Eudora mengeluarkan Forked Lightning di area berbentuk kipas, memberikan 275 (+1 Total Kekuatan Sihir) Magic Damage (meningkat hingga 200% terhadap minion) kepada musuh di dalamnya. Saat mengenai target yang terkena Superkonduktor, Eudora membentuk rantai petir dengan target, memperoleh 40% Kecepatan Pergerakan selama rantai tersebut hingga 1 detik. Rantai petir memberikan 10(+0,04 Total Kekuatan Sihir) Damage Ajaib seiring berjalannya waktu dan tambahan 275(+1 Total Kekuatan Sihir) Damage Ajaib saat berakhir. Jika pukulan ini mendarat, cooldown skill ini akan berkurang sebesar 50%.",
+      "description": "Eudora mengeluarkan Forked Lightning di area berbentuk kipas, memberikan 275 (+1 Total Magic Power) Magic Damage kepada musuh di dalamnya (meningkat hingga 200% terhadap minion). Saat mengenai target yang terkena Superkonduktor, Eudora menghubungkan dirinya ke target dengan rantai petir dan memperoleh 40% Kecepatan Pergerakan hingga 1 d. Rantai petir memberikan 10(+0,04 Total Kekuatan Sihir) Damage Ajaib seiring berjalannya waktu dan tambahan 275(+1 Total Kekuatan Sihir) Damage Ajaib saat berakhir. Jika serangan terakhir mendarat, cooldown skill ini berkurang sebesar 50%.",
       "cooldown": [
         5
       ],
@@ -1226,7 +1262,7 @@
     },
     {
       "name": "Ball Lightning",
-      "description": "Eudora melemparkan bola petir ke musuh target, mengurangi Pertahanan Sihir mereka sebesar 10 selama 1,8 d, menimbulkan 300 (+0,5 Total Kekuatan Sihir) Damage Ajaib, dan membuat mereka pingsan selama 1 d. Jika target terkena Superconductor, bola petir mengurangi Magic Defense musuh di sekitar, memberikan damage AOE yang berpusat pada target, dan membuat stun semua musuh di sekitar.",
+      "description": "Eudora melemparkan bola petir ke musuh target, menimbulkan 300 (+0,5 Total Kekuatan Sihir) Damage Ajaib, membuat musuh terkena stun selama 1 d, dan mengurangi Pertahanan Sihir sebanyak 10 selama 1,8 d. Jika target terkena Superconductor, bola petir akan meledak, memberikan 300 (+0,5 Total Magic Power) Magic Damage kepada target dan musuh di dekatnya, membuat mereka stun selama 1 detik, dan mengurangi Magic Defense mereka sebanyak 10 selama 1,8 detik.",
       "cooldown": [
         11
       ],
@@ -1248,7 +1284,7 @@
   "fanny": [
     {
       "name": "Air Superiority",
-      "description": "Saat terbang, Fanny memberikan 10%-20% damage ekstra pada musuh yang terkena serangan berdasarkan kecepatan terbangnya dan menerapkan 1 tumpukan Prey Mark pada setiap pukulan (hingga 2 tumpukan). Skill selanjutnya yang mengenai hero musuh yang ditandai akan memulihkan 8 energi per tumpukan. Pemulihan energi berkurang ketika beberapa hero musuh terkena serangan dalam waktu singkat."
+      "description": "Saat terbang, Fanny menimbulkan 10% - 20% damage ekstra pada musuh yang terkena berdasarkan kecepatan terbangnya dan menerapkan 1 tumpukan Prey Mark pada setiap pukulan (hingga 2 tumpukan). Skill selanjutnya yang mengenai hero musuh yang ditandai akan memulihkan 8 energi per tumpukan. Pemulihan energi berkurang ketika beberapa hero musuh terkena serangan dalam waktu singkat."
     },
     {
       "name": "Tornado Strike",
@@ -1272,7 +1308,7 @@
     },
     {
       "name": "Cut Throat",
-      "description": "Fanny melompat ke arah hero musuh target atau Creep dengan pedangnya, menimbulkan 400(+2 Ekstra Serangan Fisik) Damage Fisik. Setiap tumpukan Prey Mark pada target meningkatkan damage ini sebesar 30%.",
+      "description": "Fanny melompat ke arah hero musuh target atau merayap dengan pedangnya, menimbulkan 400 (+2 Ekstra Serangan Fisik) Damage Fisik. Setiap tumpukan Prey Mark pada target meningkatkan damage ini sebesar 30%.",
       "cooldown": [
         35
       ],
@@ -1356,16 +1392,16 @@
   "franco": [
     {
       "name": "Wasteland Force",
-      "description": "Jika Franco tidak menerima damage selama 5 detik, dia memperoleh 10% Kecepatan Pergerakan, memulihkan 1% HP Maks per detik, dan mulai memperoleh Wasteland Force (hingga 10 tumpukan). Skill Franco berikutnya menghabiskan seluruh tumpukan Wasteland Force, meningkatkan damagenya hingga 150%."
+      "description": "Jika Franco tidak menerima damage selama 5 detik, dia memperoleh 10% Kecepatan Pergerakan, memulihkan 2% HP Maks per detik, dan mulai memperoleh Wasteland Force (hingga 10 tumpukan). Skill Franco berikutnya menghabiskan seluruh tumpukan Wasteland Force, meningkatkan damagenya hingga 150%."
     },
     {
       "name": "Iron Hook",
       "description": "Franco meluncurkan Iron Hook ke arah target. Kaitnya mengenai unit musuh pertama yang terkena serangannya, menimbulkan 400(+1 Total Serangan Fisik) Damage Fisik dan menyeret mereka ke arahnya.",
       "cooldown": [
-        15
+        14
       ],
       "cost": [
-        135
+        95
       ]
     },
     {
@@ -1427,14 +1463,14 @@
     },
     {
       "name": "Valkyrie Slash",
-      "description": "Freya menyerang ke depan dan menebas, menimbulkan 150 (+0,5 Total Serangan Fisik) Damage Fisik dan memperlambat musuh sebesar 30% selama 0,5 d. Skill ini tidak memiliki cooldown dasar tetapi mengkonsumsi 2 Sacred Orb per cast. Skill ini memberikan 50% damage pada creep.",
+      "description": "Freya menyerang ke depan dan menebas, menimbulkan 130 (+0,5 Total Serangan Fisik) Damage Fisik dan memperlambat musuh sebesar 30% selama 0,5 d. Skill ini tidak memiliki cooldown dasar tetapi mengkonsumsi 2 Sacred Orb per cast. Skill ini memberikan 70% damage pada creep.",
       "cooldown": [
         0.396
       ]
     },
     {
       "name": "Valkyrie Descent",
-      "description": "Freya menyelam menuju area target, memperoleh Kekebalan Kontrol. Dia memberikan 300(+0,75 Total Serangan Fisik) Damage Fisik kepada musuh di sepanjang lanenya dan di area pendaratan. Musuh yang terkena akan diperlambat sebesar 40% selama 2 d. Saat mendarat, Freya memasuki status Valkyrie selama 10 detik dan memperoleh 30 Kecepatan Pergerakan. Serangan Dasarnya menghasilkan 100(+0,7 Total Serangan Fisik) Splash Damage (hanya bonus Physical Damage yang dapat Crit).",
+      "description": "Freya menyelam menuju area target, memperoleh Kekebalan Kontrol. Dia memberikan 300(+0,75 Total Serangan Fisik) Damage Fisik kepada musuh di sepanjang lanenya dan di area pendaratan. Musuh yang terkena akan diperlambat sebesar 40% selama 2 d. Saat mendarat, Freya memasuki status Valkyrie selama 10 detik dan memperoleh 30 Kecepatan Pergerakan. Serangan Dasarnya menghasilkan 100(+0,6 Total Serangan Fisik) Splash Damage (hanya bonus Physical Damage yang dapat Crit).",
       "cooldown": [
         60
       ]
@@ -1447,21 +1483,21 @@
     },
     {
       "name": "Blast Iron Fist",
-      "description": "Gatotkaca membanting tanah, menciptakan zona hancur ke arah target sambil memberikan 200 (+1,5 Total Kekuatan Sihir) Magic Damage kepada musuh di dalamnya. Musuh yang berada di zona hancur akan menerima 100(+0,2 Total Magic Power) Magic Damage per detik dan terkena efek slow sebesar 30%.",
+      "description": "Gatotkaca membanting tanah, memberikan 200(+1,5 Total Magic Power) Magic Damage kepada musuh yang berada di arah target dan meninggalkan tanah yang hancur. Musuh yang berada di tanah yang hancur akan menerima 100(+0,2 Total Magic Power) Magic Damage per detik dan terkena efek Slow sebesar 30%.",
       "cooldown": [
         8
       ]
     },
     {
       "name": "Unbreakable",
-      "description": "Gatotkaca mulai menyalurkan, lalu berlari ke arah target dengan seruan perang, mengejek musuh di lane untuk menyerangnya, menimbulkan 200 (+1 Total Kekuatan Sihir) Damage Ajaib selama 0,9 - 1,5 detik. Durasi ejekan dan skala jarak sprint dengan waktu saluran. Membatalkan skill akan mengurangi 50% sisa cooldown.",
+      "description": "Gatotkaca mulai menyalurkan, lalu berlari ke arah target dengan seruan perang, memberikan 200 (+1 Total Kekuatan Sihir) Damage Ajaib kepada musuh di lanenya dan mengejek mereka selama 0,9 - 1,5 detik. Durasi ejekan dan skala jarak sprint dengan waktu saluran. Membatalkan skill akan mengurangi 50% sisa cooldown.",
       "cooldown": [
         12
       ]
     },
     {
       "name": "Avatar of the Guardian",
-      "description": "Gatotkaca melompat ke lokasi target, memberikan 500(+3 Total Kekuatan Sihir) Damage Ajaib kepada musuh di sekitar dan membuat mereka terlempar ke udara selama 1 detik. Musuh yang berada di dekat tengah area akan terlempar ke udara dalam durasi yang lebih lama, sedangkan musuh yang berada di pinggiran akan ditarik ke tengah. Kamera akan bergerak dengan indikator skill tetapi tidak memberikan penglihatan tambahan.",
+      "description": "Gatotkaca melompat ke lokasi target, memberikan 500(+3 Total Kekuatan Sihir) Damage Ajaib kepada musuh di dalamnya dan membuat mereka terlempar ke udara selama 1 detik. Musuh yang berada di dekat pusat akan terlempar ke udara lebih lama, sedangkan musuh yang berada di tepi akan ditarik ke tengah. Menyeret indikator skill akan menggerakkan kamera tetapi tidak memberikan penglihatan tambahan.",
       "cooldown": [
         54,
         50,
@@ -1472,7 +1508,7 @@
   "gloo": [
     {
       "name": "Stick, Stick",
-      "description": "Skill Gloo menerapkan tumpukan Sticky ke musuh yang terkena serangan, mengurangi Kecepatan Gerakan mereka sebesar 4% selama 6 detik (hingga 5 tumpukan). Setiap tumpukan Sticky pada penyerang mengurangi damage yang diberikan ke Gloo sebesar 3%."
+      "description": "Skill Gloo menerapkan setumpuk Sticky ke musuh yang terkena serangan, memperlambat mereka sebesar 4% selama 6 d (hingga 5 tumpukan). Sticky terus-menerus mengungkapkan posisi target saat berada pada tumpukan maksimal. Setiap tumpukan Sticky pada penyerang mengurangi damage yang diberikan sebesar Gloo sebesar 3%."
     },
     {
       "name": "Slam, Slam",
@@ -1512,7 +1548,7 @@
     },
     {
       "name": "Mystic Projectile",
-      "description": "Gord memunculkan Mystic Orb yang memantul ke arah target dan meledak pada serangan pertama musuh, memberikan 225 (+0,65 Total Magic Power) Magic Damage kepada musuh di area tersebut, sambil membuat mereka stun dan mengungkapkan lokasi mereka selama 1 detik.",
+      "description": "Gord memunculkan Mystic Orb yang memantul ke arah target. Itu meledak ketika mengenai musuh pertama, memberikan 225 (+0,65 Total Kekuatan Sihir) Magic Damage kepada musuh di area tersebut, mengungkapkan posisi mereka, dan membuat mereka stun selama 1 detik.",
       "cooldown": [
         8
       ],
@@ -1574,25 +1610,25 @@
   "grock": [
     {
       "name": "Bastion of Stone",
-      "description": "Grock memperoleh perisai setara dengan 14% HP Maks dan memberdayakan Serangan Dasar berikutnya untuk menimbulkan 4 (+0,02 Total Pertahanan Fisik)% Damage Fisik HP Maks target (dibatasi hingga 300 (+20*Level Hero) terhadap unit non-hero). Cooldown: 18s - 12s (berkurang seiring level). Cooldown ini berkurang 200% saat berada di dekat medan. Skill Grock tidak dapat diganggu, dan dia memperoleh 30 (+6*Level Hero)% Pertahanan Fisik tambahan saat perisai aktif."
+      "description": "Grock memperoleh perisai sebesar 14% dari Max HP-nya dan memperkuat Serangan Dasar berikutnya untuk menimbulkan 4 (+0,02 Total Pertahanan Fisik)% dari Max HP target sebagai Damage Fisik (dibatasi hingga 300 (+20*Level Hero) terhadap unit non-hero). Cooldown: 18s - 12s (berkurang seiring level). Cooldown ini berkurang 200% saat berada di dekat medan. Skill Grock tidak dapat diganggu oleh efek kontrol apa pun, dan dia memperoleh 30 (+6*Level Hero) Pertahanan Fisik tambahan saat perisai aktif."
     },
     {
       "name": "Mighty Swing",
-      "description": "Grock menyerang ke depan dengan kekuatan besar, menimbulkan 240 (+1 Serangan Fisik Ekstra) Damage Fisik. Musuh dengan rintangan di belakangnya akan terlempar kembali ke dalam rintangan, terlempar ke udara, dan menerima 4 (+0,02 Total Pertahanan Fisik)% Maks HP Damage Fisik ekstra (dibatasi hingga 300 (+20*Level Hero) terhadap unit non-hero). Jika tidak ada penghalang di belakang, musuh hanya akan terkena knock back sedikit.",
+      "description": "Grock menyerang ke depan dengan kekuatan besar, menimbulkan 240 (+1 Serangan Fisik Ekstra) Damage Fisik kepada musuh. Musuh yang memiliki rintangan di belakangnya akan terlempar kembali ke dalamnya, terlempar ke udara, dan menerima 4 (+0,02 Total Pertahanan Fisik)% dari HP Maks target sebagai Damage Fisik (dibatasi hingga 300 (+20*Level Hero) terhadap unit non-hero). Tanpa adanya penghalang di belakang mereka, musuh hanya akan terkena knock back sedikit.",
       "cooldown": [
         8
       ]
     },
     {
       "name": "Earthen Rampart",
-      "description": "Setelah beberapa saat, Grock memanggil dinding batu di area target, menimbulkan 100 (+0,6 Serangan Fisik Ekstra) Damage Fisik dan menjatuhkan musuh ke arahnya. Gunakan Lagi: Batalkan dinding lebih awal.",
+      "description": "Setelah beberapa saat, Grock memanggil dinding batu di area target, memberikan 100 (+0,6 Serangan Fisik Ekstra) Damage Fisik kepada musuh di dalam dan menjatuhkan mereka ke arahnya. Gunakan Lagi: Grock menghilangkan tembok lebih awal.",
       "cooldown": [
         14
       ]
     },
     {
       "name": "Tectonic Charge",
-      "description": "Grock menyerang ke depan dan memperoleh Kekebalan Kontrol, menimbulkan 100 (+0,5 Total Serangan Fisik) Damage Fisik kepada musuh di lanenya. Saat mengenai medan, dia langsung berhenti dan memicu ledakan besar yang menyebabkan musuh di dekatnya terlempar ke udara selama 1 detik dan menimbulkan 650(+3 Total Serangan Fisik) Damage Fisik. Jika skill ini tidak mengenai medan, 50% cooldownnya akan dikembalikan.",
+      "description": "Grock menyerang ke depan dengan Imunitas Kontrol, menimbulkan 100 (+0,5 Total Serangan Fisik) Damage Fisik kepada musuh di lanenya. Saat mengenai medan, dia segera berhenti dan memicu ledakan besar, memberikan 650(+3 Total Serangan Fisik) Damage Fisik kepada lawan di dekatnya dan menyebabkan efek knockout ke udara selama 1 detik. Jika skill ini tidak mengenai medan, 50% cooldownnya akan dikembalikan.",
       "cooldown": [
         55
       ]
@@ -1605,7 +1641,7 @@
     },
     {
       "name": "Energy Wave",
-      "description": "Guinevere melepaskan bola energi ke arah target, menimbulkan 300 (+1,25 Total Kekuatan Sihir) Damage Ajaib dan memperlambat musuh sebesar 25% selama 1,2 detik. Berhasil mengenai musuh akan mengurangi semua cooldown skillnya sebanyak 1 detik.",
+      "description": "Guinevere melepaskan bola energi ke arah target, menimbulkan 280 (+1,25 Total Kekuatan Sihir) Damage Ajaib dan memperlambat musuh sebesar 25% selama 1,2 detik. Berhasil mengenai musuh akan mengurangi semua cooldown skillnya sebanyak 1 detik.",
       "cooldown": [
         4
       ]
@@ -1628,7 +1664,7 @@
   "gusion": [
     {
       "name": "Dagger Specialist",
-      "description": "Setiap penggunaan skill menambahkan rune ke belati Gusion (ditumpuk hingga 4 kali). Setiap tumpukan meningkatkan Basic Attack berikutnya Gusion untuk memberikan damage tambahan sebesar 3% dari Max HP target dan memulihkan 50 (+0,25 Total Magic Power) HP untuk dirinya sendiri."
+      "description": "Setiap penggunaan skill menambahkan rune ke belati Gusion (hingga 4 tumpukan). Setiap tumpukan meningkatkan Serangan Dasar Gusion berikutnya untuk menimbulkan damage tambahan sebesar 3% dari HP Maks target. Serangan tersebut juga memulihkan 50 (+0,25 Total Kekuatan Sihir) HP sebesar Gusion per tumpukan."
     },
     {
       "name": "Sword Spike",
@@ -1642,7 +1678,7 @@
     },
     {
       "name": "Shadowblade Slaughter",
-      "description": "Gusion melemparkan tembakan belati ke arah target, masing-masing memberikan 100 (+0,4 Total Kekuatan Sihir) Magic Damage kepada musuh yang terkena dan menyebabkan efek slow kepada mereka sebesar 6% selama 2 detik (saat terkena beberapa belati, efek slow dapat menumpuk hingga 30%). Gunakan Lagi: Gusion memanggil kembali belati, masing-masing memberikan 65 (+0,4 Total Kekuatan Sihir) Damage Ajaib kepada musuh di lanenya.",
+      "description": "Gusion melemparkan tembakan belati ke depan, masing-masing memberikan 100 (+0,4 Total Kekuatan Sihir) Magic Damage kepada musuh yang terkena dan menyebabkan efek Slow kepada mereka sebesar 6% selama 2 detik (saat terkena beberapa belati, efek slow dapat menumpuk hingga 30%). Gunakan Lagi: Gusion memanggil kembali belati, masing-masing memberikan 65 (+0,4 Total Kekuatan Sihir) Damage Ajaib kepada musuh di lanenya.",
       "cooldown": [
         9
       ],
@@ -1652,7 +1688,7 @@
     },
     {
       "name": "Incandescence",
-      "description": "Gusion melakukan dash ke lokasi target, mereset cooldown Sword Spike dan Shadowblade Slaughter. Jika Shadowblade Slaughter digunakan satu kali sebelum reset, Gusion dapat melemparkan lima belati lagi pada penggunaan Shadowblade Slaughter berikutnya, dan memanggil total sepuluh belati setelahnya. Gunakan Lagi: Gusion melakukan dash jarak pendek ke arah target.",
+      "description": "Gusion berlari ke lokasi target, menyetel ulang cooldown Sword Spike dan Shadowblade Slaughter. Jika Shadowblade Slaughter digunakan satu kali sebelum reset, Gusion dapat melemparkan 5 belati lagi pada cast Shadowblade Slaughter berikutnya, dan memanggil total 10 belati setelahnya. Gunakan Lagi: Gusion berlari jarak pendek ke arah target.",
       "cooldown": [
         24
       ],
@@ -1664,7 +1700,7 @@
   "hanabi": [
     {
       "name": "Ninjutsu: Petal Barrage",
-      "description": "Basic Attack dan skill Hanabi meluncurkan Petal Blades saat mengenai target, menimbulkan 30% damage dan memantul hingga 4 kali ke musuh di sekitar. Petal Blades yang diluncurkan dengan Basic Attack mewarisi Efek Serangan. Jika pantulan dari Basic Attack atau skill yang sama mengenai target yang sama beberapa kali, pantulan berikutnya akan mengurangi damage sebesar 30%."
+      "description": "Serangan Dasar dan skill Hanabi meluncurkan Petal Blades saat mengenai musuh. Bilahnya memantul ke musuh terdekat hingga 4 kali, memberikan 30% damage per pantulan (Basic Attack pantulan dapat memicu efek serangan). Jika pantulan dari Basic Attack atau skill yang sama mengenai target yang sama beberapa kali, setiap pukulan berikutnya akan mengurangi damage sebesar 30% pada target tersebut."
     },
     {
       "name": "Ninjutsu: Equinox",
@@ -1678,7 +1714,7 @@
     },
     {
       "name": "Ninjutsu: Soul Scroll",
-      "description": "Hanabi menembakkan energi Kunai ke arah yang ditargetkan, memberikan 350 (+0,8 Total Serangan Fisik) Damage Fisik kepada musuh di sepanjang jalan dan mengurangi Kecepatan Gerakan mereka sebesar 60% selama 1 d. Unit musuh yang terkena juga akan ditandai, sehingga Hanabi Damage Pantulan berikutnya dari Serangan Dasar akan menimbulkan 30 (+1 Total Serangan Fisik) Damage Fisik kepada mereka tanpa damage yang berkurang.",
+      "description": "Hanabi menembakkan Kunai energi ke arah target, menimbulkan 350 (+0,8 Total Serangan Fisik) Damage Fisik ke target dan menyebabkan efek Slow kepada mereka sebesar 60% selama 1 d. Unit musuh yang terkena juga ditandai. Pantulan Serangan Dasar Hanabi berikutnya menimbulkan 30 (+1 Total Serangan Fisik) Damage Fisik ke target yang ditandai tanpa damage berkurang.",
       "cooldown": [
         8
       ],
@@ -1688,7 +1724,7 @@
     },
     {
       "name": "Forbidden Jutsu: Higanbana",
-      "description": "Hanabi Melempar Higanbana ke arah yang ditargetkan, memberikan 300(+0,5 Total Serangan Fisik) Damage Fisik kepada hero musuh pertama yang terkena serangan dan menyebabkan efek Immobilize kepada mereka selama 0,8 detik. Setelah 1 detik, Higanbana akan mekar di lokasi serangan pertama, memberikan 300(+0,5 Total Serangan Fisik) Damage Fisik kepada musuh di sekitar. Serangan berikutnya pada target yang sama akan meluruh menjadi 30% damage.",
+      "description": "Hanabi Melempar Higanbana ke arah target, memberikan 300(+0,5 Total Serangan Fisik) Damage Fisik kepada Hero musuh yang terkena dan menyebabkan efek Immobilize kepada mereka selama 0,8 detik. Setelah 1 detik, Higanbana mekar di lokasi setiap target yang terkena. Mekar pertama memberikan 300(+0,5 Total Serangan Fisik) Damage Fisik kepada musuh di area tersebut. Damage dari setiap mekar berikutnya berkurang hingga 30%.",
       "cooldown": [
         40
       ],
@@ -1704,7 +1740,7 @@
     },
     {
       "name": "Ninjutsu: Demon Feast",
-      "description": "Skill ini hanya dapat digunakan pada target dengan tumpukan Dark Ninjutsu maksimal. Saat mengincar creep, Hanzo akan langsung melahapnya dan mencernanya dalam jangka waktu tertentu untuk memulihkan 20% HP. Saat mengincar Turtle, Lord, atau hero musuh, dia akan memberikan 600(+1.2 Ekstra Serangan Fisik) Damage Fisik, memulihkan 150(+0.8 Total Serangan Fisik) HP, dan mengurangi cooldown skill ini sebesar 60%.",
+      "description": "Hanzo hanya dapat menggunakan skill ini pada target dengan tumpukan Ninjutsu Gelap maksimal. Jika targetnya adalah creep biasa, dia melahapnya, lalu memulihkan 20% HP Maks HP setelah mencernanya seiring berjalannya waktu. Melawan Turtle, Lord, atau hero musuh, Hanzo menimbulkan 600 (+1,2 Ekstra Serangan Fisik) Damage Fisik dan memulihkan 150 (+0,8 Total Serangan Fisik) HP. Ini juga mengurangi cooldown skill sebesar 60%.",
       "cooldown": [
         30,
         28,
@@ -1716,7 +1752,7 @@
     },
     {
       "name": "Ninjutsu: Dark Mist",
-      "description": "Hanzo berlari ke arah target, meninggalkan kabut gelap di depan yang memberikan 90(+0.45 Ekstra Serangan Fisik) Damage Fisik kepada musuh di area tersebut setiap 0.5 detik, hingga 5 kali (Damage ini dihitung sebagai damage Serangan Dasar tetapi tidak dapat Crit). Kabut gelap memperlambat musuh di area tersebut sebesar 40% dan memberikan Hanzo 20% Kecepatan Pergerakan.",
+      "description": "Hanzo berlari ke arah target, meninggalkan kabut gelap di depan yang memberikan 90(+0.45 Ekstra Serangan Fisik) Damage Fisik kepada musuh di area tersebut setiap 0.5 detik, hingga 5 kali (Damage ini dihitung sebagai damage Serangan Dasar tetapi tidak dapat Crit). Kabut Hitam memperlambat musuh di area tersebut sebesar 40% dan memberikan Hanzo 20% Kecepatan Pergerakan.",
       "cooldown": [
         10
       ]
@@ -1768,11 +1804,11 @@
   "harley": [
     {
       "name": "Magic Master",
-      "description": "Penguasaan sihir Harley memungkinkan Serangan Dasar dan skillnya mengurangi Pertahanan Sihir musuh sebanyak 2 dan meningkatkan Kecepatan Serangannya sebesar 5% - 10% (berskala dengan level hero) selama 3 detik saat terkena. Efek ini ditumpuk hingga 10 kali. Harley Serangan Dasar menimbulkan 60 (+0,5 Total Serangan Fisik)(+0,6 Total Kekuatan Sihir) Damage Ajaib."
+      "description": "Penguasaan sihir Harley memungkinkan Serangan Dasar dan skillnya mengurangi Pertahanan Sihir musuh sebanyak 2 dan meningkatkan Kecepatan Serangannya sebesar 5% - 10% (berskala dengan level hero) selama 3 detik saat terkena. Efek ini ditumpuk hingga 10 kali. Harley Serangan Dasar menimbulkan 60 (+0,5 Total Serangan Fisik) - (+0,6 Total Kekuatan Sihir) Damage Ajaib."
     },
     {
       "name": "Poker Trick",
-      "description": "Harley melempar 3 gelombang kartu, 3 kartu per gelombang. Setiap kartu memberikan 120(+0,25 Total Magic Power) Magic Damage kepada musuh. Setelah target yang sama terkena 3 kali, damagenya akan berkurang menjadi 50% pada serangan berikutnya.",
+      "description": "Harley melempar 3 gelombang kartu, 3 kartu per gelombang. Setiap kartu memberikan 120(+0,25 Total Magic Power) Magic Damage kepada musuh. Setelah 3 kali mengenai target yang sama, damage berikutnya berkurang menjadi 50%.",
       "cooldown": [
         6
       ],
@@ -1782,7 +1818,7 @@
     },
     {
       "name": "Space Escape",
-      "description": "Harley berkedip ke arah yang ditentukan, meninggalkan topi ajaib di lokasi awalnya. Kecepatan Gerakannya meningkat sebesar 60% selama 2 detik, lalu menurun dengan cepat menjadi normal selama 4 detik. Gunakan Lagi: Kembali ke lokasi topi.",
+      "description": "Harley berkedip ke arah target, meninggalkan topi ajaib di lokasi awalnya. Dia memperoleh 60% Kecepatan Gerakan selama 4 d, yang dengan cepat berkurang menjadi 15% selama 2 d. Gunakan Lagi: Harley kembali ke lokasi topi.",
       "cooldown": [
         9
       ],
@@ -1792,7 +1828,7 @@
     },
     {
       "name": "Deadly Magic",
-      "description": "Harley melemparkan lingkaran api ajaib ke hero musuh, menimbulkan 200(+0,6 Total Kekuatan Sihir) Damage Ajaib dan efek lambat 40% yang berkurang menjadi 15% setelah 1,5 detik. Cincin akan tetap berada di sekitar target, dan selama itu Harley dapat mengenai cincin untuk merusak target. Cincin tersebut akan meledak setelah 4 detik, memberikan Magic Damage setara dengan 200(+0,5 Total Magic Power) ditambah 30% damage yang diterima target selama cincin aktif.",
+      "description": "Harley melemparkan lingkaran api ajaib ke hero musuh, menimbulkan 200 (+0,6 Total Kekuatan Sihir) Damage Ajaib dan memperlambat mereka sebesar 40%. Efeknya berkurang menjadi 15% setelah 1,5 detik. Cincin mengelilingi target, dan skill Harley dapat mengenainya hingga menimbulkan damage pada target. Setelah 4 detik, cincin tersebut meledak dan memberikan 200 (+0,5 Total Kekuatan Sihir) ditambah 30% damage yang diterima target selama cincin aktif sebagai Damage Ajaib.",
       "cooldown": [
         36
       ],
@@ -1804,11 +1840,11 @@
   "hayabusa": [
     {
       "name": "Ninjutsu: Trace of Shadow",
-      "description": "Serangan Hayabusa menerapkan tumpukan Shadow Mark saat terkena (hingga 4 tumpukan). Setiap stack bertahan selama 6 detik dan meningkatkan damage Hayabusa ke musuh sebesar 5%."
+      "description": "Serangan Hayabusa menerapkan 1 tumpukan Shadow Mark saat terkena (hingga 4 tumpukan). Setiap tumpukan bertahan selama 6 detik dan meningkatkan damage Hayabusa ke musuh sebesar 5%."
     },
     {
       "name": "Ninjutsu: Phantom Shuriken",
-      "description": "Pasif: Hayabusa memperoleh 3% Spell Vamp secara permanen. Aktif: Hayabusa melemparkan tiga senjata rahasia yang kembali ke arah target, masing-masing memberikan 220 (+0,75 Ekstra Serangan Fisik) Damage Fisik kepada musuh yang terkena dan memperlambat mereka sebesar 35% selama 2 detik. Serangan berikutnya pada musuh yang sama menghasilkan 70% lebih sedikit damage (hanya 50% lebih sedikit pada creep). Dia juga memulihkan 10 Energi ketika mengenai musuh non-minion.",
+      "description": "Pasif: Hayabusa memperoleh 3% Spell Vamp secara permanen. Aktif: Hayabusa melemparkan 3 senjata rahasia yang kembali ke arah target, masing-masing memberikan 220 (+0,75 Ekstra Serangan Fisik) Damage Fisik kepada musuh yang terkena dan menyebabkan efek slow kepada mereka sebesar 35% selama 2 detik. Serangan berikutnya pada musuh yang sama menghasilkan 70% lebih sedikit damage (hanya 50% lebih sedikit pada creep). Dia juga memulihkan 10 Energi ketika mengenai musuh non-minion.",
       "cooldown": [
         4
       ],
@@ -1818,7 +1854,7 @@
     },
     {
       "name": "Ninjutsu: Quad Shadow",
-      "description": "Hayabusa berlari ke arah target dan melepaskan empat hantu yang bergerak ke arah berbeda. Phantom akan tetap berada di ujung lanenya atau menempel pada hero musuh pertama yang terkena serangannya, memberikan 130(+0,3 Ekstra Serangan Fisik) Damage Fisik dan menyebabkan efek Slow kepada mereka sebesar 40% selama 2 detik. Hayabusa akan langsung berhenti jika dia mengenai hero musuh saat melakukan dash. Gunakan Lagi: Hayabusa berteleportasi ke lokasi hantu dan mengurangi cooldown Ninjutsu: Phantom Shuriken sebanyak 1 d. Jika Phantom tersebut menempel pada hero musuh, dia juga akan memberikan 130(+0.3 Ekstra Physical Attack) Physical Damage kepada musuh.",
+      "description": "Hayabusa berlari ke arah target dan melepaskan 4 hantu yang bergerak ke arah berbeda. Setiap Phantom akan tetap berada di ujung lanenya atau menempel pada Hero musuh pertama yang ditabraknya, memberikan 130(+0,3 Ekstra Serangan Fisik) Damage Fisik dan menyebabkan efek Slow kepada mereka sebesar 40% selama 2 detik. Hayabusa berhenti saat mengenai hero musuh saat berlari. Gunakan Lagi: Hayabusa berteleportasi ke lokasi hantu, mengurangi cooldown Ninjutsu: Phantom Shuriken sebanyak 1 detik. Jika Phantom tersebut menempel pada hero musuh, maka dia akan memberikan 130(+0,3 Ekstra Physical Attack) Physical Damage kepada musuh tersebut.",
       "cooldown": [
         16
       ],
@@ -1828,7 +1864,7 @@
     },
     {
       "name": "Ougi: Shadow Kill",
-      "description": "Hayabusa menyatu ke dalam bayangan dan meluncurkan 6 serangan target tunggal pada musuh di area tersebut, masing-masing menimbulkan 130(+0,3 Serangan Fisik Ekstra) Damage Fisik. Serangannya memprioritaskan musuh dengan Shadow Mark dan masing-masing akan mengkonsumsi tanda untuk memberikan 90(+0.4 Ekstra Serangan Fisik) Damage Fisik tambahan. Shadow Kill tidak menerapkan Shadow Mark.",
+      "description": "Hayabusa menyatu ke dalam bayangan dan meluncurkan 6 serangan target tunggal ke musuh di area tersebut, masing-masing menimbulkan 130(+0,3 Serangan Fisik Ekstra) Damage Fisik. Serangannya memprioritaskan musuh dengan Shadow Mark. Setiap serangan mengkonsumsi 1 tanda dari targetnya untuk memberikan 90(+0.4 Ekstra Serangan Fisik) Damage Fisik tambahan. Shadow Kill tidak menerapkan Shadow Mark tambahan atau memanfaatkan bonus damage Shadow Mark.",
       "cooldown": [
         40
       ]
@@ -1837,25 +1873,25 @@
   "helcurt": [
     {
       "name": "Shadow of Styx",
-      "description": "Helcurt tetap dalam status Prowler hingga terlihat oleh tim musuh, memperoleh 15% Kecepatan Pergerakan ekstra, dan terus meregenerasi (+0,3 Total Serangan Fisik) HP jika dia belum memberikan damage apa pun. Dia memperoleh 50% Kecepatan Serangan ekstra dan 50% Kecepatan Gerakan ekstra (menurun seiring waktu) selama 4 detik setelah terlihat dan meninggalkan status Prowler 0,75 detik kemudian. Hero mana pun yang terbunuh setelah terkena Helcurt akan meninggalkan kabut gelap yang meledak dan menyebar dengan cooldown 10 detik. Helcurt Menyembunyikan dirinya saat berada dalam kabut gelap."
+      "description": "Helcurt memasuki status Prowler saat berada di luar jangkauan pandangan musuh, memperoleh 15% Kecepatan Gerakan dan memulihkan (+0,3 Total Serangan Fisik) HP per detik tanpa menimbulkan damage. Saat memasuki jangkauan pandang musuh, Helcurt memperoleh 50% Kecepatan Pergerakan yang berkurang secara bertahap dan 50% Kecepatan Serangan selama 4 d. Dia meninggalkan status Prowler setelah 0,75 detik. Saat hero musuh mati setelah menerima damage dari Helcurt, Kabut Hitam yang menyebar akan terbentuk di lokasinya. Helcurt menjadi Tersembunyi di dalam Kabut Gelap. Waktu tunggu: 10 detik."
     },
     {
       "name": "Hidden Terror",
-      "description": "Pasif: Saat Helcurt dalam status Prowler, Terrify juga memengaruhi hero musuh yang terkena serangan dan mengungkapkannya secara singkat. Cooldownnya berkurang 3 kali lebih cepat dari biasanya. Aktif: Helcurt berkedip ke lokasi target dan memberikan 150 (+0,7 Total Serangan Fisik) Damage Fisik kepada musuh di area tersebut, mengurangi Kecepatan Gerakan mereka sebesar 60% selama 0,75 detik.",
+      "description": "Pasif: Saat Helcurt dalam status Prowler, cooldown skill ini dihitung mundur sebanyak 3 kali lipat dari kecepatan normal. Musuh yang terkena menjadi ketakutan dan terungkap sebentar. Aktif: Helcurt berkedip ke lokasi target, memberikan 150 (+0,7 Total Serangan Fisik) Damage Fisik kepada musuh di area tersebut dan memperlambat mereka sebesar 60% selama 0,75 detik.",
       "cooldown": [
         15
       ]
     },
     {
       "name": "Deadly Stinger",
-      "description": "Pasif: Helcurt memperoleh 1 Deadly Stinger untuk setiap 1,5 detik yang digunakan dalam status Prowler atau pada setiap Serangan Dasar. Hingga 5 Penyengat Mematikan dapat disimpan. Aktif: Helcurt menembakkan semua Deadly Stinger ke depan, masing-masing memberikan 180 (+0,5 Ekstra Serangan Fisik) Damage Fisik kepada musuh (minion dan creep hanya menerima 70% damage). Stinger yang Mematikan dihitung sebagai Basic Attack tetapi tidak dapat Crit.",
+      "description": "Pasif: Saat Helcurt dalam status Prowler, dia mendapatkan 1 Deadly Stinger setiap 1,5 detik dan pada setiap Basic Attack. Dia dapat menyimpan hingga 5 Deadly Stinger. Aktif: Helcurt menembakkan semua Stinger Mematikan ke depan, masing-masing memberikan 180 (+0,5 Ekstra Serangan Fisik) Damage Fisik kepada musuh (damage terhadap minion dan creep dikurangi menjadi 70%). Stinger yang Mematikan dihitung sebagai Basic Attack tetapi tidak dapat Crit.",
       "cooldown": [
         4
       ]
     },
     {
       "name": "Dark Night Falls",
-      "description": "Helcurt memanggil Malam Gelap, mengurangi jarak pandang semua musuh dan memblokir pembagian penglihatan sekutu selama 3 d. Selama Dark Night, Helcurt memperoleh tambahan 40% Movement Speed. Dark Night memudahkan Helcurt untuk meninggalkan jangkauan pandangan musuh.",
+      "description": "Helcurt memanggil Malam Gelap, mengurangi jarak pandang semua musuh dan memblokir pembagian penglihatan sekutu selama 3 d. Selama waktu ini, Helcurt memperoleh 40% Kecepatan Gerakan. Malam Gelap memudahkan Helcurt meninggalkan jangkauan pandangan musuh.",
       "cooldown": [
         60
       ]
@@ -1864,7 +1900,7 @@
   "hilda": [
     {
       "name": "Blessing of Wilderness",
-      "description": "Hilda memulihkan 2% HP per detik saat berada di semak-semak. Memasuki semak akan meningkatkan Basic Attack berikutnya, yang memberikan 110 (+1,3 Total Serangan Fisik)(+12*Level Hero) Damage Fisik pada target, mengurangi Kecepatan Gerakan target sebesar 40%, dan memberikan 40 (+1 Total Serangan Fisik)(+10*Level Hero) Damage Fisik pada musuh di belakang target. Setelah menggunakan Basic Attack yang ditingkatkan, efek ini memasuki cooldown 6 detik. Hilda Serangan Dasar dan Skill menerapkan Tanda Wilderness saat terkena, yang bertahan hingga 4 detik dan ditumpuk hingga 6 kali. Setiap tumpukan mengurangi Pertahanan Hybrid hero musuh sebesar 3%.",
+      "description": "Hilda memulihkan 2% HP Maks per detik saat berada di semak-semak. Memasuki semak akan meningkatkan Basic Attack berikutnya, yang memberikan 110 (+1,3 Total Serangan Fisik)(+12*Level Hero) Damage Fisik pada target, mengurangi Kecepatan Gerakan mereka sebesar 40%, dan memberikan 40 (+1 Total Serangan Fisik)(+10*Level Hero) Damage Fisik kepada musuh di belakang target. Setelah menggunakan Basic Attack yang ditingkatkan, efek ini memasuki cooldown 6 detik. Hilda Serangan Dasar dan skill menerapkan 1 tumpukan Wilderness Mark saat terkena. Tanda tersebut bertahan selama 4 detik dan ditumpuk hingga 6 kali. Setiap tumpukan mengurangi Pertahanan Hybrid hero musuh sebesar 3%.",
       "cooldown": [
         6
       ]
@@ -1878,7 +1914,7 @@
     },
     {
       "name": "Art of Hunting",
-      "description": "Hilda mengunci target musuh, menimbulkan 200 (+0,9 Total Serangan Fisik) Damage Fisik per pukulan. Skill ini dapat digunakan hingga 3 kali. Serangan ke-2 memberikan damage ekstra pada musuh di sekitar. Serangan ke-3 memberikan damage pada target dan musuh di dekatnya, menyebabkan mereka terkena efek knockback sebentar.",
+      "description": "Hilda mengunci dan menyerang musuh target, menimbulkan 200 (+0,9 Total Serangan Fisik) Damage Fisik. Skill ini dapat digunakan hingga 3 kali. Pemeran ke-2 memberikan damage ekstra pada musuh di sekitar target. Pemeran ke-3 memberikan damage ekstra dan memukul mundur target dan musuh di sekitar.",
       "cooldown": [
         7
       ]
@@ -1922,7 +1958,7 @@
     },
     {
       "name": "Law and Order",
-      "description": "Hylos memperoleh 50% Kecepatan Pergerakan dan menyebabkan Serangan Dasar berikutnya dalam waktu 3 detik untuk menimbulkan 300 (+0,8 Total Kekuatan Sihir) Damage Ajaib pada target, memberikan efek knock back dan memberikan efek stun kepada mereka selama 1 detik. Kecepatan Pergerakan ekstra dengan cepat berkurang seiring durasi dan hilang setelah Serangan Dasar berikutnya.",
+      "description": "Hylos memperoleh 50% Kecepatan Gerakan yang berkurang dengan cepat selama 3 detik. Selama jangka waktu tersebut, Serangan Dasar berikutnya akan memberikan 300 (+0,8 Total Kekuatan Sihir) Damage Ajaib kepada target, menyebabkan efek knockback dan efek stun kepada mereka selama 1 detik. Peningkatan Kecepatan Gerakan berakhir setelah serangan.",
       "cooldown": [
         12
       ],
@@ -1937,7 +1973,7 @@
     },
     {
       "name": "Ring of Punishment",
-      "description": "Hylos melepaskan Ring of Punishment, memberikan 100 (+0,2 Total Magic Power) Magic Damage kepada musuh di sekitar per detik sambil memperlambat mereka sebesar 4% dan mengurangi Kecepatan Serangan mereka sebesar 7,5% selama 2,5 detik (hingga 8 tumpukan). Setiap tumpukan juga meningkatkan damage musuh yang diterima dari Ring of Punishment sebesar 5%. Ring of Punishment mengkonsumsi 30 Mana per detik saat aktif. Gunakan Lagi: Hylos membatalkan Cincin Hukuman.",
+      "description": "Hylos melepaskan Ring of Punishment, memberikan 100 (+0,2 Total Magic Power) Magic Damage kepada musuh di sekitar per detik dan mengurangi Kecepatan Gerakan mereka sebesar 4% dan Kecepatan Serangan sebesar 7,5% selama 2,5 detik (hingga 8 tumpukan). Setiap tumpukan meningkatkan damage Ring of Punishment sebesar 5%. Saat aktif, ia mengkonsumsi 30 Mana per detik. Gunakan Lagi: Membatalkan Cincin Hukuman.",
       "cooldown": [
         1
       ],
@@ -1952,7 +1988,7 @@
     },
     {
       "name": "Glorious Pathway",
-      "description": "Hylos menciptakan lane besar ke arah target, mengurangi Kecepatan Gerakan musuh sebesar 75% selama 1 d. Lanenya berlangsung selama 6 detik. Saat berada di lane, Hylos memperoleh Imunitas Lambat dan memulihkan 3% HP Maks per detik. Hero sekutu yang bergerak di sepanjang lane tersebut akan memperoleh 60% Kecepatan Pergerakan tambahan, sementara hero musuh yang berada di lane tersebut akan diperlambat sebesar 25%.",
+      "description": "Hylos menciptakan lane besar ke arah target, mengurangi Kecepatan Gerakan musuh sebesar 75% selama 1 d. Lanenya berlangsung selama 6 detik. Saat berada di lane, Hylos memperoleh Imunitas Lambat dan memulihkan 3% HP Maks per detik. Hero sekutu yang bergerak ke arah lane tersebut memperoleh 60% Kecepatan Pergerakan tambahan, sementara hero musuh yang bergerak di lane tersebut akan diperlambat sebesar 25%.",
       "cooldown": [
         40
       ],
@@ -2035,11 +2071,11 @@
   "jawhead": [
     {
       "name": "Mecha Suppression",
-      "description": "Setiap kali Jawhead memberikan damage pada hero musuh atau Creep, dia memberikan tumpukan Mecha Suppression kepada mereka selama 3 detik (hingga 6 tumpukan). Setiap tumpukan Mecha Suppression meningkatkan semua damage yang diberikan ke target sebesar 2% (dibatasi hingga 50% untuk Creep)."
+      "description": "Setiap kali Jawhead menimbulkan damage pada hero musuh atau creep, dia menerapkan tumpukan Mecha Suppression selama 3 detik (hingga 6 tumpukan). Setiap tumpukan meningkatkan semua damage yang diberikan ke target sebesar 2% (dikurangi menjadi 50% terhadap creep)."
     },
     {
       "name": "Smart Missiles",
-      "description": "Jawhead meluncurkan hingga 12 rudal secara acak ke musuh terdekat selama 5 detik, setiap rudal menimbulkan 135 (+0,3 Total Serangan Fisik) Damage Fisik pada musuh yang terkena.",
+      "description": "Jawhead meluncurkan hingga 12 rudal secara acak ke musuh terdekat selama 5 detik. Setiap misil memberikan 115(+0,5 Total Serangan Fisik) Damage Fisik kepada lawan yang terkena serangannya.",
       "cooldown": [
         5
       ],
@@ -2049,7 +2085,7 @@
     },
     {
       "name": "Ejector",
-      "description": "Jawhead memperoleh 30% Kecepatan Gerakan dan perisai 500 (+1,0 Total Serangan Fisik) selama 5 d. Gunakan Lagi: Jawhead melemparkan unit terdekat (memprioritaskan hero) ke lokasi target, memberikan 300(+0,8 Total Serangan Fisik) Damage Fisik kepada musuh di area tersebut dan membuat mereka pingsan selama 0,5 detik. Dapat digunakan pada hero sekutu dan tidak akan menerima damage.",
+      "description": "Jawhead memperoleh 30% Kecepatan Gerakan dan perisai 500 (+1,0 Total Serangan Fisik) selama 5 d. Gunakan Lagi: Jawhead melemparkan unit terdekat (memprioritaskan hero) ke lokasi target. Ini memberikan 300 (+0,8 Total Serangan Fisik) Damage Fisik pada target dan musuh di sekitarnya, membuat mereka stun selama 0,5 detik. Dapat digunakan pada hero sekutu yang tidak akan menerima damage.",
       "cooldown": [
         15
       ],
@@ -2059,7 +2095,7 @@
     },
     {
       "name": "Unstoppable Force",
-      "description": "Jawhead menyerang ke hero musuh target, menimbulkan 350 (+1,5 Total Serangan Fisik) Damage Fisik dan membuat mereka stun sebentar. Musuh di sekitar target akan terkena knock back dan memberikan jumlah damage yang sama. Jawhead kebal terhadap efek kontrol selama pengisian daya.",
+      "description": "Jawhead menyerang ke hero musuh target, menimbulkan 350 (+1,5 Total Serangan Fisik) Damage Fisik dan membuat mereka pingsan selama 0,2 detik. Musuh di sekitar target akan terkena knock back dan memberikan jumlah damage yang sama. Jawhead kebal terhadap efek kontrol selama pengisian daya",
       "cooldown": [
         35
       ],
@@ -2082,14 +2118,14 @@
     },
     {
       "name": "Electromagnetic Waves",
-      "description": "Johnson mengangkat perisainya, terus menerus memberikan 120 (+0,6 Total Kekuatan Sihir) Magic Damage kepada musuh dalam area berbentuk kipas ke arah target, mengurangi Kecepatan Gerakan dan Pertahanan Sihir mereka sebesar 10% (ditumpuk hingga 3 kali) selama 2 detik. Saat perisainya diangkat, Johnson dapat melancarkan Serangan Dasar dan mengeluarkan skill.",
+      "description": "Johnson mengangkat perisainya, secara terus menerus memberikan 120 (+0,6 Total Magic Power) Magic Damage kepada musuh dalam area berbentuk kipas ke arah target. Setiap pukulan mengurangi Kecepatan Gerakan sebesar 10% dan Pertahanan Sihir sebesar 10% selama 2 detik (hingga 3 tumpukan). Sambil memegang perisainya, Johnson masih bisa menggunakan Basic Attack dan skill.",
       "cooldown": [
         10
       ]
     },
     {
       "name": "Full Throttle",
-      "description": "Pasif: Pertahanan Fisik Johnson meningkat sebesar 10%. Aktif: Johnson berubah menjadi mobil. Hero sekutu terdekat dapat menggunakan Hop In untuk berkendara bersamanya (hanya 1 dalam satu waktu). Saat mobil menabrak hero musuh, mobil tersebut akan meledak dan memberikan 300 (+2,4 Total Pertahanan Fisik)–450 (+3,6 Total Pertahanan Fisik) Damage Ajaib kepada musuh di sekitar, menyebabkan efek stun kepada mereka selama 0,5–1 detik (berskala berdasarkan waktu berkendara). Ini juga menciptakan zona beraliran listrik di lokasi yang terus menerus memberikan 60(+0,2 Total Magic Power) Magic Damage dan memperlambat musuh di dalamnya. Lokasi Johnson diketahui musuh selama 3 detik saat dia menggunakan skill ini.",
+      "description": "Pasif: Pertahanan Fisik Johnson meningkat sebesar 10%. Aktif: Johnson berubah menjadi mobil. Hero sekutu terdekat dapat menggunakan Hop In untuk berkendara bersamanya (hanya 1 dalam satu waktu). Saat mobil menabrak hero musuh, mobil tersebut akan meledak dan memberikan 300 (+2,4 Total Pertahanan Fisik)–450 (+3,6 Total Pertahanan Fisik) Damage Ajaib kepada musuh di sekitar, menyebabkan efek stun kepada mereka selama 0,5–1 detik (berskala berdasarkan waktu berkendara). Ini juga menciptakan zona beraliran listrik di lokasi yang terus menerus memberikan 60(+0.2 Total Magic Power) Magic Damage dan memperlambat musuh di dalamnya. Lokasi Johnson diketahui musuh selama 5 detik saat dia menggunakan skill ini.",
       "cooldown": [
         36
       ]
@@ -2204,7 +2240,7 @@
     },
     {
       "name": "Seimei Umbrella Open",
-      "description": "Kagura mengirimkan Seimei Umbrella ke lokasi target, memberikan 365 (+1,05 Total Magic Power) Magic Damage kepada musuh di lanenya dan menyebabkan efek Slow kepada mereka sebesar 60% selama 0,5 detik. Payung akan otomatis kembali ke Kagura ketika dia terlalu jauh. Skill ini memberikan 130% damage kepada musuh non-hero.",
+      "description": "Kagura mengirimkan Seimei Umbrella ke lokasi target, memberikan 365 (+1,05 Total Magic Power) Magic Damage kepada musuh di lanenya dan menyebabkan efek Slow kepada mereka sebesar 60% selama 0,5 detik. Payung secara otomatis kembali ke Kagura ketika dia bergerak terlalu jauh darinya. Skill ini memberikan 130% damage kepada musuh non-hero.",
       "cooldown": [
         5
       ],
@@ -2214,7 +2250,7 @@
     },
     {
       "name": "Rasho Umbrella Flee",
-      "description": "Kagura menghapus semua debuff pada dirinya dan melompat ke arah target, sambil meninggalkan Payung Seimei.",
+      "description": "Kagura menghilangkan semua debuff dan lompatan ke arah target, meninggalkan Payung Seimei.",
       "cooldown": [
         12
       ],
@@ -2236,18 +2272,18 @@
   "kaja": [
     {
       "name": "Wings of Lightning",
-      "description": "Damage skill Kaja menerapkan efek Paralysis ke unit musuh, memperlambat hero atau unit yang dipanggil untuk sementara dan mengurangi damage mereka sebesar 8% selama 5 detik."
+      "description": "Damage skill Kaja menyebabkan Kelumpuhan pada hero dan unit yang dipanggil. Ini akan memperlambat mereka sebentar dan mengurangi hasil damage sebesar 8% selama 5 d."
     },
     {
       "name": "Ring of Order",
-      "description": "Kaja memanggil cincin Primal Lightning yang mengembang dan kembali padanya. Musuh yang terkena akan menerima 160 (+0.7 Total Magic Power) Magic Damage dan memulihkan 78 (+0.45 Total Magic Power) HP hingga Kaja. Penyembuhan dari serangan berikutnya berkurang menjadi 33%.",
+      "description": "Kaja memanggil cincin Primal Lightning yang mengembang dan kembali padanya. Musuh yang terkena serangan akan menerima 160 (+0,7 Total Kekuatan Sihir) Damage Ajaib, dan Kaja memulihkan 78 (+0,45 Total Kekuatan Sihir) HP setelah setiap serangan. Penyembuhan dari serangan berikutnya berkurang menjadi 33%.",
       "cooldown": [
         5.5
       ]
     },
     {
       "name": "Soaring Wings",
-      "description": "Kaja berlari ke area target, mendapatkan Imunitas Kontrol selama berlari. Saat tiba, dia memberikan 250 (+1,2 Total Kekuatan Sihir) Magic Damage, memberikan efek knock back dan memberikan efek stun kepada musuh di sekitar selama 0,5 detik, lalu memasuki kondisi Soaring. Status Melonjak berlangsung selama 6,6 detik. Selama waktu ini, dia mengabaikan rintangan dan memperoleh 15% Kecepatan Pergerakan, namun radius putarannya dibatasi. Dia dapat menggunakan Basic Attack sambil bergerak, memberikan 100(+0,25 Total Magic Power)(+2% Max HP target) Magic Damage kepada lawan di sekitarnya. Setiap serangan Dasar akan memperpanjang status Melonjak sebanyak 0,2 detik. Saat memasuki kondisi Soaring, cooldown Soaring Wings dikurangi menjadi 4 detik (tidak terpengaruh oleh Cooldown Reduction). Menyerang musuh dengan Soaring Wings akan memperpanjang status Soaring sebanyak 2,6 detik.",
+      "description": "Kaja berlari ke area target, mendapatkan Imunitas Kontrol selama berlari. Saat tiba, dia memberikan 250 (+1,2 Total Kekuatan Sihir) Magic Damage, memberikan efek knock back dan memberikan efek stun kepada musuh di sekitar selama 0,5 detik, lalu memasuki kondisi Soaring. Status Melonjak berlangsung selama 6,6 detik. Selama waktu ini, dia mengabaikan rintangan dan memperoleh 15% Kecepatan Pergerakan, namun radius putarannya dibatasi. Dia dapat menggunakan Basic Attack sambil bergerak, memberikan 100(+0,25 Total Magic Power)(+2% Max HP target) Magic Damage kepada lawan di sekitarnya. Saat memasuki kondisi Soaring, cooldown Soaring Wings dikurangi menjadi 4 detik (tidak terpengaruh oleh Cooldown Reduction). Memukul hero atau creep akan memperpanjang status Melonjak sebanyak 2,6 detik.",
       "cooldown": [
         14
       ]
@@ -2267,7 +2303,7 @@
     },
     {
       "name": "Wavebreaker",
-      "description": "Kalea menghantamkan tinjunya ke tanah, menciptakan gelombang yang menimbulkan 200 (+0,05 Maks HP) Damage Fisik kepada musuh di sekitar dan memperlambat mereka sebesar 40% selama 1,5 detik.",
+      "description": "Kalea menghantamkan tinjunya ke tanah, menciptakan gelombang yang menimbulkan 150 (+0,05 Maks HP) Damage Fisik kepada musuh di sekitar dan memperlambat mereka sebesar 40% selama 1,5 detik.",
       "cooldown": [
         3.5
       ]
@@ -2294,7 +2330,7 @@
     },
     {
       "name": "Dance of Blades",
-      "description": "Karina memasuki status Dance of Blades hingga 3,5 detik, memperoleh 45% Kecepatan Gerakan dan memblokir semua Serangan Dasar. Serangan yang diblokir memicu serangan balik yang memberikan 100 (+0,3 Total Kekuatan Sihir) Magic Damage kepada penyerang (menembakkan Shadowblade ke penyerang jarak jauh atau memicu Dance of Blades terhadap penyerang jarak dekat). Efek ini memiliki cooldown 0,4 detik). Melancarkan Serangan Dasar atau Serangan Bayangan akan mengakhiri status Dance of Blades, memperkuat Serangan Dasar berikutnya Karina untuk menimbulkan 160 (+0,6 Total Kekuatan Sihir) Damage Sihir kritis dan memperlambat target sebesar 45% selama 1 d.",
+      "description": "Karina memasuki status Dance of Blades hingga 3,5 detik, memperoleh 45% Kecepatan Gerakan dan memblokir semua Serangan Dasar. Serangan yang diblokir memicu serangan balik yang memberikan 100 (+0,3 Total Kekuatan Sihir) Magic Damage kepada penyerang (menembakkan Shadowblade ke penyerang jarak jauh atau memicu Dance of Blades terhadap penyerang jarak dekat). Efek ini memiliki cooldown 0,4 detik. Melancarkan Serangan Dasar atau Serangan Bayangan akan mengakhiri status Dance of Blades, memperkuat Serangan Dasar berikutnya Karina untuk menimbulkan 160 (+0,6 Total Kekuatan Sihir) Damage Sihir kritis dan memperlambat target sebesar 45% selama 1 d.",
       "cooldown": [
         6
       ],
@@ -2326,11 +2362,11 @@
   "karrie": [
     {
       "name": "Lightwheel Mark",
-      "description": "Serangan Dasar dan skill Karrie menerapkan tumpukan Lightwheel Mark saat terkena. Ketika target mempunyai 5 tumpukan Lightwheel Marks, tanda tersebut akan berubah menjadi lightwheel, memberikan True Damage sebesar 5 dari Max HP target kepada mereka (hanya hingga 5 damage terhadap creep)."
+      "description": "Serangan Dasar dan skill Karrie menerapkan 1 tumpukan Lightwheel Mark saat dipukul, berlangsung selama 5 detik. Ketika target memiliki 5 tumpukan, tanda tersebut membentuk roda ringan yang menembus target, memberikan True Damage setara dengan 5 (+0,01 Ekstra Serangan Fisik)% dari HP Maks mereka. Damage yang diberikan kepada creep dibatasi hingga 300."
     },
     {
       "name": "Spinning Lightwheel",
-      "description": "Karrie melepaskan bola energi yang melonjak ke arah target, memberikan 250 (+0,2 Total Serangan Fisik) Damage Fisik kepada musuh di lanenya. Bola akan berhenti ketika mengenai hero musuh atau mencapai jarak perjalanan maksimalnya, terus menerus memberikan 150(+0.1 Total Serangan Fisik) Damage Fisik kepada musuh di sekitar dan menyebabkan efek Slow kepada mereka sebesar 80% selama 1 detik.",
+      "description": "Karrie melepaskan bola energi yang melonjak ke arah target, memberikan 250 (+0,2 Total Serangan Fisik) Damage Fisik kepada musuh di lanenya. Bola berhenti saat mengenai hero musuh atau mencapai jarak perjalanan maksimalnya, terus menerus memberikan 150(+0,1 Total Serangan Fisik) Damage Fisik kepada musuh di sekitar dan menyebabkan efek Slow kepada mereka sebesar 80% selama 1 detik.",
       "cooldown": [
         8
       ],
@@ -2340,7 +2376,7 @@
     },
     {
       "name": "Phantom Step",
-      "description": "Karrie berlari ke arah target sambil melemparkan lightwheel ke musuh terdekat, memberikan 150(+0.7 Total Serangan Fisik) Damage Fisik dan memberikan tumpukan Lightwheel Mark kepada mereka. Saat berada dalam status Dual Wield, Karrie akan melemparkan dua lightwheel sebagai gantinya.",
+      "description": "Karrie berlari ke arah target sambil meluncurkan 1 lightwheel ke musuh terdekat. Setiap lightwheel menimbulkan 150(+0,7 Total Serangan Fisik) Damage Fisik dan menerapkan 1 tumpukan Lightwheel Mark. Saat dalam status Penggunaan Ganda, Karrie meluncurkan 2 lightwheel ke arah musuh terdekat.",
       "cooldown": [
         4.5
       ],
@@ -2350,7 +2386,7 @@
     },
     {
       "name": "Speedy Lightwheel",
-      "description": "Karrie memasuki status Penggunaan Ganda selama 10 detik, memperoleh 30% Kecepatan Gerakan. Setiap Basic Attack memberikan 50(+0,5 Total Physical Attack) Physical Damage dan melemparkan 2 lightwheel yang mewarisi sebagian Efek Serangan.",
+      "description": "Karrie memasuki status Penggunaan Ganda selama 10 detik, memperoleh 30% Kecepatan Gerakan. Setiap Basic Attack melemparkan 2 lightwheel yang mewarisi sebagian Efek Serangan. Saat dalam keadaan Dual Wield, setiap Basic Attack hanya memberikan 50(+0,5 Total Physical Attack) Physical Damage.",
       "cooldown": [
         35
       ],
@@ -2436,14 +2472,14 @@
     },
     {
       "name": "Starlium Beam",
-      "description": "Kimmy menembakkan Starlium Beam ke arah target, melumpuhkan musuh di lanenya dan menimbulkan 300 (+0,5 Total Serangan Fisik) (+0,6 Total Kekuatan Sihir) Damage Ajaib selama 1 d. Setiap serangan hero musuh memberikan 20 Starlium.",
+      "description": "Kimmy menembakkan Starlium Beam ke arah target, melumpuhkan musuh di lanenya selama 1 detik dan menimbulkan 300 (+0,5 Total Serangan Fisik) (+0,6 Total Kekuatan Sihir) Damage Ajaib. Setiap serangan hero musuh memberikan 20 Starlium.",
       "cooldown": [
         12
       ]
     },
     {
       "name": "Traction Pulse",
-      "description": "Kimmy mengisi daya dan menembakkan Pulsa Traksi ke arah target. Saat mengenai musuh atau mencapai jangkauan maksimalnya, ia akan meledak dan memberikan 150 (+0,45 Total Serangan Fisik) (+0,54 Total Kekuatan Sihir) Damage Ajaib kepada musuh di sekitar dan menciptakan medan gaya yang memperlambat musuh di dalam sebesar 50%. Setelah 1 detik, bidang tersebut berkontraksi, menarik hero musuh di dalamnya ke tengahnya dan memberikan 15% dari HP Maks mereka saat ini sebagai Damage Ajaib. Itu juga memperlambat mereka sebesar 50% selama 2 detik. Setiap serangan hero musuh memberikan Kimmy 40 Starlium.",
+      "description": "Setelah mengisi daya, Kimmy menembakkan Pulsa Traksi ke arah target. Saat mengenai musuh atau mencapai jangkauan maksimumnya, ia akan meledak dan memberikan 150 (+0,45 Total Serangan Fisik) (+0,54 Total Kekuatan Sihir) Damage Ajaib kepada musuh di sekitar. Ledakan tersebut meninggalkan medan gaya yang memperlambat musuh di dalamnya sebesar 50%. Setelah 1 detik, bidang tersebut menyusut, menarik semua hero musuh ke dalam pusatnya. Kontraksi tersebut menyebabkan 15% dari HP Maks setiap target saat ini sebagai Damage Ajaib dan memperlambat mereka sebesar 50% selama 2 detik. Tiap hero yang terkena damage ini memberikan Kimmy 40 Starlium.",
       "cooldown": [
         50
       ]
@@ -2452,13 +2488,13 @@
   "lancelot": [
     {
       "name": "Soul Cutter",
-      "description": "Setiap kali Lancelot melakukan charge, damagenya meningkat sebesar 7,5% selama 4 d, hingga 30%."
+      "description": "Setiap kali Lancelot berlari, skill dan damage Serangan Dasarnya meningkat sebesar 7,5% selama 4 d. Efek ini bisa di stack, hingga 30%."
     },
     {
       "name": "Puncture",
       "description": "Lancelot menyerang ke arah target, memberikan 150 (+0,5 Total Serangan Fisik) Damage Fisik kepada musuh di lanenya dan menandai musuh pertama yang tidak bertanda yang terkena dengan Tanda Pedang selama 3 d. Jika Tanda Pedang baru diterapkan, cooldown skill ini akan direset.",
       "cooldown": [
-        14
+        10
       ],
       "cost": [
         40
@@ -2466,7 +2502,7 @@
     },
     {
       "name": "Thorned Rose",
-      "description": "Lancelot menyerang ke arah target sebanyak 3 kali, setiap kali memberikan 220(+1.2 Ekstra Serangan Fisik) Damage Fisik pada musuh yang terkena (damage berkurang jika beberapa musuh terkena). Dia tidak dapat ditargetkan selama proses ini. Musuh yang berada di tengah area menerima ketiga pukulan tersebut dan terkena efek slow sebesar 20% selama 0,5 d. Efek slownya bisa bertumpuk.",
+      "description": "Lancelot menyerang musuh di area tersebut, memberikan 220 (+1.2 Ekstra Serangan Fisik) Damage Fisik hingga 3 kali. Damage berkurang ketika banyak musuh terkena serangan. Dia tidak dapat ditargetkan saat melakukan casting. Musuh yang terkena akan diperlambat sebesar 20% selama 0,5 d. Efek slownya bisa bertumpuk.",
       "cooldown": [
         11
       ],
@@ -2476,9 +2512,9 @@
     },
     {
       "name": "Phantom Execution",
-      "description": "Setelah beberapa saat, Lancelot melakukan serangan algojo ke arah target, memberikan 350 (+1,7 Total Serangan Fisik) Damage Fisik pada musuh yang terkena. Dia tidak terkalahkan sepanjang proses tersebut.",
+      "description": "Setelah mengisi daya sebentar, Lancelot melakukan serangan algojo ke arah target, memberikan 300 (+1,7 Total Serangan Fisik) Damage Fisik pada musuh yang terkena. Dia tidak terkalahkan saat menyerang.",
       "cooldown": [
-        36
+        27
       ],
       "cost": [
         100
@@ -2492,7 +2528,7 @@
     },
     {
       "name": "Justice Blades",
-      "description": "Lapu-Lapu melepaskan dua bumerang ke arah target, masing-masing bumerang memberikan 140(+0,5 Total Serangan Fisik) Damage Fisik kepada musuh yang terkena dalam perjalanan keluar dan mundur. Musuh yang terkena kedua bumerang akan menerima 50% damage dari pukulan kedua.",
+      "description": "Lapu-Lapu melempar dua bumerang ke arah sasaran. Masing-masing memberikan 130(+0,5 Total Serangan Fisik) Damage Fisik kepada musuh yang terkena dalam perjalanan keluar dan kembali. Musuh yang terkena kedua bumerang akan menerima 50% damage dari pukulan kedua.",
       "cooldown": [
         6
       ]
@@ -2562,7 +2598,7 @@
     },
     {
       "name": "Decimation Assault",
-      "description": "Leomord menyerang ke arah yang ditentukan, menimbulkan 300 (+0,5 Total Serangan Fisik) Damage Fisik kepada musuh di sepanjang jalan dan memperlambat mereka sebesar 30% selama 1 d.",
+      "description": "Leomord menyerang ke arah target, menimbulkan 300 (+0,5 Total Serangan Fisik) Damage Fisik kepada musuh di sepanjang jalan dan memperlambat mereka sebesar 30% selama 1 d.",
       "cooldown": [
         12
       ]
@@ -2578,11 +2614,11 @@
   "lesley": [
     {
       "name": "Lethal Shot",
-      "description": "Jika Lesley tidak menerima damage selama 5 detik, Basic Attack berikutnya memperoleh jangkauan ekstra dan 50% Crit Chance serta menimbulkan 100 (+1 Total Serangan Fisik) True Damage (20% damage ekstra terhadap minion). Setiap poin Penetrasi Fisik tetap dan setiap 1% Penetrasi Fisik Lesley yang diperoleh diubah menjadi 1% Damage Kritik, namun Damage Kritik dasar berkurang menjadi 130%. Serangan Dasar Lesley memulihkan 5 poin energi dan Lethal Shot-nya menggandakan jumlah energi yang dipulihkan. Efek Lethal Shot akan langsung aktif setelah Lesley menggunakan skill."
+      "description": "Jika Lesley tidak menerima damage selama 5 d, Serangan Dasar berikutnya memperoleh jangkauan serangan tambahan dan 50% peluang kritikal. Memberikan 100(+1 Total Serangan Fisik) True Damage (meningkat menjadi 120% terhadap minion). Untuk setiap poin Penetrasi Fisik tetap dan setiap 1% Penetrasi Fisik yang diperolehnya, Lesley memperoleh 1% damage krit. Damage kritikal dasarnya berkurang menjadi 130%. Setiap Serangan Dasar memulihkan 5 energi, dua kali lipat untuk Lethal Shot. Menggunakan skill akan mereset cooldown Lethal Shot."
     },
     {
       "name": "Master of Camouflage",
-      "description": "Lesley memasuki kondisi Kamuflase, memperoleh Energy Regen ganda, 40% tambahan Kecepatan Pergerakan, dan 85 tambahan Serangan Fisik. Status ini berlangsung selama 3 detik atau hingga Lesley menerima atau memberikan damage. Musuh dapat mendeteksi posisi Lesley melalui distorsi lingkungannya.",
+      "description": "Lesley memasuki status Kamuflase selama 3 d, memperoleh Regen Energi ganda, 40% Kecepatan Gerakan ekstra, dan 85 Serangan Fisik ekstra. Kamuflase berakhir ketika Lesley menimbulkan atau menerima damage. Musuh dapat mengenalinya melalui distorsi di sekelilingnya.",
       "cooldown": [
         3.5
       ],
@@ -2602,7 +2638,7 @@
     },
     {
       "name": "Ultimate Snipe",
-      "description": "Pasif: Peluang Kritik Lesley meningkat sebesar 10%. Aktif: Lesley mengunci hero musuh dan menembakkan 4 Fatal Peluru secara berurutan. Setiap peluru menimbulkan 250(+0,8 Ekstra Serangan Fisik)(+5% dari HP target yang hilang) Damage Fisik dan memulihkan 10 Energi jika mengenainya. Peluru dapat diblok oleh hero musuh lainnya. Jika skill ini terganggu, setiap peluru yang tersisa akan mengurangi cooldown skill ini sebesar 10%.",
+      "description": "Pasif: Peluang Kritik Lesley meningkat sebesar 10%. Aktif: Lesley mengunci hero musuh dan menembakkan 4 Fatal Peluru secara berurutan. Setiap peluru menimbulkan 250(+0,8 Ekstra Serangan Fisik)(+5% HP Target yang Hilang) Damage Fisik. Setiap pukulan memulihkan 10 Energi ke Lesley. Peluru dapat diblok oleh hero musuh lainnya. Jika skill ini diganggu, setiap peluru yang tersisa akan mengurangi cooldownnya sebesar 10%.",
       "cooldown": [
         40
       ],
@@ -2644,11 +2680,11 @@
   "lolita": [
     {
       "name": "Noumenon Energy Core",
-      "description": "Setiap 6 hingga 3 detik (berskala dengan level Noumenon Blast), Inti Energi Noumenon memberikan Lolita 20 (+0,025 HP Maks) (+0,20 Total Kekuatan Sihir) perisai. Saat Lolita mengeluarkan skill, Inti Energi Noumenon memberi Lolita dan hero sekutu terdekat sebuah perisai ekstra. Perisai ini dapat ditumpuk hingga 3 kali dan bertahan selama 30 detik."
+      "description": "Setiap 6 hingga 3 detik (berskala dengan level Noumenon Blast), Noumenon Energy Core memberikan Lolita perisai 20 (+0,025 Maks HP) (+0,20 Total Kekuatan Sihir) selama 30 detik (hingga 3 tumpukan). Saat Lolita menggunakan skill aktif, Noumenon Energy Core memberinya 1 tumpukan perisai dan hero sekutu di dekatnya."
     },
     {
       "name": "Power Charge",
-      "description": "Lolita berlari ke arah target. Basic Attack berikutnya dalam 4 detik akan melakukan dash singkat ke target, menimbulkan 400(+1 Total Serangan Fisik) Damage Fisik dan membuat mereka pingsan selama 0,5 detik. Damage ini berlipat ganda terhadap Minion.",
+      "description": "Lolita berlari ke arah target. Basic Attack berikutnya dalam 4 detik menyebabkan dia berlari ke arah target, menimbulkan 400(+1 Total Serangan Fisik) Damage Fisik dan membuat mereka stun selama 0,5 detik. Skill ini memberikan 200% damage pada minion.",
       "cooldown": [
         10
       ],
@@ -2658,7 +2694,7 @@
     },
     {
       "name": "Guardian's Reflection",
-      "description": "Lolita mengangkat perisainya dan memantulkan semua Serangan Dasar dan Proyektil jarak jauh yang masuk ke arah perisai selama 3 d. Perisai akan pecah setelah menerima 1000 (+0,15 Max HP) damage. Damage dan efek dari Pasif Unik peralatan penyerang tidak akan berlaku pada perisai dan tidak akan tercermin. Skill ini dapat diinterupsi oleh efek kontrol level tinggi.",
+      "description": "Lolita mengangkat perisainya, memantulkan Serangan Dasar dan Proyektil jarak jauh ke arah perisai selama 3 d. Perisainya pecah setelah menyerap 1000 (+0,15 Max HP) damage. Damage dan efek dari pasif unik perlengkapan penyerang tidak memengaruhi perisai dan tidak dapat dipantulkan. Skill ini hanya dapat diinterupsi oleh efek kontrol tingkat tinggi.",
       "cooldown": [
         15
       ],
@@ -2668,7 +2704,7 @@
     },
     {
       "name": "Noumenon Blast",
-      "description": "Pasif: Mengurangi interval Noumenon Energy Core sebanyak 1 detik setiap kali skill ini ditingkatkan. Aktif: Lolita mulai mengisi daya selama 2 detik sambil memperlambat musuh di area berbentuk kipas sebesar 60%. Saat pengisian daya selesai atau dihentikan, Lolita membanting palunya ke tanah, memberikan hingga 600 (+1 Total Serangan Fisik) Damage Fisik kepada musuh di area tersebut dan membuat mereka pingsan hingga 2 detik (skala durasi damage dan setrum dengan waktu pengisian daya). Gunakan Lagi: Lolita segera berhenti mengisi daya dan membanting palunya ke tanah.",
+      "description": "Pasif: Setiap peningkatan mengurangi interval pemicu Noumenon Energy Core sebanyak 1 detik. Aktif: Lolita mengisi daya hingga 2 detik sambil memperlambat musuh di area berbentuk kipas sebesar 60%. Saat dia selesai atau berhenti menyerang, dia menghantamkan palunya ke tanah, memberikan hingga 600(+1 Total Serangan Fisik) Damage Fisik kepada musuh di area tersebut dan membuat mereka stun hingga 2 detik (skala durasi damage dan stun dengan waktu pengisian daya). Gunakan Lagi: Mengakhiri pengisian daya lebih awal.",
       "cooldown": [
         55
       ],
@@ -2684,7 +2720,7 @@
     },
     {
       "name": "Flash Combo",
-      "description": "Pasif: Serangan Dasar memberikan Vigor (hingga 2 tumpukan), setiap tumpukan bertahan selama 4 detik. Vigor meningkatkan Flash Combo. Lukas menghabiskan seluruh Vigor untuk melancarkan Pulverize, menimbulkan 400 (+0,6 Total Serangan Fisik) Damage Fisik dan memulihkan 8% HP Maksnya ketika mengenai hero atau minion. 1 Tumpukan: Lukas memberikan efek stun sebentar kepada target dan memutar palu tonfa miliknya untuk menimbulkan 95 (+0,25 Total Serangan Fisik) Damage Fisik sebanyak 3 kali, menarik musuh ke arahnya. 2 Tumpukan: Lukas memberikan stun singkat kepada target, lalu memberikan 2 serangan yang masing-masing menghasilkan 50 (+0,2 Total Serangan Fisik) Damage Fisik. Setelah itu, dia memutar palu tonfa miliknya, menimbulkan 95 (+0,25 Total Serangan Fisik) Damage Fisik sebanyak 3 kali sambil memperoleh Kekebalan Kontrol selama durasi tersebut.",
+      "description": "Pasif: Serangan Dasar memberikan Vigor (hingga 2 tumpukan), setiap tumpukan bertahan selama 4 detik. Vigor meningkatkan Flash Combo. Lukas menghabiskan seluruh Vigor untuk melancarkan Pulverize, menimbulkan 500 (+0,6 Total Serangan Fisik) Damage Fisik dan memulihkan 8% HP Maksnya ketika mengenai hero atau minion. 1 Tumpukan: Lukas memberikan efek stun sebentar kepada target dan memutar palu tonfa miliknya untuk menimbulkan 95 (+0,25 Total Serangan Fisik) Damage Fisik sebanyak 3 kali, menarik musuh ke arahnya. 2 Tumpukan: Lukas memberikan stun singkat kepada target, lalu memberikan 2 serangan yang masing-masing menghasilkan 50 (+0,2 Total Serangan Fisik) Damage Fisik. Setelah itu, dia memutar palu tonfa miliknya, menimbulkan 95 (+0,25 Total Serangan Fisik) Damage Fisik sebanyak 3 kali sambil memperoleh Kekebalan Kontrol selama durasi tersebut.",
       "cooldown": [
         5.5
       ]
@@ -2711,7 +2747,7 @@
     },
     {
       "name": "Starlight Pulse",
-      "description": "Lunox Memanggil hujan cahaya bintang ke musuh di sekitar, menimbulkan 200 (+1,1 Total Kekuatan Sihir) Damage Ajaib. Cahaya bintang kemudian kembali ke Lunox, masing-masing memulihkan 75 (+0,3 Total Kekuatan Sihir) HP miliknya (berganda saat mengenai hero musuh). Skill ini berbagi cooldown dengan Chaos Assault. Ini memberikan Kekuatan Ketertiban dan mengakhiri status Kekuatan Kekacauan.",
+      "description": "Lunox Memanggil hujan cahaya bintang ke musuh di dekatnya, menimbulkan 200 (+1,1 Total Kekuatan Sihir) Damage Ajaib. Cahaya bintang kemudian kembali ke Lunox, masing-masing memulihkan 75 (+0,3 Total Kekuatan Sihir) HPnya (berganda ketika mengenai hero musuh). Skill ini berbagi cooldown dengan Chaos Assault. Ini memberikan Kekuatan Ketertiban dan mengakhiri status Kekuatan Kekacauan.",
       "cooldown": [
         2
       ],
@@ -2731,7 +2767,7 @@
     },
     {
       "name": "Order & Chaos",
-      "description": "Lunox terpelintir oleh kekuatan Chaos dan Order. Saat Power of Order dominan, dia dapat mengeluarkan Brilliance agar menjadi tak terkalahkan dan memberikan damage terus menerus kepada musuh di dekatnya. Saat Power of Chaos dominan, dia dapat menggunakan Darkening untuk berkedip ke arah target dan mengurangi cooldown Chaos Assault secara signifikan dalam waktu singkat.",
+      "description": "Lunox dipelintir oleh kekuatan Kekacauan dan Ketertiban. Ketika Power of Order dominan, Lunox dapat menggunakan Brilliance untuk menjadi tak terkalahkan sambil memberikan Magic Damage terus menerus kepada musuh di sekitar. Saat Power of Chaos dominan, Lunox dapat menggunakan Darkening untuk berlari ke arah target, memberikan Magic Damage kepada musuh di lanenya, dan menghapus cooldown dari Chaos Assault untuk jangka waktu singkat.",
       "cooldown": [
         30
       ],
@@ -2856,25 +2892,25 @@
   "martis": [
     {
       "name": "Asura's Wrath",
-      "description": "Setiap kali Martis menggunakan skill, Kecepatan Serangannya akan meningkat sebesar 30%, maksimal 120%. Berlangsung 4 detik. Dia memperoleh (+8*Level Hero) Serangan ekstra pada tumpukan penuh."
+      "description": "Martis memperoleh 30% Kecepatan Serangan selama 4 d setiap kali dia menggunakan skill (hingga 120%). Dia memperoleh (+8*Level Hero) Serangan ekstra pada tumpukan penuh."
     },
     {
       "name": "Asura Aura",
-      "description": "Martis menarik musuh ke area berbentuk kipas di depannya dan menimbulkan 350 (+1,3 Ekstra Serangan Fisik) Damage Fisik, memperlambat mereka sebesar 40% selama 2 d.",
+      "description": "Martis menarik musuh ke area berbentuk kipas di depannya, menimbulkan 350 (+1,3 Ekstra Serangan Fisik) Damage Fisik, dan memperlambat mereka sebesar 40% selama 2 d.",
       "cooldown": [
         7
       ]
     },
     {
       "name": "Mortal Coil",
-      "description": "Martis Menyerang ke arah target sebanyak tiga kali, setiap kali memberikan 225 (+1.2 Ekstra Serangan Fisik) Damage Fisik kepada musuh yang terkena. Musuh yang terkena serangan pertama dan ketiga juga akan terkena knockback. Arah serangan dapat diubah satu kali menggunakan Joystick. Gunakan Lagi: Martis melompat ke arah target, memberikan 300 (+1,5 Ekstra Serangan Fisik) Damage Fisik kepada musuh di lanenya dan menghempaskan mereka ke udara. Martis memperoleh Kekebalan Kontrol dan 60% Pengurangan Damage saat menggunakan Skill ini.",
+      "description": "Martis Menyerang musuh di area persegi panjang di depan, menimbulkan 225 (+1.2 Serangan Fisik Ekstra) Damage Fisik dan menyebabkan efek knockback kepada mereka. Dia dapat mengubah arah sekali menggunakan Joystick dan menjatuhkan musuh kembali. Gunakan Lagi: Martis menyerang ke depan, menimbulkan 300 (+1,5 Serangan Fisik Ekstra) Damage Fisik kepada musuh di lanenya dan menghempaskan mereka ke udara. Martis memperoleh Kekebalan Kontrol dan 60% Pengurangan Damage saat menggunakan Skill ini.",
       "cooldown": [
         8
       ]
     },
     {
       "name": "Decimation",
-      "description": "Martis Menekuk lutut ke arah hero musuh yang ditunjuk, menimbulkan 700 (+1,2 Total Serangan Fisik) Damage Fisik (menimbulkan True Damage jika HP musuh di bawah 50%). Jika musuh terbunuh oleh skill ini, Martis dapat menggunakan skill ini lagi dalam waktu 10 detik dan memperoleh 100% Kecepatan Pergerakan tambahan yang berkurang secara bertahap selama 5 detik. Setiap cast yang berurutan juga meningkatkan damage skill sebesar 15% (hingga 30%).",
+      "description": "Martis Menekuk lutut ke arah hero musuh target, memberikan 700 (+1,2 Total Serangan Fisik) Damage Fisik (menimbulkan True Damage jika HP musuh di bawah 50%). Gunakan Lagi: Jika musuh terbunuh oleh skill ini, Martis dapat melemparkannya lagi dalam waktu 10 detik dan memperoleh 100% Kecepatan Gerakan ekstra yang berkurang secara bertahap selama 5 detik. Setiap cast yang berurutan juga meningkatkan damage skill sebesar 15% (hingga 30%).",
       "cooldown": [
         36
       ]
@@ -2883,25 +2919,25 @@
   "masha": [
     {
       "name": "Primal Pact",
-      "description": "Berkat Beruang: Masha memiliki 3 batang HP, masing-masing mewarisi 50% bonus HP Peralatannya. Setiap kali bar HP rusak, dia menghilangkan efek kontrol pada dirinya sendiri dan memblokir satu damage. Memberikan damage pada hero musuh atau creep build Feral, yang diubah menjadi HP setelah dia meninggalkan pertempuran. Power of Wildness: Ketika skill Masha memberikan damage pada hero musuh, Luka muncul di sisi target secara acak. Menghancurkan Luka dengan Serangan Dasar akan menempatkannya dalam kondisi Feral. Feral State: Selama 3 d, Masha memperoleh 15 (+1*Level Hero)% Ketahanan, Kecepatan Serangan, dan Kecepatan Gerakan. 3 Serangan Dasar berikutnya menjadi serangan cakar berbentuk kipas, memberikan Damage Fisik ekstra setara dengan 3 (+0,005 Serangan Fisik Ekstra) (+0,2*Level Hero)% HP Maks kepada musuh di area tersebut (bukan terhadap Turret) dan memulihkan 4 (+0,4*Level Hero)% HP. [C8Mematahkan Luka lain selama kondisi Liar menyegarkan durasi kondisi. Hingga 6 serangan cakar dapat disimpan.]"
+      "description": "Berkat Beruang: Masha memiliki 3 batang HP, masing-masing mewarisi 50% bonus HP dari Peralatan dan Bakat. Setiap kali bar HP rusak, dia menghilangkan efek kontrol pada dirinya sendiri dan memblokir satu damage. Memberikan damage pada hero musuh akan membangun build Feral, yang diubah menjadi HP setelah dia meninggalkan pertempuran. Kekuatan Keliaran: Saat skill Masha memberikan damage pada hero atau minion musuh, Luka akan muncul di sisi target secara acak. Mematahkan Luka dengan skill atau Basic Attack akan menempatkannya dalam kondisi Feral. Feral State: Selama 3 d, Masha memperoleh 15% Kecepatan Gerakan. 2 Serangan Dasar berikutnya menjadi serangan cakar berbentuk kipas dengan 60% bonus Kecepatan Serangan, memberikan tambahan Damage Fisik setara dengan 3,5 (+0,01 Serangan Fisik Ekstra)% HP Maks kepada musuh dalam area tersebut (bukan terhadap Turret) dan memulihkan 150 (+15*Level Hero) HP. Mematahkan Luka lain selama status Feral menyegarkan durasi status. Hingga 6 serangan cakar dapat disimpan."
     },
     {
       "name": "Feral Swipe",
-      "description": "Masha melepaskan energi ke depan, memberikan 250 (+0,55 Total Serangan Fisik) Damage Fisik kepada musuh di lanenya. Ini memberikan 150% damage pada minion.",
+      "description": "Masha melepaskan energi ke depan, memberikan 200 (+0,8 Total Serangan Fisik) Damage Fisik kepada musuh di lanenya.",
       "cooldown": [
         8
       ]
     },
     {
       "name": "Claw Strike",
-      "description": "Masha berlari ke arah target, menimbulkan 120 (+0,8 Serangan Fisik Ekstra) Damage Fisik dan mengurangi Kecepatan Pergerakan hero musuh sebesar 50% selama 1 detik jika mengenai sasaran. [C8Setiap kali bar HP habis, cooldown Claw Strike direset.]",
+      "description": "Masha berlari ke arah target, lalu menimbulkan 100 (+0,25 Total Serangan Fisik) Damage Fisik dan memperlambat target yang terkena sebesar 30% selama 1,5 detik.",
       "cooldown": [
         9
       ]
     },
     {
       "name": "Savage Maul",
-      "description": "Masha menyerang ke arah hero musuh, menimbulkan 300 (+0,5 Ekstra HP Maks) Damage Fisik dan membuat mereka pingsan selama 1 detik sambil memukul mundur musuh di sekitar.",
+      "description": "Masha menyerang ke arah hero musuh, menimbulkan 200 (+1,2 Total Serangan Fisik) Damage Fisik dan membuat mereka pingsan selama 0,5 d sambil memukul mundur musuh di sekitar.",
       "cooldown": [
         42
       ]
@@ -2914,7 +2950,7 @@
     },
     {
       "name": "Soul Bloom",
-      "description": "Mathilda beresonansi dengan kekuatan leluhurnya selama 4 detik, menarik gumpalan seiring bertambahnya jarak pergerakannya (hingga 6 gumpalan). Di akhir durasi skill, atau ketika Mathilda menggunakan skill ini lagi, wisps akan mencari dan menyerang musuh di dekatnya, masing-masing memberikan 275(+1,25 Total Magic Power) Magic Damage dan mengungkapkan posisi musuh secara singkat. Damage selanjutnya yang ditimbulkan oleh gumpalan ke target yang sama berkurang hingga 40%.",
+      "description": "Mathilda beresonansi dengan kekuatan leluhurnya selama 4 detik, menarik gumpalan seiring bertambahnya jarak pergerakannya (hingga 6 gumpalan). Di akhir durasi skill, atau ketika Mathilda menggunakan skill ini lagi, wisp akan mencari dan menyerang musuh di dekatnya, masing-masing memberikan 365(+1,25 Total Magic Power) Magic Damage dan mengungkapkan posisi musuh secara singkat. Damage selanjutnya yang ditimbulkan oleh gumpalan ke target yang sama berkurang hingga 30%.",
       "cooldown": [
         7.5
       ],
@@ -2952,17 +2988,17 @@
       "name": "Falling!",
       "description": "\"Lihat aku meluncur ke depan dan meningkatkan Kecepatan Serangan selama 2,5 detik— Ah, itu membosankan sekali...\" \"Muddles, pergi ke sana!\" \"Pelukan, kemarilah!\"",
       "cooldown": [
-        5
+        4
       ],
       "cost": [
-        30
+        25
       ]
     },
     {
       "name": "Eyes on You!",
       "description": "\"Rencananya seperti ini: Lemparkan Muddles untuk menangkap orang-orang jahat, dan kemudian... Saya menjadi pusat perhatian!\" \"Aku menusuk orang-orang jahat sementara Giggles memukul Muddles untuk menghajar mereka juga! Hee, luar biasa!\" (Muddles menimbulkan 175 (+0,5 Total Serangan Fisik) Damage Fisik pada pukulan pertama dan menghubungkan musuh di sekitar hingga 6 d. Musuh yang terhubung akan diperlambat sebesar 60%, berkurang selama 1,5 d. Mereka dapat memutus tautan dengan keluar dari jangkauan. Muddles kembali ke Melissa lebih awal jika tidak ada musuh di sekitar, atau langsung jika Melissa bergerak terlalu jauh. Saat ada Muddles, serang secara langsung. Serang ini cara tidak dapat memicu damage multi-pukulan. Giggles hanya mengenai Muddles ketika Melissa mempunyai target Serangan Dasar. Setiap pukulan pada Muddles menimbulkan 50% damage tersebut kepada musuh yang terhubung.)",
       "cooldown": [
-        9
+        7.5
       ],
       "cost": [
         70
@@ -2982,25 +3018,25 @@
   "minotaur": [
     {
       "name": "Rage Incarnate",
-      "description": "Setelah mengeluarkan skill, Minotaur mendapatkan Motivasi, memulihkan HP setara dengan 5 (+1*Level Hero)% damage yang diterima dari hero musuh selama 3 detik. Keadaan Marah: Motivasi Pemulihan HP meningkat menjadi 200%."
+      "description": "Setelah mengeluarkan skill, Minotaur memperoleh Motivasi, memulihkan HP setara dengan 5 (+1*Level Hero)% damage yang diterima dari hero musuh selama 3 d. Keadaan Marah: Meningkatkan pemulihan HP Motivasi hingga 200% dari damage yang diterima."
     },
     {
       "name": "Despair Stomp",
-      "description": "Minotaur melompat ke lokasi target, memberikan 325 (+0,6 Total Serangan Fisik) Damage Fisik kepada musuh di area tersebut dan menghempaskan mereka sebentar ke udara. Musuh yang terkena juga akan terkena efek Slow sebesar 40% sementara Minotaur meningkatkan Serangan Dasarnya untuk menimbulkan 25 (+0,05 Maks HP) Damage Fisik tambahan selama 2 d. Enraged: Meningkatkan jangkauan AOE dan damage yang diberikan sebesar 25 (+0,05 Max HP) Physical Damage.",
+      "description": "Minotaur melompat ke lokasi target, memberikan 325 (+0,6 Total Serangan Fisik) Damage Fisik kepada musuh di area tersebut dan menghempaskan mereka sebentar ke udara. Musuh yang terkena akan terkena efek slow sebesar 40% selama 2 detik, sedangkan Serangan Dasar Minotaur menimbulkan 25 (+0,05 HP Maks) Damage Fisik tambahan dalam durasi yang sama. Enraged: Meningkatkan jangkauan AOE dan damage-nya sebesar 25 (+0,05 Max HP) Physical Damage.",
       "cooldown": [
         12
       ]
     },
     {
       "name": "Motivation Roar",
-      "description": "Minotaur menyembuhkan dirinya sendiri dan teman terdekat dengan HP terendah, memulihkan 220 (+0,6 Total Kekuatan Sihir) HP untuk keduanya. Dia juga memulihkan tambahan 8% HPnya yang hilang. Marah: Minotaur menyembuhkan dirinya sendiri dan semua hero sekutu di dekatnya.",
+      "description": "Minotaur menyembuhkan dirinya sendiri dan teman terdekat dengan HP terendah, memulihkan 220 (+0,6 Total Kekuatan Sihir) HP untuk keduanya. Dia juga memulihkan tambahan 8% dari HP-nya yang Hilang. Keadaan Marah: Minotaur menyembuhkan dirinya sendiri dan semua hero sekutu di dekatnya.",
       "cooldown": [
         10
       ]
     },
     {
       "name": "Minoan Fury",
-      "description": "Minotaur memasuki kondisi Marah dan menghantam tanah sebanyak 3 kali. 2 pukulan pertama menimbulkan 180(+0,85 Total Serangan Fisik) Damage Fisik kepada musuh di sekitar dan memperlambat mereka sebesar 60%, sedangkan pukulan terakhir menimbulkan 200(+0,85 Total Serangan Fisik) Damage Sejati dan menyebabkan efek knockout pada target di udara selama 0,8 detik. Minotaur kebal terhadap efek kontrol selama serangan ini. Status Marah berlangsung selama 12 detik dan meningkatkan skill Minotaur selama durasi tersebut.",
+      "description": "Minotaur memasuki kondisi Marah dan menghantam tanah sebanyak 3 kali. 2 serangan pertama menimbulkan 180(+0,85 Total Serangan Fisik) Damage Fisik kepada musuh di sekitar dan memperlambat mereka sebesar 60% selama 2 detik, sementara serangan terakhir menghasilkan 200(+0,85 Total Serangan Fisik) Damage Sejati dan menyebabkan musuh terkena udara selama 0,8 detik. Minotaur kebal terhadap efek kontrol saat menggunakan skill ini. Keadaan Marah berlangsung selama 12 detik dan meningkatkan skill Minotaur.",
       "cooldown": [
         60
       ]
@@ -3009,7 +3045,7 @@
   "minsitthar": [
     {
       "name": "Mark of the King",
-      "description": "Serangan Dasar dan Skill Minsitthar menerapkan tumpukan Mark of the King, hingga 5 tumpukan. Setelah mencapai tumpukan maksimum, serangan berikutnya meledakkan semua tumpukan Mark of the King, menimbulkan Damage Fisik setara dengan 400 (+0,06 HP Maks) dari Minsitthar HP Maks dan memingsankan target selama 0,8 d sambil menyembuhkan Minsitthar sebesar 400 (+0,06 HP Maks). Hanya dapat terpicu setiap 6 detik sekali pada target yang sama."
+      "description": "Serangan Dasar dan Skill Minsitthar menerapkan tumpukan Mark of the King, hingga 5 tumpukan. Setelah mencapai tumpukan maksimum, serangan berikutnya meledakkan semua tumpukan Mark of the King, menimbulkan Damage Fisik setara dengan 300 (+20*Level Hero) (+0,06 HP Maks) dari Minsitthar HP Maks dan memingsankan target selama 0,8 detik sambil menyembuhkan Minsitthar sebesar 400 (+0,06 HP Maks). Hanya dapat terpicu setiap 6 detik sekali pada target yang sama."
     },
     {
       "name": "Spear of Glory",
@@ -3045,11 +3081,11 @@
   "miya": [
     {
       "name": "Moon Blessing",
-      "description": "Setiap kali Serangan Dasar Miya mengenai target, dia memperoleh 5% Kecepatan Serangan selama 4 d (hingga 5 tumpukan). Pada tumpukan maksimum, setiap Basic Attack juga memanggil Moonlight Shadow untuk menyerang target, memberikan 25(+0.2 Total Physical Attack) Physical Damage, mewarisi 20% Efek Serangan."
+      "description": "Setiap kali Serangan Dasar Miya mengenai target, dia memperoleh 5% Kecepatan Serangan selama 4 d (hingga 5 tumpukan). Pada tumpukan maksimum, setiap Basic Attack juga memanggil Moonlight Shadow untuk menyerang target, memberikan 25(+0.2 Total Physical Attack) Physical Damage."
     },
     {
       "name": "Moon Arrow",
-      "description": "Serangan Dasar Miya menembakkan 2 Panah Terpisah tambahan, masing-masing mewarisi 30% Efek Serangan. Mereka memberikan 10(+1.0 Total Serangan Fisik) Damage Fisik pada target utama dan 30% damage pada target lainnya. Efek ini berlangsung selama 4 detik.",
+      "description": "Serangan Dasar Miya menembakkan 2 Panah Split tambahan, menimbulkan 10 (+1.0 Total Serangan Fisik) Damage Fisik pada target utama dan 30% damage pada target lainnya. Efek ini berlangsung selama 4 detik.",
       "cooldown": [
         11
       ],
@@ -3156,7 +3192,7 @@
   "natalia": [
     {
       "name": "Assassin Instinct",
-      "description": "Jika Natalia tetap berada di dalam semak tanpa menerima damage selama 1 d, dia akan memasuki kondisi Kamuflase dan memperoleh 15% Kecepatan Pergerakan. Dalam keadaan ini, Serangan Dasar Natalia berikutnya akan memindahkannya ke belakang targetnya dan menimbulkan 200 (+1,1 Total Serangan Fisik) Damage Fisik sambil membungkam target selama 0,25 detik. Menimbulkan damage, menerima damage, atau menggunakan skill akan segera mengakhiri status Kamuflase, namun Serangan Dasar berikutnya akan tetap ditingkatkan selama 1 detik. Damage Kritik dasar Natalia berkurang menjadi 150%, namun damage pada Creep meningkat menjadi 150%."
+      "description": "Jika Natalia tetap berada di dalam semak tanpa menerima damage selama 1 d, dia memasuki kondisi Kamuflase dan memperoleh 15% Kecepatan Pergerakan. Saat berkamuflase, Serangan Dasar berikutnya akan memindahkannya ke belakang target, menimbulkan 200 (+1,1 Total Serangan Fisik) Damage Fisik dan membungkam mereka selama 0,25 detik. Menimbulkan atau menerima damage, atau mengeluarkan skill akan segera mengakhiri Kamuflase, namun Serangan Dasar berikutnya tetap ditingkatkan selama 1 detik. Damage Kritik dasar Natalia berkurang menjadi 150%, namun damage pada creep meningkat menjadi 150%."
     },
     {
       "name": "Claw Dash",
@@ -3167,14 +3203,14 @@
     },
     {
       "name": "Smoke Bomb",
-      "description": "Natalia melepaskan Smoke Bomb di lokasinya, menyebabkan efek Slow kepada musuh di dalamnya sebesar 25% dan Natalia menjadi kebal terhadap Basic Attack musuh selama 4 detik.",
+      "description": "Natalia melepaskan Bom Asap di lokasinya, memperlambat musuh di dalam sebesar 25% dan kebal terhadap Serangan Dasar musuh selama 4 d.",
       "cooldown": [
         12
       ]
     },
     {
       "name": "The Hunt",
-      "description": "Pasif: Natalia memperoleh 15% Crit Chance. Aktif: Natalia langsung memasuki status Assassin Instinct. Dia dapat menyimpan hingga 2 muatan Ultimate, dan setiap muatan memiliki waktu cooldown selama 30 detik. Membunuh creep mengurangi sisa waktu cooldown sebanyak 50% dari waktu cooldown penuh.",
+      "description": "Pasif: Natalia mendapat 15% Peluang Kritik ekstra. Aktif: Natalia memasuki status Assassin Instinct. Ultimate-nya dapat menyimpan hingga 2 charge, masing-masing dengan waktu cooldown selama 30 detik. Pembunuhan creep mengurangi sisa waktu cooldown sebesar 50% dari waktu cooldown penuh.",
       "cooldown": [
         3
       ]
@@ -3183,7 +3219,7 @@
   "natan": [
     {
       "name": "Theory of Everything",
-      "description": "Natan mendapat setumpuk Keterjeratan setiap kali dia atau Klon Terbaliknya mengenai musuh dengan skill (hingga 6 tumpukan). Setiap tumpukan bertahan selama 2,5 detik dan memberikan 7,5% Kecepatan Serangan dan 5% Kecepatan Gerakan. Proyektil Serangan Dasar Natan akan kembali ke Natan setelah mencapai jangkauan maksimum, memberikan tambahan 30 (+0,5 Total Serangan Fisik) (+0,6 Total Kekuatan Sihir) Damage Ajaib kepada musuh di sepanjang jalan (mewarisi sebagian dari Efek Serangan). Menyerang musuh akan menyegarkan durasi Keterjeratan."
+      "description": "Natan mendapatkan setumpuk Keterikatan setiap kali dia atau Klon Terbaliknya mengenai musuh dengan suatu skill, atau dua tumpukan saat mengenai hero musuh atau unit yang dipanggil (hingga 6 tumpukan). Setiap tumpukan bertahan selama 2,5 detik dan memberikan 7,5% Kecepatan Serangan dan 5% Kecepatan Gerakan. Proyektil Serangan Dasar Natan akan kembali ke Natan setelah mencapai jangkauan maksimum, memberikan tambahan 30 (+0,5 Total Serangan Fisik) (+0,6 Total Kekuatan Sihir) Damage Ajaib kepada musuh di sepanjang jalan (mewarisi sebagian dari Efek Serangan). Menyerang musuh akan menyegarkan durasi Keterjeratan."
     },
     {
       "name": "Superposition",
@@ -3295,7 +3331,7 @@
     },
     {
       "name": "Abyssal Bone Needle",
-      "description": "Obsidia meluncurkan Abyssal Bone Needle, memberikan 325 (+0,8 Total Serangan Fisik) Damage Fisik kepada musuh yang terkena dan memicu Return to Bone pada hero musuh pertama yang terkena.",
+      "description": "Obsidia meluncurkan Abyssal Bone Needle, memberikan 275(+0.7 Total Serangan Fisik) Damage Fisik kepada musuh yang terkena dan memicu Return to Bone pada hero musuh pertama yang terkena.",
       "cooldown": [
         4.5
       ],
@@ -3351,7 +3387,7 @@
     },
     {
       "name": "Swan Song",
-      "description": "Odette menyalurkan tarian, memperoleh 1200 (+1,5 Total Kekuatan Sihir) perisai dan memberikan hingga 2000 (+7,5 Total Kekuatan Sihir) Damage Ajaib kepada musuh terdekat dalam area luas selama 5 d. Selama waktu ini, Kecepatan Gerakannya berkurang sebesar 40%, namun dia dapat bergerak dengan bebas. Gunakan lagi untuk membatalkan. Hanya efek kontrol tingkat tinggi yang dapat menghentikan skill ini.",
+      "description": "Odette mulai menyalurkan, memperoleh 1200 (+1,5 Total Kekuatan Sihir) perisai dan memberikan hingga 2000 (+7,5 Total Kekuatan Sihir) Damage Ajaib kepada musuh terdekat dalam area luas selama 5 d. Saat menyalurkan, dia dapat bergerak bebas, namun Kecepatan Gerakannya berkurang sebesar 40%. Ini adalah skill yang disalurkan. Gunakan Lagi: Membatalkan Ultimate. Hanya efek kontrol tingkat tinggi yang dapat menghentikan skill ini.",
       "cooldown": [
         50
       ],
@@ -3374,7 +3410,7 @@
     },
     {
       "name": "Jab",
-      "description": "Paquito berlari ke depan dan melontarkan jab, memberikan 200 (+1,65 Total Serangan Fisik) Damage Fisik kepada musuh di lanenya dan di tujuan. Posisi Juara: Jab Paquito menjadi lebih ganas, memberikan 300(+2.1 Total Serangan Fisik) Damage Fisik kepada musuh yang terkena. Jab berhenti ketika mengenai hero atau creep.",
+      "description": "Paquito berlari ke depan dan melemparkan jab, memberikan 300(+0.8 Total Serangan Fisik) Damage Fisik kepada musuh di lanenya dan di tujuan. Champ Stance: jab Paquito menjadi lebih ganas, memberikan 450(+1 Total Serangan Fisik) Damage Fisik kepada lawan yang terkena. Jab berhenti ketika mengenai hero atau creep.",
       "cooldown": [
         7
       ]
@@ -3383,21 +3419,21 @@
       "name": "Knockout Strike",
       "description": "Paquito melancarkan serangan siku ke musuh yang berada di arah target, memberikan 250(+0,5 Total Serangan Fisik) Damage Fisik dan menyebabkan mereka terlempar kembali ke tujuan. Dia kemudian melempar pembuat jerami, menimbulkan 300(+0,9 Total Serangan Fisik) Damage Fisik dan menyebabkan efek Slow kepada mereka sebesar 75% selama 1 detik, sebelum melesat ke belakang. Posisi Juara: Setelah menjatuhkan musuh kembali ke tujuan, Paquito melancarkan pukulan atas, menimbulkan 400 (+1,2 Total Serangan Fisik) Damage Fisik dan menghempaskan mereka ke udara selama 0,5 detik.",
       "cooldown": [
-        15
+        18
       ]
     }
   ],
   "pharsa": [
     {
       "name": "Spiritual Unity",
-      "description": "Setiap 5 hingga 8 detik (skala dengan level Feathered Air Strike), Verri memasuki kondisi Berburu. Pada serangan Pharsa berikutnya terhadap hero musuh, Verri memberikan tambahan Magic Damage setara dengan 8% dari Max HP target (+1% per 200 Magic Power) dan menyebabkan efek slow kepada mereka sebesar 60% selama 1 d.",
+      "description": "Verri memasuki kondisi Berburu setiap 8–5 detik (berdasarkan level Feathered Air Strike). Pada serangan Pharsa berikutnya terhadap hero musuh, Verri memberikan tambahan Magic Damage sebesar 8% dari Max HP target (meningkat sebesar 1% per 200 Magic Power). Verri juga memperlambat target sebesar 60% selama 1 d.",
       "cooldown": [
         8
       ]
     },
     {
       "name": "Curse of Crow",
-      "description": "Pharsa melepaskan ledakan sihir ke lokasi target, memberikan 300 (+1,2 Total Kekuatan Sihir) Damage Ajaib pada musuh yang terkena dan menandai mereka selama 4 d. Saat Pharsa mengenai musuh yang ditandai dengan Serangan Dasar atau skill aktif, tanda tersebut akan terpakai dan menyebabkan efek stun selama 1 detik. Posisi musuh yang ditandai akan terungkap.",
+      "description": "Pharsa melepaskan ledakan sihir ke lokasi target, memberikan 300 (+1,2 Total Kekuatan Sihir) Damage Ajaib kepada musuh di dalamnya. Dia menandai mereka selama 4 detik, mengungkapkan posisi mereka. Serangan Dasar Pharsa atau skill aktif lainnya menghabiskan tanda saat terkena, menyebabkan efek stun pada target yang ditandai selama 1 d.",
       "cooldown": [
         8
       ],
@@ -3417,7 +3453,7 @@
     },
     {
       "name": "Feathered Air Strike",
-      "description": "Pasif: Tiap naik level mengurangi interval Spiritual Unity sebanyak 1 detik. Aktif: Pharsa terbang selama 8 detik dan membombardir area target, memberikan 530 (+1,6 Total Kekuatan Sihir) Damage Ajaib kepada musuh di dalamnya. Skill ini dapat digunakan hingga 4 kali selama penerbangan.",
+      "description": "Pasif: Setiap kali Pharsa naik level, interval Spiritual Unity berkurang 1 detik. Aktif: Pharsa terbang selama 8 detik dan membombardir area target, memberikan 530 (+1,6 Total Kekuatan Sihir) Damage Ajaib kepada musuh di dalamnya. Skill ini dapat digunakan hingga 4 kali selama penerbangan.",
       "cooldown": [
         36
       ],
@@ -3429,7 +3465,7 @@
   "phoveus": [
     {
       "name": "Demonic Force",
-      "description": "Serangan Dasar Phoveus berikutnya menyerang musuh, memberikan efek knockback, memberikan tambahan Magic Damage setara dengan 4% - 6% dari Max HP musuh (berskala sesuai level), dan memperoleh perisai Max HP sebesar 8% - 12%. Cooldown: 26s-14s (berdasarkan level Infernal Pursuit). Tatapan Astaros: Setiap kali hero musuh berkedip, berlari, atau berpindah tempat dalam 8 unit, mengurangi cooldown Demonic Force sebesar 20% dan skill lainnya sebesar 0,5 detik."
+      "description": "Serangan Dasar Phoveus berikutnya menyerang musuh, memberikan efek knockback, memberikan tambahan Magic Damage setara dengan 4% - 8% dari Max HP musuh (berskala sesuai level), dan memperoleh perisai Max HP sebesar 8% - 16%. Cooldown: 26s-14s (berdasarkan level Infernal Pursuit). Tatapan Astaros: Setiap kali hero musuh berkedip, berlari, atau berpindah tempat dalam 8 unit, mengurangi cooldown Demonic Force sebesar 20% dan skill lainnya sebesar 0,5 detik."
     },
     {
       "name": "Demonic Impact",
@@ -3453,11 +3489,11 @@
   "popol-and-kupa": [
     {
       "name": "We Are Friends",
-      "description": "Kupa memulihkan 10% HP Maks per detik setelah tidak menerima damage selama 5 detik. Saat Kupa mati, Popol dapat Berdoa selama 3 detik untuk menghidupkannya kembali. Masa pakai baterai: 30 detik. Kupa memiliki 3500 (+350*Level Hero) Max HP dan mewarisi 100% atribut dan efek peralatan Popol lainnya. Kupa memberikan 77 (+3*Level Hero) ekstra True Damage kepada creep."
+      "description": "Kupa memulihkan 10% Maks HP per detik setelah tidak menerima damage selama 5 detik. Saat dia terjatuh, Popol dapat Berdoa selama 3 detik untuk mengembalikannya. Masa pakai baterai: 30 detik. Kupa memiliki 3500 (+350*Level Hero) HP Maks dan mewarisi 100% atribut dan efek peralatan Popol lainnya. Kupa memberikan 70 True Damage ekstra pada creep."
     },
     {
       "name": "Bite 'em, Kupa!",
-      "description": "Popol melemparkan tombak ke arah target, memberi isyarat kepada Kupa untuk menyerang dan memberikan 80(+0,7 Total Serangan Fisik) Damage Fisik. Kupa kemudian menggigit target, memberikan 40(+0.4 Total Serangan Fisik) Damage Fisik dan menyebabkan efek Slow kepada mereka sebesar 99% selama 0.75 detik. Saat ditandai dengan tombak, setiap kali Popol atau Kupa mengenai target dengan Basic Attack, keduanya memperoleh 7% Attack Speed ​​dan 3% Movement Speed ​​selama 4 detik (hingga 3 tumpukan). Alpha Bentuk Serigala: Kupa menyerang dengan ganas, menimbulkan 120 (+1,4 Total Serangan Fisik) Damage Fisik pada target dan musuh di dekatnya dan menyebabkan mereka terlempar ke udara selama 0,5 detik.",
+      "description": "Popol melemparkan tombak ke arah target, memberi isyarat kepada Kupa untuk menyerang dan memberikan 150(+0,7 Total Serangan Fisik) Damage Fisik. Kupa kemudian menggigit target, memberikan 100(+0.4 Total Serangan Fisik) Damage Fisik dan menyebabkan efek Slow kepada mereka sebesar 99% selama 0.75 detik. Saat ditandai dengan tombak, setiap kali Popol atau Kupa mengenai target dengan Basic Attack, keduanya memperoleh 3% Kecepatan Pergerakan selama 4 d (hingga 3 tumpukan). Alpha Bentuk Serigala: Kupa menyerang dengan ganas, menimbulkan 120 (+1,4 Total Serangan Fisik) Damage Fisik pada target dan musuh di dekatnya dan menyebabkan mereka terlempar ke udara selama 0,5 detik.",
       "cooldown": [
         7
       ],
@@ -3467,7 +3503,7 @@
     },
     {
       "name": "Kupa, Help!",
-      "description": "Popol memanggil kembali Kupa dan memperoleh perisai 240(+2.0 Ekstra Fisik). Dia kemudian dapat mengendarai Kupa selama 1,5 detik, memperoleh 250 Kecepatan Pergerakan saat dipasang. Kupa juga memulihkan 20% dari Max HP-nya secara terus menerus. Popol dapat menggunakan Basic Attack untuk mengakhiri status Mount lebih awal. Setelah kembali, Kupa mengikuti Popol hingga Popol menyerang musuh. Alpha Bentuk Serigala: Efek perisai meningkat menjadi 125%, dan Kupa memulihkan seluruh HP saat Dipasang.",
+      "description": "Popol memanggil Kupa kembali, menghilangkan semua efek slow pada dirinya, dan mendapatkan perisai 350(+2.0 Ekstra Physical Attack). Dia kemudian dapat mengendarai Kupa selama 1,5 detik, memperoleh 250 Kecepatan Pergerakan saat dipasang. Kupa juga memulihkan 20% dari Max HP-nya secara terus menerus. Popol dapat menggunakan Basic Attack untuk mengakhiri status Mount lebih awal. Setelah kembali, Kupa mengikuti Popol hingga Popol menyerang musuh. Alpha Bentuk Serigala: Efek perisai meningkat menjadi 125%, dan Kupa memulihkan seluruh HP saat Dipasang.",
       "cooldown": [
         10
       ],
@@ -3477,7 +3513,7 @@
     },
     {
       "name": "We Are Angry!",
-      "description": "Popol and Kupa memasuki kondisi Marah selama 9 detik. Selama waktu ini, Kupa berubah menjadi Alpha Bentuk Serigala.",
+      "description": "Popol and Kupa memasuki kondisi Marah selama 9 detik. Selama waktu ini, Kupa berubah menjadi Alpha Bentuk Serigala, segera memulihkan seluruh HP dan memperoleh 1500 HP Maks tambahan, sekaligus meningkatkan skill lainnya.",
       "cooldown": [
         38
       ],
@@ -3489,11 +3525,11 @@
   "rafaela": [
     {
       "name": "Divine Resurrection",
-      "description": "Rafaela dapat mengeluarkan skill khusus setiap 10 detik. Setelah melakukan penyaluran selama 2,5 detik, dia langsung membangkitkan sekutu dan meningkatkan Kecepatan Pergerakan mereka sebesar 30% selama 5 detik (menerima damage dari hero dan Legend Creep menghentikan penyaluran dan menempatkan skill pada cooldown dasar). Cooldown skill ini meningkat sebesar 600% dari sisa waktu respawn target, dibatasi hingga 240 detik. Skill ini tidak terpengaruh oleh Cooldown Reduction."
+      "description": "Rafaela dapat menggunakan keahlian khusus setiap 10 detik. Setelah menyalurkan selama 2,5 d, dia membangkitkan sekutu dan meningkatkan Kecepatan Pergerakan mereka sebesar 30% selama 5 d (menerima damage dari hero dan creep legenda mengganggu penyaluran dan menempatkan skill pada cooldown dasar). Cooldown skill ini meningkat sebesar 600% dari sisa waktu respawn target, dibatasi hingga 240 detik. Skill ini tidak terpengaruh oleh Cooldown Reduction."
     },
     {
       "name": "Light of Retribution",
-      "description": "Rafaela menyerang tiga musuh terdekat dengan Cahaya Retribution, menimbulkan 350 (+1,2 Total Kekuatan Sihir) Damage Ajaib, mengungkapkan posisi mereka sebentar, dan memperlambat mereka sebesar 40% selama 1,5 detik. Musuh yang terkena Cahaya Retribution lagi dalam 6 detik akan menerima 20% damage ekstra (efek ini ditumpuk hingga 3 kali).",
+      "description": "Rafaela menyerang tiga musuh terdekat dengan Cahaya Retribution, menimbulkan 350 (+1,2 Total Kekuatan Sihir) Damage Ajaib, mengungkapkan posisi mereka sebentar, dan memperlambat mereka sebesar 40% selama 1,5 detik. Serangan berulang pada musuh yang sama dalam waktu 6 detik akan menimbulkan 20% damage ekstra (hingga 3 tumpukan).",
       "cooldown": [
         5
       ],
@@ -3503,7 +3539,7 @@
     },
     {
       "name": "Holy Healing",
-      "description": "Rafaela Memanggil Cahaya Suci, memulihkan 100 (+0,35 Total Kekuatan Sihir) HP ke hero sekutu terdekat, ditambah tambahan 150 (+0,65 Total Kekuatan Sihir) HP untuk dirinya sendiri dan hero sekutu yang paling terluka dalam jangkauan. Dia juga meningkatkan Kecepatan Pergerakan hero sekutu terdekat sebesar 30% dan memberikan Imunitas Lambat selama 1 d. Setiap 10 Kekuatan Sihir meningkatkan bonus Kecepatan Gerakan sebesar 1%.",
+      "description": "Rafaela Memanggil Cahaya Suci, memulihkan 100 (+0,35 Total Kekuatan Sihir) HP kepada hero sekutu terdekat, dan tambahan 150 (+0,65 Total Kekuatan Sihir) HP untuk dirinya sendiri dan hero sekutu dengan HP terendah dalam jangkauan. Hero sekutu terdekat juga memperoleh 30% Kecepatan Pergerakan dan Kekebalan Lambat selama 1 d. Setiap 10 Kekuatan Sihir meningkatkan bonus Kecepatan Gerakan sebesar 1%.",
       "cooldown": [
         10.5
       ],
@@ -3525,11 +3561,11 @@
   "roger": [
     {
       "name": "Full Moon Curse",
-      "description": "Roger dapat dengan bebas beralih antara bentuk manusia dan serigala. Dalam bentuk manusia, serangan Roger menimbulkan damage tambahan sebesar 4% dari HP Maks target saat ini. Dalam bentuk serigala, serangannya memberikan damage tambahan sebesar 4% dari [C6HP yang hilang] target. Damage ekstra terhadap creep dibatasi hingga 60."
+      "description": "Roger dapat dengan bebas beralih antara bentuk manusia dan serigala. Dalam bentuk manusia, serangan Roger menimbulkan damage tambahan sebesar 4% dari HP Maks target saat ini. Dalam bentuk serigala, serangannya menghasilkan damage ekstra sebesar 4% dari HP target yang Hilang. Damage ekstra terhadap creep dibatasi hingga 60."
     },
     {
       "name": "Open Fire",
-      "description": "Roger menembakkan dua tembakan cepat ke arah target, memberikan total 250 (+1,25 Total Serangan Fisik) Damage Fisik pada musuh yang terkena. Tembakan pertama berupa jaring pemburu yang menyebabkan efek slow pada musuh sebesar 80% selama 1,5 detik. Yang kedua adalah peluru yang mengurangi Physical Defense musuh sebesar 10 selama 5 detik.",
+      "description": "Roger menembakkan dua tembakan cepat ke arah target, memberikan total 250 (+1,25 Total Serangan Fisik) Damage Fisik pada musuh yang terkena. Tembakan Pertama: Menembakkan jaring berburu yang memperlambat musuh sebesar 80% selama 1,5 detik. Tembakan Kedua: Menembakkan peluru yang mengurangi Pertahanan Fisik musuh sebesar 10 selama 5 detik.",
       "cooldown": [
         7
       ],
@@ -3549,7 +3585,7 @@
     },
     {
       "name": "Wolf Transformation",
-      "description": "Roger menerjang ke arah target dan berubah menjadi bentuk serigala, memberikan 150 (+1 Ekstra Serangan Fisik) Damage Fisik kepada musuh yang terkena dan memperlambat mereka sebesar 90% selama 0,8 detik. Pasif: Dalam bentuk serigala, Roger memperoleh 20 Pertahanan Hibrid dan 25 Kecepatan Pergerakan.",
+      "description": "Roger menerjang ke depan dan berubah menjadi bentuk serigala, memberikan 150(+1 Ekstra Serangan Fisik) Damage Fisik kepada musuh di area pendaratan dan menyebabkan efek Slow kepada mereka sebesar 90% selama 0,8 detik. Pasif: Dalam bentuk serigala, Roger memperoleh 20 Pertahanan Hibrid dan 25 Kecepatan Pergerakan.",
       "cooldown": [
         7.5
       ]
@@ -3558,11 +3594,11 @@
   "ruby": [
     {
       "name": "Let's Dance!",
-      "description": "Skill Ruby memiliki Rasio Spell Vamp sebesar 75% (Basic Attack-nya tidak dapat memicu Lifesteal). Untuk setiap 1% HP yang hilang, Rasio Spell Vamp miliknya meningkat sebesar 1%, hingga 150%. Setelah setiap skill digunakan, Ruby dapat melakukan dash ke lokasi lain dan mendapatkan 8-25 Hybrid Defense (berskala sesuai level) selama 4 detik (ditumpuk hingga 3 kali)."
+      "description": "Skill Ruby memiliki Rasio Spell Vamp sebesar 75%, sedangkan Serangan Dasarnya tidak dapat memicu Lifesteal. Untuk setiap 1% HP yang Hilang, Rasio Spell Vamp miliknya meningkat sebesar 1%, hingga 150%. Setelah mengeluarkan skill, Ruby dapat berlari ke arah target, memperoleh 8-25 Pertahanan Hibrid (berskala sesuai level) selama 4 d, hingga 3 tumpukan."
     },
     {
       "name": "Be Good!",
-      "description": "Ruby mengayunkan sabitnya, memberikan 280 (+1.1 Total Serangan Fisik) Damage Fisik kepada musuh yang terkena. Dia kemudian melepaskan gelombang kejut ke arah yang sama, memberikan 140(+0,55 Total Serangan Fisik) Damage Fisik kepada musuh yang terkena dan menyebabkan efek slow kepada mereka sebesar 40% selama 1 detik.",
+      "description": "Ruby mengayunkan sabitnya, memberikan 250 (+1.2 Total Serangan Fisik) Damage Fisik kepada musuh yang terkena. Dia kemudian melepaskan gelombang kejut ke arah yang sama, memberikan 125(+0,6 Total Serangan Fisik) Damage Fisik kepada musuh yang terkena dan menyebabkan efek slow kepada mereka sebesar 40% selama 1 detik.",
       "cooldown": [
         4
       ],
@@ -3572,7 +3608,7 @@
     },
     {
       "name": "Don't Run, Wolf King!",
-      "description": "Ruby mengayunkan sabitnya ke sekeliling dirinya sebanyak dua kali, setiap ayunan menimbulkan 60 (+0,55 Total Serangan Fisik) Damage Fisik kepada musuh di dekatnya, membuat mereka pingsan selama 0,5 detik, dan perlahan menarik mereka ke arahnya.",
+      "description": "Ruby mengayunkan sabitnya membentuk lingkaran sebanyak 2 kali. Setiap ayunan menimbulkan 85 (+0,35 Total Serangan Fisik) Damage Fisik kepada musuh di sekitar, menyebabkan efek stun kepada mereka selama 0,5 detik, dan secara bertahap menarik mereka ke arahnya.",
       "cooldown": [
         7
       ],
@@ -3584,7 +3620,7 @@
       "name": "I'm Offended!",
       "description": "Ruby menyapukan sabitnya ke arah target, memberikan 600 (+2 Total Serangan Fisik) Damage Fisik pada musuh yang terkena, menarik mereka ke arahnya, dan membuat mereka stun selama 0,5 detik.",
       "cooldown": [
-        40
+        36
       ],
       "cost": [
         80
@@ -3634,7 +3670,7 @@
     },
     {
       "name": "Abyssal Trap",
-      "description": "Selena memanggil Iblis Neraka untuk bersembunyi di bawah tanah. Abyssal Devil akan menempel pada musuh mana pun yang mendekat, menimbulkan tumpukan Abyssal Mark dan mengurangi Movement Speed ​​mereka sebesar 50% selama 1 detik. Abyssal Devil kemudian meledak dan memberikan 350(+1.5 Total Magic Power) Magic Damage kepada musuh di area tersebut dan mengurangi Movement Speed ​​mereka sebesar 50% selama 1 detik. Setiap Iblis Abyssal tambahan pada musuh meningkatkan damage akhir sebesar 50%. Setiap Iblis Abyssal dapat mengintai hingga 60 detik dan hingga 3 Iblis Abyssal dapat muncul secara bersamaan.",
+      "description": "Selena memanggil Iblis Neraka untuk bersembunyi di bawah tanah. Abyssal Devil menempel pada musuh mana pun yang mendekat, menimbulkan tumpukan Abyssal Mark dan menyebabkan efek Slow kepada mereka sebesar 50% selama 1 d. Abyssal Devil kemudian meledak dan memberikan 350(+1.5 Total Magic Power) Magic Damage kepada musuh di area tersebut dan menyebabkan efek Slow kepada mereka sebesar 50% selama 1 detik. Setiap Iblis Neraka yang mengenai musuh meningkatkan damage akhir sebesar 50%. Setiap Iblis Abyssal dapat mengintai hingga 60 detik, dan hingga 3 Iblis Abyssal dapat muncul secara bersamaan.",
       "cooldown": [
         8
       ],
@@ -3677,7 +3713,7 @@
     },
     {
       "name": "Spiral Strangling",
-      "description": "Silvanna menusukkan tombaknya ke arah target dan memutarnya 6 kali sambil mendapatkan perisai 350 (+1,5 Total Kekuatan Sihir). Setiap putaran memberikan 165(+0,45 Total Magic Power) Magic Damage dan sedikit menarik target ke arah tengah. Silvanna memutar 1 kali tambahan untuk setiap 50% Kecepatan Serangan ekstra yang dimilikinya. Skill ini hanya memberikan 50% damage terhadap Minion. Spiral Strangling dihitung sebagai Basic Attack tetapi tidak dapat Crit.",
+      "description": "Silvanna menusukkan tombaknya ke arah target dan memutarnya 6 kali sambil mendapatkan perisai 350 (+1,5 Total Kekuatan Sihir). Setiap putaran memberikan 150(+0,45 Total Magic Power) Magic Damage dan sedikit menarik target ke arah tengah. Silvanna memutar 1 kali tambahan untuk setiap 50% Kecepatan Serangan ekstra yang dimilikinya. Skill ini hanya memberikan 50% damage terhadap Minion. Spiral Strangling dihitung sebagai Basic Attack tetapi tidak dapat Crit.",
       "cooldown": [
         5
       ],
@@ -3703,7 +3739,7 @@
     },
     {
       "name": "Sundering Strike",
-      "description": "Sora menyerang dua kali, menimbulkan 140 (+0,5 Total Serangan Fisik) Damage Fisik, lalu menerjang ke depan, menimbulkan 240 (+0,05 Maks HP) Damage Fisik. Dia bisa berlari setelah menyerang.",
+      "description": "Sora menyerang dua kali, menimbulkan 130 (+0,5 Total Serangan Fisik) Damage Fisik, lalu menerjang ke depan, menimbulkan 220 (+0,05 Maks HP) Damage Fisik. Dia bisa berlari setelah menyerang.",
       "cooldown": [
         5
       ]
@@ -3717,7 +3753,7 @@
     },
     {
       "name": "Shifting Skies",
-      "description": "Geser ke kiri untuk naik ke Thunder selama 10 detik. Sora memperoleh bonus Kecepatan Gerakan singkat dan tidak dapat ditargetkan. Dia kemudian memanggil petir untuk menyerang musuh terdekat sebanyak 3 kali, masing-masing menimbulkan 140(+0,5 Total Serangan Fisik) Damage Fisik. Gesek ke kanan untuk naik ke Torrent selama 10 detik. Sora memperoleh Imunitas Kontrol. Setelah jeda singkat, dia menarik musuh di dekatnya dan menimbulkan 250(+0,08 Maks HP) Damage Fisik.",
+      "description": "Geser ke kiri untuk naik ke Thunder selama 10 detik. Sora memperoleh bonus Kecepatan Gerakan singkat dan tidak dapat ditargetkan. Dia kemudian memanggil petir untuk menyerang lawan terdekat sebanyak 3 kali, masing-masing menimbulkan 120 (+0,5 Total Serangan Fisik) Damage Fisik. Gesek ke kanan untuk naik ke Torrent selama 10 detik. Sora memperoleh Imunitas Kontrol. Setelah jeda singkat, dia menarik musuh di dekatnya dan menimbulkan 250(+0,08 Maks HP) Damage Fisik.",
       "cooldown": [
         32
       ]
@@ -3726,11 +3762,11 @@
   "sun": [
     {
       "name": "Simian God",
-      "description": "Musuh yang terkena Sun atau Doppelgangernya akan mengalami pengurangan Physical Defense sebesar 5% (ditumpuk hingga 6 kali). Sun memulihkan HP setara dengan 75 ditambah 15% Serangan Fisik Doppelganger setiap kali Doppelganger memberikan damage. Serangan Dasar Sun atau Doppelgangernya menghasilkan 65 damage ekstra pada creep."
+      "description": "Musuh yang terkena Sun atau Doppelgangernya akan mengurangi Pertahanan Fisiknya sebesar 5% per tumpukan (hingga 6 tumpukan). Setiap kali serangan Doppelganger mengenai, Sun memulihkan 75(+15% Serangan Fisik Doppelganger) HP. Basic Attack dari Sun dan Doppelganger miliknya memberikan 65 damage ekstra pada creep."
     },
     {
       "name": "Endless Variety",
-      "description": "Sun melemparkan Golden Staff miliknya ke arah target, memberikan 280(+0.4 Total Serangan Fisik) Damage Fisik kepada musuh di lanenya. Saat mengenai hero atau creep musuh, atau saat mencapai jangkauan maksimum, Golden Staff berubah menjadi Doppelganger yang mengejar musuh. Doppelganger mewarisi atribut Sun, menimbulkan 60% damage Sun, dan menerima 150% damage selama 5 d. Skill ini berbagi level dan cooldownnya dengan Swift Exchange.",
+      "description": "Sun melemparkan Golden Staff miliknya ke arah target, memberikan 280(+0.4 Total Serangan Fisik) Damage Fisik kepada musuh di lanenya. Saat mengenai hero atau creep musuh, atau saat mencapai jangkauan maksimum, Golden Staff berubah menjadi Doppelganger yang mengejar musuh. Doppelganger mewarisi atribut Sun, menimbulkan 35% damage Sun, dan menerima 180% damage selama 5 d. Skill ini berbagi level dan cooldownnya dengan Swift Exchange.",
       "cooldown": [
         6.5
       ],
@@ -3740,7 +3776,7 @@
     },
     {
       "name": "Swift Exchange",
-      "description": "Sun melemparkan Golden Staff miliknya ke arah target, memberikan 280(+0.4 Total Serangan Fisik) Damage Fisik kepada musuh di lanenya. Dia memunculkan Doppelganger di lokasinya yang mewarisi atributnya, menimbulkan 60% damage, dan menerima 150% damage selama 5 d. Sun berubah menjadi Golden Staff dan menjadi tersembunyi, muncul kembali pada jangkauan maksimumnya.",
+      "description": "Sun melemparkan Golden Staff miliknya ke arah target, memberikan 280(+0.4 Total Serangan Fisik) Damage Fisik kepada musuh di lanenya. Dia meninggalkan Doppelganger di lokasinya untuk membingungkan musuh. Ia mewarisi atributnya, menimbulkan 35% damagenya, dan menerima 180% damage yang biasanya diterima oleh Sun. Itu berlangsung 5 detik. Sun menjadi tersembunyi dan berjalan sepanjang lane Golden Staff, muncul kembali di lokasi akhirnya.",
       "cooldown": [
         6.5
       ],
@@ -3750,7 +3786,7 @@
     },
     {
       "name": "Clone Techniques",
-      "description": "Sun memanggil Doppelganger yang mewarisi atributnya, menimbulkan 80% damage, dan menerima 120% damage selama 8 d.",
+      "description": "Sun memanggil Doppelganger yang mewarisi atributnya, menimbulkan 50% damage, dan menerima 120% damage selama 8 d.",
       "cooldown": [
         32
       ]
@@ -3794,7 +3830,7 @@
     },
     {
       "name": "Execution Strike",
-      "description": "Terizla mengayunkan palunya di area berbentuk kipas di depan. Skill ini dapat digunakan hingga 3 kali. Dua serangan pertama masing-masing menghasilkan 90(+1,35 Total Serangan Fisik) Damage Fisik, sedangkan serangan ketiga menghasilkan 225(+2,2 Total Serangan Fisik) Damage Fisik. Musuh yang terkena juga akan terkena efek slow sebesar 20% selama 1,25 detik (Efek Slow dapat ditumpuk). Hanya menimbulkan 80% damage pada Minion.",
+      "description": "Terizla mengayunkan palunya di area berbentuk kipas ke depan hingga 3 kali dan dapat mengubah posisinya menggunakan Joystick sambil mengayun. Dua ayunan pertama masing-masing menimbulkan 90(+1,35 Total Serangan Fisik) Damage Fisik. Yang ketiga memberikan 225(+2.2 Total Serangan Fisik) Damage Fisik. Setiap pukulan juga menyebabkan efek slow kepada musuh sebesar 20% selama 1,25 detik (efek slow dapat ditumpuk). Hanya menimbulkan 80% damage pada minion.",
       "cooldown": [
         9
       ]
@@ -3810,11 +3846,11 @@
   "thamuz": [
     {
       "name": "Grand Lord Lava",
-      "description": "Serangan Dasar Thamuz memiliki peluang sebesar 10%–60% (menskalakan dengan Lava's Rage) untuk memunculkan Energi Lava di bawah target yang meletus setelah jeda singkat, menimbulkan 55 (+0,6 Total Serangan Fisik)(+8*Level Hero) Damage Sejati. Serangan Dasar yang tidak memicu Energi Lava akan meningkatkan Kemarahan Lava Thamuz. Saat Thamuz tanpa Scythe, dia memperoleh 25% Kecepatan Pergerakan. Setelah mengambil Scythe-nya, Basic Attack berikutnya akan menyebabkan efek slow kepada target sebesar 30% dan dijamin akan memicu Lava Energy."
+      "description": "Serangan Dasar Thamuz memiliki peluang sebesar 10%–60% (menskalakan dengan Lava's Rage) untuk memunculkan Energi Lava di bawah target yang meletus setelah jeda singkat, menimbulkan 60 (+0,5 Total Serangan Fisik)(+10*Level Hero) Damage Sejati. Serangan Dasar yang tidak memicu Energi Lava akan meningkatkan Kemarahan Lava Thamuz. Saat Thamuz tanpa Scythe, dia memperoleh 25% Kecepatan Pergerakan. Setelah mengambil Scythe-nya, Basic Attack berikutnya akan menyebabkan efek slow kepada target sebesar 30% dan dijamin akan memicu Lava Energy."
     },
     {
       "name": "Molten Scythes",
-      "description": "Thamuz melemparkan Scythe ke arah target. Setelah menempuh jarak tertentu atau mengenai hero musuh pertama, mereka akan memberikan 120(+0,6 Total Serangan Fisik) Damage Fisik. Scythes kemudian akan memperlambat musuh di sekitar sebesar 30% dan menimbulkan 45 (+0,2 Ekstra Serangan Fisik) Damage Fisik setiap 0,5 detik. Setelah meninggalkan Thamuz untuk waktu singkat atau mencapai jarak tertentu, Scythe kembali padanya, menyeret musuh di sepanjang lane mereka menuju Thamuz. Thamuz dapat bergerak ke arah Scythe atau mengeluarkan skill lagi untuk mengambilnya.",
+      "description": "Thamuz melemparkan Scythe ke arah target. Setelah menempuh jarak tertentu atau mengenai hero musuh pertama, mereka akan memberikan 120(+0,6 Total Serangan Fisik) Damage Fisik. Scythes kemudian akan memperlambat musuh di sekitar sebesar 30% dan menimbulkan 40 (+0,2 Ekstra Serangan Fisik) Damage Fisik setiap 0,5 detik. Setelah meninggalkan Thamuz untuk waktu singkat atau mencapai jarak tertentu, Scythe kembali padanya, menyeret musuh di sepanjang lane mereka menuju Thamuz. Thamuz dapat bergerak ke arah Scythe atau mengeluarkan skill lagi untuk mengambilnya.",
       "cooldown": [
         3
       ]
@@ -3828,7 +3864,7 @@
     },
     {
       "name": "Cauterant Inferno",
-      "description": "Thamuz menyemburkan lava di dalamnya, memberikan 300 (+0,8 Total Serangan Fisik) Damage Fisik kepada musuh di sekitar dan menciptakan Zona Cauterant di sekitar dirinya. Cauterant Zone berlangsung selama 9 detik dan memberikan 30 (+0,1 Ekstra Serangan Fisik) Damage Fisik setiap 0,5 detik kepada musuh di area tersebut. Sementara itu, Thamuz memperoleh 800 (+0,5 Ekstra HP Maks) Maks HP, segera menyembuhkan dengan jumlah yang sama, dan memperoleh 60% Kecepatan Serangan. Setiap kali Serangan Dasar atau Sabitnya menimbulkan damage, dia memulihkan 1,5% HP Maks.",
+      "description": "Thamuz menyemburkan lava di dalamnya, memberikan 300 (+0,8 Total Serangan Fisik) Damage Fisik kepada musuh di sekitar dan menciptakan Zona Cauterant di sekitar dirinya. Cauterant Zone berlangsung selama 9 detik dan memberikan 30 (+0,1 Ekstra Serangan Fisik) Damage Fisik setiap 0,5 detik kepada musuh di area tersebut. Sementara itu, Thamuz memperoleh 800 (+0,5 Ekstra HP Maks) Maks HP, segera menyembuhkan dengan jumlah yang sama, dan memperoleh 50% Kecepatan Serangan. Setiap kali Serangan Dasar atau Sabitnya menimbulkan damage, dia memulihkan 1,5% HP Maks.",
       "cooldown": [
         38
       ]
@@ -3877,7 +3913,7 @@
     },
     {
       "name": "Ionic Edge",
-      "description": "Uranus melepaskan 2 bilah energi yang mengorbit di sekelilingnya, memberikan 155 (+0,3 Total Kekuatan Sihir) (+6 × tumpukan Radiance) Damage Ajaib kepada musuh yang terkena dan memperlambat mereka sebesar 30% selama 2 detik. Setiap bilah hanya dapat memberikan damage pada target yang sama satu kali.",
+      "description": "Uranus melepaskan 2 bilah energi yang mengorbit di sekelilingnya, memberikan 140 (+0,6 Total Magic Power) (+6 * Radiance stacks) Magic Damage kepada musuh yang terkena dan memperlambat mereka sebesar 30% selama 2 detik. Setiap bilah hanya dapat memberikan damage pada target yang sama satu kali.",
       "cooldown": [
         4
       ],
@@ -3887,7 +3923,7 @@
     },
     {
       "name": "Transcendent Ward",
-      "description": "Uranus menyerang ke lokasi target, memberikan 80 (+0,2 Total Magic Power) Magic Damage kepada musuh di sepanjang jalan, dan 160 (+0,8 Total Magic Power) Magic Damage kepada musuh di lokasi target dan menyebabkan efek Slow kepada mereka sebesar 25%. Uranus juga menghasilkan perisai 300 (+2 Total Kekuatan Sihir) selama 4 d. Perisai tersebut meledak di akhir durasinya atau ketika dihancurkan, memberikan 300(+1,5 Total Magic Power) Magic Damage kepada lawan di dekatnya.",
+      "description": "Uranus menyerang ke area target, memberikan 80 (+0,2 Total Kekuatan Sihir) Damage Ajaib kepada musuh di sepanjang jalan. Dia memberikan 160(+0,8 Total Magic Power) Magic Damage kepada musuh di area tersebut dan menyebabkan efek Slow kepada mereka sebesar 25%. Uranus juga menghasilkan perisai energi 300 (+2 Total Kekuatan Sihir) selama 4 d. Perisai tersebut meledak di akhir durasinya atau ketika dihancurkan, memberikan 300(+1,5 Total Magic Power) Magic Damage kepada lawan di sekitar.",
       "cooldown": [
         10
       ],
@@ -3897,7 +3933,7 @@
     },
     {
       "name": "Consecration",
-      "description": "Uranus mengeluarkan energi yang tersimpan di dalam tubuhnya, menghilangkan efek slow pada dirinya, memulihkan 200 HP, dan memperoleh 60% Kecepatan Pergerakan selama 8 detik (meluruh seiring waktu). Uranus secara langsung memperoleh 5 tumpukan Radiance, meningkatkan perisai yang diterima dan Regen HP sebesar 20% selama 8 d.",
+      "description": "Uranus melepaskan energi yang tersimpan, menghilangkan efek lambat dan segera memulihkan 200 HP. Dia juga memperoleh 60% Kecepatan Gerakan selama 8 detik (berkurang seiring waktu). Uranus memperoleh 5 tumpukan Radiance dan meningkatkan perisai yang diterima serta HP Regen sebesar 20% selama 8 d.",
       "cooldown": [
         42
       ],
@@ -3909,7 +3945,7 @@
   "vale": [
     {
       "name": "Windtalk",
-      "description": "Vale memperoleh 1 tumpukan Windtalk setiap kali mendapatkan kill atau assist yang meningkatkan Movement Speed-nya sebanyak 8. Efek ini dapat di-stack hingga 10 kali."
+      "description": "Vale mendapat 1 tumpukan Windtalk untuk setiap kill atau assist hero musuh. Setiap tumpukan memberikan 8 Kecepatan Gerakan, hingga 10 tumpukan."
     },
     {
       "name": "Wind Blade",
@@ -3923,7 +3959,7 @@
     },
     {
       "name": "Windblow",
-      "description": "Vale mengirimkan angin puyuh ke arah target, memberikan 350(+1 Total Magic Power) Magic Damage kepada musuh yang terkena dan menyebabkan mereka terkena airborne selama 0,8 detik (setiap musuh hanya dapat terkena airborne sebanyak 1 kali). Ketika angin puyuh mencapai tujuannya, ia akan bertahan selama 1,6 detik sambil terus menerus memberikan total 150(+0,3 Total Kekuatan Sihir) Magic Damage kepada musuh dalam jangkauannya.",
+      "description": "Vale mengirimkan angin puyuh ke arah target, memberikan 350 (+1 Total Kekuatan Sihir) Damage Ajaib pada musuh yang terkena dan menyebabkan mereka terlempar ke udara selama 0,8 detik. Setiap musuh hanya dapat terlempar ke udara sebanyak 1 kali. Ketika angin puyuh mencapai tujuannya, ia akan bertahan selama 1,6 detik sambil terus menerus memberikan total 150(+0,3 Total Kekuatan Sihir) Magic Damage kepada musuh dalam jangkauannya.",
       "cooldown": [
         12
       ],
@@ -3933,7 +3969,7 @@
     },
     {
       "name": "Windstorm",
-      "description": "Vale Memanggil badai angin di lokasi target, memberikan total 150 (+0,3 Total Kekuatan Sihir) Magic Damage kepada musuh di area tersebut dan memperlambat mereka sebesar 20% sambil terus menarik mereka ke tengahnya. Setelah 1 detik, badai angin akan meledak dan menimbulkan 900(+2,4 Total Kekuatan Sihir) Magic Damage. Angin puyuh yang tersisa juga akan ditarik ke tengah.",
+      "description": "Vale Memanggil badai angin di lokasi target, memberikan total 150 (+0,3 Total Kekuatan Sihir) Magic Damage kepada musuh di area tersebut dan memperlambat mereka sebesar 20% sambil terus menarik mereka ke tengahnya. Setelah 1 detik, badai angin tersebut meledak, memberikan 900(+2,4 Total Magic Power) Magic Damage kepada musuh di area tersebut. Angin puyuh yang tersisa juga menarik musuh menuju pusat badai.",
       "cooldown": [
         36
       ],
@@ -3981,11 +4017,11 @@
   "valir": [
     {
       "name": "Ashing",
-      "description": "Skill Valir menerapkan setumpuk Ablaze ke musuh yang terkena, memberikan Magic Damage setara dengan 1 (+0,002 Total Magic Power)% dari Max HP per detik selama 3 d. Pada 3 tumpukan, apinya meledak, menimbulkan Magic Damage setara dengan 5 (+0,01 Total Magic Power)% dari Max HP target dan membuat mereka stun selama 1 detik. Target hanya dapat terkena efek stun oleh skill Valir setiap 7 detik sekali."
+      "description": "Skill Valir menerapkan Ablaze ke musuh yang terkena serangan. Ini menimbulkan 1 (+0,002 Total Kekuatan Sihir)% dari Max HP target sebagai Damage Ajaib setiap detik selama 3 detik. Pada 3 tumpukan, Ablaze meledak, menimbulkan 5 (+0,01 Total Kekuatan Sihir)% dari HP Maks target sebagai Damage Ajaib dan membuat mereka pingsan selama 1 detik (sekali per target setiap 7 detik)."
     },
     {
       "name": "Burst Fireball",
-      "description": "Valir meluncurkan bola api yang meledak ketika mengenai target pertama, menimbulkan 235 (+0,8 Total Kekuatan Sihir) Damage Ajaib dan menyebabkan efek slow kepada mereka sebesar 30% selama 1 d. Api di tanah meledak setelah 1 detik, menimbulkan 118 (+0,4 Total Magic Power) Magic Damage. Valir mengisi ulang 1 bola api setiap 9 detik (hingga 2 pengisian daya). Memukul hero musuh atau creep legenda dengan skill ini akan memulihkan 1 charge secara langsung, sedangkan mengenai minion memulihkan waktu cooldown selama 4 detik. Vengeance Api: Meningkatkan jangkauan cast Burst Fireball sebanyak 30%.",
+      "description": "Valir meluncurkan bola api ke depan yang meledak saat mengenai target pertama, menimbulkan 235 (+0,8 Total Kekuatan Sihir) Damage Ajaib dan memperlambat mereka sebesar 30% selama 1 d. Api di tanah meledak lagi setelah 1 detik, menimbulkan 118 (+0,4 Total Magic Power) Magic Damage. Valir mengisi ulang 1 bola api setiap 9 detik (hingga 2 pengisian daya). Memukul hero musuh atau creep legenda dengan skill ini akan langsung memulihkan 1 charge. Memukul minion mengurangi waktu cooldown skill sebanyak 4 detik. Vengeance Api: Meningkatkan jangkauan cast Burst Fireball sebanyak 30%.",
       "cooldown": [
         1.5
       ],
@@ -3995,7 +4031,7 @@
     },
     {
       "name": "Searing Torrent",
-      "description": "Valir melepaskan semburan api ke arah target, memberikan 200 (+0,6 Total Kekuatan Sihir) Damage Ajaib dan menyebabkan mereka terlempar kembali ke ujung lanenya. Vengeance Api: Torrent membentuk firewall di ujung lanenya yang bertahan selama 4 detik, memberikan 100 (+0,3 Total Kekuatan Sihir) Damage Ajaib kepada musuh di sekitar setiap 1 detik. Musuh yang terkena torrent atau firewall akan diperlambat sebesar 25% selama 1 detik.",
+      "description": "Valir melepaskan semburan api ke depan, menjatuhkan musuh ke ujung lanenya dan menimbulkan 200 (+0,6 Total Kekuatan Sihir) Damage Ajaib. Vengeance Api: Torrent membentuk firewall di ujung lanenya yang bertahan selama 4 detik. Memberikan 100(+0,3 Total Kekuatan Sihir) Magic Damage kepada musuh terdekat setiap 1 detik. Musuh yang terkena torrent atau firewall akan diperlambat sebesar 25% selama 1 detik.",
       "cooldown": [
         13
       ],
@@ -4005,7 +4041,7 @@
     },
     {
       "name": "Vengeance Flame",
-      "description": "Valir menghapus semua debuff pada dirinya dan memperoleh 40% Kecepatan Pergerakan yang berkurang selama 3 d. Sementara itu, dia memunculkan 4 Vengeance Api yang meningkatkan Burst Fireball dan Searing Torrent selama 9 d.",
+      "description": "Valir menghapus semua debuff pada dirinya dan memperoleh 40% Kecepatan Pergerakan yang berkurang selama 3 d. Sementara itu, dia memunculkan 4 Vengeance Api di sekeliling dirinya untuk meningkatkan Burst Fireball dan Searing Torrent selama 9 d.",
       "cooldown": [
         36
       ],
@@ -4021,7 +4057,7 @@
     },
     {
       "name": "Deathly Grasp",
-      "description": "Vexana melepaskan Deathly Grasp ke arah target, memberikan 200 (+0,6 Total Magic Power) Magic Damage kepada lawan yang dilewatinya. Itu berhenti ketika mengenai hero musuh, Menakutkan dan menjatuhkan mereka kembali. Setelah beberapa saat, ia akan meledak dan memberikan 200(+0,6 Total Kekuatan Sihir) Damage Ajaib kepada lawan terdekat dan membuat mereka ketakutan selama 1 detik.",
+      "description": "Vexana melepaskan Deathly Grasp ke arah target, memberikan 200 (+0,6 Total Magic Power) Magic Damage kepada musuh di lanenya. Itu berhenti ketika mengenai hero musuh, Menakutkan dan menjatuhkan mereka kembali. Setelah beberapa saat, Deathly Grasp meledak, memberikan 200(+0,6 Total Magic Power) Magic Damage kepada target dan lawan di dekatnya serta membuat mereka ketakutan selama 1 detik.",
       "cooldown": [
         14
       ],
@@ -4053,7 +4089,7 @@
   "wanwan": [
     {
       "name": "Tiger Pace",
-      "description": "Hero musuh yang terkena serangan Wanwan akan terkena kelemahan dan posisinya selama 5 d. Saat mengenai kelemahan musuh, Wanwan menimbulkan 67 (+3*Level Hero) True Damage ekstra dan meningkatkan damage yang diterima dari serangan berikutnya sebesar 10% selama 5 d. Wanwan dapat berlari dalam jarak dekat setelah setiap anak panah ditembakkan dari Basic Attack-nya. Kecepatan larinya meningkat seiring dengan Kecepatan Serangannya."
+      "description": "Hero musuh yang terkena serangan Wanwan akan terkena kelemahan dan posisinya selama 5 d. Saat mengenai kelemahan musuh, Wanwan menimbulkan 20 (+0,5 Total Serangan Fisik) True Damage ekstra dan meningkatkan damage yang diterima dari serangan berikutnya sebesar 10% selama 5 d. Wanwan dapat berlari dalam jarak dekat setelah setiap anak panah ditembakkan dari Basic Attack-nya. Kecepatan larinya meningkat seiring dengan Kecepatan Serangannya."
     },
     {
       "name": "Swallow’s Path",
@@ -4077,7 +4113,7 @@
     },
     {
       "name": "Crossbow of Tang",
-      "description": "Wanwan melompat ke udara dan menjadi tidak dapat ditarget, menembakkan panah ke hero musuh target selama 2,5 detik berturut-turut dengan cepat, menimbulkan 60 (+0,35 Total Serangan Fisik) Damage Fisik per panah. Jika target terbunuh selama serangan ini, Wanwan akan beralih ke hero musuh lain dalam jangkauan serangannya, memperoleh 30% Kecepatan Serangan, dan memperpanjang durasi skill sebanyak 1 detik (efek ini dapat terpicu hingga 3 kali). Wanwan dapat memicu Tiger Pace saat membunuh musuh dan di akhir durasi. Crossbow of Tang hanya dapat digunakan pada hero musuh yang terkena semua kelemahannya dan Wanwan memperoleh 100% Kecepatan Pergerakan selama durasi tersebut. Damage ini dianggap sebagai damage Serangan Dasar, dan kecepatan tembakannya berskala dengan Kecepatan Serangan Wanwan.",
+      "description": "Wanwan melompat ke udara dan menjadi tidak dapat ditarget, menembakkan panah ke hero musuh target selama 2,5 detik berturut-turut dengan cepat, menimbulkan 60 (+0,4 Total Serangan Fisik) Damage Fisik per panah. Jika target terbunuh selama serangan ini, Wanwan akan beralih ke hero musuh lain dalam jangkauan serangannya, memperoleh 30% Kecepatan Serangan, dan memperpanjang durasi skill sebanyak 1 detik (efek ini dapat terpicu hingga 3 kali). Wanwan dapat memicu Tiger Pace saat membunuh musuh dan di akhir durasi. Crossbow of Tang hanya dapat digunakan pada hero musuh yang terkena semua kelemahannya dan Wanwan memperoleh 100% Kecepatan Pergerakan selama durasi tersebut. Damage ini dianggap sebagai damage Serangan Dasar, dan laju tembakannya berskala dengan Kecepatan Serangan Wanwan.",
       "cooldown": [
         50,
         46,
@@ -4097,7 +4133,7 @@
     },
     {
       "name": "Fire Missiles",
-      "description": "X.Borg menyemprotkan api, memberikan 25 (+0,6 Total Serangan Fisik) (+0,4 Total Kekuatan Sihir) Damage Fisik 7 kali selama 2 detik kepada musuh di depannya (75% damage pada minion). Armorless State: Area serangan menjadi lebih sempit namun lebih panjang, sementara damage berkurang hingga 60%.",
+      "description": "X.Borg menyemprotkan api, memberikan 60 (+0,4 Total Serangan Fisik) (+0,4 Total Kekuatan Sihir) Damage Fisik 7 kali selama 2 detik kepada musuh di depannya (75% damage pada minion). Armorless State: Area serangan menjadi lebih sempit namun lebih panjang, sementara damage berkurang hingga 60%.",
       "cooldown": [
         4
       ]
@@ -4111,7 +4147,7 @@
     },
     {
       "name": "Last Insanity",
-      "description": "X.Borg menyerang ke arah target sambil berputar dan menyemprotkan api (tidak dapat mengambil Firaga Supplies selama waktu ini), memberikan 90 (+0,6 Ekstra Serangan Fisik) (+0,45 Total Kekuatan Sihir) Damage Fisik sebanyak 12 kali dan memperlambat musuh yang terkena serangan sebesar 25%. Dia berhenti saat menyentuh hero musuh dan akan menyebabkan efek slow kepada mereka sebesar 40%. Setelah 3 detik, setelan mechanya meledak, menimbulkan 300(+15% Max HP target) True Damage. Jika armornya hancur maka akan langsung meledak, namun damagenya turun hingga 50%. Ledakan tersebut menghancurkan armornya, menghilangkan semua efek kontrol, dan mengumpulkan semua Perlengkapan Firaga di dekatnya. Tidak dapat digunakan dalam Keadaan Tanpa Armor. Gunakan Lagi: Segera hentikan penyemprotan api dan ledakkan lebih awal.",
+      "description": "X.Borg menyerang ke arah target sambil berputar dan menyemprotkan api (tidak dapat mengambil Firaga Supplies selama waktu ini), memberikan 40 (+0,4 Total Serangan Fisik) (+0,4 Total Kekuatan Sihir) Damage Fisik sebanyak 12 kali dan memperlambat musuh yang terkena serangan sebesar 25%. Dia berhenti saat menyentuh hero musuh dan akan menyebabkan efek slow kepada mereka sebesar 40%. Setelah 3 detik, setelan mechanya meledak, menimbulkan 300(+15% Max HP target) True Damage. Jika armornya hancur maka akan langsung meledak, namun damagenya turun hingga 50%. Ledakan tersebut menghancurkan armornya, menghilangkan semua efek kontrol, dan mengumpulkan semua Perlengkapan Firaga di dekatnya. Tidak dapat digunakan dalam Keadaan Tanpa Armor. Gunakan Lagi: Segera hentikan penyemprotan api dan ledakkan lebih awal.",
       "cooldown": [
         30
       ],
@@ -4147,7 +4183,7 @@
     },
     {
       "name": "Dawning Light",
-      "description": "Xavier melepaskan pancaran sihir Mistik ke arah target, memberikan 600 (+1,8 Total Kekuatan Sihir) Damage Ajaib kepada semua musuh di sepanjang lanenya. Setelah digunakan, dia juga langsung memasuki status Transendensi dan mengatur ulang durasi status tersebut.",
+      "description": "Xavier melepaskan pancaran sihir mistik ke arah target, memberikan 600 (+1,8 Total Kekuatan Sihir) Damage Ajaib kepada semua musuh di sepanjang lanenya. Hal ini juga mengungkapkan posisi mereka. Setelah digunakan, dia juga langsung memasuki status Transendensi dan mengatur ulang durasi status tersebut.",
       "cooldown": [
         56
       ],
@@ -4159,11 +4195,11 @@
   "yi-sun-shin": [
     {
       "name": "Heavenly Vow",
-      "description": "Yi Sun-shin menyerang dengan busur atau glaive berdasarkan jaraknya dari target. Penguasaan Senjata: Setelah setiap pertukaran senjata, 2 Serangan Dasar berikutnya memperoleh Kecepatan Serangan tambahan dan masing-masing menimbulkan 70% dan 55% Damage Kritik. Dia juga memperoleh 15% Kecepatan Gerakan selama 1 d."
+      "description": "Yi Sun-shin menyerang dengan busur besar atau glaive berdasarkan jaraknya dari target. Penguasaan Senjata: Setelah setiap pergantian senjata, 2 Serangan Dasar berikutnya memperoleh Kecepatan Serangan ekstra, masing-masing menimbulkan 70% dan 55% Damage Kritik. Yi Sun-shin juga memperoleh 15% Kecepatan Pergerakan selama 1 d."
     },
     {
       "name": "Traceless",
-      "description": "Yi Sun-shin berlari ke depan dan menebas dengan pedangnya, menimbulkan 150 (+0,4 Total Serangan Fisik) Damage Fisik dan memperoleh Kekebalan Kontrol selama 0,4 d. Setiap Penguasaan Senjata yang dipicu mengurangi cooldown Traceless sebanyak 1 d.",
+      "description": "Yi Sun-shin berlari ke depan dan menebas dengan pedangnya, menimbulkan 150 (+0,4 Total Serangan Fisik) Damage Fisik kepada musuh dan memperoleh Kekebalan Kontrol selama 0,4 d. Setiap Penguasaan Senjata yang dipicu mengurangi cooldown Traceless sebanyak 1 detik.",
       "cooldown": [
         12
       ],
@@ -4173,7 +4209,7 @@
     },
     {
       "name": "Blood Floods",
-      "description": "Ketuk: Yi Sun-shin menebas dengan cepat menggunakan glaive-nya, menimbulkan 240 (+0,8 Total Serangan Fisik) Damage Fisik. Tahan: Yi Sun-shin menembakkan panah kuat ke depan, menimbulkan 240 (+0,8 Total Serangan Fisik) Damage Fisik pada target (skala damage dengan waktu tahan, hingga 200%). Mengeluarkan skill ini akan langsung memicu Weapon Mastery.",
+      "description": "Ketuk: Yi Sun-shin menebas dengan cepat menggunakan glaive-nya, memberikan 240 (+0,8 Total Serangan Fisik) Damage Fisik kepada musuh. Tahan: Yi Sun-shin menembakkan panah kuat ke depan, menimbulkan 240 (+0,8 Total Serangan Fisik) Damage Fisik pada target (skala damage dengan waktu tahan, hingga 200%). Mengeluarkan skill ini akan langsung memicu Weapon Mastery.",
       "cooldown": [
         11
       ],
@@ -4183,7 +4219,7 @@
     },
     {
       "name": "Mountain Shocker",
-      "description": "Yi Sun-shin memanggil kapal Turtle dan memperlihatkan seluruh peta selama 2 detik. Kapal Turtle bertahan hingga 10 detik, di mana ia memperoleh 70% Kecepatan Gerakan burst (menurun menjadi 20% selama 2 detik). Gunakan Lagi: Yi Sun-shin memerintahkan kapal Turtle untuk menabrak area target, memberikan 160 (+0,5 Total Serangan Fisik) Damage Fisik kepada musuh di tengah dan membuat mereka pingsan selama 0,8 detik. Sementara itu, ia memerintahkan armada angkatan laut untuk melancarkan 3 gelombang serangan meriam di wilayah yang lebih luas. Setiap gelombang menimbulkan 160(+0,5 Total Serangan Fisik) Damage Fisik dan memperlambat musuh sebesar 30%. Mengeluarkan skill ini akan langsung memicu Weapon Mastery.",
+      "description": "Yi Sun-shin memanggil kapal Turtle dan memberikan penglihatan seluruh peta selama 2 detik. Kapal Turtle bertahan hingga 10 detik, yang selama itu ia memperoleh 70% Kecepatan Gerakan burst yang berkurang menjadi 20% selama 2 detik. Gunakan Lagi: Yi Sun-shin memerintahkan kapal Turtle untuk menabrak area target, memberikan 160 (+0,5 Total Serangan Fisik) Damage Fisik kepada musuh di tengah dan membuat mereka pingsan selama 0,8 detik. Sementara itu, armada angkatan lautnya melancarkan 3 gelombang serangan meriam di wilayah yang lebih luas. Setiap gelombang menimbulkan 160(+0,5 Total Serangan Fisik) Damage Fisik dan memperlambat musuh sebesar 30% selama 0,66 detik. Mengeluarkan skill ini akan langsung memicu Weapon Mastery.",
       "cooldown": [
         60
       ],
@@ -4226,7 +4262,7 @@
     },
     {
       "name": "Dragon Tail",
-      "description": "Yu Zhong memasukkan kekuatannya ke dalam jubahnya dan mengubahnya menjadi senjata, yang mulai menyerang musuh di sekitar setelah jeda singkat. Area bagian dalam jubah menimbulkan 220(+1 Ekstra Serangan Fisik) Damage Fisik, sedangkan bagian tepi yang dipertajam memberikan 275% damage dan menerapkan 2 tumpukan Residu Sha.",
+      "description": "Yu Zhong memasukkan kekuatannya ke dalam jubahnya dan mengubahnya menjadi senjata, yang mulai menyerang musuh di sekitar setelah jeda singkat. Area bagian dalam jubah menimbulkan 200(+1 Ekstra Serangan Fisik) Damage Fisik, sedangkan bagian tepi yang dipertajam menghasilkan 275% damage dan menerapkan 2 tumpukan Residu Sha.",
       "cooldown": [
         6
       ]
@@ -4325,7 +4361,7 @@
     },
     {
       "name": "Nightmaric Spawn",
-      "description": "Zhask memanggil Nightmaric Spawn yang mewarisi 55% Max HP, Hybrid Defense, dan Magic Power miliknya. Secara otomatis menembakkan Death Ray ke musuh terdekat, memberikan 55(+20%Magic Power)(+20% Ekstra Attack Speed) Magic Damage dan menyebabkan efek Slow kepada mereka hingga 30%. Hilang ketika Zhask bergerak terlalu jauh. Death Ray dianggap sebagai Basic Attack tetapi tidak bisa Crit. Fusion Enhanced: Nightmaric Spawn menimbulkan 180% damage dan dapat diubah posisinya.",
+      "description": "Zhask memanggil Nightmaric Spawn yang mewarisi 55% Max HP, Hybrid Defense, dan Magic Power miliknya. Secara otomatis menembakkan Death Ray ke musuh, memberikan 55(+20% Ekstra Kecepatan Serangan)(+20% Kekuatan Sihir) Magic Damage dan menyebabkan efek Slow kepada mereka hingga 30%. Hilang ketika Zhask bergerak terlalu jauh. Death Ray dianggap sebagai Basic Attack tetapi tidak bisa Crit. Fusion Enhanced: Nightmaric Spawn menimbulkan 180% damage dan dapat diubah posisinya.",
       "cooldown": [
         13
       ],
@@ -4335,7 +4371,7 @@
     },
     {
       "name": "Mind Eater",
-      "description": "Zhask menembakkan sinar psikis yang menembus ke arah target, menimbulkan 300 (+1 Total Kekuatan Sihir) Damage Ajaib. Setelahnya, Nightmaric Spawn menyerang musuh yang terkena Mind Eater, memberikan 120(+0.8 Total Magic Power) Magic Damage dan membuat mereka stun selama 0.5 detik. Fusion Enhanced: Damage Mind Eater ditingkatkan menjadi 540 (+1,8 Total Magic Power).",
+      "description": "Zhask menembakkan sinar psikis yang menembus ke arah target, memberikan 300 (+1 Total Kekuatan Sihir) Damage Ajaib kepada musuh di lanenya. Setelahnya, Nightmaric Spawn menyerang musuh yang terkena Mind Eater, memberikan 120(+0.8 Total Magic Power) Magic Damage dan membuat mereka stun selama 0.5 detik. Fusion Enhanced: Damage Mind Eater ditingkatkan menjadi 540 (+1,8 Total Magic Power).",
       "cooldown": [
         8
       ],
@@ -4345,7 +4381,7 @@
     },
     {
       "name": "Dominator's Descent",
-      "description": "Zhask memilih area target untuk memanggil Nightmaric Spawn yang ditingkatkan dan menyatu dengannya. Nightmaric Spawn dapat mewarisi 100% atributnya dan mendapatkan atribut tambahan. Skillnya ditingkatkan selama periode fusi. Gunakan Lagi: Zhask langsung keluar dari Nightmaric Spawn dan kehilangan enhancement.",
+      "description": "Zhask memilih area target untuk memanggil Nightmaric Spawn yang ditingkatkan dan menyatu dengannya. Nightmaric Spawn mewarisi 100% atributnya dengan bonus tambahan. Skillnya ditingkatkan selama fusi. Gunakan Lagi: Zhask segera meninggalkan Nightmaric Spawn dan kehilangan peningkatan skill.",
       "cooldown": [
         48
       ],
@@ -4357,7 +4393,7 @@
   "zhuxin": [
     {
       "name": "Crimson Butterflies",
-      "description": "Setiap kali Zhuxin menyalurkan Lantern Flare, dia mengubah Mana yang dihabiskan menjadi hingga 15 Crimson Butterflies untuk mengikuti Spirit Lantern miliknya. Setelah Zhuxin berhenti menyalurkan Lantern Flare, Kupu-Kupu Merah akan menghilang secara bertahap, masing-masing memulihkan 5% Mana Maksnya. Zhuxin memiliki Max Mana dasar yang tinggi secara alami, tetapi tidak sebanding dengan levelnya."
+      "description": "Setiap kali Zhuxin mengenai target saat menyalurkan Lantern Flare, Mana yang dihabiskan diubah menjadi Kupu-Kupu Merah yang mengikuti Spirit Lantern miliknya (hingga 15). Saat dia berhenti menyalurkan Lantern Flare, Kupu-kupu Merah secara bertahap menghilang, masing-masing memulihkan 5% dari Max Mana-nya. Zhuxin memiliki Max Mana dasar yang tinggi, tetapi tidak meningkat seiring level."
     },
     {
       "name": "Fluttering Grace",
@@ -4393,11 +4429,11 @@
   "zilong": [
     {
       "name": "Dragon Flurry",
-      "description": "Setelah menimbulkan damage 3 kali dengan Serangan Dasar atau skill, Zilong memicu Dragon Flurry pada Serangan Dasar berikutnya, mengenai target sebanyak 3 kali. Setiap pukulan akan menimbulkan 80(+0.3 Total Serangan Fisik) Damage Serangan Dasar dan menyembuhkan dirinya sendiri sebesar 50(+0.2 Total Serangan Fisik) HP. Serangan Dasar Zilong menimbulkan 100 (+0,8 Total Serangan Fisik) Damage Fisik. Jika HP target di bawah 50%, semua damage yang ditimbulkan oleh skill Zilong dan Basic Attack meningkat sebesar 30."
+      "description": "Setelah memberikan damage kepada musuh sebanyak 3 kali dengan Basic Attack atau skill, Zilong memicu Dragon Flurry dengan Basic Attack berikutnya, menyerang target sebanyak 3 kali. Setiap serangan menimbulkan 70 (+0,2 Total Serangan Fisik) (+5*Level Hero) Damage Serangan Dasar dan memulihkan 50 (+0,15 Total Serangan Fisik) (+3*Level Hero) HP. Zilong Serangan Dasar menimbulkan 100 (+0,6 Total Serangan Fisik) (+7*Level Hero) Damage Fisik. Zilong Menimbulkan 30 damage lebih banyak dengan skill dan Basic Attack ke target dengan HP di bawah 50%."
     },
     {
       "name": "Spear Flip",
-      "description": "Zilong melemparkan musuh target ke atas kepalanya, menimbulkan 250 (+0,8 Total Serangan Fisik) Damage Fisik.",
+      "description": "Zilong melemparkan musuh target ke atas kepalanya, menimbulkan 250 (+0,6 Total Serangan Fisik) Damage Fisik.",
       "cooldown": [
         12
       ],
@@ -4407,7 +4443,7 @@
     },
     {
       "name": "Spear Strike",
-      "description": "Zilong menerjang musuh target, menimbulkan 250 (+0,6 Total Serangan Fisik) Damage Fisik dan mengurangi Pertahanan Fisik mereka sebanyak 15 selama 2 d. Cooldown Spear Strike direset setiap kali Zilong membunuh musuh.",
+      "description": "Zilong menerjang musuh target, menimbulkan 250 (+0,8 Total Serangan Fisik) Damage Fisik dan mengurangi Pertahanan Fisik mereka sebanyak 15 selama 2 d. Cooldown Spear Strike direset setiap kali Zilong membunuh musuh.",
       "cooldown": [
         12
       ],
@@ -4417,7 +4453,7 @@
     },
     {
       "name": "Supreme Warrior",
-      "description": "Zilong menghilangkan semua efek slow pada dirinya dan memperoleh 40% Movement Speed, 35% Attack Speed, dan Slow Immunity selama 7,5 detik. Selama waktu ini, Dragon Flurry terpicu setiap 2 serangan (bukan 3 serangan sebelumnya).",
+      "description": "Zilong menghapus semua efek lambat dan memperoleh 40% Kecepatan Gerakan, 35% Kecepatan Serangan, dan Imunitas Lambat selama 7,5 detik. Selama waktu ini, Dragon Flurry terpicu setiap 2 serangan, bukan setiap 3 serangan.",
       "cooldown": [
         35
       ],

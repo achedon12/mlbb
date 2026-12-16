@@ -1411,6 +1411,44 @@
     "released": true
   },
   {
+    "slug": "dori",
+    "name": "Dori",
+    "id": "1341",
+    "title": "Shepherd of Smiles",
+    "roles": [
+      "Mage"
+    ],
+    "lanes": [
+      "Mid"
+    ],
+    "specialties": [
+      "Poke",
+      "Control"
+    ],
+    "release": "16 December 2026",
+    "year": "2026",
+    "resource": "Mana",
+    "damageType": "Magic",
+    "attackType": "Ranged",
+    "region": "Moniyan Empire",
+    "ratings": {
+      "offense": 1,
+      "durability": 1,
+      "abilityEffects": 1,
+      "difficulty": 1
+    },
+    "stats": {
+      "hp1": "2360",
+      "hp_regen1": "7.6",
+      "mana1": "500",
+      "physical_atk1": "112",
+      "physical_def1": "17",
+      "magic_def1": "15",
+      "movement_spd": "245"
+    },
+    "released": true
+  },
+  {
     "slug": "dyrroth",
     "name": "Dyrroth",
     "id": "851",
@@ -4387,8 +4425,8 @@
       "hp_regen1": "6",
       "mana1": "500",
       "mana15": "1900",
-      "physical_atk1": "120",
-      "physical_atk15": "204",
+      "physical_atk1": "112",
+      "physical_atk15": "196",
       "physical_def1": "17",
       "physical_def15": "75",
       "magic_def1": "15",
@@ -4965,8 +5003,8 @@
       "hp_regen1": "8.2",
       "mana1": "500",
       "mana15": "1900",
-      "physical_atk1": "114",
-      "physical_atk15": "191",
+      "physical_atk1": "121",
+      "physical_atk15": "198",
       "physical_def1": "23",
       "physical_def15": "86",
       "magic_def1": "15",

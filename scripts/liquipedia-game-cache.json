@@ -2526,6 +2526,19 @@
     "magic_def1": "15",
     "movement_spd": "245"
    }
+  },
+  "Dori": {
+   "revid": 315096,
+   "timestamp": "2026-12-16T10:10:47Z",
+   "data": {
+    "hp1": "2360",
+    "hp_regen1": "7.6",
+    "mana1": "500",
+    "physical_atk1": "112",
+    "physical_def1": "17",
+    "magic_def1": "15",
+    "movement_spd": "245"
+   }
   }
  }
 }

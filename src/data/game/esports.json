@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T15:56:37Z",
+ "updatedAt": "2026-12-16T17:44:06Z",
  "source": {
   "name": "Liquipedia",
   "url": "https://liquipedia.net/mobilelegends/",
@@ -25,18 +25,18 @@
    "teamCount": 23,
    "city": "Istanbul",
    "country": "tr",
-   "patch": null,
+   "patch": "2.2.38",
    "endPatch": null,
    "sources": [
     {
      "title": "M8 World Championship",
      "url": "https://liquipedia.net/mobilelegends/M8_World_Championship",
-     "revision": "2026-12-14T15:56:37Z"
+     "revision": "2026-12-16T13:35:31Z"
     },
     {
      "title": "M8 World Championship/Wildcard",
      "url": "https://liquipedia.net/mobilelegends/M8_World_Championship/Wildcard",
-     "revision": "2026-12-14T11:00:06Z"
+     "revision": "2026-12-15T09:58:40Z"
     },
     {
      "title": "M8 World Championship/Swiss Stage",
@@ -70,8 +70,8 @@
          "matches": [
           {
            "teams": [
-            null,
-            null
+            "Saigon Phantom",
+            "Titan Esports Club AR"
            ],
            "placeholders": [
             null,
@@ -86,8 +86,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "Guangzhou Gaming",
+            "LYON"
            ],
            "placeholders": [
             null,
@@ -102,8 +102,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "Saigon Phantom",
+            "Team Yandex"
            ],
            "placeholders": [
             null,
@@ -118,8 +118,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "Titan Esports Club AR",
+            "Guangzhou Gaming"
            ],
            "placeholders": [
             null,
@@ -134,8 +134,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "LYON",
+            "Team Yandex"
            ],
            "placeholders": [
             null,
@@ -150,8 +150,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "Saigon Phantom",
+            "Guangzhou Gaming"
            ],
            "placeholders": [
             null,
@@ -166,8 +166,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "Titan Esports Club AR",
+            "Team Yandex"
            ],
            "placeholders": [
             null,
@@ -182,8 +182,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "Saigon Phantom",
+            "LYON"
            ],
            "placeholders": [
             null,
@@ -198,8 +198,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "Guangzhou Gaming",
+            "Team Yandex"
            ],
            "placeholders": [
             null,
@@ -214,8 +214,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "Titan Esports Club AR",
+            "LYON"
            ],
            "placeholders": [
             null,
@@ -246,8 +246,8 @@
          "matches": [
           {
            "teams": [
-            null,
-            null
+            "Tenacity",
+            "FUT Esports"
            ],
            "placeholders": [
             null,
@@ -262,8 +262,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "Leon Esports TH",
+            "Aurevia Team"
            ],
            "placeholders": [
             null,
@@ -278,8 +278,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "Tenacity",
+            "DianFengYaoGuai"
            ],
            "placeholders": [
             null,
@@ -294,8 +294,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "FUT Esports",
+            "Leon Esports TH"
            ],
            "placeholders": [
             null,
@@ -310,8 +310,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "Aurevia Team",
+            "DianFengYaoGuai"
            ],
            "placeholders": [
             null,
@@ -326,8 +326,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "Tenacity",
+            "Leon Esports TH"
            ],
            "placeholders": [
             null,
@@ -342,8 +342,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "FUT Esports",
+            "DianFengYaoGuai"
            ],
            "placeholders": [
             null,
@@ -358,8 +358,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "Tenacity",
+            "Aurevia Team"
            ],
            "placeholders": [
             null,
@@ -374,8 +374,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "Leon Esports TH",
+            "DianFengYaoGuai"
            ],
            "placeholders": [
             null,
@@ -390,8 +390,8 @@
           },
           {
            "teams": [
-            null,
-            null
+            "FUT Esports",
+            "Aurevia Team"
            ],
            "placeholders": [
             null,
@@ -1469,7 +1469,7 @@
    "games": 0,
    "matches": 0,
    "lastMatch": null,
-   "nextMatch": null,
+   "nextMatch": "2026-12-17T06:10:00Z",
    "champion": null,
    "heroes": [],
    "drafts": []
@@ -11752,7 +11752,7 @@
     {
      "title": "MPL/Philippines/Season 18",
      "url": "https://liquipedia.net/mobilelegends/MPL/Philippines/Season_18",
-     "revision": "2026-12-03T06:37:28Z"
+     "revision": "2026-12-16T17:44:06Z"
     },
     {
      "title": "MPL/Philippines/Season 18/Regular Season",

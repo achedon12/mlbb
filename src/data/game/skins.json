@@ -3123,6 +3123,18 @@
       "released": true
     }
   ],
+  "dori": [
+    {
+      "id": "1341",
+      "name": "Shepherd of Smiles",
+      "release": null,
+      "availability": null,
+      "rarity": null,
+      "label": null,
+      "price": {},
+      "released": true
+    }
+  ],
   "dyrroth": [
     {
       "id": "851",
