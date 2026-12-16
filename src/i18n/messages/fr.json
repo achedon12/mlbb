@@ -484,7 +484,8 @@
         "faqBuild": "Quel est le meilleur build pour {name} ?",
         "build": "Le build le plus joué sur {name}, tous rangs confondus : {items}.",
         "buildEmblem": "Le build le plus joué sur {name}, tous rangs confondus : {items}, avec l'emblème {emblem}."
-      }
+      },
+      "nextTitle": "À voir aussi sur {name}"
     },
     "items": {
       "title": "Objets",
@@ -1480,8 +1481,6 @@
       "overview": "{context}, {name} souffre le plus face à {weakAgainst} et prend l'avantage sur {strongAgainst}.",
       "overviewNoStrong": "{context}, {name} souffre le plus face à {weakAgainst}.",
       "noMeasure": "Pas encore de contre mesuré pour {name}.",
-      "sheetLink": "Fiche {ofName}",
-      "buildsLink": "Builds {ofName}",
       "compareLink": "{name} face à {other}",
       "shortLink": "Contres",
       "bestCounters": "Les meilleurs contres {ofName}",
@@ -1672,7 +1671,8 @@
       "altPortrait": "{name} avec l'apparence {skin}, portrait en jeu",
       "others": "Apparences des autres héros",
       "sheetLink": "Voir les {n} apparences et illustrations",
-      "collaboration": "Apparence de collaboration : {franchise} © ses ayants droit, sous licence accordée à Moonton ; visuel © Moonton. Seul le portrait est affiché."
+      "collaboration": "Apparence de collaboration : {franchise} © ses ayants droit, sous licence accordée à Moonton ; visuel © Moonton. Seul le portrait est affiché.",
+      "popular": "Apparences des héros les plus joués"
     },
     "duos": {
       "title": "Meilleurs duos avec {name}",
@@ -2520,7 +2520,9 @@
       "sourceShop": "Wiki MLBB : boutique (Rename Card)",
       "sourceGuide": "1v9 : changer de pseudo dans MLBB (guide tiers, janvier 2025)",
       "drawLink": "Vous économisez des diamants pour une apparence d'événement ?",
-      "drawLinkAction": "Calculez vos chances de tirage"
+      "drawLinkAction": "Calculez vos chances de tirage",
+      "nextTitle": "Votre pseudo est prêt : à vous de jouer",
+      "nextLead": "Les trois meilleurs héros du moment, puis les jeux du jour."
     },
     "nicknameUI": {
       "example": "Ombre",

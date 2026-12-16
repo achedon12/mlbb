@@ -151,8 +151,6 @@ export default async function DuosPage({ params }: Params) {
     : [];
 
   const links = [
-    { href: `/heroes/${slug}`, label: t("pages.duos.sheetLink", n) },
-    { href: `/heroes/${slug}/counters`, label: t("pages.duos.countersLink", n) },
     ...(first
       ? [
           { href: `/compare?a=${slug}&b=${first}`, label: t("pages.duos.compareLink", { name: h.name, other: nameOf(first) }) },
