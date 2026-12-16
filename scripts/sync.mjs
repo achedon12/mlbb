@@ -17,6 +17,7 @@
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { existsSync } from "node:fs";
+import { ARENA, createArenaClient } from "./arena-client.mjs";
 import { analyzeTableLua } from "./lua.mjs";
 import { clean, count, empty, normalizeHeroes, officialLanes, slugify, withOfficialLanes } from "./heroes.mjs";
 import { splitSections, cleanRender, newHeroes, toc } from "./patch-notes.mjs";
@@ -73,12 +74,21 @@ const WIKI = "https://mobilelegends.fandom.com/api.php";
  * the win, ban and pick rates reported by the game — the only verifiable
  * source for a ranking that is not an opinion.
  */
-const STATS = "https://arena.rone.dev/api";
+const STATS = ARENA;
 
 /** Number of patch notes whose full content is fetched. */
 const DETAILED_PATCHES = 12;
 const UA = "MLBB-sync/1.0 (https://mlbbdex.com; contact via github.com/achedon12)";
 const OUTPUT = "src/data/game";
+/**
+ * Every request to the community API goes through this client: one request
+ * per address and per run, answers cached on disk (a day for the measures,
+ * longer for the catalogue), requests spaced out (see arena-client.mjs).
+ */
+const arena = createArenaClient({ userAgent: UA, cacheDir: process.env.ARENA_CACHE_DIR || ".cache/arena" });
+process.on("exit", () => {
+  if (arena.stats.network + arena.stats.cached > 0) console.log(arena.summary());
+});
 
 const WITH_IMAGES = process.argv.includes("--images");
 /** Wiki file and SHA-1 behind each downloaded visual (see `scripts/visual-refresh.mjs`). */
@@ -684,13 +694,14 @@ const MEASURED_RANKS = ["all", "epic", "legend", "mythic", "honor", "glory"];
 /** Game identifier to slug table, from the same endpoint as the rest. */
 async function heroTableById(heroes) {
   // Game identifier to slug table, from the same endpoint as the rest.
-  const response = await fetch(`${STATS}/heroes?size=200`, {
-    headers: { "User-Agent": UA },
-    signal: AbortSignal.timeout(30000),
-  });
-  if (!response.ok) throw new Error(`Hero table unavailable: HTTP ${response.status}`);
+  let answer;
+  try {
+    answer = await arena.json(`${STATS}/heroes?size=200`, { required: true });
+  } catch (error) {
+    throw new Error(`Hero table unavailable: ${error.message}`);
+  }
 
-  const records = (await response.json())?.data?.records ?? [];
+  const records = answer?.data?.records ?? [];
   const byId = new Map();
   const known = new Map(heroes.map((h) => [h.slug, h]));
   for (const r of records) {
@@ -708,18 +719,8 @@ async function heroTableById(heroes) {
  * JSON from an API address, or null if it does not answer. A transient error
  * (overload, timeout) deserves two more attempts, spaced out.
  */
-async function jsonFrom(url, attempts = 3) {
-  for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    try {
-      const rep = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(20000) });
-      if (rep.ok) return await rep.json();
-      if (rep.status === 404) return null;
-    } catch {
-      // retry
-    }
-    if (attempt < attempts) await pause(1000 * 2 ** attempt);
-  }
-  return null;
+function jsonFrom(url, attempts = 3) {
+  return arena.json(url, { attempts });
 }
 
 /**
@@ -867,7 +868,6 @@ async function combosArena(heroes, skillsArena, skillsSite, icons) {
       console.warn(`\n    API silent for ${silent} heroes: stopping combos`);
       break;
     }
-    await pause(200);
   }
   process.stdout.write("\n");
   return output;
@@ -944,7 +944,6 @@ async function duosArena(heroes, byId) {
       break;
     }
     process.stdout.write(`\r    duos ${i + 1}/${heroes.length}`);
-    await pause(250);
   }
   process.stdout.write("\n");
   return output;
@@ -1048,7 +1047,6 @@ async function teammatesAndTrends(heroes, byId) {
       break;
     }
     process.stdout.write(`\r    teammates and trends ${i + 1}/${heroes.length}`);
-    await pause(300);
   }
   process.stdout.write("\n");
   return { teammates, trends, duration };
@@ -1069,13 +1067,10 @@ async function actualCounters(heroes) {
   /** A hero's counters in one rank, or null if the API has nothing for it. */
   async function countersOfRank(h, rank) {
     try {
-      const rep = await fetch(
-        `${STATS}/academy/heroes/${encodeURIComponent(h.name)}/counters?rank=${rank}`,
-        { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(20000) },
-      );
-      if (!rep.ok) return null;
+      const answer = await jsonFrom(`${STATS}/academy/heroes/${encodeURIComponent(h.name)}/counters?rank=${rank}`);
+      if (!answer) return null;
 
-      const block = (await rep.json())?.data?.records?.[0]?.data;
+      const block = answer?.data?.records?.[0]?.data;
       const opponents = Array.isArray(block?.sub_hero) ? block.sub_hero : [];
       if (opponents.length === 0) return null;
 
@@ -1121,7 +1116,6 @@ async function actualCounters(heroes) {
     if (Object.keys(byRank).length > 0) output[h.slug] = byRank;
 
     process.stdout.write(`\r    counters ${i + 1}/${heroes.length}`);
-    await pause(150);
   }
 
   process.stdout.write("\n");
@@ -1148,12 +1142,13 @@ const API_LANES = { Gold: "gold", Exp: "exp", Mid: "mid", Jungle: "jungle", Roam
  */
 async function buildsActual(heroes) {
   const table = async (path) => {
-    const rep = await fetch(`${STATS}/academy/${path}?size=200`, {
-      headers: { "User-Agent": UA },
-      signal: AbortSignal.timeout(30000),
-    });
-    if (!rep.ok) throw new Error(`Table ${path} unavailable: HTTP ${rep.status}`);
-    return ((await rep.json())?.data?.records ?? []).map((r) => r?.data).filter(Boolean);
+    let answer;
+    try {
+      answer = await arena.json(`${STATS}/academy/${path}?size=200`, { required: true });
+    } catch (error) {
+      throw new Error(`Table ${path} unavailable: ${error.message}`);
+    }
+    return (answer?.data?.records ?? []).map((r) => r?.data).filter(Boolean);
   };
   const [talents, spells, equipmentList] = await Promise.all([
     table("emblems"),
@@ -1179,13 +1174,10 @@ async function buildsActual(heroes) {
 
   async function buildsOfRank(h, l, lane, rank) {
     try {
-      const rep = await fetch(
-        `${STATS}/academy/heroes/${encodeURIComponent(h.name)}/builds?rank=${rank}&lane=${lane}`,
-        { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(20000) },
-      );
-      if (!rep.ok) return null;
+      const answer = await jsonFrom(`${STATS}/academy/heroes/${encodeURIComponent(h.name)}/builds?rank=${rank}&lane=${lane}`);
+      if (!answer) return null;
 
-      const data = (await rep.json())?.data?.records?.[0]?.data;
+      const data = answer?.data?.records?.[0]?.data;
       if (data?.real_road != null) laneByRoute.set(String(data.real_road), l);
       const list = data?.build;
       if (!Array.isArray(list) || list.length === 0) return null;
@@ -1216,12 +1208,9 @@ async function buildsActual(heroes) {
   /** Raw player guides with full equipment: names are resolved at the end. */
   async function heroGuides(h) {
     try {
-      const rep = await fetch(
-        `${STATS}/academy/heroes/${encodeURIComponent(h.name)}/recommended?size=100`,
-        { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(30000) },
-      );
-      if (!rep.ok) return [];
-      return ((await rep.json())?.data?.records ?? []).flatMap((r) => {
+      const answer = await jsonFrom(`${STATS}/academy/heroes/${encodeURIComponent(h.name)}/recommended?size=100`);
+      if (!answer) return [];
+      return (answer?.data?.records ?? []).flatMap((r) => {
         const d = r?.data?.data;
         const equipment = (d?.equips ?? [])
           .map((e) => e?.equip_ids)
@@ -1267,7 +1256,6 @@ async function buildsActual(heroes) {
     guidesRaw[h.slug] = await pendingGuides;
 
     process.stdout.write(`\r    builds ${i + 1}/${heroes.length}`);
-    await pause(150);
   }
 
   process.stdout.write("\n");
@@ -1327,12 +1315,11 @@ async function rankingPayload(rank) {
       // Not relayed: ask the API.
     }
   }
-  const response = await fetch(`${STATS}/heroes/rank?size=200&rank=${rank}`, {
-    headers: { "User-Agent": UA },
-    signal: AbortSignal.timeout(30000),
-  });
-  if (!response.ok) throw new Error(`Statistics unavailable (${rank}): HTTP ${response.status}`);
-  return response.json();
+  try {
+    return await arena.json(`${STATS}/heroes/rank?size=200&rank=${rank}`, { required: true });
+  } catch (error) {
+    throw new Error(`Statistics unavailable (${rank}): ${error.message}`);
+  }
 }
 
 /**
@@ -1397,13 +1384,14 @@ async function ranking(heroes) {
 async function relations(heroes) {
   const bySlug = new Map(heroes.map((h) => [h.slug, h]));
 
-  const response = await fetch(`${STATS}/heroes?size=200`, {
-    headers: { "User-Agent": UA },
-    signal: AbortSignal.timeout(30000),
-  });
-  if (!response.ok) throw new Error(`Relations unavailable: HTTP ${response.status}`);
+  let answer;
+  try {
+    answer = await arena.json(`${STATS}/heroes?size=200`, { required: true });
+  } catch (error) {
+    throw new Error(`Relations unavailable: ${error.message}`);
+  }
 
-  const records = (await response.json())?.data?.records ?? [];
+  const records = answer?.data?.records ?? [];
 
   // API identifier to site slug table, built from the names.
   const byId = new Map();
@@ -1744,7 +1732,6 @@ async function fetchArenaSkills(heroes) {
     if (official) lanes[h.slug] = official;
 
     process.stdout.write(`\r    arena skills ${i + 1}/${heroes.length}`);
-    await pause(200);
   }
 
   process.stdout.write("\n");
