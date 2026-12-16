@@ -330,7 +330,7 @@ test.describe("nickname generator", () => {
 
   test("a style is copied to the clipboard", async ({ page }) => {
     await page.goto("/fr/tools/nickname");
-    const field = page.getByLabel(/votre pseudo/i);
+    const field = page.getByRole("textbox", { name: /votre pseudo/i });
     // Mathematical bold: L, e, o.
     const bold = String.fromCodePoint(0x1d400 + 11, 0x1d41a + 4, 0x1d41a + 14);
     const copy = page.getByRole("button", { name: /^copier le style gras$/i });
@@ -354,7 +354,7 @@ test.describe("nickname generator", () => {
     // No share sheet: the link goes to the clipboard.
     await page.addInitScript(() => Object.defineProperty(Navigator.prototype, "share", { value: undefined, configurable: true }));
     await page.goto("/fr/tools/nickname");
-    const field = page.getByLabel(/votre pseudo/i);
+    const field = page.getByRole("textbox", { name: /votre pseudo/i });
     // Bold fraktur L, e, o between two crowns.
     const royal = `♛${String.fromCodePoint(0x1d56c + 11, 0x1d586 + 4, 0x1d586 + 14)}♛`;
     const preset = page.getByRole("button", { name: /royal$/i });
@@ -371,7 +371,7 @@ test.describe("nickname generator", () => {
     expect(link).toMatch(/\/fr\/tools\/nickname\?n=Leo&s=boldFraktur&d=crown$/);
 
     await page.goto(link);
-    await expect(page.getByLabel(/votre pseudo/i)).toHaveValue("Leo");
+    await expect(page.getByRole("textbox", { name: /votre pseudo/i })).toHaveValue("Leo");
     await expect(page.getByRole("button", { name: /royal$/i })).toHaveAttribute("aria-pressed", "true");
   });
 });
