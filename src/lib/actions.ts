@@ -114,8 +114,10 @@ export async function checkCode(_previous: State, data: FormData): Promise<State
   const result = await connectGame(roleId, zoneId, code);
 
   if (!result.ok) {
-    // The service was down: the code was not judged, the attempt is given back.
-    if (result.reason === "loginForm.errors.unavailable") refundAttempt(roleId, zoneId);
+    // The service was down or too slow: the code was not judged, the attempt is given back.
+    if (result.reason === "loginForm.errors.unavailable" || result.reason === "loginForm.errors.slow") {
+      refundAttempt(roleId, zoneId);
+    }
     return {
       error: result.reason,
       codeSent: true,

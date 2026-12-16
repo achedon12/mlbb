@@ -6123,6 +6123,7 @@
       "code": "Panjang kode harus empat digit.",
       "unknown": "Tidak ada akun yang cocok dengan nama pengguna dan server ini.",
       "unavailable": "Layanan ini untuk sementara tidak tersedia.",
+      "slow": "Layanan game terlalu lama merespons. Coba lagi sebentar lagi.",
       "wrongCode": "Kode salah atau kedaluwarsa.",
       "tooMany": "Terlalu banyak upaya. Tunggu beberapa menit, lalu coba lagi.",
       "tooManyAttempts": "Terlalu banyak kode buruk. Minta kode baru untuk mencoba lagi."

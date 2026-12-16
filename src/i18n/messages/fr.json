@@ -6123,6 +6123,7 @@
       "code": "Le code doit comporter quatre chiffres.",
       "unknown": "Aucun compte ne correspond à cet identifiant et ce serveur.",
       "unavailable": "Le service est momentanément indisponible.",
+      "slow": "Le service du jeu met trop de temps à répondre. Réessayez dans un instant.",
       "wrongCode": "Code incorrect ou expiré.",
       "tooMany": "Trop de tentatives. Patientez quelques minutes, puis réessayez.",
       "tooManyAttempts": "Trop de codes erronés. Demandez un nouveau code pour réessayer."
