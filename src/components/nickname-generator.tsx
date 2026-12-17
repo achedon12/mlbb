@@ -373,8 +373,9 @@ export function NicknameGenerator() {
         {/* min-w-0: a fieldset is as wide as its content by default, and the scrolling row would widen the page. */}
         <fieldset className="mt-4 min-w-0">
           <legend className="text-xs uppercase tracking-wide text-chalk-500">{t("pages.nicknameUI.decorations")}</legend>
-          {/* One scrolling row on a phone (the last tile cut at the edge shows there is more); a grid above. */}
-          <div className="-mx-1 mt-2 flex gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:grid sm:grid-cols-7 sm:overflow-visible sm:px-0 sm:pb-0">
+          {/* One scrolling row on a phone (the last tile cut at the edge shows there is more); a grid above.
+              contain-inline-size: its tiles must not count in the width of the page's flex and grid parents. */}
+          <div className="-mx-1 mt-2 flex [contain:inline-size] gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:grid sm:grid-cols-7 sm:overflow-visible sm:px-0 sm:pb-0">
             {DECORATIONS.map((d) => {
               const active = d.key === decoration.key;
               return (
