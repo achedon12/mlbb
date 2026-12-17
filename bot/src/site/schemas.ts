@@ -120,6 +120,15 @@ const tempVoiceSetting = z
   })
   .catch({ hubs: [] });
 
+/** Activity levels and streak reminders: off unless the server turned them on. */
+export const levelsSetting = z
+  .object({
+    on: z.boolean().catch(false),
+    channelId: snowflake.nullable().catch(null),
+    streakReminders: z.boolean().catch(false),
+  })
+  .catch({ on: false, channelId: null, streakReminders: false });
+
 export const guildSettings = unwrap(
   z.preprocess(
     // Settings may list the announcement types at the top level or under
@@ -146,6 +155,7 @@ export const guildSettings = unwrap(
       goodbye: greetingSetting.default({ channelId: null, message: null, failing: false }),
       autoRoles: autoRoleSetting.default({ roleIds: [], botRoleIds: [], failing: false, configuredBy: null }),
       tempVoice: tempVoiceSetting.default({ hubs: [] }),
+      levels: levelsSetting.default({ on: false, channelId: null, streakReminders: false }),
     }),
   ),
 );
@@ -166,6 +176,7 @@ export const DEFAULT_SETTINGS: GuildSettings = {
   goodbye: { channelId: null, message: null, failing: false },
   autoRoles: { roleIds: [], botRoleIds: [], failing: false, configuredBy: null },
   tempVoice: { hubs: [] },
+  levels: { on: false, channelId: null, streakReminders: false },
 };
 
 /** A voice channel the bot created from a hub, as the site keeps it. */

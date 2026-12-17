@@ -30,7 +30,7 @@ Object.assign(process.env, {
 
 type Settings = Record<string, unknown>;
 type Post = Record<string, unknown> & { messageId: string; guildId: string; createdAt: Date };
-const store = vi.hoisted(() => ({ settings: new Map<string, Settings>(), posts: [] as Post[] }));
+const store = vi.hoisted(() => ({ settings: new Map<string, Settings>(), posts: [] as Post[], credits: [] as { messageId: string; authorId: string }[], active: "" }));
 vi.mock("@/lib/db", () => {
   const guilds: Record<string, { leftAt: Date | null }> = {
     "111111111111111111": { leftAt: null },
@@ -60,6 +60,15 @@ vi.mock("@/lib/db", () => {
         const next = current ? { ...current, ...update } : { ...create };
         store.settings.set(where.guildId, next);
         return pick(next);
+      }),
+    },
+    dailyResult: { findFirst: vi.fn(async ({ where }: { where: { discordUserId: { in: string[] } } }) => (where.discordUserId.in.includes(store.active) ? { day: "2026-12-17" } : null)) },
+    prediction: { findFirst: vi.fn(async () => null) },
+    lfgCredit: {
+      createMany: vi.fn(async ({ data }: { data: { messageId: string; authorId: string }[] }) => {
+        const fresh = data.filter((d) => !store.credits.some((c) => c.messageId === d.messageId));
+        store.credits.push(...fresh);
+        return { count: fresh.length };
       }),
     },
     lfgPost: {
@@ -188,7 +197,15 @@ describe("the bot's client against the routes", () => {
   it("keeps open posts until they close, per server", async () => {
     const client = api();
     await client.lfgSave(botPost());
+    expect(store.credits).toEqual([]);
+    // A joiner with no activity of their own (an alt) earns nothing.
     await client.lfgSave(botPost({ members: [{ id: AUTHOR, badge: ROLE }, { id: MEMBER, badge: null }] }));
+    expect(store.credits).toEqual([]);
+    store.active = MEMBER;
+    await client.lfgSave(botPost({ members: [{ id: AUTHOR, badge: ROLE }, { id: MEMBER, badge: null }] }));
+    await client.lfgSave(botPost({ members: [{ id: AUTHOR, badge: ROLE }, { id: MEMBER, badge: null }] }));
+    // A group that players joined is credited to its author once, for the levels.
+    expect(store.credits).toEqual([expect.objectContaining({ messageId: "444444444444444441", authorId: AUTHOR })]);
     const listed = await client.lfgList(GUILD);
     expect(listed).toEqual([botPost({ members: [{ id: AUTHOR, badge: ROLE }, { id: MEMBER, badge: null }] })]);
     expect(await client.lfgList(OTHER_GUILD)).toEqual([]);

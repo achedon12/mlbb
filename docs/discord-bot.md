@@ -161,6 +161,11 @@ Everything is free: no plans, no paywall, no payment code.
 - `DailyResult`: guildId, day, game (`mlbbdle-classic`, `mlbbdle-skill`,
   `quiz`), discordUserId, discordUserName, guesses/points, createdAt. Unique
   (guildId, day, game, discordUserId). For the server leaderboards.
+- `CommunityLevel` (guildId + discordUserId), `LfgCredit`, `StreakReminder`:
+  activity levels and streak reminders, see `src/lib/community-levels/`
+  (XP rules and curve in `logic.ts`). Off per server until `/levels setup`
+  (or the dashboard) turns them on (`GuildSettings.levelsOn`,
+  `levelUpChannelId`, `streakRemindersOn`, `levelRoles`).
 - `ProfileCard`: discordKey (PK, a hash of the Discord id), accountId
   (unique, the community's hash of the in-game id and server), public,
   showId, snapshot (JSON), snapshotAt, linkedAt. The `/profile` card, see
@@ -246,6 +251,11 @@ Everything is free: no plans, no paywall, no payment code.
   bot's hourly round reads this, never every server's settings.
 - `POST /api/bot/daily/results`, `GET /api/bot/daily/leaderboard?guild=&game=&period=day|week|all`
   (summed per player by the database; "all" reads the last 366 days).
+- `GET  /api/bot/levels?user=` (level, XP, streak) or `?guild=&user=[&home=1]`
+  (a server's leaderboard); `POST /api/bot/levels` `sync` / `done` /
+  `release` (level-ups, each claimed). `GET|POST /api/bot/guilds/:id/levels`
+  (the server's levels settings and roles). `GET /api/bot/streaks` (today's
+  reminders), `POST` `claim` (once per member and day) / `set` (opt in or out).
 - `GET  /api/bot/profile?user=&viewer=&locale=` → the `/profile` card of
   `user` asked by `viewer`, as `image/png`, or `{reason}` in JSON when
   there is none to show (`notLinked`, `stale`, `unavailable`,

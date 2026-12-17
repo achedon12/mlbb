@@ -1,9 +1,12 @@
-import { ActionRowBuilder, AttachmentBuilder, MessageFlags, type ButtonBuilder, type ChatInputCommandInteraction, type EmbedBuilder } from "discord.js";
+import { ActionRowBuilder, AttachmentBuilder, MessageFlags, type APIEmbed, type ButtonBuilder, type ChatInputCommandInteraction, type EmbedBuilder } from "discord.js";
+import { activityEmbed } from "../community/levels.js";
+import { log } from "../log.js";
 import { optionName, slash, userOption } from "../discord/builders.js";
-import type { Command } from "../discord/types.js";
+import type { Command, Context } from "../discord/types.js";
 import { dexNote, linkButton, plain, type View } from "../embeds/common.js";
 import { NotFoundError, SiteUnavailableError } from "../site/http.js";
 import type { ProfileCard } from "../site/internal-api.js";
+import { levelsApi } from "../site/levels.js";
 
 /**
  * /profile [user]: a member's Mobile Legends profile card, as an image drawn
@@ -16,7 +19,8 @@ import type { ProfileCard } from "../site/internal-api.js";
  *
  * The card goes to the channel; every "no" (not linked, figures too old,
  * private, too many tries) is only shown to the member who asked, with the
- * way to fix it when there is one.
+ * way to fix it when there is one. In a server with levels on, the member's
+ * level, XP and daily game streak come with it (alone when there is no card).
  */
 
 /** Where the card is linked, updated and set: the account page's section. */
@@ -24,18 +28,22 @@ export const CARD_PATH = "/account#discord-card";
 export const CARD_FILE = "mlbbdex-profile.png";
 
 export type ProfileReply =
-  | { visibility: "channel"; files: AttachmentBuilder[]; components: ActionRowBuilder<ButtonBuilder>[] }
+  | { visibility: "channel"; files: AttachmentBuilder[]; embeds: APIEmbed[]; components: ActionRowBuilder<ButtonBuilder>[] }
   | { visibility: "private"; embeds: EmbedBuilder[]; components: ActionRowBuilder<ButtonBuilder>[] };
 
 /** What to answer, from the site's verdict: pure, for the tests. */
-export function profileReply(view: View, card: ProfileCard | "siteDown", o: { own: boolean; targetName: string }): ProfileReply {
+export function profileReply(view: View, card: ProfileCard | "siteDown", o: { own: boolean; targetName: string }, activity: APIEmbed | null = null): ProfileReply {
   const row = (label: string) => [new ActionRowBuilder<ButtonBuilder>().addComponents(linkButton(label, view.link(CARD_PATH)))];
   if (card !== "siteDown" && "png" in card) {
     const file = new AttachmentBuilder(card.png, {
       name: CARD_FILE,
       description: view.t("ui.profile.alt", { name: o.targetName }).slice(0, 1024),
     });
-    return { visibility: "channel", files: [file], components: row(view.t(o.own ? "ui.profile.manageButton" : "ui.profile.getYours")) };
+    return { visibility: "channel", files: [file], embeds: activity ? [activity] : [], components: row(view.t(o.own ? "ui.profile.manageButton" : "ui.profile.getYours")) };
+  }
+  if (activity && card !== "siteDown") {
+    const fix = o.own && (card.reason === "notLinked" || card.reason === "stale");
+    return { visibility: "channel", files: [], embeds: [activity], components: fix ? row(view.t(card.reason === "stale" ? "ui.profile.updateButton" : "ui.profile.linkButton")) : [] };
   }
   const say = (text: string, button?: string): ProfileReply => ({
     visibility: "private",
@@ -61,11 +69,23 @@ export function profileReply(view: View, card: ProfileCard | "siteDown", o: { ow
 /** The deferred reply was public: a private answer replaces it with an ephemeral follow-up. */
 async function send(interaction: ChatInputCommandInteraction, reply: ProfileReply): Promise<void> {
   if (reply.visibility === "channel") {
-    await interaction.editReply({ files: reply.files, components: reply.components, allowedMentions: { parse: [] } });
+    await interaction.editReply({ files: reply.files, embeds: reply.embeds, components: reply.components, allowedMentions: { parse: [] } });
     return;
   }
   await interaction.deleteReply().catch(() => undefined);
   await interaction.followUp({ embeds: reply.embeds, components: reply.components, flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
+}
+
+/** The level embed, in a server with levels on; null anywhere else or when the site cannot say. */
+async function activityFor(interaction: ChatInputCommandInteraction, site: NonNullable<Context["services"]["site"]>, userId: string, name: string, view: View): Promise<APIEmbed | null> {
+  if (!interaction.guildId) return null;
+  try {
+    if (!(await site.settings(interaction.guildId)).levels.on) return null;
+    return activityEmbed(view, await levelsApi(site).member(userId), name);
+  } catch (error) {
+    log.info("profile level unavailable", { error: error instanceof Error ? error.message : String(error) });
+    return null;
+  }
 }
 
 export const profile: Command = {
@@ -87,6 +107,7 @@ export const profile: Command = {
       await send(interaction, profileReply(ctx, { reason: "unavailable" }, { own: false, targetName }));
       return;
     }
+    const activity = activityFor(interaction, site, target.id, targetName, ctx);
     let card: ProfileCard | "siteDown";
     try {
       card = await site.profileCard(target.id, interaction.user.id);
@@ -94,6 +115,6 @@ export const profile: Command = {
       if (!(error instanceof SiteUnavailableError) && !(error instanceof NotFoundError)) throw error;
       card = "siteDown";
     }
-    await send(interaction, profileReply(ctx, card, { own, targetName }));
+    await send(interaction, profileReply(ctx, card, { own, targetName }, await activity));
   },
 };

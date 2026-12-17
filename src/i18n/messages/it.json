@@ -4084,6 +4084,8 @@
         "mlbbdle": "L'MLBBdle del giorno, in modalità classica o abilità.",
         "quiz": "Il quiz del giorno, con pulsanti per rispondere.",
         "leaderboard": "La classifica del server nei giochi del giorno: oggi, questa settimana o di sempre.",
+        "levels": "I livelli di attività del server: classifica e impostazioni per gli amministratori. L'XP arriva dai giochi del giorno, dai pronostici e dai gruppi, mai dalla chat.",
+        "reminders": "Attiva o disattiva il messaggio privato serale quando la tua serie di giochi del giorno sta per finire.",
         "servertime": "L'ora del server di gioco e i conti alla rovescia dei reset.",
         "setup": "Link al pannello di controllo del server (serve il permesso Gestisci server).",
         "recap": "Un riepilogo settimanale ogni domenica sera nel canale scelto (serve il permesso Gestisci server).",

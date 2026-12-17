@@ -4084,6 +4084,8 @@
         "mlbbdle": "Today's MLBBdle, in classic or skill mode.",
         "quiz": "Today's quiz, with buttons to answer.",
         "leaderboard": "The server's daily games leaderboard: today, this week or all time.",
+        "levels": "The server's activity levels: leaderboard, and settings for admins. XP comes from the daily games, predictions and groups, never from chat.",
+        "reminders": "Turn on or off the evening DM sent when your daily game streak is about to end.",
         "servertime": "The game server time and the reset countdowns.",
         "setup": "Link to the server's dashboard (Manage Server permission required).",
         "recap": "A weekly recap every Sunday evening in the channel you choose (Manage Server permission required).",

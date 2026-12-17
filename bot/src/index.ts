@@ -17,6 +17,8 @@ import { communityEventsApi } from "./site/community-events.js";
 import { WeeklyRecapManager, restRecapDiscord } from "./managers/weekly-recap.js";
 import { recapApi } from "./site/recap.js";
 import { Fleet } from "./managers/fleet.js";
+import { LevelsManager, restLevelsDiscord } from "./managers/levels.js";
+import { levelsApi } from "./site/levels.js";
 import { ListingPoster, postCommandsToDbl } from "./managers/listing.js";
 import { COMMANDS } from "./commands/index.js";
 import { classifyError, errorLabel, restPoster } from "./managers/poster.js";
@@ -178,6 +180,17 @@ const weeklyRecap = site
       supportGuildId: config.SUPPORT_GUILD_ID,
     })
   : null;
+// Activity levels and streak reminders: in every server that turned them on.
+const levels = site
+  ? new LevelsManager({
+      api: levelsApi(site),
+      discord: restLevelsDiscord(rest),
+      roles: restRoles(rest, clientId),
+      ownsChannel,
+      siteUrl: config.SITE_URL,
+      home: config.SUPPORT_GUILD_ID ?? null,
+    })
+  : null;
 const listing = new ListingPoster(clientId, { topgg: config.TOPGG_TOKEN, dbl: config.DBL_TOKEN, dbotsgg: config.DBOTSGG_TOKEN }, async () => ({
   guilds: (await fleet.guilds()).length,
   shards: fleet.shardCount,
@@ -288,6 +301,7 @@ async function shutdown(signal: string): Promise<void> {
   listing.stop();
   tierVoteChallenge?.stop();
   weeklyRecap?.stop();
+  levels?.stop();
   if (fullSyncTimer) clearInterval(fullSyncTimer);
   server.close();
   // Each shard flushes its command logs on SIGTERM before leaving.
@@ -318,6 +332,7 @@ communityEvents?.start();
 listing.start();
 tierVoteChallenge?.start();
 weeklyRecap?.start();
+levels?.start();
 // Once per start: discordbotlist.com lists the commands from what it was
 // last sent, so a deploy that changed them shows there too.
 if (config.DBL_TOKEN) void postCommandsToDbl(clientId, config.DBL_TOKEN, COMMANDS.map((c) => c.data()));

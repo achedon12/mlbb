@@ -59,6 +59,13 @@ export interface AutoRoleSetting {
   configuredBy: string | null;
 }
 
+/** Activity levels and streak reminders: off by default; `channelId` null posts no level-ups (roles only). */
+export interface LevelsSetting {
+  on: boolean;
+  channelId: string | null;
+  streakReminders: boolean;
+}
+
 /** What `GET /api/bot/guilds/:id/settings` answers. */
 export type GuildSettingsView = {
   guildId: string;
@@ -73,6 +80,7 @@ export type GuildSettingsView = {
   /** The Sunday recap's channel; null: off. */
   weeklyRecapChannelId: string | null;
   autoRoles: AutoRoleSetting;
+  levels: LevelsSetting;
 } & Record<AnnouncementType, AnnouncementSetting> &
   Record<GreetingKind, GreetingSetting>;
 
@@ -93,6 +101,10 @@ export type SettingsRow = {
   autoRoleFailing: boolean;
   autoRoleFailReason: string | null;
   autoRolesConfiguredBy: string | null;
+  // Optional: a save without `levels` leaves them as they are.
+  levelsOn?: boolean;
+  levelUpChannelId?: string | null;
+  streakRemindersOn?: boolean;
 } & { [K in `${AnnouncementType}ChannelId` | `${AnnouncementType}RoleId`]: string | null } & {
   [K in `${AnnouncementType}Failing`]: boolean;
 } & { [K in `${GreetingKind}ChannelId` | `${GreetingKind}Message`]: string | null } & {
@@ -140,6 +152,7 @@ export function settingsView(guildId: string, row: SettingsRow | null): GuildSet
       failReason: row?.autoRoleFailing ? asFailure(row.autoRoleFailReason) : null,
       configuredBy: row?.autoRolesConfiguredBy ?? null,
     },
+    levels: { on: row?.levelsOn ?? false, channelId: row?.levelUpChannelId ?? null, streakReminders: row?.streakRemindersOn ?? false },
   };
 }
 
@@ -189,6 +202,8 @@ export const settingsInput = z
     goodbye: greetingInput,
     /** `roleIds` for the people who join, `botRoleIds` for the bots added. */
     autoRoles: z.object({ roleIds: autoRoleIds, botRoleIds: autoRoleIds }).strict(),
+    // Absent from a dashboard page without the levels section: unchanged.
+    levels: z.object({ on: z.boolean(), channelId: optionalId, streakReminders: z.boolean() }).strict().optional(),
   })
   .strict();
 export type SettingsInput = z.infer<typeof settingsInput>;
@@ -224,6 +239,8 @@ export function checkAgainstGuild(
   const updates = value.botUpdates.channelId;
   if (updates && !channels.has(updates)) return { ok: false, field: "botUpdates.channelId" };
   if (value.weeklyRecapChannelId && !channels.has(value.weeklyRecapChannelId)) return { ok: false, field: "weeklyRecapChannelId" };
+  const levels = value.levels?.channelId;
+  if (levels && !channels.has(levels)) return { ok: false, field: "levels.channelId" };
   for (const kind of GREETING_KINDS) {
     const id = value[kind].channelId;
     if (id && !channels.has(id)) return { ok: false, field: `${kind}.channelId` };
@@ -312,6 +329,11 @@ export function settingsRow(input: SettingsInput, autoRoles: AutoRoleWrite = OFF
     autoRolesConfiguredBy: autoRoles.configuredBy,
   } as SettingsRow;
   if (input.weeklyRecapChannelId !== undefined) row.weeklyRecapChannelId = input.weeklyRecapChannelId;
+  if (input.levels) {
+    row.levelsOn = input.levels.on;
+    row.levelUpChannelId = input.levels.channelId;
+    row.streakRemindersOn = input.levels.streakReminders;
+  }
   for (const type of ANNOUNCEMENT_TYPES) {
     row[`${type}ChannelId`] = input.announcements[type].channelId;
     row[`${type}RoleId`] = input.announcements[type].roleId;

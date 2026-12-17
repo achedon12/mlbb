@@ -4084,6 +4084,8 @@
         "mlbbdle": "El MLBBdle del día, en modo clásico o habilidad.",
         "quiz": "El quiz del día, con botones para responder.",
         "leaderboard": "La clasificación del servidor en los juegos del día: hoy, esta semana o histórica.",
+        "levels": "Los niveles de actividad del servidor: clasificación y ajustes para los administradores. La XP viene de los juegos del día, los pronósticos y los grupos, nunca del chat.",
+        "reminders": "Activa o desactiva el mensaje privado de la tarde cuando tu racha de juegos del día está a punto de terminar.",
         "servertime": "La hora del servidor del juego y las cuentas atrás de los reinicios.",
         "setup": "Enlace al panel de control del servidor (requiere el permiso Gestionar servidor).",
         "recap": "Un resumen semanal cada domingo por la noche en el canal que elijas (requiere el permiso Gestionar servidor).",
