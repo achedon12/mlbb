@@ -1,11 +1,4 @@
-/**
- * Sample responses from the player statistics API (arena.rone.dev).
- *
- * Taken from the examples of the service's OpenAPI schema, then extended:
- * several heroes and matches, damaged entries such as the service can return,
- * and the detail of a ten-player match. None was captured on a real account —
- * logging in requires a code received in the game's inbox.
- */
+/** Sample arena.rone.dev responses, from its OpenAPI examples, extended; none captured from a real account. */
 
 /** Fictional player, with the sample id of the login form. */
 export const ME = { roleId: 123456789, zoneId: 6021 };
@@ -47,10 +40,8 @@ export const STATS = {
 export const SEASONS = { code: 0, message: "Success", data: { sids: [40, 39, 38, 37] } };
 
 /**
- * `/api/user/matches`, as raw text: cursor and ids exceed 2^53 and must not be
- * rounded when read. The second match only has its numeric `bid`; the two
- * before last are unreadable; the last one mixes strings, milliseconds and an
- * unknown outcome.
+ * Raw text: cursor and ids exceed 2^53. The second match only has a numeric `bid`, the two before
+ * last are unreadable, the last mixes strings, milliseconds and an unknown outcome.
  */
 export const MATCHES_TEXT = `{"code":0,"message":"Success","traceID":"53cd62802d24dc512ffd908e1d6d06bc","data":{
 "pageInfo":{"nextCursor":4143043017340290910,"hasNext":true,"count":7},
@@ -75,10 +66,7 @@ export const MATCHES_END = {
   data: { pageInfo: { nextCursor: "", hasNext: false, count: 0 }, result: [] },
 };
 
-/**
- * `/api/user/heroes/frequent`. The empty cursor with `hasNext` true comes
- * straight from the schema example.
- */
+/** The empty cursor with `hasNext` true comes straight from the schema example. */
 export const FREQUENT_HEROES = {
   code: 0,
   message: "Success",
@@ -113,11 +101,7 @@ export const DETAIL_SCHEMA = {
   },
 };
 
-/**
- * A match from `/api/user/matches`, in the schema format: `res` 1 win, 0 loss,
- * null missing outcome; `lid` the position, null when the service does not
- * give it.
- */
+/** `res` 1 win, 0 loss, null unknown; `lid` the position, null when not given. */
 export function matchRaw(i: number, hid: number, lid: number | null, res: 0 | 1 | null, ts: number | null) {
   return {
     sid: 40, bid_s: `41327177398680${String(i).padStart(5, "0")}`, hid, k: 5, d: 3, a: 7, lid, s: 800, mvp: 0, res, ts,
@@ -125,30 +109,20 @@ export function matchRaw(i: number, hid: number, lid: number | null, res: 0 | 1 
   };
 }
 
-/**
- * Page of `/api/user/matches` as raw text, with an unquoted numeric cursor as
- * the service returns it: it exceeds 2^53 and must survive reading.
- */
+/** The unquoted numeric cursor exceeds 2^53 and must survive reading. */
 export function pageHistory(matches: object[], next: string | null) {
   const pageInfo = { nextCursor: next ?? "", hasNext: next !== null, count: matches.length };
   const text = JSON.stringify({ code: 0, message: "Success", data: { pageInfo, result: matches } });
   return text.replace(/"nextCursor":"(\d+)"/, '"nextCursor":$1');
 }
 
-/**
- * Season history, from the oldest match to the most recent: 4 losses, 7 wins,
- * 1 loss, 14 alternating matches, then 4 wins. 30 matches, 18 wins; form 7 out
- * of the last 10.
- */
+/** 30 matches, 18 wins; form 7 out of the last 10. */
 export const STORY = "DDDDVVVVVVVD" + "VDVDVDVDVDVDVD" + "VVVV";
 
 /** Start of the history: four matches per day from 1 March 2026. */
 export const START_STORY = Date.UTC(2026, 2, 1) / 1000;
 
-/**
- * `STORY` in the service format, from the most recent to the oldest. A match
- * with an unknown outcome is slipped in, another has no date.
- */
+/** `STORY` most recent first, with one unknown outcome and one undated match. */
 export function historyRaw() {
   const timer = STORY.split("").map((c, i) =>
     matchRaw(i, [84, 20, 17, 36][i % 4], [4, 3, 4, 2][i % 4], c === "V" ? 1 : 0, START_STORY + i * 6 * 3600),

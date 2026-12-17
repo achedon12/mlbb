@@ -1,12 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-/**
- * The gates in front of the bot routes, exercised as requests: the internal
- * API's signature gate, and the dashboard's settings write and test post
- * (origin, session, live permission check, ids checked against the server
- * in the path).
- */
-
 const SECRET = "a".repeat(64);
 const SESSION_SECRET = "b".repeat(64);
 const GUILD = "111111111111111111";
@@ -376,9 +369,7 @@ describe("dashboard settings write", () => {
 });
 
 describe("dashboard page views", () => {
-  // Each view asks the bot, and listing a user's servers costs the bot one
-  // Discord member lookup per server it is in: one signed-in account
-  // refreshing in a loop must not be able to keep the bot busy for everyone.
+  // Listing a user's servers costs the bot one Discord lookup per server: a refresh loop must not tie it up.
   it("are capped per account and per address", async () => {
     const { dashboardReadAllowed, DASHBOARD_READS_PER_USER, DASHBOARD_READS_PER_ADDRESS } = await import("@/lib/bot/dashboard-guard");
     for (let i = 0; i < DASHBOARD_READS_PER_USER; i += 1) expect(dashboardReadAllowed(USER, "203.0.113.7")).toBe(true);

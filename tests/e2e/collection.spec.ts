@@ -1,11 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
-/**
- * The collection tool, signed out: the browser save, the shortcuts, the
- * backup file both ways, and the inline confirmation that replaced the
- * browser's dialog.
- */
 test("the collection tool saves in the browser, exports and imports a backup", async ({ page }) => {
   await page.goto("/en/tools/collection");
   const search = page.getByRole("searchbox", { name: /search a hero or a skin/i });
@@ -43,12 +38,7 @@ test("the collection tool saves in the browser, exports and imports a backup", a
   await expect(page.getByRole("progressbar", { name: "Heroes" })).toHaveAttribute("aria-valuenow", "1");
 });
 
-/**
- * Signed in, against a stand-in for the account route (the game's login
- * cannot run in a test): the first visit merges both copies and saves the
- * union, a tick is sent on its own, and a save refused because another
- * device moved on is merged and sent again.
- */
+/** Against a stand-in for the account route: the game's login cannot run in a test. */
 test("signed in, the collection syncs with the account and merges a conflict", async ({ page }) => {
   let stored = { heroes: ["layla"], skins: ["101811"], updatedAt: "2026-11-14T10:00:00.000Z" };
   const puts: { heroes: string[]; skins: string[]; base: string | null }[] = [];

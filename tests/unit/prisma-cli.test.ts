@@ -1,11 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-/**
- * The container applies the migrations with the Prisma command line of
- * `prisma/cli`, installed from its own lock file. It must be the version the
- * migrations were written with: the root lock file's.
- */
+/** `prisma/cli` must install the Prisma version the migrations were written with: the root lock file's. */
 const lock = (path: string) =>
   JSON.parse(readFileSync(path, "utf8")) as { packages: Record<string, { version?: string }> };
 

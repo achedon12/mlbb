@@ -35,11 +35,7 @@ vi.mock("@/lib/mlbb-auth", () => ({
       : { status: "expired" },
 }));
 
-/**
- * Community builds: text cleaning and link refusal, publication rules,
- * votes and order, same-origin check, then the JSON storage on a temporary
- * folder (never the real volume).
- */
+/** JSON storage runs on a temporary folder, never the real volume. */
 
 const catalog: CodeCatalog = {
   heroes: new Set(["aamon", "layla"]),

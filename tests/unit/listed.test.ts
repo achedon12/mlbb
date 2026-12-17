@@ -154,11 +154,8 @@ describe("catalogue as the site reads it", () => {
 
   it("shows no altered or mismatched artwork the audit of November 2026 found", () => {
     const sources = visualSources as Record<string, { file?: string }>;
-    // The audit found a PicSay edit (Aldous "Death"), another hero's file
-    // (Alice "Jade Empress" from Atlas's, Karina "Gemini - Halo" from
-    // Selena's) and a low-resolution copy (Miya "Captain Thorns"). Each is
-    // either withheld or, once the sync found the official file, shown from
-    // the hero's own published artwork.
+    // From the audit: a PicSay edit, another hero's file and a low-resolution copy. Each is withheld
+    // or shown from the hero's own published artwork.
     for (const [hero, skin, label] of [
       ["aldous", "Death", "Aldous"],
       ["alice", "Jade Empress", "Alice"],

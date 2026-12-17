@@ -1,10 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-/**
- * Full-page screenshots of the main pages at three widths, kept as a CI
- * artifact ("visual-screenshots") so a layout change can be looked at
- * without running the site. Nothing is compared: this only records.
- */
+/** Records full-page screenshots as a CI artifact; nothing is compared. */
 const WIDTHS = [
   { name: "mobile", width: 360, height: 800 },
   { name: "tablet", width: 768, height: 1024 },
@@ -83,13 +79,7 @@ for (const { name: size, width, height } of WIDTHS) {
   }
 }
 
-/**
- * Both themes (light "paper" and dark): the home at the narrowest and the
- * widest width, hero pages (one well measured, one not yet) on a phone and a
- * desktop, the tier list on a
- * desktop. Named `…-light` / `…-dark`, beside the shots above in the
- * same artifact.
- */
+/** Both themes, named `…-light` / `…-dark`, in the same artifact. */
 const THEMED = [
   { name: "home", path: "/fr", widths: [360, 1440] },
   { name: "hero-layla", path: "/fr/heroes/layla", widths: [360, 1440] },
@@ -132,11 +122,6 @@ for (const scheme of ["light", "dark"] as const) {
   }
 }
 
-/**
- * The live tournament pieces, framed close: the home page's strip (the first
- * screen, while a tournament is played), and a tournament's header and hero
- * statistics, on a phone and a desktop, in both themes.
- */
 for (const scheme of ["light", "dark"] as const) {
   for (const width of [360, 1440]) {
     test(`screenshot of the tournament strip and tables at ${width}px, ${scheme} theme`, async ({ page }) => {
@@ -161,11 +146,6 @@ for (const scheme of ["light", "dark"] as const) {
   }
 }
 
-/**
- * The nickname generator once used, on a phone and a desktop, in English (most
- * of its visitors): a long name copied, so the shot shows the length badges,
- * the line and the next steps under the copied row, and the recent list.
- */
 test.describe("nickname generator in use", () => {
   test.use({ permissions: ["clipboard-read", "clipboard-write"] });
   for (const width of [360, 1440]) {

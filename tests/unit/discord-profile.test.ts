@@ -7,11 +7,6 @@ import { CARD_HEIGHT, CARD_WIDTH, cardLabels, renderCard } from "@/lib/discord-p
 import { buildSnapshot, readSnapshot, regionOf, SNAPSHOT_MAX_MS, winRate, type ProfileSnapshot } from "@/lib/discord-profile/snapshot";
 import { FREQUENT_HEROES, ME, STATS } from "./player-samples";
 
-/**
- * The Discord profile card: what is saved from the game's services, who may
- * post whose card, and the drawn PNG.
- */
-
 const PROFILE: Profile = {
   roleId: ME.roleId,
   zoneId: ME.zoneId,

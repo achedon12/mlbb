@@ -1,11 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-/**
- * What the images and containers may hold of the secrets. Read from the
- * files as they are committed: a change to the build context or to the
- * compose file that lets a secret through fails here first.
- */
+/** Read from the committed files: a build context or compose change that lets a secret through fails here. */
 
 /** Root-level names the build context excludes, with `.dockerignore`'s last-match-wins rule. */
 function ignored(file: string, name: string): boolean {
@@ -41,9 +37,7 @@ function service(name: string): string {
 }
 
 describe("compose", () => {
-  // The site reads the whole .env (env_file), which also holds the bot's
-  // token for the bot service's interpolation: the site, the process that
-  // faces the internet, must get those values blanked.
+  // The site's env_file also holds the bot token: the internet-facing process must get it blanked.
   it("hands the site no bot-only secret", () => {
     // The two site slots share one anchor: the check reads it, and makes sure
     // both slots are built on it.

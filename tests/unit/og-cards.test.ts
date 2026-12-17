@@ -87,10 +87,7 @@ describe("community builds hub in the sitemap", () => {
   });
 });
 
-/**
- * The cards themselves, rendered as the routes serve them: a 1200 × 630
- * JPEG light enough for messaging apps (under 150 KB).
- */
+/** Light enough for messaging apps: under 150 KB. */
 describe("share images of the tier list variants, events, calendar, builds, hubs, tools and profiles", () => {
   const MAX_BYTES = 150 * 1024;
   const jpeg = async (image: Response | null) => {

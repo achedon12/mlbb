@@ -1,12 +1,6 @@
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./visitor";
 
-/**
- * The catalogues and guides, ahead of a redesign: filters and the address
- * that keeps them, sorting, pagination, the selection that opens a panel,
- * and the keyboard on the map. Roles, labels and accessible names only.
- */
-
 const PHONE = { width: 390, height: 844 };
 
 /** Clicks a filter chip once hydrated, until it reads as pressed. */

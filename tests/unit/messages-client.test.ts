@@ -4,12 +4,8 @@ import { describe, expect, it } from "vitest";
 import { PAGE_SECTIONS } from "@/i18n/translations";
 
 /**
- * The shared client catalog does not carry the page sections
- * (`PAGE_SECTIONS`): each page adds those of its client components through
- * `messagesPage(locale, [...])`. This test follows each page's imports down to
- * the modules run in the browser, collects the keys they reference and checks
- * that the page provides every page section needed.
- * Without it, an omission would only show on screen, as a raw key.
+ * The client catalog lacks `PAGE_SECTIONS`: each page adds its components' sections via `messagesPage`.
+ * This follows each page's browser imports and checks it provides every section they use.
  */
 const ROOT = resolve(__dirname, "../..");
 const SRC = join(ROOT, "src");
@@ -76,14 +72,8 @@ const sectionsOf = (f: string) =>
   );
 
 /**
- * Sections added by a page: the literals passed to `messagesPage(…, [...])`,
- * in the page itself or in the server modules it renders — a list paged by
- * path has two routes, `/heroes` and `/heroes/page/n`, rendering one shared
- * `content.tsx`, and that is where the sections are declared, once.
- *
- * Server modules under `src/app` only: a component of `src/components` must
- * never be the one quietly providing a section, which is what this test is
- * for.
+ * Sections passed to `messagesPage(…, [...])` by the page or the server modules it renders. Only under
+ * `src/app`: a component must never be the one quietly providing a section.
  */
 function provided(entry: string): string[] {
   const found: string[] = [];

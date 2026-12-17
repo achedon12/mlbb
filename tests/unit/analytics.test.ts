@@ -1,10 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-/**
- * Audience measurement: what reaches Matomo's queue, and that nothing does
- * when the tracker is not configured. The module reads its settings on
- * import, hence a fresh import per case.
- */
+/** The module reads its settings on import, hence a fresh import per case. */
 type Queue = unknown[][];
 
 async function load(configured: boolean) {

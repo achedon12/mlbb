@@ -12,11 +12,7 @@ import {
   type DefenderStats,
 } from "@/lib/damage-calculator";
 
-/**
- * Damage calculator: the defense multiplier, the order in which penetration
- * applies, the -60 floor, hits to kill and effective HP. Figures are chosen to
- * be checked by head.
- */
+/** Figures are chosen to be checked by head. */
 
 const attacker = (a: Partial<AttackerStats> = {}): AttackerStats => ({
   physicalAttack: 200,

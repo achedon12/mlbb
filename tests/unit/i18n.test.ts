@@ -4,14 +4,7 @@ import { join } from "node:path";
 import ts from "typescript";
 import { LOCALES } from "@/i18n/config";
 
-/**
- * Message catalog consistency.
- *
- * All locales carry the same keys and the same variables, and every key
- * referenced in the code exists: a missing key would be shown as is
- * ("pages.heroes.title") to the reader, a missing variable would stay between
- * braces.
- */
+/** A missing key would be shown raw to the reader; a missing variable would stay between braces. */
 type Node = string | Node[] | { [key: string]: Node };
 /** One catalogue per site language, read from the locale list: a new language is checked with no change here. */
 const CATALOGUES: Record<string, Node> = Object.fromEntries(
@@ -24,11 +17,7 @@ function flatten(node: Node, prefix = "", output = new Map<string, string>()): M
   return output;
 }
 
-/**
- * Variables specific to one language's grammar, mapped back to the one they
- * replace: in French, the page computes the elision ("d'Aamon", "de Gusion")
- * and passes it as {ofName}, where the other locales write {name}.
- */
+/** Grammar-specific variables mapped to the one they replace: French passes the elided {ofName} where others use {name}. */
 const EQUIVALENT: Record<string, string> = { "{ofName}": "{name}" };
 const variables = (text: string) =>
   [...new Set((text.match(/\{\w+\}/g) ?? []).map((v) => EQUIVALENT[v] ?? v))].sort().join(" ");
@@ -45,12 +34,8 @@ function resolve(key: string): Node | undefined {
 const flat = Object.fromEntries(Object.entries(CATALOGUES).map(([l, c]) => [l, flatten(c)]));
 
 /**
- * Keys referenced in one source file. It follows `t`, any function obtained
- * from `createT(…)`, `createTFrom(…)` or `useT()` (`tm`, …), any parameter or
- * prop typed as a translator (`sr: T`, `sr: ReturnType<typeof createT>`) and
- * direct calls such as `createT(locale)("key")`; calls with a literal key,
- * with a choice between two literals, and with a template whose fixed prefix
- * is checked (`roles.${r}` implies a `roles` object).
+ * Keys referenced in one source file: calls on `t`, `createT(…)`, `createTFrom(…)`, `useT()` results and
+ * parameters typed as translators, with a literal key, a choice of two literals, or a template's fixed prefix.
  */
 function keysOfSource(code: string) {
   const literal: string[] = [];
@@ -71,10 +56,8 @@ function keysOfSource(code: string) {
     if (!m[2]) literal.push(m[1]);
     else if (m[1].includes(".")) prefixes.push(m[1].slice(0, m[1].lastIndexOf(".")));
   }
-  // `emblemData.${key}.name`: a fixed tail after the variable part must exist
-  // under at least one child of the prefix. Such keys are often built into a
-  // variable before the call, so every template starting with a catalog
-  // section is checked, not only the translator's argument.
+  // A fixed tail after the variable part must exist under at least one child of the prefix. Such keys
+  // are often built before the call, so every template starting with a catalog section is checked.
   for (const m of code.matchAll(/`([A-Za-z]\w*(?:\.[\w-]+)*)\.\$\{[^}`]*\}((?:\.[\w-]+)+)`/g)) {
     if (!Object.hasOwn(CATALOGUES.fr as object, m[1].split(".")[0])) continue;
     suffixes.push({ prefix: m[1], suffix: m[2].slice(1) });

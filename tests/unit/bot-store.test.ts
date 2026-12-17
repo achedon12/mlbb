@@ -1,9 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-/**
- * Statement counts of the bulk paths, with the database faked (the real
- * queries run in tests/functional/bot-database.test.ts against Postgres).
- */
+/** Statement counts with the database faked; the real queries run in tests/functional/bot-database.test.ts. */
 
 const SECRET = "a".repeat(64);
 Object.assign(process.env, {

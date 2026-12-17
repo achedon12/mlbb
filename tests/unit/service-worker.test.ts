@@ -2,13 +2,7 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { beforeEach, describe, expect, it } from "vitest";
 
-/**
- * The service worker's offline cache never keeps a signed-in page: not by
- * address (account, login, bot dashboard and admin), not by header
- * (`private`, `no-store`), and signing out drops whatever an older worker
- * left behind. `public/sw.js` is a plain script: it runs here in a sandbox,
- * with a fake Cache Storage and network.
- */
+/** The offline cache never keeps a signed-in page. `public/sw.js` runs in a sandbox with a fake Cache Storage. */
 const ORIGIN = "https://mlbbdex.com";
 const SOURCE = readFileSync("public/sw.js", "utf8");
 

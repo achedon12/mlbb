@@ -1,10 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { afterLoad, whenIdle } from "@/lib/idle";
 
-/**
- * Deferred work (mascot drawings, service worker, popups) waits for the
- * page's load, then for an idle main thread, and can always be cancelled.
- */
 type Listener = () => void;
 
 function fakeBrowser({ readyState, idle }: { readyState: DocumentReadyState; idle: boolean }) {

@@ -1,13 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-/**
- * Activity levels and streak reminders against a real Postgres: XP read
- * from the activity tables (a daily game counted once whatever the
- * server), level-ups claimed once per server, reminders once per day.
- *
- * Needs a migrated, disposable database (see `bot-database.test.ts`).
- * Skipped without TEST_DATABASE_URL. Every table it uses is emptied first.
- */
+/** Needs a migrated, disposable database (see `bot-database.test.ts`); every table it uses is emptied first. */
 const url = process.env.TEST_DATABASE_URL?.trim();
 
 describe.skipIf(!url)("levels database paths", async () => {

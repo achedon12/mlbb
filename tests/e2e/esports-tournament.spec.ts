@@ -1,14 +1,7 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "./visitor";
 
-/**
- * A tournament page as a visitor reads it: the stage strip, the standings,
- * the bracket (the whole tree on a desktop, round by round on a phone), the
- * Swiss rounds and the match lists. Only roles, labels and accessible names.
- *
- * M7 is over (its data no longer moves), MPL ID season 18 too; M8 fills in
- * with the daily sync, so only its structure is checked.
- */
+/** M7 and MPL ID S18 are over; M8 still moves with the daily sync, so only its structure is checked. */
 
 const PHONE = { width: 360, height: 800 };
 const DESKTOP = { width: 1440, height: 900 };

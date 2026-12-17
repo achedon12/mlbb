@@ -1,10 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { clientAddress, trustedProxyHops } from "@/lib/client-address";
 
-/**
- * The caller's address behind the reverse proxy: what the caller writes into
- * `X-Forwarded-For` itself must never be taken for its address.
- */
+/** What the caller writes into `X-Forwarded-For` itself must never be taken for its address. */
 const headers = (forwarded?: string, extra: Record<string, string> = {}) =>
   new Headers({ ...(forwarded !== undefined ? { "x-forwarded-for": forwarded } : {}), ...extra });
 

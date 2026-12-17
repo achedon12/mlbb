@@ -3,13 +3,6 @@ import type { Page } from "@playwright/test";
 import { analyses } from "../../src/data/heroes";
 import { expect, test } from "./visitor";
 
-/**
- * The hero page, feature by feature, ahead of a redesign: every tab and its
- * anchor, what each tab lets you do, the favourite and its bell, the
- * sub-pages, the error report and the sources. Only roles, labels and
- * accessible names: no class, no layout.
- */
-
 const tabs = (page: Page) => page.getByRole("tablist", { name: /sections de la fiche/i });
 const tab = (page: Page, name: RegExp) => tabs(page).getByRole("tab", { name });
 const openPanel = (page: Page) => page.getByRole("tabpanel").filter({ visible: true });
@@ -78,9 +71,7 @@ test("the analysis tab shows the written analysis, strengths and weaknesses", as
   await expect(panel.getByRole("heading", { name: /faiblesses/i })).toBeVisible();
 });
 
-// Every hero has a written analysis today: this branch comes back with the
-// next new hero, before its analysis is written. The first one without an
-// analysis is read from the data, and the test waits for one to exist.
+// Every hero has an analysis today: this branch only runs once a new hero lacks one.
 const heroWithoutAnalysis = (() => {
   const written = new Set(analyses.map((a) => a.slug));
   const heroes: { slug: string; released?: boolean }[] = JSON.parse(readFileSync("src/data/game/heroes.json", "utf8"));

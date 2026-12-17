@@ -10,10 +10,7 @@ import {
 } from "@/lib/consent";
 
 /**
- * Consent to the audience measurement cookies: the stored choice, its
- * six-month lifetime, and what Matomo is told on accept, refuse, withdraw
- * and on every page load. The browser side runs against a stubbed
- * `window`, `localStorage` and `document.cookie`; the module reads its
+ * Runs against a stubbed `window`, `localStorage` and `document.cookie`; the module reads its
  * settings on import, hence a fresh import per case.
  */
 const NOW = Date.UTC(2026, 10, 15, 12);

@@ -1,11 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { compute, readCount, matchesAuPace, currentWins } from "@/lib/win-rate";
 
-/**
- * Expected values were checked against the community API
- * (arena.rone.dev/api/addon/win-rate-calculator), which does the same
- * computation in floats.
- */
+/** Expected values checked against arena.rone.dev's win-rate calculator. */
 describe("compute — consecutive wins", () => {
   it("matches the API on common cases", () => {
     // API: 25 and 37 wins.

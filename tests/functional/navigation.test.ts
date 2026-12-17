@@ -7,14 +7,8 @@ import { site } from "@/lib/site";
 import { LOCALES } from "@/i18n/config";
 
 /**
- * Every page stays reachable from the navigation.
- *
- * The header, the tools hub and the footer are the site's map: a page they
- * do not lead to is only found by search engines. Each sitemap address must
- * be one of their links, or sit under one (a hero page under `/heroes`, a
- * tournament under `/esports`), the list pages linking their own detail
- * pages. Each static route of the app, read from the file tree, must be
- * linked directly.
+ * A page the header, tools hub or footer do not lead to is only found by search engines: each sitemap
+ * address must be linked or sit under a linked page, and each static route must be linked directly.
  */
 const links = navigationHrefs();
 
@@ -50,9 +44,7 @@ function staticRoutes(): string[] {
   return found.map((r) => (r === "/" ? "/" : r.replace(/\/$/, "")));
 }
 
-/**
- * Static pages left out of the navigation on purpose, each with its way in.
- */
+/** Left out of the navigation on purpose, each with its way in. */
 const NOT_IN_MENUS: Record<string, string> = {
   "/login": "the account button of the header",
   "/offline": "the service worker, when the network is down",

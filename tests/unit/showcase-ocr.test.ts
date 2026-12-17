@@ -6,12 +6,7 @@ import { binarize, fractionReadings, pointsMatch, readItems, readPanel, readShow
 /** Skins per tier in the catalogue at the time of the capture. */
 const CATALOG = { legend: 15, grand: 101, exquisite: 108, deluxe: 157, exceptional: 270, common: 277 };
 
-/**
- * Words the OCR gave for a real screenshot of the French client (the Showcase
- * panel over the skin cards, with the collector title, "Skin collection
- * 510/1164" and the in-match counts around it), at the first threshold the
- * browser tries. Rewritten by `showcase-ocr-real.test.ts` (OCR=1 OCR_WRITE=1).
- */
+/** OCR words of a real French Showcase screenshot; rewritten by `showcase-ocr-real.test.ts` (OCR=1 OCR_WRITE=1). */
 const WORDS: OcrWord[] = JSON.parse(readFileSync("tests/fixtures/showcase/words-fr.json", "utf8"));
 
 /** OCR output of the three panels of another French Showcase (159 895 points in all). */

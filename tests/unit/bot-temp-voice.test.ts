@@ -4,14 +4,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-/**
- * Temporary voice channels on the site: the dashboard's input and its
- * checks, the default names shown in the preview (the bot's own), the
- * dashboard save, and the bot's signed routes (settings with the hubs,
- * registering, listing and forgetting the channels it created). The bot's
- * schemas are imported from `bot/src/site/schemas`, which pulls in zod
- * only, never discord.js.
- */
+/** The bot's schemas come from `bot/src/site/schemas`, which pulls in zod only, never discord.js. */
 
 const SECRET = "a".repeat(64);
 const GUILD = "111111111111111111";

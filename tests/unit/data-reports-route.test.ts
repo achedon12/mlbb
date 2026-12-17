@@ -1,11 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-/**
- * The error report route of the data pages, exercised as requests: anyone
- * may send one (same origin, a few a minute per address, sizes, honeypot),
- * nothing identifying is stored, and only a moderator may close one.
- */
-
 const SESSION_SECRET = "b".repeat(64);
 const MODERATOR = "222222222222222222";
 const MEMBER = "333333333333333333";

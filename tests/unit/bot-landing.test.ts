@@ -4,11 +4,6 @@ import { LOCALES } from "@/i18n/config";
 import { createT } from "@/i18n/translations";
 import { BOT_CATEGORIES, BOT_COMMANDS, voteUrl } from "@/lib/bot/commands";
 
-/**
- * The /bot landing page: its command list follows the bot's own commands,
- * and every text and screenshot it shows exists.
- */
-
 const botMessages = JSON.parse(readFileSync("bot/src/i18n/en.json", "utf8")) as { commands: Record<string, unknown> };
 
 describe("/bot command list", () => {

@@ -13,10 +13,6 @@ import {
   type Subscriber,
 } from "@/lib/push";
 
-/**
- * Patch notifications: request validation, recipient selection and message
- * writing — the part with no disk or network.
- */
 const keyPair = () => ({
   p256dh: Buffer.concat([Buffer.from([4]), randomBytes(64)]).toString("base64url"),
   auth: randomBytes(16).toString("base64url"),

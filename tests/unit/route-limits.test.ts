@@ -6,11 +6,7 @@ vi.mock("@/lib/log", () => ({ log: vi.fn(async () => {}), logError: vi.fn(async 
 const { addressOf, limitByMinute } = await import("@/lib/push-server");
 const { POST: report } = await import("@/app/api/log/route");
 
-/**
- * The per-route limits (notifications, community builds, client log) key
- * their windows on the address nginx saw: rewriting the left-most
- * `X-Forwarded-For` entry must not buy a fresh window.
- */
+/** Rewriting the left-most `X-Forwarded-For` entry must not buy a fresh window. */
 const request = (forwarded?: string, path = "/api/push/subscription") =>
   new Request(`http://127.0.0.1:3001${path}`, {
     method: "POST",

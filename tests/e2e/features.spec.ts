@@ -1,10 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/**
- * Feature journeys: each test starts from a fresh page and targets a behavior,
- * not a rendering. French labels are matched with or without accents, as the
- * message catalogs evolve in parallel.
- */
+/** French labels are matched with or without accents, as the catalogs evolve in parallel. */
 
 const PHONE = { width: 390, height: 844 };
 
@@ -58,9 +54,7 @@ test.describe("hero page", () => {
       .filter({ has: page.getByRole("heading", { name: /selon le rang/i }) })
       .first();
     await expect(byRank.getByRole("listitem").first()).toContainText(/\d+,\d %/);
-    // The tab is rendered in the browser, so its content never reaches the
-    // smoke check: every rank showed "NaN %" for two days, the rates being
-    // passed under the wrong names.
+    // Rendered in the browser only, so the smoke check never sees it (regression: "NaN %" on every rank).
     await expect(page.getByRole("tabpanel")).not.toContainText(/NaN/);
   });
 });
@@ -126,12 +120,10 @@ test("the draft offers the full roster, filters and suggests", async ({ page }) 
   expect(all).toBeGreaterThan(100);
   expect(all).toBeGreaterThan(onLane);
 
-  // The role filter narrows the list.
   await picker.getByRole("button", { name: /^tank$/i }).click();
   await expect.poll(heroCount).toBeLessThan(all);
   await expect.poll(heroCount).toBeGreaterThan(0);
 
-  // Picking an opponent brings up suggestions.
   await picker.getByRole("button", { name: "Khufra" }).click();
   await expect(picker).toBeHidden();
   // The suggestions now sit under their lane and name the opponent too

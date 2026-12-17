@@ -10,12 +10,7 @@ import {
   shouldShowDiscordPopup,
 } from "@/lib/discord-popup";
 
-/**
- * The Discord invitation's decision: it waits for a second page or a long
- * read, keeps away from the bot's pages and the 404, and remembers being
- * closed or followed. The storage helpers must survive a browser that
- * refuses storage.
- */
+/** The storage helpers must survive a browser that refuses storage. */
 const NOW = Date.UTC(2026, 10, 14, 12);
 
 const context = (over: Partial<DiscordPopupContext> = {}): DiscordPopupContext => ({

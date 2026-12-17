@@ -18,13 +18,9 @@ import {
 } from "@/lib/showcase-ocr";
 
 /**
- * The real OCR, on real screenshots, with the browser's settings: slow (a few
- * seconds each) and dependent on the Tesseract build, so opt-in.
- *
+ * The real OCR on real screenshots: slow and build-dependent, so opt-in.
  *   OCR=1 npx vitest run tests/unit/showcase-ocr-real.test.ts
- *
- * With OCR_WRITE=1 it also rewrites the `words-*.json` files, the OCR output
- * the fast parser test runs on.
+ * OCR_WRITE=1 also rewrites the `words-*.json` files the fast parser test runs on.
  */
 const DIR = "tests/fixtures/showcase";
 const CATALOG = { legend: 15, grand: 101, exquisite: 108, deluxe: 157, exceptional: 270, common: 277 };

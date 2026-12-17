@@ -23,13 +23,7 @@ import { LOCALES } from "@/i18n/config";
 import type { BuildPlayed, BuildsHero } from "@/lib/data";
 import { renamedItemSlug } from "@/lib/item-names";
 
-/**
- * Guides: the files, their front matter, their links and their translations.
- *
- * A guide links to heroes, items, spells and tools on almost every line. A
- * hero renamed or an item removed at a sync would leave a dead link in the
- * text: every internal link must point to a page the sitemap lists.
- */
+/** Every internal link must point to a page the sitemap lists: a renamed hero or removed item would leave a dead link. */
 const slugs = guideSlugs();
 const french = guides("fr");
 

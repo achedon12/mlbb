@@ -1,12 +1,6 @@
 import { expect, test, type APIRequestContext, type Locator, type Page } from "@playwright/test";
 
-/**
- * The two browser games, MLBBdle and the quiz, played as a visitor would:
- * the daily puzzle served by the site for today's UTC date, and practice.
- * The answers are read from the puzzle the page itself received and kept in
- * the browser, never from the source: the test plays whatever the server
- * serves. Cells and guesses carry their verdict in `data-verdict`.
- */
+/** Answers are read from the puzzle the page itself received, never from the source. */
 
 const VERDICTS = ["match", "partial", "miss", "unknown"];
 
@@ -130,7 +124,6 @@ test.describe("MLBBdle", () => {
     await expect(tries.getByRole("listitem").first()).toHaveAttribute("data-verdict", "miss");
     await expect(page.getByText(/couleurs · erreurs restantes avant d[ée]blocage : 1/i)).toBeVisible();
 
-    // The second miss unlocks the colours.
     const second = ["layla", "tigreal", "balmond", "eudora"].find((s) => s !== answer && s !== first)!;
     await guess(page, field, names.get(second)!);
     await expect(page.getByRole("img", { name: /noir et blanc/i })).toHaveCount(0);
