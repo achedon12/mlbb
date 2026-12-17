@@ -41,8 +41,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: t("pages.bot.metaTitle"),
     description: t("pages.bot.metaDescription"),
     path: PATH,
-    // The bot's banner, 1200×630: a share shows the bot, not the site.
-    image: "/bot/banner.png",
+    // Its own card (opengraph-image.tsx): a share shows the bot, in the current brand.
+    card: true,
     keywords: [
       "mobile legends discord bot",
       "mlbb discord bot",
@@ -103,7 +103,7 @@ export default async function BotPage({ params }: Params) {
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       installUrl: add,
-      image: `${site.url}/bot/banner.png`,
+      image: `${site.url}/${locale}/bot/opengraph-image`,
       screenshot: SHOWCASE.map((s) => `${site.url}/bot/${s.file}.webp`),
       featureList: SHOWCASE.map((s) => t(`pages.bot.showcase.${s.key}Title`)),
       publisher: { "@type": "Organization", name: site.name, url: site.url },
