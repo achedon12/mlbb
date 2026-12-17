@@ -4307,7 +4307,7 @@
       "dailyExactGold": "Channel Exact Gold",
       "botUpdates": "Yang baru di bot",
       "defaultChannel": "Channel default server",
-      "botUpdatesHelp": "Pesan singkat saat bot punya fitur baru, tanpa mention. Channel default adalah channel pesan sistem Discord; jika tidak tersedia, bot memakai channel yang sudah dipilih di sini."
+      "botUpdatesHelp": "Pesan singkat saat bot punya fitur baru, tanpa mention. Channel default adalah channel pesan sistem Discord; jika tidak tersedia, bot memakai channel yang sudah dipilih di sini, jika tidak, channel obrolan tempat bot bisa menulis."
     },
     "botAdmin": {
       "title": "Administrasi bot",

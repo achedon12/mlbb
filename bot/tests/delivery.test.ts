@@ -200,7 +200,7 @@ describe("bot updates", () => {
     payload: { version: "1.1.0", url: "/games", items: { en: ["A new game"], fr: ["Un nouveau jeu"] } },
     targets: [{ guildId: GUILD, channelId: null, fallbackChannelId: null, roleId: null, locale: "fr", ...target }],
   });
-  const run = async (announcement: Announcement, defaultChannel: string | null) => {
+  const run = async (announcement: Announcement, defaultChannel: string | null, chatChannel: string | null = null) => {
     const reports: DeliveryReport[] = [];
     const post = vi.fn(async (_channel: string, _message: unknown) => ({ id: "999999999999999999" }));
     const service = new DeliveryService({
@@ -209,6 +209,7 @@ describe("bot updates", () => {
       siteUrl: "https://mlbbdex.com",
       ownsChannel: async (_guild, channel) => channel === CHANNEL || channel === OTHER,
       defaultChannel: async () => defaultChannel,
+      chatChannel: async () => chatChannel,
     });
     await service.flush();
     return { post, reports };
@@ -226,6 +227,13 @@ describe("bot updates", () => {
   it("prefers the owner's channel, and falls back to one they already chose", async () => {
     expect((await run(update({ channelId: OTHER }), CHANNEL)).post.mock.calls[0]![0]).toBe(OTHER);
     expect((await run(update({ fallbackChannelId: OTHER }), null)).post.mock.calls[0]![0]).toBe(OTHER);
+  });
+
+  it("uses a chat channel last, after every channel an owner chose", async () => {
+    const CHAT = "444444444444444444";
+    expect((await run(update(), null, CHAT)).post.mock.calls[0]![0]).toBe(CHAT);
+    expect((await run(update({ fallbackChannelId: OTHER }), null, CHAT)).post.mock.calls[0]![0]).toBe(OTHER);
+    expect((await run(update(), CHANNEL, CHAT)).post.mock.calls[0]![0]).toBe(CHANNEL);
   });
 
   it("posts nowhere without a usable channel, and says so", async () => {

@@ -204,6 +204,9 @@ Everything is free: no plans, no paywall, no payment code.
   `channelId` is null unless the owner picked one, and the bot posts in the
   server's default channel (Discord's system channel), else in
   `fallbackChannelId`, a channel the owner already chose for another post,
+  else a chat channel it may post in, picked by its name
+  (`bot/src/discord/fallback-channel.ts`: a general or bot channel first;
+  never rules, news, welcome, logs, staff, announcement or NSFW channels),
   else nowhere. No mention, once per version. To announce an update: bump
   `version` in `bot/package.json` and add its notes in the same change.
 - `POST /api/bot/deliveries` — `[{announcementId, guildId, status, messageId?, error?}]`
