@@ -20,78 +20,32 @@
  */
 import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
+import { analyzePage, assembleProData, buildLineups, createHeroResolver, playerPage, readAliasTable, teamKey } from "./esports-analysis.mjs";
 import {
-  analyzePage,
-  assembleProData,
-  buildLineups,
-  buildTournament,
-  createHeroResolver,
-  playerPage,
-  readAliasTable,
-  STAGE_ORDER,
-  stageKey,
-  teamKey,
-} from "./esports-analysis.mjs";
-import { api, chunks, contents, requestCount, revisions, WIKI } from "./liquipedia.mjs";
+  assembleEdition,
+  HERO_MODULE,
+  resolveTeams,
+  SERIES,
+  seriesIndex,
+  seriesOf,
+  sourceDate,
+  stagePages,
+  subpages,
+  teamKeys,
+} from "./esports-edition.mjs";
+import * as liquipedia from "./liquipedia.mjs";
 
 const OUTPUT = "src/data/game/esports.json";
 const PLAYERS_OUTPUT = "src/data/game/esports-players.json";
 const CACHE = "scripts/esports-cache.json";
 const HEROES = "src/data/game/heroes.json";
-const HERO_MODULE = "Module:HeroNames";
 
 /** Bump when the analysis changes: cached pages are then read again. */
 const ANALYSIS_VERSION = 3;
-const DRAFTS = 10;
 
 const FORCE = process.argv.includes("--force");
 
-/**
- * Tracked series. Each edition points to the next one in its infobox
- * (`next=`): from these seeds, the script finds the season that starts on its
- * own, without touching this list. Adding a league takes one line.
- */
-const SERIES = [
-  { id: "m", pattern: /^M(\d+) World Championship$/, slug: (n) => `m${n}-world-championship`, short: (n) => `M${n}`, seed: "M7 World Championship" },
-  { id: "msc", pattern: /^MSC\/(\d{4})$/, slug: (n) => `msc-${n}`, short: (n) => `MSC ${n}`, seed: "MSC/2026" },
-  { id: "mpl-id", region: "id", pattern: /^MPL\/Indonesia\/Season (\d+)$/, slug: (n) => `mpl-id-season-${n}`, short: (n) => `MPL ID S${n}`, seed: "MPL/Indonesia/Season 18" },
-  { id: "mpl-ph", region: "ph", pattern: /^MPL\/Philippines\/Season (\d+)$/, slug: (n) => `mpl-ph-season-${n}`, short: (n) => `MPL PH S${n}`, seed: "MPL/Philippines/Season 18" },
-  { id: "mpl-my", region: "my", pattern: /^MPL\/Malaysia\/Season (\d+)$/, slug: (n) => `mpl-my-season-${n}`, short: (n) => `MPL MY S${n}`, seed: "MPL/Malaysia/Season 18" },
-];
-
-async function subpages(page) {
-  const list = [];
-  let next;
-  do {
-    const res = await api({ action: "query", list: "allpages", apprefix: `${page}/`, aplimit: "100", ...(next ? { apcontinue: next } : {}) });
-    list.push(...res.query.allpages.map((p) => p.title));
-    next = res.continue?.apcontinue;
-  } while (next);
-  return list;
-}
-
-/**
- * Official team names: pages write "rrq", "srg.og" or "ae", aliases that
- * Liquipedia resolves through an extension with no readable page. A single
- * `{{TeamPage|…}}` render for every alias not known yet, kept in the cache.
- */
-async function resolveTeams(keys, cache) {
-  const unknown = [...keys].filter((k) => !(k in cache.teams));
-  for (const batch of chunks(unknown, 50)) {
-    console.log(`  ${batch.length} team names to resolve`);
-    const text = batch.map((k) => `{{TeamPage|1=${k}}}`).join("\n");
-    const res = await api({ action: "expandtemplates", prop: "wikitext", text }, { render: true });
-    const lines = res.expandtemplates.wikitext.split("\n");
-    if (lines.length !== batch.length) {
-      console.warn("  inconsistent team resolution, names kept as they are");
-      continue;
-    }
-    batch.forEach((k, i) => {
-      const name = lines[i].trim();
-      cache.teams[k] = name && !/[[\]{}<>|]/.test(name) ? name : k;
-    });
-  }
-}
+const { contents, requestCount, revisions, WIKI } = liquipedia;
 
 /**
  * Player pages, after redirects: a renamed player keeps one id whatever name
@@ -142,14 +96,6 @@ const started = (start, day) => Boolean(start) && start <= day.slice(0, start.le
 /** End passed: the full date, or the whole month of a partial one, is behind. */
 const ended = (end, day) => Boolean(end) && end.length >= 7 && end < day.slice(0, end.length);
 
-function seriesOf(title) {
-  for (const s of SERIES) {
-    const m = s.pattern.exec(title);
-    if (m) return { series: s, number: Number(m[1]) };
-  }
-  return null;
-}
-
 /**
  * Editions kept per series: the latest started one ("current", counted in
  * the meta), and the next one if its page already exists (upcoming).
@@ -191,20 +137,14 @@ async function stagesOf(edition, cache) {
   const title = edition.page.title;
   const known = cache.subpages[title];
   if (!known || FORCE || !ended(edition.page.analysis.infobox.endDate, known.fetchedOn)) {
-    cache.subpages[title] = { list: await subpages(title), fetchedOn: today() };
+    cache.subpages[title] = { list: await subpages(liquipedia, title), fetchedOn: today() };
   }
-  return cache.subpages[title].list
-    .map((t) => ({ page: t, name: t.slice(title.length + 1) }))
-    .filter((p) => !p.name.includes("/") && stageKey(p.name))
-    .map((p) => ({ ...p, key: stageKey(p.name) }))
-    .sort((a, b) => STAGE_ORDER.indexOf(a.key) - STAGE_ORDER.indexOf(b.key));
+  return stagePages(title, cache.subpages[title].list);
 }
 
 // ─────────────────────────────────────────────────────────────
 // Main
 // ─────────────────────────────────────────────────────────────
-
-const wikiLink = (title) => `${WIKI}${encodeURI(title.replace(/ /g, "_"))}`;
 
 async function main() {
   const startedAt = Date.now();
@@ -230,14 +170,11 @@ async function main() {
     const read = await analyses([...stagesByEdition.values()].flat().map((s) => s.page), cache);
 
     // Teams: every name met, resolved in a single render.
-    const keys = new Set();
     const pages = [...kept.map((e) => e.page), ...read.values()].filter(Boolean);
-    for (const p of pages) {
-      for (const t of p.analysis.tables) for (const team of t.teams) keys.add(teamKey(team.name));
-      for (const c of p.analysis.containers) for (const m of c.matches) for (const team of m.teams) if (team) keys.add(teamKey(team));
-      for (const t of p.analysis.participants) keys.add(teamKey(t.team));
-    }
-    await resolveTeams(keys, cache);
+    const keys = teamKeys(pages.map((p) => p.analysis));
+    const unknownTeams = [...keys].filter((k) => !(k in cache.teams)).length;
+    if (unknownTeams) console.log(`  ${unknownTeams} team names to resolve`);
+    await resolveTeams(liquipedia, keys, cache.teams);
     const teamName = (raw) => cache.teams[teamKey(raw)] ?? raw;
 
     // Players: every roster entry and substitution, pages resolved in batches.
@@ -254,43 +191,13 @@ async function main() {
     const { resolve, lookup, unknown } = createHeroResolver(cache.heroNames?.table ?? {}, siteHeroes);
 
     const tournaments = kept.map((e) => {
-      const info = e.page.analysis.infobox;
-      const stages = stagesByEdition
-        .get(e.page.title)
-        .map((s) => ({ title: s.name, key: s.key, page: s.page, analysis: read.get(s.page)?.analysis }))
-        .filter((s) => s.analysis);
-      // A main page that carries matches itself counts as a stage.
-      if (e.page.analysis.containers.length) stages.unshift({ title: null, key: "mainEvent", page: e.page.title, analysis: e.page.analysis });
-      const sources = [e.page, ...stages.map((s) => read.get(s.page)).filter(Boolean)]
-        .filter((p, i, all) => all.findIndex((x) => x.title === p.title) === i)
-        .map((p) => ({ title: p.title, url: wikiLink(p.title), revision: p.timestamp }));
-      const participants = [e.page.analysis, ...stages.map((s) => s.analysis)].flatMap((a) => a.participants);
-      lineupsBySlug.set(e.series.slug(e.number), buildLineups(stages, participants, { teamName, lookup, playerId }));
-      return {
-        slug: e.series.slug(e.number),
-        series: e.series.id.startsWith("mpl") ? "mpl" : e.series.id,
-        ...(e.series.region ? { region: e.series.region } : {}),
-        number: e.number,
-        current: e.current,
-        page: e.page.title,
-        name: info.name ?? e.page.title,
-        shortName: e.series.short(e.number),
-        startDate: info.startDate,
-        endDate: info.endDate,
-        prizePool: info.prizePool,
-        teamCount: info.teamCount,
-        city: info.city,
-        country: info.country,
-        patch: info.patch,
-        endPatch: info.endPatch,
-        sources,
-        ...buildTournament(stages, { resolve, lookup, teamName, drafts: DRAFTS }),
-      };
+      const { tournament, stages, participants } = assembleEdition(e, stagesByEdition.get(e.page.title), read, { teamName, resolve, lookup });
+      lineupsBySlug.set(tournament.slug, buildLineups(stages, participants, { teamName, lookup, playerId }));
+      return tournament;
     });
 
-    const seriesIndex = (t) => SERIES.findIndex((s) => s.slug(t.number) === t.slug);
     tournaments.sort((a, b) => seriesIndex(a) - seriesIndex(b) || b.number - a.number);
-    const sourceRevisions = tournaments.flatMap((t) => t.sources.map((s) => s.revision)).sort();
+    const sourceRevisions = tournaments.map(sourceDate).filter(Boolean).sort();
     const output = {
       // Date of the most recent source page: the file only changes when the source does.
       updatedAt: sourceRevisions.at(-1) ?? null,

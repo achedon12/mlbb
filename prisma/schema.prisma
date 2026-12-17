@@ -520,3 +520,27 @@ model DataReport {
 
   @@index([resolvedAt, createdAt])
 }
+
+/// A running tournament, read again from Liquipedia by the site itself
+/// between two data syncs (src/lib/esports-live/). The pages show `tournament`
+/// over the entry of esports.json when its sources are newer.
+/// `cache`: per page its revision and analysis, the stage subpages, the team
+/// names and the hero alias table, so a read only downloads what changed.
+/// `announced`: what the bot was already given (reminders, results), so a
+/// restart never posts twice.
+/// `leaseUntil`: the process reading it holds it until then (both site slots
+/// run during a deployment; only one reads).
+model EsportsLive {
+  slug        String    @id @db.VarChar(120)
+  tournament  Json?
+  /// Most recent revision among the tournament's source pages.
+  sourceAt    DateTime?
+  cache       Json      @default("{}")
+  announced   Json      @default("{}")
+  fetchedAt   DateTime?
+  failures    Int       @default(0)
+  /// No request before this: the next regular read, or a back-off after failures.
+  nextFetchAt DateTime?
+  leaseUntil  DateTime?
+  updatedAt   DateTime  @updatedAt
+}

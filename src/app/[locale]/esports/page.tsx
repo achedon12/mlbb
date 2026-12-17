@@ -32,12 +32,16 @@ import {
   type ProHero,
   type ProVsRankedRow,
 } from "@/lib/esports";
+import { shownTournaments } from "@/lib/esports-live/read";
 import { listNames, percentage } from "@/lib/freshness";
 import { serializeJsonLd } from "@/lib/html";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type Params = { params: Promise<{ locale: Locale }> };
+
+/** Rendered again five minutes at most after a visit: the running tournament's results come in live (`src/lib/esports-live/`). */
+export const revalidate = 300;
 
 /**
  * Esports hub: the covered tournaments, the pro meta over the recent ones and
@@ -69,7 +73,7 @@ export default async function EsportsPage({ params }: Params) {
   const { locale } = await params;
   const t = createT(locale);
   const now = new Date();
-  const list = sortedTournaments(now);
+  const list = sortedTournaments(now, await shownTournaments());
   const meta = proMeta(now);
   const versus = proVsRanked(now);
 

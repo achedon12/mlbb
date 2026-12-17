@@ -9847,6 +9847,34 @@
     "pages.esports.tournament.introStarted": {
       "fr": "{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.",
       "text": "{name} has started: schedule, standings and bracket below. Results, picks and bans come in with the daily update."
+    },
+    "home.esportsStrip.label": {
+      "fr": "Tournoi en cours",
+      "text": "Tournament under way"
+    },
+    "home.esportsStrip.running": {
+      "fr": "{name} en cours",
+      "text": "{name} under way"
+    },
+    "home.esportsStrip.live": {
+      "fr": "En direct",
+      "text": "Live now"
+    },
+    "home.esportsStrip.next": {
+      "fr": "Prochain match",
+      "text": "Next match"
+    },
+    "home.esportsStrip.result": {
+      "fr": "Dernier résultat",
+      "text": "Latest result"
+    },
+    "home.esportsStrip.vs": {
+      "fr": "contre",
+      "text": "vs"
+    },
+    "home.esportsStrip.cta": {
+      "fr": "Voir le tournoi",
+      "text": "See the tournament"
     }
   },
   "es": {
@@ -15641,6 +15669,34 @@
     "pages.esports.tournament.introStarted": {
       "fr": "{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.",
       "text": "{name} ha comenzado: calendario, clasificaciones y cuadro a continuación. Los resultados, picks y bans llegan con la actualización diaria."
+    },
+    "home.esportsStrip.label": {
+      "fr": "Tournoi en cours",
+      "text": "Torneo en curso"
+    },
+    "home.esportsStrip.running": {
+      "fr": "{name} en cours",
+      "text": "{name} en curso"
+    },
+    "home.esportsStrip.live": {
+      "fr": "En direct",
+      "text": "En directo"
+    },
+    "home.esportsStrip.next": {
+      "fr": "Prochain match",
+      "text": "Próximo partido"
+    },
+    "home.esportsStrip.result": {
+      "fr": "Dernier résultat",
+      "text": "Último resultado"
+    },
+    "home.esportsStrip.vs": {
+      "fr": "contre",
+      "text": "vs"
+    },
+    "home.esportsStrip.cta": {
+      "fr": "Voir le tournoi",
+      "text": "Ver el torneo"
     }
   },
   "id": {
@@ -23587,6 +23643,34 @@
     "pages.esports.tournament.introStarted": {
       "fr": "{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.",
       "text": "{name} sudah dimulai: jadwal, klasemen, dan bracket ada di bawah. Hasil, pick, dan ban masuk lewat pembaruan harian."
+    },
+    "home.esportsStrip.label": {
+      "fr": "Tournoi en cours",
+      "text": "Turnamen berlangsung"
+    },
+    "home.esportsStrip.running": {
+      "fr": "{name} en cours",
+      "text": "{name} berlangsung"
+    },
+    "home.esportsStrip.live": {
+      "fr": "En direct",
+      "text": "Sedang live"
+    },
+    "home.esportsStrip.next": {
+      "fr": "Prochain match",
+      "text": "Pertandingan berikutnya"
+    },
+    "home.esportsStrip.result": {
+      "fr": "Dernier résultat",
+      "text": "Hasil terakhir"
+    },
+    "home.esportsStrip.vs": {
+      "fr": "contre",
+      "text": "vs"
+    },
+    "home.esportsStrip.cta": {
+      "fr": "Voir le tournoi",
+      "text": "Lihat turnamen"
     }
   },
   "it": {
@@ -29385,6 +29469,34 @@
     "pages.esports.tournament.introStarted": {
       "fr": "{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.",
       "text": "{name} è iniziato: calendario, classifiche e tabellone qui sotto. Risultati, pick e ban arrivano con l'aggiornamento quotidiano."
+    },
+    "home.esportsStrip.label": {
+      "fr": "Tournoi en cours",
+      "text": "Torneo in corso"
+    },
+    "home.esportsStrip.running": {
+      "fr": "{name} en cours",
+      "text": "{name} in corso"
+    },
+    "home.esportsStrip.live": {
+      "fr": "En direct",
+      "text": "In diretta"
+    },
+    "home.esportsStrip.next": {
+      "fr": "Prochain match",
+      "text": "Prossima partita"
+    },
+    "home.esportsStrip.result": {
+      "fr": "Dernier résultat",
+      "text": "Ultimo risultato"
+    },
+    "home.esportsStrip.vs": {
+      "fr": "contre",
+      "text": "vs"
+    },
+    "home.esportsStrip.cta": {
+      "fr": "Voir le tournoi",
+      "text": "Vedi il torneo"
     }
   },
   "fil": {
@@ -45563,6 +45675,34 @@
     "pages.esports.tournament.introStarted": {
       "fr": "{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.",
       "text": "Nagsimula na ang {name}: nasa ibaba ang iskedyul, standings at bracket. Darating ang mga resulta, pick at ban sa araw-araw na update."
+    },
+    "home.esportsStrip.label": {
+      "fr": "Tournoi en cours",
+      "text": "Kasalukuyang tournament"
+    },
+    "home.esportsStrip.running": {
+      "fr": "{name} en cours",
+      "text": "{name} ngayon"
+    },
+    "home.esportsStrip.live": {
+      "fr": "En direct",
+      "text": "Live ngayon"
+    },
+    "home.esportsStrip.next": {
+      "fr": "Prochain match",
+      "text": "Susunod na laban"
+    },
+    "home.esportsStrip.result": {
+      "fr": "Dernier résultat",
+      "text": "Huling resulta"
+    },
+    "home.esportsStrip.vs": {
+      "fr": "contre",
+      "text": "vs"
+    },
+    "home.esportsStrip.cta": {
+      "fr": "Voir le tournoi",
+      "text": "Tingnan ang tournament"
     }
   },
   "th": {
@@ -60637,6 +60777,34 @@
     "pages.esports.tournament.introStarted": {
       "fr": "{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.",
       "text": "{name} เริ่มแล้ว: ตารางแข่ง ตารางคะแนน และสายการแข่งขันอยู่ด้านล่าง ผลการแข่ง การเลือกและการแบนจะอัปเดตทุกวัน"
+    },
+    "home.esportsStrip.label": {
+      "fr": "Tournoi en cours",
+      "text": "ทัวร์นาเมนต์ที่กำลังแข่ง"
+    },
+    "home.esportsStrip.running": {
+      "fr": "{name} en cours",
+      "text": "{name} กำลังแข่ง"
+    },
+    "home.esportsStrip.live": {
+      "fr": "En direct",
+      "text": "กำลังแข่งขัน"
+    },
+    "home.esportsStrip.next": {
+      "fr": "Prochain match",
+      "text": "แมตช์ถัดไป"
+    },
+    "home.esportsStrip.result": {
+      "fr": "Dernier résultat",
+      "text": "ผลล่าสุด"
+    },
+    "home.esportsStrip.vs": {
+      "fr": "contre",
+      "text": "พบ"
+    },
+    "home.esportsStrip.cta": {
+      "fr": "Voir le tournoi",
+      "text": "ดูทัวร์นาเมนต์"
     }
   },
   "pt": {
@@ -73655,6 +73823,34 @@
     "pages.esports.tournament.introStarted": {
       "fr": "{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.",
       "text": "{name} começou: calendário, classificações e chave abaixo. Resultados, picks e bans chegam com a atualização diária."
+    },
+    "home.esportsStrip.label": {
+      "fr": "Tournoi en cours",
+      "text": "Torneio em andamento"
+    },
+    "home.esportsStrip.running": {
+      "fr": "{name} en cours",
+      "text": "{name} em andamento"
+    },
+    "home.esportsStrip.live": {
+      "fr": "En direct",
+      "text": "Ao vivo"
+    },
+    "home.esportsStrip.next": {
+      "fr": "Prochain match",
+      "text": "Próxima partida"
+    },
+    "home.esportsStrip.result": {
+      "fr": "Dernier résultat",
+      "text": "Último resultado"
+    },
+    "home.esportsStrip.vs": {
+      "fr": "contre",
+      "text": "vs"
+    },
+    "home.esportsStrip.cta": {
+      "fr": "Voir le tournoi",
+      "text": "Ver o torneio"
     }
   },
   "ru": {
@@ -88161,6 +88357,34 @@
     "pages.esports.tournament.introStarted": {
       "fr": "{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.",
       "text": "{name} уже начался: расписание, таблицы и сетка ниже. Результаты, пики и баны появляются с ежедневным обновлением."
+    },
+    "home.esportsStrip.label": {
+      "fr": "Tournoi en cours",
+      "text": "Идёт турнир"
+    },
+    "home.esportsStrip.running": {
+      "fr": "{name} en cours",
+      "text": "{name}: идёт турнир"
+    },
+    "home.esportsStrip.live": {
+      "fr": "En direct",
+      "text": "Сейчас в эфире"
+    },
+    "home.esportsStrip.next": {
+      "fr": "Prochain match",
+      "text": "Следующий матч"
+    },
+    "home.esportsStrip.result": {
+      "fr": "Dernier résultat",
+      "text": "Последний результат"
+    },
+    "home.esportsStrip.vs": {
+      "fr": "contre",
+      "text": "против"
+    },
+    "home.esportsStrip.cta": {
+      "fr": "Voir le tournoi",
+      "text": "Открыть турнир"
     }
   }
 }

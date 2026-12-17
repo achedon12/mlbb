@@ -6038,6 +6038,15 @@
       "serverTime": "Orario server",
       "reset": "rimettere dentro"
     },
+    "esportsStrip": {
+      "label": "Torneo in corso",
+      "running": "{name} in corso",
+      "live": "In diretta",
+      "next": "Prossima partita",
+      "result": "Ultimo risultato",
+      "vs": "vs",
+      "cta": "Vedi il torneo"
+    },
     "meta": {
       "title": "Il meta della patch {version}",
       "top5": "I primi 5 della patch",

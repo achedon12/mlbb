@@ -28,9 +28,10 @@ import { ExtendMessages } from "@/i18n/provider";
 import { metaPage, notFoundMetadata } from "@/i18n/seo";
 import { createT, messagesPage, type T } from "@/i18n/translations";
 import { heroesBySlug } from "@/lib/data";
+import { shownTournament } from "@/lib/esports-live/read";
 import {
   pastEditionRedirect,
-  tournamentBySlug,
+  proMeta,
   tournaments,
   tournamentStatus,
   withRates,
@@ -59,6 +60,13 @@ import { HeroStatsTable, type HeroStatRow } from "./hero-stats-table";
 import { NotFoundPage } from "@/components/not-found-page";
 
 type Params = { params: Promise<{ locale: Locale; tournament: string }> };
+
+/**
+ * Rendered again five minutes at most after a visit: a running tournament
+ * is read again from Liquipedia every half hour on match days
+ * (`src/lib/esports-live/`), and its new results show without a deployment.
+ */
+export const revalidate = 300;
 
 /**
  * One tournament: standings and bracket results as the source lists them,
@@ -101,7 +109,7 @@ function seoDescription(t: T, locale: Locale, turn: Tournament): string {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, tournament } = await params;
-  const turn = tournamentBySlug.get(tournament);
+  const turn = await shownTournament(tournament);
   if (!turn) return notFoundMetadata(locale);
   const t = createT(locale);
   return metaPage(locale, {
@@ -114,7 +122,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function TournamentPage({ params }: Params) {
   const { locale, tournament } = await params;
-  const turn = tournamentBySlug.get(tournament);
+  const turn = await shownTournament(tournament);
   if (!turn) {
     // An older edition, not covered: the index lists those that are.
     const target = pastEditionRedirect(locale, tournament);
@@ -140,7 +148,9 @@ export default async function TournamentPage({ params }: Params) {
     };
   });
 
-  const art = tournamentArt(turn);
+  // A tournament with no draft yet (it starts today) has no hero of its own:
+  // the pros' favourite stands in, as on its share image.
+  const art = tournamentArt(turn)?.art ?? firstWithArt(proMeta(now).picked.map((h) => h.slug))?.art ?? null;
   const final = finalOf(turn);
   // Heroes the champion drafted, most played first: the art of its highlight.
   const championPicks = new Map<string, number>();
@@ -207,7 +217,7 @@ export default async function TournamentPage({ params }: Params) {
     <ExtendMessages messages={messagesPage(locale, ["pages.esportsUI"])}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <EditorialPoster
-        art={art?.art ?? null}
+        art={art}
         crumbs={[
           { name: t("pages.esports.title"), href: "/esports" },
           {

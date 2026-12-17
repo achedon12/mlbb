@@ -7,7 +7,8 @@
  * so a new patch always coincides with a startup. With the Discord bot
  * configured, it also records the announcements found in the data and
  * starts the bot's periodic chores (`src/lib/bot/startup.ts`), and schedules
- * the daily backup of its database (`src/lib/db-backup.ts`). Always, it
+ * the daily backup of its database (`src/lib/db-backup.ts`) and the live
+ * esports refresh (`src/lib/esports-live/runner.ts`). Always, it
  * deletes the log files past their retention, then does so every day
  * (`startLogRetention`, `src/lib/log.ts`).
  *
@@ -22,6 +23,12 @@ export async function register() {
   if (process.env.BOT_API_SECRET && process.env.DATABASE_URL) {
     const { startBotChores } = await import("@/lib/bot/startup");
     startBotChores();
+  }
+  // A running tournament read again from Liquipedia between two data syncs
+  // (src/lib/esports-live/): with a database, unless ESPORTS_LIVE=off.
+  if (process.env.DATABASE_URL) {
+    const { startEsportsLive } = await import("@/lib/esports-live/runner");
+    startEsportsLive();
   }
   // Daily database backups (src/lib/db-backup.ts): in production, or in
   // development when a folder is named for them.

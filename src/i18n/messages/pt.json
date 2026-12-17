@@ -6038,6 +6038,15 @@
       "serverTime": "Hora do servidor",
       "reset": "colocar de volta"
     },
+    "esportsStrip": {
+      "label": "Torneio em andamento",
+      "running": "{name} em andamento",
+      "live": "Ao vivo",
+      "next": "Próxima partida",
+      "result": "Último resultado",
+      "vs": "vs",
+      "cta": "Ver o torneio"
+    },
     "meta": {
       "title": "O meta do patch {version}",
       "top5": "Top 5 do patch",
