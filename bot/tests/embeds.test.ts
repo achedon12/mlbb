@@ -138,6 +138,74 @@ describe("announcements", () => {
     expect(announcementMessage("esports", null, "en", null, SITE)).toBeNull();
   });
 
+  it("remind of a session of matches, times in each reader's zone", () => {
+    const payload = {
+      kind: "reminder",
+      slug: "m8-world-championship",
+      name: "M8 World Championship",
+      url: "/esports/m8-world-championship",
+      matches: [
+        { teams: ["Saigon Phantom", "Titan Esports Club AR"], at: "2026-12-17T06:10:00Z", score: null, winner: null, stage: "Wildcard", round: "Group A" },
+        { teams: ["ONIC", "*Team* Liquid"], at: "2026-12-17T08:10:00Z", score: null, winner: null, stage: "Wildcard", round: "Group A" },
+      ],
+      more: 1,
+      expiresAt: "2026-12-17T06:10:00Z",
+    };
+    const msg = announcementMessage("esports", payload, "fr", ROLE, SITE)!;
+    const embed = msg.embeds![0]!;
+    expect(embed.title).toBe("M8 World Championship : les matchs commencent bientôt");
+    expect(embed.description).toContain("Premier match <t:1797487800:f>.");
+    expect(embed.description).toContain("<t:1797487800:t> · **Saigon Phantom** contre **Titan Esports Club AR**\n-# Wildcard · Group A");
+    // Names from the source are escaped, never markdown.
+    expect(embed.description).toContain("\\*Team\\* Liquid");
+    expect(embed.description).toContain("…et 1 de plus sur le site.");
+    expect(embed.url).toContain("/fr/esports/m8-world-championship");
+    expect(msg.content).toBe(`<@&${ROLE}>`);
+    expect(msg.components).toHaveLength(1);
+  });
+
+  it("give finished series with the winner in bold, a forfeit in words", () => {
+    const one = announcementMessage(
+      "esports",
+      {
+        kind: "results",
+        slug: "m8-world-championship",
+        name: "M8 World Championship",
+        url: "/esports/m8-world-championship",
+        matches: [{ teams: ["ONIC", "Team Liquid PH"], at: "2026-12-17T06:10:00Z", score: [1, 3], winner: 2, stage: "Swiss Stage", round: "Round 1" }],
+      },
+      "en",
+      null,
+      SITE,
+    )!;
+    expect(one.embeds![0]!.title).toBe("M8 World Championship: result");
+    expect(one.embeds![0]!.description).toBe("ONIC 1–3 **Team Liquid PH**\n-# Swiss Stage · Round 1");
+    const two = announcementMessage(
+      "esports",
+      {
+        kind: "results",
+        slug: "m8-world-championship",
+        name: "M8 World Championship",
+        url: "/esports/m8-world-championship",
+        matches: [
+          { teams: ["A", "B"], score: [2, 0], winner: 1, stage: null, round: null },
+          { teams: ["C", "D"], score: null, winner: 1 },
+        ],
+      },
+      "en",
+      null,
+      SITE,
+    )!;
+    expect(two.embeds![0]!.title).toBe("M8 World Championship: results");
+    expect(two.embeds![0]!.description).toBe("**A** 2–0 B\n**C** wins by forfeit against D");
+  });
+
+  it("still post a champion as before, and an unknown kind as a champion", () => {
+    const base = { slug: "m7-world-championship", name: "M7 World Championship", status: "finished", winner: "Aurora Gaming PH", url: "/esports/m7-world-championship" };
+    expect(announcementMessage("esports", base, "en", null, SITE)!.embeds![0]!.description).toBe("Winner: Aurora Gaming PH");
+    expect(announcementMessage("esports", { ...base, kind: "something-new" }, "en", null, SITE)!.embeds![0]!.description).toBe("Winner: Aurora Gaming PH");
+  });
+
   it("are written in the server's language", () => {
     const msg = announcementMessage("advanceServer", { version: "2.2.20", url: "/patch-notes/advance-server/2.2.20" }, "id", null, SITE)!;
     expect(msg.embeds?.[0]?.title).toBe("Advance server: 2.2.20");

@@ -333,12 +333,32 @@ export const PAYLOADS = {
       .optional(),
   }),
   advanceServer: z.object({ version: text(40), date: z.string().nullable().optional(), url: path }),
+  /**
+   * A tournament's news: its champion (no `kind`, as before), a reminder
+   * before a session of matches, or the series just finished. Team, stage
+   * and round names are the source's, as it writes them.
+   */
   esports: z.object({
     slug: text(120),
     name: text(200),
     status: z.string().max(40).optional(),
     url: path,
     winner: z.string().max(120).nullable().optional(),
+    kind: z.enum(["champion", "reminder", "results"]).catch("champion").optional(),
+    matches: z
+      .array(
+        z.object({
+          teams: z.tuple([text(120), text(120)]),
+          at: z.string().max(40).nullable().optional(),
+          score: z.tuple([z.number().int().min(0).max(99), z.number().int().min(0).max(99)]).nullable().optional(),
+          winner: z.union([z.literal(1), z.literal(2)]).nullable().optional(),
+          stage: z.string().max(120).nullable().optional(),
+          round: z.string().max(120).nullable().optional(),
+        }),
+      )
+      .max(12)
+      .optional(),
+    more: z.number().int().min(0).max(999).optional(),
   }),
   /** The update's lines, per language; English always there. */
   botUpdates: z.object({

@@ -1,8 +1,7 @@
-import type { RESTPostAPIChannelMessageJSONBody } from "discord.js";
+import type { EmbedBuilder, RESTPostAPIChannelMessageJSONBody } from "discord.js";
+import type { z } from "zod";
 import type { Locale } from "../i18n/index.js";
 import { PAYLOADS, type PostType } from "../site/schemas.js";
-import type { EmbedBuilder } from "discord.js";
-import type { z } from "zod";
 import { baseEmbed, clip, COLORS, openRow, plain, withDex, type View, makeView } from "./common.js";
 
 /**
@@ -149,8 +148,25 @@ export function announcementMessage(
       const p = PAYLOADS.esports.safeParse(payload);
       if (!p.success) return null;
       path = p.data.url;
+      const matches = p.data.matches ?? [];
+      if ((p.data.kind === "reminder" || p.data.kind === "results") && matches.length) {
+        const reminder = p.data.kind === "reminder";
+        embed
+          .setTitle(
+            clip(
+              view.t(reminder ? "ui.announce.esportsSoonTitle" : matches.length > 1 ? "ui.announce.esportsResultsTitle" : "ui.announce.esportsResultTitle", {
+                name: p.data.name,
+              }),
+              256,
+            ),
+          )
+          .setDescription(clip(esportsLines(view, matches, reminder, p.data.more ?? 0), 4096));
+        if (reminder) embed.setColor(COLORS.brand);
+        withDex(view, embed, reminder ? "carte" : "victoire");
+        return withRole(roleId, { embeds: [embed.setURL(view.link(path)).toJSON()], components: [openRow(view, path).toJSON()] });
+      }
       embed.setTitle(clip(view.t("ui.announce.esportsTitle", { name: p.data.name }), 256));
-      if (p.data.winner) embed.setDescription(view.t("ui.announce.esportsWinner", { winner: p.data.winner }));
+      if (p.data.winner) embed.setDescription(view.t("ui.announce.esportsWinner", { winner: plain(p.data.winner) }));
       break;
     }
     case "botUpdates": {
@@ -167,6 +183,41 @@ export function announcementMessage(
   embed.setURL(view.link(path));
   withDex(view, embed, "carte");
   return withRole(roleId, { embeds: [embed.toJSON()], components: [openRow(view, path).toJSON()] });
+}
+
+type EsportsMatch = NonNullable<z.infer<typeof PAYLOADS.esports>["matches"]>[number];
+
+/** "<t:…:t>": a time every reader sees in their own time zone. */
+const discordTime = (iso: string | null | undefined, style: "t" | "f") => {
+  const ms = iso ? Date.parse(iso) : NaN;
+  return Number.isFinite(ms) ? `<t:${Math.floor(ms / 1000)}:${style}>` : null;
+};
+
+/**
+ * One line per match. Before: its start (in the reader's time) and the two
+ * teams. After: the score, the winner in bold. Each followed by its stage and
+ * round as the source names them.
+ */
+export function esportsLines(view: View, matches: EsportsMatch[], reminder: boolean, more: number): string {
+  const lines = matches.map((m) => {
+    const [a, b] = [plain(m.teams[0]), plain(m.teams[1])];
+    const where = [m.stage, m.round].filter(Boolean).map((x) => plain(x!)).join(" · ");
+    let head: string;
+    if (reminder) {
+      const at = discordTime(m.at, "t");
+      head = `${at ? `${at} · ` : ""}**${a}** ${view.t("ui.announce.esportsVs")} **${b}**`;
+    } else if (m.score) {
+      const [x, y] = m.score;
+      head = `${m.winner === 1 ? `**${a}**` : a} ${x}–${y} ${m.winner === 2 ? `**${b}**` : b}`;
+    } else {
+      // A forfeit: no score, a winner.
+      head = view.t("ui.announce.esportsForfeit", { winner: m.winner === 2 ? b : a, loser: m.winner === 2 ? a : b });
+    }
+    return where ? `${head}\n-# ${where}` : head;
+  });
+  if (more > 0) lines.push(view.t("ui.announce.esportsMore", { count: more }));
+  const first = reminder ? discordTime(matches[0]?.at, "f") : null;
+  return [...(first ? [view.t("ui.announce.esportsSoonBody", { time: first })] : []), ...lines].join("\n");
 }
 
 /** The dashboard's "send a test" post. */

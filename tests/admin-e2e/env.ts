@@ -33,4 +33,6 @@ export const serverEnv = {
   DATA_DIR,
   BACKUP_DIR: `${DATA_DIR}/backups`,
   LOGS_DIR: `${DATA_DIR}/logs`,
+  // A test run never reads Liquipedia.
+  ESPORTS_LIVE: "off",
 };
