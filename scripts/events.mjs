@@ -12,6 +12,14 @@
  *
  * Nothing is translated here: hero and skin names stay as in the game. The
  * "Upcoming content" page is not read: it collects leaks, without dates.
+ * Neither is the wiki's "Events" page, left as it was in 2022.
+ *
+ * The only source that dates an event to the day, start and end, is the
+ * official patch notes, already synced into `src/data/game/patches.json`:
+ * some list their events ("The [Tidal Treasure Hunt] event will be available
+ * from 04/30 to 06/28 (Server Time)"). Those lines are read too, under
+ * `patchEvents`; many patches have none (since September 2026 the game puts
+ * its monthly events in its News tab instead).
  *
  * Two requests only, spaced out; on failure the previous file stays in place.
  */
@@ -22,6 +30,7 @@ const WIKI = "https://mobilelegends.fandom.com";
 const UA = "MLBB-sync/1.0 (https://mlbbdex.com; contact via github.com/achedon12)";
 const OUTPUT = "src/data/game/events.json";
 const HEROES = "src/data/game/heroes.json";
+const PATCHES = "src/data/game/patches.json";
 
 /** Pages read, and the section holding the monthly list. */
 export const PAGES = {
@@ -169,6 +178,116 @@ export const sortEntries = (entries) =>
     (a, b) => a.month.localeCompare(b.month) || (a.heroName ?? "").localeCompare(b.heroName ?? "", "en"),
   );
 
+// ── Events dated by the patch notes ───────────────────────────────
+
+/** A patch-notes section about events: "V. Events", "VI. Event Adjustment". */
+const EVENT_SECTION = /\bevents?\b/i;
+
+/** "from 04/30 to 06/28", "7/13 to 7/16", "09/21 - 11/22": month/day, the year is the patch's. */
+const DATE_RANGE = /\b(\d{1,2})\/(\d{1,2})(?:\s+\d{1,2}:\d{2})?\s*(?:-|–|to)\s*(\d{1,2})\/(\d{1,2})\b/i;
+
+/** A capitalised word of an event name: "Grand", "Kagura's", "5vs5", "M5". */
+const WORD = String.raw`[A-Z0-9][\w'’&.-]*`;
+
+/**
+ * Ways the notes name an event, tried in order: in brackets ("The [Tide
+ * Clash 5vs5] event"), as capitalised words before "event" or "mini-game"
+ * ("The Grand Adventure event", "participate in the Nostalgia event"), or a
+ * pass or vault that "is" or "will be" there ("MSC Pass is here", "The
+ * Diamonds Vault will be available"). A line that matches none ("The new
+ * Kagura skin will be available") is not taken: no name is made up.
+ */
+const EVENT_NAMES = [
+  /\[([^\]\n]{2,80})\]/,
+  new RegExp(String.raw`\b[Tt]he ((?:${WORD}\s+){0,5}?${WORD})\s+(?:events?|mini-game)\b`),
+  new RegExp(String.raw`^(?:\d+\.\s*)?(?:The\s+)?((?:${WORD}\s+){0,4}(?:Pass|Vault))\s+(?:is|will)\b`),
+];
+
+/**
+ * StarLight and Collector skins have their own monthly lists (above): a
+ * patch-notes line about them would announce the same thing twice.
+ */
+const LISTED_ELSEWHERE = /\b(?:starlight|collector)\b/i;
+
+/** Plain text lines of a section's HTML. */
+export function htmlLines(html) {
+  return String(html ?? "")
+    .replace(/<(?:br|\/p|\/li|\/div|\/h\d)\b[^>]*>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;|&#160;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'")
+    .split("\n")
+    .map((l) => l.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+}
+
+const iso = (y, m, d) => {
+  const date = new Date(Date.UTC(y, m - 1, d));
+  return date.getUTCMonth() === m - 1 && date.getUTCDate() === d ? date.toISOString().slice(0, 10) : null;
+};
+
+/**
+ * Start and end of a "month/day to month/day" range in notes released on
+ * `patchDate`. The year is the patch's; a start more than half a year off
+ * belongs to the next (or previous) one, and an end before its start to
+ * the year after it.
+ */
+export function rangeDates(patchDate, [m1, d1, m2, d2]) {
+  const [py, pm] = patchDate.split("-").map(Number);
+  const year = m1 - pm > 6 ? py - 1 : pm - m1 > 6 ? py + 1 : py;
+  const start = iso(year, m1, d1);
+  const end = iso(m2 < m1 ? year + 1 : year, m2, d2);
+  return start && end && end >= start ? { start, end } : null;
+}
+
+/** Name of the event a line is about, or null. */
+export function eventName(line) {
+  for (const re of EVENT_NAMES) {
+    const name = re.exec(line)?.[1]?.replace(/\s+/g, " ").trim();
+    if (name) return name;
+  }
+  return null;
+}
+
+/**
+ * Events a patch's notes date: one per line of an events section that holds
+ * both a name and a range. `{ name, start, end, patch, text }`, `text` being
+ * the line as the notes wrote it (English).
+ */
+export function patchEvents(patch) {
+  if (!patch?.date || !Array.isArray(patch.sections)) return [];
+  const out = [];
+  for (const section of patch.sections) {
+    if (!EVENT_SECTION.test(section.title ?? "")) continue;
+    for (const line of htmlLines(section.html)) {
+      if (LISTED_ELSEWHERE.test(line)) continue;
+      const range = DATE_RANGE.exec(line);
+      const name = range && eventName(line);
+      if (!name) continue;
+      const dates = rangeDates(patch.date, range.slice(1, 5).map(Number));
+      if (!dates) continue;
+      out.push({ name, ...dates, patch: patch.version, text: line.slice(0, 300) });
+    }
+  }
+  return out;
+}
+
+/** Every patch's dated events, each (name, start) once, in date order. */
+export function allPatchEvents(details) {
+  const seen = new Set();
+  return Object.values(details ?? {})
+    .flatMap(patchEvents)
+    .filter((e) => {
+      const key = `${nameKey(e.name)}|${e.start}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name, "en"));
+}
+
 async function api(params) {
   const url = new URL(`${WIKI}/api.php`);
   for (const [k, v] of Object.entries({ ...params, format: "json" })) url.searchParams.set(k, v);
@@ -243,6 +362,10 @@ async function main() {
     for (const o of orphans) console.warn(`    unknown hero: ${o.heroName} (${o.skin}, ${o.month})`);
     await pause(1000);
   }
+
+  const patches = await readJson(PATCHES);
+  output.patchEvents = patches?.details ? allPatchEvents(patches.details) : (previous?.patchEvents ?? []);
+  console.log(`  Patch notes: ${output.patchEvents.length} dated events, up to ${output.patchEvents.at(-1)?.start ?? "—"}`);
 
   await writeFile(OUTPUT, `${JSON.stringify(output, null, 2)}\n`);
   console.log(`Written: ${OUTPUT}`);

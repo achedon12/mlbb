@@ -285,6 +285,7 @@ export const pendingAnnouncements = unwrap(
 // "/heroes/<hero>/skins#<anchor>", and refusing the "#" dropped every one.
 const path = z.string().regex(/^\/[A-Za-z0-9/_.\-~%]*(?:#[A-Za-z0-9_-]{1,100})?$/).max(300);
 const text = (max: number) => z.string().min(1).max(max);
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const count = z.number().int().min(0).catch(0);
 
 export const PAYLOADS = {
@@ -303,7 +304,34 @@ export const PAYLOADS = {
     image: z.string().nullable().optional(),
     url: path,
   }),
-  events: z.object({ month: text(20), title: text(200).optional(), url: path, count: count.optional() }),
+  /**
+   * The events starting on `day`, one post (`src/lib/bot/event-posts.ts` on
+   * the site). A payload without `events` is the monthly calendar post of
+   * before: still shown as such.
+   */
+  events: z.object({
+    month: text(20),
+    title: text(200).optional(),
+    url: path,
+    count: count.optional(),
+    day: z.string().regex(DAY).optional(),
+    image: z.string().max(300).nullable().optional(),
+    events: z
+      .array(
+        z.object({
+          id: text(120),
+          kind: z.enum(["starlight", "collector", "draw", "event"]).catch("event"),
+          name: text(120),
+          start: z.string().regex(/^\d{4}-\d{2}(?:-\d{2})?$/),
+          end: z.string().regex(DAY).nullable().optional(),
+          skins: z.array(z.object({ heroName: text(80), name: text(200) })).max(12).catch([]),
+          more: count.optional(),
+        }),
+      )
+      .min(1)
+      .max(10)
+      .optional(),
+  }),
   advanceServer: z.object({ version: text(40), date: z.string().nullable().optional(), url: path }),
   esports: z.object({
     slug: text(120),

@@ -2,11 +2,12 @@ import { advanceVersions } from "@/lib/advance-server";
 import { heroesBySlug } from "@/lib/data";
 import { db } from "@/lib/db";
 import { tournaments } from "@/lib/esports";
-import { eventMonths } from "@/lib/events-server";
+import { eventMonths, patchEvents } from "@/lib/events-server";
 import { recentPatches } from "@/lib/patch-tracking";
 import { releasedSkins } from "@/lib/skin-catalog-server";
 import { dayUtc } from "@/lib/quiz";
 import { Prisma } from "@/generated/prisma/client";
+import { announcedEventIds, gameEvents } from "./event-posts";
 import { detect, pendingTargets, plan, PENDING_DAYS, type GuildTarget, type Sources } from "./announcements";
 import { ANNOUNCEMENT_TYPES, BOT_UPDATES, DAILY_CHANNEL_FIELDS, type AnnouncementType } from "./kinds";
 import { BOT_UPDATE_NOTES } from "./updates";
@@ -35,11 +36,12 @@ export function announcementSources(): Sources {
       image: s.image,
       anchor: s.anchor,
     })),
-    months: eventMonths().map((m) => ({
-      month: m.month,
-      total: m.total,
-      starlight: m.starlight.map((s) => `${heroesBySlug.get(s.hero)?.name ?? s.hero} — ${s.name}`),
-    })),
+    events: gameEvents({
+      months: eventMonths().map((m) => ({ month: m.month, starlight: m.starlight, collector: m.collector, event: m.others.event })),
+      patchEvents: patchEvents(),
+      heroName: (slug) => heroesBySlug.get(slug)?.name ?? slug,
+    }),
+    eventMonths: eventMonths().map((m) => m.month),
     advance: advanceVersions("en").map((v) => ({ version: v.version, title: v.title, date: v.date })),
     updates: BOT_UPDATE_NOTES,
     tournaments: tournaments.map((t) => ({
@@ -52,13 +54,23 @@ export function announcementSources(): Sources {
   };
 }
 
+/** Events posted this recently are not posted again; older ones are past their grace days anyway. */
+const EVENT_MEMORY_DAYS = 30;
+
 /**
  * Records the announcements found in the data. Safe to run at every start
  * and as often as wanted: (type, key) is unique and existing pairs are
  * skipped. Returns how many new, deliverable announcements were created.
  */
 export async function recordAnnouncements(now = new Date()): Promise<number> {
-  const candidates = detect(announcementSources(), dayUtc(now));
+  const sources = announcementSources();
+  // An event is posted once: those already in an `events` post are left out.
+  const posted = await db().announcement.findMany({
+    where: { type: "events", createdAt: { gte: new Date(now.getTime() - EVENT_MEMORY_DAYS * 86_400_000) } },
+    select: { payload: true },
+  });
+  const announced = announcedEventIds(posted.map((p) => p.payload));
+  const candidates = detect({ ...sources, events: sources.events.filter((e) => !announced.has(e.id)) }, dayUtc(now));
   const known = await db().announcement.findMany({ distinct: ["type"], select: { type: true } });
   const rows = plan(candidates, new Set(known.map((k) => k.type)));
   if (!rows.length) return 0;

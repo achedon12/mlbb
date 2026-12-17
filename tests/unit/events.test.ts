@@ -2,10 +2,15 @@ import { describe, expect, it } from "vitest";
 import type { SkinCatalog } from "@/lib/skin-catalog";
 import { buildMonths, isMonth, isProvisionalSkin, monthOfRelease, monthStatus, neighbours, obtainMode, shiftMonth } from "@/lib/events";
 import {
+  allPatchEvents,
   attachHeroes,
   currentMonthWarnings,
+  eventName,
+  htmlLines,
   level2Section,
   nameKey,
+  patchEvents,
+  rangeDates,
   readGallery,
   sortEntries,
 } from "../../scripts/events.mjs";
@@ -232,6 +237,66 @@ describe("script: wiki monthly lists", () => {
     expect(linked.map((e: { hero?: string | null }) => e.hero)).toEqual(["hanabi", "yi-sun-shin", null]);
     expect(sortEntries(linked).map((e: { month: string }) => e.month)).toEqual(["2021-05", "2021-06", "2025-09"]);
     expect(nameKey("Chang'e")).toBe("change");
+  });
+});
+
+describe("script: events dated by the patch notes", () => {
+  const patch = {
+    version: "2.1.67",
+    date: "2026-04-22",
+    sections: [
+      { title: "V. Mode Adjustment", html: "<p>The [Brawl] event will be available from 04/23 to 05/06 (Server Time).</p>" },
+      {
+        title: "VI. Event Adjustment",
+        html: [
+          "<p>ALLSTAR Events</p>",
+          "<p>The [Tidal Treasure Hunt] event will be available from 04/30 to 06/28 (Server Time). You can also get the new exclusive skin.</p>",
+          "<ul><li>1. From 05/08 to 06/16, participate in the Tide Clash&nbsp;5vs5 event to get a Bait.</li>",
+          "<li>The all-new StarLight skin, Xavier &quot;Hardlight Artificer&quot;, will be available from 12/01 to 12/31 (Server Time).</li>",
+          "<li>The new Kagura skin will be available from 10/18 to 11/03 (Server Time).</li>",
+          "<li>MSC Pass is here from 6/26 to 7/16 server time!</li>",
+          "<li>The Diamonds Vault will be available for a limited time from 7/23 to 8/1 server time.</li>",
+          "<li>The [Broken] event will be available from 02/30 to 03/02.</li></ul>",
+        ].join(""),
+      },
+    ],
+  };
+
+  it("reads the plain lines of a section's HTML", () => {
+    expect(htmlLines("<p>A&nbsp;b</p><ul><li>c &amp; d</li></ul>")).toEqual(["A b", "c & d"]);
+  });
+
+  it("names an event only from the words the notes use", () => {
+    expect(eventName("The [Tidal Treasure Hunt] event will be available")).toBe("Tidal Treasure Hunt");
+    expect(eventName("1. From 7/17 to 8/6, participate in the Silvanna's Gallery event to get")).toBe("Silvanna's Gallery");
+    expect(eventName("The Grand Adventure event will be available")).toBe("Grand Adventure");
+    expect(eventName("The revamped event for returning players will be available")).toBeNull();
+    expect(eventName("Revamped Zilong will be available from 6/21 to 7/4")).toBeNull();
+  });
+
+  it("dates a range in the patch's year, across the new year", () => {
+    expect(rangeDates("2026-04-22", [4, 30, 6, 28])).toEqual({ start: "2026-04-30", end: "2026-06-28" });
+    expect(rangeDates("2026-12-18", [12, 20, 1, 5])).toEqual({ start: "2026-12-20", end: "2027-01-05" });
+    expect(rangeDates("2026-12-18", [1, 2, 1, 20])).toEqual({ start: "2027-01-02", end: "2027-01-20" });
+    expect(rangeDates("2027-01-03", [12, 28, 1, 10])).toEqual({ start: "2026-12-28", end: "2027-01-10" });
+    expect(rangeDates("2026-04-22", [2, 30, 3, 2])).toBeNull();
+  });
+
+  it("keeps the named, dated lines of the events sections, without StarLight", () => {
+    expect(patchEvents(patch).map((e: { name: string; start: string; end: string }) => [e.name, e.start, e.end])).toEqual([
+      ["Tidal Treasure Hunt", "2026-04-30", "2026-06-28"],
+      ["Tide Clash 5vs5", "2026-05-08", "2026-06-16"],
+      ["MSC Pass", "2026-06-26", "2026-07-16"],
+      ["Diamonds Vault", "2026-07-23", "2026-08-01"],
+    ]);
+    expect(patchEvents(patch)[0]).toMatchObject({ patch: "2.1.67", text: expect.stringContaining("Tidal Treasure Hunt") });
+    expect(patchEvents({ version: "1", date: null, sections: patch.sections })).toEqual([]);
+  });
+
+  it("lists each event once, in date order", () => {
+    const again = { ...patch, version: "2.1.67a" };
+    const all = allPatchEvents({ "2.1.67a": again, "2.1.67": patch });
+    expect(all.map((e: { start: string }) => e.start)).toEqual(["2026-04-30", "2026-05-08", "2026-06-26", "2026-07-23"]);
   });
 });
 

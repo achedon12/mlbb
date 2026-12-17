@@ -30,11 +30,24 @@ export interface ListSource {
   modified: string;
 }
 
+/** An event the official patch notes date, start and end (`patchEvents` in the script). */
+export interface PatchEvent {
+  name: string;
+  start: string;
+  end: string;
+  /** Version of the notes that give it. */
+  patch: string;
+  /** The notes' line, in English. */
+  text: string;
+}
+
 interface EventsFile {
   updated: string;
   sources: Record<WikiList, ListSource>;
   starlight: RawEntry[];
   collector: RawEntry[];
+  /** Absent from a file written before the script read the patch notes. */
+  patchEvents?: PatchEvent[];
 }
 
 const data = eventsData as unknown as EventsFile;
@@ -107,6 +120,9 @@ export function eventMonths(): EventMonth[] {
   });
   return cache;
 }
+
+/** Events dated by the patch notes, oldest first. */
+export const patchEvents = (): PatchEvent[] => data.patchEvents ?? [];
 
 /** Keys of the months that have a page, newest first: "2026-08". For the sitemap too. */
 export const monthKeys = () => eventMonths().map((m) => m.month);
