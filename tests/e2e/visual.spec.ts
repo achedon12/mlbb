@@ -133,6 +133,35 @@ for (const scheme of ["light", "dark"] as const) {
 }
 
 /**
+ * The live tournament pieces, framed close: the home page's strip (the first
+ * screen, while a tournament is played), and a tournament's header and hero
+ * statistics, on a phone and a desktop, in both themes.
+ */
+for (const scheme of ["light", "dark"] as const) {
+  for (const width of [360, 1440]) {
+    test(`screenshot of the tournament strip and tables at ${width}px, ${scheme} theme`, async ({ page }) => {
+      await page.setViewportSize({ width, height: width < 640 ? 800 : 900 });
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+      await page.goto("/fr");
+      const refuse = page.getByRole("button", { name: /refuser|decline|reject/i }).first();
+      if (await refuse.isVisible().catch(() => false)) await refuse.click();
+      await page.waitForTimeout(800);
+      await page.screenshot({ path: `test-results/visual/home-strip-${width}-${scheme}.png` });
+      await page.goto("/fr/esports/m8-world-championship");
+      await page.waitForTimeout(800);
+      await page.screenshot({ path: `test-results/visual/esports-m8-header-${width}-${scheme}.png` });
+      await page.goto("/fr/esports/m7-world-championship");
+      await page.waitForTimeout(800);
+      await page.screenshot({ path: `test-results/visual/esports-m7-header-${width}-${scheme}.png` });
+      const heroes = page.locator("#tournament-heroes");
+      await heroes.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(800);
+      await heroes.screenshot({ path: `test-results/visual/esports-m7-heroes-${width}-${scheme}.png` });
+    });
+  }
+}
+
+/**
  * The nickname generator once used, on a phone and a desktop, in English (most
  * of its visitors): a long name copied, so the shot shows the length badges,
  * the line and the next steps under the copied row, and the recent list.

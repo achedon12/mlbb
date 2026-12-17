@@ -206,8 +206,8 @@ export function tournamentStatus(t: Tournament, now = new Date()): Status {
 const STATUS_ORDER: Record<Status, number> = { live: 0, upcoming: 1, finished: 2 };
 
 /** Live first, then upcoming, then finished from the most recent. */
-export function sortedTournaments(now = new Date()): Tournament[] {
-  return [...tournaments].sort(
+export function sortedTournaments(now = new Date(), list: Tournament[] = tournaments): Tournament[] {
+  return [...list].sort(
     (a, b) =>
       STATUS_ORDER[tournamentStatus(a, now)] - STATUS_ORDER[tournamentStatus(b, now)] ||
       (b.startDate ?? "").localeCompare(a.startDate ?? ""),

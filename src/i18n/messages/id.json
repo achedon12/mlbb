@@ -6038,6 +6038,15 @@
       "serverTime": "Waktu server",
       "reset": "masukkan kembali"
     },
+    "esportsStrip": {
+      "label": "Turnamen berlangsung",
+      "running": "{name} berlangsung",
+      "live": "Sedang live",
+      "next": "Pertandingan berikutnya",
+      "result": "Hasil terakhir",
+      "vs": "vs",
+      "cta": "Lihat turnamen"
+    },
     "meta": {
       "title": "Meta patch {version}",
       "top5": "5 teratas dari patch",

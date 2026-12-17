@@ -106,6 +106,22 @@ test.describe("MPL ID season 18", () => {
   });
 });
 
+test.describe("hero statistics on a phone", () => {
+  test("the table fits 360 px: picks and bans under the name, no sideways scroll", async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    await page.goto("/fr/esports/m7-world-championship");
+    const heroes = page.locator("#tournament-heroes");
+    const table = heroes.getByRole("table");
+    await expect(table.getByRole("columnheader", { name: /présence/i })).toBeVisible();
+    await expect(table.getByRole("columnheader", { name: /taux de victoire/i })).toBeVisible();
+    await expect(table.getByRole("columnheader", { name: /^victoires/i })).toBeHidden();
+    await expect(table.getByText(/^Picks \d+ · Bans \d+$/).first()).toBeVisible();
+    const [scroll, client] = await table.evaluate((t) => [t.parentElement!.scrollWidth, t.parentElement!.clientWidth]);
+    expect(scroll).toBeLessThanOrEqual(client + 1);
+    await noSidewaysScroll(page);
+  });
+});
+
 test.describe("M8 World Championship, filling in", () => {
   test("phone: every stage drawn, empty slots named", async ({ page }) => {
     await page.setViewportSize(PHONE);
