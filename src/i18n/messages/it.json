@@ -5253,6 +5253,13 @@
       "errorDown": "Il servizio del gioco non risponde: riprova tra qualche minuto.",
       "errorExpired": "La tua sessione di gioco è scaduta: accedi di nuovo.",
       "error": "Qualcosa si è bloccato. Riprova tra un attimo.",
+      "linkedRole": {
+        "ok": "Fatto: il tuo rango e le tue statistiche sono sul tuo profilo Discord. Torna su Discord per ottenere il ruolo.",
+        "link": "Manca un passo: accedi con il tuo account di gioco in questa pagina e collegagli la tua scheda profilo Discord. I tuoi ruoli collegati si aggiorneranno appena sarà collegata.",
+        "outside": "I ruoli collegati di MLBBDex sono disponibili solo sul server Discord ufficiale di MLBBDex.",
+        "join": "Entra nel server",
+        "failed": "Il collegamento con Discord non è riuscito. Riprova dal menu Ruoli collegati del server."
+      },
       "card": {
         "wins": "Vittorie",
         "heroMatches": "{n} partite",

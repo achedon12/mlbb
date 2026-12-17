@@ -7,6 +7,7 @@ vi.mock("@/lib/bot/client", () => ({ flushAnnouncements }));
 vi.mock("@/lib/bot/config", () => ({ botConfig: () => ({}) }));
 vi.mock("@/lib/bot/guild-store", () => ({ purgeExpired: async () => ({ guilds: 0, logs: 0 }) }));
 vi.mock("@/lib/discord-profile/store", () => ({ purgeStaleCards: async () => 0 }));
+vi.mock("@/lib/linked-roles/store", () => ({ dropOrphanLinkedRoles: async () => 0 }));
 vi.mock("@/lib/log", () => ({ log: async () => undefined, logError: async () => undefined }));
 
 import { RETRIES, RETRY_MS, startBotChores } from "@/lib/bot/startup";

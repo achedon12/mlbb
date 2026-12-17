@@ -5253,6 +5253,13 @@
       "errorDown": "Layanan game tidak merespons: coba lagi dalam beberapa menit.",
       "errorExpired": "Sesi game-mu sudah berakhir: masuk lagi.",
       "error": "Sesuatu macet. Coba lagi sebentar lagi.",
+      "linkedRole": {
+        "ok": "Selesai: rank dan statistikmu sudah ada di profil Discord. Kembali ke Discord untuk mendapatkan perannya.",
+        "link": "Satu langkah lagi: masuk dengan akun game di halaman ini lalu tautkan kartu profil Discord-mu. Peran tertautmu akan mengikuti begitu kartu ditautkan.",
+        "outside": "Peran tertaut MLBBDex hanya tersedia di server Discord resmi MLBBDex.",
+        "join": "Gabung ke server",
+        "failed": "Penautan dengan Discord gagal. Coba lagi dari menu Peran Tertaut di server."
+      },
       "card": {
         "wins": "Menang",
         "heroMatches": "{n} pertandingan",

@@ -33,6 +33,7 @@ import { discordAccountId } from "@/lib/community/identity";
 import type { Owner } from "@/lib/account-owner";
 import { databaseConfigured } from "@/lib/db";
 import { cn } from "@/lib/utils";
+import { communityInvite } from "@/lib/bot/public";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -57,9 +58,21 @@ const SECTION = "scroll-mt-36";
  *   invitation to add the game account;
  * - nobody: the sign-in page. An expired game session asks for a new code.
  */
-export default async function AccountPage({ params }: { params: Promise<{ locale: Locale }> }) {
+/** How the Discord linked role flow ended (`/api/discord/linked-role/callback`). */
+const LINKED_ROLE = ["ok", "link", "outside", "failed"] as const;
+type LinkedRole = (typeof LINKED_ROLE)[number];
+
+export default async function AccountPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: Locale }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { locale } = await params;
   const t = createT(locale);
+  const asked = (await searchParams).linkedRole;
+  const linkedRole: LinkedRole | null = LINKED_ROLE.find((o) => o === asked) ?? null;
   const session = await sessionPlayer();
 
   if (session.state === "expired") {
@@ -155,6 +168,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         />
         <AdminEntry locale={locale} />
         <div className="page-wrap space-y-14 py-10 sm:space-y-20 sm:py-14">
+          {linkedRole && <LinkedRoleNote t={t} outcome={linkedRole} />}
           {progress}
           {favourites}
           {settings}
@@ -296,7 +310,13 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         {profile?.roleId ? (
           <div className="[&>section]:scroll-mt-36">
             <ExtendMessages messages={messagesPage(locale, ["pages.discordCard"])}>
-              <DiscordCardSection locale={locale} roleId={profile.roleId} zoneId={profile.zoneId} now={now} />
+              <DiscordCardSection
+                locale={locale}
+                roleId={profile.roleId}
+                zoneId={profile.zoneId}
+                now={now}
+                notice={linkedRole && <LinkedRoleNote t={t} outcome={linkedRole} />}
+              />
             </ExtendMessages>
           </div>
         ) : null}
@@ -407,5 +427,32 @@ function SummaryStatistics({ stats, locale }: { stats: StatsPlayer; locale: Loca
       {stats.mvp !== null && <Figure label={t("pages.accountProfile.mvp")} value={formatCount(stats.mvp, locale)} />}
       {stats.bestStreak !== null && <Figure label={t("pages.accountProfile.bestStreak")} value={formatCount(stats.bestStreak, locale)} />}
     </dl>
+  );
+}
+
+/**
+ * The end of the Discord linked role flow: done, the card still to link,
+ * outside the official server (with its invite), or failed.
+ */
+function LinkedRoleNote({ t, outcome }: { t: T; outcome: LinkedRole }) {
+  const invite = outcome === "outside" ? communityInvite() : null;
+  return (
+    <p
+      role="status"
+      className={cn(
+        "bevel-sm max-w-2xl border bg-night-900 p-3 text-sm leading-relaxed text-chalk-200",
+        outcome === "failed" || outcome === "outside" ? "border-red-500/60" : "border-azure-400/60",
+      )}
+    >
+      {t(`pages.discordCard.linkedRole.${outcome}`)}
+      {invite && (
+        <>
+          {" "}
+          <a href={invite} target="_blank" rel="noopener noreferrer" className="font-semibold text-azure-300 underline underline-offset-2">
+            {t("pages.discordCard.linkedRole.join")}
+          </a>
+        </>
+      )}
+    </p>
   );
 }

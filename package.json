@@ -55,7 +55,8 @@
     "translate:messages": "node scripts/translate-messages.mjs",
     "translate:data": "node scripts/translate-data.mjs",
     "translate:articles": "node scripts/translate-articles.mjs",
-    "readme:poster": "node scripts/readme-poster.mjs"
+    "readme:poster": "node scripts/readme-poster.mjs",
+    "discord:role-metadata": "node --env-file-if-exists=.env scripts/discord-role-metadata.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",

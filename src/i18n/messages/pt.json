@@ -5253,6 +5253,13 @@
       "errorDown": "O serviço do jogo não está respondendo: tente de novo em alguns minutos.",
       "errorExpired": "Sua sessão do jogo expirou: entre de novo.",
       "error": "Algo travou. Tente novamente em alguns instantes.",
+      "linkedRole": {
+        "ok": "Pronto: seu elo e suas estatísticas estão no seu perfil do Discord. Volte ao Discord para receber o cargo.",
+        "link": "Falta um passo: entre com sua conta de jogo nesta página e vincule a ela seu cartão de perfil do Discord. Seus cargos vinculados acompanham assim que ele for vinculado.",
+        "outside": "Os cargos vinculados do MLBBDex só são oferecidos no servidor oficial do MLBBDex no Discord.",
+        "join": "Entrar no servidor",
+        "failed": "A vinculação com o Discord não deu certo. Tente de novo pelo menu Cargos vinculados do servidor."
+      },
       "card": {
         "wins": "Vitórias",
         "heroMatches": "{n} partidas",

@@ -8,6 +8,7 @@ import { accountId } from "@/lib/community-builds-server";
 import { readCardFigures } from "@/lib/discord-profile/read";
 import { cardByDiscord, cardToken, refreshCard, setCardToken, type StoredCard } from "@/lib/discord-profile/store";
 import { openGameToken } from "@/lib/discord-profile/token";
+import { syncLinkedRole } from "@/lib/linked-roles/store";
 import { logError } from "@/lib/log";
 import { limitByMinute } from "@/lib/push-server";
 
@@ -52,6 +53,8 @@ async function freshCard(card: StoredCard): Promise<StoredCard> {
   if (read.status !== "ok" || accountId(read.data.roleId, read.data.zoneId) !== card.accountId) return card;
   const now = new Date();
   await refreshCard(card.accountId, read.data, now);
+  // Discord's linked roles follow the new figures, in the background.
+  void syncLinkedRole(card.discordKey);
   return { ...card, snapshot: read.data, snapshotAt: now };
 }
 

@@ -5253,6 +5253,13 @@
       "errorDown": "Hindi sumasagot ang serbisyo ng laro: subukan ulit pagkalipas ng ilang minuto.",
       "errorExpired": "Nag-expire na ang game session mo: mag-log in ulit.",
       "error": "May natigil. Subukan muli sa isang sandali.",
+      "linkedRole": {
+        "ok": "Tapos na: nasa Discord profile mo na ang rank at stats mo. Bumalik sa Discord para makuha ang role.",
+        "link": "Isa pang hakbang: mag-sign in gamit ang game account mo sa page na ito at i-link dito ang Discord profile card mo. Susunod ang linked roles mo kapag naka-link na ito.",
+        "outside": "Sa opisyal na MLBBDex Discord server lang available ang MLBBDex linked roles.",
+        "join": "Sumali sa server",
+        "failed": "Hindi natuloy ang pag-link sa Discord. Subukan ulit mula sa Linked Roles menu ng server."
+      },
       "card": {
         "wins": "Panalo",
         "heroMatches": "{n} laban",

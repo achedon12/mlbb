@@ -9571,6 +9571,26 @@
     "og.heroesCount": {
       "fr": "héros",
       "text": "heroes"
+    },
+    "pages.discordCard.linkedRole.ok": {
+      "fr": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
+      "text": "Done: your rank and stats are on your Discord profile. Go back to Discord to get the role."
+    },
+    "pages.discordCard.linkedRole.link": {
+      "fr": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
+      "text": "One more step: sign in with your game account on this page and link your Discord profile card to it. Your linked roles follow as soon as it is linked."
+    },
+    "pages.discordCard.linkedRole.outside": {
+      "fr": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+      "text": "MLBBDex linked roles are only offered on the official MLBBDex Discord server."
+    },
+    "pages.discordCard.linkedRole.join": {
+      "fr": "Rejoindre le serveur",
+      "text": "Join the server"
+    },
+    "pages.discordCard.linkedRole.failed": {
+      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
+      "text": "Linking with Discord did not work out. Try again from the server's Linked Roles menu."
     }
   },
   "es": {
@@ -15209,6 +15229,26 @@
     "og.heroesCount": {
       "fr": "héros",
       "text": "héroes"
+    },
+    "pages.discordCard.linkedRole.ok": {
+      "fr": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
+      "text": "Listo: tu rango y tus estadísticas están en tu perfil de Discord. Vuelve a Discord para obtener el rol."
+    },
+    "pages.discordCard.linkedRole.link": {
+      "fr": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
+      "text": "Un paso más: inicia sesión con tu cuenta de juego en esta página y vincúlale tu tarjeta de perfil de Discord. Tus roles vinculados se actualizarán en cuanto esté vinculada."
+    },
+    "pages.discordCard.linkedRole.outside": {
+      "fr": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+      "text": "Los roles vinculados de MLBBDex solo se ofrecen en el servidor oficial de Discord de MLBBDex."
+    },
+    "pages.discordCard.linkedRole.join": {
+      "fr": "Rejoindre le serveur",
+      "text": "Unirse al servidor"
+    },
+    "pages.discordCard.linkedRole.failed": {
+      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
+      "text": "La vinculación con Discord no ha funcionado. Vuelve a intentarlo desde el menú Roles vinculados del servidor."
     }
   },
   "id": {
@@ -22971,6 +23011,26 @@
     "home.esportsStrip.cta": {
       "fr": "Voir le tournoi",
       "text": "Lihat turnamen"
+    },
+    "pages.discordCard.linkedRole.ok": {
+      "fr": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
+      "text": "Selesai: rank dan statistikmu sudah ada di profil Discord. Kembali ke Discord untuk mendapatkan perannya."
+    },
+    "pages.discordCard.linkedRole.link": {
+      "fr": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
+      "text": "Satu langkah lagi: masuk dengan akun game di halaman ini lalu tautkan kartu profil Discord-mu. Peran tertautmu akan mengikuti begitu kartu ditautkan."
+    },
+    "pages.discordCard.linkedRole.outside": {
+      "fr": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+      "text": "Peran tertaut MLBBDex hanya tersedia di server Discord resmi MLBBDex."
+    },
+    "pages.discordCard.linkedRole.join": {
+      "fr": "Rejoindre le serveur",
+      "text": "Gabung ke server"
+    },
+    "pages.discordCard.linkedRole.failed": {
+      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
+      "text": "Penautan dengan Discord gagal. Coba lagi dari menu Peran Tertaut di server."
     }
   },
   "it": {
@@ -28613,6 +28673,26 @@
     "og.heroesCount": {
       "fr": "héros",
       "text": "eroi"
+    },
+    "pages.discordCard.linkedRole.ok": {
+      "fr": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
+      "text": "Fatto: il tuo rango e le tue statistiche sono sul tuo profilo Discord. Torna su Discord per ottenere il ruolo."
+    },
+    "pages.discordCard.linkedRole.link": {
+      "fr": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
+      "text": "Manca un passo: accedi con il tuo account di gioco in questa pagina e collegagli la tua scheda profilo Discord. I tuoi ruoli collegati si aggiorneranno appena sarà collegata."
+    },
+    "pages.discordCard.linkedRole.outside": {
+      "fr": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+      "text": "I ruoli collegati di MLBBDex sono disponibili solo sul server Discord ufficiale di MLBBDex."
+    },
+    "pages.discordCard.linkedRole.join": {
+      "fr": "Rejoindre le serveur",
+      "text": "Entra nel server"
+    },
+    "pages.discordCard.linkedRole.failed": {
+      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
+      "text": "Il collegamento con Discord non è riuscito. Riprova dal menu Ruoli collegati del server."
     }
   },
   "fil": {
@@ -44611,6 +44691,26 @@
     "home.esportsStrip.cta": {
       "fr": "Voir le tournoi",
       "text": "Tingnan ang tournament"
+    },
+    "pages.discordCard.linkedRole.ok": {
+      "fr": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
+      "text": "Tapos na: nasa Discord profile mo na ang rank at stats mo. Bumalik sa Discord para makuha ang role."
+    },
+    "pages.discordCard.linkedRole.link": {
+      "fr": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
+      "text": "Isa pang hakbang: mag-sign in gamit ang game account mo sa page na ito at i-link dito ang Discord profile card mo. Susunod ang linked roles mo kapag naka-link na ito."
+    },
+    "pages.discordCard.linkedRole.outside": {
+      "fr": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+      "text": "Sa opisyal na MLBBDex Discord server lang available ang MLBBDex linked roles."
+    },
+    "pages.discordCard.linkedRole.join": {
+      "fr": "Rejoindre le serveur",
+      "text": "Sumali sa server"
+    },
+    "pages.discordCard.linkedRole.failed": {
+      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
+      "text": "Hindi natuloy ang pag-link sa Discord. Subukan ulit mula sa Linked Roles menu ng server."
     }
   },
   "th": {
@@ -59505,6 +59605,26 @@
     "favourites.account": {
       "fr": "{n} héros",
       "text": "ฮีโร่ {n} ตัว"
+    },
+    "pages.discordCard.linkedRole.ok": {
+      "fr": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
+      "text": "เรียบร้อย: แรงก์และสถิติของคุณอยู่บนโปรไฟล์ Discord แล้ว กลับไปที่ Discord เพื่อรับบทบาท"
+    },
+    "pages.discordCard.linkedRole.link": {
+      "fr": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
+      "text": "อีกขั้นเดียว: เข้าสู่ระบบด้วยบัญชีเกมในหน้านี้ แล้วเชื่อมการ์ดโปรไฟล์ Discord เข้ากับบัญชี บทบาทที่เชื่อมโยงจะอัปเดตทันทีที่เชื่อมแล้ว"
+    },
+    "pages.discordCard.linkedRole.outside": {
+      "fr": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+      "text": "บทบาทที่เชื่อมโยงของ MLBBDex มีให้เฉพาะในเซิร์ฟเวอร์ Discord ทางการของ MLBBDex เท่านั้น"
+    },
+    "pages.discordCard.linkedRole.join": {
+      "fr": "Rejoindre le serveur",
+      "text": "เข้าร่วมเซิร์ฟเวอร์"
+    },
+    "pages.discordCard.linkedRole.failed": {
+      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
+      "text": "เชื่อมกับ Discord ไม่สำเร็จ ลองอีกครั้งจากเมนูบทบาทที่เชื่อมโยงของเซิร์ฟเวอร์"
     }
   },
   "pt": {
@@ -72395,6 +72515,26 @@
     "og.heroesCount": {
       "fr": "héros",
       "text": "heróis"
+    },
+    "pages.discordCard.linkedRole.ok": {
+      "fr": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
+      "text": "Pronto: seu elo e suas estatísticas estão no seu perfil do Discord. Volte ao Discord para receber o cargo."
+    },
+    "pages.discordCard.linkedRole.link": {
+      "fr": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
+      "text": "Falta um passo: entre com sua conta de jogo nesta página e vincule a ela seu cartão de perfil do Discord. Seus cargos vinculados acompanham assim que ele for vinculado."
+    },
+    "pages.discordCard.linkedRole.outside": {
+      "fr": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+      "text": "Os cargos vinculados do MLBBDex só são oferecidos no servidor oficial do MLBBDex no Discord."
+    },
+    "pages.discordCard.linkedRole.join": {
+      "fr": "Rejoindre le serveur",
+      "text": "Entrar no servidor"
+    },
+    "pages.discordCard.linkedRole.failed": {
+      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
+      "text": "A vinculação com o Discord não deu certo. Tente de novo pelo menu Cargos vinculados do servidor."
     }
   },
   "ru": {
@@ -86757,6 +86897,26 @@
     "og.heroesCount": {
       "fr": "héros",
       "text": "героев"
+    },
+    "pages.discordCard.linkedRole.ok": {
+      "fr": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
+      "text": "Готово: ваш ранг и статистика в профиле Discord. Вернитесь в Discord, чтобы получить роль."
+    },
+    "pages.discordCard.linkedRole.link": {
+      "fr": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
+      "text": "Ещё один шаг: войдите на этой странице с игровым аккаунтом и привяжите к нему карточку профиля Discord. Связанные роли обновятся, как только она будет привязана."
+    },
+    "pages.discordCard.linkedRole.outside": {
+      "fr": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+      "text": "Связанные роли MLBBDex доступны только на официальном Discord-сервере MLBBDex."
+    },
+    "pages.discordCard.linkedRole.join": {
+      "fr": "Rejoindre le serveur",
+      "text": "Присоединиться к серверу"
+    },
+    "pages.discordCard.linkedRole.failed": {
+      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
+      "text": "Связать с Discord не удалось. Попробуйте снова из меню «Связанные роли» сервера."
     }
   }
 }

@@ -5253,6 +5253,13 @@
       "errorDown": "Le service du jeu ne répond pas : réessayez dans quelques minutes.",
       "errorExpired": "Votre session de jeu a expiré : reconnectez-vous.",
       "error": "Quelque chose a coincé. Réessaie dans un instant.",
+      "linkedRole": {
+        "ok": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
+        "link": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
+        "outside": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+        "join": "Rejoindre le serveur",
+        "failed": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur."
+      },
       "card": {
         "wins": "Victoires",
         "heroMatches": "{n} parties",

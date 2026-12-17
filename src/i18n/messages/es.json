@@ -5253,6 +5253,13 @@
       "errorDown": "El servicio del juego no responde: inténtalo de nuevo en unos minutos.",
       "errorExpired": "Tu sesión de juego ha caducado: vuelve a iniciar sesión.",
       "error": "Something stuck. Inténtalo de nuevo en un momento.",
+      "linkedRole": {
+        "ok": "Listo: tu rango y tus estadísticas están en tu perfil de Discord. Vuelve a Discord para obtener el rol.",
+        "link": "Un paso más: inicia sesión con tu cuenta de juego en esta página y vincúlale tu tarjeta de perfil de Discord. Tus roles vinculados se actualizarán en cuanto esté vinculada.",
+        "outside": "Los roles vinculados de MLBBDex solo se ofrecen en el servidor oficial de Discord de MLBBDex.",
+        "join": "Unirse al servidor",
+        "failed": "La vinculación con Discord no ha funcionado. Vuelve a intentarlo desde el menú Roles vinculados del servidor."
+      },
       "card": {
         "wins": "Victorias",
         "heroMatches": "{n} partidas",

@@ -20,6 +20,7 @@ const api: InternalApi = {
   refresh: vi.fn(async () => undefined),
   publishRoleMenu: vi.fn(async () => ({ ok: true, messageId: USER, channelId: USER })),
   removeRoleMenu: vi.fn(async () => ({ ok: true })),
+  linkedRoles: vi.fn(async (input) => (input.user === USER ? { member: true, roles: { rank_epic: GUILD }, added: 1, removed: 0 } : null)),
 };
 
 let base = "";
@@ -122,6 +123,19 @@ describe("internal HTTP server", () => {
     for (const b of bad) {
       expect((await call("POST", "/internal/test-post", JSON.stringify({ guildId: GUILD, channelId: USER, ...b }))).status).toBe(400);
     }
+  });
+
+  it("passes linked roles on, for known role keys only", async () => {
+    const body = JSON.stringify({ user: USER, want: ["rank_epic"], roles: {} });
+    const ok = await call("POST", "/internal/linked-roles", body);
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toEqual({ member: true, roles: { rank_epic: GUILD }, added: 1, removed: 0 });
+    const other = JSON.stringify({ user: GUILD, want: [], roles: {} });
+    expect((await call("POST", "/internal/linked-roles", other)).status).toBe(404);
+    const unknownKey = JSON.stringify({ user: USER, want: ["admin"], roles: {} });
+    expect((await call("POST", "/internal/linked-roles", unknownKey)).status).toBe(400);
+    const badId = JSON.stringify({ user: USER, want: [], roles: { rank_epic: "x" } });
+    expect((await call("POST", "/internal/linked-roles", badId)).status).toBe(400);
   });
 
   it("validates parameters and bodies", async () => {
