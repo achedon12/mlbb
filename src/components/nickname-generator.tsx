@@ -1,8 +1,8 @@
 "use client";
 
 import { DexNotice, Flash } from "@/components/dex-states";
-import { Check, Copy, Share2, Shuffle } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { Check, ChevronDown, CircleCheck, Copy, Plus, Share2, Shuffle, TriangleAlert } from "lucide-react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import Link from "@/components/link";
 import { Card } from "@/components/ui";
 import { LOCALE_INTL } from "@/i18n/config";
@@ -11,9 +11,13 @@ import {
   DECORATIONS,
   GUIDE_LENGTH,
   INPUT_MAX,
+  POPULAR_SHOWN,
+  POPULAR_STYLES,
   PRESETS,
-  STYLES,
+  SYMBOLS,
   decorate,
+  fit,
+  insertAt,
   measure,
   parseShared,
   pickRandom,
@@ -21,9 +25,17 @@ import {
   sharedQuery,
   stylize,
   type Decoration,
+  type Fit,
   type Preset,
   type Style,
 } from "@/lib/nicknames";
+import {
+  clearHistory,
+  historyServerSnapshot,
+  historySnapshot,
+  rememberNickname,
+  subscribeToHistory,
+} from "@/lib/nickname-history";
 import { trackEvent, trackShare } from "@/lib/analytics";
 import { useDiscordMoment } from "@/components/discord-moment";
 import { DiscordJoinLink } from "@/components/discord-join-link";
@@ -32,11 +44,14 @@ import { communityInvite } from "@/lib/bot/public";
 import { cn } from "@/lib/utils";
 
 /**
- * Stylish nickname generator: the typed name is shown in every style, each
- * one copied in a single tap. The chosen one is previewed as the game shows
- * it (over the hero in a match, on the profile card), ready-made looks pair a
- * style with a decoration in one tap, and a share link reopens the generator
- * on the same nickname. Everything runs in the browser; nothing is sent.
+ * Stylish nickname generator, built for the phone it is mostly used on: the
+ * name field, then every style in the order visitors copy them, a whole row
+ * copying in one tap. Each row says whether the result fits the length a
+ * guide gives, and a nickname longer than that asks once before it is copied.
+ * The chosen style is previewed as the game shows it, ready-made looks pair
+ * a style with a decoration, symbols slip into the name, and the last copied
+ * nicknames stay in the browser for the next visit. Everything runs in the
+ * browser; nothing is sent.
  */
 
 /** How long the copy confirmation stays on screen. */
@@ -71,20 +86,31 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-const copyButton =
-  "bevel-sm inline-flex size-11 shrink-0 items-center justify-center border border-night-600 text-chalk-300 transition-colors hover:border-gold-500 hover:text-gold-400";
 const primaryButton =
   "bevel-sm inline-flex min-h-12 shrink-0 items-center justify-center gap-2 bg-gold-500 px-5 font-semibold text-night-950 transition-colors hover:bg-gold-400";
 const secondaryButton =
   "bevel-sm inline-flex min-h-12 shrink-0 items-center justify-center gap-2 border border-gold-500/60 px-5 font-semibold text-gold-400 transition-colors hover:border-gold-400 hover:text-gold-300";
+const quietButton =
+  "inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-chalk-400 transition-colors hover:text-gold-400";
 /** A big tappable tile: its own background layer, since the bevel clips its children. */
 const tile = (active: boolean) =>
   cn(
     "bevel-sm border transition-[background-color,border-color,transform] active:translate-y-px",
     active ? "border-gold-400 bg-gold-500/15" : "border-night-700/70 bg-night-900/60 hover:border-night-600",
   );
+const sectionTitle = "font-heading text-xl font-bold text-chalk-100";
+
+const FIT_TONE: Record<Fit, string> = {
+  ok: "text-azure-400",
+  unsure: "text-gold-400",
+  long: "text-blood-500",
+  short: "text-blood-500",
+};
 
 type Toast = { text: string; failed: boolean; invite?: string | null };
+/** Where a copy was asked from: the row of the style, or the preview's button. */
+type Origin = "row" | "preview";
+type Pending = { style: Style; from: Origin };
 
 export function NicknameGenerator() {
   const t = useT();
@@ -92,16 +118,25 @@ export function NicknameGenerator() {
   const number = new Intl.NumberFormat(LOCALE_INTL[locale]);
   const inputId = useId();
   const helpId = useId();
+  const symbolsId = useId();
   const [input, setInput] = useState(() => t("pages.nicknameUI.example"));
   const [style, setStyle] = useState<Style>("bold");
   const [decoration, setDecoration] = useState<Decoration>(DECORATIONS[0]);
   const [toast, setToast] = useState<Toast | null>(null);
   const [copied, setCopied] = useState<Style | null>(null);
-  const [copiedOnce, setCopiedOnce] = useState(false);
+  // The last copy, which keeps its explanation and the next steps open under it.
+  const [last, setLast] = useState<Pending | null>(null);
+  // A nickname over the guide's length, waiting for "copy anyway".
+  const [confirming, setConfirming] = useState<Pending | null>(null);
+  const [allStyles, setAllStyles] = useState(false);
+  const [symbolsOpen, setSymbolsOpen] = useState(false);
+  const recent = useSyncExternalStore(subscribeToHistory, historySnapshot, historyServerSnapshot);
   // The Discord invitation after a copy, once the confirmation is gone.
   const discord = useDiscordMoment();
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const preview = useRef<HTMLDivElement>(null);
+  /** Where a symbol goes: the caret of the field, the end until the field is used. */
+  const caret = useRef<number | null>(null);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -121,6 +156,22 @@ export function NicknameGenerator() {
   const render = (s: Style, d: Decoration = decoration) => decorate(stylize(name, s), d);
   const selected = render(style);
   const length = measure(selected);
+  // The most copied styles first; the one in use stays listed even when it is further down.
+  const listed = allStyles
+    ? POPULAR_STYLES
+    : [...POPULAR_STYLES.slice(0, POPULAR_SHOWN), ...(POPULAR_STYLES.indexOf(style) >= POPULAR_SHOWN ? [style] : [])];
+  const hidden = POPULAR_STYLES.length - POPULAR_SHOWN;
+
+  /** The sentence that places a nickname against the guide's length. */
+  const fitText = (text: string) => {
+    const m = measure(text);
+    return t(`pages.nicknameUI.fitText.${fit(text)}`, {
+      n: number.format(m.codePoints),
+      u: number.format(m.utf16Units),
+      min: GUIDE_LENGTH.min,
+      max: GUIDE_LENGTH.max,
+    });
+  };
 
   function flash(next: Toast, duration: number, onEnd?: () => void) {
     setToast(next);
@@ -131,18 +182,13 @@ export function NicknameGenerator() {
     }, duration);
   }
 
-  async function copy(s: Style) {
-    const text = render(s);
-    if (!text) return;
-    setStyle(s);
+  /** Copies a text and says so; the recent list and the stats are told by the callers. */
+  async function copyAndTell(text: string): Promise<boolean> {
     const ok = await copyText(text);
-    if (ok) trackEvent("Nickname", "Copy", s);
     // Every successful copy says where to show the nickname off: a link in the
     // confirmation itself, not one more card. The card comes once a session.
     const invite = ok ? communityInvite() : null;
     const duration = invite ? TOAST_LINK_MS : TOAST_MS;
-    setCopied(ok ? s : null);
-    if (ok) setCopiedOnce(true);
     if (ok) discord.offer("nickname", duration + 200);
     flash(
       ok
@@ -151,6 +197,50 @@ export function NicknameGenerator() {
       duration,
       () => setCopied(null),
     );
+    return ok;
+  }
+
+  async function copy(s: Style, from: Origin) {
+    const text = render(s);
+    if (!text) return;
+    setStyle(s);
+    setConfirming(null);
+    const ok = await copyAndTell(text);
+    setCopied(ok ? s : null);
+    if (!ok) return;
+    trackEvent("Nickname", "Copy", s);
+    rememberNickname(text, s);
+    setLast({ style: s, from });
+  }
+
+  /**
+   * A copy asked for: straight away, unless the nickname is over the guide's
+   * length — then once more, after the warning, with "copy anyway".
+   */
+  function ask(s: Style, from: Origin) {
+    const text = render(s);
+    if (!text) return;
+    const waiting = confirming?.style === s && confirming.from === from;
+    if (fit(text) === "long" && !waiting) {
+      setStyle(s);
+      setConfirming({ style: s, from });
+      trackEvent("Nickname", "Length warning", s);
+      return;
+    }
+    if (waiting) trackEvent("Nickname", "Copy anyway", s);
+    void copy(s, from);
+  }
+
+  async function copyRecent(text: string, s: Style) {
+    const ok = await copyAndTell(text);
+    if (!ok) return;
+    trackEvent("Nickname", "Copy recent", s);
+    rememberNickname(text, s);
+  }
+
+  function forgetRecent() {
+    clearHistory();
+    trackEvent("Nickname", "Clear recent");
   }
 
   /** The share sheet where there is one; otherwise the link goes to the clipboard. */
@@ -187,12 +277,8 @@ export function NicknameGenerator() {
   function choosePreset(p: Preset) {
     setStyle(p.style);
     setDecoration(p.decoration);
+    setConfirming(null);
     trackEvent("Nickname", "Preset", p.key);
-    showPreview();
-  }
-
-  function chooseStyle(s: Style) {
-    setStyle(s);
     showPreview();
   }
 
@@ -200,7 +286,54 @@ export function NicknameGenerator() {
     const pick = pickRandom();
     setStyle(pick.style);
     setDecoration(pick.decoration);
+    setConfirming(null);
   }
+
+  function addSymbol(symbol: string) {
+    const next = insertAt(input, symbol, caret.current ?? input.length);
+    setInput(next.value);
+    caret.current = next.caret;
+    trackEvent("Nickname", "Add symbol", symbol);
+  }
+
+  function toggleStyles() {
+    if (!allStyles) trackEvent("Nickname", "More styles");
+    setAllStyles(!allStyles);
+  }
+
+  /** What else the site has, right where the nickname was copied: most visitors leave here. */
+  const nextSteps = (
+    <nav aria-label={t("pages.nicknameUI.nextLabel")} className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+      <span className="text-chalk-300">{t("pages.nicknameUI.nextLabel")}</span>
+      <Link
+        href="/games"
+        onClick={() => trackEvent("Nickname", "Next step", "games")}
+        className="inline-flex min-h-11 items-center font-semibold text-gold-400 hover:text-gold-500"
+      >
+        {t("pages.nicknameUI.nextGames")} →
+      </Link>
+      <Link
+        href="/tier-list"
+        onClick={() => trackEvent("Nickname", "Next step", "tier-list")}
+        className="inline-flex min-h-11 items-center font-semibold text-gold-400 hover:text-gold-500"
+      >
+        {t("pages.nicknameUI.nextTierList")} →
+      </Link>
+    </nav>
+  );
+
+  /** The warning shown instead of copying a nickname over the guide's length. */
+  const lengthWarning = (s: Style, from: Origin) => (
+    <div role="alert" className="border-l-2 border-blood-500 pl-3 text-sm leading-relaxed">
+      <p className="text-chalk-200">
+        {t("pages.nicknameUI.overGuide", { max: GUIDE_LENGTH.max })} {t("pages.nicknameUI.longTip")}
+      </p>
+      <button type="button" onClick={() => ask(s, from)} className={cn(secondaryButton, "mt-2 min-h-11 px-4 text-sm")}>
+        <Copy size={16} aria-hidden />
+        {t("pages.nicknameUI.copyAnyway")}
+      </button>
+    </div>
+  );
 
   return (
     <div className="space-y-6">
@@ -208,31 +341,39 @@ export function NicknameGenerator() {
         <label htmlFor={inputId} className="text-xs uppercase tracking-wide text-chalk-500">
           {t("pages.nicknameUI.input")}
         </label>
-        <div className="mt-1.5 flex flex-wrap gap-3">
+        <div className="mt-1.5 flex gap-2 sm:gap-3">
           <input
             id={inputId}
             type="text"
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={(e) => {
+              setInput(e.target.value);
+              caret.current = e.target.selectionStart;
+            }}
+            onSelect={(e) => {
+              caret.current = e.currentTarget.selectionStart;
+            }}
             maxLength={INPUT_MAX * 2}
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
             aria-describedby={helpId}
-            className="bevel-sm min-h-12 min-w-0 flex-1 basis-56 border border-night-700 bg-night-900 px-3 py-2.5 text-lg text-chalk-100 outline-none transition-colors focus:border-gold-500"
+            className="bevel-sm min-h-12 min-w-0 flex-1 border border-night-700 bg-night-900 px-3 py-2.5 text-lg text-chalk-100 outline-none transition-colors focus:border-gold-500"
           />
-          <button type="button" onClick={random} className={primaryButton}>
-            <Shuffle size={16} aria-hidden />
-            {t("pages.nicknameUI.random")}
+          {/* On a phone, the icon alone: the field keeps the width. */}
+          <button type="button" onClick={random} className={cn(primaryButton, "w-12 px-0 sm:w-auto sm:px-5")}>
+            <Shuffle size={18} aria-hidden />
+            <span className="max-sm:sr-only">{t("pages.nicknameUI.random")}</span>
           </button>
         </div>
         <p id={helpId} className="mt-2 text-xs leading-relaxed text-chalk-500">
           {t("pages.nicknameUI.help")}
         </p>
 
-        <fieldset className="mt-5">
+        <fieldset className="mt-4">
           <legend className="text-xs uppercase tracking-wide text-chalk-500">{t("pages.nicknameUI.decorations")}</legend>
-          <div className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-7">
+          {/* One scrolling row on a phone (the last tile cut at the edge shows there is more); a grid above. */}
+          <div className="-mx-1 mt-2 flex gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:grid sm:grid-cols-7 sm:overflow-visible sm:px-0 sm:pb-0">
             {DECORATIONS.map((d) => {
               const active = d.key === decoration.key;
               return (
@@ -243,7 +384,7 @@ export function NicknameGenerator() {
                   onClick={() => setDecoration(d)}
                   className={cn(
                     tile(active),
-                    "inline-flex min-h-12 items-center justify-center px-1 text-base",
+                    "inline-flex min-h-12 min-w-16 shrink-0 items-center justify-center px-2 text-base sm:min-w-0 sm:px-1",
                     active ? "text-gold-300" : "text-chalk-200",
                   )}
                 >
@@ -264,65 +405,173 @@ export function NicknameGenerator() {
             })}
           </div>
         </fieldset>
+
+        <div className="mt-3">
+          <button
+            type="button"
+            aria-expanded={symbolsOpen}
+            aria-controls={symbolsId}
+            onClick={() => setSymbolsOpen(!symbolsOpen)}
+            className={cn(quietButton, "-ml-2")}
+          >
+            <Plus size={16} aria-hidden />
+            {t("pages.nicknameUI.symbols")}
+            <span aria-hidden className="font-normal text-chalk-500">
+              {SYMBOLS.slice(0, 4).join(" ")}
+            </span>
+            <ChevronDown size={16} aria-hidden className={cn("transition-transform", symbolsOpen && "rotate-180")} />
+          </button>
+          <div id={symbolsId} hidden={!symbolsOpen}>
+            <p className="mt-1 text-xs leading-relaxed text-chalk-500">{t("pages.nicknameUI.symbolsLead")}</p>
+            <div className="mt-2 grid grid-cols-6 gap-1.5 sm:grid-cols-12">
+              {SYMBOLS.map((symbol) => (
+                <button
+                  key={symbol}
+                  type="button"
+                  onClick={() => addSymbol(symbol)}
+                  aria-label={t("pages.nicknameUI.addSymbol", { symbol })}
+                  className={cn(tile(false), "inline-flex min-h-11 items-center justify-center text-lg text-chalk-100")}
+                >
+                  <span aria-hidden>{symbol}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
       </Card>
+
+      {recent.length > 0 && (
+        <section aria-labelledby="recent-title">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 id="recent-title" className={sectionTitle}>
+              {t("pages.nicknameUI.recentTitle")}
+            </h2>
+            <button type="button" onClick={forgetRecent} className={cn(quietButton, "-mr-2")}>
+              {t("pages.nicknameUI.recentClear")}
+            </button>
+          </div>
+          <p className="text-xs text-chalk-500">{t("pages.nicknameUI.recentLead")}</p>
+          <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+            {recent.map((r) => (
+              <li key={r.text}>
+                <button
+                  type="button"
+                  onClick={() => copyRecent(r.text, r.style)}
+                  aria-label={t("pages.nicknameUI.copyRecent", { nickname: r.text })}
+                  className={cn(tile(false), "flex min-h-14 w-full items-center gap-3 px-3 py-2 text-left")}
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block break-all font-sans text-lg leading-snug text-chalk-100">{r.text}</span>
+                    <span className="block text-xs text-chalk-500">{t(`pages.nicknameUI.style.${r.style}`)}</span>
+                  </span>
+                  <Copy size={18} aria-hidden className="shrink-0 text-chalk-400" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {name === "" ? (
         <DexNotice pose="pointe">{t("pages.nicknameUI.empty")}</DexNotice>
       ) : (
         <>
-          <div ref={preview} className="scroll-mt-20">
-            <Card className="border-gold-500/30">
-              <h2 className="text-xs uppercase tracking-wide text-chalk-500">
-                {t("pages.nicknameUI.previewTitle")} · {t(`pages.nicknameUI.style.${style}`)}
+          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-6">
+            <section aria-labelledby="styles-title">
+              <h2 id="styles-title" className={sectionTitle}>
+                {t("pages.nicknameUI.stylesTitle")}
               </h2>
-              <NamePlates text={selected} initial={Array.from(stylize(name, style))[0] ?? ""} />
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:flex">
-                <button type="button" onClick={() => copy(style)} className={primaryButton}>
-                  {copied === style ? <Check size={18} aria-hidden /> : <Copy size={18} aria-hidden />}
-                  {t("pages.nicknameUI.copy")}
-                </button>
-                <button type="button" onClick={share} className={secondaryButton}>
-                  <Share2 size={18} aria-hidden />
-                  {t("pages.nicknameUI.share")}
-                </button>
-              </div>
-              <p className="mt-3 text-sm text-chalk-300">
-                <span className="tabular-nums">{t("pages.nicknameUI.length", { n: number.format(length.codePoints) })}</span>
-                {length.utf16Units !== length.codePoints && (
-                  <span className="text-chalk-500"> · {t("pages.nicknameUI.units", { u: number.format(length.utf16Units) })}</span>
+              <p className="mt-1 text-sm text-chalk-500">{t("pages.nicknameUI.stylesLead")}</p>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+                {listed.map((s) => {
+                  const text = render(s);
+                  const styleName = t(`pages.nicknameUI.style.${s}`);
+                  const state = fit(text);
+                  const fitId = `fit-${s}`;
+                  const active = s === style;
+                  const warning = confirming?.style === s && confirming.from === "row";
+                  const open = !warning && last?.style === s && last.from === "row";
+                  return (
+                    <li key={s} className={cn("relative", (warning || open) && "sm:col-span-2 lg:col-span-1")}>
+                      {/* The bevel clips its children: it stays on a background layer. */}
+                      <div aria-hidden className={cn(tile(active), "absolute inset-0")} />
+                      <button
+                        type="button"
+                        onClick={() => ask(s, "row")}
+                        aria-label={t("pages.nicknameUI.copyStyle", { style: styleName })}
+                        aria-describedby={fitId}
+                        className="relative flex min-h-16 w-full items-center gap-3 py-2 pl-3.5 pr-2 text-left"
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="block break-all font-sans text-xl leading-snug text-chalk-100">{text}</span>
+                          <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs">
+                            <span className="text-chalk-500">{styleName}</span>
+                            <FitBadge id={fitId} fit={state} />
+                          </span>
+                        </span>
+                        <span
+                          aria-hidden
+                          className={cn(
+                            "bevel-sm grid size-11 shrink-0 place-items-center border",
+                            copied === s ? "border-gold-500 text-gold-400" : "border-night-600 text-chalk-300",
+                          )}
+                        >
+                          {copied === s ? <Check size={18} /> : <Copy size={18} />}
+                        </span>
+                      </button>
+                      {warning && <div className="relative px-3.5 pb-3">{lengthWarning(s, "row")}</div>}
+                      {open && (
+                        <div className="relative space-y-2 border-t border-night-800 px-3.5 pb-2 pt-2">
+                          <p className={cn("text-sm leading-relaxed", FIT_TONE[state])}>{fitText(text)}</p>
+                          {nextSteps}
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+              <button type="button" aria-expanded={allStyles} onClick={toggleStyles} className={cn(quietButton, "mt-2 -ml-2")}>
+                <ChevronDown size={16} aria-hidden className={cn("transition-transform", allStyles && "rotate-180")} />
+                {allStyles ? t("pages.nicknameUI.fewerStyles") : t("pages.nicknameUI.moreStyles", { n: hidden })}
+              </button>
+            </section>
+
+            <div ref={preview} className="mt-6 scroll-mt-20 lg:sticky lg:top-20 lg:mt-0">
+              <Card className="border-gold-500/30">
+                <h2 className="text-xs uppercase tracking-wide text-chalk-500">
+                  {t("pages.nicknameUI.previewTitle")} · {t(`pages.nicknameUI.style.${style}`)}
+                </h2>
+                <NamePlates text={selected} initial={Array.from(stylize(name, style))[0] ?? ""} />
+                <div className="mt-4 grid grid-cols-2 gap-3">
+                  <button type="button" onClick={() => ask(style, "preview")} className={primaryButton}>
+                    {copied === style ? <Check size={18} aria-hidden /> : <Copy size={18} aria-hidden />}
+                    {t("pages.nicknameUI.copy")}
+                  </button>
+                  <button type="button" onClick={share} className={secondaryButton}>
+                    <Share2 size={18} aria-hidden />
+                    {t("pages.nicknameUI.share")}
+                  </button>
+                </div>
+                {confirming?.style === style && confirming.from === "preview" && (
+                  <div className="mt-3">{lengthWarning(style, "preview")}</div>
                 )}
-              </p>
-              {length.codePoints > GUIDE_LENGTH.max && (
-                <p className="mt-1 text-sm text-blood-500">{t("pages.nicknameUI.overGuide", { max: GUIDE_LENGTH.max })}</p>
-              )}
-              <p className="mt-3 border-t border-night-800 pt-3 text-xs leading-relaxed text-chalk-500">
-                {t("pages.nicknameUI.rating")}
-              </p>
-              {/* Nickname in hand, most visitors left: what else the site has, right where they look. */}
-              {copiedOnce && (
-                <nav aria-label={t("pages.nicknameUI.nextLabel")} className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-night-800 pt-3 text-sm">
-                  <span className="text-chalk-300">{t("pages.nicknameUI.nextLabel")}</span>
-                  <Link
-                    href="/games"
-                    onClick={() => trackEvent("Nickname", "Next step", "games")}
-                    className="inline-flex min-h-11 items-center font-semibold text-gold-400 hover:text-gold-500"
-                  >
-                    {t("pages.nicknameUI.nextGames")} →
-                  </Link>
-                  <Link
-                    href="/tier-list"
-                    onClick={() => trackEvent("Nickname", "Next step", "tier-list")}
-                    className="inline-flex min-h-11 items-center font-semibold text-gold-400 hover:text-gold-500"
-                  >
-                    {t("pages.nicknameUI.nextTierList")} →
-                  </Link>
-                </nav>
-              )}
-            </Card>
+                <p className="mt-3 text-sm text-chalk-300">
+                  <span className="tabular-nums">{t("pages.nicknameUI.length", { n: number.format(length.codePoints) })}</span>
+                  {length.utf16Units !== length.codePoints && (
+                    <span className="text-chalk-500"> · {t("pages.nicknameUI.units", { u: number.format(length.utf16Units) })}</span>
+                  )}
+                </p>
+                <p className={cn("mt-1 text-sm leading-relaxed", FIT_TONE[fit(selected)])}>{fitText(selected)}</p>
+                <p className="mt-3 border-t border-night-800 pt-3 text-xs leading-relaxed text-chalk-500">
+                  {t("pages.nicknameUI.rating")}
+                </p>
+                {last?.from === "preview" && <div className="mt-3 border-t border-night-800 pt-2">{nextSteps}</div>}
+              </Card>
+            </div>
           </div>
 
           <section aria-labelledby="presets-title">
-            <h2 id="presets-title" className="font-heading text-xl font-bold text-chalk-100">
+            <h2 id="presets-title" className={sectionTitle}>
               {t("pages.nicknameUI.presetsTitle")}
             </h2>
             <p className="mt-1 text-sm text-chalk-500">{t("pages.nicknameUI.presetsLead")}</p>
@@ -349,46 +598,8 @@ export function NicknameGenerator() {
               })}
             </ul>
           </section>
-
-          <section aria-labelledby="styles-title">
-            <h2 id="styles-title" className="font-heading text-xl font-bold text-chalk-100">
-              {t("pages.nicknameUI.stylesTitle")}
-            </h2>
-            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-              {STYLES.map((s) => {
-                const text = render(s);
-                const styleName = t(`pages.nicknameUI.style.${s}`);
-                const active = s === style;
-                return (
-                  <li key={s} className="relative">
-                    {/* The bevel clips its children: it stays on a background layer. */}
-                    <div aria-hidden className={cn(tile(active), "absolute inset-0")} />
-                    <div className="relative flex items-center gap-2 p-2">
-                      <button
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => chooseStyle(s)}
-                        className="min-h-14 min-w-0 flex-1 px-1.5 text-left"
-                      >
-                        <span className="block break-all font-sans text-xl leading-snug text-chalk-100">{text}</span>
-                        <span className="block text-xs text-chalk-500">{styleName}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => copy(s)}
-                        aria-label={t("pages.nicknameUI.copyStyle", { style: styleName })}
-                        className={copyButton}
-                      >
-                        {copied === s ? <Check size={18} aria-hidden className="text-gold-400" /> : <Copy size={18} aria-hidden />}
-                      </button>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
           {/* After a copy: the tool did its job, a quiet thanks under it. */}
-          {copiedOnce && <SupportCard placement="Nickname" />}
+          {last && <SupportCard placement="Nickname" />}
         </>
       )}
 
@@ -427,6 +638,18 @@ export function NicknameGenerator() {
   );
 }
 
+/** Whether a style's result fits the guide's length, in a word and a sign: read before copying. */
+function FitBadge({ id, fit: state }: { id: string; fit: Fit }) {
+  const t = useT();
+  const Icon = state === "ok" ? CircleCheck : TriangleAlert;
+  return (
+    <span id={id} className={cn("inline-flex items-center gap-1 font-semibold", FIT_TONE[state])}>
+      <Icon size={13} aria-hidden />
+      {t(`pages.nicknameUI.fit.${state}`)}
+    </span>
+  );
+}
+
 /**
  * The nickname as the game shows it, drawn in CSS: over the hero in a match
  * (name, level, health and mana bars) and on the profile card (framed avatar,
@@ -436,7 +659,7 @@ export function NicknameGenerator() {
 function NamePlates({ text, initial }: { text: string; initial: string }) {
   const t = useT();
   return (
-    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+    <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
       <figure className="bevel-sm relative overflow-hidden border border-night-700 bg-[radial-gradient(120%_100%_at_50%_110%,var(--color-night-700),var(--color-night-950)_70%)] px-4 pb-3 pt-6">
         <div className="mx-auto w-full max-w-[16rem]">
           <p className="break-all text-center font-sans text-lg font-semibold leading-snug text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.9),0_0_6px_rgb(0_0_0/0.6)]">
@@ -462,7 +685,8 @@ function NamePlates({ text, initial }: { text: string; initial: string }) {
         </figcaption>
       </figure>
 
-      <figure className="bevel-sm border border-night-700 bg-linear-to-br from-night-800 to-night-950 px-4 pb-3 pt-5">
+      {/* On a phone, the match plate alone: the profile says the same, a screen lower. */}
+      <figure className="bevel-sm hidden border border-night-700 bg-linear-to-br from-night-800 to-night-950 px-4 pb-3 pt-5 sm:block">
         <div className="flex items-center gap-3">
           <span
             aria-hidden

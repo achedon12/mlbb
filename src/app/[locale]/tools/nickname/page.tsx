@@ -11,6 +11,7 @@ import { ExtendMessages } from "@/i18n/provider";
 import { dataTool, metaPage } from "@/i18n/seo";
 import { createT, messagesPage } from "@/i18n/translations";
 import { serializeJsonLd } from "@/lib/html";
+import { faqPageData } from "@/lib/structured-data";
 import { GUIDE_LENGTH, SHOP_SOURCE, STYLES } from "@/lib/nicknames";
 import { leadersOf, rankingFull } from "@/lib/tier-list";
 import { ToolLayout } from "@/components/tool-layout";
@@ -51,12 +52,19 @@ export default async function NicknamePage({ params }: Params) {
     path: PATH,
     category: "UtilitiesApplication",
   });
-  const questions = ["1", "2", "3"] as const;
+  // How to rename, which characters work, how long: what the searches that land here ask.
+  const questions = ["4", "5", "6", "1", "2", "3"] as const;
+  const answer = (q: string) => t(`pages.nickname.a${q}`, { min: GUIDE_LENGTH.min, max: GUIDE_LENGTH.max });
+  const faqData = faqPageData(locale, {
+    path: PATH,
+    items: questions.map((q) => ({ question: t(`pages.nickname.q${q}`), answer: answer(q) })),
+  });
   const top = leadersOf(rankingFull, 3);
 
   return (
     <ExtendMessages messages={messagesPage(locale, ["pages.nicknameUI"])}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
+      {faqData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqData) }} />}
       <ToolHeader
         path="/tools/nickname"
         title={t("pages.nickname.title")}
@@ -109,7 +117,7 @@ export default async function NicknamePage({ params }: Params) {
                 {questions.map((q) => (
                   <div key={q}>
                     <dt className="font-semibold text-chalk-100">{t(`pages.nickname.q${q}`)}</dt>
-                    <dd className="mt-1 leading-relaxed text-chalk-300">{t(`pages.nickname.a${q}`)}</dd>
+                    <dd className="mt-1 leading-relaxed text-chalk-300">{answer(q)}</dd>
                   </div>
                 ))}
               </dl>

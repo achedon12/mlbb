@@ -9599,6 +9599,122 @@
     "pages.nicknameUI.nextTierList": {
       "fr": "La tier list",
       "text": "The tier list"
+    },
+    "pages.seo.nickname.title": {
+      "fr": "Pseudo stylé MLBB : polices et symboles à copier-coller",
+      "text": "MLBB Stylish Name Generator: Fonts & Symbols to Copy"
+    },
+    "pages.seo.nickname.description": {
+      "fr": "Générateur de pseudo stylé pour Mobile Legends : votre nom en {n} styles Unicode (gras, gothique, petites capitales…), décorations ꧁ ꧂, 亗 et symboles, copié d'une touche, longueur vérifiée. Gratuit, sans inscription.",
+      "text": "Stylish name generator for Mobile Legends: your name in {n} Unicode styles (bold, gothic, small caps…), ꧁ ꧂ and 亗 decorations and symbols, copied in one tap, length checked. Free, no sign-up."
+    },
+    "pages.nickname.q4": {
+      "fr": "Comment changer de pseudo dans Mobile Legends ?",
+      "text": "How do I change my name in Mobile Legends?"
+    },
+    "pages.nickname.a4": {
+      "fr": "Copiez votre pseudo sur cette page, puis, dans le jeu, utilisez une carte de renommage (Rename Card, vendue dans la boutique) et collez-le comme nouveau nom. Si le jeu le refuse, revenez en essayer un autre : vos derniers pseudos copiés restent ici, dans votre navigateur.",
+      "text": "Copy your nickname on this page, then in the game use a Rename Card (sold in the shop) and paste it as your new name. If the game refuses it, come back and try another: your latest copied nicknames stay here, in your browser."
+    },
+    "pages.nickname.q5": {
+      "fr": "Quels caractères fonctionnent dans un pseudo MLBB ?",
+      "text": "Which characters work in an MLBB name?"
+    },
+    "pages.nickname.a5": {
+      "fr": "Moonton ne publie pas de liste. Les styles de cette page n'utilisent que des caractères Unicode standard, et les décorations et symboles proposés évitent les emojis et les caractères invisibles. Un caractère absent de la police du jeu s'affiche en carré vide : dans ce cas, essayez un autre style.",
+      "text": "Moonton does not publish a list. The styles on this page only use standard Unicode characters, and the decorations and symbols offered avoid emojis and invisible characters. A character missing from the game's font shows up as an empty box: if that happens, try another style."
+    },
+    "pages.nickname.q6": {
+      "fr": "Combien de caractères peut compter un pseudo MLBB ?",
+      "text": "How many characters can an MLBB name have?"
+    },
+    "pages.nickname.a6": {
+      "fr": "Aucune source officielle ne le dit ; un guide tiers indique de {min} à {max} caractères. Une lettre stylée peut compter double selon la façon de compter du jeu : chaque style indique donc si votre pseudo tient dans cette longueur.",
+      "text": "No official source says; a third-party guide gives {min} to {max} characters. Depending on how the game counts, a styled letter may count twice, so each style shows whether your nickname fits that length."
+    },
+    "pages.nicknameUI.symbols": {
+      "fr": "Symboles",
+      "text": "Symbols"
+    },
+    "pages.nicknameUI.symbolsLead": {
+      "fr": "Touchez un symbole : il s'ajoute au pseudo, là où se trouve le curseur (à la fin par défaut).",
+      "text": "Tap a symbol to add it to your nickname where the cursor is (at the end by default)."
+    },
+    "pages.nicknameUI.addSymbol": {
+      "fr": "Ajouter le symbole {symbol}",
+      "text": "Add the {symbol} symbol"
+    },
+    "pages.nicknameUI.recentTitle": {
+      "fr": "Vos derniers pseudos",
+      "text": "Your recent nicknames"
+    },
+    "pages.nicknameUI.recentLead": {
+      "fr": "Gardés dans ce navigateur : touchez-en un pour le copier à nouveau.",
+      "text": "Kept in this browser: tap one to copy it again."
+    },
+    "pages.nicknameUI.recentClear": {
+      "fr": "Effacer",
+      "text": "Clear"
+    },
+    "pages.nicknameUI.copyRecent": {
+      "fr": "Copier à nouveau {nickname}",
+      "text": "Copy again {nickname}"
+    },
+    "pages.nicknameUI.stylesLead": {
+      "fr": "Touchez un style pour le copier. Les plus copiés en premier.",
+      "text": "Tap a style to copy it. Most copied first."
+    },
+    "pages.nicknameUI.moreStyles": {
+      "fr": "Voir les {n} autres styles",
+      "text": "Show {n} more styles"
+    },
+    "pages.nicknameUI.fewerStyles": {
+      "fr": "Moins de styles",
+      "text": "Fewer styles"
+    },
+    "pages.nicknameUI.fit.ok": {
+      "fr": "Longueur OK",
+      "text": "Length OK"
+    },
+    "pages.nicknameUI.fit.unsure": {
+      "fr": "Peut-être trop long",
+      "text": "May be too long"
+    },
+    "pages.nicknameUI.fit.long": {
+      "fr": "Trop long",
+      "text": "Too long"
+    },
+    "pages.nicknameUI.fit.short": {
+      "fr": "Trop court",
+      "text": "Too short"
+    },
+    "pages.nicknameUI.fitText.ok": {
+      "fr": "{n} caractères : dans les {min} à {max} qu'indique un guide, quelle que soit la façon de compter du jeu.",
+      "text": "{n} characters: within the {min} to {max} a guide gives, however the game counts."
+    },
+    "pages.nicknameUI.fitText.unsure": {
+      "fr": "{n} caractères, mais {u} en unités UTF-16 : plus que les {max} qu'indique un guide, si le jeu compte ainsi. Plus sûr : un nom plus court ou sans décoration.",
+      "text": "{n} characters, but {u} in UTF-16 units: more than the {max} a guide gives, if the game counts that way. Safer: a shorter name or no decoration."
+    },
+    "pages.nicknameUI.fitText.long": {
+      "fr": "{n} caractères : plus que les {max} qu'indique un guide, le jeu pourrait le refuser.",
+      "text": "{n} characters: more than the {max} a guide gives, the game may refuse it."
+    },
+    "pages.nicknameUI.fitText.short": {
+      "fr": "Moins des {min} caractères qu'indique un guide : le jeu pourrait le refuser.",
+      "text": "Fewer than the {min} characters a guide gives: the game may refuse it."
+    },
+    "pages.nicknameUI.longTip": {
+      "fr": "Essayez un nom plus court ou sans décoration.",
+      "text": "Try a shorter name or no decoration."
+    },
+    "pages.nicknameUI.copyAnyway": {
+      "fr": "Copier quand même",
+      "text": "Copy anyway"
+    },
+    "prose.gdpr.storage.nicknames": {
+      "fr": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant.",
+      "text": "Latest nicknames copied with the nickname generator (five at most), to find them again when you come back."
     }
   },
   "es": {
@@ -15145,6 +15261,122 @@
     "pages.nicknameUI.nextTierList": {
       "fr": "La tier list",
       "text": "La tier list"
+    },
+    "pages.seo.nickname.title": {
+      "fr": "Pseudo stylé MLBB : polices et symboles à copier-coller",
+      "text": "Nick con estilo MLBB: letras y símbolos para copiar y pegar"
+    },
+    "pages.seo.nickname.description": {
+      "fr": "Générateur de pseudo stylé pour Mobile Legends : votre nom en {n} styles Unicode (gras, gothique, petites capitales…), décorations ꧁ ꧂, 亗 et symboles, copié d'une touche, longueur vérifiée. Gratuit, sans inscription.",
+      "text": "Generador de nicks con estilo para Mobile Legends: tu nombre en {n} estilos Unicode (negrita, gótica, versalitas…), decoraciones ꧁ ꧂, 亗 y símbolos, copiado con un toque y con la longitud comprobada. Gratis y sin registro."
+    },
+    "pages.nickname.q4": {
+      "fr": "Comment changer de pseudo dans Mobile Legends ?",
+      "text": "¿Cómo cambiar el nombre en Mobile Legends?"
+    },
+    "pages.nickname.a4": {
+      "fr": "Copiez votre pseudo sur cette page, puis, dans le jeu, utilisez une carte de renommage (Rename Card, vendue dans la boutique) et collez-le comme nouveau nom. Si le jeu le refuse, revenez en essayer un autre : vos derniers pseudos copiés restent ici, dans votre navigateur.",
+      "text": "Copia tu nick en esta página y, en el juego, usa una tarjeta de cambio de nombre (Rename Card, a la venta en la tienda) y pégalo como nuevo nombre. Si el juego lo rechaza, vuelve y prueba otro: tus últimos nicks copiados se quedan aquí, en tu navegador."
+    },
+    "pages.nickname.q5": {
+      "fr": "Quels caractères fonctionnent dans un pseudo MLBB ?",
+      "text": "¿Qué caracteres funcionan en un nick de MLBB?"
+    },
+    "pages.nickname.a5": {
+      "fr": "Moonton ne publie pas de liste. Les styles de cette page n'utilisent que des caractères Unicode standard, et les décorations et symboles proposés évitent les emojis et les caractères invisibles. Un caractère absent de la police du jeu s'affiche en carré vide : dans ce cas, essayez un autre style.",
+      "text": "Moonton no publica ninguna lista. Los estilos de esta página solo usan caracteres Unicode estándar, y las decoraciones y símbolos propuestos evitan los emojis y los caracteres invisibles. Un carácter que falta en la fuente del juego se ve como un cuadro vacío: si pasa, prueba otro estilo."
+    },
+    "pages.nickname.q6": {
+      "fr": "Combien de caractères peut compter un pseudo MLBB ?",
+      "text": "¿Cuántos caracteres puede tener un nick de MLBB?"
+    },
+    "pages.nickname.a6": {
+      "fr": "Aucune source officielle ne le dit ; un guide tiers indique de {min} à {max} caractères. Une lettre stylée peut compter double selon la façon de compter du jeu : chaque style indique donc si votre pseudo tient dans cette longueur.",
+      "text": "Ninguna fuente oficial lo dice; una guía externa indica de {min} a {max} caracteres. Según cómo cuente el juego, una letra con estilo puede contar doble: por eso cada estilo indica si tu nick cabe en esa longitud."
+    },
+    "pages.nicknameUI.symbols": {
+      "fr": "Symboles",
+      "text": "Símbolos"
+    },
+    "pages.nicknameUI.symbolsLead": {
+      "fr": "Touchez un symbole : il s'ajoute au pseudo, là où se trouve le curseur (à la fin par défaut).",
+      "text": "Toca un símbolo para añadirlo al nick donde está el cursor (al final por defecto)."
+    },
+    "pages.nicknameUI.addSymbol": {
+      "fr": "Ajouter le symbole {symbol}",
+      "text": "Añadir el símbolo {symbol}"
+    },
+    "pages.nicknameUI.recentTitle": {
+      "fr": "Vos derniers pseudos",
+      "text": "Tus últimos nicks"
+    },
+    "pages.nicknameUI.recentLead": {
+      "fr": "Gardés dans ce navigateur : touchez-en un pour le copier à nouveau.",
+      "text": "Guardados en este navegador: toca uno para copiarlo otra vez."
+    },
+    "pages.nicknameUI.recentClear": {
+      "fr": "Effacer",
+      "text": "Borrar"
+    },
+    "pages.nicknameUI.copyRecent": {
+      "fr": "Copier à nouveau {nickname}",
+      "text": "Copiar otra vez {nickname}"
+    },
+    "pages.nicknameUI.stylesLead": {
+      "fr": "Touchez un style pour le copier. Les plus copiés en premier.",
+      "text": "Toca un estilo para copiarlo. Los más copiados primero."
+    },
+    "pages.nicknameUI.moreStyles": {
+      "fr": "Voir les {n} autres styles",
+      "text": "Ver {n} estilos más"
+    },
+    "pages.nicknameUI.fewerStyles": {
+      "fr": "Moins de styles",
+      "text": "Menos estilos"
+    },
+    "pages.nicknameUI.fit.ok": {
+      "fr": "Longueur OK",
+      "text": "Longitud OK"
+    },
+    "pages.nicknameUI.fit.unsure": {
+      "fr": "Peut-être trop long",
+      "text": "Quizá demasiado largo"
+    },
+    "pages.nicknameUI.fit.long": {
+      "fr": "Trop long",
+      "text": "Demasiado largo"
+    },
+    "pages.nicknameUI.fit.short": {
+      "fr": "Trop court",
+      "text": "Demasiado corto"
+    },
+    "pages.nicknameUI.fitText.ok": {
+      "fr": "{n} caractères : dans les {min} à {max} qu'indique un guide, quelle que soit la façon de compter du jeu.",
+      "text": "{n} caracteres: dentro de los {min} a {max} que indica una guía, cuente como cuente el juego."
+    },
+    "pages.nicknameUI.fitText.unsure": {
+      "fr": "{n} caractères, mais {u} en unités UTF-16 : plus que les {max} qu'indique un guide, si le jeu compte ainsi. Plus sûr : un nom plus court ou sans décoration.",
+      "text": "{n} caracteres, pero {u} en unidades UTF-16: más de los {max} que indica una guía, si el juego cuenta así. Más seguro: un nombre más corto o sin decoración."
+    },
+    "pages.nicknameUI.fitText.long": {
+      "fr": "{n} caractères : plus que les {max} qu'indique un guide, le jeu pourrait le refuser.",
+      "text": "{n} caracteres: más de los {max} que indica una guía, el juego podría rechazarlo."
+    },
+    "pages.nicknameUI.fitText.short": {
+      "fr": "Moins des {min} caractères qu'indique un guide : le jeu pourrait le refuser.",
+      "text": "Menos de los {min} caracteres que indica una guía: el juego podría rechazarlo."
+    },
+    "pages.nicknameUI.longTip": {
+      "fr": "Essayez un nom plus court ou sans décoration.",
+      "text": "Prueba un nombre más corto o sin decoración."
+    },
+    "pages.nicknameUI.copyAnyway": {
+      "fr": "Copier quand même",
+      "text": "Copiar de todos modos"
+    },
+    "prose.gdpr.storage.nicknames": {
+      "fr": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant.",
+      "text": "Últimos nicks copiados con el generador de nicks (cinco como máximo), para encontrarlos al volver."
     }
   },
   "id": {
@@ -16573,8 +16805,8 @@
       "text": "MLBBdle: game tebak hero Mobile Legends harian"
     },
     "pages.seo.nickname.title": {
-      "fr": "Pseudo stylé MLBB : générateur de noms Unicode",
-      "text": "Generator Nickname Keren MLBB: Nama Unicode"
+      "fr": "Pseudo stylé MLBB : polices et symboles à copier-coller",
+      "text": "Nama Keren MLBB: Font dan Simbol untuk Disalin"
     },
     "pages.seo.patch.title": {
       "fr": "Patch {v} MLBB : buffs, nerfs et ajustements des héros",
@@ -22835,6 +23067,118 @@
     "pages.nicknameUI.nextTierList": {
       "fr": "La tier list",
       "text": "Tier list"
+    },
+    "pages.seo.nickname.description": {
+      "fr": "Générateur de pseudo stylé pour Mobile Legends : votre nom en {n} styles Unicode (gras, gothique, petites capitales…), décorations ꧁ ꧂, 亗 et symboles, copié d'une touche, longueur vérifiée. Gratuit, sans inscription.",
+      "text": "Generator nickname keren untuk Mobile Legends: namamu dalam {n} gaya Unicode (tebal, gotik, huruf kapital kecil…), dekorasi ꧁ ꧂, 亗 dan simbol, disalin sekali ketuk, panjangnya dicek. Gratis, tanpa daftar."
+    },
+    "pages.nickname.q4": {
+      "fr": "Comment changer de pseudo dans Mobile Legends ?",
+      "text": "Bagaimana cara ganti nama di Mobile Legends?"
+    },
+    "pages.nickname.a4": {
+      "fr": "Copiez votre pseudo sur cette page, puis, dans le jeu, utilisez une carte de renommage (Rename Card, vendue dans la boutique) et collez-le comme nouveau nom. Si le jeu le refuse, revenez en essayer un autre : vos derniers pseudos copiés restent ici, dans votre navigateur.",
+      "text": "Salin nickname-mu di halaman ini, lalu di dalam game gunakan Rename Card (dijual di toko) dan tempelkan sebagai nama baru. Jika game menolaknya, kembali dan coba yang lain: nickname terakhir yang kamu salin tetap ada di sini, di browser-mu."
+    },
+    "pages.nickname.q5": {
+      "fr": "Quels caractères fonctionnent dans un pseudo MLBB ?",
+      "text": "Karakter apa saja yang bisa dipakai di nama MLBB?"
+    },
+    "pages.nickname.a5": {
+      "fr": "Moonton ne publie pas de liste. Les styles de cette page n'utilisent que des caractères Unicode standard, et les décorations et symboles proposés évitent les emojis et les caractères invisibles. Un caractère absent de la police du jeu s'affiche en carré vide : dans ce cas, essayez un autre style.",
+      "text": "Moonton tidak menerbitkan daftarnya. Gaya di halaman ini hanya memakai karakter Unicode standar, dan dekorasi serta simbol yang ditawarkan menghindari emoji dan karakter tak terlihat. Karakter yang tidak ada di font game tampil sebagai kotak kosong: jika itu terjadi, coba gaya lain."
+    },
+    "pages.nickname.q6": {
+      "fr": "Combien de caractères peut compter un pseudo MLBB ?",
+      "text": "Berapa karakter maksimal nama MLBB?"
+    },
+    "pages.nickname.a6": {
+      "fr": "Aucune source officielle ne le dit ; un guide tiers indique de {min} à {max} caractères. Une lettre stylée peut compter double selon la façon de compter du jeu : chaque style indique donc si votre pseudo tient dans cette longueur.",
+      "text": "Tidak ada sumber resmi; sebuah panduan pihak ketiga menyebut {min} sampai {max} karakter. Tergantung cara game menghitung, satu huruf bergaya bisa dihitung dua, jadi setiap gaya menunjukkan apakah nickname-mu muat dalam panjang itu."
+    },
+    "pages.nicknameUI.symbols": {
+      "fr": "Symboles",
+      "text": "Simbol"
+    },
+    "pages.nicknameUI.symbolsLead": {
+      "fr": "Touchez un symbole : il s'ajoute au pseudo, là où se trouve le curseur (à la fin par défaut).",
+      "text": "Ketuk simbol untuk menambahkannya ke nickname di posisi kursor (di akhir secara bawaan)."
+    },
+    "pages.nicknameUI.addSymbol": {
+      "fr": "Ajouter le symbole {symbol}",
+      "text": "Tambahkan simbol {symbol}"
+    },
+    "pages.nicknameUI.recentTitle": {
+      "fr": "Vos derniers pseudos",
+      "text": "Nickname terakhirmu"
+    },
+    "pages.nicknameUI.recentLead": {
+      "fr": "Gardés dans ce navigateur : touchez-en un pour le copier à nouveau.",
+      "text": "Disimpan di browser ini: ketuk salah satu untuk menyalinnya lagi."
+    },
+    "pages.nicknameUI.recentClear": {
+      "fr": "Effacer",
+      "text": "Hapus"
+    },
+    "pages.nicknameUI.copyRecent": {
+      "fr": "Copier à nouveau {nickname}",
+      "text": "Salin lagi {nickname}"
+    },
+    "pages.nicknameUI.stylesLead": {
+      "fr": "Touchez un style pour le copier. Les plus copiés en premier.",
+      "text": "Ketuk gaya untuk menyalinnya. Yang paling sering disalin di atas."
+    },
+    "pages.nicknameUI.moreStyles": {
+      "fr": "Voir les {n} autres styles",
+      "text": "Lihat {n} gaya lainnya"
+    },
+    "pages.nicknameUI.fewerStyles": {
+      "fr": "Moins de styles",
+      "text": "Lebih sedikit gaya"
+    },
+    "pages.nicknameUI.fit.ok": {
+      "fr": "Longueur OK",
+      "text": "Panjang OK"
+    },
+    "pages.nicknameUI.fit.unsure": {
+      "fr": "Peut-être trop long",
+      "text": "Mungkin terlalu panjang"
+    },
+    "pages.nicknameUI.fit.long": {
+      "fr": "Trop long",
+      "text": "Terlalu panjang"
+    },
+    "pages.nicknameUI.fit.short": {
+      "fr": "Trop court",
+      "text": "Terlalu pendek"
+    },
+    "pages.nicknameUI.fitText.ok": {
+      "fr": "{n} caractères : dans les {min} à {max} qu'indique un guide, quelle que soit la façon de compter du jeu.",
+      "text": "{n} karakter: dalam batas {min} sampai {max} menurut sebuah panduan, apa pun cara game menghitung."
+    },
+    "pages.nicknameUI.fitText.unsure": {
+      "fr": "{n} caractères, mais {u} en unités UTF-16 : plus que les {max} qu'indique un guide, si le jeu compte ainsi. Plus sûr : un nom plus court ou sans décoration.",
+      "text": "{n} karakter, tetapi {u} unit UTF-16: lebih dari {max} menurut sebuah panduan, jika game menghitung begitu. Lebih aman: nama lebih pendek atau tanpa dekorasi."
+    },
+    "pages.nicknameUI.fitText.long": {
+      "fr": "{n} caractères : plus que les {max} qu'indique un guide, le jeu pourrait le refuser.",
+      "text": "{n} karakter: lebih dari {max} menurut sebuah panduan, game bisa menolaknya."
+    },
+    "pages.nicknameUI.fitText.short": {
+      "fr": "Moins des {min} caractères qu'indique un guide : le jeu pourrait le refuser.",
+      "text": "Kurang dari {min} karakter menurut sebuah panduan: game bisa menolaknya."
+    },
+    "pages.nicknameUI.longTip": {
+      "fr": "Essayez un nom plus court ou sans décoration.",
+      "text": "Coba nama yang lebih pendek atau tanpa dekorasi."
+    },
+    "pages.nicknameUI.copyAnyway": {
+      "fr": "Copier quand même",
+      "text": "Tetap salin"
+    },
+    "prose.gdpr.storage.nicknames": {
+      "fr": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant.",
+      "text": "Nickname terakhir yang disalin dengan generator nickname (maksimal lima), agar bisa ditemukan lagi saat kembali."
     }
   },
   "it": {
@@ -28385,6 +28729,122 @@
     "pages.nicknameUI.nextTierList": {
       "fr": "La tier list",
       "text": "La tier list"
+    },
+    "pages.seo.nickname.title": {
+      "fr": "Pseudo stylé MLBB : polices et symboles à copier-coller",
+      "text": "Nickname stilosi MLBB: font e simboli da copiare"
+    },
+    "pages.seo.nickname.description": {
+      "fr": "Générateur de pseudo stylé pour Mobile Legends : votre nom en {n} styles Unicode (gras, gothique, petites capitales…), décorations ꧁ ꧂, 亗 et symboles, copié d'une touche, longueur vérifiée. Gratuit, sans inscription.",
+      "text": "Generatore di nickname stilosi per Mobile Legends: il tuo nome in {n} stili Unicode (grassetto, gotico, maiuscoletto…), decorazioni ꧁ ꧂, 亗 e simboli, copiato con un tocco, lunghezza verificata. Gratis, senza registrazione."
+    },
+    "pages.nickname.q4": {
+      "fr": "Comment changer de pseudo dans Mobile Legends ?",
+      "text": "Come si cambia nome in Mobile Legends?"
+    },
+    "pages.nickname.a4": {
+      "fr": "Copiez votre pseudo sur cette page, puis, dans le jeu, utilisez une carte de renommage (Rename Card, vendue dans la boutique) et collez-le comme nouveau nom. Si le jeu le refuse, revenez en essayer un autre : vos derniers pseudos copiés restent ici, dans votre navigateur.",
+      "text": "Copia il nickname da questa pagina, poi nel gioco usa una carta di rinomina (Rename Card, venduta nel negozio) e incollalo come nuovo nome. Se il gioco lo rifiuta, torna e provane un altro: gli ultimi nickname copiati restano qui, nel tuo browser."
+    },
+    "pages.nickname.q5": {
+      "fr": "Quels caractères fonctionnent dans un pseudo MLBB ?",
+      "text": "Quali caratteri funzionano in un nome MLBB?"
+    },
+    "pages.nickname.a5": {
+      "fr": "Moonton ne publie pas de liste. Les styles de cette page n'utilisent que des caractères Unicode standard, et les décorations et symboles proposés évitent les emojis et les caractères invisibles. Un caractère absent de la police du jeu s'affiche en carré vide : dans ce cas, essayez un autre style.",
+      "text": "Moonton non pubblica un elenco. Gli stili di questa pagina usano solo caratteri Unicode standard, e le decorazioni e i simboli proposti evitano emoji e caratteri invisibili. Un carattere assente dal font del gioco appare come un quadrato vuoto: in quel caso prova un altro stile."
+    },
+    "pages.nickname.q6": {
+      "fr": "Combien de caractères peut compter un pseudo MLBB ?",
+      "text": "Quanti caratteri può avere un nome MLBB?"
+    },
+    "pages.nickname.a6": {
+      "fr": "Aucune source officielle ne le dit ; un guide tiers indique de {min} à {max} caractères. Une lettre stylée peut compter double selon la façon de compter du jeu : chaque style indique donc si votre pseudo tient dans cette longueur.",
+      "text": "Nessuna fonte ufficiale lo dice; una guida di terzi indica da {min} a {max} caratteri. A seconda di come conta il gioco, una lettera stilizzata può valere doppio: per questo ogni stile indica se il tuo nickname rientra in quella lunghezza."
+    },
+    "pages.nicknameUI.symbols": {
+      "fr": "Symboles",
+      "text": "Simboli"
+    },
+    "pages.nicknameUI.symbolsLead": {
+      "fr": "Touchez un symbole : il s'ajoute au pseudo, là où se trouve le curseur (à la fin par défaut).",
+      "text": "Tocca un simbolo per aggiungerlo al nickname dove si trova il cursore (alla fine, di base)."
+    },
+    "pages.nicknameUI.addSymbol": {
+      "fr": "Ajouter le symbole {symbol}",
+      "text": "Aggiungi il simbolo {symbol}"
+    },
+    "pages.nicknameUI.recentTitle": {
+      "fr": "Vos derniers pseudos",
+      "text": "I tuoi ultimi nickname"
+    },
+    "pages.nicknameUI.recentLead": {
+      "fr": "Gardés dans ce navigateur : touchez-en un pour le copier à nouveau.",
+      "text": "Salvati in questo browser: toccane uno per copiarlo di nuovo."
+    },
+    "pages.nicknameUI.recentClear": {
+      "fr": "Effacer",
+      "text": "Cancella"
+    },
+    "pages.nicknameUI.copyRecent": {
+      "fr": "Copier à nouveau {nickname}",
+      "text": "Copia di nuovo {nickname}"
+    },
+    "pages.nicknameUI.stylesLead": {
+      "fr": "Touchez un style pour le copier. Les plus copiés en premier.",
+      "text": "Tocca uno stile per copiarlo. I più copiati per primi."
+    },
+    "pages.nicknameUI.moreStyles": {
+      "fr": "Voir les {n} autres styles",
+      "text": "Mostra altri {n} stili"
+    },
+    "pages.nicknameUI.fewerStyles": {
+      "fr": "Moins de styles",
+      "text": "Meno stili"
+    },
+    "pages.nicknameUI.fit.ok": {
+      "fr": "Longueur OK",
+      "text": "Lunghezza OK"
+    },
+    "pages.nicknameUI.fit.unsure": {
+      "fr": "Peut-être trop long",
+      "text": "Forse troppo lungo"
+    },
+    "pages.nicknameUI.fit.long": {
+      "fr": "Trop long",
+      "text": "Troppo lungo"
+    },
+    "pages.nicknameUI.fit.short": {
+      "fr": "Trop court",
+      "text": "Troppo corto"
+    },
+    "pages.nicknameUI.fitText.ok": {
+      "fr": "{n} caractères : dans les {min} à {max} qu'indique un guide, quelle que soit la façon de compter du jeu.",
+      "text": "{n} caratteri: entro i {min}–{max} indicati da una guida, comunque conti il gioco."
+    },
+    "pages.nicknameUI.fitText.unsure": {
+      "fr": "{n} caractères, mais {u} en unités UTF-16 : plus que les {max} qu'indique un guide, si le jeu compte ainsi. Plus sûr : un nom plus court ou sans décoration.",
+      "text": "{n} caratteri, ma {u} in unità UTF-16: più dei {max} indicati da una guida, se il gioco conta così. Più sicuro: un nome più corto o senza decorazione."
+    },
+    "pages.nicknameUI.fitText.long": {
+      "fr": "{n} caractères : plus que les {max} qu'indique un guide, le jeu pourrait le refuser.",
+      "text": "{n} caratteri: più dei {max} indicati da una guida, il gioco potrebbe rifiutarlo."
+    },
+    "pages.nicknameUI.fitText.short": {
+      "fr": "Moins des {min} caractères qu'indique un guide : le jeu pourrait le refuser.",
+      "text": "Meno dei {min} caratteri indicati da una guida: il gioco potrebbe rifiutarlo."
+    },
+    "pages.nicknameUI.longTip": {
+      "fr": "Essayez un nom plus court ou sans décoration.",
+      "text": "Prova un nome più corto o senza decorazione."
+    },
+    "pages.nicknameUI.copyAnyway": {
+      "fr": "Copier quand même",
+      "text": "Copia comunque"
+    },
+    "prose.gdpr.storage.nicknames": {
+      "fr": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant.",
+      "text": "Ultimi nickname copiati con il generatore di nickname (al massimo cinque), per ritrovarli al ritorno."
     }
   },
   "fil": {
@@ -39801,12 +40261,12 @@
       "text": "MLBBdle: daily hero guessing game ng Mobile Legends"
     },
     "pages.seo.nickname.description": {
-      "fr": "Générateur de pseudo stylé pour Mobile Legends : votre nom en {n} styles Unicode (gras, gothique, cerclé…) et décorations ꧁ ꧂, 亗, ★, copiables d'un geste. Compteur de caractères, gratuit, sans inscription.",
-      "text": "Stylish name generator para sa Mobile Legends: ang pangalan mo sa {n} Unicode style (bold, gothic, circled…) na may ꧁ ꧂, 亗, ★ na dekorasyon, makokopya sa isang tap. May character counter, libre, walang sign-up."
+      "fr": "Générateur de pseudo stylé pour Mobile Legends : votre nom en {n} styles Unicode (gras, gothique, petites capitales…), décorations ꧁ ꧂, 亗 et symboles, copié d'une touche, longueur vérifiée. Gratuit, sans inscription.",
+      "text": "Stylish name generator para sa Mobile Legends: ang pangalan mo sa {n} Unicode na istilo (bold, gothic, small caps…), mga dekorasyong ꧁ ꧂, 亗 at simbolo, kinokopya sa isang tap, may check ng haba. Libre, walang sign-up."
     },
     "pages.seo.nickname.title": {
-      "fr": "Pseudo stylé MLBB : générateur de noms Unicode",
-      "text": "MLBB Stylish Name Generator: Unicode Nickname"
+      "fr": "Pseudo stylé MLBB : polices et symboles à copier-coller",
+      "text": "Stylish na Pangalan sa MLBB: Font at Simbolo na Kokopyahin"
     },
     "pages.seo.patch.description": {
       "fr": "Patch {version} de Mobile Legends. Héros améliorés : {buffs}, affaiblis : {nerfs}, ajustés : {others}, dont {heroes}. Notes officielles, section par section.",
@@ -44323,6 +44783,114 @@
     "pages.nicknameUI.nextTierList": {
       "fr": "La tier list",
       "text": "Ang tier list"
+    },
+    "pages.nickname.q4": {
+      "fr": "Comment changer de pseudo dans Mobile Legends ?",
+      "text": "Paano magpalit ng pangalan sa Mobile Legends?"
+    },
+    "pages.nickname.a4": {
+      "fr": "Copiez votre pseudo sur cette page, puis, dans le jeu, utilisez une carte de renommage (Rename Card, vendue dans la boutique) et collez-le comme nouveau nom. Si le jeu le refuse, revenez en essayer un autre : vos derniers pseudos copiés restent ici, dans votre navigateur.",
+      "text": "Kopyahin ang nickname mo sa page na ito, tapos sa laro gumamit ng Rename Card (binebenta sa shop) at i-paste ito bilang bagong pangalan. Kung tanggihan ng laro, bumalik at sumubok ng iba: nandito pa rin sa browser mo ang mga huling nickname na kinopya mo."
+    },
+    "pages.nickname.q5": {
+      "fr": "Quels caractères fonctionnent dans un pseudo MLBB ?",
+      "text": "Anong mga character ang gumagana sa pangalan sa MLBB?"
+    },
+    "pages.nickname.a5": {
+      "fr": "Moonton ne publie pas de liste. Les styles de cette page n'utilisent que des caractères Unicode standard, et les décorations et symboles proposés évitent les emojis et les caractères invisibles. Un caractère absent de la police du jeu s'affiche en carré vide : dans ce cas, essayez un autre style.",
+      "text": "Walang inilalabas na listahan ang Moonton. Standard na Unicode character lang ang gamit ng mga istilo rito, at iniiwasan ng mga dekorasyon at simbolo ang emoji at mga hindi nakikitang character. Ang character na wala sa font ng laro ay lumalabas na bakanteng kahon: kapag nangyari iyon, sumubok ng ibang istilo."
+    },
+    "pages.nickname.q6": {
+      "fr": "Combien de caractères peut compter un pseudo MLBB ?",
+      "text": "Ilang character ang puwede sa pangalan sa MLBB?"
+    },
+    "pages.nickname.a6": {
+      "fr": "Aucune source officielle ne le dit ; un guide tiers indique de {min} à {max} caractères. Une lettre stylée peut compter double selon la façon de compter du jeu : chaque style indique donc si votre pseudo tient dans cette longueur.",
+      "text": "Walang opisyal na source; ayon sa isang third-party na guide, {min} hanggang {max} na character. Depende sa pagbilang ng laro, puwedeng dalawa ang bilang ng isang stylish na letra, kaya ipinapakita ng bawat istilo kung kasya ang nickname mo sa habang iyon."
+    },
+    "pages.nicknameUI.symbols": {
+      "fr": "Symboles",
+      "text": "Mga simbolo"
+    },
+    "pages.nicknameUI.symbolsLead": {
+      "fr": "Touchez un symbole : il s'ajoute au pseudo, là où se trouve le curseur (à la fin par défaut).",
+      "text": "I-tap ang isang simbolo para idagdag ito sa nickname kung nasaan ang cursor (sa dulo kung wala)."
+    },
+    "pages.nicknameUI.addSymbol": {
+      "fr": "Ajouter le symbole {symbol}",
+      "text": "Idagdag ang simbolong {symbol}"
+    },
+    "pages.nicknameUI.recentTitle": {
+      "fr": "Vos derniers pseudos",
+      "text": "Mga huling nickname mo"
+    },
+    "pages.nicknameUI.recentLead": {
+      "fr": "Gardés dans ce navigateur : touchez-en un pour le copier à nouveau.",
+      "text": "Naka-save sa browser na ito: i-tap ang isa para kopyahin ulit."
+    },
+    "pages.nicknameUI.recentClear": {
+      "fr": "Effacer",
+      "text": "Burahin"
+    },
+    "pages.nicknameUI.copyRecent": {
+      "fr": "Copier à nouveau {nickname}",
+      "text": "Kopyahin ulit ang {nickname}"
+    },
+    "pages.nicknameUI.stylesLead": {
+      "fr": "Touchez un style pour le copier. Les plus copiés en premier.",
+      "text": "I-tap ang isang istilo para kopyahin. Nauuna ang pinakamadalas kopyahin."
+    },
+    "pages.nicknameUI.moreStyles": {
+      "fr": "Voir les {n} autres styles",
+      "text": "Ipakita ang {n} pang istilo"
+    },
+    "pages.nicknameUI.fewerStyles": {
+      "fr": "Moins de styles",
+      "text": "Mas kaunting istilo"
+    },
+    "pages.nicknameUI.fit.ok": {
+      "fr": "Longueur OK",
+      "text": "OK ang haba"
+    },
+    "pages.nicknameUI.fit.unsure": {
+      "fr": "Peut-être trop long",
+      "text": "Baka masyadong mahaba"
+    },
+    "pages.nicknameUI.fit.long": {
+      "fr": "Trop long",
+      "text": "Masyadong mahaba"
+    },
+    "pages.nicknameUI.fit.short": {
+      "fr": "Trop court",
+      "text": "Masyadong maikli"
+    },
+    "pages.nicknameUI.fitText.ok": {
+      "fr": "{n} caractères : dans les {min} à {max} qu'indique un guide, quelle que soit la façon de compter du jeu.",
+      "text": "{n} na character: pasok sa {min} hanggang {max} ayon sa isang guide, paano man magbilang ang laro."
+    },
+    "pages.nicknameUI.fitText.unsure": {
+      "fr": "{n} caractères, mais {u} en unités UTF-16 : plus que les {max} qu'indique un guide, si le jeu compte ainsi. Plus sûr : un nom plus court ou sans décoration.",
+      "text": "{n} na character, pero {u} sa UTF-16 units: lampas sa {max} ayon sa isang guide kung ganito magbilang ang laro. Mas ligtas: mas maikling pangalan o walang dekorasyon."
+    },
+    "pages.nicknameUI.fitText.long": {
+      "fr": "{n} caractères : plus que les {max} qu'indique un guide, le jeu pourrait le refuser.",
+      "text": "{n} na character: lampas sa {max} ayon sa isang guide, puwede itong tanggihan ng laro."
+    },
+    "pages.nicknameUI.fitText.short": {
+      "fr": "Moins des {min} caractères qu'indique un guide : le jeu pourrait le refuser.",
+      "text": "Kulang sa {min} na character ayon sa isang guide: puwede itong tanggihan ng laro."
+    },
+    "pages.nicknameUI.longTip": {
+      "fr": "Essayez un nom plus court ou sans décoration.",
+      "text": "Subukan ang mas maikling pangalan o walang dekorasyon."
+    },
+    "pages.nicknameUI.copyAnyway": {
+      "fr": "Copier quand même",
+      "text": "Kopyahin pa rin"
+    },
+    "prose.gdpr.storage.nicknames": {
+      "fr": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant.",
+      "text": "Mga huling nickname na kinopya sa nickname generator (hanggang lima), para makita ulit pagbalik mo."
     }
   },
   "th": {
@@ -55015,12 +55583,12 @@
       "text": "MLBBdle: เกมทายฮีโร่ Mobile Legends ประจำวัน"
     },
     "pages.seo.nickname.description": {
-      "fr": "Générateur de pseudo stylé pour Mobile Legends : votre nom en {n} styles Unicode (gras, gothique, cerclé…) et décorations ꧁ ꧂, 亗, ★, copiables d'un geste. Compteur de caractères, gratuit, sans inscription.",
-      "text": "เครื่องสร้างชื่อสวยสำหรับ Mobile Legends: ชื่อของคุณใน {n} สไตล์ Unicode (ตัวหนา โกธิก ตัวในวงกลม…) พร้อมของตกแต่ง ꧁ ꧂, 亗, ★ คัดลอกได้ในแตะเดียว มีตัวนับตัวอักษร ฟรี ไม่ต้องสมัคร"
+      "fr": "Générateur de pseudo stylé pour Mobile Legends : votre nom en {n} styles Unicode (gras, gothique, petites capitales…), décorations ꧁ ꧂, 亗 et symboles, copié d'une touche, longueur vérifiée. Gratuit, sans inscription.",
+      "text": "เครื่องมือสร้างชื่อเท่สำหรับ Mobile Legends: ชื่อของคุณใน {n} สไตล์ Unicode (ตัวหนา, โกธิก, ตัวพิมพ์ใหญ่เล็ก…) พร้อมของตกแต่ง ꧁ ꧂, 亗 และสัญลักษณ์ คัดลอกได้ในแตะเดียว ตรวจความยาวให้ ฟรี ไม่ต้องสมัคร"
     },
     "pages.seo.nickname.title": {
-      "fr": "Pseudo stylé MLBB : générateur de noms Unicode",
-      "text": "เครื่องสร้างชื่อสวย MLBB: ชื่อเล่น Unicode"
+      "fr": "Pseudo stylé MLBB : polices et symboles à copier-coller",
+      "text": "ชื่อเท่ MLBB: ฟอนต์และสัญลักษณ์สำหรับคัดลอก"
     },
     "pages.seo.patch.description": {
       "fr": "Patch {version} de Mobile Legends. Héros améliorés : {buffs}, affaiblis : {nerfs}, ajustés : {others}, dont {heroes}. Notes officielles, section par section.",
@@ -59157,6 +59725,114 @@
     "pages.nicknameUI.nextTierList": {
       "fr": "La tier list",
       "text": "Tier list"
+    },
+    "pages.nickname.q4": {
+      "fr": "Comment changer de pseudo dans Mobile Legends ?",
+      "text": "เปลี่ยนชื่อใน Mobile Legends อย่างไร?"
+    },
+    "pages.nickname.a4": {
+      "fr": "Copiez votre pseudo sur cette page, puis, dans le jeu, utilisez une carte de renommage (Rename Card, vendue dans la boutique) et collez-le comme nouveau nom. Si le jeu le refuse, revenez en essayer un autre : vos derniers pseudos copiés restent ici, dans votre navigateur.",
+      "text": "คัดลอกชื่อจากหน้านี้ แล้วในเกมใช้การ์ดเปลี่ยนชื่อ (Rename Card ซึ่งขายในร้านค้า) และวางเป็นชื่อใหม่ หากเกมไม่ยอมรับ กลับมาลองชื่ออื่นได้ ชื่อที่คุณคัดลอกล่าสุดจะยังอยู่ที่นี่ในเบราว์เซอร์ของคุณ"
+    },
+    "pages.nickname.q5": {
+      "fr": "Quels caractères fonctionnent dans un pseudo MLBB ?",
+      "text": "ตัวอักษรแบบไหนใช้ได้ในชื่อ MLBB?"
+    },
+    "pages.nickname.a5": {
+      "fr": "Moonton ne publie pas de liste. Les styles de cette page n'utilisent que des caractères Unicode standard, et les décorations et symboles proposés évitent les emojis et les caractères invisibles. Un caractère absent de la police du jeu s'affiche en carré vide : dans ce cas, essayez un autre style.",
+      "text": "Moonton ไม่ได้เผยแพร่รายการไว้ สไตล์ในหน้านี้ใช้เฉพาะอักขระ Unicode มาตรฐาน และของตกแต่งกับสัญลักษณ์ที่มีให้เลี่ยงอีโมจิและอักขระที่มองไม่เห็น อักขระที่ฟอนต์ของเกมไม่มีจะแสดงเป็นกล่องว่าง หากเป็นเช่นนั้น ให้ลองสไตล์อื่น"
+    },
+    "pages.nickname.q6": {
+      "fr": "Combien de caractères peut compter un pseudo MLBB ?",
+      "text": "ชื่อ MLBB ยาวได้กี่ตัวอักษร?"
+    },
+    "pages.nickname.a6": {
+      "fr": "Aucune source officielle ne le dit ; un guide tiers indique de {min} à {max} caractères. Une lettre stylée peut compter double selon la façon de compter du jeu : chaque style indique donc si votre pseudo tient dans cette longueur.",
+      "text": "ไม่มีแหล่งข้อมูลทางการระบุไว้ คู่มือจากภายนอกระบุว่า {min} ถึง {max} ตัวอักษร ตัวอักษรที่มีสไตล์อาจนับเป็นสองตัว ขึ้นอยู่กับวิธีนับของเกม ทุกสไตล์จึงบอกว่าชื่อของคุณอยู่ในความยาวนั้นหรือไม่"
+    },
+    "pages.nicknameUI.symbols": {
+      "fr": "Symboles",
+      "text": "สัญลักษณ์"
+    },
+    "pages.nicknameUI.symbolsLead": {
+      "fr": "Touchez un symbole : il s'ajoute au pseudo, là où se trouve le curseur (à la fin par défaut).",
+      "text": "แตะสัญลักษณ์เพื่อเพิ่มลงในชื่อตรงตำแหน่งเคอร์เซอร์ (ค่าเริ่มต้นคือท้ายชื่อ)"
+    },
+    "pages.nicknameUI.addSymbol": {
+      "fr": "Ajouter le symbole {symbol}",
+      "text": "เพิ่มสัญลักษณ์ {symbol}"
+    },
+    "pages.nicknameUI.recentTitle": {
+      "fr": "Vos derniers pseudos",
+      "text": "ชื่อล่าสุดของคุณ"
+    },
+    "pages.nicknameUI.recentLead": {
+      "fr": "Gardés dans ce navigateur : touchez-en un pour le copier à nouveau.",
+      "text": "เก็บไว้ในเบราว์เซอร์นี้: แตะเพื่อคัดลอกอีกครั้ง"
+    },
+    "pages.nicknameUI.recentClear": {
+      "fr": "Effacer",
+      "text": "ล้าง"
+    },
+    "pages.nicknameUI.copyRecent": {
+      "fr": "Copier à nouveau {nickname}",
+      "text": "คัดลอกอีกครั้ง {nickname}"
+    },
+    "pages.nicknameUI.stylesLead": {
+      "fr": "Touchez un style pour le copier. Les plus copiés en premier.",
+      "text": "แตะสไตล์เพื่อคัดลอก สไตล์ที่ถูกคัดลอกมากที่สุดอยู่ก่อน"
+    },
+    "pages.nicknameUI.moreStyles": {
+      "fr": "Voir les {n} autres styles",
+      "text": "ดูอีก {n} สไตล์"
+    },
+    "pages.nicknameUI.fewerStyles": {
+      "fr": "Moins de styles",
+      "text": "แสดงน้อยลง"
+    },
+    "pages.nicknameUI.fit.ok": {
+      "fr": "Longueur OK",
+      "text": "ความยาวพอดี"
+    },
+    "pages.nicknameUI.fit.unsure": {
+      "fr": "Peut-être trop long",
+      "text": "อาจยาวเกินไป"
+    },
+    "pages.nicknameUI.fit.long": {
+      "fr": "Trop long",
+      "text": "ยาวเกินไป"
+    },
+    "pages.nicknameUI.fit.short": {
+      "fr": "Trop court",
+      "text": "สั้นเกินไป"
+    },
+    "pages.nicknameUI.fitText.ok": {
+      "fr": "{n} caractères : dans les {min} à {max} qu'indique un guide, quelle que soit la façon de compter du jeu.",
+      "text": "{n} ตัวอักษร: อยู่ในช่วง {min} ถึง {max} ตามที่คู่มือระบุ ไม่ว่าเกมจะนับแบบใด"
+    },
+    "pages.nicknameUI.fitText.unsure": {
+      "fr": "{n} caractères, mais {u} en unités UTF-16 : plus que les {max} qu'indique un guide, si le jeu compte ainsi. Plus sûr : un nom plus court ou sans décoration.",
+      "text": "{n} ตัวอักษร แต่ {u} หน่วย UTF-16: เกิน {max} ตามที่คู่มือระบุ หากเกมนับแบบนี้ ปลอดภัยกว่า: ชื่อที่สั้นลงหรือไม่มีของตกแต่ง"
+    },
+    "pages.nicknameUI.fitText.long": {
+      "fr": "{n} caractères : plus que les {max} qu'indique un guide, le jeu pourrait le refuser.",
+      "text": "{n} ตัวอักษร: เกิน {max} ตามที่คู่มือระบุ เกมอาจไม่ยอมรับ"
+    },
+    "pages.nicknameUI.fitText.short": {
+      "fr": "Moins des {min} caractères qu'indique un guide : le jeu pourrait le refuser.",
+      "text": "น้อยกว่า {min} ตัวอักษรตามที่คู่มือระบุ: เกมอาจไม่ยอมรับ"
+    },
+    "pages.nicknameUI.longTip": {
+      "fr": "Essayez un nom plus court ou sans décoration.",
+      "text": "ลองใช้ชื่อที่สั้นลงหรือไม่มีของตกแต่ง"
+    },
+    "pages.nicknameUI.copyAnyway": {
+      "fr": "Copier quand même",
+      "text": "คัดลอกเลย"
+    },
+    "prose.gdpr.storage.nicknames": {
+      "fr": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant.",
+      "text": "ชื่อล่าสุดที่คัดลอกด้วยเครื่องมือสร้างชื่อ (สูงสุดห้าชื่อ) เพื่อให้หาเจออีกครั้งเมื่อกลับมา"
     }
   },
   "pt": {
@@ -68073,12 +68749,12 @@
       "text": "MLBBdle: o jogo diário de adivinhar o herói de Mobile Legends"
     },
     "pages.seo.nickname.description": {
-      "fr": "Générateur de pseudo stylé pour Mobile Legends : votre nom en {n} styles Unicode (gras, gothique, cerclé…) et décorations ꧁ ꧂, 亗, ★, copiables d'un geste. Compteur de caractères, gratuit, sans inscription.",
-      "text": "Gerador de nick estiloso para Mobile Legends: seu nome em {n} estilos Unicode (negrito, gótico, circulado…) e decorações ꧁ ꧂, 亗, ★, copiáveis com um toque. Contador de caracteres, grátis, sem cadastro."
+      "fr": "Générateur de pseudo stylé pour Mobile Legends : votre nom en {n} styles Unicode (gras, gothique, petites capitales…), décorations ꧁ ꧂, 亗 et symboles, copié d'une touche, longueur vérifiée. Gratuit, sans inscription.",
+      "text": "Gerador de nick estiloso para Mobile Legends: seu nome em {n} estilos Unicode (negrito, gótico, versalete…), decorações ꧁ ꧂, 亗 e símbolos, copiado com um toque e com o tamanho verificado. Grátis, sem cadastro."
     },
     "pages.seo.nickname.title": {
-      "fr": "Pseudo stylé MLBB : générateur de noms Unicode",
-      "text": "Nick estiloso para MLBB: gerador de nomes Unicode"
+      "fr": "Pseudo stylé MLBB : polices et symboles à copier-coller",
+      "text": "Nick estiloso MLBB: letras e símbolos para copiar e colar"
     },
     "pages.seo.patch.description": {
       "fr": "Patch {version} de Mobile Legends. Héros améliorés : {buffs}, affaiblis : {nerfs}, ajustés : {others}, dont {heroes}. Notes officielles, section par section.",
@@ -71935,6 +72611,114 @@
     "pages.nicknameUI.nextTierList": {
       "fr": "La tier list",
       "text": "A tier list"
+    },
+    "pages.nickname.q4": {
+      "fr": "Comment changer de pseudo dans Mobile Legends ?",
+      "text": "Como mudar o nome no Mobile Legends?"
+    },
+    "pages.nickname.a4": {
+      "fr": "Copiez votre pseudo sur cette page, puis, dans le jeu, utilisez une carte de renommage (Rename Card, vendue dans la boutique) et collez-le comme nouveau nom. Si le jeu le refuse, revenez en essayer un autre : vos derniers pseudos copiés restent ici, dans votre navigateur.",
+      "text": "Copie seu nick nesta página e, no jogo, use um cartão de renomear (Rename Card, vendido na loja) e cole-o como novo nome. Se o jogo recusar, volte e tente outro: seus últimos nicks copiados ficam aqui, no seu navegador."
+    },
+    "pages.nickname.q5": {
+      "fr": "Quels caractères fonctionnent dans un pseudo MLBB ?",
+      "text": "Quais caracteres funcionam em um nick de MLBB?"
+    },
+    "pages.nickname.a5": {
+      "fr": "Moonton ne publie pas de liste. Les styles de cette page n'utilisent que des caractères Unicode standard, et les décorations et symboles proposés évitent les emojis et les caractères invisibles. Un caractère absent de la police du jeu s'affiche en carré vide : dans ce cas, essayez un autre style.",
+      "text": "A Moonton não publica uma lista. Os estilos desta página usam apenas caracteres Unicode padrão, e as decorações e símbolos oferecidos evitam emojis e caracteres invisíveis. Um caractere que falta na fonte do jogo aparece como um quadrado vazio: se isso acontecer, tente outro estilo."
+    },
+    "pages.nickname.q6": {
+      "fr": "Combien de caractères peut compter un pseudo MLBB ?",
+      "text": "Quantos caracteres pode ter um nick de MLBB?"
+    },
+    "pages.nickname.a6": {
+      "fr": "Aucune source officielle ne le dit ; un guide tiers indique de {min} à {max} caractères. Une lettre stylée peut compter double selon la façon de compter du jeu : chaque style indique donc si votre pseudo tient dans cette longueur.",
+      "text": "Nenhuma fonte oficial informa; um guia de terceiros indica de {min} a {max} caracteres. Dependendo de como o jogo conta, uma letra estilizada pode contar em dobro: por isso cada estilo mostra se o seu nick cabe nesse tamanho."
+    },
+    "pages.nicknameUI.symbols": {
+      "fr": "Symboles",
+      "text": "Símbolos"
+    },
+    "pages.nicknameUI.symbolsLead": {
+      "fr": "Touchez un symbole : il s'ajoute au pseudo, là où se trouve le curseur (à la fin par défaut).",
+      "text": "Toque em um símbolo para adicioná-lo ao nick onde está o cursor (no final, por padrão)."
+    },
+    "pages.nicknameUI.addSymbol": {
+      "fr": "Ajouter le symbole {symbol}",
+      "text": "Adicionar o símbolo {symbol}"
+    },
+    "pages.nicknameUI.recentTitle": {
+      "fr": "Vos derniers pseudos",
+      "text": "Seus últimos nicks"
+    },
+    "pages.nicknameUI.recentLead": {
+      "fr": "Gardés dans ce navigateur : touchez-en un pour le copier à nouveau.",
+      "text": "Guardados neste navegador: toque em um para copiá-lo de novo."
+    },
+    "pages.nicknameUI.recentClear": {
+      "fr": "Effacer",
+      "text": "Apagar"
+    },
+    "pages.nicknameUI.copyRecent": {
+      "fr": "Copier à nouveau {nickname}",
+      "text": "Copiar de novo {nickname}"
+    },
+    "pages.nicknameUI.stylesLead": {
+      "fr": "Touchez un style pour le copier. Les plus copiés en premier.",
+      "text": "Toque em um estilo para copiá-lo. Os mais copiados primeiro."
+    },
+    "pages.nicknameUI.moreStyles": {
+      "fr": "Voir les {n} autres styles",
+      "text": "Ver mais {n} estilos"
+    },
+    "pages.nicknameUI.fewerStyles": {
+      "fr": "Moins de styles",
+      "text": "Menos estilos"
+    },
+    "pages.nicknameUI.fit.ok": {
+      "fr": "Longueur OK",
+      "text": "Tamanho OK"
+    },
+    "pages.nicknameUI.fit.unsure": {
+      "fr": "Peut-être trop long",
+      "text": "Talvez longo demais"
+    },
+    "pages.nicknameUI.fit.long": {
+      "fr": "Trop long",
+      "text": "Longo demais"
+    },
+    "pages.nicknameUI.fit.short": {
+      "fr": "Trop court",
+      "text": "Curto demais"
+    },
+    "pages.nicknameUI.fitText.ok": {
+      "fr": "{n} caractères : dans les {min} à {max} qu'indique un guide, quelle que soit la façon de compter du jeu.",
+      "text": "{n} caracteres: dentro dos {min} a {max} que um guia indica, seja qual for a forma de contar do jogo."
+    },
+    "pages.nicknameUI.fitText.unsure": {
+      "fr": "{n} caractères, mais {u} en unités UTF-16 : plus que les {max} qu'indique un guide, si le jeu compte ainsi. Plus sûr : un nom plus court ou sans décoration.",
+      "text": "{n} caracteres, mas {u} em unidades UTF-16: mais que os {max} que um guia indica, se o jogo contar assim. Mais seguro: um nome mais curto ou sem decoração."
+    },
+    "pages.nicknameUI.fitText.long": {
+      "fr": "{n} caractères : plus que les {max} qu'indique un guide, le jeu pourrait le refuser.",
+      "text": "{n} caracteres: mais que os {max} que um guia indica, o jogo pode recusá-lo."
+    },
+    "pages.nicknameUI.fitText.short": {
+      "fr": "Moins des {min} caractères qu'indique un guide : le jeu pourrait le refuser.",
+      "text": "Menos que os {min} caracteres que um guia indica: o jogo pode recusá-lo."
+    },
+    "pages.nicknameUI.longTip": {
+      "fr": "Essayez un nom plus court ou sans décoration.",
+      "text": "Tente um nome mais curto ou sem decoração."
+    },
+    "pages.nicknameUI.copyAnyway": {
+      "fr": "Copier quand même",
+      "text": "Copiar mesmo assim"
+    },
+    "prose.gdpr.storage.nicknames": {
+      "fr": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant.",
+      "text": "Últimos nicks copiados com o gerador de nicks (cinco no máximo), para encontrá-los ao voltar."
     }
   },
   "ru": {
@@ -81919,12 +82703,12 @@
       "text": "MLBBdle: ежедневная игра «угадай героя Mobile Legends»"
     },
     "pages.seo.nickname.description": {
-      "fr": "Générateur de pseudo stylé pour Mobile Legends : votre nom en {n} styles Unicode (gras, gothique, cerclé…) et décorations ꧁ ꧂, 亗, ★, copiables d'un geste. Compteur de caractères, gratuit, sans inscription.",
-      "text": "Генератор стильных ников для Mobile Legends: ваш ник в стилях Юникода ({n}: жирный, готический, в кружках…) с украшениями ꧁ ꧂, 亗, ★, копирование одним касанием. Счётчик символов, бесплатно, без регистрации."
+      "fr": "Générateur de pseudo stylé pour Mobile Legends : votre nom en {n} styles Unicode (gras, gothique, petites capitales…), décorations ꧁ ꧂, 亗 et symboles, copié d'une touche, longueur vérifiée. Gratuit, sans inscription.",
+      "text": "Генератор стильных ников для Mobile Legends: ваше имя в стилях Юникода ({n}: жирный, готический, малые прописные…), украшения ꧁ ꧂, 亗 и символы, копирование одним касанием и проверка длины. Бесплатно, без регистрации."
     },
     "pages.seo.nickname.title": {
-      "fr": "Pseudo stylé MLBB : générateur de noms Unicode",
-      "text": "Генератор стильных ников MLBB: ники в Юникоде"
+      "fr": "Pseudo stylé MLBB : polices et symboles à copier-coller",
+      "text": "Стильный ник MLBB: шрифты и символы для копирования"
     },
     "pages.seo.patch.description": {
       "fr": "Patch {version} de Mobile Legends. Héros améliorés : {buffs}, affaiblis : {nerfs}, ajustés : {others}, dont {heroes}. Notes officielles, section par section.",
@@ -86201,6 +86985,114 @@
     "pages.nicknameUI.nextTierList": {
       "fr": "La tier list",
       "text": "Тир-лист"
+    },
+    "pages.nickname.q4": {
+      "fr": "Comment changer de pseudo dans Mobile Legends ?",
+      "text": "Как сменить ник в Mobile Legends?"
+    },
+    "pages.nickname.a4": {
+      "fr": "Copiez votre pseudo sur cette page, puis, dans le jeu, utilisez une carte de renommage (Rename Card, vendue dans la boutique) et collez-le comme nouveau nom. Si le jeu le refuse, revenez en essayer un autre : vos derniers pseudos copiés restent ici, dans votre navigateur.",
+      "text": "Скопируйте ник на этой странице, затем в игре используйте карточку смены имени (Rename Card, продаётся в магазине) и вставьте его как новое имя. Если игра его не примет, вернитесь и попробуйте другой: последние скопированные ники сохраняются здесь, в вашем браузере."
+    },
+    "pages.nickname.q5": {
+      "fr": "Quels caractères fonctionnent dans un pseudo MLBB ?",
+      "text": "Какие символы работают в нике MLBB?"
+    },
+    "pages.nickname.a5": {
+      "fr": "Moonton ne publie pas de liste. Les styles de cette page n'utilisent que des caractères Unicode standard, et les décorations et symboles proposés évitent les emojis et les caractères invisibles. Un caractère absent de la police du jeu s'affiche en carré vide : dans ce cas, essayez un autre style.",
+      "text": "Moonton не публикует список. Стили на этой странице используют только стандартные символы Юникода, а предложенные украшения и символы обходятся без эмодзи и невидимых символов. Символ, которого нет в шрифте игры, отображается пустым квадратом: в таком случае попробуйте другой стиль."
+    },
+    "pages.nickname.q6": {
+      "fr": "Combien de caractères peut compter un pseudo MLBB ?",
+      "text": "Сколько символов может быть в нике MLBB?"
+    },
+    "pages.nickname.a6": {
+      "fr": "Aucune source officielle ne le dit ; un guide tiers indique de {min} à {max} caractères. Une lettre stylée peut compter double selon la façon de compter du jeu : chaque style indique donc si votre pseudo tient dans cette longueur.",
+      "text": "Официальных данных нет; сторонний гайд называет от {min} до {max} символов. В зависимости от того, как считает игра, стилизованная буква может считаться за две, поэтому у каждого стиля указано, укладывается ли ник в эту длину."
+    },
+    "pages.nicknameUI.symbols": {
+      "fr": "Symboles",
+      "text": "Символы"
+    },
+    "pages.nicknameUI.symbolsLead": {
+      "fr": "Touchez un symbole : il s'ajoute au pseudo, là où se trouve le curseur (à la fin par défaut).",
+      "text": "Нажмите на символ, чтобы добавить его в ник там, где стоит курсор (по умолчанию в конец)."
+    },
+    "pages.nicknameUI.addSymbol": {
+      "fr": "Ajouter le symbole {symbol}",
+      "text": "Добавить символ {symbol}"
+    },
+    "pages.nicknameUI.recentTitle": {
+      "fr": "Vos derniers pseudos",
+      "text": "Ваши последние ники"
+    },
+    "pages.nicknameUI.recentLead": {
+      "fr": "Gardés dans ce navigateur : touchez-en un pour le copier à nouveau.",
+      "text": "Хранятся в этом браузере: нажмите, чтобы скопировать снова."
+    },
+    "pages.nicknameUI.recentClear": {
+      "fr": "Effacer",
+      "text": "Очистить"
+    },
+    "pages.nicknameUI.copyRecent": {
+      "fr": "Copier à nouveau {nickname}",
+      "text": "Скопировать снова {nickname}"
+    },
+    "pages.nicknameUI.stylesLead": {
+      "fr": "Touchez un style pour le copier. Les plus copiés en premier.",
+      "text": "Нажмите на стиль, чтобы скопировать. Самые популярные — первыми."
+    },
+    "pages.nicknameUI.moreStyles": {
+      "fr": "Voir les {n} autres styles",
+      "text": "Ещё стили: {n}"
+    },
+    "pages.nicknameUI.fewerStyles": {
+      "fr": "Moins de styles",
+      "text": "Меньше стилей"
+    },
+    "pages.nicknameUI.fit.ok": {
+      "fr": "Longueur OK",
+      "text": "Длина в норме"
+    },
+    "pages.nicknameUI.fit.unsure": {
+      "fr": "Peut-être trop long",
+      "text": "Может быть длинным"
+    },
+    "pages.nicknameUI.fit.long": {
+      "fr": "Trop long",
+      "text": "Слишком длинный"
+    },
+    "pages.nicknameUI.fit.short": {
+      "fr": "Trop court",
+      "text": "Слишком короткий"
+    },
+    "pages.nicknameUI.fitText.ok": {
+      "fr": "{n} caractères : dans les {min} à {max} qu'indique un guide, quelle que soit la façon de compter du jeu.",
+      "text": "Символов: {n} — в пределах {min}–{max}, указанных в гайде, как бы ни считала игра."
+    },
+    "pages.nicknameUI.fitText.unsure": {
+      "fr": "{n} caractères, mais {u} en unités UTF-16 : plus que les {max} qu'indique un guide, si le jeu compte ainsi. Plus sûr : un nom plus court ou sans décoration.",
+      "text": "Символов: {n}, но единиц UTF-16: {u} — больше {max}, указанных в гайде, если игра считает так. Надёжнее: имя короче или без украшения."
+    },
+    "pages.nicknameUI.fitText.long": {
+      "fr": "{n} caractères : plus que les {max} qu'indique un guide, le jeu pourrait le refuser.",
+      "text": "Символов: {n} — больше {max}, указанных в гайде; игра может его не принять."
+    },
+    "pages.nicknameUI.fitText.short": {
+      "fr": "Moins des {min} caractères qu'indique un guide : le jeu pourrait le refuser.",
+      "text": "Меньше {min} символов, указанных в гайде: игра может его не принять."
+    },
+    "pages.nicknameUI.longTip": {
+      "fr": "Essayez un nom plus court ou sans décoration.",
+      "text": "Попробуйте имя короче или без украшения."
+    },
+    "pages.nicknameUI.copyAnyway": {
+      "fr": "Copier quand même",
+      "text": "Всё равно скопировать"
+    },
+    "prose.gdpr.storage.nicknames": {
+      "fr": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant.",
+      "text": "Последние ники, скопированные в генераторе ников (не более пяти), чтобы найти их при следующем визите."
     }
   }
 }

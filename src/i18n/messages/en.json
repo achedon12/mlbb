@@ -1330,8 +1330,8 @@
         "metaDescription": "Mobile Legends: Bang Bang in {month}: {summary}"
       },
       "nickname": {
-        "title": "MLBB Stylish Name Generator: Unicode Nicknames",
-        "description": "Stylish name generator for Mobile Legends: your name in {n} Unicode styles (bold, gothic, circled…) with ꧁ ꧂, 亗, ★ decorations, copied in one tap. Character counter, free, no sign-up."
+        "title": "MLBB Stylish Name Generator: Fonts & Symbols to Copy",
+        "description": "Stylish name generator for Mobile Legends: your name in {n} Unicode styles (bold, gothic, small caps…), ꧁ ꧂ and 亗 decorations and symbols, copied in one tap, length checked. Free, no sign-up."
       },
       "drawCalculator": {
         "title": "MLBB Draw Calculator: Diamonds and Odds",
@@ -2554,7 +2554,13 @@
       "drawLink": "Saving diamonds for an event skin?",
       "drawLinkAction": "Work out your draw odds",
       "nextTitle": "Nickname ready? Time to play",
-      "nextLead": "The three best heroes right now, then today’s games."
+      "nextLead": "The three best heroes right now, then today’s games.",
+      "q4": "How do I change my name in Mobile Legends?",
+      "a4": "Copy your nickname on this page, then in the game use a Rename Card (sold in the shop) and paste it as your new name. If the game refuses it, come back and try another: your latest copied nicknames stay here, in your browser.",
+      "q5": "Which characters work in an MLBB name?",
+      "a5": "Moonton does not publish a list. The styles on this page only use standard Unicode characters, and the decorations and symbols offered avoid emojis and invisible characters. A character missing from the game's font shows up as an empty box: if that happens, try another style.",
+      "q6": "How many characters can an MLBB name have?",
+      "a6": "No official source says; a third-party guide gives {min} to {max} characters. Depending on how the game counts, a styled letter may count twice, so each style shows whether your nickname fits that length."
     },
     "nicknameUI": {
       "example": "Shadow",
@@ -2635,7 +2641,31 @@
         "neon": "Neon",
         "warrior": "Warrior",
         "mystic": "Mystic"
-      }
+      },
+      "symbols": "Symbols",
+      "symbolsLead": "Tap a symbol to add it to your nickname where the cursor is (at the end by default).",
+      "addSymbol": "Add the {symbol} symbol",
+      "recentTitle": "Your recent nicknames",
+      "recentLead": "Kept in this browser: tap one to copy it again.",
+      "recentClear": "Clear",
+      "copyRecent": "Copy again {nickname}",
+      "stylesLead": "Tap a style to copy it. Most copied first.",
+      "moreStyles": "Show {n} more styles",
+      "fewerStyles": "Fewer styles",
+      "fit": {
+        "ok": "Length OK",
+        "unsure": "May be too long",
+        "long": "Too long",
+        "short": "Too short"
+      },
+      "fitText": {
+        "ok": "{n} characters: within the {min} to {max} a guide gives, however the game counts.",
+        "unsure": "{n} characters, but {u} in UTF-16 units: more than the {max} a guide gives, if the game counts that way. Safer: a shorter name or no decoration.",
+        "long": "{n} characters: more than the {max} a guide gives, the game may refuse it.",
+        "short": "Fewer than the {min} characters a guide gives: the game may refuse it."
+      },
+      "longTip": "Try a shorter name or no decoration.",
+      "copyAnyway": "Copy anyway"
     },
     "drawCalculator": {
       "title": "MLBB Draw Calculator",
@@ -6282,7 +6312,8 @@
         "timer": "Match in progress (for the tab's lifetime) and objective timer settings.",
         "retribution": "Best scores of the Retribution test.",
         "cache": "To work offline, the site also keeps a copy of the pages, images and data you viewed in your browser's cache (service worker): 250 pages and 800 images at most, on your device only. Signed-in pages (account, sign-in, bot dashboard and admin, and any page shown to a signed-in visitor) are never kept there, and signing out erases any that an earlier version of the site may have kept.",
-        "progress": "State of your progress sync with your account (an account fingerprint, never your ID), and memory of the sign-in invitation: closed (for 60 days) or followed."
+        "progress": "State of your progress sync with your account (an account fingerprint, never your ID), and memory of the sign-in invitation: closed (for 60 days) or followed.",
+        "nicknames": "Latest nicknames copied with the nickname generator (five at most), to find them again when you come back."
       },
       "audience": {
         "title": "Audience measurement",
