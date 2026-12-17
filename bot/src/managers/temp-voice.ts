@@ -39,6 +39,8 @@ export const CATEGORY_MAX_CHANNELS = 50;
 export const PERMISSION_LOG_INTERVAL_MS = 10 * 60 * 1000;
 /** Members remembered for the cooldown, per shard. */
 const COOLDOWN_MAX = 10_000;
+/** An adopted channel nobody joined is deleted after this. */
+export const ADOPT_GRACE_MS = 5 * 60 * 1000;
 /** Reason given in the server's audit log. */
 export const TEMP_VOICE_REASON = "MLBBDex temporary voice channel";
 
@@ -208,6 +210,18 @@ export class TempVoiceManager {
     const settings = await this.deps.settings(move.guildId);
     const hub = hubFor(settings, move.to);
     if (hub) await this.spawn(move, hub, settings);
+  }
+
+  /**
+   * A voice channel the bot created elsewhere (an `/lfg` group's): watched
+   * and registered like the hubs' ones, deleted once the last member
+   * leaves, or after `graceMs` when nobody ever joins it.
+   */
+  adopt(channel: TempVoiceChannel, graceMs = ADOPT_GRACE_MS): void {
+    this.channels.set(channel.channelId, { guildId: channel.guildId, hubChannelId: channel.hubChannelId, ownerId: channel.ownerId });
+    void this.deps.registry?.register(channel).catch((error: unknown) => log.warn("temp voice channel not registered", { guild: channel.guildId, error }));
+    const timer = setTimeout(() => void this.removeIfEmpty(channel.channelId).catch(() => undefined), graceMs);
+    timer.unref?.();
   }
 
   /** A channel was deleted (by anyone): forgotten if it was one of ours. */

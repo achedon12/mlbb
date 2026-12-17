@@ -199,6 +199,68 @@
     "about": {
       "name": "tentang",
       "description": "Tentang MLBBDex: versi, server, uptime, situs, server bantuan, dan vote"
+    },
+    "lfg": {
+      "name": "lfg",
+      "description": "Cari grup: posting mode yang ingin kamu mainkan dan biarkan pemain bergabung",
+      "options": {
+        "mode": {
+          "name": "mode",
+          "description": "Mode permainan"
+        },
+        "slots": {
+          "name": "slot",
+          "description": "Pemain yang dicari selain kamu (1 sampai 4)"
+        },
+        "lane": {
+          "name": "lane",
+          "description": "Role yang dicari"
+        },
+        "rank": {
+          "name": "rank",
+          "description": "Rank permainan"
+        },
+        "note": {
+          "name": "catatan",
+          "description": "Catatan singkat (tanpa mention)"
+        }
+      }
+    },
+    "community": {
+      "name": "komunitas",
+      "description": "Server resmi: saluran LFG, kategori suara, dan sambutan anggota baru",
+      "options": {
+        "channel": {
+          "name": "saluran",
+          "description": "Saluran teks (kosongkan untuk menghapus)"
+        },
+        "category": {
+          "name": "kategori",
+          "description": "Kategori saluran suara grup (kosong: tanpa suara)"
+        },
+        "dm": {
+          "name": "dm",
+          "description": "Sambut lewat pesan langsung jika tidak ada saluran (nonaktif secara bawaan)"
+        }
+      },
+      "sub": {
+        "lfg": {
+          "name": "lfg",
+          "description": "Tempat posting /lfg dan tempat saluran suaranya dibuat"
+        },
+        "welcome": {
+          "name": "sambutan",
+          "description": "Tempat anggota baru disambut dengan pilihan role"
+        },
+        "panel": {
+          "name": "panel",
+          "description": "Posting pilihan role di saluran ini, untuk semua orang"
+        },
+        "show": {
+          "name": "lihat",
+          "description": "Lihat pengaturan saat ini"
+        }
+      }
     }
   },
   "choices": {
@@ -261,6 +323,33 @@
       "superscript": "Eksponen",
       "strikethrough": "Batang",
       "underline": "Menggarisbawahi"
+    },
+    "lfgMode": {
+      "ranked": "Ranked",
+      "classic": "Classic",
+      "brawl": "Brawl",
+      "custom": "Custom",
+      "arcade": "Arcade"
+    },
+    "lfgRank": {
+      "warrior": "Warrior",
+      "elite": "Elite",
+      "master": "Master",
+      "grandmaster": "Grandmaster",
+      "epic": "Epic",
+      "legend": "Legend",
+      "mythic": "Mythic",
+      "honor": "Mythical Honor",
+      "glory": "Mythical Glory",
+      "immortal": "Mythical Immortal"
+    },
+    "lfgLane": {
+      "any": "Role apa saja",
+      "gold": "Gold Lane",
+      "exp": "EXP Lane",
+      "mid": "Mid Lane",
+      "jungle": "Jungle",
+      "roam": "Roam"
     }
   },
   "ui": {
@@ -553,6 +642,82 @@
         "body": "Tiga dari item ini harganya pas dengan gold hari ini. Yang mana?",
         "rules": "Pilih tiga item yang totalnya tepat sama dengan anggaran. Kamu punya empat percobaan, dan setiap percobaan memberi tahu kelebihan atau kekurangan gold. Jangan tulis jawabannya di sini sebelum besok, ya!"
       }
+    },
+    "community": {
+      "unavailable": "Perintah ini hanya berfungsi di server resmi MLBBDex.",
+      "cannotPost": "MLBBDex tidak dapat memposting di {channel}: perlu izin Lihat Saluran, Kirim Pesan, dan Sematkan Tautan.",
+      "panelPosted": "Pilihan role diposting.",
+      "needsManageChannels": "MLBBDex memerlukan izin Kelola Saluran pada kategori suara untuk membuat saluran grup.",
+      "needsManageRoles": "MLBBDex memerlukan izin Kelola Role, dengan role-nya di atas role sambutan, untuk memberikannya.",
+      "title": "Pengaturan server resmi",
+      "lfgChannel": "Saluran LFG",
+      "anyChannel": "Di tempat /lfg digunakan",
+      "lfgCategory": "Kategori suara",
+      "welcomeChannel": "Saluran sambutan",
+      "welcomeDm": "Sambutan lewat DM",
+      "roles": "Role yang dikelola",
+      "on": "Aktif",
+      "off": "Nonaktif"
+    },
+    "lfg": {
+      "title": "Cari grup · {mode}",
+      "titleClosed": "Grup ditutup · {mode}",
+      "by": "Diposting oleh {user}",
+      "rank": "Rank",
+      "anyRank": "Rank apa saja",
+      "lane": "Role dicari",
+      "slots": "Pemain",
+      "players": "Grup",
+      "freeSlot": "slot kosong",
+      "voice": "Saluran suara",
+      "status": "Status",
+      "closesAt": "Terbuka, ditutup {time}",
+      "closed": {
+        "full": "Penuh: selamat bermain!",
+        "expired": "Ditutup setelah satu jam tanpa penuh.",
+        "author": "Ditutup oleh pembuatnya.",
+        "moderator": "Ditutup oleh moderator."
+      },
+      "join": "Gabung",
+      "leave": "Keluar",
+      "voiceButton": "Saluran suara",
+      "close": "Tutup",
+      "alreadyOpen": "Kamu sudah punya grup terbuka: {link}. Tutup dulu sebelum memposting yang lain.",
+      "slowDown": "Pelan-pelan: tunggu sebentar sebelum mencoba lagi.",
+      "cannotPost": "Grupmu tidak dapat diposting: MLBBDex tidak bisa menulis di saluran LFG maupun di sini. Hubungi moderator.",
+      "posted": "Grupmu sudah diposting: {link}. Akan tertutup sendiri saat penuh atau setelah satu jam.",
+      "refused": {
+        "unknown": "Grup ini sudah tidak terbuka.",
+        "expired": "Grup ini sudah kedaluwarsa.",
+        "author": "Ini grupmu sendiri: tutup saja.",
+        "already": "Kamu sudah ada di grup ini.",
+        "full": "Grup ini sudah penuh.",
+        "notMember": "Kamu tidak ada di grup ini.",
+        "notAllowed": "Hanya pembuatnya atau moderator yang dapat menutup grup ini."
+      },
+      "joined": "Kamu bergabung dengan grup.",
+      "left": "Kamu keluar dari grup.",
+      "closedByYou": "Grup ditutup.",
+      "full": "Grup sudah penuh: selamat bermain!",
+      "voiceFailed": "Saluran suara tidak dapat dibuat. Minta moderator memeriksa izin MLBBDex.",
+      "voiceReady": "Saluran suara grup: {channel}. Dihapus setelah kosong."
+    },
+    "onboarding": {
+      "pick": {
+        "lang": "Bahasa yang kamu gunakan",
+        "lane": "Lane yang kamu mainkan",
+        "rank": "Rank kamu"
+      },
+      "welcomeTitle": "Selamat datang, {name}!",
+      "panelTitle": "Pilih role kamu",
+      "welcomeBody": "Senang kamu bergabung di {server}. Ceritakan sedikit tentang dirimu agar lebih cepat menemukan rekan tim.",
+      "panelBody": "Pilih bahasa, lane, dan rank kamu: pemain lain dapat melihatnya, dan /lfg menampilkannya di samping namamu.",
+      "howTo": "Gunakan menu di bawah; kamu bisa mengubahnya kapan saja. Lalu coba /lfg untuk mencari grup.",
+      "linkedRoles": "Ingin role rank dan lane terverifikasi? Tautkan kartu MLBB kamu di MLBBDex, lalu pilih linked role server.",
+      "linkButton": "Tautkan kartu MLBB saya",
+      "unchanged": "Tidak ada yang berubah: ini sudah role kamu.",
+      "refused": "MLBBDex belum bisa memberikan role ini: perlu izin Kelola Role dan role-nya di atas role tersebut.",
+      "unknown": "Menu ini sudah tidak aktif."
     }
   },
   "labels": {

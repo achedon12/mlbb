@@ -82,6 +82,8 @@ export async function handleInteraction(
     try {
       if (command.guildOnly && !interaction.inGuild()) {
         await interaction.editReply({ content: ctx.t("ui.common.guildOnly") });
+      } else if (command.supportOnly && (!services.community || interaction.guildId !== services.config.SUPPORT_GUILD_ID)) {
+        await interaction.editReply({ content: ctx.t("ui.community.unavailable") });
       } else {
         await command.execute(interaction, ctx);
       }

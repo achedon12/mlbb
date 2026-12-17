@@ -194,6 +194,14 @@ Everything is free: no plans, no paywall, no payment code.
   registered channel, read by each shard after a restart.
 - `POST /api/bot/temp-voice/forget` — `{channelIds: [...]}` (1 to 500):
   channels deleted or found gone.
+- `GET|POST /api/bot/guilds/:id/community` — the official server's
+  community settings `{lfgChannelId, lfgVoiceCategoryId,
+  onboardingChannelId, onboardingDm, onboardingRoles: {key: roleId}}`;
+  POST changes only the fields sent (the bot's `/community` command and
+  the onboarding's role ids). 404 for a server unknown (or left, on POST).
+- `GET  /api/bot/guilds/:id/lfg` → `{posts: [...]}`, the open `/lfg` posts;
+  `POST` `{post}` saves one as it now stands, `{closed: messageId}`
+  forgets it. At most 200 open per server; a message id stays with its server.
 - `GET  /api/bot/announcements/pending` → announcements with the guilds and
   channels still to deliver (the site creates announcements from its own
   data: new patch in `patches.json`, new skins in `skins.json`, events,
@@ -683,6 +691,51 @@ with its `rank_*` emojis).
   the name template with a live preview, and warnings when the bot lacks
   Manage Channels or Move Members or a hub was deleted.
 
+## Official server: /lfg and welcome onboarding
+
+Only in the official MLBBDex server (`SUPPORT_GUILD_ID`), and only with the
+site configured (`BOT_API_SECRET`); unset, all of it is off. The shard
+holding that server registers `/lfg` and `/community` there as guild
+commands when it starts (never globally: `SUPPORT_COMMANDS` in
+`bot/src/commands/index.ts`), and every command, button or event from
+another server is ignored (`bot/src/discord/community.ts`).
+
+- `/community` (Manage Server): `lfg [channel] [category]` sets where
+  `/lfg` posts go (unset: where the command is used) and the category of
+  the groups' voice channels (unset: no voice button); `welcome [channel]
+  [dm]` where newcomers are greeted (or by direct message when no channel
+  is set and `dm` is on, off by default); `panel` posts the role pickers in
+  the current channel for the members already there; `show`. Stored on
+  `GuildSettings` (`lfgChannelId`, `lfgVoiceCategoryId`,
+  `onboardingChannelId`, `onboardingDm`, `onboardingRoles`).
+- `/lfg mode slots [lane] [rank] [note]`: a post with the author and the
+  free slots (1 to 4 players wanted), "Join" / "Leave" / "Close" (author or
+  Manage Messages) and, with a category set, "Voice channel". It closes
+  itself when full or after 60 minutes, buttons removed. One open post per
+  author, 3 posts per 10 minutes, 8 clicks per 30 s; one change at a time
+  per post. The note is one line, 120 characters, mentions and masked
+  links removed; every message is sent with mentions off. Each member is
+  shown with one role when they have one: their highest rank (a verified
+  linked role before a self-declared one), else a lane role. Rules:
+  `bot/src/managers/lfg.ts`; posts are saved on the site (`LfgPost`) so a
+  restart goes on with the open ones and closes the expired ones.
+- The group's voice channel is created in the category (taking its
+  permissions), limited to the group's size, and handed to the temporary
+  voice channels' manager: deleted once empty, or after 5 minutes if
+  nobody joins, and swept after a restart like the others.
+- Onboarding: a newcomer gets an embed with three pickers (languages,
+  lanes, rank) and a link to the account page's Discord card (the linked
+  roles). Picks become exactly the member's roles of that group (the role
+  menus' `planRoleChange`, `set` action) after the role menus' checks
+  (`checkGuildRoles`). The roles ("English", "Plays Jungle", "Rank: Epic"...,
+  named apart from the verified linked roles) are created on first use
+  with no permission, or adopted when a role of that exact name exists,
+  and kept by id (`onboardingRoles`): a rename never duplicates them.
+- Permissions there: Manage Roles with the bot's role above the onboarding
+  roles, Manage Channels (and View Channel, Connect) on the voice category,
+  View Channel, Send Messages and Embed Links in the LFG and welcome
+  channels. A missing one is logged and that action skipped.
+
 ## Site pages
 
 - `/[locale]/bot` — landing: what it does, live server count, command list
@@ -825,7 +878,8 @@ Bot: `DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `BOT_API_SECRET`,
 `SITE_URL` (public API) and `SITE_INTERNAL_URL` (`http://mlbb:3001`),
 `BOT_HTTP_HOST`, `BOT_HTTP_PORT`, `TOPGG_TOKEN`, `DBL_TOKEN`, `DBOTSGG_TOKEN`,
 `SUPPORT_SERVER_URL`, `SUPPORT_GUILD_ID` (the community server's id: no
-"Add to your server" button there).
+"Add to your server" button there; `/lfg`, `/community` and the welcome
+onboarding work there only).
 
 Postgres: `POSTGRES_PASSWORD` (compose only).
 

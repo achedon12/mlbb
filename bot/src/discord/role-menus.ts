@@ -58,7 +58,14 @@ export function componentEmoji(text: string | null): APIMessageComponentEmoji | 
   return undefined;
 }
 
-export type RoleMenuAction = { type: "select"; values: readonly string[] } | { type: "clear" };
+/**
+ * `set`: the values become exactly the member's roles among the menu's (the
+ * onboarding's selects, which show the member's current picks).
+ */
+export type RoleMenuAction = { type: "select"; values: readonly string[] } | { type: "set"; values: readonly string[] } | { type: "clear" };
+
+/** What `planRoleChange` reads of a menu: a server's stored one, or the onboarding's groups. */
+export type RoleMenuShape = { mode: RoleMenu["mode"]; options: readonly { roleId: string }[] };
 
 export interface RoleChange {
   add: string[];
@@ -72,12 +79,19 @@ export interface RoleChange {
  * - single: the role picked is given, the menu's other roles the member
  *   has are removed (one rank at a time);
  * - multiple: each role picked is toggled, given if missing, removed if held;
- * - clear: every role of the menu the member has is removed.
+ * - clear: every role of the menu the member has is removed;
+ * - set: the values picked are given, the menu's other roles removed.
  */
-export function planRoleChange(menu: RoleMenu, memberRoles: ReadonlySet<string>, action: RoleMenuAction): RoleChange | null {
+export function planRoleChange(menu: RoleMenuShape, memberRoles: ReadonlySet<string>, action: RoleMenuAction): RoleChange | null {
   const menuRoles = menu.options.map((o) => o.roleId);
   if (action.type === "clear") return { add: [], remove: menuRoles.filter((id) => memberRoles.has(id)) };
   const values = action.values;
+  if (action.type === "set") {
+    // An empty pick is a choice here: none of the menu's roles.
+    if (new Set(values).size !== values.length || values.some((v) => !menuRoles.includes(v))) return null;
+    if (menu.mode === "single" && values.length > 1) return null;
+    return { add: values.filter((v) => !memberRoles.has(v)), remove: menuRoles.filter((id) => memberRoles.has(id) && !values.includes(id)) };
+  }
   if (!values.length || new Set(values).size !== values.length) return null;
   if (values.some((v) => !menuRoles.includes(v))) return null;
   if (menu.mode === "single") {
