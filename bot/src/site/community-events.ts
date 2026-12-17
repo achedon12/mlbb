@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { SiteRequester } from "./community.js";
 import { anyBody } from "./schemas.js";
 
 /**
@@ -7,10 +8,6 @@ import { anyBody } from "./schemas.js";
  * through the same signed client as everything else. Zod only, nothing of
  * discord.js: the site's tests can parse its own answers with these.
  */
-
-export interface SiteRequester {
-  request<T>(method: "GET" | "POST", path: string, schema: z.ZodType<T>, body?: unknown, timeoutMs?: number): Promise<T>;
-}
 
 const TIER_VOTE = "/api/bot/community/tier-vote";
 const CHALLENGE = "/api/bot/community/challenge";
@@ -83,7 +80,7 @@ export function communityEventsApi(site: SiteRequester) {
     claimMonth: async (month: string, step: "open" | "close") => (await site.request("POST", TIER_VOTE, claimed, { action: "claim", month, step })).claimed,
     releaseMonth: (month: string) => site.request("POST", TIER_VOTE, anyBody, { action: "release", month }),
     opened: (month: string, channelId: string, messageId: string) => site.request("POST", TIER_VOTE, anyBody, { action: "opened", month, channelId, messageId }),
-    results: (month: string) => site.request("POST", TIER_VOTE, tierResults, { action: "results", month }, 20_000),
+    results: (month: string) => site.request("POST", TIER_VOTE, tierResults, { action: "results", month }),
     closedMonth: (month: string, messageId: string | null) => site.request("POST", TIER_VOTE, anyBody, { action: "closed", month, messageId }),
 
     // ── Weekly challenge ─────────────────────────────────────

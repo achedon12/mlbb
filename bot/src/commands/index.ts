@@ -1,5 +1,4 @@
 import type { Command, ComponentHandler } from "../discord/types.js";
-import { tierVoteHandler } from "./tier-vote.js";
 import { about } from "./about.js";
 import { build } from "./build.js";
 import { community } from "./community.js";
@@ -29,6 +28,7 @@ import { ticketHandler } from "./tickets.js";
 import { skins } from "./skins.js";
 import { spell } from "./spell.js";
 import { tierlist } from "./tierlist.js";
+import { tierVoteHandler } from "./tier-vote.js";
 
 /** Every slash command, registered globally by `npm run deploy-commands`. */
 export const COMMANDS: Command[] = [
@@ -53,12 +53,11 @@ export const COMPONENTS: ComponentHandler[] = [
   onboardingPicker,
   ticketHandler,
   predictHandler,
+  // The official server's monthly tier list vote (its buttons answer only there).
+  tierVoteHandler,
 ];
 
 /** Commands by their English name, which is what interactions carry. */
 export function commandMap(): Map<string, Command> {
   return new Map([...COMMANDS, ...SUPPORT_COMMANDS].map((c) => [c.data().name, c]));
 }
-
-// The official server's monthly tier list vote (its buttons answer only there).
-COMPONENTS.push(tierVoteHandler);
