@@ -6,6 +6,7 @@ import type { Profile } from "@/lib/mlbb-auth";
  * What the header learns from `/api/session`: a game session, even one whose
  * profile the login service cannot give right now, is `connected` (so the
  * header leads to the account page); a Discord login alone gives its name.
+ * A known game profile also gives its rank and level (the home's member block).
  */
 
 const state = {
@@ -19,6 +20,7 @@ vi.mock("@/lib/session", () => ({
     if (state.fails) throw new Error("down");
     return state.session;
   },
+  confirmedProfile: (s: StateSession) => (s.state === "ok" ? s.profile : s.state === "unavailable" ? s.lastKnown : null),
 }));
 vi.mock("@/lib/community/server", () => ({ currentDiscordLogin: async () => state.discord }));
 
@@ -42,12 +44,12 @@ describe("/api/session", () => {
   it("names the game account when its profile is there", async () => {
     state.session = { state: "ok", token: "t", profile: PROFILE };
     state.discord = { id: "1", name: "Disc" };
-    expect(await answer()).toEqual({ connected: true, pseudo: "Leo" });
+    expect(await answer()).toEqual({ connected: true, pseudo: "Leo", rank: 100, level: 40 });
   });
 
   it("keeps a game session connected while the service is unavailable, with the last known nickname", async () => {
     state.session = { state: "unavailable", token: "t", lastKnown: PROFILE };
-    expect(await answer()).toEqual({ connected: true, unavailable: true, pseudo: "Leo" });
+    expect(await answer()).toEqual({ connected: true, unavailable: true, pseudo: "Leo", rank: 100, level: 40 });
   });
 
   it("falls back on the Discord name when no nickname is known", async () => {

@@ -7,6 +7,7 @@ import { HomeJump } from "@/components/home/home-jump";
 import { HomeLive } from "@/components/home/home-live";
 import { HomeMeta } from "@/components/home/home-meta";
 import { HomePatch } from "@/components/home/home-patch";
+import { MemberDay } from "@/components/home/member-day";
 import { SinceLastVisit } from "@/components/home/since-last-visit";
 import { sinceDigest } from "@/lib/since-visit-server";
 import { site } from "@/lib/site";
@@ -63,8 +64,8 @@ const INNER = "page-wrap py-20 sm:py-28 lg:py-32";
  *
  * Every block is a server component computed from the synced data; the
  * browser code is the server clock, the button opening the global search,
- * the daily games' countdown, the "since your last visit" strip and the
- * support card. Nothing comes in on scroll.
+ * the daily games' countdown, the "since your last visit" strip, the
+ * signed-in member's day and the support card. Nothing comes in on scroll.
  */
 export default async function Home({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -82,6 +83,9 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
 
       {/* While a tournament is played: its match of the moment, one tap from its page. */}
       <HomeEsportsStrip locale={locale} />
+
+      {/* Signed in: the member's day, read in the browser (the page stays static). */}
+      <MemberDay />
 
       <HomeHero locale={locale} />
 

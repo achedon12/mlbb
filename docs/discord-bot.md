@@ -292,9 +292,10 @@ Everything is free: no plans, no paywall, no payment code.
   `message` (the text being edited, or null), `member` `{id, username, avatar}`
   (the dashboard user), `guildName` and `memberCount` (from the site's
   database), it posts that message instead, pinging nobody.
-- `POST /internal/linked-roles` `{user, want, roles}` → `{member, roles,
-  added, removed}`: linked roles in the official server (`SUPPORT_GUILD_ID`,
-  404 without one); see "Linked roles".
+- `POST /internal/linked-roles` `{user, want, roles, join?}` → `{member, roles,
+  added, removed, joined?, guild?}`: linked roles in the official server
+  (`SUPPORT_GUILD_ID`, 404 without one); with `join` (the member's
+  `guilds.join` access token), someone outside is added first; see "Linked roles".
 - `GET  /internal/stats` → shards, ping, guild count, uptime, memory.
 
 ## Commands
@@ -494,6 +495,19 @@ pushes the values as above, signs the member in with Discord on the site,
 and lands on `/account?linkedRole=ok|link|outside|failed#discord-card`.
 Without a card (`link`), the account page is where they link it: the values
 follow as soon as they do.
+
+**Join with my roles**: for a signed-in member, a link on the account page,
+the home page's member block and the Discord invitation blocks opens
+`/api/discord/linked-role/join`: the same exchange, sealed with a `join`
+mark, for `identify guilds.join role_connections.write`, ending on the same
+callback (no other redirect to register). The bot adds a member who is not
+in the official server (`PUT /guilds/{SUPPORT_GUILD_ID}/members/{user}` with
+their access token; the token is never logged, the error is not passed on),
+then the roles and values follow as above. Values pushed: the member lands
+in the server on Discord (`discord.com/channels/{guild}`); no card yet:
+`/account?linkedRole=joined`; not added: `joinFailed`, with the invite. The
+bot needs Create Invite in the official server to add members. Clicks are
+counted as `Discord` / `Roles connect` (name: where the link sits).
 
 **Keeping them current**: every new snapshot (link, refresh on the account
 page, `/profile` reading fresh figures) and every change of the "public"

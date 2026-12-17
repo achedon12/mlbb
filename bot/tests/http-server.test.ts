@@ -137,6 +137,8 @@ describe("internal HTTP server", () => {
     expect((await call("POST", "/internal/linked-roles", other)).status).toBe(404);
     const unknownKey = JSON.stringify({ user: USER, want: ["admin"], roles: {} });
     expect((await call("POST", "/internal/linked-roles", unknownKey)).status).toBe(400);
+    const emptyToken = JSON.stringify({ user: USER, want: [], roles: {}, join: "" });
+    expect((await call("POST", "/internal/linked-roles", emptyToken)).status).toBe(400);
     const badId = JSON.stringify({ user: USER, want: [], roles: { rank_epic: "x" } });
     expect((await call("POST", "/internal/linked-roles", badId)).status).toBe(400);
   });

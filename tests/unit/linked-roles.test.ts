@@ -65,9 +65,12 @@ import type { ProfileSnapshot } from "@/lib/discord-profile/snapshot";
 import {
   grantOf,
   grantUsable,
+  joinTarget,
   linkedRoleAuthorizeUrl,
   linkedRoleTarget,
   LINKED_ROLE_CALLBACK,
+  LINKED_ROLE_JOIN,
+  LINKED_ROLE_PATH,
   openGrant,
   sealGrant,
 } from "@/lib/linked-roles/discord";
@@ -85,7 +88,7 @@ import {
   roleMetadata,
 } from "@/lib/linked-roles/metadata";
 import { linkedRolePending, openLinkedRolePending } from "@/lib/linked-roles/pending";
-import { dropLinkedRole, laneOf, pushLinkedRole, syncLinkedRole } from "@/lib/linked-roles/store";
+import { dropLinkedRole, joinAndPushLinkedRole, laneOf, pushLinkedRole, syncLinkedRole } from "@/lib/linked-roles/store";
 import { botConfig, type BotConfig } from "@/lib/bot/config";
 
 const hero = (slug: string | null, matches: number, wins = Math.floor(matches / 2)) => ({ slug, name: slug ?? "New", image: null, matches, wins });
@@ -263,6 +266,34 @@ describe("linked role grant and flow", () => {
     expect(linkedRoleTarget("it", "outside")).toBe("/it/account?linkedRole=outside#discord-card");
   });
 
+  it("asks for guilds.join too when joining, on the same callback", () => {
+    const url = new URL(linkedRoleAuthorizeUrl({ clientId: CLIENT_ID, redirectUri: `https://mlbbdex.com${LINKED_ROLE_CALLBACK}`, state: "st", challenge: "ch", join: true }));
+    expect(url.searchParams.get("scope")).toBe("identify guilds.join role_connections.write");
+    expect(url.searchParams.get("redirect_uri")).toBe("https://mlbbdex.com/api/discord/linked-role/callback");
+    // The exchange cookie, scoped to the linked role routes, reaches the join route.
+    expect(LINKED_ROLE_JOIN.startsWith(`${LINKED_ROLE_PATH}/`)).toBe(true);
+  });
+
+  it("joining lands in the server once pushed, else on the account page", () => {
+    const GUILD = "777777777777777777";
+    expect(joinTarget("fr", "ok", GUILD)).toBe(`https://discord.com/channels/${GUILD}`);
+    expect(joinTarget("fr", "ok", null)).toBe("/fr/account?linkedRole=ok#discord-card");
+    expect(joinTarget("fr", "ok", "../evil")).toBe("/fr/account?linkedRole=ok#discord-card");
+    expect(joinTarget("it", "empty", GUILD)).toBe("/it/account?linkedRole=joined#discord-card");
+    for (const outcome of ["outside", "none", "failed"] as const) {
+      expect(joinTarget("es", outcome, GUILD)).toBe("/es/account?linkedRole=joinFailed#discord-card");
+    }
+  });
+
+  it("keeps the join mark sealed with the state", () => {
+    const pending = linkedRolePending({ state: "s".repeat(32), verifier: "v".repeat(43), locale: "fr", join: true });
+    expect(openLinkedRolePending(SESSION_SECRET, seal(SESSION_SECRET, "oauth", pending, 600))?.join).toBe(true);
+    const plain = linkedRolePending({ state: "s".repeat(32), verifier: "v".repeat(43), locale: "fr" });
+    expect(openLinkedRolePending(SESSION_SECRET, seal(SESSION_SECRET, "oauth", plain, 600))?.join).toBeUndefined();
+    // A forged cookie (another secret) opens to nothing.
+    expect(openLinkedRolePending(SESSION_SECRET, seal("x".repeat(64), "oauth", pending, 600))).toBeNull();
+  });
+
   it("never reads a login's exchange as this flow's", () => {
     const pending = linkedRolePending({ state: "s".repeat(32), verifier: "v".repeat(43), locale: "fr" });
     expect(openLinkedRolePending(SESSION_SECRET, seal(SESSION_SECRET, "oauth", pending, 600))).toEqual(pending);
@@ -338,6 +369,33 @@ describe("pushing to Discord, official server only", () => {
     expect(to("/role-connection").map((c) => c.method)).toEqual(["DELETE"]);
     // Kept: joining the server later, the next refresh pushes.
     expect(tables.grants.has(KEY)).toBe(true);
+  });
+
+  it("never asks the bot to add the member outside the join flow", async () => {
+    keep(later());
+    linkCardHere();
+    await pushLinkedRole(config, KEY);
+    expect(to("/internal/linked-roles")[0].body).not.toHaveProperty("join");
+  });
+
+  it("joining: the bot adds the member with their token, then the values are pushed", async () => {
+    const GUILD = "777777777777777777";
+    keep(later());
+    linkCardHere();
+    discord.bot = () => Response.json({ member: true, roles: { rank_honor: ROLE }, added: 2, removed: 0, joined: true, guild: GUILD });
+    expect(await joinAndPushLinkedRole(config, KEY)).toEqual({ outcome: "ok", guild: GUILD });
+    expect(to("/internal/linked-roles")[0].body).toEqual({ user: USER_ID, want: ["rank_honor", "lane_jungle"], roles: {}, join: "old-access" });
+    expect(to("/role-connection").map((c) => c.method)).toEqual(["PUT"]);
+  });
+
+  it("joining: not added (refused, or an older bot) is outside, nothing pushed", async () => {
+    keep(later());
+    linkCardHere();
+    discord.bot = () => Response.json({ member: false, roles: {}, added: 0, removed: 0, joined: false, guild: "777777777777777777" });
+    expect(await joinAndPushLinkedRole(config, KEY)).toMatchObject({ outcome: "outside" });
+    expect(to("/role-connection").map((c) => c.method)).toEqual(["DELETE"]);
+    discord.bot = () => Response.json({ member: true, roles: {}, added: 0, removed: 0 });
+    expect(await joinAndPushLinkedRole(config, KEY)).toEqual({ outcome: "ok", guild: null });
   });
 
   it("changes nothing when the bot cannot tell (down, or no official server)", async () => {

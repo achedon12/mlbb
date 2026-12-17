@@ -5269,7 +5269,9 @@
         "link": "One more step: sign in with your game account on this page and link your Discord profile card to it. Your linked roles follow as soon as it is linked.",
         "outside": "MLBBDex linked roles are only offered on the official MLBBDex Discord server.",
         "join": "Join the server",
-        "failed": "Linking with Discord did not work out. Try again from the server's Linked Roles menu."
+        "failed": "Linking with Discord did not work out. Try again from the server's Linked Roles menu.",
+        "joined": "You are on the MLBBDex Discord server. To get your rank and lane roles there, sign in with your game account on this page and link your Discord profile card to it.",
+        "joinFailed": "We could not add you to the MLBBDex Discord server. Try again in a moment, or join it with the invite."
       },
       "card": {
         "wins": "Wins",
@@ -7771,5 +7773,25 @@
     "afterMlbbdle": "Find ! MLBBDex is free and ad-free: a coffee helps keep it that way.",
     "afterQuiz": "Quiz completed! MLBBDex is free and ad-free: a coffee helps keep it that way.",
     "later": "Later"
+  },
+  "memberDay": {
+    "label": "Your day",
+    "hello": "Welcome back, {name}",
+    "helloAnon": "Welcome back",
+    "level": "Level {n}",
+    "celestial": "Celestial level {n}",
+    "noStreak": "No streak running",
+    "streak1": "1-day streak",
+    "streak": "{n}-day streak",
+    "best": "best: {n}",
+    "left": "Not played yet today",
+    "allDone": "All of today's games are done. See you tomorrow!",
+    "account": "My account"
+  },
+  "discordRoles": {
+    "join": "Join with my roles",
+    "hint": "Join the official Discord server in one click: your rank and lane become roles there.",
+    "title": "Your roles on Discord",
+    "text": "Join the official MLBBDex server in one click: your rank and main lane become roles there, kept up to date with your Discord profile card. Already a member? Your roles are simply updated."
   }
 }
