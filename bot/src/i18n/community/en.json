@@ -1,0 +1,43 @@
+{
+  "predictions": {
+    "title": "Who wins? {teamA} vs {teamB}",
+    "when": "Starts {start} ({relative}) · best of {bestOf}",
+    "how": "Pick a team below, and the exact score if you dare: {winner} point for the right winner, {exact} more for the exact score. You can change your mind until the match starts. Just for fun: points only, nothing at stake.",
+    "scorePlaceholder": "Exact score (optional, +{exact} points)",
+    "scoreOption": "{team} wins {score}",
+    "locked": "🔒 Predictions closed: the match has started. Result and points once it is over.",
+    "result": "🏆 **{team}** wins {score}",
+    "resultNoScore": "🏆 **{team}** wins{score}",
+    "void": "Match called off or no longer tracked: no points for this one.",
+    "split": "Predictions: {teamA} {percentA} · {teamB} {percentB} ({total} in all)",
+    "right": "✅ {correct} right, {exact} with the exact score",
+    "noVotes": "Nobody predicted this one.",
+    "voted": "Prediction saved: **{team}**. You can change it until the match starts ({start}).",
+    "votedScore": "Prediction saved: **{team}** wins **{score}**. You can change it until the match starts ({start}).",
+    "lockedReply": "Too late: predictions closed when the match started.",
+    "unknownReply": "This match is no longer open to predictions.",
+    "invalidReply": "That choice does not fit this match.",
+    "elsewhere": "Esports predictions run on the official MLBBDex server only.",
+    "boardTitle": "Predictions leaderboard · {tournament}",
+    "dayTitle": "Predictions after {day} · {tournament}",
+    "boardLine": "**{points}** pts ({correct} right, {exact} exact)",
+    "boardEmpty": "No points yet: predictions count once a match is over.",
+    "me": "You: #{rank} with {points} pts",
+    "meNone": "You have no settled prediction in this tournament yet.",
+    "predictors": "{count} predictors so far",
+    "oracleTitle": "🔮 The Oracle of {tournament}",
+    "oracleText": "{names} read {tournament} better than anyone and get the {role} role. Congratulations!",
+    "oracleNone": "Nobody scored a point: no Oracle this time.",
+    "oracleRole": "Oracle of {tournament}"
+  },
+  "weekly": {
+    "title": "🏆 Champions of the week · {from} to {to}",
+    "winners": "{names} top last week's daily games and wear the {role} role until next Monday. Well played!",
+    "noWinners": "Nobody scored enough for the podium this time.",
+    "line": "**{points}** pts · {days} days played",
+    "streak": " · 🔥 {streak} days in a row",
+    "howPoints": "Points: MLBBdle 10 for a first-guess find, 1 less per extra guess (3 at least); quiz 2 per right answer. Played here with /mlbbdle and /quiz.",
+    "empty": "Nobody played the daily games here last week. This week's podium is open: /mlbbdle and /quiz!",
+    "role": "Champion of the week"
+  }
+}

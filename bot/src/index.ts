@@ -8,6 +8,9 @@ import { greetingMessage } from "./embeds/greetings.js";
 import { createInternalServer, type InternalApi } from "./http/server.js";
 import { log } from "./log.js";
 import { DailyPoster } from "./managers/daily-poster.js";
+import { CommunityEvents, restMessages } from "./managers/community-events.js";
+import { restRoles } from "./community/roles.js";
+import { predictionsApi } from "./site/predictions.js";
 import { DeliveryService } from "./managers/delivery.js";
 import { Fleet } from "./managers/fleet.js";
 import { ListingPoster, postCommandsToDbl } from "./managers/listing.js";
@@ -126,6 +129,22 @@ const delivery = site
 const daily = site
   ? new DailyPoster({ site, poster, siteUrl: config.SITE_URL, botId: clientId, ownsChannel })
   : null;
+// The official server's predictions and weekly champions: there only, off without its id.
+const supportGuildId = config.SUPPORT_GUILD_ID;
+const communityEvents =
+  site && supportGuildId
+    ? new CommunityEvents({
+        guildId: supportGuildId,
+        api: predictionsApi(site),
+        messages: restMessages(rest, clientId),
+        roles: restRoles(rest, clientId),
+        settings: () => site.settings(supportGuildId),
+        ownsChannel: (channelId) => ownsChannel(supportGuildId, channelId),
+        siteUrl: config.SITE_URL,
+        predictionsChannelId: config.PREDICTIONS_CHANNEL_ID,
+        weeklyChannelId: config.WEEKLY_CHAMPIONS_CHANNEL_ID,
+      })
+    : null;
 const listing = new ListingPoster(clientId, { topgg: config.TOPGG_TOKEN, dbl: config.DBL_TOKEN, dbotsgg: config.DBOTSGG_TOKEN }, async () => ({
   guilds: (await fleet.guilds()).length,
   shards: fleet.shardCount,
@@ -232,6 +251,7 @@ async function shutdown(signal: string): Promise<void> {
   log.info("stopping", { signal });
   delivery?.stop();
   daily?.stop();
+  communityEvents?.stop();
   listing.stop();
   if (fullSyncTimer) clearInterval(fullSyncTimer);
   server.close();
@@ -259,6 +279,7 @@ fullSyncTimer = setInterval(() => void fullSync(), FULL_SYNC_INTERVAL_MS);
 fullSyncTimer.unref();
 delivery?.start();
 daily?.start();
+communityEvents?.start();
 listing.start();
 // Once per start: discordbotlist.com lists the commands from what it was
 // last sent, so a deploy that changed them shows there too.

@@ -226,6 +226,16 @@
         }
       }
     },
+    "predictions": {
+      "name": "prediksi",
+      "description": "Prediksi esports di server resmi MLBBDex",
+      "sub": {
+        "leaderboard": {
+          "name": "peringkat",
+          "description": "Peringkat prediksi turnamen yang sedang berjalan"
+        }
+      }
+    },
     "community": {
       "name": "komunitas",
       "description": "Server resmi: saluran LFG, kategori suara, dan sambutan anggota baru",

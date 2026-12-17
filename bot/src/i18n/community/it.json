@@ -1,0 +1,43 @@
+{
+  "predictions": {
+    "title": "Chi vince? {teamA} contro {teamB}",
+    "when": "Inizio {start} ({relative}) · al meglio di {bestOf}",
+    "how": "Scegli una squadra qui sotto, e il punteggio esatto se osi: {winner} punto per il vincitore giusto, {exact} in più per il punteggio esatto. Puoi cambiare idea fino all'inizio della partita. Solo per divertimento: solo punti, nessuna posta in gioco.",
+    "scorePlaceholder": "Punteggio esatto (facoltativo, +{exact} punti)",
+    "scoreOption": "{team} vince {score}",
+    "locked": "🔒 Pronostici chiusi: la partita è iniziata. Risultato e punti a fine partita.",
+    "result": "🏆 **{team}** vince {score}",
+    "resultNoScore": "🏆 **{team}** vince{score}",
+    "void": "Partita annullata o non più seguita: nessun punto per questa.",
+    "split": "Pronostici: {teamA} {percentA} · {teamB} {percentB} ({total} in tutto)",
+    "right": "✅ {correct} giusti, {exact} con il punteggio esatto",
+    "noVotes": "Nessuno ha pronosticato questa partita.",
+    "voted": "Pronostico salvato: **{team}**. Puoi cambiarlo fino all'inizio della partita ({start}).",
+    "votedScore": "Pronostico salvato: **{team}** vince **{score}**. Puoi cambiarlo fino all'inizio della partita ({start}).",
+    "lockedReply": "Troppo tardi: i pronostici si sono chiusi all'inizio della partita.",
+    "unknownReply": "Questa partita non è più aperta ai pronostici.",
+    "invalidReply": "Questa scelta non corrisponde a questa partita.",
+    "elsewhere": "I pronostici esport si fanno solo sul server ufficiale MLBBDex.",
+    "boardTitle": "Classifica dei pronostici · {tournament}",
+    "dayTitle": "Pronostici dopo {day} · {tournament}",
+    "boardLine": "**{points}** pt ({correct} giusti, {exact} esatti)",
+    "boardEmpty": "Ancora nessun punto: un pronostico conta a partita finita.",
+    "me": "Tu: n°{rank} con {points} pt",
+    "meNone": "Non hai ancora pronostici conclusi in questo torneo.",
+    "predictors": "{count} partecipanti finora",
+    "oracleTitle": "🔮 L'Oracolo di {tournament}",
+    "oracleText": "{names} ha letto {tournament} meglio di tutti e riceve il ruolo {role}. Complimenti!",
+    "oracleNone": "Nessuno ha segnato punti: niente Oracolo stavolta.",
+    "oracleRole": "Oracolo di {tournament}"
+  },
+  "weekly": {
+    "title": "🏆 Campioni della settimana · dal {from} al {to}",
+    "winners": "{names} dominano i giochi del giorno della settimana scorsa e portano il ruolo {role} fino a lunedì prossimo. Ben fatto!",
+    "noWinners": "Nessuno ha segnato abbastanza per il podio stavolta.",
+    "line": "**{points}** pt · {days} giorni giocati",
+    "streak": " · 🔥 {streak} giorni di fila",
+    "howPoints": "Punti: MLBBdle 10 per un eroe trovato al primo tentativo, 1 in meno per ogni tentativo in più (minimo 3); quiz 2 per risposta giusta. Si gioca qui con /mlbbdle e /quiz.",
+    "empty": "Nessuno ha giocato ai giochi del giorno qui la settimana scorsa. Il podio di questa settimana è aperto: /mlbbdle e /quiz!",
+    "role": "Campione della settimana"
+  }
+}

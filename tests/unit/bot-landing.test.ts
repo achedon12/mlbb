@@ -11,7 +11,7 @@ import { BOT_CATEGORIES, BOT_COMMANDS, voteUrl } from "@/lib/bot/commands";
 
 const botMessages = JSON.parse(readFileSync("bot/src/i18n/en.json", "utf8")) as { commands: Record<string, unknown> };
 /** Registered in the official MLBBDex server only (`SUPPORT_COMMANDS`): not on the public page. */
-const OFFICIAL_SERVER_ONLY = ["community", "lfg", "staff"];
+const OFFICIAL_SERVER_ONLY = ["community", "lfg", "predictions", "staff"];
 
 describe("/bot command list", () => {
   it("lists every command of the bot exactly once", () => {

@@ -226,6 +226,16 @@
         }
       }
     },
+    "predictions": {
+      "name": "predictions",
+      "description": "Esports predictions of the official MLBBDex server",
+      "sub": {
+        "leaderboard": {
+          "name": "leaderboard",
+          "description": "The predictions leaderboard of the current tournament"
+        }
+      }
+    },
     "community": {
       "name": "community",
       "description": "Official server: LFG channel, voice category and welcome onboarding",

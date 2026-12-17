@@ -136,9 +136,9 @@ describe("official server only", () => {
 
   it("registers the community commands there, never the global list unless it is the test server", () => {
     const names = (bodies: { name: string }[]) => bodies.map((b) => b.name).sort();
-    expect(names(supportCommandBodies({ SUPPORT_GUILD_ID: GUILD, DEV_GUILD_ID: undefined }, true))).toEqual(["community", "lfg", "staff"]);
+    expect(names(supportCommandBodies({ SUPPORT_GUILD_ID: GUILD, DEV_GUILD_ID: undefined }, true))).toEqual(["community", "lfg", "predictions", "staff"]);
     expect(supportCommandBodies({ SUPPORT_GUILD_ID: GUILD, DEV_GUILD_ID: undefined }, false)).toEqual([]);
-    expect(supportCommandBodies({ SUPPORT_GUILD_ID: GUILD, DEV_GUILD_ID: GUILD }, true)).toHaveLength(COMMANDS.length + 3);
+    expect(supportCommandBodies({ SUPPORT_GUILD_ID: GUILD, DEV_GUILD_ID: GUILD }, true)).toHaveLength(COMMANDS.length + 4);
     expect(COMMANDS.map((c) => c.key)).not.toContain("lfg");
   });
 });
