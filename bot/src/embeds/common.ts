@@ -33,8 +33,12 @@ export const FAMILY_COLORS: Record<Family, number> = {
   setup: COLORS.blurple,
 };
 
-/** The site's icon, shown small next to every footer. */
-export const FOOTER_ICON = "/icons/icon-192.png";
+/**
+ * The site's icon, shown small next to every footer, by an address of its own: Discord's media proxy keeps an
+ * image by its URL for a long time, and kept showing the old logo after the
+ * file changed. Bump `v` whenever the icon changes again.
+ */
+export const FOOTER_ICON = "/icons/icon-192.png?v=2";
 
 /** What an embed builder needs: the language, its texts, and how to link to the site. */
 export interface View {

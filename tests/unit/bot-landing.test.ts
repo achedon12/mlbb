@@ -42,11 +42,11 @@ describe("/bot command list", () => {
 });
 
 describe("/bot visuals and links", () => {
-  it("serves the screenshots and the banner it shows", () => {
-    for (const name of ["banner", "screenshot-hero", "screenshot-counter", "screenshot-tierlist", "screenshot-patch", "screenshot-mlbbdle"]) {
+  it("serves the screenshots it shows, and its own share card", () => {
+    for (const name of ["screenshot-hero", "screenshot-counter", "screenshot-tierlist", "screenshot-patch", "screenshot-mlbbdle"]) {
       expect(existsSync(`public/bot/${name}.webp`), name).toBe(true);
     }
-    expect(existsSync("public/bot/banner.png")).toBe(true);
+    expect(existsSync("src/app/[locale]/bot/opengraph-image.tsx")).toBe(true);
   });
 
   it("votes on the bot's discordbotlist.com page while top.gg reviews it", () => {

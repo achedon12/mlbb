@@ -93,7 +93,7 @@ describe("embed style", () => {
     for (const embed of [heroEmbed(fr, layla, null, null), tierlistEmbed(en, [], null, "/tier-list", null), errorEmbed(en, true)]) {
       const json = embed.toJSON();
       expect(json.footer?.text).toMatch(/^mlbbdex\.com · /);
-      expect(json.footer?.icon_url).toBe(`${SITE}/icons/icon-192.png`);
+      expect(json.footer?.icon_url).toBe(`${SITE}/icons/icon-192.png?v=2`);
     }
     expect(heroEmbed(fr, layla, null, null).toJSON().footer?.text).toContain("Données");
   });
