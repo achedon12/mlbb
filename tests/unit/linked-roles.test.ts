@@ -22,6 +22,7 @@ Object.assign(process.env, {
 /** The `RoleConnection` and `ProfileCard` tables, in memory. */
 const tables = vi.hoisted(() => ({
   grants: new Map<string, string>(),
+  ids: new Map<string, string>(),
   slots: new Map<string, string>(),
   cards: new Map<string, { discordKey: string; accountId: string; public: boolean; showId: boolean; snapshot: unknown; snapshotAt: Date }>(),
 }));
@@ -31,10 +32,21 @@ vi.mock("@/lib/db", () => ({
     roleConnection: {
       findUnique: async ({ where }: { where: { discordKey: string } }) => {
         const grant = tables.grants.get(where.discordKey);
-        return grant ? { grant } : null;
+        return grant === undefined ? null : { grant, discordId: tables.ids.get(where.discordKey) ?? null };
       },
-      upsert: async ({ where, create }: { where: { discordKey: string }; create: { grant: string } }) => tables.grants.set(where.discordKey, create.grant),
-      deleteMany: async ({ where }: { where: { discordKey: string } }) => ({ count: Number(tables.grants.delete(where.discordKey)) }),
+      upsert: async ({ where, create }: { where: { discordKey: string }; create: { grant: string; discordId?: string } }) => {
+        tables.grants.set(where.discordKey, create.grant);
+        if (create.discordId) tables.ids.set(where.discordKey, create.discordId);
+      },
+      updateMany: async ({ where, data }: { where: { discordKey: string }; data: { grant: string } }) => {
+        const hit = tables.grants.has(where.discordKey);
+        if (hit) tables.grants.set(where.discordKey, data.grant);
+        return { count: Number(hit) };
+      },
+      deleteMany: async ({ where }: { where: { discordKey: string } }) => {
+        tables.ids.delete(where.discordKey);
+        return { count: Number(tables.grants.delete(where.discordKey)) };
+      },
     },
     profileCard: {
       findUnique: async ({ where }: { where: { discordKey: string } }) => tables.cards.get(where.discordKey) ?? null,
@@ -268,6 +280,7 @@ describe("pushing to Discord, official server only", () => {
 
   beforeEach(() => {
     tables.grants.clear();
+    tables.ids.clear();
     tables.cards.clear();
     tables.slots.clear();
     calls = [];
@@ -288,8 +301,12 @@ describe("pushing to Discord, official server only", () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  const keep = (exp: number) => tables.grants.set(KEY, sealGrant(SESSION_SECRET, { access: "old-access", refresh: "old-refresh", exp }));
+  const keep = (exp: number, id: string | null = USER_ID) => {
+    tables.grants.set(KEY, sealGrant(SESSION_SECRET, { access: "old-access", refresh: "old-refresh", exp }));
+    if (id) tables.ids.set(KEY, id);
+  };
   const later = () => Math.floor(Date.now() / 1000) + 3600;
+  const expired = () => Math.floor(Date.now() / 1000) - 10;
   const linkCardHere = () =>
     tables.cards.set(KEY, { discordKey: KEY, accountId: "12345678-2001", public: true, showId: true, snapshot: snapshot(), snapshotAt: new Date() });
 
@@ -329,7 +346,7 @@ describe("pushing to Discord, official server only", () => {
   });
 
   it("renews an expired access token first, and keeps the new refresh token", async () => {
-    keep(Math.floor(Date.now() / 1000) - 10);
+    keep(expired());
     expect(await pushLinkedRole(config, KEY)).toBe("empty");
     expect(calls[0].body).toMatchObject({ grant_type: "refresh_token", refresh_token: "old-refresh", client_id: CLIENT_ID });
     expect(to("/internal/linked-roles")[0].body).toMatchObject({ want: [] });
@@ -337,15 +354,44 @@ describe("pushing to Discord, official server only", () => {
     expect(openGrant(SESSION_SECRET, tables.grants.get(KEY))?.refresh).toBe("new-refresh");
   });
 
-  it("forgets a grant Discord no longer honours", async () => {
-    keep(Math.floor(Date.now() / 1000) - 10);
+  it("takes the roles away and forgets a grant Discord no longer honours", async () => {
+    keep(expired());
     discord.token = () => Response.json({ error: "invalid_grant" }, { status: 400 });
     expect(await pushLinkedRole(config, KEY)).toBe("none");
+    expect(to("/internal/linked-roles").map((c) => c.body)).toEqual([{ user: USER_ID, want: [], roles: {} }]);
     expect(tables.grants.has(KEY)).toBe(false);
 
+    calls = [];
     keep(later());
+    linkCardHere();
     discord.put = () => Response.json({ message: "401: Unauthorized" }, { status: 401 });
     expect(await pushLinkedRole(config, KEY)).toBe("none");
+    // Given with the card's values, then taken back once Discord refused the connection.
+    expect(to("/internal/linked-roles").map((c) => (c.body as { want: string[] }).want)).toEqual([["rank_honor", "lane_jungle"], []]);
+    expect(tables.grants.has(KEY)).toBe(false);
+  });
+
+  it("unlinking with a dead token still takes the roles away, by the stored id", async () => {
+    keep(expired());
+    discord.token = () => Response.json({ error: "invalid_grant" }, { status: 400 });
+    discord.me = () => Response.json({ message: "401: Unauthorized" }, { status: 401 });
+    await dropLinkedRole(KEY);
+    expect(to("/internal/linked-roles").map((c) => c.body)).toEqual([{ user: USER_ID, want: [], roles: {} }]);
+    expect(to("/users/@me")).toEqual([]);
+    expect(tables.grants.has(KEY)).toBe(false);
+  });
+
+  it("keeps a retired grant until the bot has taken the roles away, then the chores finish it", async () => {
+    keep(expired());
+    discord.token = () => Response.json({ error: "invalid_grant" }, { status: 400 });
+    discord.bot = () => Response.json({ error: "down" }, { status: 503 });
+    await dropLinkedRole(KEY);
+    expect(tables.grants.get(KEY)).toBe("");
+    expect(tables.ids.get(KEY)).toBe(USER_ID);
+
+    // The next attempt (a push, or the chores) takes them away and lets the row go.
+    discord.bot = () => Response.json({ member: true, roles: {}, added: 0, removed: 2 });
+    await dropLinkedRole(KEY);
     expect(tables.grants.has(KEY)).toBe(false);
   });
 

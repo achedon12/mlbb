@@ -503,9 +503,14 @@ model ProfileCard {
 /// BOT_SESSION_SECRET), so the values Discord shows follow the card when its
 /// figures change (src/lib/linked-roles/). Keyed like `ProfileCard`, by the
 /// hash of the Discord id. Deleted with the card, when Discord revokes it,
-/// or by the chores a week after it was left without a card.
+/// or by the chores a week after it was left without a card, each time once
+/// the bot has taken the member's roles away.
 model RoleConnection {
   discordKey String   @id @db.VarChar(24)
+  /// The Discord user id: the bot takes the roles away by it even when the
+  /// OAuth grant no longer works.
+  discordId  String?  @db.VarChar(20)
+  /// Sealed grant; "" once retired, until the bot has taken the roles away.
   grant      String
   updatedAt  DateTime @updatedAt
 

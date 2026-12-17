@@ -464,8 +464,9 @@ ten-minute cookie scoped to its routes and sends the member to Discord for
 `identify role_connections.write`. The callback checks the state, trades the
 code, keeps the grant (access and refresh tokens) sealed with
 `BOT_SESSION_SECRET` (purpose `roleConnection`) in `RoleConnection`, keyed by
-the same hash of the Discord id as `ProfileCard` (the id itself is read from
-Discord with the grant when needed, never stored), applies the roles and
+the same hash of the Discord id as `ProfileCard`, with the Discord id itself
+(the bot needs it to take the roles away even once the OAuth token is dead),
+applies the roles and
 pushes the values as above, signs the member in with Discord on the site,
 and lands on `/account?linkedRole=ok|link|outside|failed#discord-card`.
 Without a card (`link`), the account page is where they link it: the values
@@ -476,10 +477,13 @@ page, `/profile` reading fresh figures) and every change of the "public"
 option pushes again, in the background; the access token is renewed with
 the refresh token when it expires (one push at a time per member, a refresh
 token being single use). Unlinking the card, or moving it to another Discord
-account, takes the bot's roles away, removes the connection and drops the
-grant. A grant Discord no longer honours is dropped. The six-hourly chores
-do the same for grants left a week without a card (purged as stale, or
-never linked).
+account, takes the bot's roles away (by the stored id, whatever the OAuth
+token's state), removes the connection when the token still allows it, and
+drops the grant. A grant Discord no longer honours (refresh refused, or the
+connection push answered 401/403) has its roles taken away the same way.
+The row only goes once the bot confirmed: until then it stays, marked
+retired (`grant = ''`), and the six-hourly chores try again; they also
+handle grants left a week without a card (purged as stale, or never linked).
 
 ## Announcements
 

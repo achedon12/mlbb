@@ -61,7 +61,7 @@ export async function GET(request: Request) {
     const user = await grantUser(grant.access);
     if (!user) return land("failed");
     const discordKey = profileDiscordKey(user.id);
-    await saveGrant(config, discordKey, grant);
+    await saveGrant(config, discordKey, grant, user.id);
     const pushed = await pushLinkedRole(config, discordKey);
     const response = land(pushed === "ok" ? "ok" : pushed === "empty" ? "link" : pushed === "outside" ? "outside" : "failed");
     response.cookies.set(

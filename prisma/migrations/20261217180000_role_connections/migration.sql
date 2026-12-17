@@ -1,6 +1,7 @@
 -- Discord linked roles: the sealed OAuth grant of each Discord account that went through the flow.
 CREATE TABLE "RoleConnection" (
     "discordKey" VARCHAR(24) NOT NULL,
+    "discordId" VARCHAR(20),
     "grant" TEXT NOT NULL,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 

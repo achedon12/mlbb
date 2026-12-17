@@ -26,32 +26,51 @@ import { plannedRoleKeys, roleConnectionBody } from "./metadata";
 /** First lane of a hero on the site's sheet. */
 export const laneOf = (slug: string): Lane | null => heroesBySlug.get(slug)?.lanes[0] ?? null;
 
-export async function saveGrant(config: Pick<BotConfig, "sessionSecret">, discordKey: string, grant: Grant): Promise<void> {
+export async function saveGrant(config: Pick<BotConfig, "sessionSecret">, discordKey: string, grant: Grant, discordId?: string): Promise<void> {
   const sealed = sealGrant(config.sessionSecret, grant);
-  await db().roleConnection.upsert({ where: { discordKey }, create: { discordKey, grant: sealed }, update: { grant: sealed } });
+  const id = discordId ? { discordId } : {};
+  await db().roleConnection.upsert({ where: { discordKey }, create: { discordKey, grant: sealed, ...id }, update: { grant: sealed, ...id } });
 }
 
-async function forgetGrant(discordKey: string): Promise<void> {
-  await db().roleConnection.deleteMany({ where: { discordKey } });
+/** A grant that can no longer be used, kept as a marker until the bot has taken the roles away. */
+const RETIRED = "";
+
+/**
+ * The grant ends (revoked, card gone): the bot takes its roles away by the
+ * stored Discord id, whatever state the OAuth token is in, and the row goes
+ * only once that worked. Until then it stays, marked, and the chores try
+ * again (`dropOrphanLinkedRoles`).
+ */
+async function retireGrant(config: BotConfig, discordKey: string, discordId: string | null): Promise<void> {
+  const removed = discordId ? await applyRoles(config, discordId, []) : true;
+  if (removed === null) await db().roleConnection.updateMany({ where: { discordKey }, data: { grant: RETIRED } });
+  else await db().roleConnection.deleteMany({ where: { discordKey } });
 }
 
-/** A usable access token for this Discord account, renewed when needed; null without a grant (or a revoked one, then forgotten). */
-async function accessToken(config: BotConfig, discordKey: string): Promise<string | null> {
-  const row = await db().roleConnection.findUnique({ where: { discordKey }, select: { grant: true } });
-  if (!row) return null;
+type Access = { access: string | null; discordId: string | null; row: boolean };
+
+/**
+ * A usable access token for this Discord account, renewed when needed, and
+ * the stored Discord id. A grant that cannot be opened or renewed is retired
+ * (its roles taken away): no access token then.
+ */
+async function accessToken(config: BotConfig, discordKey: string): Promise<Access> {
+  const row = await db().roleConnection.findUnique({ where: { discordKey }, select: { grant: true, discordId: true } });
+  if (!row) return { access: null, discordId: null, row: false };
+  const discordId = row.discordId ?? null;
   const grant = openGrant(config.sessionSecret, row.grant);
   if (!grant) {
-    await forgetGrant(discordKey);
-    return null;
+    await retireGrant(config, discordKey, discordId);
+    return { access: null, discordId, row: true };
   }
-  if (grantUsable(grant)) return grant.access;
+  if (grantUsable(grant)) return { access: grant.access, discordId, row: true };
   const renewed = await renewGrant({ clientId: config.clientId, clientSecret: config.clientSecret, refresh: grant.refresh });
   if (!renewed) {
-    await forgetGrant(discordKey);
-    return null;
+    await retireGrant(config, discordKey, discordId);
+    return { access: null, discordId, row: true };
   }
   await saveGrant(config, discordKey, renewed);
-  return renewed.access;
+  return { access: renewed.access, discordId, row: true };
 }
 
 /** The ids of the bot's roles in the official server, as last answered by the bot. */
@@ -84,20 +103,24 @@ async function applyRoles(config: BotConfig, user: string, want: string[]): Prom
  * bot did not answer, nothing changed.
  */
 export async function pushLinkedRole(config: BotConfig, discordKey: string): Promise<"ok" | "empty" | "outside" | "none" | "failed"> {
-  const access = await accessToken(config, discordKey);
+  const { access, discordId } = await accessToken(config, discordKey);
   if (!access) return "none";
-  const user = await grantUser(access);
+  const user = discordId ?? (await grantUser(access))?.id ?? null;
   if (!user) return "failed";
   const body = roleConnectionBody(await cardByDiscord(discordKey), laneOf);
-  const member = await applyRoles(config, user.id, plannedRoleKeys(body.metadata));
+  const member = await applyRoles(config, user, plannedRoleKeys(body.metadata));
   if (member === null) return "failed";
   if (!member) {
     await deleteRoleConnection(config.clientId, access);
     return "outside";
   }
   const result = await putRoleConnection(config.clientId, access, body);
-  if (result === "revoked") await forgetGrant(discordKey);
-  if (result !== "ok") return result === "revoked" ? "none" : "failed";
+  if (result === "revoked") {
+    // The member removed the app: no connection any more, so no roles either.
+    await retireGrant(config, discordKey, user);
+    return "none";
+  }
+  if (result !== "ok") return "failed";
   return Object.keys(body.metadata).length > 0 ? "ok" : "empty";
 }
 
@@ -128,20 +151,20 @@ export function syncLinkedRole(discordKey: string): Promise<void> {
 
 /**
  * The card is gone (unlinked, moved to another Discord account, purged):
- * the bot takes its roles away in the official server, the connection is
- * removed from Discord, and the grant is forgotten. Never throws.
+ * the bot takes its roles away in the official server (by the stored id,
+ * even when the OAuth token no longer works), the connection is removed
+ * from Discord when the token still allows it, and the grant goes once the
+ * roles are gone. Never throws.
  */
 export function dropLinkedRole(discordKey: string): Promise<void> {
   const config = botConfig();
   if (!config) return Promise.resolve();
   return serialized(discordKey, async () => {
-    const access = await accessToken(config, discordKey);
-    if (access) {
-      const user = await grantUser(access).catch(() => null);
-      if (user) await applyRoles(config, user.id, []);
-      await deleteRoleConnection(config.clientId, access);
-    }
-    await forgetGrant(discordKey);
+    const { access, discordId, row } = await accessToken(config, discordKey);
+    if (!row || !access) return; // No grant, or already retired by accessToken.
+    const user = discordId ?? (await grantUser(access).catch(() => null))?.id ?? null;
+    await deleteRoleConnection(config.clientId, access).catch(() => false);
+    await retireGrant(config, discordKey, user);
   }).catch((error) => logError("linked role clear failed", error));
 }
 
@@ -150,14 +173,20 @@ export const ORPHAN_GRACE_MS = 7 * 86_400_000;
 
 /**
  * Chores: grants whose card is gone (purged after 30 days without new
- * figures, or never linked) are cleared and dropped. A hundred per round.
+ * figures, or never linked) are dropped, and retired grants whose roles the
+ * bot could not take away yet are tried again. A hundred per round.
  */
 export async function dropOrphanLinkedRoles(now = Date.now()): Promise<number> {
-  const rows = await db().$queryRaw<{ discordKey: string }[]>`
-    SELECT rc."discordKey" FROM "RoleConnection" rc
-    WHERE rc."updatedAt" < ${new Date(now - ORPHAN_GRACE_MS)}
-      AND NOT EXISTS (SELECT 1 FROM "ProfileCard" pc WHERE pc."discordKey" = rc."discordKey")
+  const rows = await db().$queryRaw<{ discordKey: string; discordId: string | null; retired: boolean }[]>`
+    SELECT rc."discordKey", rc."discordId", rc."grant" = '' AS retired FROM "RoleConnection" rc
+    WHERE rc."grant" = ''
+       OR (rc."updatedAt" < ${new Date(now - ORPHAN_GRACE_MS)}
+           AND NOT EXISTS (SELECT 1 FROM "ProfileCard" pc WHERE pc."discordKey" = rc."discordKey"))
     LIMIT 100`;
-  for (const { discordKey } of rows) await dropLinkedRole(discordKey);
+  const config = botConfig();
+  for (const row of rows) {
+    if (row.retired && config) await serialized(row.discordKey, () => retireGrant(config, row.discordKey, row.discordId)).catch(() => null);
+    else await dropLinkedRole(row.discordKey);
+  }
   return rows.length;
 }
