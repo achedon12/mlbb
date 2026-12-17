@@ -23,7 +23,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   });
 }
 
-/** A field of one analysis type; its description comes from the catalog. */
 interface Field {
   name: string;
   type: string;
@@ -31,7 +30,6 @@ interface Field {
   optional?: boolean;
 }
 
-/** The three types of an analysis, in the order of `src/lib/types.ts`. */
 const GROUPS: { key: string; fields: Field[] }[] = [
   {
     key: "analysis",
@@ -75,10 +73,7 @@ const STEPS = ["fork", "add", "check", "open", "reread", "merge"];
 
 const TEMPLATE = "docs/analysis-template.ts";
 
-/**
- * The repository's template, shown as is: the page cannot drift from the
- * file, which the compiler checks against the type.
- */
+/** Shown as is, so the page cannot drift from the file the compiler checks. */
 function readTemplate(): string | null {
   try {
     return fs.readFileSync(path.join(process.cwd(), TEMPLATE), "utf8");
@@ -87,7 +82,6 @@ function readTemplate(): string | null {
   }
 }
 
-/** The catalog marks code between backticks: `npm run lint`. */
 function withCode(text: string) {
   return text.split(/`([^`]+)`/).map((chunk, i) =>
     i % 2 ? (

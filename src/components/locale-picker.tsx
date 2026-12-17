@@ -9,11 +9,8 @@ import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 /**
- * Language picker.
- *
- * Changes the locale prefix of the current path and remembers the choice in a
- * cookie, so the site's unprefixed links then lead back to the right locale
- * (the redirect is done server-side, based on that cookie).
+ * Remembers the choice in a cookie so unprefixed links redirect to the right
+ * locale server-side.
  */
 export function LocalePicker({ locale }: { locale: Locale }) {
   const t = useT();

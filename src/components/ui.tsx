@@ -6,14 +6,7 @@ import { PageLead } from "@/components/page-lead";
 import type { Tier } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-/**
- * Section title: the display face, in capitals, with the éclat under it.
- *
- * One size everywhere (2.25 to 3.5 rem, `type-section`): a section is
- * announced as loudly on a phone as on a monitor, the condensed face keeps
- * it on one or two lines. The lead stays a sentence, clamped to two lines
- * on a phone, where it is a caption and not the section itself.
- */
+/** One size everywhere (`type-section`); the lead is clamped to two lines on a phone. */
 export function SectionTitle({
   children,
   lead,
@@ -54,10 +47,7 @@ export function ActionLink({ href, children, className }: { href: string; childr
   );
 }
 
-/**
- * Colours of a tier, as a fill, for the places that colour a cell or a bar
- * rather than draw the crest (statistics table, the home page's split).
- */
+/** For cells and bars that colour a tier rather than draw the crest. */
 export const COLOR_TIER: Record<Tier, string> = {
   "S+": "bg-tier-splus text-night-950",
   S: "bg-tier-s text-night-950",
@@ -66,10 +56,6 @@ export const COLOR_TIER: Record<Tier, string> = {
   C: "bg-tier-c text-chalk-100",
 };
 
-/**
- * Tier crest: a bevelled shield coloured by tier, the letter in heavy italic
- * (`.crest`, globals.css). The insignia of the tier everywhere it is shown.
- */
 export function BadgeTier({ tier, size = "md", className }: { tier: Tier; size?: "sm" | "md" | "lg"; className?: string }) {
   return (
     <span data-tier={tier} className={cn("crest", size === "sm" && "crest-sm", size === "lg" && "crest-lg", className)}>
@@ -78,10 +64,7 @@ export function BadgeTier({ tier, size = "md", className }: { tier: Tier; size?:
   );
 }
 
-/**
- * The score figure: a big number in the display face, gold, with its unit
- * smaller beside it. One per screen; `outline` draws a secondary figure.
- */
+/** One per screen; `outline` draws a secondary figure. */
 export function Score({
   value,
   unit,
@@ -115,20 +98,9 @@ export function Card({
 }
 
 /**
- * Page header banner, shared by all sections.
- *
- * Compact on purpose: it used to take the whole first screen of a phone —
- * breadcrumb, oversized title, rule, four lines of lead — and push the first
- * hero card, the first tier row or the first field of a tool out of sight.
- * Padding is tighter, the breadcrumb is one small line, and the lead is
- * handled by `PageLead`: first sentence visible, clamped to two lines on a
- * phone, the rest folded under it without a line of JavaScript.
- *
- * Three optional slots keep pages from rebuilding the same thing: `meta`, a
- * row of small facts ("133 heroes", "patch 2.1.90"); `actions`, the links or
- * buttons of the page, aligned with the title; and `details`, an explanation
- * folded into a closed `Foldable` — where a method note belongs, rather than
- * between the filters and the content.
+ * Compact on purpose so the first content shows on a phone's first screen; the
+ * lead is handled by `PageLead`. Slots: `meta` (small facts), `actions`, and
+ * `details` (a closed `Foldable` for method notes).
  */
 export function PageHeader({
   title,
@@ -197,10 +169,6 @@ export function PageHeader({
   );
 }
 
-/**
- * In-game rating, shown as a bar rather than a bare number: two heroes can be
- * compared at a glance, which a lone value does not allow.
- */
 export function Gauge({
   value,
   max = 10,

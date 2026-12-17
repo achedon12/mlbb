@@ -7,9 +7,9 @@ import type { HeroOption } from "./hero-tags-input";
 import { DeleteButton, EditToggle, ReportButton, VoteButton } from "./post-actions";
 
 /**
- * A post's text and the actions under it. The HTML comes from the server,
- * already through the sanitizer (`src/lib/community/markdown.ts`); the
- * author's Markdown source is only sent along when they may still edit it.
+ * The HTML is already sanitized by the server
+ * (`src/lib/community/markdown.ts`); the Markdown source is only sent while the
+ * author may still edit.
  */
 export function PostShell({
   kind,

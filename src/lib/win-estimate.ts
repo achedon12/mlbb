@@ -4,23 +4,9 @@ import type { Side } from "./draft-simulation";
 import type { Lane } from "./types";
 
 /**
- * Estimated win probability of a draft, while it is being played.
- *
- * Five factors, each a number of win-rate points from the blue side's point
- * of view (positive: blue ahead):
- *
- * - strength: the heroes' own win rate at the rank, as a gap to 50 %;
- * - counters: the duels between the two line-ups, measured at the rank, or a
- *   flat value when only the wiki names the relation;
- * - synergy: the pairs inside each team, same conventions;
- * - composition: a hero with no free lane, a team with no tank;
- * - damage: a team dealing almost a single damage type.
- *
- * Each factor is multiplied by its weight, the products are added into one
- * edge, and a logistic curve turns the edge into a probability. Equal teams
- * (and an empty draft) give 50 %; the result never leaves 25-75 %, because
- * a draft alone does not decide a match. Pure module: no data import, it runs
- * in the browser and is tested without the game catalogue.
+ * Estimated win probability of a draft, while it is being played. Equal teams
+ * (and an empty draft) give 50 %; the result never leaves 25-75 %, because a
+ * draft alone does not decide a match.
  */
 
 export type FactorKey = "strength" | "counters" | "synergy" | "composition" | "damage";
@@ -28,9 +14,8 @@ export const FACTORS: readonly FactorKey[] = ["strength", "counters", "synergy",
 
 /**
  * Weight of each factor. Win rates, duels and duos all overlap (a hero's win
- * rate already includes the duels it usually plays): adding them at full
- * value would count the same matches several times, so they are halved. The
- * composition and damage penalties are already written in edge points.
+ * rate already includes the duels it usually plays): adding them at full value
+ * would count the same matches several times, so they are halved.
  */
 export const WEIGHTS: Record<FactorKey, number> = { strength: 0.5, counters: 0.5, synergy: 0.5, composition: 1, damage: 1 };
 
@@ -213,9 +198,7 @@ export const logistic = (x: number) => 1 / (1 + Math.exp(-x));
 
 /**
  * Confidence of the estimate: it says how much of the draft is known, not how
- * right the model is. Below four picks, low; from eight, high, unless the
- * rank's measurements are missing (only the wiki and the all-ranks rates are
- * read then), which takes one level off.
+ * right the model is.
  */
 export function confidenceOf(picks: number, measured: boolean): Confidence {
   const level = picks < 4 ? 0 : picks < 8 ? 1 : 2;
@@ -295,10 +278,9 @@ export interface PickSuggestion {
 }
 
 /**
- * Best next picks for a side: every hero still available is added to the
- * side's picks and the estimate is recomputed; the ones that raise the side's
- * probability the most come first. Heroes that add a lane are kept, as long
- * as some do: the lane penalty already says it, the filter makes it certain.
+ * Best next picks for a side: every hero still available is added to the side's
+ * picks and the estimate is recomputed; the ones that raise the side's
+ * probability the most come first.
  */
 export function suggestPicks(
   ctx: EstimateContext,

@@ -20,17 +20,6 @@ import {
 } from "@/lib/esports-view";
 import { cn } from "@/lib/utils";
 
-/**
- * The competition itself, drawn like a tournament site: match cards, the
- * elimination bracket with its connectors (the whole tree on a wide screen,
- * round by round on a phone), the Swiss rounds by record and the standings
- * with their zones.
- */
-
-// ─────────────────────────────────────────────────────────────
-// Match card
-// ─────────────────────────────────────────────────────────────
-
 function placeholderText(t: T, text: string | null): string {
   const seed = /^seed (\d+)$/i.exec(text ?? "");
   return seed ? t("pages.esports.match.seed", { n: seed[1] }) : t("pages.esports.match.tbd");
@@ -42,10 +31,8 @@ const TOP_LINE = 22;
 const TEAM_ROW = 39;
 
 /**
- * One match: when it starts (the visitor's time), both teams with their
- * crests and the score, the winner bold on a gold edge and named for screen
- * readers. `board` is the fixed-height card of the bracket tree; the list
- * card has taller rows (44 px tap targets) and says where the winner goes.
+ * `board` is the fixed-height card of the bracket tree; the list card has 44 px
+ * rows and says where the winner goes.
  */
 export function MatchCard({
   match: m,
@@ -121,10 +108,6 @@ export function MatchCard({
   );
 }
 
-// ─────────────────────────────────────────────────────────────
-// Elimination bracket
-// ─────────────────────────────────────────────────────────────
-
 /** Vertical step between two matches of a column, and the room for the headers. */
 const ROW = 124;
 const HEAD = 48;
@@ -163,11 +146,8 @@ function RoundHeading({ t, round, i, lower }: { t: T; round: Round; i: number; l
 }
 
 /**
- * The whole tree, for a wide screen: one column per round, the lower
- * bracket under the upper one, the grand final at the end; a match sits
- * between the two that feed it and a line leads each winner on, gold once
- * the match is decided. Wider than the page, it scrolls sideways inside its
- * own frame. For screen readers, a list of rounds, each a list of matches.
+ * The whole tree for a wide screen, scrolling sideways in its own frame. Screen
+ * readers get a list of rounds.
  */
 function BracketBoard({ bracket, t, locale, champion, title, crowns }: BracketProps & { title: string }) {
   const layout = layoutBracket(bracket);
@@ -283,11 +263,7 @@ interface BracketProps {
   crowns: boolean;
 }
 
-/**
- * For a phone: the rounds in the order they are played, one at a time,
- * opening on the round being played (or the last one once it is over);
- * under each match, where its winner goes.
- */
+/** For a phone: one round at a time, opening on the current one. */
 function BracketRounds({ bracket, t, locale, champion, crowns, now, title }: BracketProps & { now: Date; title: string }) {
   const layout = layoutBracket(bracket);
   const advance = advances(t, bracket, layout, crowns);
@@ -351,15 +327,7 @@ export function BracketView(props: BracketProps & { now: Date; title: string }) 
   );
 }
 
-// ─────────────────────────────────────────────────────────────
-// Match lists: weeks, groups
-// ─────────────────────────────────────────────────────────────
-
-/**
- * Lists of matches (the weeks of a regular season, the games of each
- * group): one tab per list, opening on the current one, the matches in a
- * grid of cards. A single list needs no tabs.
- */
+/** A single list needs no tabs. */
 export function MatchLists({
   lists,
   t,
@@ -408,10 +376,6 @@ export function MatchLists({
   );
 }
 
-// ─────────────────────────────────────────────────────────────
-// Swiss stage
-// ─────────────────────────────────────────────────────────────
-
 function PoolHeading({ t, record, tier }: { t: T; record: [number, number] | null; tier: string | null }) {
   return (
     <h5 className="mb-2 flex items-baseline gap-2">
@@ -428,11 +392,6 @@ function PoolHeading({ t, record, tier }: { t: T; record: [number, number] | nul
   );
 }
 
-/**
- * Swiss rounds: on a wide screen one column per round, its pools stacked
- * by record (2–0 above 1–1 above 0–2), like the big esports sites; on a
- * phone, one round at a time.
- */
 export function SwissBoard({
   rounds,
   t,
@@ -496,10 +455,6 @@ export function SwissBoard({
   );
 }
 
-// ─────────────────────────────────────────────────────────────
-// Standings
-// ─────────────────────────────────────────────────────────────
-
 /** Zones marked by the source: a colour, and a sign so the colour is never alone. */
 const ZONES: Record<string, { bar: string; text: string; Icon: typeof ArrowUp }> = {
   up: { bar: "bg-azure-400", text: "text-azure-400", Icon: ArrowUp },
@@ -516,11 +471,7 @@ function ZoneSign({ zone, className }: { zone: string; className?: string }) {
   return <Icon aria-hidden size={13} strokeWidth={3} className={cn("shrink-0", text, className)} />;
 }
 
-/**
- * A standings table: rank (with the zone's bar and sign), team, series won
- * and lost, games, differential. On a phone, the games column goes (the
- * differential stays): the table fits 360 px without scrolling.
- */
+/** On a phone the games column goes, so the table fits 360 px without scrolling. */
 export function StandingTable({
   standing,
   caption,

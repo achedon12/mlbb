@@ -1,14 +1,7 @@
 /**
- * Reading responses from the player statistics API.
- *
- * The service relays Moonton's "battle report". Its OpenAPI schema makes
- * almost everything optional: a field may be missing, be null or change type.
- * So nothing is taken as is. An unreadable entry is dropped rather than
- * breaking the page, and a missing number stays missing (null) instead of
- * becoming a misleading zero.
- *
- * Module with no server dependency and no site data: tests load it directly,
- * with sample responses.
+ * Reading responses from the player statistics API. The service relays
+ * Moonton's "battle report". Its OpenAPI schema makes almost everything
+ * optional: a field may be missing, be null or change type.
  */
 import { z } from "zod";
 
@@ -78,14 +71,7 @@ export interface Page<T> {
 /** Match ID or pagination cursor: digits, nothing else. */
 export const ID = /^\d{1,25}$/;
 
-/**
- * JSON.parse, with large integers protected.
- *
- * Match IDs and cursors exceed 2^53: read as numbers, they lose their last
- * digits — 4132717739868068534 becomes 4132717739868068400 — and the cursor
- * sent back to the service no longer points to anything. They are turned into
- * strings before parsing.
- */
+/** JSON.parse, with large integers protected. */
 export function readJson(text: string): unknown {
   return JSON.parse(text.replace(/("(?:nextCursor|bid|last_cursor)"\s*:\s*)(-?\d{16,})(?=\s*[,}\]])/g, '$1"$2"'));
 }
@@ -94,11 +80,10 @@ const item = (v: unknown): Record<string, unknown> =>
   v !== null && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : {};
 
 /**
- * Object schema whose missing keys still reach their field schema, as null.
- * zod 3 ran a field's transform on an absent key; zod 4 skips it and leaves the
- * key undefined, which slips past the `!== null` checks below (an absent `ts`
- * came out of `timestamp` as an undefined date instead of null). Filling
- * absent keys keeps both versions alike.
+ * Object schema whose missing keys still reach their field schema, as null. zod
+ * 3 ran a field's transform on an absent key; zod 4 skips it and leaves the key
+ * undefined, which slips past the `!== null` checks below (an absent `ts` came
+ * out of `timestamp` as an undefined date instead of null).
  */
 function itemLenient<T extends z.ZodRawShape>(shape: T) {
   const keys = Object.keys(shape);

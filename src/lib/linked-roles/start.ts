@@ -11,10 +11,8 @@ import { linkedRolePending, type LinkedRolePending } from "./pending";
 
 /**
  * Starts a linked role exchange: a fresh state and PKCE verifier sealed in a
- * ten-minute cookie (scoped to the linked role routes), then Discord's
- * consent page. `join` adds `guilds.join` and is sealed with the state, so
- * the shared callback knows which flow it ends. The language of the page the
- * flow ends on comes from the site's language cookie, else the browser's.
+ * ten-minute cookie (scoped to the linked role routes), then Discord's consent
+ * page.
  */
 export function startLinkedRole(request: Request, allowed: (address: string) => boolean, join: boolean) {
   const config = botConfig();

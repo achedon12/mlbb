@@ -1,11 +1,8 @@
 import { cn } from "@/lib/utils";
 
 /**
- * The mark of a visual that may not be the final one: a skin's artwork put
- * up ahead of its release, a skin announced but not out yet. Set on the
- * visual itself, so a screenshot of it carries the warning. No translation
- * inside: the server-rendered and the client-side cards share it, each
- * passes its text (`visualStatus.provisional`, `visualStatus.provisionalHint`).
+ * Set on the visual itself so a screenshot carries the warning. Text passed in,
+ * so server and client cards share it.
  */
 export function ProvisionalBadge({ label, hint, className }: { label: string; hint?: string; className?: string }) {
   return (

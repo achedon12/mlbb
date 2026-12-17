@@ -94,14 +94,6 @@ export const PAIRS_SITEMAP_PER_HERO = 2;
 /**
  * The head-to-head pages offered to search engines, as canonical segments,
  * sorted.
- *
- * Every canonical pair has a page, rendered on demand, but listing all of them
- * (about 1,500 measured pairs, times every language) floods the sitemap with
- * near-identical pages. The rule keeps the duels people actually look up: for
- * each hero, its `perHero` most one-sided opponents (`measuredOpponents`) among
- * the pairs measured at every rank (`MEASURED_RANKS`), so each listed page has
- * a figure in every rank table. A pair kept by either of its two heroes is
- * listed once. With 134 heroes and 2 opponents each, about 200 pairs.
  */
 export function pairsSitemap(
   counters: Record<string, CountersByRank>,

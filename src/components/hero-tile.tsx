@@ -3,15 +3,8 @@ import Link from "@/components/link";
 import { cn } from "@/lib/utils";
 
 /**
- * A hero in a row of portraits: the bevelled portrait, its key figure in
- * gold over it and the name in the display face — on the image, never as a
- * caption under it. Lists of heroes on the strong pages are rows of these,
- * not grey tables.
- *
- * `figure` is what is shown, `label` what a screen reader hears instead
- * ("58.4% win rate"), since a bare number means nothing out of sight.
- * `tone` colours the figure when it carries a direction (a buff's rise in
- * ally blue, a nerf's drop in enemy red); gold otherwise.
+ * `label` is what a screen reader hears instead of the bare `figure`. `tone`
+ * colours a directional figure; gold otherwise.
  */
 export function HeroTile({
   href,

@@ -3,9 +3,8 @@
 import { useEffect, useRef } from "react";
 
 /**
- * The phone's row of sections, scrolling sideways: brings the current one
- * into view, which the row alone would leave off screen. The links are the
- * server's; without JavaScript, the row still scrolls by hand.
+ * Scrolls the current section into view. Without JavaScript the row still
+ * scrolls by hand.
  */
 export function NavStrip({ children, className }: { children: React.ReactNode; className?: string }) {
   const row = useRef<HTMLDivElement>(null);

@@ -11,11 +11,7 @@ import { plural } from "@/lib/player-format";
 import { DiscordInvite } from "@/components/discord-invite";
 import { cn } from "@/lib/utils";
 
-/**
- * Server parts of the community pages: thread rows, hero tags, dates, the
- * Discord link, the empty and unavailable states hosted by Dex. No script:
- * these render as HTML only.
- */
+/** No script: HTML only. */
 
 // Kept with the categories, so the share images can read it too.
 export { CATEGORY_ART } from "@/lib/community/constants";
@@ -71,12 +67,7 @@ export function HeroTags({ slugs, size = "mini" }: { slugs: string[]; size?: "mi
   );
 }
 
-/**
- * Threads as rows: the score in the display face on the left (gold once a
- * thread has votes), the title in the condensed face, the heroes it is
- * about as small portraits, the replies on the right. Each row lifts on
- * hover; the title is the row's one link, so the list reads in order.
- */
+/** The title is the row's one link, so the list reads in order. */
 export function ThreadList({
   threads,
   t,

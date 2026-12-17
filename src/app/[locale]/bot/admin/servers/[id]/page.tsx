@@ -18,11 +18,6 @@ import type { BotConfig } from "@/lib/bot/config";
 import { ANNOUNCEMENT_TYPES, DAILY_CHANNEL_FIELDS, GREETING_KINDS } from "@/lib/bot/kinds";
 import { DAILY_LABEL, gameLabel, postTypeLabel } from "@/lib/bot/type-label";
 
-/**
- * Bot admin panel, one server: what it turned on, where it fails, what it
- * runs. Its settings are changed on its dashboard. The channels' names
- * are asked live to the bot; without it, their ids are shown.
- */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale; id: string }> };

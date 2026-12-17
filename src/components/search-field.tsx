@@ -3,9 +3,8 @@ import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Search field with a magnifier, shared by the hero catalogue, the items and
- * the draft. The magnifier sits above the field: otherwise the field's
- * background, which forms its own stacking context, covered it.
+ * The magnifier sits above the field: the field's background forms its own
+ * stacking context and covered it.
  */
 export function SearchField({
   value,

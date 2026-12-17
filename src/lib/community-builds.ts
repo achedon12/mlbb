@@ -1,40 +1,28 @@
 import { encodeBuild, validateBuild, type BuildCode, type CodeCatalog } from "./build-code";
 
-/**
- * Community builds: rules shared by the API routes, the storage and the
- * pages. Pure functions, no I/O: the tests drive them with hand-made builds.
- *
- * User text is plain text only. It is cleaned here (control and bidi
- * characters removed, whitespace normalised), links are refused outright,
- * and it is only ever rendered through React's escaping - never as HTML.
- */
+/** User text is plain text: cleaned, links refused, and only ever rendered through React's escaping, never as HTML. */
 
 export const TITLE_MIN = 3;
 export const TITLE_MAX = 80;
 export const NOTES_MAX = 600;
-/** Votes a build page needs before search engines may index it. */
 export const INDEX_THRESHOLD = 5;
 export const WEEK_MS = 7 * 24 * 3600 * 1000;
 const DAY_MS = 24 * 3600 * 1000;
-/** Largest request body accepted by the mutating routes, in bytes. */
 export const MAX_BODY_BYTES = 4096;
 
 export const LIMITS = {
-  /** Builds one account may publish in 24 hours. */
   perAccountPerDay: 10,
-  /** Builds one account may keep at once. */
   perAccountTotal: 50,
-  /** Builds the whole store may hold: past this, publishing stops until some are deleted. */
+  /** Past this, publishing stops until some are deleted. */
   totalBuilds: 20_000,
 } as const;
 
-/** Build ids: 9 random bytes in base64url. */
+/** 9 random bytes in base64url. */
 export const BUILD_ID = /^[A-Za-z0-9_-]{12}$/;
 
 export interface Vote {
-  /** Voter account id (hash, never the in-game id). */
+  /** A hash, never the in-game id. */
   voter: string;
-  /** Epoch milliseconds. */
   at: number;
 }
 
@@ -44,12 +32,11 @@ export interface StoredBuild {
   notes: string;
   build: BuildCode & { hero: string };
   author: { id: string; name: string };
-  /** ISO date. */
   createdAt: string;
   votes: Vote[];
 }
 
-/** What the API and the pages show: no voter ids, no author id. */
+/** No voter ids, no author id. */
 export interface PublicBuild {
   id: string;
   hero: string;
@@ -59,12 +46,9 @@ export interface PublicBuild {
   createdAt: string;
   votes: number;
   weekVotes: number;
-  /** The viewer has voted for it. */
   voted: boolean;
-  /** The viewer wrote it. */
   own: boolean;
   build: BuildCode;
-  /** Simulator query string (`src/lib/build-code.ts`). */
   code: string;
 }
 
@@ -87,15 +71,9 @@ export function toPublic(b: StoredBuild, viewer: string | null, now: number): Pu
   };
 }
 
-// -- Text ------------------------------------------------------------------
-
 /** C0/C1 controls (tab and newline aside), bidi overrides and zero-width characters. */
 const INVISIBLE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g;
 
-/**
- * Plain text as it will be stored: Unicode NFC, invisible characters out, a
- * title on one line, notes with at most one blank line in a row.
- */
 export function cleanText(raw: string, multiline: boolean): string {
   const text = raw.normalize("NFC").replace(INVISIBLE, "").replace(/\r\n?/g, "\n");
   if (!multiline) return text.replace(/\s+/g, " ").trim();
@@ -107,7 +85,7 @@ export function cleanText(raw: string, multiline: boolean): string {
     .trim();
 }
 
-/** Length as a reader counts it: by code point, so an emoji counts as one. */
+/** By code point, so an emoji counts as one. */
 export const textLength = (s: string) => [...s].length;
 
 const LINK_PATTERNS = [
@@ -117,10 +95,7 @@ const LINK_PATTERNS = [
   /\b[a-z0-9-]{2,}\s*(?:\.|\[\.\]|\(\.\)|\s+dot\s+)\s*(?:com|net|org|io|gg|co|me|ly|xyz|app|dev|info|biz|ru|cn|tk|to|tv|link|site|online|shop|store|top|club|live|fun|id|ph|my|sg|in|br|fr|es|it|de|uk|us)\b/i,
 ];
 
-/** Titles and notes carry no links: no URL, no "www.", no domain name. */
 export const hasLink = (text: string) => LINK_PATTERNS.some((p) => p.test(text));
-
-// -- Publication -----------------------------------------------------------
 
 export type PublishError = "invalid" | "title" | "notes" | "link" | "build";
 
@@ -130,11 +105,7 @@ export interface Publication {
   build: BuildCode & { hero: string };
 }
 
-/**
- * Strict reading of a publish request (`{ title, notes?, build }`). Lengths
- * are checked on the raw strings first - a megabyte title is refused before
- * any cleaning work - then on the cleaned text.
- */
+/** Raw lengths are checked first: a megabyte title is refused before any cleaning work. */
 export function validatePublication(
   raw: unknown,
   catalog: CodeCatalog,
@@ -170,9 +141,6 @@ export function canPublish(builds: readonly StoredBuild[], authorId: string, now
   return "ok";
 }
 
-// -- Votes and order -------------------------------------------------------
-
-/** One vote per account and per build: a second call takes it back. */
 export function toggleVote(b: StoredBuild, vote: string, now: number): { build: StoredBuild; voted: boolean } {
   const had = b.votes.some((v) => v.voter === vote);
   return had
@@ -196,24 +164,15 @@ export function sortBuilds(list: readonly StoredBuild[], order: SortOrder, now: 
 
 export const isIndexable = (votes: number) => votes >= INDEX_THRESHOLD;
 
-/**
- * Heroes with at least one build the hub needs before search engines may
- * index it: with one or two, it is a near-empty page.
- */
+/** With fewer heroes the hub is a near-empty page. */
 export const HUB_INDEX_HEROES = 5;
 
 export const isHubIndexable = (builds: { build: { hero: string } }[]) =>
   new Set(builds.map((b) => b.build.hero)).size >= HUB_INDEX_HEROES;
 
-// -- Requests --------------------------------------------------------------
-
 /**
- * Same-origin check for mutating requests. A browser always sends `Origin`
- * on a cross-origin POST or DELETE, and `Sec-Fetch-Site` when it supports
- * it: either one pointing elsewhere is refused. With neither header the
- * caller is not a browser, and cannot ride a visitor's cookie anyway.
- * `allowedHosts` adds the public host, which a reverse proxy may not forward
- * as `Host`.
+ * Browsers send `Origin` or `Sec-Fetch-Site` cross-origin; with neither the caller is not a browser and
+ * cannot ride a visitor's cookie. `allowedHosts` adds the public host, which a proxy may not forward as `Host`.
  */
 export function isSameOrigin(headers: Headers, allowedHosts: readonly string[] = []): boolean {
   const fetchSite = headers.get("sec-fetch-site");

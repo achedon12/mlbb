@@ -24,14 +24,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const t = createT(locale);
   const latest = advanceVersions(locale)[0];
-  // The wiki no longer documents the test server: the hub stays reachable as
-  // an archive, out of the index and the sitemap, until a source resumes.
+  // The wiki no longer documents the test server: kept as an archive, out of the index and sitemap.
   const archived = !advanceDocumented();
   const meta = metaPage(locale, {
     title: latest
       ? t(archived ? "pages.advanceServer.archived.seoTitle" : "pages.advanceServer.seo.titleHub", { v: latest.version })
       : t("pages.advanceServer.seo.titleGeneric"),
-    // The latest version, its date and its hero counts open the description.
     description: latest && archived
       ? t("pages.advanceServer.archived.seoDescription", { version: latest.version })
       : latest

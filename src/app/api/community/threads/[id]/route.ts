@@ -4,14 +4,7 @@ import { answer, guardMember, refused, refusedFor, storageFailed } from "@/lib/c
 import { deleteThread, editThread } from "@/lib/community/store";
 import { heroesBySlug } from "@/lib/data";
 
-/**
- * One thread, by its author:
- * - PATCH `{ title, body, heroes? }` within an hour of posting;
- * - DELETE within a day (the text is erased, the thread and its replies
- *   are no longer shown).
- * 204 on success; 401 not signed in, 403 someone else's, past the window
- * (`window`) or banned, 404 unknown, 422 the word or link filter.
- */
+/** A thread, by its author: edit within an hour, delete within a day. */
 export const dynamic = "force-dynamic";
 
 type Context = { params: Promise<{ id: string }> };

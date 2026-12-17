@@ -6,24 +6,15 @@ import { logError } from "@/lib/log";
 import { GREETING_KINDS, greetingText, snowflake } from "@/lib/bot/settings";
 import { limitByMinute } from "@/lib/push-server";
 
-/**
- * "Send a test" button: the bot posts a sample message in the chosen
- * channel, if this user may manage the server and the channel is one the
- * bot reported. A few per minute per user: a test, not a spam tool.
- *
- * With a `kind`, the welcome or goodbye message instead, with the text
- * being edited (validated like a save): the dashboard user stands in for
- * the member, the server's name and size come from the database.
- */
+/** The bot posts a sample in a channel it reported, if this user manages the server. Rate limited. */
 export const dynamic = "force-dynamic";
 
-// `locale`: sent by a dashboard page opened while the bot still had a language per server, ignored.
+// `locale` is ignored: sent by dashboards opened before the bot went single-language.
 const target = { channelId: snowflake, locale: z.string().max(10).optional() };
 const body = z.union([
   z.object(target).strict(),
   z.object({ ...target, kind: z.enum(GREETING_KINDS), message: greetingText }).strict(),
 ]);
-/** Discord avatar hash, as the bot checks it. */
 const AVATAR = /^(a_)?[0-9a-f]{32}$/;
 const perUser = limitByMinute(5);
 

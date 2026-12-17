@@ -5,36 +5,23 @@ import { shiftDay } from "@/lib/quiz";
 import { currentStreak, levelOf, MILESTONES, needsReminder, NO_ACTIVITY, XP, xpOf, type Activity, type LevelView } from "./logic";
 
 /**
- * Activity levels and streak reminders against the database, for the
- * bot's routes (`/api/bot/levels`, `/api/bot/streaks`). XP is read from
- * the activity tables themselves (nothing is counted twice, nothing drifts);
- * only what the bot did is stored: each server's milestone per member
- * (`CommunityLevel`, claimed before the role and the post) and the
- * reminders (`StreakReminder`, claimed before the DM).
+ * XP is read from the activity tables themselves (nothing counted twice); only what the bot did is stored,
+ * claimed first.
  */
 
 const LEASE_MS = 10 * 60_000;
-/** Level-ups handed to the bot per round. */
 export const SYNC_MAX = 50;
-/** Members whose activity is read per round, at most. */
 const RECENT_MAX = 5000;
-/** Streaks are counted back this far at most. */
 const STREAK_DAYS = 366;
-/** A member reminded through a server played there within this many days. */
 const REMINDER_GUILD_DAYS = 60;
 const REMINDERS_MAX = 200;
 export const BOARD_SIZE = 10;
-/** Members ranked in a server's leaderboard, at most. */
 const BOARD_POOL = 5000;
 
 const today = (now: Date) => now.toISOString().slice(0, 10);
 const unique = (ids: Iterable<string>) => [...new Set(ids)];
 
-// ─────────────────────────────────────────────────────────────
-// XP
-// ─────────────────────────────────────────────────────────────
-
-/** Every member's activity, all servers together (a daily game counts once per day, wherever played). */
+/** All servers together: a daily game counts once per day, wherever played. */
 export async function activities(ids: string[]): Promise<Map<string, Activity>> {
   const out = new Map<string, Activity>(ids.map((id) => [id, { ...NO_ACTIVITY }]));
   if (!ids.length) return out;
@@ -83,10 +70,6 @@ export async function levelsOf(ids: string[]): Promise<Map<string, LevelView>> {
   return new Map([...(await activities(ids))].map(([id, a]) => [id, levelOf(xpOf(a))]));
 }
 
-/**
- * The members a server knows through its activity there: daily games,
- * `/lfg` groups, predictions and weekly challenge entries.
- */
 export async function guildUsers(guildId: string, among?: string[]): Promise<string[]> {
   const only = among ? { in: among } : undefined;
   const [daily, lfg, predictions, entries] = await Promise.all([
@@ -97,10 +80,6 @@ export async function guildUsers(guildId: string, among?: string[]): Promise<str
   ]);
   return unique([...daily.map((r) => r.discordUserId), ...lfg.map((r) => r.authorId), ...predictions.map((r) => r.discordUserId), ...entries.map((r) => r.discordUserId)]);
 }
-
-// ─────────────────────────────────────────────────────────────
-// Reads for /profile and /levels
-// ─────────────────────────────────────────────────────────────
 
 export interface MemberActivity extends LevelView {
   streak: { days: number; playedToday: boolean };
@@ -133,7 +112,7 @@ export interface BoardEntry {
   xp: number;
 }
 
-/** A server's members by XP; `me` is the asker's place, also when outside the top. */
+/** `me` is the asker's place, also when outside the top. */
 export async function levelBoard(guildId: string, userId: string, size = BOARD_SIZE): Promise<{ entries: BoardEntry[]; me: BoardEntry | null; members: number }> {
   const ids = await guildUsers(guildId);
   const levels = await levelsOf(ids);
@@ -144,14 +123,9 @@ export async function levelBoard(guildId: string, userId: string, size = BOARD_S
   return { entries: ranked.slice(0, size), me: ranked.find((e) => e.discordUserId === userId) ?? null, members: ranked.length };
 }
 
-// ─────────────────────────────────────────────────────────────
-// Level-ups
-// ─────────────────────────────────────────────────────────────
-
 export interface LevelGuild {
   guildId: string;
   channelId: string | null;
-  /** `{ milestone: roleId }` remembered for this server. */
   roles: Record<string, string>;
 }
 
@@ -173,7 +147,7 @@ export function levelRoles(raw: unknown): Record<string, string> {
   );
 }
 
-/** Members with something new to count lately: only they can have levelled up. */
+/** Only members with recent activity can have levelled up. */
 async function recentUsers(now: Date): Promise<string[]> {
   const day = today(now);
   const since = (days: number) => new Date(now.getTime() - days * 86_400_000);
@@ -193,11 +167,7 @@ async function recentUsers(now: Date): Promise<string[]> {
   ]).slice(0, RECENT_MAX);
 }
 
-/**
- * One round: the servers with levels on, and the members who reached a
- * new milestone in one of them, each claimed (a lease) before it is handed
- * to the bot.
- */
+/** Each change is leased before it is handed to the bot. */
 export async function levelSync(now: Date): Promise<{ guilds: LevelGuild[]; changes: LevelChange[] }> {
   const settings = await db().guildSettings.findMany({
     where: { levelsOn: true, guild: { leftAt: null } },
@@ -233,35 +203,27 @@ export async function levelSync(now: Date): Promise<{ guilds: LevelGuild[]; chan
   return { guilds, changes };
 }
 
-/** The bot handled the milestone (or gave up on it: a member gone). */
+/** Also when the bot gave up on it (member gone). */
 export async function levelDone(guildId: string, userId: string, milestone: number, now: Date): Promise<void> {
   await db().communityLevel.updateMany({ where: { guildId, discordUserId: userId }, data: { milestone, claimUntil: null, updatedAt: now } });
 }
 
-/** It failed: tried again next round. */
 export async function levelRelease(guildId: string, userId: string): Promise<void> {
   await db().communityLevel.updateMany({ where: { guildId, discordUserId: userId }, data: { claimUntil: null } });
 }
 
-/** The level roles of a server, remembered by id. */
 export async function rememberLevelRoles(guildId: string, roles: Record<string, string>): Promise<void> {
   const json = levelRoles(roles) as Prisma.InputJsonValue;
   await db().guildSettings.upsert({ where: { guildId }, create: { guildId, levelRoles: json }, update: { levelRoles: json } });
 }
 
-// ─────────────────────────────────────────────────────────────
-// Streak reminders
-// ─────────────────────────────────────────────────────────────
-
 export interface ReminderDue {
   discordUserId: string;
   streak: number;
-  /** The server with reminders on the member played in last, and its MLBBdle channel. */
   guildId: string;
   channelId: string | null;
 }
 
-/** Members to remind today: a streak long enough, today not played, reminders on and not sent today. */
 export async function remindersDue(now: Date): Promise<ReminderDue[]> {
   const day = today(now);
   const guilds = await db().guildSettings.findMany({
@@ -308,7 +270,7 @@ export async function remindersDue(now: Date): Promise<ReminderDue[]> {
   return due.sort((a, b) => b.streak - a.streak).slice(0, REMINDERS_MAX);
 }
 
-/** Taken before the DM: true once per member and day, never for one who opted out. */
+/** Once per member and day, never for one who opted out. */
 export async function claimReminder(userId: string, day: string, now: Date): Promise<boolean> {
   const { count } = await db().streakReminder.createMany({ data: [{ discordUserId: userId, lastDay: day, updatedAt: now }], skipDuplicates: true });
   if (count === 1) return true;

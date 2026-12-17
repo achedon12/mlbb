@@ -16,22 +16,8 @@ import { addressOf, limitByMinute } from "@/lib/push-server";
 import { tokenCurrent } from "@/lib/session";
 
 /**
- * The player's Discord profile card, from their account page.
- *
- * - POST `{ action: "link" }`: signed in with the game account and with
- *   Discord on this request, which proves both: links them and saves the
- *   figures read now from the game's services.
- * - POST `{ action: "refresh" }`: new figures for the card (game login).
- * - PATCH `{ public?, showId? }`: the card's two options (game login).
- * - DELETE: unlinks and deletes the card (game login: the game account's
- *   owner can always take it down, whichever Discord account it went to).
- *
- * Every change is passed on to Discord's linked roles of the card's Discord
- * account (`syncLinkedRole`, `dropLinkedRole`), in the background.
- *
- * Same origin required, rate limited per address and per account. Answers
- * `{ ok: true }`; 401 `sign in required` / `expired`, 409 `notLinked`,
- * 503 `unavailable` (the game's services) or `storage unavailable`.
+ * The player's Discord profile card. POST link/refresh, PATCH options, DELETE (the game account's
+ * owner can always take it down). Linked roles follow every change in the background.
  */
 export const dynamic = "force-dynamic";
 
@@ -48,7 +34,6 @@ function gate(request: Request): NextResponse | null {
   return null;
 }
 
-/** The signed-in game account's id, or the refusal. */
 async function player(): Promise<string | NextResponse> {
   const p: Player = await currentPlayer().catch((): Player => ({ status: "unavailable" }));
   if (p.status === "none") return refused(401, "sign in required");
@@ -57,7 +42,6 @@ async function player(): Promise<string | NextResponse> {
   return p.id;
 }
 
-/** The linked roles of the game account's card follow its new figures or options, in the background. */
 function syncCardOf(account: string): void {
   void cardByAccount(account)
     .then((card) => (card ? syncLinkedRole(card.discordKey) : undefined))
@@ -74,8 +58,7 @@ export async function POST(request: Request) {
   const discord = body.data.action === "link" ? await currentDiscordLogin() : null;
   if (body.data.action === "link" && !discord) return refused(401, "sign in required");
 
-  // A lookup hint only: readCardFigures keeps these figures only if the
-  // account the game answered for is the same one.
+  // A lookup hint only: readCardFigures keeps the figures only if the game answered for the same account.
   const me = identity(token);
   const previous = me.roleId > 0 ? await cardByAccount(accountId(me.roleId, me.zoneId)).catch(() => null) : null;
   const figures = await readCardFigures(token, previous?.snapshot ?? null);
@@ -111,7 +94,6 @@ export async function PATCH(request: Request) {
   if (body instanceof NextResponse) return body;
   try {
     if (!(await setCardOptions(id, body.data))) return refused(409, "notLinked");
-    // The in-game name shows on Discord only while the card is public.
     if (body.data.public !== undefined) syncCardOf(id);
     return answer({ ok: true });
   } catch (error) {

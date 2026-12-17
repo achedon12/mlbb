@@ -5,11 +5,7 @@ import { subscriberFigures } from "@/lib/push-server";
 import { reminderMonths } from "@/lib/reminder-server";
 import { countIn, type Point, type SitePeriod } from "./period";
 
-/**
- * The site's own figures, for its admin panel: accounts, community,
- * moderation (database), community builds and notifications (files). Counts
- * only: no name, no id, no address leaves this module.
- */
+/** Counts only: no name, no id, no address leaves this module. */
 
 type Windowed = { total: number; current: number; previous: number };
 
@@ -74,7 +70,7 @@ export async function communityFigures(p: SitePeriod, now = new Date()) {
 }
 export type CommunityFigures = Awaited<ReturnType<typeof communityFigures>>;
 
-/** What waits for a moderator: reported posts (several reports on one count once), and error reports on the data pages. */
+/** Several reports on one post count once. */
 export async function moderationFigures() {
   const [row] = await db().$queryRaw<{ reports: number; oldestReport: Date | null; dataReports: number; oldestDataReport: Date | null }[]>`
     SELECT (SELECT COUNT(*) FROM (SELECT DISTINCT "kind", "targetId" FROM "CommunityReport" WHERE "resolvedAt" IS NULL) t)::int AS "reports",

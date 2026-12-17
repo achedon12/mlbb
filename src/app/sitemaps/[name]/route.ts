@@ -1,15 +1,8 @@
 import { liveSignals, renderUrlset, SITEMAPS, sitemapGroups, type SitemapName } from "@/lib/sitemap";
 
-/**
- * Child sitemaps listed by the index (`/sitemap.xml`): `/sitemaps/compare.xml`,
- * `/sitemaps/heroes.xml`… One per page type, all prerendered at build time;
- * any other name is a 404.
- */
 export const dynamic = "force-static";
 export const dynamicParams = false;
-// Regenerated hourly: a page that leaves `noindex` with live data (the
-// builds hub, `liveSignals`) joins the sitemap without waiting for a deploy.
-// The build sees no builds store: the hub stays out until a regeneration finds it indexable.
+// Hourly, so a page leaving `noindex` with live data (the builds hub) joins without a deploy.
 export const revalidate = 3600;
 
 const FILE = /^(.+)\.xml$/;

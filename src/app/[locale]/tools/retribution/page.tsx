@@ -57,7 +57,6 @@ export default async function RetributionPage({ params }: Params) {
     category: "GameApplication",
   });
   const levels = Array.from({ length: LEVEL_MAX - LEVEL_MIN + 1 }, (_, i) => LEVEL_MIN + i);
-  // Chart scales: the largest value of each series fills the bar.
   const damageMax = damageRetribution(LEVEL_MAX);
   const hpMaxObjectives = Math.max(...OBJECTIVE_KEYS.map((c) => OBJECTIVES[c].hp));
   const reactionMax = Math.max(...DIFFICULTY_ORDER.map((d) => SETTINGS[d].reactionEnemy[1]));
@@ -146,7 +145,6 @@ export default async function RetributionPage({ params }: Params) {
                             {t("tools.retribution.maxHp", { hp: integer.format(o.hp) })}
                           </span>
                         </p>
-                        {/* Length relative to the biggest objective; one tick per health bar segment. */}
                         <div aria-hidden className="mt-2 h-2.5 bg-night-950">
                           <div
                             className="h-full bg-linear-to-r from-blood-500 to-[#ff7a66]"

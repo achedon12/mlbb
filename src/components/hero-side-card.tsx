@@ -27,10 +27,8 @@ function heroPages(h: Hero, t: T): { href: string; label: string }[] {
 }
 
 /**
- * The same, under the poster and below `xl`, where the side card has no room:
- * who the page is about and the way to the hero's other pages, in two rows.
- * Half the visitors landing on a sub-page from a search used to leave it
- * without having seen that the hero had a build page.
+ * Below `xl`, where the side card has no room. Visitors landing on a sub-page
+ * from search often missed the hero's other pages.
  */
 function HeroSubNav({ slug, locale, current }: { slug: string; locale: Locale; current: string }) {
   const h = heroesBySlug.get(slug);
@@ -83,12 +81,7 @@ function HeroSubNav({ slug, locale, current }: { slug: string; locale: Locale; c
   );
 }
 
-/**
- * The hero's card beside a hero sub-page (counters, duos, skins), from `xl`
- * up: who the page is about, its tier and win rate, and the way to its other
- * pages. The hero page has the full version of it; this one stays sticky
- * while the tables scroll.
- */
+/** From `xl` up; stays sticky while the tables scroll. */
 export function HeroSideCard({ slug, locale, current }: { slug: string; locale: Locale; current: string }) {
   const h = heroesBySlug.get(slug);
   if (!h) return null;
@@ -154,11 +147,6 @@ export function HeroSideCard({ slug, locale, current }: { slug: string; locale: 
   );
 }
 
-/**
- * Two columns for a hero sub-page from `xl` up: the hero's card on the left,
- * sticky, the page's content beside it. Below, the same links above the
- * content. At every width, the hero's other pages close it, in pictures.
- */
 export function HeroSubLayout({
   slug,
   locale,

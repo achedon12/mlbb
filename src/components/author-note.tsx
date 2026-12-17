@@ -8,14 +8,8 @@ import { longDate } from "@/lib/freshness";
 import { cn } from "@/lib/utils";
 
 /**
- * The author's signed text on a patch or on the tier list: a bevelled surface
- * with a gold edge, the text in the author's words, and the signature (name,
- * rank, date) under it.
- *
- * The text is never translated: in every other language it is shown in
- * French, marked as such (`lang="fr"` for screen readers and the browser's own
- * translator, one line saying so for the reader). Renders nothing when there is
- * no text, so a page never shows an empty or placeholder opinion.
+ * The author's text is never translated: other locales show it in French,
+ * marked `lang="fr"`. Renders nothing without text.
  */
 export function AuthorNote({
   kind,

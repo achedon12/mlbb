@@ -11,15 +11,8 @@ export interface DeliveryReport {
 }
 
 /**
- * Records a batch of delivery outcomes in a fixed number of statements,
- * whatever its size (up to 500 reports): two reads to drop the reports of
- * unknown announcements or servers (stale, not a foreign key error), one
- * `INSERT … ON CONFLICT DO UPDATE` for every delivery, and one update per
- * announcement type marking the servers whose channel became forbidden as
- * failing. All the writes in one transaction.
- *
- * A pair reported twice in one batch keeps its last report: one statement
- * may not touch a row twice. Returns how many deliveries were stored.
+ * A fixed number of statements whatever the batch size, in one transaction; a pair reported twice keeps its last
+ * report.
  */
 export async function recordDeliveries(reports: DeliveryReport[]): Promise<number> {
   if (!reports.length) return 0;

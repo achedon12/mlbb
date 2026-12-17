@@ -30,25 +30,9 @@ import { isHubIndexable } from "@/lib/community-builds";
 import { listBuilds } from "@/lib/community-builds-store";
 
 /**
- * Multilingual sitemap, split by page type.
- *
- * `/sitemap.xml` is a sitemap index (`src/app/sitemap.xml/route.ts`) listing
- * one child sitemap per page type (`src/app/sitemaps/[name]/route.ts`), so
- * Search Console reports indexing per type: compare pages, hero sub-pages and
- * items each get their own coverage figures. The entries are built once here
- * and only distributed between the children.
- *
- * Every page exists in every language, under its prefix (`/fr/heroes`…): we
- * emit one entry per language. The versions of a page are linked by the
- * `hreflang` of its HTML head (`metaLocales`), not here: Google only asks for
- * one declaration, and the `xhtml:link` links made browsers display the sitemap
- * as a block of text rather than as an XML tree.
- *
- * `lastModified` says when the content really changed: the rate measurement
- * date for statistics pages, the patch date for its notes, the article's
- * date, the sync date for the other game data. Fixed
- * texts (legal notice, privacy…) carry none: a date that
- * moved every day for no reason would teach engines to ignore it.
+ * Multilingual sitemap, split by page type. Fixed texts (legal notice,
+ * privacy…) carry none: a date that moved every day for no reason would teach
+ * engines to ignore it.
  */
 type Path = {
   path: string;
@@ -273,9 +257,7 @@ export function sitemapEntries(live: LiveSignals = OFFLINE): MetadataRoute.Sitem
     ...allHeroes.filter((h) => counters[h.slug]).map((h) => statistics(`/heroes/${h.slug}/counters`, "weekly", 0.6)),
     ...allHeroes.filter((h) => duos[h.slug]).map((h) => statistics(`/heroes/${h.slug}/duos`, "weekly", 0.5)),
     // Duels: each hero's two most one-sided opponents among the pairs measured
-    // at every rank (`pairsSitemap`), about 200 pairs. The other pairs keep
-    // their page, rendered on demand and linked from the hero pages; the ones
-    // with no measured duel at all say `noindex, follow` themselves.
+    // at every rank (`pairsSitemap`), about 200 pairs.
     ...pairsSitemap(counters, (s) => heroesBySlug.has(s)).map((segment) =>
       statistics(`/compare/${segment}`, "weekly", 0.4),
     ),
@@ -328,10 +310,7 @@ export function sitemapEntries(live: LiveSignals = OFFLINE): MetadataRoute.Sitem
 
 /**
  * Child sitemaps, in index order. Each groups one page type, so a single
- * sitemap answers "does Google index these pages?". A path belongs to the first
- * group whose pattern matches its locale-less form (`/heroes/lolita/duos`);
- * `pages` has no pattern and takes the rest: home, hubs, tools, fixed texts,
- * lore, game modes, esports, skin calendars.
+ * sitemap answers "does Google index these pages?".
  */
 export const SITEMAPS = [
   { name: "pages", pattern: null },

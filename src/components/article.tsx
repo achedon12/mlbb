@@ -16,9 +16,8 @@ import type { GuideHeading } from "@/lib/guides";
 import { heroesMentioned } from "@/lib/mentions";
 
 /**
- * The lead artwork of an article: the artwork of the first hero it talks
- * about. Chosen from the text, so it never changes between two visits and
- * needs nothing in the article's front matter.
+ * Artwork of the first hero the article mentions: stable between visits, no
+ * front matter needed.
  */
 export function articleArt(article: Article): string | null {
   return firstWithArt(heroesMentioned(article.content, allHeroes, 12).map((h) => h.slug))?.art ?? null;
@@ -55,11 +54,6 @@ function CardArt({ art, sizes, className }: { art: string | null; sizes: string;
   );
 }
 
-/**
- * A list of articles as an editorial front: with `feature`, the newest one
- * opens it across the width, its artwork large and its title set big over
- * it; the others follow as artwork cards. Empty, Dex says so.
- */
 export function ListArticles({
   articles,
   base,
@@ -146,14 +140,6 @@ function ArticleCard({ article: a, base, locale }: { article: Article; base: str
   );
 }
 
-/**
- * Article page: an editorial poster (the artwork of the first hero the
- * article talks about, the title set large over it, category, date and
- * author), then the reading layout — the table of contents on the left when
- * the article has sections, the text in the middle, and on the right the
- * heroes it talks about, as portraits, and the latest articles of its
- * section.
- */
 export function BodyArticle({
   locale,
   article,

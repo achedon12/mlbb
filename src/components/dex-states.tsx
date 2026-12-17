@@ -3,12 +3,7 @@ import type { ReactNode } from "react";
 import type { DexPose } from "@/components/mascot";
 import { cn } from "@/lib/utils";
 
-/**
- * The small states of the brand, server-safe (no hook): a wait inside a
- * button or a status line, a skeleton, a confirmation. The full wait with
- * Dex hopping is `DexLoading` (dex-loading.tsx). Styles in globals.css,
- * "Brand micro-states"; nothing moves under `prefers-reduced-motion`.
- */
+/** Small brand states, server-safe (no hook). The full wait is `DexLoading`. */
 
 /** Dex's head in a small bevelled medallion: the bust of a pose, for a flash or a status line. Decorative. */
 export function DexHead({ pose = "victoire", size = 28, className }: { pose?: DexPose; size?: number; className?: string }) {
@@ -35,13 +30,7 @@ export function Skeleton({ className }: { className?: string }) {
   return <span aria-hidden className={cn("skeleton", className)} />;
 }
 
-/**
- * A confirmation (link copied, saved, voted…) or a small failure, as a
- * bevelled flash: gold edge and Dex applauding a success, red edge and
- * Dex let down by a failure. It carries no live role: the element that
- * holds it does (`role="status"` or `aria-live`), so the announcement does
- * not change.
- */
+/** No live role of its own: the container holds `role="status"` or `aria-live`. */
 export function Flash({ tone = "ok", children, className }: { tone?: "ok" | "error"; children: ReactNode; className?: string }) {
   return (
     <span className={cn("brand-flash", tone === "error" && "brand-flash-error", className)}>
@@ -52,10 +41,8 @@ export function Flash({ tone = "ok", children, className }: { tone?: "ok" | "err
 }
 
 /**
- * A notice with Dex's head (an empty list, a failed load, a step to take),
- * for the screens that already show a full Dex, a tool under its header for
- * one: a second whole Dex would be one too many. `tone="error"` draws the red
- * edge. Elsewhere, `DexNote` (stage.tsx) puts the whole Dex beside a bubble.
+ * Dex's head only, for screens that already show a full Dex. `DexNote`
+ * (stage.tsx) is the full version.
  */
 export function DexNotice({ pose = "surpris", tone = "info", title, children, role, className }: {
   pose?: DexPose;

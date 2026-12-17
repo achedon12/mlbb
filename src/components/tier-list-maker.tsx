@@ -55,19 +55,9 @@ import type { Lane, Role } from "@/lib/types";
 import { keySearch, cn } from "@/lib/utils";
 
 /**
- * Tier list maker.
- *
- * Three ways to place a hero, for every screen and every hand:
- *
- * - mouse drag and drop, onto a row or in front of a hero;
- * - tap a hero, then its row — or a tier in the bar that appears at the
- *   bottom of the screen, without scrolling back up on mobile;
- * - keyboard: Enter selects, digits 1 to 9 drop into the matching row,
- *   0 sends back to the bench, arrow keys move around.
- *
- * Every action is announced to screen readers. The list is kept in the
- * browser, shared through a link (`?l=`, see `lib/tier-maker`) and
- * exported as PNG.
+ * Three ways to place a hero: drag and drop, tap then row (or the bottom tier
+ * bar on mobile), or keyboard (Enter, digits 1–9, 0 for the bench, arrows).
+ * Every action is announced. Shared through `?l=` (`lib/tier-maker`).
  */
 
 export interface TierHero {

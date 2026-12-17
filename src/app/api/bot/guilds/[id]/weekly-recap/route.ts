@@ -4,11 +4,7 @@ import { ok, readSigned, refusal, withDatabase } from "@/lib/bot/internal";
 import { isSnowflake } from "@/lib/bot/public";
 import { snowflake } from "@/lib/bot/settings";
 
-/**
- * A server's weekly recap channel, written by the bot's `/recap` command
- * (Manage Server, checked by the bot): `{ channelId }`, null turns it off.
- * Unknown server, or one the bot left: 404.
- */
+/** Written by `/recap` (Manage Server, checked by the bot); null turns it off. */
 export const dynamic = "force-dynamic";
 
 const body = z.object({ channelId: snowflake.nullable() }).strict();

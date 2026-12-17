@@ -6,14 +6,9 @@ import type { RoleConnectionBody } from "./metadata";
 
 /**
  * Discord's side of the linked roles: the OAuth grant (scopes `identify` and
- * `role_connections.write`, authorization code with PKCE like the login),
- * its renewal, and the push of the player's values.
- *
- * Unlike the login, this grant is kept: the values must follow the card when
- * its figures change, long after the player went through the flow. It is
- * stored sealed (AES-256-GCM, its own purpose of `BOT_SESSION_SECRET`), never
- * logged, never sent anywhere but Discord (and, for "join with roles", to the
- * bot on the internal network, which adds the member with it).
+ * `role_connections.write`, authorization code with PKCE like the login), its
+ * renewal, and the push of the player's values. The grant is kept sealed
+ * (AES-256-GCM), never logged, sent only to Discord and the internal bot.
  */
 
 export const LINKED_ROLE_SCOPE = "identify role_connections.write";

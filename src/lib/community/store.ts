@@ -23,22 +23,18 @@ import { actingAccount, planReportMerge, planVoteMerge, type DiscordLink } from 
 import type { CardInput, ThreadEdit, ThreadInput } from "./rules";
 
 /**
- * Community storage, in Postgres through Prisma (see docs/community.md).
- *
- * Every write that a rule guards (daily caps, locks, edit windows, one vote
- * per account) reads and writes in one transaction or one conditional
- * statement, so two requests at once cannot both slip past a check.
+ * Guarded writes (caps, locks, one vote per account) run in one transaction or
+ * conditional statement, so two concurrent requests cannot both pass a check.
  */
 
 export interface Author {
-  /** Member id (`accountId`): a hash of the in-game id or of the Discord id, never the id itself. */
+  /** A hash of the in-game or Discord id, never the id itself. */
   id: string;
   name: string;
   /** How a member created now signs in; game accounts when left out (see `identity.ts`). */
   provider?: "game" | "discord";
 }
 
-/** Columns of a member row created by an author's first action. */
 const newMember = (author: Author, now: number) => ({
   accountId: author.id,
   name: author.name,
@@ -49,11 +45,8 @@ const newMember = (author: Author, now: number) => ({
 const DAY_MS = 24 * 3600 * 1000;
 const DUPLICATE_MS = 10 * 60_000;
 
-// -- Members ---------------------------------------------------------------
-
 export type PostingRefusal = "banned" | "day" | "duplicate" | Exclude<FilterVerdict, "ok">;
 
-/** The member row of an account, created on its first action; its name follows the game's. */
 export async function touchMember(author: Author, now = Date.now()) {
   return db().communityMember.upsert({
     where: { accountId: author.id },
@@ -62,16 +55,10 @@ export async function touchMember(author: Author, now = Date.now()) {
   });
 }
 
-/** Can this account vote, report or list a card? Only a ban stops it. */
 export async function memberAllowed(author: Author, now = Date.now()): Promise<boolean> {
   return !isBanned(await touchMember(author, now), now);
 }
 
-/**
- * Everything that may stop a post before it is written: a ban, the daily
- * cap (lower for new accounts), the same text posted again within ten
- * minutes, and the word and link filter (no link at all for new accounts).
- */
 async function checkPosting(
   tx: Prisma.TransactionClient,
   author: Author,
@@ -101,7 +88,6 @@ async function checkPosting(
   return null;
 }
 
-/** Serializable transaction, retried once on a write conflict. */
 async function serial<T>(work: (tx: Prisma.TransactionClient) => Promise<T>, timeout?: number): Promise<T> {
   for (let attempt = 0; ; attempt++) {
     try {
@@ -116,21 +102,11 @@ async function serial<T>(work: (tx: Prisma.TransactionClient) => Promise<T>, tim
   }
 }
 
-// -- Linking a Discord account to a game account ----------------------------
-
 export type LinkResult = "ok" | "banned" | "taken";
 
 /**
- * Links a Discord member to a game account, both proven by this request's
- * logins: from then on the Discord login acts as the game account. Whatever
- * the Discord member did is merged into the game account in the same
- * transaction: its threads, replies and card (when the game account has
- * none), its votes and reports (one per target, never on one's own post),
- * the earlier of the two first-seen dates, a hidden-card decision.
- *
- * Refused when either account is banned (linking must not wash a ban) and
- * when either one is already linked to someone else. Undone by
- * `unlinkAccounts`, which gives nothing of this back.
+ * Links a Discord member to a game account and merges its history into it.
+ * Refused when either is banned (linking must not wash a ban) or already linked.
  */
 export function linkAccounts(game: Author, discord: Author, now = Date.now()): Promise<LinkResult> {
   return serial(async (tx) => {
@@ -149,7 +125,6 @@ export function linkAccounts(game: Author, discord: Author, now = Date.now()): P
     if (await tx.communityMember.findUnique({ where: { linkedTo: game.id }, select: { accountId: true } })) return "taken";
     if (isBanned(g, now) || isBanned(d, now)) return "banned";
 
-    // Votes first: the planning needs the authors as they are now.
     const [gameVotes, discordVotes] = await Promise.all([
       tx.forumVote.findMany({ where: { voterId: game.id }, select: { kind: true, targetId: true } }),
       tx.forumVote.findMany({ where: { voterId: discord.id }, select: { kind: true, targetId: true } }),
@@ -164,8 +139,6 @@ export function linkAccounts(game: Author, discord: Author, now = Date.now()): P
       ...posts.map((p) => [`post:${p.id}`, p.authorId] as const),
     ]);
     const plan = planVoteMerge({ gameVotes, discordVotes, authors, gameId: game.id, discordId: discord.id });
-    // In a few statements whatever the member's activity: per voter and
-    // kind, one delete; per kind and number of points lost, one update.
     for (const voter of ["game", "discord"] as const) {
       for (const kind of ["thread", "post"]) {
         const targetIds = plan.drop.filter((d) => d.voter === voter && d.vote.kind === kind).map((d) => d.vote.targetId);
@@ -184,14 +157,12 @@ export function linkAccounts(game: Author, discord: Author, now = Date.now()): P
         else await tx.forumPost.updateMany({ where, data });
       }
     }
-    // What is left of the Discord member's votes is exactly `plan.move`.
     await tx.forumVote.updateMany({ where: { voterId: discord.id }, data: { voterId: game.id } });
 
     await tx.forumThread.updateMany({ where: { authorId: discord.id }, data: { authorId: game.id } });
     await tx.forumPost.updateMany({ where: { authorId: discord.id }, data: { authorId: game.id } });
 
-    // Reports: one per account and target (the game account's copy stays),
-    // and none on one's own post, which would count towards hiding it.
+    // One report per account and target, never on one's own post.
     const reports = await tx.communityReport.findMany({
       where: { reporterId: { in: [game.id, discord.id] } },
       select: { id: true, kind: true, targetId: true, reporterId: true, authorId: true },
@@ -201,7 +172,6 @@ export function linkAccounts(game: Author, discord: Author, now = Date.now()): P
     await tx.communityReport.updateMany({ where: { reporterId: discord.id }, data: { reporterId: game.id } });
     await tx.communityReport.updateMany({ where: { authorId: discord.id }, data: { authorId: game.id } });
 
-    // One card per account: the game account's own card wins.
     if (await tx.teammateCard.findUnique({ where: { accountId: game.id }, select: { id: true } })) {
       await tx.teammateCard.deleteMany({ where: { accountId: discord.id } });
     } else {
@@ -211,8 +181,6 @@ export function linkAccounts(game: Author, discord: Author, now = Date.now()): P
     // Discord member now name the game account (the queue's fallbacks and
     // the card-hide reasoning read it).
     await tx.moderationLog.updateMany({ where: { accountId: discord.id }, data: { accountId: game.id } });
-    // The collection is a game-account feature (no Discord login reaches
-    // it); moved anyway so that no row keyed on the Discord member is left.
     if (await tx.skinCollection.findUnique({ where: { accountId: game.id }, select: { accountId: true } })) {
       await tx.skinCollection.deleteMany({ where: { accountId: discord.id } });
     } else {
@@ -231,28 +199,13 @@ export function linkAccounts(game: Author, discord: Author, now = Date.now()): P
   }, LINK_TIMEOUT_MS);
 }
 
-/** A link moves a whole history in one transaction: more time than Prisma's default 5 s. */
 const LINK_TIMEOUT_MS = 20_000;
 
 export type UnlinkResult = "ok" | "banned" | "notLinked";
 
 /**
- * Undoes a link, both logins proven by this request: the Discord login stops
- * acting as the game account and becomes a separate member again, a new one.
- *
- * Nothing moves back: what the Discord member had done before the link was
- * merged into the game account and stays there (threads, replies, votes,
- * reports, card, moderation history), like everything posted since through
- * either login. The Discord member starts over with no history: its
- * first-seen date is now (the new-account period applies again) and, since
- * it is no longer linked, the Discord account-age guard applies again
- * (`resolveMember`). Moderation stops landing on the game account
- * (`actingAccount` reads `linkedTo`).
- *
- * Refused while either row is banned, so a ban cannot be escaped by leaving
- * the banned account behind, and when this Discord member is not linked to
- * this game account. A card hidden by a moderator stays hidden on both
- * sides, for the same reason.
+ * Undoes a link; nothing moves back and the Discord member starts over as new.
+ * Refused while either row is banned, so a ban cannot be escaped this way.
  */
 export function unlinkAccounts(game: Author, discord: Author, now = Date.now()): Promise<UnlinkResult> {
   return serial(async (tx) => {
@@ -270,10 +223,6 @@ export function unlinkAccounts(game: Author, discord: Author, now = Date.now()):
   });
 }
 
-/**
- * The Discord member's row as resolution needs it: the game account it acts
- * as and that account's name, and its own ban; null when it has no row yet.
- */
 export async function discordLink(discordAccountId: string): Promise<DiscordLink> {
   const row = await db().communityMember.findUnique({
     where: { accountId: discordAccountId },
@@ -285,8 +234,6 @@ export async function discordLink(discordAccountId: string): Promise<DiscordLink
   const primary = await db().communityMember.findUnique({ where: { accountId: row.linkedTo }, select: { name: true } });
   return { linkedTo: row.linkedTo, primaryName: primary?.name ?? null, ...own };
 }
-
-// -- Threads ---------------------------------------------------------------
 
 const SUMMARY = {
   id: true,
@@ -320,7 +267,6 @@ export async function listThreads(o: { category?: Category; sort: Sort; page: nu
   return { threads, total };
 }
 
-/** Per category: visible threads and the last activity. */
 export async function categoryStats(): Promise<Map<string, { threads: number; lastPostAt: Date | null }>> {
   const rows = await db().forumThread.groupBy({ by: ["category"], where: visible, _count: { _all: true }, _max: { lastPostAt: true } });
   return new Map(rows.map((r) => [r.category, { threads: r._count._all, lastPostAt: r._max.lastPostAt }]));
@@ -369,7 +315,6 @@ export function editThread(id: number, input: ThreadEdit, author: Author, now = 
     const thread = await tx.forumThread.findUnique({ where: { id } });
     if (!thread || thread.deletedAt) return "unknown";
     if (thread.authorId !== author.id) return "forbidden";
-    // Hidden: what was reported stays as it is until a moderator decides.
     if (thread.hiddenAt) return "hidden";
     if (thread.locked) return "locked";
     if (!canEdit(thread.createdAt, now)) return "window";
@@ -395,8 +340,6 @@ export async function deleteThread(id: number, author: Author, now = Date.now())
   return "ok";
 }
 
-// -- Replies ---------------------------------------------------------------
-
 export function createReply(threadId: number, body: string, author: Author, now = Date.now()): Promise<CreateResult<{ id: number; index: number }>> {
   return serial(async (tx) => {
     const thread = await tx.forumThread.findUnique({ where: { id: threadId }, select: { locked: true, hiddenAt: true, deletedAt: true } });
@@ -410,7 +353,6 @@ export function createReply(threadId: number, body: string, author: Author, now 
       select: { id: true },
     });
     await tx.forumThread.update({ where: { id: threadId }, data: { replyCount: { increment: 1 }, lastPostAt: at } });
-    // Position in the thread, for the page the new reply lands on.
     const index = await tx.forumPost.count({ where: { threadId, OR: [{ createdAt: { lt: at } }, { createdAt: at, id: { lte: post.id } }] } });
     return { ok: true, value: { id: post.id, index } };
   });
@@ -450,11 +392,8 @@ async function removeReply(tx: Prisma.TransactionClient, id: number, threadId: n
   await tx.forumThread.updateMany({ where: { id: threadId, replyCount: { gt: 0 } }, data: { replyCount: { decrement: 1 } } });
 }
 
-// -- Votes -----------------------------------------------------------------
-
 export type VoteResult = { ok: true; score: number; voted: boolean } | { ok: false; reason: "unknown" | "own" | "banned" };
 
-/** One upvote per account and target: a second call takes it back. */
 export function toggleVote(kind: "thread" | "post", targetId: number, voter: Author, now = Date.now()): Promise<VoteResult> {
   return serial(async (tx) => {
     const target =
@@ -483,20 +422,13 @@ export function toggleVote(kind: "thread" | "post", targetId: number, voter: Aut
   });
 }
 
-/** Which of these targets the viewer upvoted. */
 export async function votedBy(voterId: string | null, kind: "thread" | "post", ids: number[]): Promise<Set<number>> {
   if (!voterId || ids.length === 0) return new Set();
   const rows = await db().forumVote.findMany({ where: { kind, voterId, targetId: { in: ids } }, select: { targetId: true } });
   return new Set(rows.map((r) => r.targetId));
 }
 
-// -- Search ----------------------------------------------------------------
-
-/**
- * Threads whose title or text, or one of whose replies, match the words
- * (Postgres full text, `websearch_to_tsquery`: "quoted phrases", -excluded).
- * The expressions are those of the migration's GIN indexes.
- */
+/** Postgres full text search; the expressions must match the migration's GIN indexes. */
 export async function searchThreads(query: string, category: Category | null, page: number): Promise<{ threads: ThreadSummary[]; total: number }> {
   const rows = await db().$queryRaw<{ id: number; total: bigint }[]>`
     WITH q AS (SELECT websearch_to_tsquery('simple', ${query}) AS query)
@@ -520,15 +452,12 @@ export async function searchThreads(query: string, category: Category | null, pa
   return { threads: rows.flatMap((r) => byId.get(r.id) ?? []), total: Number(rows[0]!.total) };
 }
 
-// -- Reports ---------------------------------------------------------------
-
 export type ReportResult = "ok" | "duplicate" | "unknown" | "own" | "banned" | "limit";
 
-/** Open reports one account may have waiting at once: a flood cannot bury the others'. */
+/** A flood from one account cannot bury the others' reports. */
 export const OPEN_REPORTS_PER_ACCOUNT = 20;
 const SNAPSHOT_MAX = 12_000;
 
-/** The author of a target (account hash), or null when it does not exist. */
 async function authorOf(tx: Prisma.TransactionClient, kind: TargetKind, id: number): Promise<string | null> {
   return (await targetOf(tx, kind, id))?.author ?? null;
 }
@@ -536,7 +465,6 @@ async function authorOf(tx: Prisma.TransactionClient, kind: TargetKind, id: numb
 const cardText = (c: { note: string | null; discord: string | null; gameId: string | null }) =>
   [c.note, c.discord && `Discord: ${c.discord}`, c.gameId && `ID: ${c.gameId}`].filter(Boolean).join("\n");
 
-/** A target's author and what it says (title and text, or a card's free fields), or null. */
 async function targetOf(tx: Prisma.TransactionClient, kind: TargetKind, id: number): Promise<{ author: string; text: string } | null> {
   if (kind === "thread") {
     const t = await tx.forumThread.findUnique({ where: { id }, select: { authorId: true, title: true, body: true } });
@@ -557,10 +485,6 @@ async function setHidden(tx: Prisma.TransactionClient, kind: TargetKind, id: num
   else await tx.teammateCard.updateMany({ where: { id }, data });
 }
 
-/**
- * One report per account and target. From `AUTO_HIDE_REPORTS` open reports
- * by different accounts, the target is hidden until a moderator decides.
- */
 export function reportTarget(
   input: { kind: TargetKind; id: number; reason: ReportReason; note?: string | null },
   reporter: Author,
@@ -587,13 +511,11 @@ export function reportTarget(
         authorId: target.author,
         reason: input.reason,
         note: input.note || null,
-        // What was reported, whatever its author does with it afterwards.
         snapshot: [...target.text].slice(0, SNAPSHOT_MAX).join(""),
         createdAt: new Date(now),
       },
     });
-    // Only reporters past the new-account period count towards hiding:
-    // three throwaway accounts cannot silence anyone.
+    // Only reporters past the new-account period count: throwaway accounts cannot silence anyone.
     const reporters = (
       await tx.communityReport.findMany({ where: { kind: input.kind, targetId: input.id, resolvedAt: null }, select: { reporterId: true } })
     ).map((r) => r.reporterId);
@@ -608,8 +530,6 @@ export function reportTarget(
   });
 }
 
-// -- Teammate cards --------------------------------------------------------
-
 export interface CardFilters {
   region?: string;
   rank?: string;
@@ -619,7 +539,6 @@ export interface CardFilters {
 
 let lastPurge = 0;
 
-/** Expired cards are deleted, at most once an hour, on the way. */
 async function purgeExpired(now: number) {
   if (now - lastPurge < 3600_000) return;
   lastPurge = now;
@@ -644,7 +563,6 @@ export async function listCards(filters: CardFilters, page: number, now = Date.n
 }
 export type Card = Awaited<ReturnType<typeof listCards>>["cards"][number];
 
-/** The account's card while it is listed (hidden ones included: the owner still sees it). */
 export function ownCard(accountId: string, now = Date.now()) {
   return db().teammateCard.findFirst({ where: { accountId, expiresAt: { gt: new Date(now) } } });
 }
@@ -652,11 +570,8 @@ export function ownCard(accountId: string, now = Date.now()) {
 export type CardResult = { ok: true; id: number } | { ok: false; reason: "banned" | "hidden" | Exclude<FilterVerdict, "ok"> };
 
 /**
- * Publishes the account's card, or replaces it: one card per account, and
- * every save lists it for 7 more days. Once the account's card was hidden
- * (by a moderator or by reports), it cannot list one again - deleting the
- * card first changes nothing, the decision is kept on the member - until a
- * moderator shows it again.
+ * A card hidden by moderation stays hidden: the decision is kept on the member, so deleting and re-saving
+ * changes nothing.
  */
 export function saveCard(input: CardInput, author: Author, now = Date.now()): Promise<CardResult> {
   return serial(async (tx) => {
@@ -687,25 +602,16 @@ export async function deleteCard(accountId: string): Promise<boolean> {
   return (await db().teammateCard.deleteMany({ where: { accountId } })).count > 0;
 }
 
-// -- Moderation ------------------------------------------------------------
-
 export const MODERATION_ACTIONS = ["hide", "unhide", "delete", "lock", "unlock", "pin", "unpin", "ban", "unban", "dismiss"] as const;
 export type ModerationAction = (typeof MODERATION_ACTIONS)[number];
 
 export interface Moderator {
-  /** Discord id. */
   id: string;
   name: string;
 }
 
 export type ModerationResult = "ok" | "unknown" | "invalid";
 
-/**
- * A moderator's decision on a target: applied, the target's open reports
- * closed, and a line written to the log, all in one transaction. `ban`
- * bans the target's author (`days` null: for good); `unban` takes an
- * account id directly, from the banned list.
- */
 export function moderate(
   o: { action: ModerationAction; kind?: TargetKind; id?: number; accountId?: string; note?: string | null; days?: number | null },
   moderator: Moderator,
@@ -722,8 +628,6 @@ export function moderate(
     if (kind && id) {
       accountId = await authorOf(tx, kind, id);
       if (!accountId) {
-        // Deleted by its author since (a card is deleted for good): the
-        // reports still name the author, for a ban or a dismissal.
         const reported =
           (await tx.communityReport.findFirst({ where: { kind, targetId: id }, select: { authorId: true } }))?.authorId ??
           (await tx.moderationLog.findFirst({ where: { kind, targetId: id, accountId: { not: null } }, select: { accountId: true } }))?.accountId;
@@ -732,9 +636,7 @@ export function moderate(
         gone = true;
       }
     }
-    // A Discord member linked to a game account acts as that account: the
-    // decision (ban, card hide, the log line) lands on the game account. An
-    // unban also lifts a ban the Discord row itself may still carry.
+    // A linked Discord member acts as its game account: the decision lands there.
     let alsoUnban: string | null = null;
     if (accountId) {
       const row = await tx.communityMember.findUnique({ where: { accountId }, select: { accountId: true, linkedTo: true } });
@@ -747,7 +649,6 @@ export function moderate(
       case "hide":
       case "unhide":
         if (!gone) await setHidden(tx, kind!, id!, o.action === "hide" ? at : null);
-        // A card's hiding follows its account, not the row (see saveCard).
         if (kind === "card") {
           await tx.communityMember.updateMany({ where: { accountId: accountId! }, data: { cardHiddenAt: o.action === "hide" ? at : null } });
         }
@@ -772,7 +673,6 @@ export function moderate(
         const until = o.days ? new Date(now + o.days * 24 * 3600 * 1000) : null;
         const ban = { bannedAt: at, banUntil: until, banReason: o.note || null, bannedBy: moderator.id };
         await tx.communityMember.upsert({ where: { accountId: accountId! }, create: { accountId: accountId!, name: "?", ...ban }, update: ban });
-        // A banned account's card goes with it.
         await tx.teammateCard.deleteMany({ where: { accountId: accountId! } });
         break;
       }
@@ -790,17 +690,11 @@ export function moderate(
         }
         break;
       case "dismiss":
-        // Reports judged unfounded: an automatic hide they caused is lifted,
-        // the card's account-level hide with it (a moderator's hide is a
-        // "hide" action, not reversed by dismissing later reports).
+        // Unfounded reports: lift the automatic hide they caused, not a moderator's hide.
         if (kind && id) {
-          // A moderator's own hide of this target stands.
           const autoHidden = !(await tx.moderationLog.findFirst({ where: { kind, targetId: id, action: "hide" }, select: { id: true } }));
           if (autoHidden) {
             if (!gone) await setHidden(tx, kind, id, null);
-            // The account-level hide is lifted only when no moderator's hide
-            // of any card of this account is still standing (its last
-            // hide/unhide decision is not a hide).
             if (kind === "card" && accountId) {
               const last = await tx.moderationLog.findFirst({
                 where: { kind: "card", accountId, action: { in: ["hide", "unhide"] } },
@@ -835,20 +729,15 @@ export function moderate(
 export interface QueueEntry {
   kind: TargetKind;
   id: number;
-  /** Open reports on it (the most recent ones are listed in `reports`). */
   count: number;
   reports: { reason: string; note: string | null; createdAt: Date }[];
-  /** What the target said when it was first reported. */
   snapshot: string | null;
-  /** What the target says now, as stored (Markdown for posts); empty once deleted. */
   title: string | null;
   body: string;
   authorId: string;
   authorName: string;
   hidden: boolean;
-  /** Deleted by its author since it was reported. */
   deleted: boolean;
-  /** Where to see it: the thread's path, or the teammate page. */
   path: string;
   threadLocked: boolean;
   threadPinned: boolean;
@@ -857,12 +746,7 @@ export interface QueueEntry {
 
 const REPORTS_SHOWN = 10;
 
-/**
- * Open reports, one entry per target: the most reported first, then the
- * most recently reported. Grouped and counted by the database, so a flood
- * on one target (each reporter is capped at `OPEN_REPORTS_PER_ACCOUNT` open
- * reports anyway) never pushes the others out of the queue.
- */
+/** Grouped by the database, so a flood on one target never pushes the others out of the queue. */
 export async function moderationQueue(limit = 50, now = Date.now()): Promise<QueueEntry[]> {
   const groups = await db().communityReport.groupBy({
     by: ["kind", "targetId"],
@@ -928,7 +812,6 @@ export async function moderationQueue(limit = 50, now = Date.now()): Promise<Que
   });
 }
 
-/** The moderation log, newest first. */
 export async function recentLog(limit = 40) {
   return db().moderationLog.findMany({ orderBy: { createdAt: "desc" }, take: limit });
 }

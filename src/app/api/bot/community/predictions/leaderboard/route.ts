@@ -3,11 +3,6 @@ import { isSnowflake } from "@/lib/bot/public";
 import { tournaments } from "@/lib/esports";
 import { BOARD_SIZE, guildStandings, latestSlug, standings } from "@/lib/predictions/store";
 
-/**
- * A tournament's predictions leaderboard: `?slug=` (default: the latest
- * tournament predicted) `&user=` (that member's own line, even outside the
- * top) `&guild=` (among that server's predictors only).
- */
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {

@@ -2,14 +2,7 @@ import { log } from "@/lib/log";
 import { isSnowflake } from "./public";
 import { MIN_SECRET } from "./signature";
 
-/**
- * Discord bot: server-side configuration, read from the environment at
- * runtime (never `NEXT_PUBLIC_*`: none of this may reach a page).
- *
- * All or nothing, like the push notifications: a missing or malformed value
- * turns the whole bot side off (internal API and dashboard answer 404), with
- * one warning in the log, rather than half working.
- */
+/** Never `NEXT_PUBLIC_*`. All or nothing: a bad value turns the whole bot side off (404s) rather than half working. */
 export interface BotConfig {
   apiSecret: string;
   sessionSecret: string;
@@ -19,10 +12,8 @@ export interface BotConfig {
   superAdmins: Set<string>;
 }
 
-/** Secrets of at least 32 characters: `openssl rand -hex 32` gives 64. */
 export { MIN_SECRET } from "./signature";
 
-/** Comma-separated Discord ids; anything else is dropped. */
 export function parseAdminIds(raw: string | undefined): Set<string> {
   return new Set(
     (raw ?? "")
@@ -32,7 +23,6 @@ export function parseAdminIds(raw: string | undefined): Set<string> {
   );
 }
 
-/** Pure reading of an environment, for tests. */
 export function readBotConfig(env: Record<string, string | undefined>): BotConfig | "absent" | "invalid" {
   const value = (name: string) => env[name]?.trim() ?? "";
   const names = ["DATABASE_URL", "BOT_API_SECRET", "BOT_SESSION_SECRET", "BOT_INTERNAL_URL", "DISCORD_CLIENT_ID", "DISCORD_CLIENT_SECRET"];
@@ -78,7 +68,6 @@ export function botConfig(): BotConfig | null {
   return config;
 }
 
-/** Super admin: a Discord id listed in BOT_SUPER_ADMIN_IDS, checked on every admin request. */
 export function isSuperAdmin(config: Pick<BotConfig, "superAdmins"> | null, userId: string | null | undefined): boolean {
   return Boolean(config && userId && isSnowflake(userId) && config.superAdmins.has(userId));
 }

@@ -2,20 +2,9 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { MEASURED_RANKS, type MeasuredRank } from "./measured-ranks";
 
 /**
- * Address of a social kit visual (the brand page's "Kit réseaux sociaux"):
- * a ready-made announcement in the site's style, for Discord, Instagram,
- * TikTok or X, drawn by `/api/kit/<template>`
- * (`src/app/api/kit/[template]/route.ts`).
- *
- * Same rules as the share images (`share-card.ts`): everything comes from
- * the query string, checked here against the catalog the caller passes.
- * Heroes, skins and patches must be known, an announcement's title is one
- * of a fixed list of messages, and nothing else is accepted: no free text,
- * no URL, no picture. One canonical query per visual (`kitQuery`), so the
- * route sends any other spelling to it and the cache keeps one copy.
- *
- * Pure module: the brand page's client builds the address with it, the
- * server reads it.
+ * Address of a social kit visual (the brand page's "Kit réseaux sociaux"): a
+ * ready-made announcement in the site's style, for Discord, Instagram, TikTok
+ * or X, drawn by `/api/kit/<template>` (`src/app/api/kit/[template]/route.ts`).
  */
 
 export const KIT_TEMPLATES = ["patch", "tier-list", "hero", "skin", "announce"] as const;

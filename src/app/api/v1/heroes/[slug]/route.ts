@@ -1,7 +1,6 @@
 import { skills, allHeroes, heroesBySlug, illustrations } from "@/lib/data";
 import { notFound, responseApi } from "@/lib/api";
 
-/** Full hero record: skills, skins, visuals and analysis. */
 export const dynamic = "force-static";
 
 export function generateStaticParams() {

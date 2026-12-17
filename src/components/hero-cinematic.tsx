@@ -6,13 +6,9 @@ import { cn } from "@/lib/utils";
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * The hero poster's depth: while it is on screen, it writes the pointer's
- * position (`--px`, `--py`, from -1 to 1, fine pointers only) and how far
- * the page has scrolled past it (`--scroll`, 0 to 1) on itself. The layers
- * inside read them (`.cine-art`, `.cine-light`, `.cine-name` in globals.css) and drift at their own
- * depth: the artwork slowly, the light faster, the name barely. Transforms
- * only, one frame at a time; nothing is written under
- * `prefers-reduced-motion`, and the layers then stay still.
+ * Writes pointer position (`--px`, `--py`, fine pointers only) and scroll
+ * progress (`--scroll`) for the `.cine-*` layers. Nothing is written under
+ * `prefers-reduced-motion`.
  */
 export function PosterParallax({ children, className, ...rest }: { children: ReactNode; className?: string } & Record<`aria-${string}`, string>) {
   const root = useRef<HTMLElement>(null);
@@ -65,11 +61,8 @@ export function PosterParallax({ children, className, ...rest }: { children: Rea
 }
 
 /**
- * Children revealed one after the other (`.cascade` in globals.css, each
- * child's place in `--i`). On a block already on screen at load, the CSS
- * plays the cascade on its own from the first paint; one still below the
- * fold is held back, out of sight, and plays when it comes into view. Under
- * `prefers-reduced-motion` nothing is held and nothing moves.
+ * Blocks on screen at load cascade from the first paint via CSS; blocks below
+ * the fold are held back until they come into view.
  */
 export function Cascade({ as: Tag = "div", children, className }: { as?: ElementType; children: ReactNode; className?: string }) {
   const root = useRef<HTMLElement>(null);

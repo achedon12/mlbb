@@ -8,34 +8,19 @@ import { cn } from "@/lib/utils";
 import "@/components/meta/meta.css";
 import { PeekItem, type LabelsPeek, type PeekData, type PeekDict } from "./tier-peek";
 
-/**
- * Rows of one tier list tier.
- *
- * Client component for a weight reason: rendered by the server, each
- * row was written twice in the page, as HTML then in the React
- * data that comes with it (over 300 KB for 132 heroes). Here only the
- * values travel, one compact row per hero, and the markup is written
- * only once, with no repeated class: the styles live in `globals.css`.
- * Texts and numbers arrive formatted, nothing to translate here.
- */
+/** Client component for weight: server-rendered rows were sent twice (HTML and RSC data, 300 KB+). */
 export interface RowTier {
   slug: string;
   name: string;
-  /** Icon somewhere other than its usual slot; null when there is none. */
   icon?: string | null;
-  /** Tall portrait somewhere other than its usual slot; null when there is none. */
   portrait?: string | null;
-  /** The hero's lanes, already translated and joined. */
   lanes: string;
   win: string;
   ban: string;
   pick: string;
-  /** Seven-day change: arrow and gap, and its description for screen readers. */
   trend?: { rise: boolean; text: string; description: string };
-  /** Played too little for its rates to be stable. */
   weak?: boolean;
   note?: string;
-  /** Counters and core items, for the hero's preview. */
   peek?: PeekData;
 }
 
@@ -64,10 +49,7 @@ export function TierLines({
         const line = (
             <Link href={`/heroes/${l.slug}`} className="tier-row" data-track="Hero opened" data-track-name={l.slug}>
               {icon ? (
-                // A stored icon is 128x128 and weighs 4 to 10 KB; at 40 pixels
-                // the optimiser sends 2 KB of AVIF. `LightImage` keeps the row
-                // as light as the raw `<img>` it replaces — one address, no
-                // srcset. The name follows, hence the empty alt.
+                // `LightImage`: one address, no srcset, as light as a raw `<img>`.
                 <LightImage src={icon} alt="" width={40} height={40} className="tier-row-icon" />
               ) : (
                 <span aria-hidden className="tier-row-icon grid place-items-center font-heading text-sm font-bold text-chalk-500">
@@ -85,7 +67,6 @@ export function TierLines({
                 <span className="tier-row-lanes">{l.lanes}</span>
               </div>
 
-              {/* The win rate, first, is highlighted by the stylesheet. */}
               <dl className="tier-row-rates">
                 <Rate label={labels.win} value={l.win} trend={l.trend} />
                 <Rate label={labels.ban} value={l.ban} />

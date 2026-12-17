@@ -8,13 +8,8 @@ import { useT } from "@/i18n/provider";
 import { readSession, type Session } from "@/lib/session-client";
 
 /**
- * Account access in the header.
- *
- * The space is reserved from the first render so that no layout shift
- * happens once the session is known. Signed in either way — game account,
- * even while its profile is unavailable, or Discord — the button leads to
- * the account page, named after the nickname, else the Discord name, else
- * "My account".
+ * Header account access. Space is reserved from the first render so nothing
+ * shifts once the session is known.
  */
 export function AccountButton() {
   const t = useT();
@@ -28,10 +23,8 @@ export function AccountButton() {
     };
   }, []);
 
-  // On mobile, a plain icon: the label does not fit next to the menu
-  // below 375 px wide. Screen readers still read it. From `sm` on, one fixed
-  // width for the placeholder and both states, the name truncated inside:
-  // the header never moves once the session is known.
+  // Icon only below `sm`: the label does not fit next to the menu under 375 px.
+  // Fixed width from `sm` so the header never moves.
   if (!session) return <span aria-hidden className="block size-11 shrink-0 sm:h-9 sm:w-32" />;
 
   return session.connected || session.discord ? (

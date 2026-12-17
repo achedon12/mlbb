@@ -120,10 +120,6 @@ const COST_HINT: Record<TierCost["basis"], string> = {
   flat: "pages.accountValueUI.costFlat",
 };
 
-/**
- * Where the counts are in the game, with a sketch of one row of the
- * Showcase overview: the number to copy is the first one.
- */
 function WhereToFind() {
   const t = useT();
   const locale = useLocale();
@@ -163,10 +159,8 @@ function WhereToFind() {
 }
 
 /**
- * Account value estimator. Everything is computed in the browser from the
- * counts typed in; the counts go into the address so the result can be
- * shared, and nothing else is kept. The collection tool's save is only read
- * when the player asks for it.
+ * Computed in the browser; the counts go into the address so the result can be
+ * shared, nothing else is kept.
  */
 export function AccountValueEstimator({ model, assumptions }: { model: Model; assumptions: Assumptions }) {
   const t = useT();
@@ -319,7 +313,6 @@ export function AccountValueEstimator({ model, assumptions }: { model: Model; as
 
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-      {/* ── Result ────────────────────────────────────────────────────── */}
       <aside className="lg:sticky lg:top-24 lg:order-2" aria-labelledby="result-title">
         <Card className="border-gold-500/30">
           <h2 id="result-title" className="text-xs uppercase tracking-wide text-chalk-500">
@@ -404,7 +397,6 @@ export function AccountValueEstimator({ model, assumptions }: { model: Model; as
         </Card>
       </aside>
 
-      {/* ── Inputs ────────────────────────────────────────────────────── */}
       <div className="min-w-0 space-y-8 lg:order-1">
         {saved && (
           <div className="bevel-sm flex flex-wrap items-center gap-3 border border-night-700/70 bg-night-900/60 p-3">

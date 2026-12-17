@@ -3,17 +3,9 @@ import type { MeasuredRank } from "./measured-ranks";
 import { orderPair, segmentPair } from "./pairs";
 
 /**
- * Logic of the matchup matrix (`/tools/matchups`): two lineups face each
- * other, each cell the measured win-rate gap of one duel. Pure module — no
- * data file imported — so the browser and the tests read it without the
- * game data.
- *
- * The game does not publish every duel. For each hero and each rank it names
- * the six opponents against whom its win rate rises the most and the six
- * against whom it drops the most. A duel is therefore measured when either
- * hero names the other; when both do, the two views are the same figure with
- * opposite signs. Everything else stays unmeasured: never a zero, never an
- * estimate.
+ * Logic of the matchup matrix (`/tools/matchups`): two lineups face each other,
+ * each cell the measured win-rate gap of one duel. Everything else stays
+ * unmeasured: never a zero, never an estimate.
  */
 
 /** Heroes per side: a team. */

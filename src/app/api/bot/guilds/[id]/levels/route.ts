@@ -5,12 +5,7 @@ import { isSnowflake } from "@/lib/bot/public";
 import { snowflake } from "@/lib/bot/settings";
 import { levelRoles, rememberLevelRoles } from "@/lib/community-levels/store";
 
-/**
- * A server's levels settings, written by the bot: its `/levels setup`
- * command (on/off, level-up channel, streak reminders) and the level roles
- * it created or adopted, kept by id. Only the fields sent change. The
- * dashboard saves the same columns through the settings.
- */
+/** Written by `/levels setup`; only the fields sent change. */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ id: string }> };

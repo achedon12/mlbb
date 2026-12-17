@@ -1,39 +1,28 @@
 /**
- * What the Discord profile card shows, as last read from the game's services.
- *
- * The player statistics service only answers with the player's own token.
- * When the player links their Discord account, or refreshes the card, the
- * site reads their figures with the token of that request and keeps this
- * snapshot, with the token sealed (`token.ts`) until it expires: the bot's
- * /profile then reads the figures again with it (`freshCard` in the bot's
- * route), and draws this snapshot when the token is gone or the game down.
- *
- * Pure: the account page and the route build it from responses already read
- * by `mlbb-auth`; the tests build it from samples.
+ * The stats service only answers with the player's own token, so the site keeps the last snapshot (and the
+ * sealed token until it expires) for the bot's /profile to fall back on.
  */
 import { z } from "zod";
 import type { Profile } from "@/lib/mlbb-auth";
 import type { FrequentHero, StatsPlayer } from "@/lib/player-api";
 import { shownHero } from "@/lib/player-profile";
 
-/** The drawn card's size, in pixels (`card.tsx`). */
 export const CARD_WIDTH = 1200;
 export const CARD_HEIGHT = 600;
 
-/** Most played heroes kept on the card. */
 export const CARD_HEROES = 3;
 
-/** A snapshot older than this is no longer shown, then deleted: the figures would mislead. */
+/** Older figures would mislead: no longer shown, then deleted. */
 export const SNAPSHOT_MAX_DAYS = 30;
 export const SNAPSHOT_MAX_MS = SNAPSHOT_MAX_DAYS * 86_400_000;
 
-/** Avatars and hero images: only from Moonton's CDN, as `next/image` allows. */
+/** Only Moonton's CDN, as `next/image` allows. */
 const CDN = /^https:\/\/(akmweb|akmpicture)\.youngjoygame\.com\/[^\s"'<>]+$/;
 
 const count = z.number().int().min(0).max(10_000_000);
 
 const cardHero = z.object({
-  /** Site sheet, for the artwork; null for a hero the site does not know yet. */
+  /** Null for a hero the site does not know yet. */
   slug: z.string().regex(/^[a-z0-9-]{1,40}$/).nullable(),
   name: z.string().min(1).max(40),
   image: z.string().regex(CDN).max(400).nullable(),
@@ -41,19 +30,18 @@ const cardHero = z.object({
   wins: count,
 });
 
-/** Stored as JSON (`ProfileCard.snapshot`): read back through this schema, never trusted as is. */
+/** Stored as JSON: read back through this schema, never trusted as is. */
 export const snapshotSchema = z.object({
   v: z.literal(1),
   name: z.string().max(40),
   avatar: z.string().regex(CDN).max(400).nullable(),
   roleId: z.number().int().positive(),
   zoneId: z.number().int().min(0),
-  /** ISO 3166-1 code of the account's registration country, upper case, or "". */
   country: z.string().regex(/^([A-Z]{2})?$/),
   level: count,
   rankLevel: count,
   rankMaxLevel: count,
-  /** Season the figures are from; null when only the all-seasons ones were readable. */
+  /** Null when only the all-seasons figures were readable. */
   season: z.number().int().positive().max(999).nullable(),
   matches: count,
   wins: count,
@@ -66,7 +54,6 @@ export const snapshotSchema = z.object({
 export type ProfileSnapshot = z.infer<typeof snapshotSchema>;
 export type CardHero = z.infer<typeof cardHero>;
 
-/** The snapshot as stored, or null when it is not one this version can draw. */
 export function readSnapshot(raw: unknown): ProfileSnapshot | null {
   const parsed = snapshotSchema.safeParse(raw);
   return parsed.success ? parsed.data : null;
@@ -75,12 +62,7 @@ export function readSnapshot(raw: unknown): ProfileSnapshot | null {
 const cdnOrNull = (url: string | null | undefined): string | null => (url && CDN.test(url) && url.length <= 400 ? url : null);
 const capped = (n: number | null | undefined): number => (typeof n === "number" && Number.isFinite(n) ? Math.max(0, Math.min(10_000_000, Math.floor(n))) : 0);
 
-/**
- * Builds the snapshot from what the services returned. Season figures come
- * from the season's heroes, summed (the service gives no season total); when
- * those are not readable, the all-seasons statistics stand in, with no
- * season. Null without a usable profile: there is nothing to put on a card.
- */
+/** The service gives no season total: season figures are summed from the season's heroes. */
 export function buildSnapshot(o: {
   profile: Profile;
   season: number | null;
@@ -129,17 +111,12 @@ export function buildSnapshot(o: {
   return readSnapshot(snapshot);
 }
 
-/** The profile part of `fresh`, with the season figures and heroes of `previous`. */
 export function keepFigures(fresh: ProfileSnapshot, previous: ProfileSnapshot): ProfileSnapshot {
   const { season, matches, wins, full, mvp, heroes } = previous;
   return { ...fresh, season, matches, wins, full, mvp, heroes };
 }
 
-/**
- * The game's server region, from the account's registration country. The
- * service gives no region; Mobile Legends groups its players by country,
- * and these are its main groups. An unknown country gives no region.
- */
+/** The service gives no region: derived from the registration country. */
 const REGIONS: Record<string, string[]> = {
   SEA: ["BN", "ID", "KH", "LA", "MM", "MY", "PH", "SG", "TH", "TL", "VN"],
   SA: ["BD", "BT", "IN", "LK", "MV", "NP", "PK"],
@@ -161,5 +138,4 @@ export function regionOf(country: string): string | null {
   return REGION_OF.get(country.trim().toUpperCase()) ?? null;
 }
 
-/** Win rate in points (0 to 100), or null without matches. */
 export const winRate = (wins: number, matches: number): number | null => (matches > 0 ? (Math.min(wins, matches) / matches) * 100 : null);

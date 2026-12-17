@@ -26,11 +26,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   });
 }
 
-/**
- * The roster reduced to the thumbnail and filters, and our tier list for each
- * rank as indices into that roster (tier by tier, from strongest to
- * weakest): a few KB to prefill the list at any rank.
- */
 function data() {
   const roster: TierHero[] = allHeroes.map((h) => ({
     slug: h.slug,
@@ -81,7 +76,6 @@ export default async function TierListMakerPage({ params }: Params) {
         <section className="max-w-3xl">
           <h2 className={heading2}>{t("pages.tierMaker.howToTitle")}</h2>
           <div aria-hidden className="gold-rule mt-2 h-0.5 w-16" />
-          {/* Four steps read once: below the board, they wait behind their title. */}
           <Foldable label={t("pages.tierMaker.howToOpen")} className="mt-3">
           <ol className="list-decimal space-y-2 pl-5 leading-relaxed text-chalk-300">
             <li>{t("pages.tierMaker.step1")}</li>

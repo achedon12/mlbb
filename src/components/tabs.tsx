@@ -9,44 +9,11 @@ import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 /**
- * Tabs.
- *
- * A hero page stacks analysis, skills, counters, builds and sometimes
- * fourteen skins: in one piece, it becomes unusable. Tabs split it up
- * without hiding anything.
- *
- * Panels are rendered by the server and stay in the document — only their
- * visibility changes. Hidden content therefore stays indexable, and
- * navigating triggers no request. Exception: a `deferred` panel (charts,
- * gallery) is only mounted when first opened: mounting it upfront weighed
- * down hydration of the whole page. Its `preview`, a light server-rendered
- * summary, stands in until then: search engines and script-less readers find
- * the essentials there as text.
- *
- * Images in a hidden panel stay lazy-loaded: the browser only requests them
- * when the panel opens (checked in Chromium).
- *
- * The open tab is read from and written to the URL hash (#skins, #builds…):
- * a link can lead straight to a tab, and a shared URL reopens the same one.
- * `aliases` maps renamed tab ids to the current ones, so that links shared
- * before the rename ("#histoire") still open their tab.
- *
- * `trackAs`, when given, files each tab the visitor opens (a click, the
- * keyboard, or a link to its anchor once on the page — not the tab the page
- * lands on) as a Matomo event of that category, action "Tab opened", name
- * the tab id: which parts of a page are read.
- *
- * `sectionsOnMobile` turns the tabs, under `md`, into stacked sections that
- * fold: on a phone, a row of tabs hides most of the page behind taps few
- * make, while one long column never lets the reader reach its end. Each
- * section has its own header (a button that folds it), the ones in
- * `openOnMobile` start open, and a sticky row of chips follows the scroll,
- * lights the section being read and jumps to any other. Folded content stays
- * in the document, hidden by CSS only, like a hidden tab: nothing is lost for
- * search engines. The same markup is the tab layout from `md` up; only
- * classes change, so the server render needs to know nothing of the screen.
- * With `trackAs`, a section unfolded by the visitor is filed as "Section
- * opened" and a chip tapped as "Section nav", both named after the section id.
+ * Panels are server-rendered and stay in the document (indexable, no request on
+ * switch), except `deferred` ones, mounted on first open with their server
+ * `preview` meanwhile. The open tab follows the URL hash; `aliases` keeps
+ * renamed ids working. `sectionsOnMobile` turns tabs into folding sections
+ * under `md`, using the same markup with different classes.
  */
 export interface Tab {
   id: string;
@@ -70,9 +37,8 @@ const onMobileChange = (refresh: () => void) => {
   return () => query.removeEventListener("change", refresh);
 };
 /**
- * Sticky site header (4rem) plus the chip row: a section scrolled to lands
- * under both. The sections' `scroll-mt-[8.25rem]` is the same distance, for
- * the scrolls the browser makes itself (a header reached with the keyboard).
+ * Sticky header (4rem) plus the chip row; matches the sections'
+ * `scroll-mt-[8.25rem]`.
  */
 const STICKY_OFFSET = 132;
 
@@ -102,9 +68,8 @@ export function Tabs({
   // Until when the scroll follows a jump rather than the reader: the section
   // jumped to stays lit even if the page cannot scroll it all the way up.
   const spyPausedUntil = useRef(0);
-  // Below `md` with stacked sections, a panel is a region named by its
-  // folding header: the tab naming it is hidden there. The server render
-  // and the first browser render keep the tab roles.
+  // Below `md`, a stacked panel is a region named by its folding header. Server
+  // and first render keep the tab roles.
   const stacked = useSyncExternalStore(onMobileChange, () => sectionsOnMobile && isMobile(), () => false);
 
   // A tab without content has no reason to appear: a hero with no skin and
@@ -114,7 +79,6 @@ export function Tabs({
   // Unfolded sections on a phone. The same set in the server render and the
   // first browser render: the layout is decided by CSS alone.
   const [unfolded, setUnfolded] = useState(() => new Set(openOnMobile ?? visible.slice(0, 2).map((o) => o.id)));
-  // The section being read on a phone, lit in the chip row.
   const [reading, setReading] = useState(visible[0]?.id);
 
   // The open tab, also for the anchor listener, which keeps its first render's closure.
@@ -324,10 +288,8 @@ export function Tabs({
           !o.deferred || o.id === tabs[0]?.id ? (
             o.content
           ) : openTabs.has(o.id) ? (
-            // Only ever rendered in the browser, once opened: in the server
-            // render, a Suspense boundary would move the panel's HTML out of
-            // place. Content loading lazily keeps the preview on screen until
-            // it arrives.
+            // Only rendered in the browser once opened: on the server, a
+            // Suspense boundary would move the panel's HTML out of place.
             <Suspense fallback={o.preview ?? null}>{o.content}</Suspense>
           ) : (
             (o.preview ?? null)

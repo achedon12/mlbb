@@ -42,26 +42,14 @@ import { MEASURED_RANKS, type MeasuredRank } from "@/lib/measured-ranks";
 import { cn } from "@/lib/utils";
 
 /**
- * Build simulator: hero, level, six items, emblem and talents, battle spell,
- * and the resulting stats, computed in the browser on every change.
- *
- * It is walked as four steps - hero, items, emblem and talents, battle spell -
- * so a phone shows one question at a time instead of every chip list at once.
- * A summary bar pinned under the site header carries the computed stats
- * through every step; on a wide screen the full panel sits to the right of the
- * builder as well.
- *
- * The build lives in the URL (`src/lib/build-code.ts`): the address bar is
- * rewritten in place on each change, so copying it - or the share button -
- * hands over the exact build. The page itself is static; the build is read
- * from the URL once mounted. Stepping through changes nothing in that address:
- * the step is a view, not part of the build.
+ * Build simulator, in four steps so a phone shows one question at a time. The
+ * build lives in the URL (`src/lib/build-code.ts`), rewritten in place on each
+ * change; the step is not part of it.
  */
 
 /**
- * Stats shown in the pinned bar: what a build is judged on at a glance.
- * The offensive one follows the build's adaptive side, so a mage is not
- * summarised by its physical attack.
+ * The offensive stat follows the build's adaptive side, so a mage is not
+ * summarised by physical attack.
  */
 const SUMMARY_STATS: StatKey[] = ["hp", "physicalDefense", "magicDefense", "cooldownReduction"];
 
@@ -150,9 +138,9 @@ export function BuildSimulator({
   const [ready, setReady] = useState(false);
   const decoded = useRef(false);
 
-  // Read the build from the URL once mounted: the static page knows nothing
-  // of the query string. The ref guards against the development double run
-  // of effects, whose second pass would read a URL already rewritten.
+  // The static page knows nothing of the query string. The ref guards against
+  // the dev double effect run, whose second pass would read an already
+  // rewritten URL.
   useEffect(() => {
     if (decoded.current) return;
     decoded.current = true;
@@ -230,11 +218,7 @@ export function BuildSimulator({
   const tierTalents = Array.from({ length: TIERS }, (_, tier) => data.talents.filter((tl) => tl.tier === tier));
   const stepIndex = BUILD_STEPS.indexOf(step);
 
-  /**
-   * What the build is made of, as pictures: the six slots in order, then the
-   * emblem and the battle spell. An empty slot keeps its place, so the row
-   * never jumps as items are chosen.
-   */
+  /** An empty slot keeps its place so the row never jumps. */
   const pieces: Piece[] = [
     ...Array.from({ length: MAX_ITEMS }, (_, i) => {
       const item = build.items[i] ? itemsBySlug.get(build.items[i]) : undefined;
@@ -255,7 +239,6 @@ export function BuildSimulator({
         </p>
       )}
 
-      {/* -- Result, pinned under the site header through every step ---- */}
       <SummaryBar
         result={result}
         heroName={hero?.name ?? null}
@@ -611,11 +594,6 @@ export function BuildSimulator({
 const stepButton =
   "bevel-sm inline-flex min-h-11 items-center gap-2 border border-night-700 px-4 py-2 text-sm text-chalk-300 transition-colors hover:border-gold-500/60 hover:text-gold-400 disabled:pointer-events-none disabled:opacity-40";
 
-/**
- * The computed build, in one pinned row: who, at what level, with how many
- * items, and the handful of figures a build is judged on. It is the answer the
- * tool exists for, so it never leaves the screen while the build is edited.
- */
 /** One piece of the build in the pinned bar: an item slot, the emblem, the spell. */
 interface Piece {
   /** Name, for the tooltip and for screen readers; null for an empty slot. */

@@ -1,21 +1,6 @@
 /**
  * Reading a screenshot of one of the Showcase's collection points overviews
  * (Profile > Showcase > Collection), after the OCR has turned it into words.
- *
- * The skin panel lists seven counted rows, from Legend to painted skins, each
- * with "owned/total" then the row's points, and a shining row that has only
- * points. The two other panels, the in-match items (ten rows) and the
- * out-of-match items (seven rows), have the same layout, but their items are
- * worth varying points: only the rows' points and the panel's total are read
- * there (`readItems`), and `readPanel` tells the three apart.
- * Nothing here reads the tier names: they change with the client's language.
- * The rows are recognised by their numbers and their order, and checked
- * against what the game is known to do: a row's points are its owned count
- * times the tier's points, the header total is the sum of the rows, and the
- * "skin collection" line is the sum of the counts.
- *
- * Pure module: the OCR runs in the browser (`showcase-ocr-client.ts`), the
- * parser is tested on its output.
  */
 
 import { POINTS, type PointGroup, type Tier } from "./account-value";
@@ -203,8 +188,7 @@ function rowOn(c: Candidate, tier: ReadTier, catalog: Partial<Record<Tier, numbe
 /**
  * The seven rows, read from the OCR words. The candidates are matched to the
  * tiers in reading order (each tier on a lower line than the one before),
- * keeping the matching that checks the most rows. Null when fewer than four
- * rows could be placed: not a Showcase panel, or an unreadable one.
+ * keeping the matching that checks the most rows.
  */
 export function readShowcase(words: readonly OcrWord[], catalog: Partial<Record<Tier, number>> = {}): ShowcaseReading | null {
   const lines = linesOf(words.filter((w) => /\d/.test(w.text)));
@@ -307,13 +291,7 @@ export interface ItemsReading {
   header: { value: number; matches: boolean } | null;
 }
 
-/**
- * The rows of an item panel: lines holding a count token then a number. A
- * row's points may carry a stray digit before them (the coin icon), which only
- * the header total can tell: of every way to read the rows, with or without
- * that digit, the one whose sum is the header is kept, the fewest digits
- * dropped first. Null when fewer than five rows were found.
- */
+/** The rows of an item panel: lines holding a count token then a number. */
 export function readItems(words: readonly OcrWord[]): ItemsReading | null {
   const lines = linesOf(words.filter((w) => /\d/.test(w.text)));
   type Row = { line: number; x: number; height: number; owned: number | null; total: number | null; options: number[] };
@@ -383,12 +361,7 @@ const bits = (n: number) => n.toString(2).replace(/0/g, "").length;
 
 export type PanelReading = { kind: "skins"; reading: ShowcaseReading } | { kind: "items"; reading: ItemsReading };
 
-/**
- * Which of the three panels a screenshot shows, read. The skin panel is the
- * one whose rows check against the tiers' points (a row with something
- * owned, since an empty row checks against any tier); an item panel's rows
- * check against nothing but their total. Null when neither reads.
- */
+/** Which of the three panels a screenshot shows, read. */
 export function readPanel(words: readonly OcrWord[], catalog: Partial<Record<Tier, number>> = {}): PanelReading | null {
   const skins = readShowcase(words, catalog);
   const items = readItems(words);

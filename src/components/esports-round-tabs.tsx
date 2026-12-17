@@ -13,11 +13,8 @@ export interface RoundTab {
 }
 
 /**
- * One round at a time, for a phone (and for long lists of weeks): a strip of
- * tabs that scrolls sideways, the selected round's matches under it, and
- * previous / next buttons at the bottom so the reader goes through the
- * tournament like a broadcast. The panels are drawn on the server; this only
- * shows one. Keyboard: arrows, Home and End move between tabs (ARIA tabs).
+ * The panels are server-rendered; this only shows one. Arrows, Home and End
+ * move between tabs (ARIA tabs).
  */
 export function RoundTabs({
   tabs,

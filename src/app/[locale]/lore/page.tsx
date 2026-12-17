@@ -22,7 +22,6 @@ import { factionsLore, heroNames, pairsOf, pairsFeatured, regionOf, regionsLore,
 
 type Params = { params: Promise<{ locale: Locale }> };
 
-/** Heroes for whom the wiki publishes a story or a narrative profile. */
 function countStories(locale: Locale): number {
   const h = stories(locale);
   return regionsLore.reduce((n, r) => n + r.heroes.filter((x) => h[x.slug]?.lore.length || h[x.slug]?.profile).length, 0);
@@ -56,7 +55,6 @@ export default async function LorePage({ params }: Params) {
   const nameRegion = (name: string) => heroLabel(t, "region", name)!;
   const pairs = pairsOf(locale);
   const featured = pairsFeatured(pairs, 8);
-  // Two-hero factions stay on the region pages: the hub keeps the largest ones.
   const factions = factionsLore(locale, 3);
   const total = regionsLore.reduce((n, r) => n + r.heroes.length, 0);
   const heroCount = (n: number) => t(n === 1 ? "pages.lore.nHeroes1" : "pages.lore.nHeroes", { n });
@@ -84,8 +82,6 @@ export default async function LorePage({ params }: Params) {
       />
 
       <div className="page-wrap space-y-16 py-12">
-        {/* The map of the Land of Dawn: one landscape per region, the most
-            populated one drawn largest, its heroes in a row at its foot. */}
         <section id="regions" className={ENTRANCE}>
           <SectionTitle lead={t("pages.lore.regionsLead")}>{t("pages.lore.regionsTitle")}</SectionTitle>
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
@@ -143,7 +139,6 @@ export default async function LorePage({ params }: Params) {
         {factions.length > 0 && (
           <section id="factions">
             <SectionTitle lead={t("pages.lore.factionsLead")}>{t("pages.lore.factionsTitle")}</SectionTitle>
-            {/* A faction is a group photo: its members' portraits shoulder to shoulder, the names under it as links. */}
             <ul className="grid grid-cols-1 gap-4 md:grid-cols-[1.4fr_1fr_1fr]">
               {factions.map((f) => {
                 const members = f.heroes.flatMap((s) => {

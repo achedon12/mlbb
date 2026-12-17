@@ -18,16 +18,8 @@ import { NotFoundPage } from "@/components/not-found-page";
 type Params = { params: Promise<{ locale: Locale }> };
 
 /**
- * The bot's landing page: what it does, shown with the bot's own replies
- * (`public/bot/`, rendered by `bot/listing/render.mjs` from its embed
- * builders), its commands by family as indexable text, the permissions it
- * asks for, the FAQ, and the "Add to Discord", "Join the server" and "Vote"
- * buttons.
- *
- * Built only when the application id is set at build time (otherwise 404,
- * like every bot page). The live server count is the one database read of a
- * public page: cached, and the page itself is regenerated every ten
- * minutes at most.
+ * The bot's landing page, built only when the application id is set at build time. The live server
+ * count is the one database read of a public page, hence the revalidation.
  */
 export const revalidate = 600;
 
@@ -41,7 +33,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: t("pages.bot.metaTitle"),
     description: t("pages.bot.metaDescription"),
     path: PATH,
-    // Its own card (opengraph-image.tsx): a share shows the bot, in the current brand.
     card: true,
     keywords: [
       "mobile legends discord bot",
@@ -58,7 +49,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 const PERMISSIONS = ["view", "send", "threads", "embed", "attach", "history", "emojis", "reactions"] as const;
 
-/** The replies shown, with their size (the files are 1440 px wide, drawn at 2x). */
+/** Files are 1440 px wide, drawn at 2x. */
 const SHOWCASE = [
   { key: "heroes", file: "screenshot-hero", width: 1440, height: 1631 },
   { key: "builds", file: "screenshot-counter", width: 1440, height: 812 },
@@ -163,7 +154,6 @@ export default async function BotPage({ params }: Params) {
             {t("pages.bot.dashboard")} →
           </Link>
         </div>
-        {/* Dex introduces the bot: on Discord, the bot is him (Dex MLBB, his face as its avatar). */}
         <p className="dex-bubble mt-5 max-w-md font-heading text-lg font-semibold leading-snug text-chalk-100">
           {t("pages.bot.dexLine")}{" "}
           <Link href="/dex" className="whitespace-nowrap text-gold-400 transition-colors hover:text-gold-300">
@@ -192,7 +182,6 @@ export default async function BotPage({ params }: Params) {
                   width={s.width / 2}
                   height={s.height / 2}
                   sizes="(min-width: 768px) 460px, calc(100vw - 2rem)"
-                  // The first one is the page's largest image, in view on a desktop.
                   priority={i === 0}
                   className="bevel-lg h-auto w-full shadow-[0_24px_60px_-30px_rgb(0_0_0/calc(0.9*var(--shadow-strength)))] transition-[translate] duration-300 hover:-translate-y-0.5"
                 />

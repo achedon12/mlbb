@@ -4,19 +4,9 @@ import { MEASURED_RANKS, type MeasuredRank } from "./measured-ranks";
 
 /**
  * Address of a share image ("Partager en image"): what a build, a draft, the
- * tier list, a MLBBdle result, a quiz result (or the challenge to beat it)
- * or a patch recap looks like as a branded PNG, drawn by `/api/share/<kind>`
+ * tier list, a MLBBdle result, a quiz result (or the challenge to beat it) or a
+ * patch recap looks like as a branded PNG, drawn by `/api/share/<kind>`
  * (`src/app/api/share/[kind]/route.ts`).
- *
- * Everything the image shows comes from its query string, checked here
- * against the catalog the caller passes: hero, item and patch slugs must be
- * known, numbers stay in their range, nothing else is accepted. The image
- * never reads a URL, a free text or a picture from the request; it only
- * draws the site's own data and artwork. One canonical query per image
- * (`shareQuery`), so the route can send any other spelling to it and the
- * cache holds one copy of each.
- *
- * Pure module: the browser builds the address with it, the server reads it.
  */
 
 export const SHARE_KINDS = ["build", "draft", "tier-list", "mlbbdle", "recap", "quiz"] as const;

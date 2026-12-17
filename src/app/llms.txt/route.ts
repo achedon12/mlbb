@@ -1,9 +1,6 @@
 import { llmsIndex } from "@/lib/llms";
 
-/**
- * /llms.txt: site overview for language models (https://llmstxt.org). The
- * text is built in `src/lib/llms.ts`, next to `/llms-full.txt`'s.
- */
+/** https://llmstxt.org; text built in `src/lib/llms.ts`. */
 export const dynamic = "force-static";
 
 export function GET() {

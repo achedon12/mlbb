@@ -17,10 +17,8 @@ const fitting = (candidates: string[], fits: (text: string) => boolean) =>
 
 /**
  * Title and description for search results, named after the heroes who build
- * the item the most at high ranks (`topBuilders`): searches read "item + hero
- * + build". Three heroes, then fewer while the title followed by the site name
- * or the description runs past what results show. Without such heroes, a
- * generic title and the page's lead as description, shortened when too long.
+ * the item the most at high ranks (`topBuilders`): searches read "item + hero +
+ * build".
  */
 export function metaItem(
   locale: Locale,

@@ -5,12 +5,6 @@ import { buildMonths, isMonth, isProvisionalSkin, monthOfRelease, type EventMont
 import { anchorsGallery, heroGallery } from "./hero-skins";
 import { normalizeNameSkin } from "./utils";
 
-/**
- * Events calendar, server side: the wiki's monthly lists (`scripts/events.mjs`)
- * resolved against the skin catalogue, then completed with the other skins
- * released that month.
- */
-
 type WikiList = "starlight" | "collector";
 
 interface RawEntry {
@@ -26,18 +20,14 @@ export interface ListSource {
   title: string;
   url: string;
   revision: number;
-  /** Last edit of the page on the wiki, ISO. */
   modified: string;
 }
 
-/** An event the official patch notes date, start and end (`patchEvents` in the script). */
 export interface PatchEvent {
   name: string;
   start: string;
   end: string;
-  /** Version of the notes that give it. */
   patch: string;
-  /** The notes' line, in English. */
   text: string;
 }
 
@@ -53,17 +43,12 @@ interface EventsFile {
 const data = eventsData as unknown as EventsFile;
 
 export const eventSources = data.sources;
-/** Data date: "this month" and "released" are judged against it, not against the build date. */
+/** Judged against the data date, not the build date. */
 export const referenceDate = dateReference;
 
-/** Label the series carries in the catalogue, for a skin only the list knows. */
 const SERIES: Record<WikiList, string> = { starlight: "StarLight", collector: "Collector" };
 
-/**
- * Skin of a list entry: the catalogue's (by id, else by name), with the
- * list's month; otherwise the lone illustration from the hero's gallery,
- * without rarity or price, which the catalogue does not have yet.
- */
+/** Falls back to the hero's lone illustration, without rarity or price, when the catalogue lacks it. */
 function resolve(e: RawEntry, list: WikiList): EventSkin | null {
   if (!e.hero || !e.skin) return null;
   const hero = heroesBySlug.get(e.hero);
@@ -103,7 +88,7 @@ function resolve(e: RawEntry, list: WikiList): EventSkin | null {
 
 let cache: EventMonth[] | null = null;
 
-/** Months with at least one skin, newest first; an upcoming month is only there when a list announces it. */
+/** An upcoming month is only there when a list announces it. */
 export function eventMonths(): EventMonth[] {
   if (cache) return cache;
   const lists: ListEntry[] = [];
@@ -121,17 +106,15 @@ export function eventMonths(): EventMonth[] {
   return cache;
 }
 
-/** Events dated by the patch notes, oldest first. */
 export const patchEvents = (): PatchEvent[] => data.patchEvents ?? [];
 
-/** Keys of the months that have a page, newest first: "2026-08". For the sitemap too. */
 export const monthKeys = () => eventMonths().map((m) => m.month);
 
 export function monthByKey(key: string): EventMonth | null {
   return isMonth(key) ? (eventMonths().find((m) => m.month === key) ?? null) : null;
 }
 
-/** Sources to cite for a month: the lists that say something about it, "no Collector" included. */
+/** "No Collector" statements included. */
 export function sourcesForMonth(month: string): ListSource[] {
   return (["starlight", "collector"] as const)
     .filter((l) => data[l].some((e) => e.month === month))

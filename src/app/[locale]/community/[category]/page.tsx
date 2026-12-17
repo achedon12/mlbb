@@ -17,11 +17,7 @@ import { databaseConfigured } from "@/lib/db";
 import { paging } from "@/lib/pager";
 import { cn } from "@/lib/utils";
 
-/**
- * One forum category: its threads, pinned first, latest activity or most
- * upvoted, twenty a page. The first page in the default order is the one
- * indexed; the other orders and pages point engines back to it.
- */
+/** Only the first page in the default order is indexed. */
 export const dynamic = "force-dynamic";
 
 type Params = {

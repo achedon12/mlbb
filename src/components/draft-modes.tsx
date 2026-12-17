@@ -10,10 +10,8 @@ import type { MeasuredRank } from "@/lib/measured-ranks";
 import { cn } from "@/lib/utils";
 
 /**
- * The two modes of the draft page: the assistant (enemy lineup to suggested
- * picks) and the simulator (a whole draft against a bot). The mode lives in
- * the address (`?mode=simulator`), read after mount: the page stays static
- * and a link opens the simulator directly.
+ * The mode lives in the address (`?mode=simulator`), read after mount so the
+ * page stays static.
  */
 type Mode = "assistant" | "simulator";
 const MODES: Mode[] = ["assistant", "simulator"];
@@ -31,9 +29,8 @@ export function DraftModes({
 }) {
   const t = useT();
   const [mode, setMode] = useState<Mode>("assistant");
-  // The simulator only mounts once opened: it loads the rank's measurements,
-  // useless to whoever never opens it. Then it stays mounted, so a trip
-  // through the assistant does not lose the draft in progress.
+  // Mounted only once opened (it loads the rank's measurements), then kept
+  // mounted so the draft survives a trip to the assistant.
   const [simulatorOpened, setSimulatorOpened] = useState(false);
   const tabs = useRef<Partial<Record<Mode, HTMLButtonElement | null>>>({});
 

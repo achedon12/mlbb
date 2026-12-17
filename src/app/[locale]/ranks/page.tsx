@@ -31,13 +31,6 @@ import { cn } from "@/lib/utils";
 import motion from "@/components/catalogue-motion.module.css";
 import { inkStyle } from "@/lib/theme";
 
-/**
- * Rank system: the ladder from Warrior to Mythical Immortal, its divisions,
- * its stars and its points, then what our measurements say about each rank
- * slice (the heroes that win the most there). The structure comes from
- * `rank-scale.ts`, the rates from the tier list: the page follows the
- * syncs without any touch-up.
- */
 type Params = { params: Promise<{ locale: Locale }> };
 
 const PATH = "/ranks";
@@ -51,15 +44,13 @@ const SECTIONS = [
   ["season", "seasonTitle"],
 ] as const;
 
-/** Legend has no rank name in the catalog: we reuse that of its measurement slice. */
+/** Legend has no rank name in the catalog: reuse its measurement slice's. */
 const nameTier = (t: T, key: string) => (key === "legend" ? t("measuredRanks.legend") : t(`rankNames.${key}`));
 
 const pathTierList = (r: MeasuredRank) => (r === "all" ? "/tier-list" : `/tier-list/${r}`);
 
-/** Points that open a mythic tier, read from the ladder rather than written in the labels. */
 const thresholdMythic = (key: string) => SCALE.find((p) => p.key === key)?.points?.min ?? 0;
 
-/** The heroes that win the most in a rank slice, excluding samples that are too thin. */
 function best(rank: MeasuredRank) {
   return rankingOfRank(rank)
     .filter((e) => !e.lowSample)
@@ -89,7 +80,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 function Emblem({ tier, size = 56 }: { tier: TierScale; size?: number }) {
   const { image, color } = tierAppearance(tier);
-  // The rank name is written next to it: the emblem is decorative.
   if (image) {
     return (
       <Image
@@ -147,7 +137,6 @@ export default async function RanksPage({ params }: Params) {
     },
   };
 
-  /** The five heroes that win the most in a rank slice, as one card. */
   const cardRank = (r: MeasuredRank) => {
     const list = best(r);
     if (!list.length) return null;
@@ -200,7 +189,7 @@ export default async function RanksPage({ params }: Params) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
-      {/* Section anchors before they were named in English, still found in shared links. */}
+      {/* Old section anchors, still found in shared links. */}
       <OpenAnchor aliases={{ echelle: "scale", tableau: "table", heros: "heroes", saison: "season" }} />
       <PageHeader title={title} lead={t("pages.ranks.lead")}>
         <FreshnessLine locale={locale} className="mt-3" />
@@ -218,12 +207,6 @@ export default async function RanksPage({ params }: Params) {
           <BlockTitle id="scale" intro={t("pages.ranks.scaleIntro", { n: SCALE.length })}>
             {t("pages.ranks.scaleTitle")}
           </BlockTitle>
-          {/*
-            The ladder itself: each rank one step higher than the one before,
-            its emblem growing as it climbs, from Warrior at the foot to
-            Mythical Immortal at the top. On a phone the steps stack, the
-            highest last, as the climb reads down the screen.
-          */}
           <ol className={cn("mt-8 grid grid-cols-2 gap-2 sm:grid-cols-5 sm:gap-3 xl:flex xl:items-end xl:gap-2", motion.ladder)}>
             {SCALE.map((p, i) => {
               const { color } = tierAppearance(p);
@@ -291,12 +274,6 @@ export default async function RanksPage({ params }: Params) {
           <BlockTitle id="table" intro={t("pages.ranks.tableIntro")}>
             {t("pages.ranks.tableTitle")}
           </BlockTitle>
-          {/*
-            Six columns need 40 rem: the table used to sit in a horizontal
-            scroller a phone had to drag. `CardsTable` turns each rank into a
-            card below `sm`, and the whole reference table waits behind a
-            summary line — the rules are checked, not read through.
-          */}
           <Foldable label={t("pages.ranks.openTable")} className="mt-5">
             <CardsTable
               t={t}
@@ -395,11 +372,6 @@ export default async function RanksPage({ params }: Params) {
           <BlockTitle id="heroes" intro={t("pages.ranks.heroesIntro", { n: TOP })}>
             {t("pages.ranks.heroesTitle")}
           </BlockTitle>
-          {/*
-            Six lists of five heroes is three screens of a phone for one
-            reading: the combined ranking answers the question, the rank by
-            rank breakdown is the follow-up. It stays in the document, folded.
-          */}
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {RANKS_CLASSES.slice(0, 1).map((r) => cardRank(r))}
           </div>

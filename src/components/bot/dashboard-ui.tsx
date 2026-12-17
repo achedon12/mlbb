@@ -8,13 +8,8 @@ import { cn } from "@/lib/utils";
 import { HELP } from "./form-classes";
 
 /**
- * Building blocks of the bot dashboard's settings form: the section cards,
- * their on/off/attention badge, the form controls' look, and the toasts.
- * Kept apart so each part of the form (`settings-form.tsx`,
- * `greetings-fieldset.tsx`, `auto-roles-fieldset.tsx`) reads the same.
- *
- * Contrast: labels are chalk-100/200 and help text chalk-400 on night-900
- * (over 7:1 and 6:1), errors blood-400 (5.6:1), never below WCAG AA.
+ * Contrast: labels chalk-100/200 and help chalk-400 on night-900 (over 7:1 and
+ * 6:1), errors blood-400 (5.6:1), never below WCAG AA.
  */
 
 export { BUTTON, FIELD, HELP, LABEL, PRIMARY, SECONDARY } from "./form-classes";

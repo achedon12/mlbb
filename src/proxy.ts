@@ -6,23 +6,8 @@ import { clientAddress } from "@/lib/client-address";
 import { signInRedirect } from "@/lib/sign-in-gate";
 
 /**
- * Two roles:
- *
- * 1. **Language** — the site lives under a language prefix (`/fr`, `/en`…). An
- *    address without a prefix is redirected to the visitor's language, chosen
- *    from their cookie, otherwise from the `Accept-Language` header, otherwise the
- *    default language. Internal links therefore do not need to carry the language:
- *    the redirect restores it, and the cookie keeps it. An account page
- *    reached with no login cookie at all goes straight to the sign-in
- *    (`lib/sign-in-gate.ts`).
- *
- * 2. **API rate limiting** — a fixed window per IP address smooths out
- *    abuse, without external state.
- *
- * 3. **API measurement** — every call to the public API is reported to
- *    Matomo (`lib/api-tracking.ts`). Here rather than in the route handlers:
- *    the static routes are served from the cache without their handler
- *    running, while the proxy sees every request.
+ * Language prefix redirects, per-IP API rate limiting, and API hit tracking. Tracking lives here
+ * because cached static routes never run their handler, while the proxy sees every request.
  */
 
 // ── Rate limiting ──────────────────────────────────────────────────
@@ -38,23 +23,14 @@ function countApiCall(request: NextRequest, event: NextFetchEvent, status?: numb
   );
 }
 
-/**
- * The Discord bot's internal API is called from a single address, the bot
- * container's, far more than 90 times a minute at busy hours. Those routes
- * check their HMAC signature and carry their own, higher limit
- * (`src/lib/bot/internal.ts`). The vote webhooks stay under this one.
- */
+/** The bot's HMAC-signed internal routes have their own, higher limit (`src/lib/bot/internal.ts`). */
 const isBotInternal = (path: string) => path.startsWith("/api/bot/") && !path.startsWith("/api/bot/votes/");
 
 function rateLimitApi(request: NextRequest, event: NextFetchEvent) {
-  // `/api/support` only reads two environment variables and is fetched once
-  // per page load by every visitor: counting it would spend their API budget
-  // on the donation links and fill the API statistics with page views.
+  // `/api/support` is fetched on every page load: counting it would spend visitors' API budget.
   const path = request.nextUrl.pathname;
   if (path === "/api/health" || path === "/api/support" || isBotInternal(path)) return NextResponse.next();
-  // The address nginx saw: a caller rotating a forged left-most entry
-  // would otherwise get a fresh window on every request. Requests without
-  // a trustworthy address share one window, which errs on the strict side.
+  // The address nginx saw, so a forged left-most entry cannot get a fresh window per request.
   const ip = clientAddress(request.headers) ?? "unknown";
   const now = Date.now();
   const bucket = buckets.get(ip);
@@ -63,8 +39,7 @@ function rateLimitApi(request: NextRequest, event: NextFetchEvent) {
   } else {
     bucket.count += 1;
     if (bucket.count > MAX_PER_WINDOW) {
-      // Only the first refusal of a window is counted: a client hammering
-      // the API would otherwise turn the rate limit into a flood of hits.
+      // Only the first refusal of a window is tracked, so hammering does not flood the stats.
       if (bucket.count === MAX_PER_WINDOW + 1) countApiCall(request, event, 429);
       const retryAfter = Math.max(1, Math.ceil((bucket.reset - now) / 1000));
       return NextResponse.json(
@@ -93,10 +68,8 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
 
   if (pathname.startsWith("/api/")) return rateLimitApi(request, event);
 
-  // Path already prefixed with a language: let it through, cookie up to date.
   const first = pathname.split("/")[1];
   if (isLocale(first)) {
-    // An account page reached with no login at all: straight to the sign-in.
     const signIn = signInRedirect(pathname, (name) => request.cookies.has(name));
     let response = NextResponse.next();
     if (signIn) {
@@ -112,7 +85,6 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
     return response;
   }
 
-  // Otherwise redirect to the visitor's language, keeping the path.
   const locale = preferredLocale(request);
   const url = request.nextUrl.clone();
   url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
@@ -122,8 +94,6 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
 }
 
 export const config = {
-  // Everything except Next's internal files, static assets and the
-  // root files served as is (sitemap, robots, feeds, images…).
   matcher: [
     "/((?!_next/|.*\\..*|feed\\.xml|sitemap\\.xml|robots\\.txt|opengraph-image|manifest\\.webmanifest|icon).*)",
     "/api/:path*",

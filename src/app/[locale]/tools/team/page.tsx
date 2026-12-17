@@ -29,8 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function TeamPage({ params }: Params) {
   const { locale } = await params;
   const t = createT(locale);
-  // The `heroData` catalog stays on the server: the three damage labels
-  // leave already resolved.
+  // The `heroData` catalog stays on the server: damage labels leave resolved.
   const damage = (key: TypeDamage) => heroLabel(t, "damage", key) ?? key;
 
   return (

@@ -9,18 +9,8 @@ import { DEFAULT_LOCALE, type Locale } from "@/i18n/config";
 
 /**
  * Long-form guides: strategy (laning, objectives, drafting…) and one guide per
- * lane.
- *
- * They are Markdown files in `content/<locale>/guides/`, written in French and
- * translated by `npm run translate:articles`, like the news. Unlike a news
- * post, a guide is kept up to date rather than dated: its file name is its
- * address, and its front matter carries an `updated` date, its kind, its order
- * on the hub, the guides it leads to and the tools it uses.
- *
- * A role guide holds two markers, `<!-- guide:heroes -->` and
- * `<!-- guide:kit -->`, where the page inserts the lane's heroes and builds
- * read from the latest measurements: the text never names a "best hero" that
- * the next patch would make wrong.
+ * lane. They are Markdown files in `content/<locale>/guides/`, written in
+ * French and translated by `npm run translate:articles`, like the news.
  */
 const ROOT = path.join(process.cwd(), "content");
 const SECTION = "guides";
@@ -221,8 +211,7 @@ export type GuidePart = { type: "html"; html: string } | { type: "block"; block:
 /**
  * A guide's body as HTML parts, cut at the live block markers. Headings carry
  * the anchors of `guideHeadings`, counted across the whole guide so that the
- * table of contents and the parts agree. The HTML still has to go through
- * `cleanGuideHtml`, which localizes internal links.
+ * table of contents and the parts agree.
  */
 export function renderGuide(markdown: string): GuidePart[] {
   const allocate = anchorAllocator();

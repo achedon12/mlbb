@@ -41,14 +41,8 @@ const CLASS_CHOICE =
   "bevel-sm w-full border border-night-700 bg-night-900 px-3 py-2 text-sm text-chalk-100 outline-none transition-colors focus:border-gold-500";
 
 /**
- * Calendar explorer: search and filters (hero, role, series, rarity, year) on
- * every released skin.
- *
- * Without a filter, it shows the overview rendered by the server
- * (`children`). The skin index is only requested on the first interaction
- * with the filters, or right away when the address carries some
- * (`?serie=Collector`): filters go through the URL, which makes a view
- * shareable.
+ * Without a filter it shows the server overview (`children`). The skin index is
+ * fetched on first filter interaction, or at once when the URL carries filters.
  */
 export function SkinExplorer({
   heroes,
@@ -78,9 +72,8 @@ export function SkinExplorer({
     setLimit(STEP);
   };
 
-  // Same principle as the hero catalogue: the URL is only read after mount
-  // (server and hydration start empty), then every change is written back
-  // to it.
+  // As in the hero catalogue: the URL is read after mount (server and hydration
+  // start empty), then written back.
   const rise = useRef(false);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);

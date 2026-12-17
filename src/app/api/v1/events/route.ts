@@ -5,18 +5,10 @@ import { eventMonths, referenceDate } from "@/lib/events-server";
 import { site } from "@/lib/site";
 import { createT } from "@/i18n/translations";
 
-/**
- * The month's events and the ones announced after it, oldest first: the
- * StarLight skin and the Collector skins of each month, as the events page
- * lists them. A month runs from its first day to its last (UTC): the
- * StarLight renews on the 1st, and the wiki dates the Collector draw to the
- * month only. `?locale=` picks the language of the names.
- */
-// Reads `?locale=`: a static response would ignore it.
+/** A month runs on UTC days: StarLight renews on the 1st, and the wiki dates Collector draws to the month only. */
 export const dynamic = "force-dynamic";
 
 const firstDay = (month: string) => `${month}-01T00:00:00.000Z`;
-/** Last millisecond of the month: the first of the next one, minus one. */
 const lastDay = (month: string) => new Date(Date.parse(firstDay(shiftMonth(month, 1))) - 1).toISOString();
 
 export function GET(request: Request) {

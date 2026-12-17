@@ -6,14 +6,7 @@ import { createThread } from "@/lib/community/store";
 import { heroesBySlug } from "@/lib/data";
 import { log } from "@/lib/log";
 
-/**
- * Starts a forum thread, signed-in players only:
- * `{ category, title, body, heroes? }` (Markdown body, up to 5 hero slugs).
- * Answers 201 `{ id, path }`. Refusals: 400 a field (`error` names it), 401
- * not signed in, 403 other origin or banned, 409 the same text again, 413
- * and 415 body, 422 the word or link filter (`blocked`, `spam`, `links`,
- * `newAccountLinks`), 429 too fast or the daily cap (`day`), 503 storage.
- */
+/** Starts a thread (signed-in players). Word and link filters, rate and daily caps apply. */
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {

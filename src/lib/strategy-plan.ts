@@ -1,19 +1,6 @@
 import { decodeText, encodeText } from "./link-code";
 
-/**
- * Strategy planner: the plan drawn over the map, its edit history and its
- * link.
- *
- * A plan is a list of elements on a 1000 x 1000 board (the map's 100 x 100
- * plan, at a tenth of a unit): heroes of both teams, objective markers,
- * arrows, freehand lines and text labels. Every operation returns a new
- * plan; the history keeps the previous ones for undo and redo.
- *
- * The link carries the whole plan after `#plan=`, never sent to a server: a
- * short text (one element per line, numbers only, lines as deltas), then
- * compressed and base64url by `link-code`. Pure module, no data: the page
- * passes the roster, and the tests run without it.
- */
+/** Strategy planner: the plan drawn over the map, its edit history and its link. */
 
 export const BOARD = 1000;
 export type Team = "blue" | "red";
@@ -200,10 +187,9 @@ export function redo(h: History): History {
 // -- Link ---------------------------------------------------------------
 
 /**
- * One line per element, fields separated by commas:
- * `h,slug,b|r,x,y` · `m,key,x,y` · `t,color,x,y,text` · `a,color,x1,y1,x2,y2`
- * · `l,color,x0,y0,dx1,dy1,…`. The text is percent-encoded, so it carries no
- * comma or line break; the first line is the format version.
+ * One line per element, fields separated by commas: `h,slug,b|r,x,y` ·
+ * `m,key,x,y` · `t,color,x,y,text` · `a,color,x1,y1,x2,y2` ·
+ * `l,color,x0,y0,dx1,dy1,…`.
  */
 const VERSION = "p1";
 

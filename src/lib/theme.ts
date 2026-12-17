@@ -1,16 +1,7 @@
 /**
- * Light or dark: the visitor's choice of theme.
- *
- * By default ("auto") the site follows the system, through CSS alone
- * (`prefers-color-scheme`, globals.css): no script is needed for it, and
- * nothing flashes. A visitor who forces a theme in the footer has it kept in
- * `localStorage`; a tiny inline script (`THEME_SCRIPT`, in the <head>) writes
- * it as `data-theme` on <html> before the first paint, so a forced theme
- * does not flash either.
- *
- * The decisions are pure functions, tested without a browser; the storage
- * access is guarded: with storage blocked, the choice holds for the open
- * page only.
+ * Light or dark: the visitor's choice of theme. By default ("auto") the site
+ * follows the system, through CSS alone (`prefers-color-scheme`, globals.css):
+ * no script is needed for it, and nothing flashes.
  */
 
 import type { CSSProperties } from "react";
@@ -43,10 +34,8 @@ export function themeColorFor(preference: ThemePreference, media: string | null)
 }
 
 /**
- * Run first in the <body>, before anything is painted: applies a forced
- * theme, `data-theme` and the `theme-color` tags of the head. Kept tiny and
- * self-contained (no import can run there); it mirrors `parseTheme` and
- * `applyTheme`. On "auto" it does nothing: CSS follows the system.
+ * Run first in the <body>, before anything is painted: applies a forced theme,
+ * `data-theme` and the `theme-color` tags of the head.
  */
 export const THEME_SCRIPT =
   `try{var t=localStorage.getItem(${JSON.stringify(THEME_KEY)});if(t==="light"||t==="dark"){` +

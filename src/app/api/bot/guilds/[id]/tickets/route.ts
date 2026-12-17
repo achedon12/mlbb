@@ -3,14 +3,7 @@ import { ok, readSigned, refusal, withDatabase } from "@/lib/bot/internal";
 import { isSnowflake } from "@/lib/bot/public";
 import { MAX_ACTIVE_TICKETS, ticketRow, ticketSaveInput, ticketView } from "@/lib/bot/support";
 
-/**
- * Support tickets of a server. GET: every one not deleted, for
- * the bot after a restart (it goes on with the open ones and deletes the
- * channels of the closed ones once due). POST `{ ticket }`: saved as it now
- * stands, keyed by its channel. A second ticket of the same member and
- * category while one is still there is refused (409), as is a channel id
- * that belongs to another server's ticket.
- */
+/** A second ticket of the same member and category is refused (409), as is another server's channel id. */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ id: string }> };

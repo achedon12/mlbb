@@ -16,14 +16,7 @@ import { requestTime } from "@/lib/community/server";
 import { openDataReports } from "@/lib/data-reports-server";
 import { databaseConfigured } from "@/lib/db";
 
-/**
- * Moderation queue of the community: open reports, one entry per target,
- * the most reported first, with the decisions at hand; the error reports
- * on the data pages, oldest first; the accounts banned; the log of what
- * moderators did. Moderators are the bot's super admins
- * (Discord login, BOT_SUPER_ADMIN_IDS), checked on every request; anyone
- * else gets the same 404 as a missing page.
- */
+/** Moderators are BOT_SUPER_ADMIN_IDS, checked on every request; anyone else gets the plain 404. */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<{ login?: string }> };

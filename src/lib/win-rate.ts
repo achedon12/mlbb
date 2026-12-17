@@ -1,16 +1,7 @@
 /**
- * Win rate calculator.
- *
- * The game shows a rounded rate and a number of games; from them we derive the
- * number of wins (an integer: a game is won or lost), then what it
- * takes to reach the target. For `n` games and `v` wins, a
- * target `t` requires `x` wins in a row such that (v + x) / (n + x) >= t,
- * i.e. x = ceil((t·n − v) / (1 − t)).
- *
- * All percentages are converted to integer hundredths of a point (48.53% gives
- * 4853): the computation stays exact. With floats, 99.9% over 10 games at 50%
- * gave 4991 wins instead of 4990 — the mistake made by the community
- * API that served as reference.
+ * Win rate calculator. The game shows a rounded rate and a number of games;
+ * from them we derive the number of wins (an integer: a game is won or lost),
+ * then what it takes to reach the target.
  */
 
 /** Precision used: two decimals, like the game's display. */

@@ -10,12 +10,7 @@ import { inkStyle } from "@/lib/theme";
 /** The skin's full artwork, when the catalogue holds one under its name: never a provisional one. */
 export const eventArt = (s: EventSkin) => skinArt(s.hero, s.name);
 
-/**
- * A headline skin of the month (StarLight, Collector): its full artwork as a
- * poster tile, the skin's name in the display face over it, its hero above,
- * the rarity in its own colour under. Without an artwork, the shop portrait
- * stands at the right of the frame.
- */
+/** Without an artwork, the shop portrait stands at the right of the frame. */
 export function FeatureSkin({
   skin,
   card,

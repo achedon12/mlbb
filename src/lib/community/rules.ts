@@ -23,18 +23,12 @@ import {
 
 export * from "./constants";
 
-/**
- * Community area: the request schemas (zod) of the API routes, kept apart
- * from `constants.ts` so the browser forms do not ship zod. Pure, no I/O.
- */
+/** Kept apart from `constants.ts` so the browser forms do not ship zod. */
 
-/** A search query as stored in the address: one line, at most 100 characters. */
 export function readQuery(value: string | string[] | undefined): string {
   if (typeof value !== "string" || !value) return "";
   return [...cleanText(value, false)].slice(0, 100).join("");
 }
-
-// -- Text ------------------------------------------------------------------
 
 const text = (min: number, max: number, multiline: boolean) =>
   z
@@ -78,14 +72,12 @@ export const reportInput = z
   })
   .strict();
 
-/** Heroes kept from a tag list: known slugs only, each once, in order. */
 export function knownHeroes(slugs: readonly string[], known: { has(slug: string): boolean }): string[] {
   return [...new Set(slugs)].filter((s) => known.has(s)).slice(0, HERO_TAGS_MAX);
 }
 
-/** In-game id, with the server in brackets or after a space: `12345678 (1234)`. */
 const GAME_ID = /^(\d{5,12})(?:\s*\(?\s*(\d{3,6})\s*\)?)?$/;
-/** Discord username (2 to 32 of a-z 0-9 _ .), or a legacy `name#1234`. */
+/** Or a legacy `name#1234`. */
 const DISCORD = /^(?:[a-z0-9_.]{2,32}|[^@#:`\s][^@#:`]{0,30}[^@#:`\s]#\d{4})$/i;
 
 const optionalText = (max: number) =>
@@ -120,7 +112,6 @@ export const cardInput = z
   }));
 export type CardInput = z.infer<typeof cardInput>;
 
-/** Name of the first field a zod error points at, for the form to show. */
 export function firstField(error: z.ZodError): string {
   const head = error.issues[0]?.path[0];
   return typeof head === "string" ? head : "invalid";

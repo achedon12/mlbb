@@ -10,26 +10,10 @@ import { cn } from "@/lib/utils";
 import { Dex } from "./mascot";
 
 /**
- * The donation links (Ko-fi, PayPal.me), discreet by design: never a popup or
- * an overlay, always in the flow of the page.
- *
- * - Always there: a link in the footer, an item in the header's Community
- *   menu, a block on the About page.
- * - A card at a moment of satisfaction (the daily quiz finished, MLBBdle
- *   solved, a nickname copied, a result shared) or at the end of a busy
- *   content page (hero, tier list, events, skins calendar, patch notes).
- *   At most one card per page, "Later" hides them all for 14 days, and the
- *   daily games' cards wait for the second completion (`lib/support-prompt.ts`)
- *   and speak of the win in their line. No card on the home page: nothing
- *   has been done there yet to be thankful for.
- *
- * The links come from `/api/support`, read at runtime on the server (see
- * `lib/support.ts`): asked once per page load, shared by every placement.
- * Until it answers, or when nothing is configured, nothing renders.
- *
- * Matomo, category "Support": "Donate" on a click (name `<placement>:<platform>`),
- * "Support view" when a card enters the screen, "Support dismiss" on "Later"
- * (name `<placement>`).
+ * Donation links, never a popup or overlay. At most one card per page; "Later"
+ * hides them for 14 days (`lib/support-prompt.ts`). Links come from
+ * `/api/support`, fetched once per page load; nothing renders until it answers
+ * or when nothing is configured.
  */
 let request: Promise<SupportLink[]> | null = null;
 
@@ -163,9 +147,8 @@ export function SupportBlock() {
   );
 }
 
-// ── One card per page ────────────────────────────────────────────────
-// The first card allowed to show takes the page's single slot; the others
-// wait, and one takes it over if it frees up (the first one unmounted).
+// The first card allowed to show takes the page's single slot; another takes
+// over if it unmounts.
 
 let owner: string | null = null;
 const listeners = new Set<() => void>();
@@ -190,11 +173,7 @@ const BODY: Partial<Record<SupportPlacement, string>> = {
   Quiz: "support.afterQuiz",
 };
 
-/**
- * The support card: Dex, one line of thanks, a button per configured
- * platform and "Later". `compact` drops Dex, for a narrow column (under a
- * share button).
- */
+/** `compact` drops Dex, for a narrow column. */
 export function SupportCard({
   placement,
   compact = false,

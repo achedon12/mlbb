@@ -10,13 +10,8 @@ import { SYNCED_EVENT } from "@/lib/progress-signal";
 import { cn } from "@/lib/utils";
 
 /**
- * After a daily game, the next one still to play today, in the order of
- * `ORDER`, and the longest running streak of the daily games. Read from what
- * the games already keep in the browser: nothing new is stored. Before
- * mounting it renders nothing.
- *
- * A tap is filed as "Next game" in the "Return" category, named after the
- * game it opens.
+ * The next daily game still to play and the longest running streak, read from
+ * browser storage. Renders nothing before mounting.
  */
 
 export function DailyNext({ from, day, className }: { from: Game; day: string; className?: string }) {

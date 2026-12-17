@@ -3,14 +3,9 @@ import { signalProgress } from "./progress-signal";
 import { generateChallenge, ORDER_CHALLENGE, STATS_EMPTY, type Challenge, type PoolQuiz, type StatsQuiz } from "./quiz";
 
 /**
- * Quiz memory in the browser: statistics, today's game in progress,
- * practice record, and the latest challenge and pool received — enough to play
- * offline once the page has been visited. Signed out, nothing leaves the
- * device; signed in, the stats and the practice record are also kept on the
- * account (`account-sync-client.ts`), which `signalProgress` tells.
- *
- * Storage may be unavailable (private browsing, quota): each access fails
- * silently, and the quiz then works for the duration of the visit.
+ * Quiz memory in the browser: statistics, today's game in progress, practice
+ * record, and the latest challenge and pool received — enough to play offline
+ * once the page has been visited.
  */
 const KEYS = {
   stats: "mlbb_quiz_stats",
@@ -133,9 +128,8 @@ export function loadPool(locale: Locale): Promise<PoolQuiz> {
 
 /**
  * Daily challenge. Already received today: read back from the device. Otherwise requested from
- * the server; offline, drawn from the saved pool, with the same computation as the
- * server (`local` flags it). A past challenge (a friend's link) is not kept:
- * it would push today's out of the offline copy.
+ * the server; offline, drawn from the saved pool, with the same computation as the server
+ * (`local` flags it).
  */
 export async function loadChallenge(
   locale: Locale,

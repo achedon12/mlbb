@@ -24,7 +24,6 @@ import { newestFirst } from "@/lib/patch-version";
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = createT(locale);
-  // The latest patch, its date and its adjustments open the description.
   const version = patchCurrent.date
     ? `${patchCurrent.version} (${longDate(locale, patchCurrent.date)})`
     : patchCurrent.version;
@@ -46,13 +45,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 
 const detailed = patchDetails as Record<string, DetailedPatch>;
 
-/**
- * Patch notes hub. The live patch is the poster: its number set huge over the
- * artwork of its new hero (or of its first buffed hero), its balance in blue
- * and red under it. The other detailed patches follow as tiles, each with
- * the portrait of the hero it is shown with; the analyses as artwork cards;
- * the archive, a hundred and fifty version numbers, stays folded.
- */
 export default async function PatchNotesPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const t = createT(locale);
@@ -60,12 +52,10 @@ export default async function PatchNotesPage({ params }: { params: Promise<{ loc
   const withDetail = patches.filter((p) => detailed[p.version]);
   const others = patches.filter((p) => !detailed[p.version]).slice(0, 60);
   const live = detailed[patchCurrent.version] ?? patchCurrent;
-  // The newest patch the rate history measures: its recap ("bilan").
   const recap = recapVersions()
     .map((v) => patchDetails[v]!)
     .sort(newestFirst)[0];
   const art = patchArt(live);
-  // One hero per tile: the same buffed hero would otherwise open half the list.
   const shown = new Set<string>();
 
   return (
@@ -141,15 +131,9 @@ export default async function PatchNotesPage({ params }: { params: Promise<{ loc
             {t("pages.patchNotes.archives")}
           </SectionTitle>
 
-          {/*
-            A hundred and fifty version numbers linking to the wiki is three
-            screens of a phone at the end of the page: they stay in the
-            document, behind the sentence that says what they are.
-          */}
           <Foldable label={t("pages.patchNotes.openArchives", { n: others.length })}>
             <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-8">
               {others.map((p) => (
-                // The title is unique; the version is not always.
                 <li key={p.title}>
                   <a
                     href={p.link}
@@ -174,11 +158,6 @@ export default async function PatchNotesPage({ params }: { params: Promise<{ loc
   );
 }
 
-/**
- * A detailed patch as a tile: the portrait of the hero it is shown with, its
- * number in the display face, its balance in blue and red. The live patch is
- * gold.
- */
 function PatchTile({ patch, locale, current, avoid }: { patch: DetailedPatch; locale: Locale; current: boolean; avoid: Set<string> }) {
   const t = createT(locale);
   const hero = patchArt(patch, avoid);

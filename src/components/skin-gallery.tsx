@@ -18,12 +18,7 @@ import { pageHref, paging, pathWithoutPage, slicePage } from "@/lib/pager";
 import { ROLES } from "@/lib/statistics-table";
 import type { Role } from "@/lib/types";
 
-/**
- * Hero galleries per page. A hero has seven skins on average, four per row on
- * a phone: a gallery runs about two thirds of a screen, so four of them keep
- * the section under three — the reader after one hero in particular goes
- * through the index at the foot of the page rather than through here.
- */
+/** Four galleries keep a page under three phone screens. */
 const BY_PAGE = 4;
 
 /** Outline colour per rarity rank; 0 stands for the default skin or an unknown rarity. */
@@ -35,15 +30,8 @@ const COLORS = [
 ];
 
 /**
- * Filterable gallery of every skin, grouped by hero.
- *
- * Thumbnails arrive as compact tuples (`SkinThumb`): a thousand skins reach
- * the browser for a few tens of KB. Filter by role, search on the hero or
- * skin name, and read it one page of heroes at a time: the "show twelve more"
- * button grew the page without end and left no way back, where
- * `/skins/page/n` is an address the server prerenders and a crawler follows.
- * Each hero opens on a banner of their artwork, then the wall of their
- * portraits framed by rarity.
+ * Thumbnails arrive as compact tuples (`SkinThumb`): a thousand skins in a few
+ * tens of KB. Paged by address (`/skins/page/n`), prerendered and crawlable.
  */
 export function SkinGallery({
   groups,

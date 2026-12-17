@@ -5,7 +5,6 @@ import { readPage } from "@/lib/pager";
 import { Events, metaEvents, pagesEvents } from "../../content";
 import { NotFoundPage } from "@/components/not-found-page";
 
-/** Older months of the timeline, two per page, each page rendered on first request then cached. */
 type Params = { params: Promise<{ locale: Locale; page: string }> };
 
 export function generateStaticParams() {

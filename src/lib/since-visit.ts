@@ -1,10 +1,6 @@
 /**
  * "Since your last visit": what changed on the site between a returning
  * visitor's previous visit and today.
- *
- * Pure module, used in the browser: the home page sends a compact digest of
- * recent changes (`SinceDigest`, built server side), the browser keeps the
- * date of the last visit, and `sinceVisit` crosses the two.
  */
 
 /** Two visits less than this apart are one visit: browsing pages does not reset the reference. */

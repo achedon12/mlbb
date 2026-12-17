@@ -6,12 +6,8 @@ import type { GeneratedItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 /**
- * Parts of an item sheet, shared by the catalogue (side panel and drawer, in
- * the browser) and each item's page (rendered on the server).
- *
- * No hooks: the caller provides the translation, the language, and the way
- * to open another item — a button that changes the anchor in the catalogue, a
- * link to its page elsewhere.
+ * No hooks: the caller provides translation, locale and how to open another
+ * item, so it works in the client catalogue and on server pages.
  */
 export interface PreviewItem extends GeneratedItem {
   image: string | null;
@@ -130,10 +126,6 @@ export function RecipeItem({
   );
 }
 
-/**
- * Build tree: each component with its icon and price, then its own components
- * indented. Each component opens its own sheet.
- */
 export function RecipeTree({
   names,
   catalog,
@@ -187,9 +179,8 @@ export function RecipeTree({
 }
 
 /**
- * Fixed-size icon: with width and height known, the browser only has two
- * versions to choose from (1x, 2x). With `fill`, each icon carried the fifteen
- * configured widths, i.e. 1 KB of HTML per thumbnail.
+ * Fixed size: only 1x/2x candidates. With `fill`, each icon carried fifteen
+ * widths, ~1 KB of HTML per thumbnail.
  */
 export function ItemIcon({ image, size }: { image: string | null; size: number }) {
   return (

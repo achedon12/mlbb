@@ -36,10 +36,6 @@ type Params = { params: Promise<{ locale: Locale; slug: string }> };
 
 const patches = patchDetails;
 
-/**
- * "MLBB Patch 2.1.88: All Hero Buffs & Nerfs (42 changes)": the number of
- * heroes affected, taken from the notes, tells the patch's scale right away.
- */
 function titlePatch(locale: Locale, patch: DetailedPatch): string {
   const t = createT(locale);
   const n = changedHeroCount(patch);
@@ -49,14 +45,8 @@ function titlePatch(locale: Locale, patch: DetailedPatch): string {
 }
 
 /**
- * A single route serves two things: the official notes taken from the wiki,
- * designated by their version number, and the written analyses, designated
- * by their slug. The two cannot collide — a version
- * number is never an article slug.
- *
- * The build renders the current patch and the analyses (read from `content/`);
- * older patches are rendered on their first request then cached until the
- * next deploy. An unknown slug still falls on the 404.
+ * Serves both wiki patch notes (by version) and written analyses (by slug); the two never collide.
+ * Older patches render on first request.
  */
 export const dynamicParams = true;
 
@@ -69,11 +59,10 @@ export function generateStaticParams() {
   ];
 }
 
-/** The patch a slug designates; own keys only, so "constructor" is not a patch. */
+/** Own keys only, so "constructor" is not a patch. */
 const patchOf = (list: Record<string, DetailedPatch>, slug: string): DetailedPatch | undefined =>
   Object.hasOwn(list, slug) ? list[slug] : undefined;
 
-/** Description built from data: date, adjustments by direction and first heroes affected. */
 function descriptionPatch(locale: Locale, patch: DetailedPatch): string {
   const t = createT(locale);
   const names = [...new Set(patch.adjustments.map((a) => heroesBySlug.get(a.slug)?.name ?? a.name))].slice(0, 4);
@@ -120,11 +109,9 @@ export default async function PatchPage({ params }: Params) {
   const patch = patchOf(detailedPatches(locale), slug);
   const t = createT(locale);
 
-  // ── Official notes taken from the wiki ────────────────────────────────
   if (patch) {
-    // A patch not yet translated is served in its original language.
     const translated = patch !== patchDetails[slug];
-    // The recap is linked only once measured: without data it is a noindex page.
+    // Linked only once measured: without data the recap is a noindex page.
     const found = patch.adjustments.length > 0 ? recapOf(slug) : null;
     const measured = found !== null && hasRecap(found.recap);
     const analysis = patchAnalysis(patch.version, locale);
@@ -132,7 +119,6 @@ export default async function PatchPage({ params }: Params) {
       "@context": "https://schema.org",
       "@type": "Article",
       headline: titlePatch(locale, patch),
-      // The meta description: date, buffs and nerfs, first heroes affected.
       description: descriptionPatch(locale, patch),
       image: absoluteUrl(ogPath(locale, `/patch-notes/${slug}`)),
       ...(patch.date ? { datePublished: patch.date, dateModified: patch.date } : {}),
@@ -186,8 +172,6 @@ export default async function PatchPage({ params }: Params) {
               ))}
           </ul>
           {patch.adjustments.length > 0 && <BalanceFigures balance={balanceOf(patch)} t={t} size="lg" className="mt-7" />}
-          {/* The measured story of the patch (winners, losers, surprises), once
-            the history measures it, and the written analysis when there is one. */}
           {(measured || analysis) && (
             <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
               {analysis && (
@@ -222,7 +206,6 @@ export default async function PatchPage({ params }: Params) {
         </EditorialPoster>
 
         <div className={cn("page-wrap pb-12 pt-8 sm:pt-12", ENTRANCE)}>
-          {/* The author's signed opinion on this patch, when there is one. */}
           <AuthorNote kind="patchs" version={patch.version} locale={locale} className="mb-10 sm:mb-14" />
           {patch.adjustments.length > 0 && (
             <HeroChanges
@@ -232,11 +215,6 @@ export default async function PatchPage({ params }: Params) {
             />
           )}
 
-          {/*
-            The table of contents accompanies the reading rather than preceding it: a
-            patch note is browsed by section, it is almost never read
-            in full.
-          */}
           {patch.adjustments.length > 0 && <div aria-hidden className="eclat-rule mt-12 sm:mt-16" />}
           <div className="mt-10 gap-12 sm:mt-14 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
             <aside className="mb-10 lg:mb-0">
@@ -244,14 +222,7 @@ export default async function PatchPage({ params }: Params) {
             </aside>
 
             <article className="min-w-0 max-w-3xl">
-              {/*
-                The notes are rendered section by section, in their original
-                order. Two sections are taken over by a rich component at
-                their exact place — the new heroes showcase and the
-                adjustments table — the rest keeps the wiki's HTML, cleaned
-                at sync time. The source is credited under the article,
-                as its license requires.
-              */}
+              {/* Two sections are replaced by rich components in place; the source is credited as its license requires. */}
               {patch.sections.map((section, i) => (
                 <section key={section.anchor ?? i} className="mb-12">
                   {section.title && (
@@ -333,7 +304,6 @@ export default async function PatchPage({ params }: Params) {
     );
   }
 
-  // ── Written analysis ───────────────────────────────────────────────────
   const a = article("patch-notes", slug, locale);
   if (!a) return <NotFoundPage />;
 
@@ -361,16 +331,7 @@ export default async function PatchPage({ params }: Params) {
   );
 }
 
-/**
- * Body of one section of the notes, folded when it is a long one.
- *
- * A patch note is read by section, never end to end: the showcase of a new
- * hero and the hero-by-hero adjustment list alone ran for six screens on a
- * phone, below a summary that already said what the patch does. Those two
- * keep their heading and their anchor — the table of contents still lands on
- * them — and put their body in a closed `Foldable`, whose content stays in
- * the document. Prose sections are short: they are shown as they are.
- */
+/** Long sections (new hero showcase, adjustment list) fold, keeping their heading and anchor. */
 function FoldSection({
   role,
   label,
@@ -386,8 +347,6 @@ function FoldSection({
     return <div className={className}>{children}</div>;
   }
   return (
-    // The body keeps the full width of the column: the fold adds a summary
-    // line, not a frame around a component that already has one.
     <Foldable label={label} className={cn(className, "[&>div]:px-0 [&>div]:pb-0 [&>div]:text-base")}>
       {children}
     </Foldable>

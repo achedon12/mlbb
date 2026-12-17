@@ -2,14 +2,8 @@ import { db } from "@/lib/db";
 import { ok, readSigned, refusal, withDatabase } from "@/lib/bot/internal";
 import { EVENT_CHANNEL_FIELDS, type EventChannelField } from "@/lib/bot/community";
 
-/**
- * The servers with a channel for one community event (`?feature=` the
- * column: `weeklyChampionsChannelId`, `tierVoteChannelId`...), the bot
- * still in them, for the bot's rounds.
- */
 export const dynamic = "force-dynamic";
 
-/** A cap, not a page. */
 const MAX_GUILDS = 5_000;
 
 export async function GET(request: Request) {

@@ -72,15 +72,8 @@ function unpack<T extends PackedChoices>(
 }
 
 /**
- * Builds actually played, rank by rank.
- *
- * They follow the rank chosen on the hero page: a Mythic does not gear up like
- * an Epic. A hero played in two lanes has one build per lane; the
- * lane choice only shows up in that case.
- *
- * Measured builds only carry the core items. The full equipment comes
- * separately, from a player guide: two distinct sources, never mixed
- * under the same win rate.
+ * Measured builds only carry core items; the full equipment comes from a player
+ * guide, never mixed under the same win rate.
  */
 export function BuildsByRank({ builds: { byLane, guides, visuals } }: { builds: PackedBuilds }) {
   const t = useT();

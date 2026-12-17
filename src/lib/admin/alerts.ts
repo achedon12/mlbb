@@ -2,11 +2,7 @@ import type { BotStats } from "@/lib/bot/client";
 import type { AdminStats } from "@/lib/bot/stats";
 import { needsCatchUp, type BackupFile, type BackupStatus } from "@/lib/db-backup";
 
-/**
- * What an admin should look at, worked out from figures the panels already
- * have. Pure. Nothing is said about what could not be read, except the bot
- * itself not answering.
- */
+/** Nothing is said about what could not be read, except the bot itself not answering. */
 export interface Alert {
   id: "botDown" | "shards" | "errorRate" | "failingSettings" | "failedDeliveries" | "backupFailed" | "backupOld";
   tone: "bad" | "warning";
@@ -26,7 +22,6 @@ export function botAlerts({
 }: {
   health: BotStats | null;
   stats: AdminStats | null;
-  /** Null when the folder could not be read. */
   backups: { files: BackupFile[]; status: BackupStatus | null } | null;
   now: Date;
 }): Alert[] {

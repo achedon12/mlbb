@@ -1,12 +1,6 @@
 /**
  * Text carried whole by a shared link: compressed (deflate-raw), then
- * base64url, so it travels in an address without escaping. Used by the tier
- * list maker (`?l=`) and the strategy planner (`#plan=`); nothing is stored
- * on a server.
- *
- * The first character tells the two forms apart: "2" + compressed text, or
- * "1" + raw text when compression is unavailable or gains nothing (a short
- * text).
+ * base64url, so it travels in an address without escaping.
  */
 
 export function toBase64Url(bytes: Uint8Array): string {

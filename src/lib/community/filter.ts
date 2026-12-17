@@ -1,23 +1,11 @@
 import { MAX_LINKS } from "./constants";
 
 /**
- * Word and link filter of the community posts, applied before anything is
- * stored. It catches the obvious only - slurs, scam bait, link shorteners,
- * chat invites, link floods - and leaves the rest to the reports and the
- * moderators: a filter that tries harder mostly refuses honest posts.
- *
- * Matching runs on a folded copy of the text: lower case, accents off, the
- * usual digit-for-letter swaps undone ("n1gg3r"), and letters spaced out or
- * dotted ("f.a.g") joined back. Terms are matched as whole words, so "skill"
- * never trips "kill" and "raccoon" trips nothing.
- *
- * `COMMUNITY_BLOCKED_WORDS` (comma-separated) adds terms without a release.
+ * Catches the obvious only (slurs, scam bait, shorteners, invites, link floods): a stricter filter mostly refuses
+ * honest posts. Matches whole words on a folded copy, so "skill" never trips "kill".
  */
 
-/**
- * Slurs in the site's languages and English, folded (see `fold`). Kept short
- * on purpose: only words with no innocent reading in a game forum.
- */
+/** Only words with no innocent reading in a game forum. */
 const SLURS = [
   // English
   "nigger", "niggers", "nigga", "niggas", "faggot", "faggots", "fag", "fags", "retard", "retards", "tranny", "trannies",
@@ -49,7 +37,6 @@ const BLOCKED_HOSTS = [
 
 const LEET: Record<string, string> = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s", "!": "i" };
 
-/** Lower case, accents off, digit-for-letter swaps undone, single letters spaced out joined back. */
 export function fold(text: string): string {
   return (
     text
@@ -57,8 +44,7 @@ export function fold(text: string): string {
       .replace(/[̀-ͯ]/g, "")
       .toLowerCase()
       .replace(/[013457@$!]/g, (c) => LEET[c] ?? c)
-      // "f a g", "f.a.g", "f-a-g": three or more single letters in a row,
-      // the same separator between each ("a f.a.g" joins as "a fag").
+      // "f a g", "f.a.g": three or more single letters with the same separator ("a f.a.g" joins as "a fag").
       .replace(/\b[a-z]([\s.\-_*])(?:[a-z]\1)+[a-z]\b/g, (m) => m.replace(/[\s.\-_*]/g, ""))
       .replace(/[^a-z\s]+/g, " ")
       .replace(/\s+/g, " ")
@@ -76,7 +62,6 @@ const containsTerm = (folded: string, term: string) => ` ${folded} `.includes(` 
 
 const URL_PATTERN = /\b(?:https?:\/\/|www\.)[^\s<>()\]]+/gi;
 
-/** The links of a text (`https://…` or `www.…`), parsed; null for one that does not parse. */
 export function links(text: string): (URL | null)[] {
   return [...text.matchAll(URL_PATTERN)].map((m) => {
     const raw = m[0].replace(/[.,;:!?]+$/, "");
@@ -91,7 +76,7 @@ export function links(text: string): (URL | null)[] {
 const hostOf = (url: URL) => url.hostname.toLowerCase().replace(/\.+$/, "").replace(/^www\./, "");
 const pathOf = (url: URL) => url.pathname.replace(/\/+$/, "");
 
-/** The site's own Discord invite, the one invite allowed, as `host/path`; or null. */
+/** The one invite allowed, as `host/path`. */
 function ownInvite(): string | null {
   const raw = process.env.NEXT_PUBLIC_DISCORD_INVITE_URL?.trim();
   if (!raw) return null;
@@ -105,10 +90,7 @@ function ownInvite(): string | null {
 
 export type FilterVerdict = "ok" | "blocked" | "spam" | "links" | "newAccountLinks";
 
-/**
- * Verdict on a text about to be posted. `newAccount`: the author was first
- * seen in the community a few days ago at most, and may post no link yet.
- */
+/** `newAccount`: may post no link yet. */
 export function screenText(text: string, options: { newAccount: boolean }): FilterVerdict {
   const folded = fold(text);
   if ([...SLURS, ...extraWords()].some((w) => containsTerm(folded, w))) return "blocked";

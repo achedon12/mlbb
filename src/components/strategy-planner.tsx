@@ -54,15 +54,8 @@ import {
 import { cn, keySearch } from "@/lib/utils";
 
 /**
- * Strategy planner: a whiteboard over our schematic map. Heroes of both
- * teams and objective markers are placed from the side panel, then dragged
- * (or moved with the arrow keys); arrows, freehand lines and labels are drawn
- * on the map itself. Everything is one SVG on a 1000 x 1000 board, which the
- * PNG export draws as it is.
- *
- * The plan lives in the address fragment (`#plan=`), rewritten after each
- * change: reloading keeps it, and the address is the link to share. Nothing
- * goes to a server, the fragment is not even sent to ours.
+ * One SVG on a 1000 x 1000 board, exported to PNG as is. The plan lives in the
+ * address fragment (`#plan=`), which is never sent to a server.
  */
 
 export interface PlannerHero {
@@ -264,8 +257,6 @@ export function StrategyPlanner({ heroes, markers }: { heroes: PlannerHero[]; ma
     requestAnimationFrame(() => svgRef.current?.querySelector<SVGGElement>(`[data-id="${id}"]`)?.focus());
   }
 
-  // -- Pointer -------------------------------------------------------------
-
   function boardPoint(e: React.PointerEvent): Point {
     const svg = svgRef.current;
     const matrix = svg?.getScreenCTM();
@@ -334,8 +325,6 @@ export function StrategyPlanner({ heroes, markers }: { heroes: PlannerHero[]; ma
     setArrow(null);
   }
 
-  // -- Keyboard ------------------------------------------------------------
-
   function onElementKey(e: React.KeyboardEvent, id: number) {
     const moves: Record<string, Point> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
     const m = moves[e.key];
@@ -365,8 +354,6 @@ export function StrategyPlanner({ heroes, markers }: { heroes: PlannerHero[]; ma
       step("redo");
     }
   }
-
-  // -- Export and link -----------------------------------------------------
 
   const touch = () => window.matchMedia("(pointer: coarse)").matches;
 
@@ -430,8 +417,6 @@ export function StrategyPlanner({ heroes, markers }: { heroes: PlannerHero[]; ma
     }
   }
 
-  // -- Render --------------------------------------------------------------
-
   const results = useMemo(() => {
     const term = keySearch(search.trim());
     return heroes.filter((h) => !term || keySearch(h.name).includes(term)).sort((a, b) => a.name.localeCompare(b.name));
@@ -446,7 +431,6 @@ export function StrategyPlanner({ heroes, markers }: { heroes: PlannerHero[]; ma
       </p>
 
       <div className="min-w-0 space-y-3">
-        {/* -- Tools and colours ------------------------------------------ */}
         <div role="toolbar" aria-label={t("pages.strategyPlannerUI.toolsLabel")} className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <div className="flex gap-1">
             {TOOLS.map(({ key, icon: Icon }) => (
@@ -517,7 +501,6 @@ export function StrategyPlanner({ heroes, markers }: { heroes: PlannerHero[]; ma
           </form>
         )}
 
-        {/* -- The board -------------------------------------------------- */}
         <div className="relative mx-auto aspect-square w-full max-w-[44rem] overflow-hidden rounded-lg border border-night-700 bg-night-950">
           <svg
             ref={svgRef}
@@ -590,7 +573,6 @@ export function StrategyPlanner({ heroes, markers }: { heroes: PlannerHero[]; ma
           {t("pages.strategyPlannerUI.help")}
         </p>
 
-        {/* -- History, export, link -------------------------------------- */}
         <div className="mx-auto flex max-w-[44rem] flex-wrap gap-1.5">
           <button type="button" title={t("pages.strategyPlannerUI.undo")} className={squareButton} disabled={!history.past.length} onClick={() => step("undo")}>
             <Undo2 size={15} aria-hidden />
@@ -623,7 +605,6 @@ export function StrategyPlanner({ heroes, markers }: { heroes: PlannerHero[]; ma
         </p>
       </div>
 
-      {/* -- Heroes and objectives ------------------------------------------ */}
       <aside aria-label={t("pages.strategyPlannerUI.paletteLabel")} className="min-w-0 space-y-5">
         <section aria-labelledby="planner-heroes" className="space-y-2.5">
           <h2 id="planner-heroes" className="font-heading text-lg font-bold text-chalk-100">

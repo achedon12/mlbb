@@ -1,12 +1,6 @@
 import { LANE_PATHS, MAP_POINTS, TERRAIN_BLOCKS } from "@/lib/game-map";
 
-/**
- * Our schematic plan of the Land of Dawn, as SVG shapes on a 100 x 100
- * square: terrain, both bases, the river, the objective pits and the three
- * lanes (`lib/game-map`). Drawn by the map guide and, under the plan, by the
- * strategy planner, inside their own `<svg>`. Plain colours only, no external
- * resource: the planner turns it into a PNG as it is.
- */
+/** Plain colours, no external resource: the strategy planner exports it to PNG as is. */
 const PITS = MAP_POINTS.filter((p) => p.group === "objective").flatMap((p) => p.positions);
 
 export function MapDrawing() {

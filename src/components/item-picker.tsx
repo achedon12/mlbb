@@ -12,11 +12,8 @@ import type { ItemOption } from "@/lib/build-simulator";
 import { keySearch } from "@/lib/utils";
 
 /**
- * Item choice for one simulator slot: search by name or by attribute
- * ("crit", "HP"), filter by category.
- *
- * The bevel sits on a background layer: on the panel itself, its clip-path
- * would cut whatever overflows, starting with the buttons' focus ring.
+ * The bevel sits on a background layer: on the panel itself its clip-path would
+ * cut the focus ring.
  */
 export function ItemPicker({
   items,

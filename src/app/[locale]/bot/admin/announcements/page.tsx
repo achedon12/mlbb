@@ -17,7 +17,6 @@ import { announcementStats, periodOf, relativeChange, type StatsWindow } from "@
 import { postTypeLabel } from "@/lib/bot/type-label";
 import { paging } from "@/lib/pager";
 
-/** Bot admin panel: what was posted, where each post stands, what failed and why, and who receives what. */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -83,7 +82,7 @@ const failureSearch = (window: StatsWindow, q: FailureQuery) =>
 
 async function Deliveries({ t, f, locale, window }: { t: T; f: AdminFormat; locale: Locale; window: StatsWindow }) {
   const now = new Date();
-  // One after the other: the pool is small, and each runs several queries.
+  // Sequential: the pool is small, and each runs several queries.
   const stats = await announcementStats(window, now).catch(() => null);
   const last = stats && (await listAnnouncements(15, now).catch(() => null));
   if (!stats) return <Problem title={t("pages.botAdmin.databaseUnreachable")} />;

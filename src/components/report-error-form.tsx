@@ -9,11 +9,8 @@ import { DATA_REPORT_CORRECTION_MAX, DATA_REPORT_SOURCE_MAX, DATA_REPORT_TEXT_MA
 import { cn } from "@/lib/utils";
 
 /**
- * "Report an error" on a data page: a quiet link that opens a short form,
- * what is wrong, the right value and a source if known. No account, no
- * e-mail. The pages are prerendered: the button shows only once
- * `/api/data-reports` says reports are taken (a site without database
- * never shows it). Texts: `pages.reportError`, given by `ReportError`.
+ * No account, no e-mail. Pages are prerendered, so the button shows only once
+ * `/api/data-reports` says reports are taken.
  */
 
 /** Whether reports are taken, asked once per page load and shared by every form on the page. */

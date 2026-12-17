@@ -2,16 +2,10 @@ import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Charts of the admin panels (site and bot), drawn by hand in HTML and SVG: no chart
- * library, no JavaScript. Every mark that carries a value is focusable and
- * shows its tooltip on hover and on keyboard focus (CSS only); every chart
- * also has a screen-reader table, so no value depends on hovering or on
- * colour.
- *
- * Colours: the categorical order below was checked for colour-blind
- * separation on the panels' surface (night-850), adjacent pairs ΔE ≥ 9; a
- * sixth series and beyond fold into "other", in grey. Delivery status uses
- * its own three colours, always named in a legend.
+ * Hand-drawn HTML and SVG, no chart library, no JavaScript. Every value mark is
+ * focusable with a CSS tooltip, and each chart has a screen-reader table. The
+ * categorical order below was checked for colour-blind separation on night-850
+ * (adjacent ΔE ≥ 9); a sixth series and beyond fold into grey "other".
  */
 
 export const SERIES = ["#c98500", "#3987e5", "#d95926", "#199e70", "#9085e9"] as const;
@@ -96,11 +90,7 @@ function Gridlines({ max, format, half = true }: { max: number; format: (n: numb
   );
 }
 
-/**
- * Columns over time, stacked by series (a single series is a plain column
- * chart). The bars are at most 24 px wide with a 2 px gap between segments;
- * the tooltip lists every series of the bucket.
- */
+/** A single series is a plain column chart. Bars at most 24 px wide, 2 px gaps. */
 export function StackedColumns({
   title,
   rows,
@@ -293,10 +283,7 @@ export function FlowColumns({
   );
 }
 
-/**
- * A ranking as thin horizontal bars, value at the tip. A row may split into
- * segments (deliveries by status); `aside` adds a figure on the right.
- */
+/** A row may split into segments; `aside` adds a figure on the right. */
 export function RankBars({
   rows,
   format,
@@ -441,10 +428,6 @@ export function Sparkline({ values, tall = false }: { values: number[]; tall?: b
   );
 }
 
-/**
- * A stat tile: label, value, change against the window before (green when
- * it goes the good way), and an optional trend over the window.
- */
 export function Kpi({
   label,
   value,

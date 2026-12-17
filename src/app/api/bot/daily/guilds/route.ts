@@ -2,12 +2,6 @@ import { dailyGuilds } from "@/lib/bot/guild-store";
 import { ok, readSigned, refusal, withDatabase } from "@/lib/bot/internal";
 import { isSnowflake } from "@/lib/bot/public";
 
-/**
- * Servers to post the daily games in at one UTC hour:
- * `?hour=0..23[&after=<last guild id of the previous page>]`, a thousand
- * per page, with their language and daily channels. The bot's hourly round
- * reads this instead of every server's settings.
- */
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {

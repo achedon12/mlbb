@@ -16,12 +16,8 @@ import {
 import { cn } from "@/lib/utils";
 
 /**
- * Computed stats of a build, with their breakdown on demand: the hero's
- * base, what the items add, what the emblem and talents add. Used by the
- * simulator and by the community build pages.
- *
- * The breakdown uses `<details>`: it opens with the keyboard as with touch,
- * and screen readers announce it collapsed or expanded with no extra script.
+ * The breakdown uses `<details>`: keyboard, touch and screen readers work with
+ * no script.
  */
 
 const GROUPS: { key: string; stats: StatKey[] }[] = [

@@ -18,7 +18,6 @@ type Params = { params: Promise<{ locale: Locale }> };
 
 const PATH = "/tools/timer";
 
-/** Alert thresholds quoted by the texts, so they never drift from the timer itself. */
 const THRESHOLDS = { soon: ALERT_THRESHOLDS[0], urgent: ALERT_THRESHOLDS[1] };
 const SEO_VALUES = { turtle: formatTime(TURTLE.firstSpawn), ...THRESHOLDS };
 
@@ -36,7 +35,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 const sectionTitle = "font-heading text-xl font-bold text-chalk-100 sm:text-2xl";
 
-/** Link text of a source: the wiki page's own title, read from its address. */
 const wikiPageName =(url: string) => decodeURIComponent(url.split("/wiki/")[1] ?? url).replaceAll("_", " ");
 
 export default async function TimerPage({ params }: Params) {
@@ -161,7 +159,6 @@ export default async function TimerPage({ params }: Params) {
             {t("pages.timer.usageTitle")}
           </h2>
           <div aria-hidden className="gold-rule mt-2 h-0.5 w-16" />
-          {/* Read once, at most: the four paragraphs wait behind their title. */}
           <Foldable label={t("pages.timer.usageOpen")} className="mt-3">
             <div className="space-y-3 leading-relaxed text-chalk-300">
               <p>{t("pages.timer.usage1", { start: t("pages.timerUI.start"), apply: t("pages.timerUI.apply") })}</p>

@@ -1,10 +1,6 @@
 import { llmsFull } from "@/lib/llms";
 
-/**
- * /llms-full.txt: the figures behind the site for language models — every
- * hero's tier, rates, counters and build, the lane and role leaders, the live
- * patch's changes. Built in `src/lib/llms.ts`.
- */
+/** Built in `src/lib/llms.ts`. */
 export const dynamic = "force-static";
 
 export function GET() {

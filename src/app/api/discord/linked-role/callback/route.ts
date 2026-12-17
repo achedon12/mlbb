@@ -13,24 +13,8 @@ import { logError } from "@/lib/log";
 import { addressOf, limitByMinute } from "@/lib/push-server";
 
 /**
- * Discord sends the member back here from the linked role consent page.
- * The state must match the sealed one, the code is traded with the PKCE
- * verifier, the grant is kept sealed for the Discord account it belongs to,
- * and the card's values are pushed to Discord at once.
- *
- * Official MLBBDex server only: someone outside it gets nothing pushed
- * (`pushLinkedRole` asks the bot) and lands on `?linkedRole=outside`, with
- * the server's invite.
- *
- * Lands on the account page, at the Discord card: `?linkedRole=ok` (values
- * pushed: back to Discord to get the role), `link` (no card yet: link it
- * there, the values follow by themselves), `outside`, or `failed`. The member is also
- * signed in with Discord on the site, as with the login, so linking the card
- * only asks for the game account.
- *
- * "Join with roles" (`/join`, marked in the sealed exchange) ends here too:
- * the bot adds the member to the official server with the grant's
- * `guilds.join`, and a push that worked lands in the server on Discord.
+ * Return from Discord's linked role consent: checks the sealed state, trades the code with the PKCE
+ * verifier, and pushes the card's values (official server only). Also ends the "join with roles" flow.
  */
 export const dynamic = "force-dynamic";
 
@@ -46,7 +30,6 @@ export async function GET(request: Request) {
   const land = (target: string) => {
     const response = NextResponse.redirect(new URL(target, siteOrigin(request)), 303);
     response.headers.set("Cache-Control", "private, no-store");
-    // Single use: the state and verifier go, whatever the outcome.
     response.cookies.set(LINKED_ROLE_COOKIE, "", cookieOptions(0, LINKED_ROLE_PATH));
     return response;
   };

@@ -13,10 +13,6 @@ export interface Crumb {
   name: string;
   /** Link of the crumb; absent for the current page. */
   href?: string;
-  /**
-   * Pages of the same level, offered from the current crumb: move from one
-   * hero, patch or rank to another without going back up to the list.
-   */
   siblings?: { name: string; href: string }[];
 }
 
@@ -24,18 +20,7 @@ export interface Crumb {
 const THRESHOLD_FILTER = 10;
 const WIDTH_PANEL = 288;
 
-/**
- * Breadcrumb.
- *
- * Renders the position in the site and emits the `BreadcrumbList` markup at
- * the same time: search engines then show the path under the result rather
- * than the raw URL, and the reader goes up a level without the browser's
- * address bar.
- *
- * Home always starts the trail: no page has to declare it. The trail sets its
- * own background, readable on an illustrated header as on a plain one. When
- * the page has siblings, the last crumb offers them in a menu.
- */
+/** Also emits the `BreadcrumbList` structured data. Home always starts the trail. */
 export function Breadcrumb({ crumbs, className }: { crumbs: Crumb[]; className?: string }) {
   const t = useT();
   const locale = useLocale();
@@ -97,10 +82,9 @@ export function Breadcrumb({ crumbs, className }: { crumbs: Crumb[]; className?:
 }
 
 /**
- * Last crumb, opening the list of sibling pages. The panel is rendered at the
- * document root — the trail's bevelled shape would clip it — and sits under
- * the crumb without overflowing the screen. It closes on an outside click, on
- * Escape, on page scroll and when a page is chosen.
+ * The sibling menu is portalled to the document root: the trail's bevelled
+ * clip-path would cut it. Closes on outside click, Escape, scroll and
+ * selection.
  */
 function SisterPages({ name, siblings }: { name: string; siblings: { name: string; href: string }[] }) {
   const t = useT();

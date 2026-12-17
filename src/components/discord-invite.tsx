@@ -6,12 +6,7 @@ import { DiscordMark } from "./bot/discord-mark";
 import { DiscordJoinLink } from "./discord-join-link";
 import { DiscordRolesLink } from "./discord-roles-link";
 
-/**
- * An invitation to the community server inside a page, worded for what the
- * page is about (`discordCta.<context>`): the channel that answers the
- * reader's next question, not a generic "join us". Nothing without an
- * invite address.
- */
+/** Worded per page (`discordCta.<context>`). Nothing without an invite address. */
 export function DiscordInvite({ t, context, text, className }: { t: T; context: DiscordContext; text?: string; className?: string }) {
   const invite = communityInvite();
   if (!invite) return null;

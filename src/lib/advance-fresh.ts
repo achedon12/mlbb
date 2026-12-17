@@ -1,12 +1,6 @@
 /**
- * Whether the sources still document the Advance Server: the latest dated
- * test version is under `ADVANCE_FRESH_DAYS` old. The wiki stopped in June
- * 2024; until a source documents it again, the menu and the home page do
- * not point to a page frozen two years back (the page itself stays).
- *
- * The date comes from the build (`ADVANCE_LATEST`, set in next.config.ts),
- * not from the data file: the menu is drawn in the browser, and the file
- * weighs megabytes.
+ * The wiki stopped documenting the Advance Server in June 2024: the menu stops pointing to a stale page. The date
+ * comes from the build (`ADVANCE_LATEST`): the menu is drawn in the browser and the data file weighs megabytes.
  */
 export const ADVANCE_FRESH_DAYS = 120;
 

@@ -3,29 +3,9 @@ import type { T } from "@/i18n/t";
 import { cn } from "@/lib/utils";
 
 /**
- * A table that reads as a list of cards on a phone.
- *
- * Seven columns of statistics over 133 rows need 42 rem: on a 390 px screen
- * the table was put in a horizontal scroller, the hero column pinned on the
- * left, and the reader had to drag sideways to see a win rate. Below `sm` the
- * same table becomes one card per row — the row's heading on its own line,
- * each cell labelled by its column — and above it stays the table it always
- * was, cell alignment and all.
- *
- * One markup for both: the switch is entirely in `.cards-table` and
- * `.cards-table-cards` (globals.css), so the server renders the rows once,
- * the data is never duplicated, and the column headers stay the sort buttons
- * they are at every width, `aria-sort` included.
- *
- * A table of four short columns fits a phone as it is: it keeps its rows
- * (`cards={false}`), because a card costs two lines where a row costs one.
- * Cards are for the tables that do not fit — and a column that adds nothing
- * on a phone is dropped either way (`wideOnly`).
- *
- * Laying the cards out means giving the elements `display: block`, which in
- * most browsers drops the table semantics with it: the roles are therefore
- * written out, so a screen reader still announces a table, its rows and their
- * headers at every width, `aria-sort` included.
+ * Renders as cards below `sm` via `.cards-table` CSS (globals.css): one markup,
+ * rendered once by the server. `display: block` drops table semantics in most
+ * browsers, so the ARIA roles are written out.
  */
 
 export interface CardsColumn<R> {
@@ -36,8 +16,8 @@ export interface CardsColumn<R> {
   /** Cell content for a row, given its rank on the page. */
   cell: (row: R, index: number) => React.ReactNode;
   /**
-   * The row's heading (`<th scope="row">`), which becomes the card's title.
-   * One column at most, the first one by convention.
+   * `<th scope="row">`, the card's title. At most one column, the first by
+   * convention.
    */
   head?: boolean;
   /** Sorting offered on this column; needs `onSort`. */
@@ -74,8 +54,8 @@ export function CardsTable<R>({
   /** Shown in place of the rows when there is none. */
   empty?: React.ReactNode;
   /**
-   * Rows become cards below `sm`. Turn it off for a table narrow enough to
-   * be read as it is: the rows then simply tighten up.
+   * Rows become cards below `sm`; turn off for tables narrow enough to read as
+   * they are.
    */
   cards?: boolean;
   t: T;

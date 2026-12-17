@@ -23,9 +23,7 @@ export interface OgFont {
 
 /**
  * The faces: Saira Extra Condensed (the wordmark's, titles and figures) and
- * Barlow Condensed (labels and lines). Neither has Cyrillic nor Thai: Russian
- * falls back on Fira Sans Extra Condensed and Thai on Chakra Petch, as on the
- * site (`:lang()` in globals.css), loaded only for those languages.
+ * Barlow Condensed (labels and lines).
  */
 const FACES: Record<"latin" | "ru" | "th", [string, string, Weight][]> = {
   latin: [
@@ -91,10 +89,9 @@ function memo(key: string, load: () => Promise<string | null>): Promise<string |
 const SAFE_PATH = /^\/(visuels|mascot)\/[\w./-]+$/;
 
 /**
- * A site picture at the given size, as a data URI. Opaque pictures
- * (artworks, portraits) become JPEG, lighter; those with transparency
- * (items, emblems, Dex) stay PNG. `contain` keeps the whole picture, `cover`
- * crops it on its most telling part.
+ * A site picture at the given size, as a data URI. Opaque pictures (artworks,
+ * portraits) become JPEG, lighter; those with transparency (items, emblems,
+ * Dex) stay PNG.
  */
 export function ogPicture(
   path: string | null | undefined,
@@ -149,10 +146,9 @@ export function ogDex(pose: DexPose, height: number): Promise<string | null> {
 }
 
 /**
- * A rendered card re-encoded as JPEG. The image engine only writes PNG, and
- * a card over a full artwork weighs about a megabyte that way; as a JPEG it
- * stays well under 300 KB, which messaging apps and social networks fetch
- * faster. The route declares `contentType = "image/jpeg"` to match.
+ * A rendered card re-encoded as JPEG. The image engine only writes PNG, and a
+ * card over a full artwork weighs about a megabyte that way; as a JPEG it stays
+ * well under 300 KB, which messaging apps and social networks fetch faster.
  */
 export async function asJpeg(image: Response, quality = 82): Promise<Response> {
   const png = Buffer.from(await image.arrayBuffer());

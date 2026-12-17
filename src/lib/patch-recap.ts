@@ -3,16 +3,7 @@ import type { AdjustmentType } from "./types";
 
 /**
  * The recap of a patch ("Bilan du patch"): what the win rates did once the
- * patch was live, chapter by chapter. Only measured facts: each hero's
- * seven-day averages before and after (`impactsOfPatch`), nothing guessed
- * for a hero the history does not cover.
- *
- * - winners: the largest rises past the noise (`THRESHOLD_IMPACT`);
- * - losers: the largest drops past the noise;
- * - surprises: a buff that lost ground or a nerf that gained some
- *   (`verdict: "opposite"`), then the changes that moved nothing.
- *
- * Pure: the page passes the impacts it read, the tests pass their own.
+ * patch was live, chapter by chapter.
  */
 
 /** Heroes per chapter. */

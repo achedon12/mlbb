@@ -2,14 +2,7 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { isLocale } from "@/i18n/config";
 
-/**
- * Discord OAuth2 for the dashboard login: authorization code flow with PKCE
- * (RFC 7636, S256) and a `state` value, scope `identify` only.
- *
- * The access token Discord returns is used once, to read who logged in, and
- * never stored nor returned: the session keeps the user id, name and avatar
- * hash, nothing Discord could honour.
- */
+/** PKCE (S256) with `state`, scope `identify` only. The access token is used once and never stored nor returned. */
 
 export const DISCORD_API = "https://discord.com/api/v10";
 export const AUTHORIZE_URL = "https://discord.com/oauth2/authorize";
@@ -17,7 +10,7 @@ export const SCOPE = "identify";
 
 const b64url = (buffer: Buffer) => buffer.toString("base64url");
 
-/** 32 random bytes: a 43-character verifier, within RFC 7636's 43 to 128. */
+/** A 43-character verifier, within RFC 7636's 43 to 128. */
 export function createVerifier(): string {
   return b64url(randomBytes(32));
 }
@@ -30,7 +23,6 @@ export function createState(): string {
   return b64url(randomBytes(24));
 }
 
-/** Verifier and state as generated above: base64url, fixed lengths. */
 export const isVerifier = (v: string) => /^[A-Za-z0-9_-]{43,128}$/.test(v);
 export const isState = (v: string) => /^[A-Za-z0-9_-]{32}$/.test(v);
 
@@ -46,7 +38,6 @@ export function authorizeUrl(o: { clientId: string; redirectUri: string; state: 
   return url.toString();
 }
 
-/** Callback parameters: a code and the state, both bounded. */
 export const callbackQuery = z.object({
   code: z.string().min(10).max(200).regex(/^[A-Za-z0-9_-]+$/),
   state: z.string().refine(isState),
@@ -54,13 +45,7 @@ export const callbackQuery = z.object({
 
 const digest = (v: string) => createHash("sha256").update(v).digest();
 
-/**
- * The callback's verdict: the code to trade and the verifier to trade it
- * with, or null. Null without a pending exchange (no cookie, expired, or
- * already used: the callback clears it whatever happens), when Discord sent
- * an error, when the parameters are malformed, or when the state differs
- * from the sealed one (compared in constant time).
- */
+/** The pending exchange is cleared whatever happens; state is compared in constant time. */
 export function acceptCallback(
   pending: { state: string; verifier: string } | null,
   query: URLSearchParams,
@@ -72,21 +57,11 @@ export function acceptCallback(
   return { code: parsed.data.code, verifier: pending.verifier };
 }
 
-/**
- * Community page a forum login returns to: `/community`, a category, a
- * thread (`/community/<category>/<id>-<slug>`) or the teammate finder. Lower
- * case letters, digits and dashes only, so it can only ever be a path of the
- * site's community section.
- */
+/** Can only ever be a path of the site's community section. */
 export const COMMUNITY_RETURN = /^\/community(?:\/[a-z0-9][a-z0-9-]{0,99}){0,2}$/;
 export const isCommunityReturn = (path: string | null | undefined): path is string => Boolean(path && COMMUNITY_RETURN.test(path));
 
-/**
- * Where a login lands: one of the site's own pages (the dashboard, the admin
- * panel, the community moderation queue, the account page (or its Discord card), or a community page matching
- * `COMMUNITY_RETURN`), in one of its languages, as a path. Nothing else from
- * the query string reaches it, so there is no open redirect to build.
- */
+/** Only known pages of the site as a path: nothing else from the query string reaches it, so no open redirect. */
 export function loginTarget(locale: string | undefined, next: string | undefined, back?: string): string {
   const lang = locale && isLocale(locale) ? locale : "en";
   if (next === "moderation") return `/${lang}/community/moderation`;
@@ -106,10 +81,7 @@ export type DiscordUser = z.infer<typeof discordUser>;
 
 const TIMEOUT_MS = 8_000;
 
-/**
- * Trades the code for a token, reads the user with it, and lets the token
- * go: it leaves this function only as the user it identified.
- */
+/** The token leaves this function only as the user it identified. */
 export async function identify(o: {
   clientId: string;
   clientSecret: string;

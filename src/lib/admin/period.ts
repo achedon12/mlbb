@@ -1,8 +1,6 @@
 /**
- * Periods of the site's admin panel: whole UTC days, ending yesterday, each
- * compared with the same number of days just before. Today is left out of
- * both (a day half gone would always look like a drop); what is going on now
- * has its own block. Whole weeks, so that both sides hold the same weekdays.
+ * Whole UTC days ending yesterday (a half day would always look like a drop), compared with the same span just
+ * before.
  */
 export const SITE_WINDOWS = { "7d": 7, "28d": 28, "13w": 91 } as const;
 export type SiteWindow = keyof typeof SITE_WINDOWS;
@@ -15,16 +13,15 @@ const iso = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 export interface SitePeriod {
   window: SiteWindow;
   days: number;
-  /** First and last day, YYYY-MM-DD, both included. */
+  /** YYYY-MM-DD, both included. */
   from: string;
   to: string;
   previousFrom: string;
   previousTo: string;
-  /** The same bounds as instants: `since` included, `until` (today, 00:00 UTC) not. */
+  /** `since` included, `until` (today, 00:00 UTC) not. */
   previousSince: Date;
   since: Date;
   until: Date;
-  /** Every day of the period, oldest first. */
   keys: string[];
 }
 
@@ -47,16 +44,12 @@ export function sitePeriod(window: SiteWindow, now: Date): SitePeriod {
   };
 }
 
-/** A point of a chart: one day, or the seven days starting at `key`. */
 export interface Point {
   key: string;
   values: Record<string, number>;
 }
 
-/**
- * The columns of a chart: one a day, or one a week past a month (91 columns
- * would be a pixel wide on a phone). The days missing from `rows` count zero.
- */
+/** One a week past a month: 91 columns would be a pixel wide on a phone. Missing days count zero. */
 export function chartPoints(rows: Point[], period: Pick<SitePeriod, "keys">): Point[] {
   const byKey = new Map(rows.map((r) => [r.key, r.values]));
   const step = period.keys.length > 31 ? 7 : 1;
@@ -71,7 +64,6 @@ export function chartPoints(rows: Point[], period: Pick<SitePeriod, "keys">): Po
   return out;
 }
 
-/** How many of these dates fall in the period, and in the one before. */
 export function countIn(dates: Iterable<string | number | Date>, p: Pick<SitePeriod, "previousSince" | "since" | "until">) {
   const out = { current: 0, previous: 0 };
   for (const date of dates) {

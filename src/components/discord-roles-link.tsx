@@ -8,11 +8,8 @@ import { LINKED_ROLE_JOIN } from "@/lib/linked-roles/paths";
 import { readSession, signedIn } from "@/lib/session-client";
 
 /**
- * "Join with my roles": one Discord consent, then the bot adds the member to
- * the official server and their rank and lane become roles there. Signed-in
- * members only (`known` when the page already knows it), and only with the
- * bot deployed. A click is filed as "Roles connect" in the "Discord"
- * category, named after where the link sits.
+ * One Discord consent, then the bot adds the member to the official server with
+ * rank and lane roles. Signed-in members only, and only with the bot deployed.
  */
 export function DiscordRolesLink({ placement, known = false, className }: { placement: string; known?: boolean; className?: string }) {
   const t = useT();

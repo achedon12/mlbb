@@ -7,17 +7,8 @@ import { supports } from "./supports";
 import { tanks } from "./tanks";
 
 /**
- * Hand-written analyses, grouped by role.
- *
- * They only hold what no extraction will ever produce: the commentary, the
- * written skills, counters and builds. Everything else — roles, lanes,
- * release, difficulty, skins, visuals — comes from the wiki sync and does not
- * belong here.
- *
- * To add an analysis: use the exact `slug` as it appears in
- * `src/data/game/heroes.json`, and follow the `HeroAnalysis` type. Analyses
- * are written in French only: `npm run translate` derives the other languages
- * (`src/data/game/analyses/`), which the pages read through `analysisFor`.
+ * Hand-written analyses only (commentary, skills, counters, builds); the rest comes from the wiki sync.
+ * Written in French: `npm run translate` derives the other languages.
  */
 export const analyses: HeroAnalysis[] = [
   ...tanks,

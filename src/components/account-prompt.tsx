@@ -21,10 +21,8 @@ import { syncState } from "@/lib/account-sync-client";
 const BLOCKING = "[data-bottom-ui]:not([hidden])";
 
 /**
- * The prompt itself: a slim card along the bottom, not a dialog (it never
- * takes the focus), closed with its button or Escape. Measured in Matomo
- * under "Account": "Prompt shown", "Prompt dismissed", "Sign in from prompt",
- * named after the moment.
+ * A slim bottom card, not a dialog: it never takes the focus. Closed with its
+ * button or Escape.
  */
 export function AccountPromptCard({ moment, onClose }: { moment: PromptMoment; onClose: () => void }) {
   const t = useT();
@@ -75,10 +73,9 @@ export function AccountPromptCard({ moment, onClose }: { moment: PromptMoment; o
 }
 
 /**
- * `offer(moment, facts, delayMs)` asks for the prompt after a moment: it
- * shows only if the moment earned it (`momentEarned`) and the visitor may
- * see it (`promptAllowed`), after the delay, so it never covers the page's
- * own confirmation. Returns whether it will show. `card` is what to render.
+ * `offer(moment, facts, delayMs)` shows the prompt only if earned and allowed,
+ * after a delay so it never covers the page's own confirmation. Returns whether
+ * it will show.
  */
 export function useAccountPrompt() {
   const [moment, setMoment] = useState<PromptMoment | null>(null);

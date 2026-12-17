@@ -3,17 +3,10 @@ import { createT } from "@/i18n/translations";
 import { longDate, dateMeasure, patchCurrent } from "@/lib/freshness";
 import { cn } from "@/lib/utils";
 
+/** Shown at the top of data pages; echoed by the structured data's `dateModified`. */
 /**
- * « Updated on 11 September 2026 · Patch 2.1.88 »: date of the rate snapshot
- * and current patch, shown at the top of data pages. Readers know how old the
- * figures are; search engines read a visible date, echoed by the
- * `dateModified` of the structured data.
- */
-/**
- * The same facts as `FreshnessLine`, split into the small chips a page header
- * takes as `meta`: on a phone they wrap instead of stretching the header with
- * a third line of prose. `date` replaces the rate snapshot's on a page whose
- * data is not the measurement (the community builds: the latest build).
+ * Chips wrap on a phone instead of adding a line of prose. `date` overrides the
+ * snapshot date for pages not based on it.
  */
 export function freshnessFacts(locale: Locale, before?: string, date: string = dateMeasure): React.ReactNode[] {
   const t = createT(locale);

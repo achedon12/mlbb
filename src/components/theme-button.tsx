@@ -14,12 +14,8 @@ export function nextTheme(preference: ThemePreference): ThemePreference {
 }
 
 /**
- * The theme in one button, for the header: its icon shows the current
- * preference, a press moves to the next one (Auto, Light, Dark). Same store
- * as the footer's picker (`lib/theme.ts`, `mlbb_theme`), so both always
- * agree; the label says the state and what a press does.
- *
- * `row`: the menu sheet's version, the icon with its name beside it.
+ * Shares the store with the footer picker (`lib/theme.ts`, `mlbb_theme`), so
+ * both agree.
  */
 export function ThemeButton({ variant = "icon", className }: { variant?: "icon" | "row"; className?: string }) {
   const t = useT();

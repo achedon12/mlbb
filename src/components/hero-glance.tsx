@@ -11,24 +11,8 @@ import type { Tier } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 /**
- * A hero at a glance, under the poster: the answer a search comes for, in a
- * few compact lines. The tier and win rate, the most played build with its
- * emblem, the three heroes it struggles most against and its three best
- * allies, each leading to its section. Role and lane sit on the poster just
- * above. On a phone the poster leaves its big figures out and this block
- * comes before the summary sentences: all of it fits on the first screen,
- * which is as far as most phone visitors read. From `sm` the poster shows the
- * tier again, so the crest here is a phone's only. From `lg` it is one strip,
- * the win rate under the title, build, counters and allies beside. Figures
- * follow the rank picked on the page.
- *
- * What is not measured yet (a hero released days ago) is said in one line,
- * `missing`, rather than shown as empty boxes.
- *
- * The links are plain anchors: the tabs (or, on a phone, the folding
- * sections) listen to the hash and open the right one. A tap is filed in the
- * "Hero page" category as "Glance link", named after the section, or, for
- * the allies, as "Glance allies link".
+ * The few lines a search comes for, fitting a phone's first screen. Links are
+ * plain anchors: the tabs (or mobile sections) listen to the hash.
  */
 export interface GlanceHero {
   slug: string;
@@ -222,11 +206,7 @@ function GlanceHeroes({
   );
 }
 
-/**
- * An anchor to a section of the page. When the hash already points there (a
- * second tap), the browser fires no `hashchange`: one is sent by hand, so the
- * tabs still scroll back to it.
- */
+/** A second tap on the same hash fires no `hashchange`, so one is dispatched by hand. */
 function GlanceLink({
   to,
   action = "Glance link",

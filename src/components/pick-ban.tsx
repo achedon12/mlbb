@@ -11,10 +11,6 @@ import { EMPTY_GRID, pickBanRight, pickBanRows, pickBanScore, type PickBanGrid, 
 import type { MlbbdleHero } from "@/lib/mlbbdle";
 import { cn } from "@/lib/utils";
 
-/**
- * Pick & Ban: nine cells, three lanes by three criteria, nine different
- * heroes, five banned. One try per cell: a wrong hero closes it.
- */
 export interface PickBanProps {
   heroes: MlbbdleHero[];
   /** MLBBdle roster labels, under `<field>.<key>`. */

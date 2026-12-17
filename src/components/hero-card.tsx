@@ -11,11 +11,8 @@ import { FavouriteIndicator } from "./favourite-indicator";
 import { BadgeTier } from "./ui";
 
 /**
- * Hero card.
- *
- * It only receives what it shows: the full hero carries
- * skills, builds and statistics the card has no use for,
- * and which would needlessly weigh down the client-side page.
+ * Only what the card shows: the full hero would needlessly weigh down the
+ * client page.
  */
 export interface HeroPreview {
   slug: string;
@@ -32,13 +29,6 @@ export interface HeroPreview {
   tier: Tier | null;
 }
 
-/**
- * A hero of the catalogue as a tile of the roster: the bevelled portrait
- * filling the card, the tier crest in its corner, the win rate in gold and
- * the name in the display face over the foot of the art — never a caption
- * under it. The tile rises and the art zooms a little in its frame on
- * hover (`.hero-tile`), the éclat passing under it.
- */
 export function HeroCard({ hero, priority = false, className }: { hero: HeroPreview; priority?: boolean; className?: string }) {
   const t = useT();
   return (

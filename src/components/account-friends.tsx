@@ -7,10 +7,8 @@ import { useT } from "@/i18n/provider";
 import { keySearch } from "@/lib/utils";
 
 /**
- * The game account's friends, as cards: avatar (or initials) and name. The
- * service gives nothing else — no id, no rank — so a friend cannot be linked
- * to a profile. A long list gets a search field and is cut to its first
- * cards until asked.
+ * The service gives only avatar and name (no id), so a friend cannot be linked
+ * to a profile.
  */
 const FIRST = 12;
 const SEARCH_FROM = 9;

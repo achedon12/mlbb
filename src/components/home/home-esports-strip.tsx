@@ -7,11 +7,8 @@ import { stripOf } from "@/lib/esports-live/banner";
 import { shownTournaments } from "@/lib/esports-live/read";
 
 /**
- * A tournament being played, as one strip above the home poster: its name,
- * then the match under way, its next match (in the visitor's time) or its
- * latest result, the whole strip linking to the tournament page. Rendered
- * with the page (no space opened after load); gone outside the
- * tournament's dates. Theme colours: light on the light theme.
+ * Rendered with the page (no layout shift after load); gone outside the
+ * tournament's dates.
  */
 export async function HomeEsportsStrip({ locale }: { locale: Locale }) {
   const strip = stripOf(await shownTournaments(), new Date());
@@ -31,11 +28,6 @@ export async function HomeEsportsStrip({ locale }: { locale: Locale }) {
           {t("home.esportsStrip.running", { name: tournament.shortName })}
         </span>
         <span className="min-w-0 flex-1">
-          {/*
-            On a phone: the tournament and the moment on a first line (the
-            next match's start, "live", "latest result"), the teams alone on
-            the second, at full width.
-          */}
           <span className="flex min-w-0 items-center gap-2 text-xs sm:hidden">
             <span aria-hidden className="size-2 shrink-0 rounded-full bg-blood-400 motion-safe:animate-pulse" />
             <span className="shrink-0 font-heading font-bold uppercase tracking-wide text-gold-400">

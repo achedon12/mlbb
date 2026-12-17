@@ -6,7 +6,6 @@ import { LightImage } from "@/components/light-image";
 import { heroIcon } from "@/lib/statistics-table";
 import { cn } from "@/lib/utils";
 
-/** One game, as the server sends it: slugs, and its caption already written. */
 export interface DraftGameLine {
   /** "Game 2 · 14:32". */
   caption: string;
@@ -27,15 +26,7 @@ export interface DraftLabels {
   hide: string;
 }
 
-/**
- * The games of one drafted match: picks and bans, side by side.
- *
- * A tournament lists ten matches, some forty games and nine hundred hero
- * icons: rendered on the server, they made 540 KB of HTML and as much RSC
- * payload, for a section most readers only skim. The page now sends each
- * match's games as slugs (a few hundred bytes); the latest matches are drawn
- * on the server as before, the older ones only when the reader opens them.
- */
+/** Games are sent as slugs: server-rendered, they made 540 KB of HTML. Older matches draw on opening. */
 export function DraftGames({
   teams,
   games,
@@ -45,7 +36,6 @@ export function DraftGames({
 }: {
   teams: [string, string];
   games: DraftGameLine[];
-  /** Name of each hero of these games, by slug; a slug missing here is shown as is. */
   names: Record<string, string>;
   labels: DraftLabels;
   open: boolean;

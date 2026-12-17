@@ -1,11 +1,7 @@
 /**
- * PNG of a strategy plan, from the planner's own SVG.
- *
- * An SVG drawn into a canvas loads no external resource: the hero and
- * monster pictures are first read into data URLs. They come from
- * `public/visuels`, on the same domain, so the canvas is not tainted and
- * exports without a proxy. Selection rings and hit areas, marked
- * `data-export="skip"`, are left out.
+ * PNG of a strategy plan, from the planner's own SVG. An SVG drawn into a
+ * canvas loads no external resource: the hero and monster pictures are first
+ * read into data URLs.
  */
 
 const SIZE = 1600;

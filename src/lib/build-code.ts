@@ -1,29 +1,6 @@
 /**
- * Build code in the simulator URL.
- *
- * A shared build lives entirely in the query string of `/tools/build`: no
- * storage, no id to resolve, and a link pasted in a chat stays readable.
- * Every parameter is optional and their order does not matter:
- *
- * | param | content                                                        | example                      |
- * |-------|----------------------------------------------------------------|------------------------------|
- * | `h`   | hero slug                                                      | `h=aamon`                    |
- * | `l`   | level, 1 to 15; absent means 15                                | `l=12`                       |
- * | `i`   | up to six item slugs, purchase order, comma separated; the     | `i=genius-wand,holy-crystal` |
- * |       | same item may repeat (the game lets you buy it twice)          |                              |
- * | `e`   | emblem set (`common`, `tank`, `mage`...)                       | `e=mage`                     |
- * | `t`   | three talents, one per tier, comma separated; a tier may be    | `t=rupture,,killing-spree`   |
- * |       | left empty                                                     |                              |
- * | `s`   | battle spell                                                   | `s=flicker`                  |
- *
- * Full example:
- * `/en/tools/build?h=aamon&i=genius-wand,holy-crystal&e=mage&t=rupture,weapon-master,killing-spree&s=retribution`.
- *
- * Two readers: `decodeBuild`, lenient, for a URL - whatever it does not
- * recognise is dropped and reported, the rest still shows; `validateBuild`,
- * strict, for a request body - a single unknown value rejects the whole
- * build. Both check every slug against the catalog they are given: this
- * module loads no data, the browser and the server pass their own.
+ * A shared build lives entirely in the query string of `/tools/build` (h, l, i, e, t, s). `decodeBuild` is
+ * lenient for URLs; `validateBuild` is strict for request bodies. This module loads no data.
  */
 
 export const LEVEL_MIN = 1;
@@ -31,7 +8,6 @@ export const LEVEL_MAX = 15;
 export const MAX_ITEMS = 6;
 export const TIERS = 3;
 
-/** Beyond this, the site did not produce the URL: no point reading it. */
 const MAX_LENGTH = 800;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_SLUG = 48;
@@ -53,7 +29,6 @@ export interface CodeCatalog {
   heroes: ReadonlySet<string>;
   items: ReadonlySet<string>;
   emblems: ReadonlySet<string>;
-  /** Talents allowed on each tier, in order. */
   tiers: readonly [ReadonlySet<string>, ReadonlySet<string>, ReadonlySet<string>];
   spells: ReadonlySet<string>;
 }
@@ -69,7 +44,6 @@ export const EMPTY_BUILD: BuildCode = {
 
 const isSlug = (v: unknown): v is string => typeof v === "string" && v.length <= MAX_SLUG && SLUG.test(v);
 
-/** Query string of the build, without `?`; empty parts are left out. */
 export function encodeBuild(b: BuildCode): string {
   const parts: string[] = [];
   // Slugs are [a-z0-9-]: nothing to escape, and commas stay readable.
@@ -99,14 +73,10 @@ function reader(input: Input): (key: string) => string | null {
 
 export interface DecodedBuild {
   build: BuildCode;
-  /** Dropped parameters, so the visitor can be told the link was damaged. */
   ignored: (keyof typeof PARAMS)[];
 }
 
-/**
- * Lenient reading of a URL. An unknown item disappears without taking the
- * others with it; a talent on the wrong tier leaves that tier empty.
- */
+/** An unknown item disappears without taking the others with it. */
 export function decodeBuild(input: Input, catalog: CodeCatalog): DecodedBuild {
   const read = reader(input);
   const ignored = new Set<keyof typeof PARAMS>();
@@ -160,11 +130,7 @@ export function decodeBuild(input: Input, catalog: CodeCatalog): DecodedBuild {
   return { build, ignored: [...ignored] };
 }
 
-/**
- * Strict reading of a build sent as JSON (`{ hero, level, items, emblem,
- * talents, spell }`): null on any unknown, mistyped or out-of-catalog field.
- * The hero is required, and at least one item.
- */
+/** Null on any unknown, mistyped or out-of-catalog field. */
 export function validateBuild(raw: unknown, catalog: CodeCatalog): (BuildCode & { hero: string }) | null {
   if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return null;
   const b = raw as Record<string, unknown>;

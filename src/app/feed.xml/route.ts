@@ -2,14 +2,7 @@ import { toHtml, allArticles } from "@/lib/content";
 import { site, absoluteUrl } from "@/lib/site";
 import { createT } from "@/i18n/translations";
 
-/**
- * RSS feed.
- *
- * The feed carries the full content of each article in `content:encoded`,
- * not just a truncated summary: an RSS reader must be able to read without
- * coming back to the site. `description` stays the standfirst, for aggregators
- * that only show an excerpt.
- */
+/** Full content in `content:encoded`, so readers need not come back to the site. */
 export const dynamic = "force-static";
 
 function escape(text: string): string {
@@ -25,7 +18,6 @@ function path(category: string, slug: string): string {
 }
 
 export function GET(): Response {
-  // A French feed (`fr-fr`): the French articles, their French pages, a French title and description.
   const t = createT("fr");
   const articles = allArticles("fr");
   const last = articles[0]?.date ?? new Date().toISOString();

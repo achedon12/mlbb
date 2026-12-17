@@ -1,14 +1,7 @@
 import { LANES, ROLES } from "./draft";
 import type { Lane, Role } from "./types";
 
-/**
- * Tier lists by lane and by role, and role pages of the catalogue.
- *
- * Addresses are in English, like the rest of the site and like players'
- * searches ("jungle tier list", "best marksman mlbb"); internal values
- * stay those of the data (`Gold`, `Mid`…). Module without
- * data: tests and client components import it without bundling anything.
- */
+/** Tier lists by lane and by role, and role pages of the catalogue. */
 export const SLUGS_LANE: Record<Lane, string> = {
   Gold: "gold",
   Exp: "exp",

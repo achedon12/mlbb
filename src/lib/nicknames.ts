@@ -1,13 +1,7 @@
 /**
- * Stylish nickname generator.
- *
- * No font is installed on the player's device: each "style" is a set of other
- * Unicode characters that look like Latin letters (mathematical alphanumeric
- * symbols, circled letters, full-width forms...). Only ASCII letters and
- * digits are converted; everything else (accents, spaces, symbols, other
- * scripts) is kept as typed, so the tool never mangles what the player wrote.
- *
- * Pure module with no browser dependency, so it is tested as is.
+ * Stylish nickname generator. Only ASCII letters and digits are converted;
+ * everything else (accents, spaces, symbols, other scripts) is kept as typed,
+ * so the tool never mangles what the player wrote.
  */
 
 /** Available styles, in display order. */
@@ -39,10 +33,7 @@ export type Style = (typeof STYLES)[number];
 
 /**
  * Contiguous block of characters: first code point of the capitals, the
- * lowercase letters and the digits. `exceptions` fills the holes of the
- * mathematical block: a dozen letters already existed elsewhere (h, B, C...
- * in Letterlike Symbols) and their slot in the block is reserved, hence empty;
- * looking them up there would render a box.
+ * lowercase letters and the digits.
  */
 interface Range {
   upper: number;
@@ -205,8 +196,7 @@ export const INPUT_MAX = 32;
  * Characters stripped from the input: controls, invisible format characters
  * (zero-width spaces, direction marks, joiners), private use, unassigned code
  * points, and the "fake blanks" used for invisible nicknames (Hangul fillers,
- * blank Braille pattern...). A nickname copied from the page must contain
- * nothing the player cannot see.
+ * blank Braille pattern...).
  */
 const INVISIBLE_CHARS = /[\p{Cc}\p{Cf}\p{Co}\p{Cs}\p{Cn}\p{Zl}\p{Zp}\u115f\u1160\u3164\uffa0\u2800\u180e\ufe00-\ufe0f]/gu;
 
@@ -347,15 +337,7 @@ export const POPULAR_SHOWN = 10;
 
 /**
  * How a nickname stands against the length the guide gives, the only figure
- * known (`GUIDE_LENGTH`). Since the game's way of counting is not published,
- * both measures are checked:
- * - `ok`: within the range, whichever way the game counts;
- * - `unsure`: within it in characters, over it in UTF-16 units (styled
- *   letters outside the basic plane count two);
- * - `long`: over it even in characters;
- * - `short`: under the minimum.
- * A reference point, not a promise: the game may refuse a character for
- * other reasons, which the page says.
+ * known (`GUIDE_LENGTH`).
  */
 export type Fit = "ok" | "unsure" | "long" | "short";
 
@@ -367,12 +349,7 @@ export function fit(text: string): Fit {
   return "ok";
 }
 
-/**
- * Single symbols to slip into the name (before, after, between two words).
- * Same rule as the decorations: visible, in the basic plane, no combining
- * mark and nothing an emoji keyboard owns (no `Emoji` property), so the game
- * has no reason to swap it for a picture.
- */
+/** Single symbols to slip into the name (before, after, between two words). */
 export const SYMBOLS: readonly string[] = [
   "ツ", "亗", "乂", "彡", "么", "〆", "メ", "★", "☆", "✦", "✧", "♛",
   "♚", "❖", "ϟ", "☾", "✞", "✘", "ღ", "♡", "❀", "∆", "Ψ", "∞",

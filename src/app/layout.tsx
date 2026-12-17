@@ -3,12 +3,7 @@ import { site } from "@/lib/site";
 import { THEME_COLORS } from "@/lib/theme";
 import "./globals.css";
 
-/**
- * Root of the tree. Since the language is carried by the `[locale]` segment, it
- * is that segment's layout that renders `<html>` and `<body>`; this one only
- * passes through. Shared metadata (URL base, robots) lives
- * here, once for the whole site.
- */
+/** The `[locale]` layout renders `<html>`; this root only holds the site-wide metadata. */
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   applicationName: site.name,
@@ -20,15 +15,10 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   category: "games",
-  // Installed on iOS, the status bar takes the night ground too (theme-color covers the other browsers).
   appleWebApp: { title: site.name, statusBarStyle: "black" },
 };
 
-/*
- * Both themes (src/lib/theme.ts): the browser bar takes the ground of the
- * scheme the system prefers; a theme forced in the footer rewrites both tags
- * to its own ground.
- */
+/* A theme forced in the footer rewrites both tags to its own ground (src/lib/theme.ts). */
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },

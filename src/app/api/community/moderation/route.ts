@@ -6,17 +6,7 @@ import { answer, guardModerator, refused, storageFailed } from "@/lib/community/
 import { MODERATION_ACTIONS, moderate } from "@/lib/community/store";
 import { log } from "@/lib/log";
 
-/**
- * Moderation, for the site's moderators (Discord login listed in
- * BOT_SUPER_ADMIN_IDS) only; anyone else gets 404.
- *
- * `{ action, kind?, id?, accountId?, note?, days? }`: `action` one of hide,
- * unhide, delete, lock, unlock, pin, unpin, ban, unban, dismiss; a target
- * (`kind` + `id`) for all but unban, which takes the `accountId` from the
- * banned list; `days` 1 to 365 for a temporary ban (none: for good). The
- * target's open reports are closed and the decision logged. 200 `{ ok }`,
- * 400 invalid, 404 unknown target.
- */
+/** Moderation for BOT_SUPER_ADMIN_IDS only (anyone else 404). Closes the target's reports and logs the decision. */
 export const dynamic = "force-dynamic";
 
 const body = z

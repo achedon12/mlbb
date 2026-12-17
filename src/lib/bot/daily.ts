@@ -7,26 +7,14 @@ import { mlbbdlePuzzle, mlbbdleRoster } from "@/lib/mlbbdle-data";
 import { dayUtc, isValidDay, shiftDay } from "@/lib/quiz";
 import { challengeOfDay, rosterQuiz } from "@/lib/quiz-data";
 
-/**
- * Daily games for the bot: the same functions as the site's own
- * `/mlbbdle/day/*.json` and `/quiz/day/*.json`, so a server plays exactly
- * the hero and the rounds of the site on that UTC day, in every language.
- *
- * The bot also gets the rosters it needs to check guesses (MLBBdle compares
- * traits) and to offer answers (quiz buttons): image paths stay
- * site-relative, the bot prefixes the public address.
- */
+/** Same functions as the site's daily JSON, so a server plays exactly the site's puzzle of that UTC day. */
 
-/** Same range as the site: from the first day, up to tomorrow (a fast clock). */
+/** Up to tomorrow: a fast clock. */
 export function dailyDayAllowed(day: string, now = new Date()): boolean {
   return isValidDay(day) && day >= EPOCH && day <= shiftDay(dayUtc(now), 1);
 }
 
-/**
- * What the day's Pick & Ban, Draft Spy and Exact Gold are about, for their
- * posts: the question, never an answer. These games are played on the site.
- * Null before their first day.
- */
+/** The question, never an answer: these games are played on the site. Null before their first day. */
 export function gameTeasers(locale: Locale, day: string) {
   const pickBan = dailyPuzzle("pick-ban", day) as PickBanPuzzle | null;
   const spy = dailyPuzzle("draft-spy", day) as DraftSpyPuzzle | null;

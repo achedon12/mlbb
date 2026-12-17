@@ -13,13 +13,7 @@ import { botStats, type BotStats } from "@/lib/bot/client";
 import { adminStats, OTHER, relativeChange, type AdminStats, type StatsWindow } from "@/lib/bot/stats";
 import { listBackups, readStatus } from "@/lib/db-backup";
 
-/**
- * Bot admin panel, overview: what needs attention, the bot's health, the
- * figures of the window against the one before. The Discord id is checked
- * against BOT_SUPER_ADMIN_IDS on every request, here and on every other page
- * of the panel; anyone else gets the same 404 as a missing page. Everything
- * is server-rendered; the slow parts stream in after the frame.
- */
+/** BOT_SUPER_ADMIN_IDS is checked on every request on every panel page; anyone else gets the plain 404. */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<Record<string, string | string[] | undefined>> };

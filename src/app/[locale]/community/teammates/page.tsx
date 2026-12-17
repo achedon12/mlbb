@@ -20,12 +20,7 @@ import { databaseConfigured } from "@/lib/db";
 import { LANES } from "@/lib/draft";
 import { paging } from "@/lib/pager";
 
-/**
- * Teammate finder: short "looking for" cards, filtered by region, rank,
- * lane and language, a week each. The in-game id and the Discord handle a
- * player chose to share are only rendered for signed-in players: a visitor
- * (or a crawler) never receives them.
- */
+/** The in-game id and Discord handle are only rendered for signed-in players: crawlers never receive them. */
 export const dynamic = "force-dynamic";
 
 type Query = { region?: string; rank?: string; lane?: string; language?: string; page?: string; login?: string };

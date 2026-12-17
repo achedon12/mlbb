@@ -12,12 +12,8 @@ import { cn } from "@/lib/utils";
 const firstArt = (slug: string) => Object.values(illustrations[slug] ?? {})[0] ?? null;
 
 /**
- * The live patch in one screen: one hero's artwork across most of the
- * screen and, beside it, the version set very large, one sentence and the
- * notes. The hero is the patch's new one when it brings one, the hero whose
- * win rate moved most since the patch otherwise (the gap between the week
- * before and the week after, when the history covers both), so the art
- * says what the patch did. The full list of changes lives in the notes.
+ * The hero is the patch's new one, else the one whose win rate moved most
+ * around the patch.
  */
 export function HomePatch({ locale, className }: { locale: Locale; className?: string }) {
   const t = createT(locale);

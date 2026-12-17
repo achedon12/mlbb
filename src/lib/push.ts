@@ -3,12 +3,9 @@ import type { T } from "@/i18n/t";
 import type { AdjustmentType } from "@/lib/types";
 
 /**
- * Patch notifications: the side-effect-free part.
- *
- * Validation of subscription requests, choice of the subscribers to notify for
- * a patch, and message writing. Nothing here reads the disk or the network:
- * storage and sending live in `push-server.ts`, which keeps these rules
- * testable in isolation.
+ * Patch notifications: the side-effect-free part. Validation of subscription
+ * requests, choice of the subscribers to notify for a patch, and message
+ * writing.
  */
 
 /** Maximum request body: a subscription and 133 slugs fit in 3 KB. */

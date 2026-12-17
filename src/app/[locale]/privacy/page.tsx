@@ -25,14 +25,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 /**
- * The privacy notice (GDPR articles 13 and 14), kept accurate to the code:
- * every cookie and storage key named here is one the site sets
- * (`lib/session.ts`, `lib/bot/session.ts`, `proxy.ts`, `lib/consent.ts`,
- * Matomo's own), and every retention period is what the code does. Changing
- * one means changing the other.
- *
- * The cookies section has a fixed anchor, `#cookies`, whatever the language:
- * the consent banner links to it.
+ * GDPR notice, kept accurate to the code: every cookie, storage key and retention named here is what
+ * the code does. `#cookies` is a fixed anchor: the consent banner links to it.
  */
 const COOKIES: { name: string; key: string; by: "site" | "matomo"; consent: "no" | "yes" | "after" }[] = [
   { name: "langue", key: "langue", by: "site", consent: "no" },
@@ -178,11 +172,7 @@ export default async function PrivacyPage({ params }: Params) {
         <h2 id="game-account">{t("prose.gdpr.game.title")}</h2>
         <p>{g("game.text")}</p>
 
-        {/*
-          Patch notifications: kept by the server, only on request. Always
-          described: the page is generated at build time, which does not
-          know whether the VAPID keys will be set.
-        */}
+        {/* Always described: the build does not know whether the VAPID keys will be set. */}
         <h2 id="notifications-push">{t("prose.push.title")}</h2>
         <p>{t("prose.push.intro")}</p>
         <ul>
@@ -192,7 +182,6 @@ export default async function PrivacyPage({ params }: Params) {
         </ul>
         <p>{t("prose.push.usage")}</p>
         <p>{t("prose.push.unsubscribe")}</p>
-        {/* Community (forum, votes, reports, teammate cards): kept in the database. */}
         <h2 id="community">{t("prose.community.title")}</h2>
         <p>{t("prose.community.intro")}</p>
         <ul>
@@ -204,7 +193,6 @@ export default async function PrivacyPage({ params }: Params) {
         <p>{t("prose.community.pseudonymous")}</p>
         <p>{t("prose.community.moderation")}</p>
         <p>{t("prose.community.deletion", { contact: legal.contact })}</p>
-        {/* Skin collection: in the browser, and on the account when signed in. */}
         <h2 id="skin-collection">{t("prose.collection.title")}</h2>
         <p>{t("prose.collection.intro")}</p>
         <ul>
@@ -212,7 +200,6 @@ export default async function PrivacyPage({ params }: Params) {
         </ul>
         <p>{t("prose.collection.usage")}</p>
         <p>{t("prose.collection.deletion", { contact: legal.contact })}</p>
-        {/* Progress (favourites, games, reminders): in the browser, and on the account when signed in. */}
         <h2 id="progress-sync">{t("prose.progress.title")}</h2>
         <p>{t("prose.progress.intro")}</p>
         <ul>
@@ -221,11 +208,9 @@ export default async function PrivacyPage({ params }: Params) {
         </ul>
         <p>{t("prose.progress.usage")}</p>
         <p>{t("prose.progress.deletion")}</p>
-        {/* Error reports on the data pages: anonymous, kept in the database. */}
         <h2 id="error-reports">{t("prose.dataReports.title")}</h2>
         <p>{t("prose.dataReports.text")}</p>
         <p>{t("prose.dataReports.usage")}</p>
-        {/* Discord bot: described when it is deployed (its id is known at build time). */}
         {botPublished() && (
           <>
             <h2 id="discord-bot">{t("prose.bot.title")}</h2>

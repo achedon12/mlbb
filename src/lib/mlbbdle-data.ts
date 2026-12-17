@@ -20,10 +20,6 @@ import { poolQuiz } from "./quiz-data";
 /**
  * MLBBdle data, prepared on the server: the compared roster (traits as
  * language-independent keys, labels on the side) and each day's puzzle.
- *
- * Skills come from the quiz pool: same icons, same names and excerpts with
- * the hero name already masked, and skill-mode practice reuses the file the
- * browser may already have cached (`/quiz/<language>.json`).
  */
 
 /**

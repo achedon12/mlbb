@@ -9,26 +9,10 @@ import { useT } from "@/i18n/provider";
 import { cn } from "@/lib/utils";
 
 /**
- * Filter bar.
- *
- * The filter walls — fifteen chips over three rows on the tier list, role,
- * lane and sort on the catalogue, rank, role and lane on the statistics —
- * filled the whole first screen of a phone before a single hero appeared.
- * They go into one compact row that sticks under the site header: the search
- * field, a "Filter" button, and whatever is currently selected, as chips that
- * one tap drops.
- *
- * The groups themselves are the `children`. They stay in the document at
- * every width — a chip is often a real link (tier list by rank, statistics by
- * rank) that search engines must follow — but are hidden below `lg`, where
- * the same nodes move into the bottom sheet (`Drawer`) the rest of the site
- * already uses. Nothing is duplicated, no state travels, and the URL keeps
- * holding the current filter exactly as before.
- *
- * Given the results as `content`, the bar becomes a sidebar from `xl` up: a
- * sticky column on the left with the search, the selection and every group
- * stacked, the results beside it on the rest of the width. Same nodes, the
- * layout only changes with the screen.
+ * The filter groups (`children`) stay in the document at every width, since
+ * chips are often links crawlers must follow; below `lg` the same nodes move
+ * into the `Drawer`. With `content`, the bar becomes a sticky sidebar from
+ * `xl`.
  */
 export function FilterBar({
   label,
@@ -141,11 +125,8 @@ export function FilterBar({
 }
 
 /**
- * A filter currently applied, shown in the bar. Pressing it drops the filter:
- * the same behaviour as the chip in the panel, which is why it keeps
- * `aria-pressed` rather than inventing a "remove" button of its own. When the
- * filter is an address of its own — the tier list of a rank, of a lane — it
- * is a link back to the unfiltered page instead.
+ * Keeps `aria-pressed` like the chip in the panel; when the filter has its own
+ * address, it links back to the unfiltered page instead.
  */
 export function ChipActive({
   label,
@@ -180,10 +161,6 @@ export function ChipActive({
   );
 }
 
-/**
- * "Clear filters", for an empty result: the way out offered where the
- * visitor is looking, rather than only in the bar above.
- */
 export function ResetFilters({ onClick, label, className }: { onClick: () => void; label?: string; className?: string }) {
   const t = useT();
   return (

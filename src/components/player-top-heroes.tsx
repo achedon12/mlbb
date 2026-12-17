@@ -8,11 +8,6 @@ import type { FrequentHero } from "@/lib/player-api";
 import { formatPercent, plural } from "@/lib/player-format";
 import { shownHero } from "@/lib/player-profile";
 
-/**
- * The player's most played heroes, as artwork: the first one large on its
- * official art with its win rate as the screen's big figure, the next ones
- * as a row of portrait tiles with their win rate in gold over them.
- */
 export function PlayerTopHeroes({ heroes, t, locale, max = 6 }: { heroes: FrequentHero[]; t: T; locale: Locale; max?: number }) {
   const top = [...heroes]
     .filter((h) => h.matches > 0)

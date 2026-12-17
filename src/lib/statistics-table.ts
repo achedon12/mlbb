@@ -4,10 +4,8 @@ import { keySearch } from "./utils";
 import { laneFromParam } from "./draft";
 
 /**
- * Statistics table: sorting, filters, URL state and sparklines, as
- * pure computations. The server page builds the rows and renders the table in
- * default order; the client component reorders and filters them with this
- * module alone, without bundling the game data.
+ * Statistics table: sorting, filters, URL state and sparklines, as pure
+ * computations.
  */
 
 export const ROLES: Role[] = ["Tank", "Fighter", "Assassin", "Mage", "Marksman", "Support"];
@@ -245,12 +243,9 @@ export const POINTS_CURVE = 15;
 export const HEIGHT_CURVE = 20;
 
 /**
- * Sparkline y values, as compact text: "9 9 10 - 11". Days
- * are grouped into `points` buckets (average of measured days). The scale
- * is specific to the series, but never tighter than `gapMin` points: a
- * stable rate stays flat instead of magnifying the game's rounding. A bucket
- * without a measurement is "-" and will break the line. Fewer than two measured
- * buckets: no curve.
+ * Sparkline y values, as compact text: "9 9 10 - 11". The scale is specific to
+ * the series, but never tighter than `gapMin` points: a stable rate stays flat
+ * instead of magnifying the game's rounding.
  */
 export function scaleCurve(
   values: (number | null)[],

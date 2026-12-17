@@ -19,22 +19,9 @@ import { site } from "@/lib/site";
 
 type Params = { params: Promise<{ locale: Locale }> };
 
-/** Skins offered by the kit's picker: the newest ones. */
 const KIT_SKINS = 30;
 
-/**
- * The brand and press kit: the name, the palette with its codes (and a copy
- * button), the three typefaces, the short rules, and Dex's poses as PNG
- * (`public/mascot/*.png`, from `scripts/mascot-png.mjs`).
- *
- * The logo (`public/brand/`, docs/logo-brief.md) is shown with its SVG
- * files to download: the emblem, the horizontal and the stacked logo. The
- * palette mirrors the tokens of `globals.css` (docs/design-system.md).
- *
- * The social kit: ready-made visuals of the current patch, its top 5, a
- * hero, a skin and the community's announcements, square, portrait and
- * story (`/api/kit/<template>`, `src/lib/social-kit.ts`).
- */
+/** Brand and press kit. The palette mirrors the tokens of `globals.css` (docs/design-system.md). */
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const t = createT(locale);
@@ -63,7 +50,6 @@ const FONTS = [
   { key: "body", name: "Inter", className: "font-body text-xl", url: "https://fonts.google.com/specimen/Inter" },
 ] as const;
 
-/** Each pose and its drawing's size, for the preview's frame. */
 const POSES: { pose: DexPose; width: number; height: number }[] = [
   { pose: "salut", width: 264, height: 302 },
   { pose: "reflexion", width: 205, height: 308 },

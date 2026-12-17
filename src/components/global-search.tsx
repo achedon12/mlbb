@@ -15,10 +15,8 @@ import { closest, prepare, searchIndex } from "@/lib/search-score";
 import { cn } from "@/lib/utils";
 
 /**
- * Global search: heroes, items, skills, skins, patch notes and sections, from
- * any page. Ctrl+K (Cmd+K on Mac) opens and closes it. The index is one static
- * file per language, requested when the search button is aimed at or the
- * dialog first opens: it weighs nothing until you search.
+ * One static index per language, fetched when the search button is aimed at or
+ * the dialog opens.
  */
 const INDEX = new Map<Locale, Promise<EntrySearch[]>>();
 
@@ -86,9 +84,7 @@ export function GlobalSearch() {
     };
   }, [open, entries, locale]);
 
-  // The open dialog is modal: the page behind stays still, Tab cycles inside
-  // the dialog, and closing gives focus back to where it was (the search
-  // button when the dialog was opened from the keyboard shortcut elsewhere).
+  // Modal: the page stays still, Tab cycles inside, closing gives focus back.
   useEffect(() => {
     if (!open) return;
     const before = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -150,9 +146,8 @@ export function GlobalSearch() {
   }, [active]);
 
   /**
-   * The search reaches the audience measurement when the dialog closes, once:
-   * filed under the type of the result chosen, or under no category when the
-   * visitor gave up — a term with no result shows what the index lacks.
+   * Recorded once when the dialog closes; a term with no result shows what the
+   * index lacks.
    */
   const record = (chosen?: EntrySearch) => {
     trackSiteSearch(search, chosen?.type ?? false, flat.length);
@@ -177,11 +172,9 @@ export function GlobalSearch() {
   };
 
   /**
-   * A result pointing to a tab of the open page ("#skins") only changes the
-   * anchor: the router would not fire `hashchange`, which the hero page
-   * listens to in order to open the tab. The browser handles it then — first
-   * clearing the anchor if it is already the right one, so the event fires.
-   * Returns true if navigation was done.
+   * A same-page anchor ("#skins") is left to the browser: the router would not
+   * fire `hashchange`, which the hero page listens to. The anchor is cleared
+   * first if already set. Returns true if handled.
    */
   const anchorLocale = (href: string) => {
     const [path, anchor] = prefix(href, locale).split("#");

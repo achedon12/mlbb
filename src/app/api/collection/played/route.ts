@@ -4,17 +4,10 @@ import { shownHero } from "@/lib/player-profile";
 import { addressOf, limitByMinute } from "@/lib/push-server";
 import { tokenCurrent } from "@/lib/session";
 
-/**
- * Heroes the signed-in player plays, for the collection tool's "heroes I
- * play" filter: the current season's, most matches first, as site slugs.
- * Same source as the profile page (and its cache). 200 `{ heroes }`, 401
- * without a session, 503 when the game's service does not answer.
- */
 export const dynamic = "force-dynamic";
 
 const NO_STORE = { "Cache-Control": "private, no-store" };
 const reads = limitByMinute(20);
-/** Enough to cover a main pool; the long tail of one-match heroes is noise here. */
 const MAX_PLAYED = 30;
 
 const fail = (status: number, error: string) => NextResponse.json({ error }, { status, headers: NO_STORE });

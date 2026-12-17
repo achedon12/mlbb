@@ -3,13 +3,8 @@ import { cn } from "@/lib/utils";
 import motion from "@/components/catalogue-motion.module.css";
 
 /**
- * An item, emblem, spell or monster icon shown large: a bevelled night
- * panel, lit from its top edge, the éclat crossing it behind the icon. The
- * icon is the thing shown, so it gets the room, never a thumbnail.
- *
- * `flash` replays the éclat and a short turn of the icon when the panel is
- * mounted: give the panel a `key` that changes with the selection and the
- * newly chosen item lands with it. No text inside: the name is beside it.
+ * `flash` replays the éclat when mounted: key the panel on the selection so
+ * each new pick lands with it.
  */
 export function GlyphPanel({
   image,

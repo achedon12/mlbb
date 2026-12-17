@@ -1,8 +1,6 @@
 /**
  * Patch version numbers: three numeric parts and, for a hotfix, a lower-case
- * letter ("2.2.16a", the second build of 2.2.16). The sync writes them in that
- * form (`scripts/patch-version.mjs`, which this file mirrors): the version is
- * also the patch's URL segment, `/patch-notes/2.2.16a`.
+ * letter ("2.2.16a", the second build of 2.2.16).
  */
 
 function parts(version: string): { numbers: number[]; letter: string } {

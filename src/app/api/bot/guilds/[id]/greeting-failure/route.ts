@@ -4,13 +4,7 @@ import { ok, readSigned, refusal, withDatabase } from "@/lib/bot/internal";
 import { isSnowflake } from "@/lib/bot/public";
 import { GREETING_KINDS } from "@/lib/bot/settings";
 
-/**
- * The bot could not post a server's welcome or goodbye message (channel
- * gone, permission lost): the setting is marked failing, the dashboard says
- * so, and the bot stops trying until the owner saves the settings again,
- * exactly like an announcement channel. A server whose message is off is
- * left alone: there was nothing to post.
- */
+/** Marks the greeting failing: the bot stops trying until the settings are saved again. */
 export const dynamic = "force-dynamic";
 
 const body = z.object({ kind: z.enum(GREETING_KINDS) }).strict();

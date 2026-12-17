@@ -9,13 +9,9 @@ import { OG_SIZE, TITLE_LINE_HEIGHT, fitTitle, shorten, textWidth } from "./layo
 
 /**
  * The brand frame of every share image (1200 × 630): the night ground, the
- * official artwork on the right behind a bevelled cut, the éclat along the
- * cut, the "MLBBDEX" wordmark, the title in slanted condensed capitals, and
- * Dex in the pose of the page. Pages only give their words, their artwork
- * and, when they have one, a strip of real data (`aside` or `data`).
- *
- * Palette and signature from `docs/design-system.md`; the engine is satori,
- * which only knows flex boxes: every box with several children is a flex.
+ * official artwork on the right behind a bevelled cut, the éclat along the cut,
+ * the "MLBBDEX" wordmark, the title in slanted condensed capitals, and Dex in
+ * the pose of the page.
  */
 
 export const C = {

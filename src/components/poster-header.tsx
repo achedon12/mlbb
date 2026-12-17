@@ -5,31 +5,14 @@ import Link from "@/components/link";
 import { PageLead } from "@/components/page-lead";
 import { cn } from "@/lib/utils";
 
-/**
- * The poster pieces of the catalogue pages (heroes, skins, lore, events,
- * compare): a page header built on the official artwork, and a tile that
- * carries one. Both follow `docs/design-system.md` — the bevel cut, night
- * closing in where the text sits, the name in the display face over the
- * art, never a caption under it.
- */
+/** Follows `docs/design-system.md`. */
 
-/**
- * The page's main block comes in once, short, on arrival (under 500 ms,
- * transforms and opacity only). Nothing moves on scroll; nothing at all
- * under `prefers-reduced-motion`.
- */
+/** Under 500 ms, transforms and opacity only; nothing under `prefers-reduced-motion`. */
 export const ENTRANCE = "motion-safe:animate-[rise-in_0.45s_ease-out_both]";
 
 /**
- * Page header on a poster: the artwork across the right of the screen (a
- * block at the top on a phone), night closing in from the foot and the left,
- * the title in the slanted display face over it. Same slots as `PageHeader`
- * — breadcrumb, lead, facts, actions, folded details — plus an `aside` for
- * the one dominant thing beside the title (a big figure, Dex).
- *
- * `art` is one artwork, or several: then they stand side by side as slanted
- * panels, like a roster screen. The frame has its size before the images
- * arrive, so nothing moves when they do.
+ * `aside` holds the one dominant thing beside the title. The frame is sized
+ * before the images arrive, so nothing moves.
  */
 export function PosterHeader({
   title,
@@ -174,13 +157,7 @@ export function PosterHeader({
   );
 }
 
-/**
- * A link carrying an artwork: bevelled frame, the art zooming slightly in
- * it on hover, the tile rising 2 px and the éclat passing under it. The
- * name sits on the art in the display face; `heading` makes it a heading
- * of the page's outline. `children` go over the art, at its foot, after the
- * name.
- */
+/** `heading` makes the name a heading in the page outline. */
 export function ArtTile({
   href,
   art,

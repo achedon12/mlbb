@@ -1,6 +1,5 @@
 import type { HeroAnalysis } from "@/lib/types";
 
-/** Analyses of the supports. Factual data: see the sync. */
 export const supports: HeroAnalysis[] = [
   {
     slug: "estes",

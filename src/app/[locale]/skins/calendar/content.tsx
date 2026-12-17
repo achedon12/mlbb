@@ -43,16 +43,12 @@ import { serializeJsonLd } from "@/lib/html";
 import { pageCount, pageHref, paging, slicePage } from "@/lib/pager";
 import { cn } from "@/lib/utils";
 
-/** Series listed per page: twelve fill one screen of a phone. */
 export const SERIES_BY_PAGE = 12;
-/** Series shown at all: beyond that the explorer is the way in. */
 export const SERIES_LISTED = 24;
 
-/** How many pages the series list holds, for the routes to prerender them. */
 export const pagesCalendar = () => pageCount(SERIES_LISTED, SERIES_BY_PAGE);
 
 const PATH = "/skins/calendar";
-/** Up to this many skins, the month's own are shown as full artworks. */
 const MONTH_POSTERS = 3;
 
 function description(locale: Locale): string {
@@ -86,7 +82,6 @@ export function metaCalendar(locale: Locale, page = 1): Metadata {
   );
 }
 
-/** Intensity of a calendar cell, relative to the busiest month. */
 function tint(n: number, max: number): string {
   if (n === 0) return "bg-night-900/40 text-chalk-600";
   const part = n / max;
@@ -113,23 +108,19 @@ export function SkinsCalendar({ locale, page = 1 }: { locale: Locale; page?: num
   const viewSeries = paging(seriesListed.length, page, SERIES_BY_PAGE);
   const seriesPage = slicePage(seriesListed, viewSeries.page, SERIES_BY_PAGE);
   const lastMonth = recent[0]?.release?.slice(0, 7) ?? null;
-  // The poster: the latest artworks as slanted panels.
   const poster = recent.flatMap((s) => skinArt(s.hero, s.name) ?? []).slice(0, 5);
-  // Each series shows the artwork of its most recent skin that has one.
   const seriesArt = new Map<string, string>();
   for (const s of newest(released, released.length)) {
     if (!s.series || seriesArt.has(s.series)) continue;
     const art = skinArt(s.hero, s.name);
     if (art) seriesArt.set(s.series, art);
   }
-  // A series none of whose skins has its own artwork shows its hero's.
   for (const s of released) {
     if (!s.series || seriesArt.has(s.series)) continue;
     const art = heroArt(s.hero);
     if (art) seriesArt.set(s.series, art);
   }
 
-  // Excluded, and counted to say so: announced skins, or dates after the measurement.
   const others = catalogSkins().skins.filter((s) => !isOrigin(s) && !released.includes(s));
   const upcomingCount = others.filter((s) => s.availability === "Upcoming").length;
   const futureCount = others.filter((s) => s.availability !== "Upcoming" && readRelease(s.release)).length;
@@ -174,13 +165,12 @@ export function SkinsCalendar({ locale, page = 1 }: { locale: Locale; page?: num
         <FreshnessLine locale={locale} className="mt-4" />
       </PosterHeader>
 
-      {/* Section anchors before they were named in English, still found in shared links. */}
+      {/* Old section anchors, still found in shared links. */}
       <OpenAnchor aliases={{ "ce-mois": "this-month", derniers: "latest", explorateur: "explorer" }} />
       <div className="page-wrap space-y-12 pb-10 pt-8 sm:space-y-20 sm:pt-12">
         <section id="this-month" className={`scroll-mt-24 ${ENTRANCE}`}>
           <SectionTitle>{t("pages.skinsCalendar.thisMonthTitle", { month: monthYear(locale, dateReference) })}</SectionTitle>
           {ceMonth.length > 0 && ceMonth.length <= MONTH_POSTERS ? (
-            // A short month gets its artworks in full, not a row of thumbnails.
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {ceMonth.map((s) => {
                 const art = skinArt(s.hero, s.name);
@@ -239,13 +229,6 @@ export function SkinsCalendar({ locale, page = 1 }: { locale: Locale; page?: num
               years={years}
               reference={dateReference}
             >
-              {/*
-                Fourteen columns of counts: the grid used to sit in a
-                horizontal scroller a phone had to drag. Cells reserve no
-                width of their own and the spacing tightens below `sm`, so
-                the heat map fits 390 px — it stays a grid, where a card per
-                year would lose the very thing it shows.
-              */}
               <div className="relative">
                 <table className="w-full border-separate border-spacing-[2px] text-center text-[0.65rem] sm:min-w-[30rem] sm:border-spacing-1 sm:text-xs">
                   <caption className="mb-2 text-left text-sm text-chalk-500">{t("pages.skinsCalendar.tableLegend")}</caption>
@@ -350,7 +333,6 @@ export function SkinsCalendar({ locale, page = 1 }: { locale: Locale; page?: num
         </section>
 
         <section id="dates" className="scroll-mt-24">
-          {/* How reliable the dates are: the check behind the calendar, folded. */}
           <Foldable label={t("pages.skinsCalendar.datesTitle")}>
           <div className="max-w-3xl space-y-3 leading-relaxed text-chalk-300">
             <p>

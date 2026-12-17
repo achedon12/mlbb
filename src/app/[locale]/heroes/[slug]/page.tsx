@@ -88,12 +88,12 @@ import { NotFoundPage } from "@/components/not-found-page";
 import { ReportError } from "@/components/report-error";
 import { SupportCard } from "@/components/support-links";
 
-/** Tab anchors before they were named in English: shared links still open their tab. */
+/** Old tab anchors, still found in shared links. */
 const TAB_ALIASES = { analyse: "analysis", histoire: "story", competences: "skills", contres: "counters" };
 
 type Params = { params: Promise<{ locale: Locale; slug: string }> };
 
-/** One page per hero, generated at build time (in `PRERENDERED_LOCALES`; the other languages on first request). */
+/** Built for `PRERENDERED_LOCALES`; other languages render on first request. */
 export function generateStaticParams() {
   return allHeroes.map((h) => ({ slug: h.slug }));
 }
@@ -107,9 +107,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const tier = rateBySlug.get(h.slug)?.tier;
   const v = patchCurrent.version;
   return metaPage(locale, {
-    // Title modeled on searches, with "MLBB", the tier and the patch, each
-    // dropped in turn when the name is long (`titleHero`). The epithet stays
-    // on the page.
     title: titleHero(tm, h.name, tier, v),
     description: descriptionHero(locale, h),
     path: `/heroes/${slug}`,
@@ -118,19 +115,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   });
 }
 
-/** Most played build on the hero's main lane, all ranks. */
 function buildMain(h: Hero) {
   const byLane = buildsPlayed[h.slug] ?? {};
   const lane = h.lanes.find((l) => byLane[l]) ?? Object.keys(byLane)[0];
   return lane ? (byLane[lane]?.all?.[0] ?? null) : null;
 }
 
-/**
- * Description in data sentences, like the snippets that get clicked: who
- * counters the hero (at Mythic when that rank is measured), its most
- * played build, its win rate and its tier, then the measurement date. Without
- * any measurement, the general overview.
- */
+/** Description in data sentences (counters, build, win rate, tier, date), like the snippets that get clicked. */
 function descriptionHero(locale: Locale, h: Hero): string {
   const t = createT(locale);
   const sentences: string[] = [];
@@ -166,8 +157,6 @@ function descriptionHero(locale: Locale, h: Hero): string {
 
   if (sentences.length > 0) return [...sentences, `${t("pages.freshness.updatedOn", { date: longDate(locale) })}.`].join(" ");
 
-  // Without measurements, the written summary, in the page's language; a hero
-  // without an analysis takes the generated description.
   return (
     analysisFor(h.analysis, locale)?.summary ??
     t("pages.heroDetail.metaDescription", {
@@ -190,19 +179,13 @@ export default async function HeroPage({ params }: Params) {
   const skillsWiki = skills(locale)[h.slug] ?? [];
   const iconsSkills = visualsSkills[h.slug] ?? {};
   const illustrationsHero = illustrations[h.slug] ?? {};
-  // The original skin's illustration serves as background: it is the one that
-  // shows the hero as met by default.
   const background = Object.values(illustrationsHero)[0] ?? null;
-  // The hero's colour, from the artwork shown as the poster (already filtered).
   const accent = heroAccent(background);
   const story = stories(locale)[h.slug] ?? null;
   const hasStory =
     !!story && (story.lore.length > 0 || !!story.profile || story.trivia.length > 0);
 
-  // Join of the three sources: the skin carries its id, its portrait (by id) and
-  // its illustration (by name). The showcase uses it to keep everything in sync.
-  // The illustration is also matched by normalized name: the wiki's caption
-  // does not always have the module's casing ("Vessel Of Deceit").
+  // Illustrations are also matched by normalized name: the wiki's caption casing varies ("Vessel Of Deceit").
   const illustrationByName = new Map(
     Object.entries(illustrationsHero).map(([name, path]) => [normalizeNameSkin(name), path]),
   );
@@ -215,17 +198,15 @@ export default async function HeroPage({ params }: Params) {
   const portraitOf = (slug: string) =>
     heroesBySlug.get(slug)?.images.icon ?? heroesBySlug.get(slug)?.images.portrait ?? null;
   const nameOf = (slug: string) => heroesBySlug.get(slug)?.name ?? slug;
-  // Written builds name the emblem in French ("Emblème de mage"): shown, like
-  // the played builds, as its role in the page's language.
+  // Written builds name the emblem in French: shown as its role in the page's language.
   const nameEmblem = (name: string) => {
     const e = emblems.find((x) => x.name === name || x.role === name);
-    // "All", the stats API's word for the common emblem every role can take.
+    // "All" is the stats API's word for the common emblem.
     if (!e && name === COMMON_EMBLEM) return t("pages.buildSimulator.commonEmblem");
     return e ? t(`roles.${e.role}`) : name;
   };
 
-  // The rank selector runs in the browser, which does not have the catalog:
-  // opponents' names and portraits are therefore resolved here, for each rank.
+  // The rank selector runs in the browser without the catalog: names and portraits are resolved here.
   const resolve = (list: CounterFigure[]) =>
     list.map((e) => ({ ...e, name: nameOf(e.slug), portrait: portraitOf(e.slug) }));
   const countersShown = mapValues(counters[h.slug] ?? {}, (c) => ({
@@ -235,17 +216,12 @@ export default async function HeroPage({ params }: Params) {
   }));
   const hasCounters = Object.keys(countersShown).length > 0;
 
-  // Header rates, rank by rank: the rank chosen on the hero page switches
-  // them together with the counters.
   const statsRanks = statsByRank(h.slug);
   const percent = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const valuesByRank = (format: (s: StatsRank) => string) => mapValues(statsRanks, format);
   const ranksAvailable = MEASURED_RANKS.filter((r) => statsRanks[r] || countersShown[r]);
-  // The rank's name under the poster's figure, which follows the picker.
   const rankNames = Object.fromEntries(MEASURED_RANKS.map((r) => [r, t(`measuredRanks.${r}`)])) as Partial<Record<MeasuredRank, string>>;
 
-  // Played builds, resolved here for the same reason: visuals and catalog
-  // stay on the server.
   const buildsShown = mapValues(buildsPlayed[h.slug] ?? {}, (byRank) =>
     mapValues(byRank, (list) => (list ?? []).map(resolveBuild)),
   );
@@ -257,9 +233,6 @@ export default async function HeroPage({ params }: Params) {
   );
   const hasTeammates = Object.keys(teammatesShown).length > 0;
 
-  // Most played build on the main lane, all ranks: the reference
-  // to hold the written builds against, which age from one patch to
-  // the next.
   const reference = buildMain(h);
   const namesItems = new Map(itemsFor(locale).map((o) => [o.slug, o.name]));
   const gapOf = (b: { items: string[]; talent: string }) => {
@@ -272,7 +245,6 @@ export default async function HeroPage({ params }: Params) {
     return { missing, talents: sameTalent ? null : reference.talents.join(", ") };
   };
 
-  // Dated patches, for the chart markers, and the hero's adjustments.
   const versionsRecent = Object.values(patchDetails).sort(newestFirst);
   const patchDates = versionsRecent.flatMap((p) => (p.date ? [{ version: p.version, date: p.date }] : []));
   const heroAdjustments = versionsRecent.flatMap((p) =>
@@ -281,9 +253,6 @@ export default async function HeroPage({ params }: Params) {
       .map((a) => ({ version: p.version, adjustment: a })),
   );
 
-  // Under the analysis, from `lg` up: the most played build and the clearest
-  // counters, all ranks, so that a short analysis does not leave the column
-  // empty. The Builds and Counters tabs have them all, rank by rank.
   const countersAll = countersShown.all ?? Object.values(countersShown)[0];
   const summary =
     (reference && reference.items.length > 0) || countersAll ? (
@@ -351,17 +320,12 @@ export default async function HeroPage({ params }: Params) {
       </section>
     ) : null;
 
-  // The hero at a glance, under the poster: tier and win rate, the most
-  // played build with its emblem, the three worst matchups and the three best
-  // allies, each leading to its section. Role and lane stay on the poster.
   const glanceJumps = [
     { id: "skills", label: t("pages.heroDetail.tab.skills") },
     ...(hasCounters || hasTeammates || analysis ? [{ id: "counters", label: t("pages.heroDetail.tab.counters") }] : []),
     ...(hasBuilds || analysis ? [{ id: "builds", label: t("pages.heroDetail.tab.builds") }] : []),
     { id: "stats", label: t("pages.heroDetail.tab.stats") },
   ];
-  // What the glance cannot show yet, said in one line: a hero released days
-  // ago has no measured rate, build, counters or allies.
   const hasWinRate = !!rankedEntry || Object.keys(statsRanks).length > 0;
   const hasReference = !!reference && reference.items.length > 0;
   const hasWeak = Object.values(countersShown).some((c) => c && c.weak.length > 0);
@@ -405,9 +369,7 @@ export default async function HeroPage({ params }: Params) {
     />
   );
 
-  // The short answer under the poster, at every width: kind, tier and win
-  // rate on the current patch, then who counters the hero, all ranks. The
-  // same sentences answer the page's questions in its structured data.
+  // Same sentences as the FAQ answers in the structured data.
   const facts: HeroFacts = {
     name: h.name,
     kind: heroKind(h.roles.map((r) => t(`roles.${r}`)), h.lanes.map((l) => t(`lanes.${l}`))),
@@ -427,9 +389,6 @@ export default async function HeroPage({ params }: Params) {
   };
   const answer = heroAnswer(t, facts);
 
-  // Without a written analysis, its tab opens on what the measurements say:
-  // kind, tier and rate, the hardest and easiest matchups, the most played
-  // build and the best teammates, all ranks.
   const overview: string[] = [];
   if (!analysis) {
     overview.push(answer[0]!);
@@ -454,7 +413,6 @@ export default async function HeroPage({ params }: Params) {
   }
   const faqData = faqPageData(locale, { path: `/heroes/${slug}`, items: heroFaq(t, facts), changed: dateMeasure });
 
-  // Dex reacts to the hero's standing: cheers at the top of the tier list, worries at its foot.
   const dexLine = rankedEntry ? dexReaction(t, h.name, rankedEntry.tier) : null;
 
   const history = historyOf(h.slug);
@@ -462,13 +420,10 @@ export default async function HeroPage({ params }: Params) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: h.title ? `${h.name} — ${h.title}` : h.name,
-    // The page description, in its language: the written summary only exists
-    // in French and was shown under an English `inLanguage`.
+    // The written summary only exists in French: it must not be announced under another `inLanguage`.
     description: descriptionHero(locale, h),
     image: h.images.portrait ? absoluteUrl(h.images.portrait) : undefined,
     inLanguage: LOCALE_HTML[locale],
-    // First measurement kept for this hero: the page has published its figures
-    // since then. The modification follows the latest rate measurement.
     datePublished: history?.start ?? dateMeasure,
     dateModified: dateMeasure,
     author: { "@type": "Person", name: site.author, url: `https://github.com/${site.author}` },
@@ -490,23 +445,11 @@ export default async function HeroPage({ params }: Params) {
       />
       {faqData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqData) }} />}
 
-      {/*
-        A single skin state for the whole hero page: the header and the skins tab
-        share it, so choosing a skin updates the header portrait
-        as well as the large illustration.
-      */}
+      {/* One skin state for the whole page: picking a skin also updates the header portrait. */}
       <ShowcaseProvider skins={skinsFull} portraitDefault={h.images.portrait}>
-      {/* The hero's colour for the whole page (`.hero-accent`, globals.css). */}
       <div className="hero-accent" style={accentStyle(accent) as CSSProperties}>
       <RankProvider ranks={ranksAvailable}>
-      {/* ── Poster ───────────────────────────────────────────────────────
-        The official artwork across the page, the name in giant slanted
-        capitals over its foot, the tier crest and the one big figure (the
-        win rate at the chosen rank, the ban rate outlined beside it). The
-        art's frame has its height before the image arrives: nothing moves.
-        Built in layers (art, the hero's light, vignette, name) that drift at
-        their own depth with the pointer and the scroll (PosterParallax).
-      */}
+      {/* ── Poster: the art's frame has its height before the image arrives, so nothing shifts. ── */}
       <PosterParallax aria-labelledby="hero-name" className="scheme-dark relative isolate overflow-hidden bg-night-950">
         <div aria-hidden className="relative h-[17rem] overflow-hidden sm:h-[30rem] lg:h-[37rem] xl:h-[41rem]">
           <div className="cine-art absolute inset-0">
@@ -514,9 +457,7 @@ export default async function HeroPage({ params }: Params) {
               <ShowcaseArt
                 fallback={background}
                 sizes="100vw"
-                // The banner is much wider than the illustration is tall:
-                // framing at the top would only show the sky. We aim at the
-                // upper third, where the character is.
+                // The banner is much wider than tall: aim at the upper third, where the character is.
                 className="affiche-art object-cover object-[50%_28%]"
               />
             ) : (
@@ -529,18 +470,13 @@ export default async function HeroPage({ params }: Params) {
           </div>
           <div className="cine-light absolute -inset-8" />
           <div className="cine-vignette absolute inset-0" />
-          {/*
-            Night closing in from the foot, where the name sits, and from `lg`
-            on the left: the contrast of the text no longer depends on the
-            artwork's brightness, which changes with each hero.
-          */}
+          {/* Text contrast must not depend on the artwork's brightness. */}
           <div className="absolute inset-x-0 bottom-0 h-4/5 bg-linear-to-t from-night-950 via-night-950/75 to-transparent" />
           <div className="absolute inset-y-0 left-0 hidden w-3/5 bg-linear-to-r from-night-950/85 to-transparent lg:block" />
           <div className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-night-950/70 to-transparent" />
           <div className="cine-edge absolute inset-x-0 bottom-0" />
         </div>
 
-        {/* The breadcrumb floats over the art. The role crumb leads to the role page; the hero crumb opens the others. */}
         <div className="page-wrap absolute inset-x-0 top-0 pt-3 sm:pt-5">
           <Breadcrumb
             crumbs={[
@@ -591,8 +527,6 @@ export default async function HeroPage({ params }: Params) {
           </div>
 
           {rankedEntry && (
-            // On a phone the glance under the poster carries tier and win rate:
-            // without the big figures, it fits on the first screen.
             <Cascade className="flex flex-wrap items-end gap-x-4 gap-y-3 max-sm:hidden sm:gap-x-6">
               <span className="mb-2 [--i:2]">
                 <BadgeTier tier={rankedEntry.tier} size="lg" />
@@ -620,20 +554,12 @@ export default async function HeroPage({ params }: Params) {
           )}
         </div>
       </PosterParallax>
-      {/*
-        Below `lg` the glance comes first: on a phone it is the first screen's
-        answer. From `lg` the sentences lead, the glance a strip under them.
-      */}
       <div className="page-wrap flex flex-col gap-6 pt-6">
         {glance}
         <p className="max-w-3xl text-sm leading-relaxed text-chalk-300 sm:text-base lg:order-first">{answer.join(" ")}</p>
       </div>
 
-      {/* ── Facts, rank and ratings ───────────────────────────────────────
-        The portrait follows the skin chosen in the gallery; the facts follow
-        the rank picked here, as the counters and builds below do. Facts and
-        gauges come in one after the other when they reach the screen.
-      */}
+      {/* ── Facts, rank and ratings ── */}
       <div className="page-wrap">
         <div aria-hidden className="eclat-rule" />
         <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-6 py-6 sm:gap-x-10 sm:py-8 xl:grid-cols-[auto_minmax(0,1fr)_19rem]">
@@ -660,12 +586,10 @@ export default async function HeroPage({ params }: Params) {
                   </div>
                 ))}
             </Cascade>
-            {/* Rank for the whole hero page: rates, counters and builds follow it. */}
             <RankPicker className="mt-6" />
             <FreshnessLine locale={locale} className="mt-4" />
           </div>
 
-          {/* In-game ratings, as notched gauges rather than bare figures, lit in the hero's colour. */}
           <Cascade as="dl" className="order-2 grid min-w-0 content-start gap-2.5 self-center sm:order-none sm:col-span-2 xl:col-span-1 xl:self-start">
             {(
               [
@@ -695,13 +619,10 @@ export default async function HeroPage({ params }: Params) {
       </div>
 
       <div className="page-wrap py-10">
-        {/* How far the page is read, and which tabs are opened: cookieless events. */}
         <ScrollDepth category="Hero page" name={h.slug} />
         <Tabs
           aliases={TAB_ALIASES}
           trackAs="Hero page"
-          // On a phone, stacked sections: the analysis and the skills open,
-          // the rest folded so that the end of the page stays within reach.
           sectionsOnMobile
           openOnMobile={["analysis", "skills"]}
           tabs={[
@@ -760,11 +681,6 @@ export default async function HeroPage({ params }: Params) {
                     <Sparkles size={20} aria-hidden />
                     {t("pages.heroDetail.overviewTitle")}
                   </h2>
-                  {/*
-                    What the measurements say, in sentences on the left; the
-                    same facts as figures and faces on the right, from `lg`
-                    beside the text rather than under it.
-                  */}
                   <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-10">
                     {overview.length > 0 && (
                       <div className="space-y-3 text-[1.05rem] leading-relaxed text-chalk-200">
@@ -773,7 +689,6 @@ export default async function HeroPage({ params }: Params) {
                         ))}
                       </div>
                     )}
-                    {/* Nothing measured yet (a hero just released): no empty column. */}
                     {(rankedEntry || (reference && reference.items.length > 0) || (countersAll && countersAll.weak.length > 0)) && (
                     <dl className="grid content-start gap-5 lg:border-l lg:border-night-800 lg:pl-8">
                       {rankedEntry && (
@@ -855,7 +770,6 @@ export default async function HeroPage({ params }: Params) {
                     </dl>
                     )}
                   </div>
-                  {/* Nobody has written about this hero yet: said once, small, with the way to do it. */}
                   <p className="mt-6 border-t border-night-800 pt-4 text-sm leading-relaxed text-chalk-500">
                     {t("pages.heroDetail.overviewNote", { name: h.name })}{" "}
                     <Link href="/contribute" className="font-semibold text-gold-400 hover:text-gold-300">
@@ -1036,10 +950,8 @@ export default async function HeroPage({ params }: Params) {
                       patches={versionsRecent.filter((p) => heroAdjustments.some((a) => a.version === p.version))}
                       className="mt-3"
                     />
-                    {/* Changes being tested on the Advance Server; renders nothing otherwise. */}
                     <NextPatch slug={h.slug} locale={locale} />
                   </section>
-                  {/* Pro play presence in recent tournaments; renders nothing for absent heroes. */}
                   <HeroProStats slug={h.slug} locale={locale} />
                 </div>
               ),
@@ -1049,7 +961,6 @@ export default async function HeroPage({ params }: Params) {
               deferred: true,
               label: t("pages.heroDetail.tab.skins"),
               counter: skinsFull.length || undefined,
-              // Skin names, as text, until the gallery loads.
               preview:
                 skinsFull.length > 0 ? (
                   <div className="text-sm leading-relaxed text-chalk-300">
@@ -1129,12 +1040,7 @@ function ListCounters({
   );
 }
 
-/**
- * Statistics summary in sentences, rendered by the server in the deferred
- * tab: thirty-day trend, favorable game length, gap between
- * ranks and recent adjustments. The charts replace it on
- * opening; until then, engines and readers get the gist as text.
- */
+/** Statistics summary as text, server-rendered in the deferred tab until the charts load. */
 function PreviewStatistics({
   locale,
   h,
@@ -1156,8 +1062,7 @@ function PreviewStatistics({
   if (measures.length > 1) {
     const [k0, start] = measures[0];
     const [k1, end] = measures[measures.length - 1];
-    // "went from 50.3% to 50.3% (0.0 pts)" says nothing: an unchanged rate,
-    // once rounded, gets its own sentence.
+    // An unchanged rate once rounded gets its own sentence ("went from 50.3% to 50.3%" says nothing).
     const stable = percent(start) === percent(end);
     sentences.push(
       t(stable ? "pages.heroPreview.trendStable" : "pages.heroPreview.trend", {

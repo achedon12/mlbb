@@ -6,14 +6,8 @@ import { useT } from "@/i18n/provider";
 import { cn } from "@/lib/utils";
 
 /**
- * The brand's wait: Dex hopping on his shadow, a short line in his voice and
- * a blade sweeping a bevelled track, then, if asked, bevelled skeletons
- * where the content will land (so the page does not jump when it arrives).
- * Pure CSS, a single small image; still under `prefers-reduced-motion`.
- *
- * Announced politely (`role="status"`). `label` replaces Dex's default line,
- * `say` picks another of his lines (`dexStates.*`, for a `loading.tsx`,
- * which has no translation function of its own).
+ * Dex's loading state, pure CSS, still under `prefers-reduced-motion`. `say`
+ * picks one of his lines for `loading.tsx`, which has no translation function.
  */
 export function DexLoading({ label, say = "loading", lines = 0, height = 64, dex = true, className }: {
   label?: string;

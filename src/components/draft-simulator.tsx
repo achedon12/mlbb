@@ -58,15 +58,9 @@ import { keySearch, cn } from "@/lib/utils";
 import { estimate, estimateContext, suggestPicks } from "@/lib/win-estimate";
 
 /**
- * Draft simulator: settings, board of both teams, roster grid, bot and
- * timer, then the summary. Every rule comes from `lib/draft-simulation`; this
- * component only shows it and plays it. The rank's measurements come
- * separately (`/composition/<rank>.json`), as for the team analyzer.
- *
- * While a draft runs the board stays pinned under the site header, in its
- * compact form: a timer you cannot see running is a timer you lose. The roster
- * scrolls under it, the hints sit in the grid's own header, and the explained
- * choices take a side panel on a wide screen and a drawer on a narrow one.
+ * Every rule comes from `lib/draft-simulation`; this component only shows and
+ * plays it. While a draft runs the board stays pinned under the header: a timer
+ * you cannot see is a timer you lose.
  */
 
 /** Requests already made, per rank: going back to a rank reloads nothing. */
@@ -240,10 +234,7 @@ export function DraftSimulator({
   const isHuman = (tr: Turn) => playedBy(settings, tr) === "player";
   const previous = undo(turns, choices, isHuman);
 
-  /**
-   * Simultaneous bans: the bot's stay hidden until the end of the round, as
-   * in the game. When the player holds both sides there is nothing to hide.
-   */
+  /** Simultaneous bans: the bot's stay hidden until the round ends, as in the game. */
   const hidden = (i: number) => {
     const tr = turns[i];
     return !!turn?.simultaneous && tr.simultaneous && tr.step === turn.step && !isHuman(tr);
@@ -456,7 +447,6 @@ export function DraftSimulator({
 
       {turn ? (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)]">
-          {/* -- Roster, with the turn's hints in its own header -------- */}
           <section aria-labelledby="grid-title" className="min-w-0 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 id="grid-title" className={heading3}>
@@ -609,7 +599,6 @@ export function DraftSimulator({
             )}
           </section>
 
-          {/* -- Choices explained, side panel from lg ------------------ */}
           {hasLog && (
             <aside aria-labelledby="log-title" className="hidden min-w-0 lg:block">
               <h3 id="log-title" className={heading3}>
@@ -690,8 +679,6 @@ function reasonText(
       return t(`pages.draftSimulatorUI.reasons.${r.type}`);
   }
 }
-
-// -- Settings -------------------------------------------------------------
 
 function SettingsScreen({
   settings,
@@ -820,11 +807,7 @@ function SettingsScreen({
   );
 }
 
-/**
- * Row of choices 44 px high: the shared chips, lower, are hard to hit with a
- * finger on a board where every turn counts. With `all`, one more button
- * resets the filter.
- */
+/** 44 px high: the shared chips are hard to hit with a finger here. */
 function ChoiceRow<V extends string>({
   legend,
   all,
@@ -839,10 +822,6 @@ function ChoiceRow<V extends string>({
   values: readonly V[];
   selected: V | null;
   labelOf: (v: V) => string;
-  /**
-   * Emblem of a value, when the game gives it one (a rank, a role): it is
-   * recognised before its name is read, and costs no extra height.
-   */
   emblemOf?: (v: V) => string | null | undefined;
   onChange: (v: V | null) => void;
 }) {
@@ -881,20 +860,13 @@ function ChoiceRow<V extends string>({
   );
 }
 
-// -- Board ----------------------------------------------------------------
-
 /** The tall portrait of a hero, next to its icon under the same name. */
 function portraitOf(icon: string | null): string | null {
   const portrait = icon?.replace(/icone\.webp$/, "portrait.webp") ?? null;
   return portrait && portrait !== icon ? portrait : null;
 }
 
-/**
- * One side of the pick/ban stage, as in the game's lobby: the side's colour
- * from its outer edge, the bans as small crossed-out squares, the picks as
- * tall portrait slots. The slot on turn carries the gold light; the red
- * side reads from the right, facing the blue one.
- */
+/** The red side reads from the right, facing the blue one. */
 function TeamColumn({
   side,
   turns,
@@ -915,11 +887,7 @@ function TeamColumn({
   /** True when the player holds this side. */
   isPlayer: boolean;
   hidden: (i: number) => boolean;
-  /**
-   * Smaller slots, names hidden on a phone: the board then fits under the
-   * header without eating the roster's room. Every name stays readable, as a
-   * tooltip and for screen readers.
-   */
+  /** Names hidden on a phone, still available as a tooltip and to screen readers. */
   compact?: boolean;
 }) {
   const t = useT();
@@ -978,10 +946,9 @@ function TeamColumn({
                   className={cn(
                     "draft-ban text-xs text-chalk-500",
                     compact ? "size-7 sm:size-8" : "size-9",
-                    // A banned hero is shown grey, as in the game. The filter
-                    // sits on the slot itself: wrapped around the portrait, it
-                    // put a filtered layer between two clip-paths, and
-                    // Chromium then painted nothing at all.
+                    // The filter sits on the slot itself: around the portrait
+                    // it put a filtered layer between two clip-paths, and
+                    // Chromium painted nothing.
                     h && "grayscale",
                   )}
                 >
@@ -1057,8 +1024,8 @@ function TeamColumn({
 }
 
 /**
- * Countdown of one turn. It mounts afresh every turn (its key changes); at
- * zero it applies the game rule once: empty ban or random pick.
+ * Remounted every turn (its key changes); at zero it applies the game rule
+ * once: empty ban or random pick.
  */
 function Countdown({ seconds, onEnd }: { seconds: number; onEnd: () => void }) {
   const t = useT();

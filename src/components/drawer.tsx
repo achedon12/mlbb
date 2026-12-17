@@ -5,12 +5,8 @@ import { X } from "lucide-react";
 import { useT } from "@/i18n/provider";
 
 /**
- * Mobile drawer.
- *
- * A panel that slides up from the bottom of the screen, to read a detail
- * without losing your place in a long list. It hides the page behind an
- * overlay, locks its scrolling and closes with the cross, a tap on the overlay
- * or Escape. Beyond `lg`, it does not show: the detail has its place in the page.
+ * Mobile bottom sheet: overlay, scroll lock, closes on cross, overlay tap or
+ * Escape. Hidden from `lg`.
  */
 export function Drawer({
   title,

@@ -8,10 +8,6 @@ import { useLocale, useT } from "@/i18n/provider";
 import { GOLD_ATTEMPTS, GOLD_PICKS, goldGap, goldRow, type ExactGoldPuzzle } from "@/lib/daily-games";
 import { cn } from "@/lib/utils";
 
-/**
- * Exact Gold: three items that cost exactly the day's gold, prices hidden.
- * Each attempt tells the gold over or short.
- */
 export interface ExactGoldProps {
   /** Name and icon of every item, by slug. */
   items: Record<string, { name: string; icon: string | null }>;

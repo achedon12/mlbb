@@ -11,12 +11,8 @@ import {
   isReportablePath,
 } from "./data-reports";
 
-/**
- * Storage side of the error reports (see `data-reports.ts`). A report keeps
- * the page, its language and what was typed: no account, no address.
- */
+/** A report keeps the page, its language and what was typed: no account, no address. */
 
-/** Optional field: empty means absent. */
 const optional = (max: number) =>
   z
     .string()
@@ -26,7 +22,7 @@ const optional = (max: number) =>
     .transform((s) => s || undefined)
     .optional();
 
-/** A source is an http(s) address, nothing else (no `javascript:`). */
+/** No `javascript:`. */
 const isWebAddress = (s: string) => {
   try {
     const url = new URL(s);
@@ -47,7 +43,7 @@ export const dataReportInput = z
       .refine((s) => textLength(s) >= DATA_REPORT_TEXT_MIN && textLength(s) <= DATA_REPORT_TEXT_MAX),
     correction: optional(DATA_REPORT_CORRECTION_MAX),
     source: optional(DATA_REPORT_SOURCE_MAX).refine((s) => s === undefined || isWebAddress(s)),
-    /** Honeypot: a field people never see. Filled in, the report is dropped without a word. */
+    /** Honeypot: filled in, the report is dropped without a word. */
     website: z.string().max(200).optional(),
   })
   .strict();
@@ -55,12 +51,7 @@ export type DataReportInput = z.infer<typeof dataReportInput>;
 
 export type SaveResult = "ok" | "links" | "full";
 
-/**
- * Stores a report. Addresses belong in `source`: the text and the correction
- * carry none (`links`). An identical open report on the same page counts as
- * sent and is not stored twice; past `DATA_REPORT_OPEN_MAX` open reports,
- * nothing more is stored (`full`).
- */
+/** An identical open report counts as sent; past `DATA_REPORT_OPEN_MAX` open reports nothing more is stored. */
 export async function saveDataReport(input: DataReportInput): Promise<SaveResult> {
   if (hasLink(input.text) || (input.correction && hasLink(input.correction))) return "links";
   const client = db();
@@ -74,15 +65,10 @@ export async function saveDataReport(input: DataReportInput): Promise<SaveResult
   return "ok";
 }
 
-/** The open reports, oldest first: the moderation page's list. */
 export async function openDataReports(limit = 100) {
   return db().dataReport.findMany({ where: { resolvedAt: null }, orderBy: { createdAt: "asc" }, take: limit });
 }
 
-/**
- * Closes a report and logs it with the moderators' decisions. False when
- * there is no such open report.
- */
 export async function resolveDataReport(id: number, moderator: { id: string; name: string }, now = new Date()): Promise<boolean> {
   return db().$transaction(async (tx) => {
     const { count } = await tx.dataReport.updateMany({ where: { id, resolvedAt: null }, data: { resolvedAt: now, resolvedBy: moderator.id } });

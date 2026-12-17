@@ -12,18 +12,8 @@ import { countryName, readableRank } from "@/lib/ranks";
 import { CARD_HEIGHT, CARD_WIDTH, regionOf, winRate, type CardHero, type ProfileSnapshot } from "./snapshot";
 
 /**
- * The profile card the bot posts: a PNG drawn on the site, where the fonts,
- * the rank emblems and the hero artworks are at hand, so the bot stays light.
- *
- * MLBBDex's own look: the site's night blue and gold, its "ML" mark and its
- * heading font (Rajdhani, under the SIL Open Font License, in
- * `public/fonts`). Left, the player: avatar, name, country, id, win-rate
- * gauge, matches and wins, rank. Right, the three most played heroes of the
- * season, each on a strip of its artwork.
- *
- * Images from outside (the avatar on Moonton's CDN, the flag) are fetched
- * with a short timeout and replaced by a plain stand-in when they do not
- * come: a card is always drawn.
+ * The profile card PNG the bot posts, drawn on the site where fonts and artworks are at hand. Outside images
+ * use a short timeout and a plain stand-in when they fail: a card is always drawn.
  */
 
 export { CARD_HEIGHT, CARD_WIDTH };
@@ -45,8 +35,6 @@ const C = {
   blood: "#ef6b6b",
 };
 
-// -- Labels ------------------------------------------------------------------
-
 export interface CardLabels {
   locale: Locale;
   matches: string;
@@ -67,7 +55,6 @@ export interface CardLabels {
   statsLater: string;
 }
 
-/** The card's texts in one of the site's languages, from the site's own catalogue. */
 export function cardLabels(locale: Locale): CardLabels {
   const t = createT(locale);
   return {
@@ -94,8 +81,6 @@ export function cardLabels(locale: Locale): CardLabels {
   };
 }
 
-// -- Assets ------------------------------------------------------------------
-
 const PUBLIC = () => join(process.cwd(), "public");
 
 let fontsLoading: Promise<{ name: string; data: Buffer; weight: 600 | 700; style: "normal" }[]> | null = null;
@@ -110,10 +95,7 @@ function fonts() {
   return fontsLoading;
 }
 
-/**
- * Small bounded memo of drawn assets: the same emblems and heroes come back
- * on every card. A failure is not kept: the next card tries again.
- */
+/** A failure is not kept: the next card tries again. */
 class Memo {
   private readonly map = new Map<string, Promise<string | null>>();
   constructor(private readonly max: number) {}
@@ -130,13 +112,12 @@ class Memo {
   }
 }
 
-/** About 80 kB each: a few megabytes at most. */
 const localAssets = new Memo(150);
 const remoteAssets = new Memo(100);
 
 const png = (buffer: Buffer) => `data:image/png;base64,${buffer.toString("base64")}`;
 
-/** A site image (WebP, which the image engine does not read), converted and cropped. */
+/** The image engine does not read WebP: converted and cropped. */
 function siteImage(path: string, width: number, height: number, position: string | number = sharp.strategy.attention): Promise<string | null> {
   if (!/^\/visuels\/[\w./-]+$/.test(path) || path.includes("..")) return Promise.resolve(null);
   return localAssets.get(`${path}:${width}x${height}`, async () =>
@@ -146,7 +127,6 @@ function siteImage(path: string, width: number, height: number, position: string
 
 const MAX_REMOTE_BYTES = 2 * 1024 * 1024;
 
-/** An image from outside, within a few seconds and a size cap, or null. */
 async function fetchBytes(url: string, timeoutMs: number): Promise<Buffer | null> {
   const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs), cache: "no-store" });
   if (!response.ok) return null;
@@ -165,7 +145,7 @@ function remoteImage(url: string | null, width: number, height: number): Promise
   });
 }
 
-/** The avatar cut to an octagon (the image engine has no clip-path), matching the frame. */
+/** The image engine has no clip-path. */
 function octagonAvatar(url: string | null, size: number): Promise<string | null> {
   if (!url || !CDN.test(url)) return Promise.resolve(null);
   return remoteAssets.get(`octagon:${url}:${size}`, async () => {
@@ -179,7 +159,7 @@ function octagonAvatar(url: string | null, size: number): Promise<string | null>
   });
 }
 
-/** The country's flag (Twemoji, CC BY 4.0), or null: the country code then stands alone. */
+/** Twemoji, CC BY 4.0. */
 function flag(country: string): Promise<string | null> {
   if (!/^[A-Z]{2}$/.test(country)) return Promise.resolve(null);
   const code = [...country].map((c) => (0x1f1e6 + c.charCodeAt(0) - 65).toString(16)).join("-");
@@ -189,7 +169,6 @@ function flag(country: string): Promise<string | null> {
   });
 }
 
-/** The hero's artwork for its strip: an illustration, else its portrait, else the service's icon. */
 function heroArt(hero: CardHero): Promise<string | null> {
   const site = hero.slug ? heroesBySlug.get(hero.slug) : undefined;
   const path = (hero.slug && Object.values(illustrations[hero.slug] ?? {})[0]) || site?.images.portrait;
@@ -202,7 +181,6 @@ const svg = (body: string, w: number, h: number) =>
 
 const STAR = svg(`<path fill="${C.gold400}" d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14l-5.3-5 7.2-.9z"/>`, 24, 24);
 
-/** The win-rate ring: a night track and a gold arc, drawn as SVG. */
 function gauge(rate: number | null, size: number): string {
   const r = size / 2 - 11;
   const length = 2 * Math.PI * r;
@@ -218,15 +196,11 @@ function gauge(rate: number | null, size: number): string {
   );
 }
 
-// -- Drawing -----------------------------------------------------------------
-
 export interface CardOptions {
   showId: boolean;
-  /** When the figures were read. */
   updatedAt: Date;
 }
 
-/** The favourite hero's artwork across the whole card, blurred and darkened: the card's mood. */
 function backdrop(hero: CardHero | undefined): Promise<string | null> {
   const path = hero?.slug ? Object.values(illustrations[hero.slug] ?? {})[0] || heroesBySlug.get(hero.slug)?.images.portrait : undefined;
   if (!path || !/^\/visuels\/[\w./-]+$/.test(path) || path.includes("..")) return Promise.resolve(null);
@@ -242,7 +216,6 @@ function backdrop(hero: CardHero | undefined): Promise<string | null> {
   );
 }
 
-/** The avatar's frame: an octagon of gold with an inner bevel and four studs. */
 function frame(size: number, accent: string): string {
   const s = size;
   const c = s * 0.2;
@@ -266,7 +239,6 @@ function frame(size: number, accent: string): string {
   );
 }
 
-/** A plain globe for the region medallion. */
 const GLOBE = svg(
   `<g fill="none" stroke="${C.chalk100}" stroke-width="3.2" stroke-linecap="round">` +
     `<circle cx="40" cy="40" r="30"/><ellipse cx="40" cy="40" rx="13" ry="30"/><path d="M10 40h60M15 25h50M15 55h50"/></g>`,
@@ -274,7 +246,6 @@ const GLOBE = svg(
   80,
 );
 
-/** A medallion's base: a dark disc with a thin ring in the accent colour. */
 function disc(size: number, accent: string): string {
   const r = size / 2;
   return svg(
@@ -378,13 +349,6 @@ function formats(locale: Locale): Formats {
   return { count: (n) => count.format(n), percent: (n) => percent.format(n / 100), date: (d) => date.format(d) };
 }
 
-/**
- * The card, as PNG bytes. Left, the player: framed avatar, name, flag,
- * level, then three medallions (win rate, rank, region). Right, the three
- * most played heroes on strips of their artwork. Behind it all, the
- * favourite hero's artwork, blurred; without heroes, a glow of the rank's
- * colour and its emblem, large and faint.
- */
 export async function renderCard(snapshot: ProfileSnapshot, labels: CardLabels, options: CardOptions): Promise<Buffer> {
   const format = formats(labels.locale);
   const rank = readableRank(snapshot.rankLevel);
@@ -424,7 +388,6 @@ export async function renderCard(snapshot: ProfileSnapshot, labels: CardLabels, 
           overflow: "hidden",
         }}
       >
-        {/* Mood: the favourite hero, or the rank's glow. */}
         {back ? (
           <img src={back} alt="" width={CARD_WIDTH} height={CARD_HEIGHT} style={{ position: "absolute", left: 0, top: 0 }} />
         ) : (
@@ -462,12 +425,10 @@ export async function renderCard(snapshot: ProfileSnapshot, labels: CardLabels, 
             backgroundImage: `linear-gradient(180deg, rgba(6,8,15,0) 60%, rgba(6,8,15,0.85) 100%)`,
           }}
         />
-        {/* Gold rails. */}
         <div style={{ display: "flex", position: "absolute", left: 0, top: 0, width: CARD_WIDTH, height: 5, backgroundImage: `linear-gradient(90deg, ${C.gold400}, rgba(224,169,46,0.05))` }} />
         <div style={{ display: "flex", position: "absolute", left: 0, bottom: 0, width: CARD_WIDTH, height: 3, backgroundImage: `linear-gradient(270deg, ${C.gold500}, rgba(224,169,46,0))` }} />
         <div style={{ display: "flex", position: "absolute", left: 0, top: 0, width: 5, height: CARD_HEIGHT, backgroundImage: `linear-gradient(180deg, ${C.gold400}, rgba(224,169,46,0))` }} />
 
-        {/* Left: the player. */}
         <div style={{ display: "flex", flexDirection: "column", position: "absolute", left: 44, top: 36, width: 640, height: CARD_HEIGHT - 60 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
             <div style={{ display: "flex", position: "relative", width: AV, height: AV, alignItems: "center", justifyContent: "center" }}>
@@ -567,7 +528,6 @@ export async function renderCard(snapshot: ProfileSnapshot, labels: CardLabels, 
             </div>
           </div>
 
-          {/* Medallions: win rate, rank, region. */}
           <div style={{ display: "flex", gap: 22, marginTop: 34 }}>
             <Medallion label={labels.winRate} sub={snapshot.matches > 0 ? labels.heroMatches(format.count(snapshot.matches)) : "—"} accent={C.gold500}>
               <img src={gauge(rate, MEDAL - 14)} alt="" width={MEDAL - 14} height={MEDAL - 14} style={{ position: "absolute", left: 7, top: 7 }} />
@@ -590,7 +550,6 @@ export async function renderCard(snapshot: ProfileSnapshot, labels: CardLabels, 
             </Medallion>
           </div>
 
-          {/* Footer: season ribbon and the site. */}
           <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: "auto", height: 38 }}>
             {snapshot.season !== null && (
             <div
@@ -617,7 +576,6 @@ export async function renderCard(snapshot: ProfileSnapshot, labels: CardLabels, 
           </div>
         </div>
 
-        {/* Right: most played heroes. */}
         <div style={{ display: "flex", flexDirection: "column", position: "absolute", right: 40, top: 30, width: 450 }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", fontSize: 20, fontWeight: 700, color: C.gold400, textTransform: "uppercase", letterSpacing: 2.5 }}>{labels.heroesTitle}</div>

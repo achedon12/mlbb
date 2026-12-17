@@ -21,15 +21,7 @@ import { imageTalent, nameTalent, spellSheets, textChoice } from "./usage-sheets
 import { MEASURED_RANKS } from "./measured-ranks";
 import { visualItem } from "./build-visuals";
 
-/**
- * Simulator catalog, prepared once on the server: the page hands it to the
- * browser, the community build routes validate every slug against it, and
- * their pages compute stats with it.
- *
- * Offered items: the ones that can be bought. Floryn's items have no price
- * (the hero gives them away) and potions are two-minute consumables - their
- * text says so ("one potion effect at a time").
- */
+/** Only buyable items are offered: Floryn's items have no price and potions are consumables. */
 
 const V = visuals as unknown as Record<"items" | "emblems", Record<string, string>>;
 
@@ -37,11 +29,10 @@ const isPurchasable = (o: { price: number | null; passive: string | null }) =>
   o.price !== null && !/one potion effect/i.test(o.passive ?? "");
 
 const englishItems = itemsFor("en").filter(isPurchasable);
-/** Kept in the catalogue so saved builds still read; hidden from the pickers. */
+/** Kept so saved builds still read; hidden from the pickers. */
 const removedItems = new Set(englishItems.filter((o) => o.removed).map((o) => o.slug));
 
 export const simCatalog: SimCatalog = {
-  // Released heroes only, like every list of the site (see `listedHeroes`).
   heroes: new Map(allHeroes.map((h) => [h.slug, prepareHero(h)])),
   items: new Map(englishItems.map((o) => [o.slug, prepareItem(o)])),
   emblems: new Map(EMBLEM_SETS.map((e) => [e.key, prepareEmblem(e.key, e.attributes)])),
@@ -58,9 +49,6 @@ export const codeCatalog: CodeCatalog = {
   spells: new Set(spellSheets.map((s) => s.slug)),
 };
 
-// -- Names and images, per language -----------------------------------------
-
-/** "tank" to its record in `src/data/emblems.ts`, which carries the image and the translated name. */
 const emblemRecord = (key: string) => emblems.find((e) => e.key === `${key}-emblem`);
 
 export function emblemName(t: T, key: string): string {
@@ -114,13 +102,11 @@ export function simulatorData(locale: Locale, t: T): SimulatorData {
   };
 }
 
-/** Damage calculator catalog: the simulator's, less what the calculator does not offer. */
 export function damageCalculatorData(locale: Locale, t: T): DamageCalculatorData {
   const { heroes, items, categories, emblems } = simulatorData(locale, t);
   return { heroes: heroes.filter((h) => isComplete(h.sim)), items, categories, emblems };
 }
 
-/** Display names of the whole catalog, for pages that show builds without the simulator. */
 export function buildNames(locale: Locale, t: T): BuildNames {
   const translated = new Map(itemsFor(locale).map((o) => [o.slug, o.name]));
   return namesFrom({
@@ -130,13 +116,7 @@ export function buildNames(locale: Locale, t: T): BuildNames {
   });
 }
 
-// -- Measured builds --------------------------------------------------------
-
-/**
- * Cores actually played by a hero, every lane and rank, items as slugs. An
- * item name the catalog does not know is dropped: the core stays comparable
- * on what is left of it.
- */
+/** An unknown item name is dropped: the core stays comparable on what is left. */
 export function measuredCores(slug: string): MeasuredCore[] {
   const byLane = buildsPlayed[slug] ?? {};
   return Object.entries(byLane).flatMap(([lane, byRank]) =>

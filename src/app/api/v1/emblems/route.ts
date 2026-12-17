@@ -2,11 +2,6 @@ import { absoluteImage, localeParam, responseApi } from "@/lib/api";
 import { emblemsSheets, textChoice } from "@/lib/usage-sheets";
 import { createT } from "@/i18n/translations";
 
-/**
- * The six role emblems, as their pages name them: the slug is the page's
- * (`/emblems/{slug}`), the description is the bonus the emblem gives.
- * `?locale=` picks the language (English by default).
- */
 // Reads `?locale=`: a static response would ignore it.
 export const dynamic = "force-dynamic";
 

@@ -1,11 +1,7 @@
 /**
- * Player profile: their figures, compared with the site's.
- *
- * The service provides the matches and heroes played; the site knows each
- * hero's win rate in each rank bracket. Combining both places the player
- * against other players of their level, and yields a few simple tips.
- * Everything is computed here, with no network call: pages and tests pass
- * responses already read by `player-api`.
+ * Player profile: their figures, compared with the site's. The service provides
+ * the matches and heroes played; the site knows each hero's win rate in each
+ * rank bracket.
  */
 import { allHeroes } from "./data";
 import type { FrequentHero, GameHero, Participant, MatchSummary } from "./player-api";
@@ -39,11 +35,9 @@ export function shownHero(h: GameHero): ShownHero {
 }
 
 /**
- * Measurement bracket of the player's rank.
- *
- * The site measures heroes from Epic to Mythic Glory. Below that, no bracket
- * matches: the comparison is against all ranks combined. Immortal, beyond the
- * last measured bracket, is compared with Glory.
+ * Measurement bracket of the player's rank. The site measures heroes from Epic
+ * to Mythic Glory. Below that, no bracket matches: the comparison is against
+ * all ranks combined.
  */
 const BUCKETS: Partial<Record<string, MeasuredRank>> = {
   epic: "epic",
@@ -174,12 +168,9 @@ export interface Nemesis {
 }
 
 /**
- * Opposing heroes that keep showing up in the player's losses.
- *
- * The player is found in the details by their ID; their team identifies, by
- * elimination, the opponents. A match where they do not appear, or without
- * teams, is ignored rather than guessed. A hero is only kept from two losses
- * on: a single one does not make a trend.
+ * Opposing heroes that keep showing up in the player's losses. The player is
+ * found in the details by their ID; their team identifies, by elimination, the
+ * opponents.
  */
 export function nemeses(
   matches: AnalyzedMatch[],

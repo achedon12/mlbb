@@ -2,19 +2,10 @@ import type { Locale } from "@/i18n/config";
 import { cardLabels, renderCard } from "./card";
 import type { StoredCard } from "./store";
 
-/**
- * Drawn cards, kept a short while in memory: a card posted, then posted
- * again by the same player or a curious friend, is drawn once. The key holds
- * everything the picture depends on (the figures' date, the options, the
- * language), so an update or a changed option draws a new one at once.
- * Nothing is written to disk.
- *
- * Drawing costs a few hundred milliseconds of CPU: two at a time at most,
- * the others wait their turn, and a draw that takes too long is given up.
- */
+/** The key holds everything the picture depends on. Drawing costs CPU: two at a time, too slow ones given up. */
 
 export const CARD_TTL_MS = 10 * 60_000;
-/** A card weighs 300 to 500 kB: forty is about 20 MB. */
+/** 300 to 500 kB each: about 20 MB. */
 const MAX_CARDS = 40;
 const MAX_PARALLEL = 2;
 const RENDER_TIMEOUT_MS = 20_000;
@@ -46,7 +37,6 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 export const cardKey = (card: Pick<StoredCard, "discordKey" | "snapshotAt" | "showId">, locale: Locale) =>
   `${card.discordKey}:${card.snapshotAt.getTime()}:${card.showId ? 1 : 0}:${locale}`;
 
-/** The card's PNG, drawn or from memory. Throws when there is no snapshot or the draw fails. */
 export function cardPng(card: StoredCard, locale: Locale, now = Date.now()): Promise<Buffer> {
   const key = cardKey(card, locale);
   const known = drawn.get(key);
@@ -67,7 +57,6 @@ export function cardPng(card: StoredCard, locale: Locale, now = Date.now()): Pro
   return png;
 }
 
-/** Forgets every drawn picture of a Discord account (unlinked, or new figures). */
 export function forgetCard(discordKey: string): void {
   for (const key of drawn.keys()) if (key.startsWith(`${discordKey}:`)) drawn.delete(key);
 }

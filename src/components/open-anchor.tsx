@@ -4,13 +4,8 @@ import { useEffect } from "react";
 import { resolveAnchor, type AnchorAliases } from "@/lib/anchors";
 
 /**
- * Opens the `<details>` targeted by an anchor ("#rank-mythic"): Chromium does
- * not expand it by itself, neither on load nor on click, and the link would
- * land on a closed section. The content is already in the HTML; this
- * component only opens it, and renders nothing.
- *
- * `aliases` keeps renamed anchors working: an old one found in the address
- * ("#rang-mythic") is replaced by the current one, then scrolled to.
+ * Chromium does not expand a `<details>` targeted by an anchor, on load or on
+ * click. `aliases` maps renamed anchors to current ones.
  */
 export function OpenAnchor({ aliases = {} }: { aliases?: AnchorAliases }) {
   useEffect(() => {

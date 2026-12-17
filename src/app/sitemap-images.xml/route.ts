@@ -3,18 +3,9 @@ import { allHeroes, illustrations, sync } from "@/lib/data";
 import { site } from "@/lib/site";
 import { heroGallery, heroesWithSkins } from "@/lib/hero-skins";
 
-/**
- * Image sitemap: skin illustrations and portraits, attached to the pages
- * that display them, in every language. Skins are searched for in Google
- * Images, and the main sitemap (`sitemap.ts`) only lists pages.
- *
- * Only each image's address is given: Google no longer reads the titles
- * or captions of image sitemaps since 2022; the pages' alt texts
- * do that job.
- */
+/** Image sitemap. Only addresses: Google no longer reads image sitemap titles or captions. */
 export const dynamic = "force-static";
 
-/** Google's cap per sitemap. */
 const MAX_IMAGES = 1000;
 
 function escape(text: string): string {
@@ -43,7 +34,6 @@ function entry(page: string, images: (string | null | undefined)[], changed: str
 export function GET(): Response {
   const changed = sync.date.slice(0, 10);
   const entries = LOCALES.flatMap((l) => [
-    // Hero page: the header portrait (that of the original skin) and the background illustration.
     ...allHeroes.map((h) =>
       entry(
         `/${l}/heroes/${h.slug}`,
@@ -51,7 +41,6 @@ export function GET(): Response {
         changed,
       ),
     ),
-    // Gallery: each illustration and each shop portrait.
     ...heroesWithSkins.map((h) => {
       const g = heroGallery(h);
       return entry(

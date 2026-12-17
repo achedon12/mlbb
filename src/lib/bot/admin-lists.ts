@@ -5,15 +5,10 @@ import { ANNOUNCEMENT_TYPES, BOT_UPDATES, DAILY_CHANNEL_FIELDS, type PostType } 
 import { isSnowflake } from "./public";
 import { daysBetween, GUILD_FAILING, limited, pivot } from "./stats";
 
-/**
- * The lists of the bot's admin panel: servers, one server, announcements,
- * failed deliveries. Paged and filtered by the database; what comes from the
- * address is checked here (`serverQuery`, `failureQuery`), and only bound
- * parameters or fixed fragments reach the SQL.
- */
+/** What comes from the address is checked here; only bound parameters or fixed fragments reach the SQL. */
 
 export const PAGE_SIZE = 25;
-/** Command use shown per server: the last 30 days, whatever the panel's window. */
+/** Whatever the panel's window. */
 export const USE_DAYS = 30;
 const DAY_MS = 86_400_000;
 
@@ -25,8 +20,6 @@ const pageOf = (value: string | string[] | undefined) => {
 };
 const pick = <T extends string>(value: string | string[] | undefined, allowed: readonly T[], fallback: T): T =>
   allowed.find((a) => a === one(value)) ?? fallback;
-
-// ── Servers ──────────────────────────────────────────────────────────
 
 export const SERVER_SORTS = ["members", "activity", "joined", "name"] as const;
 export const SERVER_STATES = ["active", "failing", "left", "all"] as const;
@@ -93,7 +86,7 @@ export async function listServers(query: ServerQuery, now = new Date()) {
   return { rows, total, page };
 }
 
-/** Everything the site knows of one server; null when it never had the bot (or left over 30 days ago). */
+/** Null when it never had the bot (or left over 30 days ago). */
 export async function serverDetail(id: string, now = new Date()) {
   if (!isSnowflake(id)) return null;
   const guild = await db().guild.findUnique({
@@ -127,8 +120,6 @@ export async function serverDetail(id: string, now = new Date()) {
 }
 export type ServerDetail = NonNullable<Awaited<ReturnType<typeof serverDetail>>>;
 
-// ── Announcements ────────────────────────────────────────────────────
-
 export const POST_TYPES: readonly PostType[] = [...ANNOUNCEMENT_TYPES, BOT_UPDATES];
 
 export interface AnnouncementRow {
@@ -139,11 +130,10 @@ export interface AnnouncementRow {
   sent: number;
   forbidden: number;
   failed: number;
-  /** Servers it still has to reach: the very list the bot is given. */
+  /** The very list the bot is given. */
   pending: number;
 }
 
-/** The last announcements made, with where each one stands. */
 export async function listAnnouncements(take = 15, now = new Date()): Promise<AnnouncementRow[]> {
   const rows = await db().$queryRaw<Omit<AnnouncementRow, "pending">[]>`
     SELECT a."id", a."type", a."key", a."createdAt",
@@ -194,12 +184,9 @@ export async function listFailures(query: FailureQuery, since: Date) {
   return { rows, total, page };
 }
 
-// ── What servers turned on ───────────────────────────────────────────
-
 const columnCount = (column: string) => Prisma.raw(`(COUNT(*) FILTER (WHERE s."${column}" IS NOT NULL))::int AS "${column}"`);
 const flagCount = (column: string) => Prisma.raw(`(COUNT(*) FILTER (WHERE s."${column}"))::int AS "${column}"`);
 
-/** How many present servers receive each kind of post, and how many of those posts are stopped. */
 export async function subscriptions() {
   const [row] = await db().$queryRaw<Record<string, number>[]>`
     SELECT ${Prisma.join([
@@ -209,14 +196,13 @@ export async function subscriptions() {
     FROM "Guild" g LEFT JOIN "GuildSettings" s ON s."guildId" = g."id" WHERE g."leftAt" IS NULL`;
   return [
     ...ANNOUNCEMENT_TYPES.map((type) => ({ type: type as PostType, servers: row[`${type}ChannelId`], failing: row[`${type}Failing`] })),
-    // On unless turned off, and posted in the server's default channel.
+    // On unless turned off, posted in the server's default channel.
     { type: BOT_UPDATES as PostType, servers: row.servers - row.botUpdatesOff, failing: 0 },
   ];
 }
 
 export type DailyField = (typeof DAILY_CHANNEL_FIELDS)[number];
 
-/** Which daily games servers post, and at what hour (UTC). */
 export async function dailySubscriptions() {
   const [[games], hours] = await limited([
     () => db().$queryRaw<Record<DailyField, number>[]>`

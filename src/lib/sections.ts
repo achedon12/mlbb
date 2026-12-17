@@ -54,16 +54,8 @@ import { advanceDocumented } from "./advance-fresh";
 import { botPublished } from "./bot/public";
 
 /**
- * Site map of the navigation: the six sections of the header, the tools hub
- * and the footer, all from this one module.
- *
- * Each section has a hub page (`/heroes`, `/tier-list`, `/guides`, `/tools`,
- * `/news`, `/community`) and a few columns of entries; a column may carry
- * rows of short links (tier list by rank, by lane…) instead of a submenu.
- * The flat lists `BASE` and `NEWS`, taken from the same sections, remain the
- * source of the global search, the home tools and the guides' tool links.
- *
- * Module without game data: it is read by the header, the hubs and the tests.
+ * Site map of the navigation: the six sections of the header, the tools hub and
+ * the footer, all from this one module.
  */
 export type Entry = { href: string; key: string; icon: LucideIcon };
 

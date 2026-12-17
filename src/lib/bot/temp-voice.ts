@@ -1,18 +1,11 @@
 import { z } from "zod";
 import { MAX_TEMP_VOICE_HUBS, TEMP_VOICE_MAX_USER_LIMIT, TEMP_VOICE_NAME_MAX } from "./kinds";
 
-/**
- * Temporary voice channels ("join to create"): what the dashboard saves,
- * the check against the voice channels the bot reports for the server, and
- * the shapes served to the dashboard and to the bot. Pure module, no database.
- */
-
 const snowflake = z.string().regex(/^\d{17,20}$/);
 
-/** Control characters: none in a channel name. */
 const CONTROL = /\p{Cc}/u;
 
-/** The new channel's name, `{user}` for the member; blank: the bot's default one, in English. */
+/** `{user}` for the member; blank: the bot's default one, in English. */
 export const nameTemplate = z
   .string()
   .transform((text) => text.trim())
@@ -29,7 +22,7 @@ const hubInput = z
   })
   .strict();
 
-/** What the dashboard sends: every hub of the server at once (an empty list turns the feature off). */
+/** Every hub at once: an empty list turns the feature off. */
 export const tempVoiceInput = z
   .object({
     hubs: z
@@ -42,11 +35,8 @@ export type TempVoiceInput = z.infer<typeof tempVoiceInput>;
 export type TempVoiceHubInput = TempVoiceInput["hubs"][number];
 
 /**
- * Every hub must be a voice channel the bot reported for this server, on
- * this request: another server's channel or a text channel is refused,
- * whatever the page sent. A hub kept as it was is let through even when
- * the bot no longer lists it (deleted since): removing another hub must
- * not fail on it.
+ * Only voice channels the bot reported on this request; an unchanged hub passes even if deleted since, so
+ * removing another does not fail.
  */
 export function checkTempVoice(
   input: TempVoiceInput,
@@ -59,14 +49,12 @@ export function checkTempVoice(
   return { ok: true };
 }
 
-/** A hub as stored (only the fields read here). */
 export interface TempVoiceHubRow {
   channelId: string;
   userLimit: number;
   nameTemplate: string | null;
 }
 
-/** What the dashboard and the bot read of a hub. */
 export interface TempVoiceHubView {
   channelId: string;
   userLimit: number;
@@ -79,16 +67,14 @@ export const tempVoiceHubView = (row: TempVoiceHubRow): TempVoiceHubView => ({
   nameTemplate: row.nameTemplate,
 });
 
-/** Rows to write, in the dashboard's order. */
 export const tempVoiceRows = (guildId: string, input: TempVoiceInput) =>
   input.hubs.map((h) => ({ guildId, channelId: h.channelId, userLimit: h.userLimit, nameTemplate: h.nameTemplate }));
 
-/** A registered channel, for the bot's sweep after a restart. */
 export const tempVoiceChannelInput = z
   .object({ channelId: snowflake, hubChannelId: snowflake, ownerId: snowflake })
   .strict();
 
 export const tempVoiceForgetInput = z.object({ channelIds: z.array(snowflake).min(1).max(500) }).strict();
 
-/** Registered channels per server: far above the bot's own cap (50), a ceiling against a runaway. */
+/** Far above the bot's own cap (50): a ceiling against a runaway. */
 export const MAX_TEMP_VOICE_CHANNELS = 200;

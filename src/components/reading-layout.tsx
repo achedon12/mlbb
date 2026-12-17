@@ -3,15 +3,8 @@ import { PatchToc, type Entry } from "@/components/patch-toc";
 import { cn } from "@/lib/utils";
 
 /**
- * Layout of every page that is read rather than browsed: news, guides,
- * legal and about pages.
- *
- * The text keeps about seventy characters a line whatever the screen; the
- * width around it is given to what helps the reading. From `lg` up the table
- * of contents sits on the left, sticky and following the reading; from `xl`
- * up the `aside` (heroes mentioned, related guides or articles) takes a
- * column on the right. Below, the table of contents folds above the text and
- * the aside follows it, laid out across the width.
+ * The text keeps about seventy characters per line; the table of contents goes
+ * left from `lg`, the aside right from `xl`.
  */
 export function ReadingLayout({
   toc,

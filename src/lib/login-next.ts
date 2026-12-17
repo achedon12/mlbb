@@ -2,10 +2,7 @@ import { LOCALES } from "@/i18n/config";
 
 /**
  * Where a sign-in returns to: the page the visitor left for the login form,
- * passed as `?next=`. Only a path of this site passes — it starts with one
- * "/", never "//" (another host), carries no backslash (which browsers read
- * as "/") nor control characters, and is not the login page itself or an API
- * route. Anything else gives null, and the sign-in lands on the account page.
+ * passed as `?next=`.
  */
 const MAX_LENGTH = 512;
 const EXCLUDED = new RegExp(`^/(?:(?:${LOCALES.join("|")})/)?(?:login|api)(?:[/?#]|$)`);

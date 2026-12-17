@@ -5,11 +5,6 @@ import { heroArt } from "@/components/hero-art";
 import { heroesBySlug } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-/**
- * A ranked row of bevelled portraits, the key figure in gold over each — in
- * ally blue or enemy red when it carries a direction. The figures of the
- * table under it, made visible at a glance; the table keeps the detail.
- */
 export function HeroTileRow({
   items,
   className,
@@ -41,11 +36,7 @@ export function HeroTileRow({
   );
 }
 
-/**
- * A head-to-head as an artwork tile: the two artworks split by the blade,
- * the second mirrored, the names over them. The link's name is the duel's
- * title, read once.
- */
+/** The link's name is the duel's title, read once. */
 export function DuelTile({ href, a, b, label }: { href: string; a: string; b: string; label: string }) {
   const sides = [a, b].map((slug) => ({ slug, name: heroesBySlug.get(slug)?.name ?? slug, art: heroArt(slug) }));
   return (

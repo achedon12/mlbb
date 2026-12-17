@@ -10,12 +10,7 @@ import { COMMUNITY_TIERS, TIER_THRESHOLDS } from "@/lib/community-events/tier-vo
 import { heroesBySlug } from "@/lib/data";
 import { usualIcon } from "@/lib/tier-list-filters";
 
-/**
- * The community tier list: each month, the members of the official Discord
- * server name up to five "strongest" heroes per lane (the bot's vote, see
- * docs/discord-bot.md); here, the latest month's result next to the
- * official, statistics-based tier list. Rendered again within the hour.
- */
+/** Monthly community vote (docs/discord-bot.md) next to the statistics-based tier list. */
 export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {

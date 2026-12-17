@@ -21,11 +21,8 @@ import { dayUtc } from "@/lib/quiz";
 import { cn } from "@/lib/utils";
 
 /**
- * The player's own progress, on the account page: figures and badges read
- * from this browser's copy (which the sync keeps in step with the account),
- * the sync state, the public page settings and the account copy's deletion.
- * Each piece is its own component, so the page places them in its sections;
- * every prop is plain data.
+ * Each piece is its own component with plain-data props, so the page places
+ * them in its sections.
  */
 
 /** This browser's progress, read after hydration and again whenever it changes. */
@@ -74,10 +71,7 @@ export function ProgressOverview() {
   );
 }
 
-/**
- * Where the progress is kept: this browser only, the account (with the
- * sync's live state), or paused. `signedIn`: a login the sync can use.
- */
+/** `signedIn`: a login the sync can use. */
 export function SyncStatus({ signedIn, available }: { signedIn: boolean; available: boolean }) {
   const t = useT();
   const sync = useSyncExternalStore(subscribeSync, syncState, serverSyncState);

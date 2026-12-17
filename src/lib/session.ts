@@ -4,12 +4,9 @@ import { expiration, lastKnownProfile, profile, type Profile } from "./mlbb-auth
 import { GAME_COOKIE } from "./sign-in-gate";
 
 /**
- * Game session.
- *
- * The token provided by the login service is stored in an httpOnly
- * cookie: it never leaves the server, and the site has no state to
- * keep on its side — no database, no sessions table. Logging
- * out means deleting the cookie; expiry is what the token says.
+ * Game session. The token provided by the login service is stored in an
+ * httpOnly cookie: it never leaves the server, and the site has no state to
+ * keep on its side — no database, no sessions table.
  */
 const COOKIE = GAME_COOKIE;
 
@@ -30,12 +27,7 @@ export async function closeSession(): Promise<void> {
   (await cookies()).delete(COOKIE);
 }
 
-/**
- * Closes the session when allowed. During a page render,
- * cookies are read-only and Next refuses to touch them: the cookie then stays
- * in place, and the header's call to `/api/session` — a route
- * handler, which is allowed — will clear it along the way.
- */
+/** Closes the session when allowed. */
 async function closeIfPossible(): Promise<void> {
   try {
     await closeSession();
@@ -56,12 +48,8 @@ export async function tokenCurrent(): Promise<string | null> {
 }
 
 /**
- * Session state.
- *
- * Account pages must distinguish an expired session — the user must
- * log in again — from a temporarily unavailable source — waiting is enough. The
- * token is only returned to the server code that calls the service; it has no business
- * in a client component's props.
+ * Session state. Account pages must distinguish an expired session — the user must log
+ * in again — from a temporarily unavailable source — waiting is enough.
  */
 export type StateSession =
   | { state: "missing" }
@@ -98,10 +86,9 @@ export async function profileCurrent(): Promise<Profile | null> {
 }
 
 /**
- * The profile a page may show for this session: one the login service gave
- * for this very token — now, or (while it is busy) its last answer in the
- * past hours. Never the token's own claims (`identity`), which nobody has
- * checked: an edited token must not pick whose id or card a page shows.
+ * The profile a page may show for this session: one the login service gave for
+ * this very token — now, or (while it is busy) its last answer in the past
+ * hours.
  */
 export function confirmedProfile(session: StateSession): Profile | null {
   if (session.state === "ok") return session.profile;

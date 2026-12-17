@@ -1,16 +1,8 @@
 import generatedWatch from "@/data/game/watch.json";
 
 /**
- * Automatic news watch.
- *
- * The site aggregates public feeds and only shows what an aggregator can
- * legitimately show: a title, a date, a short excerpt and a link to
- * the source. The full content is never copied — readers are sent to
+ * Automatic news watch. The full content is never copied — readers are sent to
  * the original publisher.
- *
- * No network request at runtime: the snapshot is taken upstream
- * by `scripts/watch.mjs` (in CI, at regular intervals) and read here from
- * `src/data/game/watch.json`. The site depends on no external service.
  */
 
 export interface Source {

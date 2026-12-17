@@ -6,14 +6,6 @@ import Link from "@/components/link";
 import { DexScreen } from "@/components/dex-screen";
 import { useT } from "@/i18n/provider";
 
-/**
- * Page error boundary.
- *
- * An unexpected error in a segment (missing data, failing call) is
- * caught here rather than showing Next's raw screen. The detail goes to
- * the server console; the reader gets Dex, a clean way out and the means
- * to try again.
- */
 export default function ErrorPage({
   error,
   reset,
@@ -24,7 +16,6 @@ export default function ErrorPage({
   const t = useT();
   useEffect(() => {
     console.error(error);
-    // Report the incident to the server log, without blocking rendering.
     const body = JSON.stringify({
       message: error.message,
       path: window.location.pathname,

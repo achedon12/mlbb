@@ -15,11 +15,6 @@ import { requestTime } from "@/lib/community/server";
 import { databaseConfigured } from "@/lib/db";
 import { cn } from "@/lib/utils";
 
-/**
- * Community hub: the forum's categories with their activity, the latest
- * threads across all of them, the teammate finder. Rendered on each request,
- * indexable: it is the entry point of the section.
- */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale }> };
@@ -36,11 +31,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   });
 }
 
-/**
- * Where each category sits in the grid of six columns: the general
- * category leads, wide and tall; builds beside it; the three of the game
- * share a row; the site's own feedback closes on a low strip.
- */
 const LAYOUT: Record<Category, string> = {
   general: "lg:col-span-4 lg:row-span-2 min-h-60 lg:min-h-[23rem]",
   "heroes-builds": "lg:col-span-2 lg:row-span-2 min-h-60 lg:min-h-[23rem]",
@@ -50,7 +40,6 @@ const LAYOUT: Record<Category, string> = {
   "site-feedback": "sm:col-span-2 lg:col-span-6 min-h-36",
 };
 
-/** Heroes shown on the teammate finder's door: a squad, one per lane. */
 const SQUAD = ["chou", "fanny", "kagura", "layla", "tigreal"];
 
 export default async function CommunityPage({ params }: Params) {
@@ -165,7 +154,6 @@ export default async function CommunityPage({ params }: Params) {
   );
 }
 
-/** The door to the teammate finder: an artwork, a squad of portraits, one call to action. */
 function TeammatesDoor({ t, art }: { t: T; art: string | null }) {
   return (
     <section aria-labelledby="teammates-title" className="min-w-0">

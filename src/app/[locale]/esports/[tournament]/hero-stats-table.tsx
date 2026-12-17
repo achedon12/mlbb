@@ -13,41 +13,24 @@ export interface HeroStatRow {
   name: string;
   picks: number;
   bans: number;
-  /** In %, one decimal. */
   presence: number;
   wins: number;
   losses: number;
-  /** In %, one decimal; `null` without a pick. */
+  /** `null` without a pick. */
   winRate: number | null;
 }
 
 type Column = "hero" | "picks" | "bans" | "presence" | "wins" | "losses" | "winRate";
 const NUMERIC: Exclude<Column, "hero">[] = ["picks", "bans", "presence", "wins", "losses", "winRate"];
-/**
- * Columns a phone keeps, as the standings do: presence and win rate. Picks
- * and bans move under the hero's name; wins and losses (the win rate says
- * them) are left out. 360 px wide, no sideways scroll.
- */
+/** Columns a phone keeps: 360 px wide, no sideways scroll. */
 const ON_PHONES = new Set<Column>(["hero", "presence", "winRate"]);
 const cell = (c: Column) => cn("px-2 py-1.5 text-right group-hover:bg-night-800 sm:px-3", !ON_PHONES.has(c) && "max-sm:hidden");
 
-/** Rows whose icon loads right away: the first screen. */
 const FIRST_ROWS = 8;
 
-/**
- * Rows shown before the reader asks for the rest. A tournament draws up to a
- * hundred heroes: the full table made 110 KB of HTML, most of it heroes
- * picked once or twice.
- */
+/** A tournament can draw a hundred heroes: the full table was 110 KB of HTML. */
 const SHOWN_ROWS = 20;
 
-/**
- * Hero statistics of a tournament, sortable by any column.
- *
- * The server renders the first rows in the default order (presence); the
- * others follow on request. Sorting reorders the whole list, with no
- * request: the rows are all in the page's payload.
- */
 export function HeroStatsTable({ rows, name }: { rows: HeroStatRow[]; name: string }) {
   const t = useT();
   const locale = useLocale();
@@ -61,7 +44,6 @@ export function HeroStatsTable({ rows, name }: { rows: HeroStatRow[]; name: stri
   const sorted = useMemo(() => {
     const byName = (a: HeroStatRow, b: HeroStatRow) => a.name.localeCompare(b.name, locale);
     return [...rows].sort((a, b) => {
-      // A hero never picked has no win rate: always last, whatever the order.
       const c =
         sort.column === "hero" ? byName(a, b) : (a[sort.column] ?? -1) - (b[sort.column] ?? -1);
       return (sort.descending ? -c : c) || byName(a, b);
@@ -106,7 +88,6 @@ export function HeroStatsTable({ rows, name }: { rows: HeroStatRow[]; name: stri
                       immediate={i < FIRST_ROWS}
                       className="bevel-sm size-7 shrink-0 bg-night-800 object-cover"
                     />
-                    {/* On a phone, the name's width is bounded so it truncates rather than widen the table. */}
                     <span className="min-w-0 max-sm:max-w-[calc(100vw-14.5rem)]">
                       <b className="block truncate font-heading font-bold text-chalk-100 transition-colors group-hover:text-gold-400">
                         {r.name}
@@ -151,7 +132,6 @@ export function HeroStatsTable({ rows, name }: { rows: HeroStatRow[]; name: stri
   );
 }
 
-/** Sortable header: the button carries the action, `aria-sort` announces the order. */
 function SortHeader({
   column,
   sort,
@@ -177,7 +157,6 @@ function SortHeader({
         type="button"
         onClick={() => onSort(column)}
         className={cn(
-          // A long label ("Taux de victoire") takes two lines on a phone rather than the width.
           "inline-flex items-center gap-1 font-bold uppercase transition-colors hover:text-gold-400 max-sm:text-xs sm:whitespace-nowrap",
           active && "text-gold-400",
         )}

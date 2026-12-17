@@ -6,12 +6,6 @@ import { esportsSource, type SourceLabel, type SourcePage, type Status, type Tou
 import { longDate, monthYear } from "@/lib/freshness";
 import { cn } from "@/lib/utils";
 
-/**
- * Pieces shared by the esports pages and the hero page block: date and prize
- * formatting, translated stage and round names, status badge and the
- * Liquipedia credit that every page showing its data must carry.
- */
-
 /** Full date, month and year, or year alone: the precision the source gives. */
 export function formatPartialDate(locale: Locale, value: string): string {
   if (value.length >= 10) return longDate(locale, value.slice(0, 10));
@@ -66,10 +60,7 @@ export function labelText(t: T, label: SourceLabel | null, fallback: string | nu
   return label.side ? t(`pages.esports.sides.${label.side}`, { round: base }) : base;
 }
 
-/**
- * A round's name and, apart, its half of the bracket ("Upper bracket",
- * "Quarterfinals"): tabs and column headers set them on two lines.
- */
+/** Returned apart so tabs and column headers can set them on two lines. */
 export function roundParts(t: T, label: SourceLabel | null, fallback: string | null): { side: string | null; name: string | null } {
   if (!label) return { side: null, name: fallback };
   return {
@@ -99,8 +90,8 @@ export function StatusBadge({ status, t }: { status: Status; t: T }) {
 }
 
 /**
- * Sections of a tournament, one page each: links rather than client tabs, so
- * each view has its own address, title and place in the sitemap.
+ * Links rather than client tabs, so each view has its own address, title and
+ * sitemap entry.
  */
 export function TournamentNav({ t, turn, active }: { t: T; turn: Tournament; active: "overview" | "players" }) {
   const items = [
@@ -156,10 +147,7 @@ function sourceAndLicense() {
   };
 }
 
-/**
- * Full credit required by CC BY-SA: the source, the license and every source
- * page, with the date of the revision read.
- */
+/** Full credit required by CC BY-SA. */
 export function SourceCredit({
   t,
   locale,

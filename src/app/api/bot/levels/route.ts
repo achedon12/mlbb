@@ -5,18 +5,12 @@ import { snowflake } from "@/lib/bot/settings";
 import { MILESTONES } from "@/lib/community-levels/logic";
 import { levelBoard, levelDone, levelRelease, levelSync, memberActivity } from "@/lib/community-levels/store";
 
-/**
- * Activity levels, for the bot. GET `?user=`: a member's level, XP and
- * streak (`/profile`); GET `?guild=&user=`: a server's leaderboard
- * (`/levels`). POST `sync`: the servers with levels on and the level-ups to
- * handle, each claimed; `done` / `release` after.
- */
 export const dynamic = "force-dynamic";
 
 const milestone = z.number().int().refine((m) => (MILESTONES as readonly number[]).includes(m));
 
 const body = z.discriminatedUnion("action", [
-  // `home`: sent by a bot from before, ignored.
+  // `home`: sent by older bots, ignored.
   z.object({ action: z.literal("sync"), home: snowflake.nullable().optional() }),
   z.object({ action: z.literal("done"), guildId: snowflake, user: snowflake, milestone }),
   z.object({ action: z.literal("release"), guildId: snowflake, user: snowflake }),

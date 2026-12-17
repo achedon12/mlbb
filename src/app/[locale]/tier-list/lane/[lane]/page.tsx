@@ -7,7 +7,6 @@ import { NotFoundPage } from "@/components/not-found-page";
 
 type Params = { params: Promise<{ locale: Locale; lane: string }> };
 
-/** One page per lane, all ranks combined: "/tier-list/lane/jungle". */
 export function generateStaticParams() {
   return Object.values(SLUGS_LANE).map((lane) => ({ lane }));
 }
@@ -17,7 +16,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const value = laneOfSlug(lane);
   if (!value) return notFoundMetadata(locale);
   const filter = { type: "lane", value } as const;
-  // Its own share card (`opengraph-image.tsx` next to this page), not the home one.
   return withCard(metaTierList(locale, "all", filter), locale, pathFilter(filter));
 }
 

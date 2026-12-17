@@ -1,34 +1,22 @@
 import type { StoredOwnership } from "./collection";
 
 /**
- * Collection kept on the game account, next to the browser copy.
- *
- * The browser save (`KEY_COLLECTION`) stays the working copy: the tool reads
- * and writes it whether or not the player is signed in. Signed in, the whole
- * set is also sent to the account, so it follows them to another device. This
- * module holds the decisions, with no network and no storage: which copy wins
- * when the page opens, how two edited copies merge, and the backup file. Data
- * free, so a client component can import it.
+ * The browser save stays the working copy; signed in, it is also kept on the account. Pure, so a client
+ * component can import it.
  */
 
-/** Ceilings of a saved collection: far above the catalogue, low enough to bound a row. */
+/** Far above the catalogue, low enough to bound a row. */
 export const MAX_HEROES = 400;
 export const MAX_SKINS = 4000;
 export const HERO_ID = /^[a-z0-9-]{1,40}$/;
 export const SKIN_ID = /^[0-9A-Za-z_-]{1,16}$/;
 
-/** The copy kept on the account, as the API returns it. */
 export interface RemoteCollection extends StoredOwnership {
-  /** ISO time of the last save: the version a write is based on. */
+  /** The version a write is based on. */
   updatedAt: string;
 }
 
-/**
- * What this browser remembers of the account copy, next to the collection:
- * the account it was synced with (an opaque key, not the account id), the
- * version and content last agreed with the server — the common ancestor of a
- * three-way merge — and whether local changes still wait to be sent.
- */
+/** The account key is opaque (not the account id); `base` is the ancestor of the three-way merge. */
 export interface SyncMeta {
   account: string;
   updatedAt: string | null;
@@ -56,12 +44,7 @@ export function unionOwnership(a: StoredOwnership, b: StoredOwnership): StoredOw
   return { heros: sorted([...a.heros, ...b.heros]), skins: sorted([...a.skins, ...b.skins]) };
 }
 
-/**
- * Three-way merge of one list: an entry this side changed since the common
- * ancestor keeps this side's choice, otherwise the other side's. A skin
- * unticked here and untouched elsewhere stays unticked; one ticked on the
- * other device appears here.
- */
+/** A skin unticked here and untouched elsewhere stays unticked; one ticked on the other device appears here. */
 function mergeList(base: string[], local: string[], remote: string[]): string[] {
   const b = new Set(base);
   const l = new Set(local);
@@ -76,30 +59,20 @@ export function mergeOwnership(base: StoredOwnership, local: StoredOwnership, re
   };
 }
 
-/** Keeps the entries the catalogue knows, so a write never carries a stale or invented id. */
+/** So a write never carries a stale or invented id. */
 export function keepKnown(o: StoredOwnership, heroes: ReadonlySet<string>, skins: ReadonlySet<string>): StoredOwnership {
   return { heros: sorted(o.heros.filter((h) => heroes.has(h))), skins: sorted(o.skins.filter((s) => skins.has(s))) };
 }
 
 export type Reconciled = {
-  /** The collection to show and keep in the browser. */
   result: StoredOwnership;
-  /** Whether `result` must be sent to the account. */
   upload: boolean;
-  /** The account copy brought changes made elsewhere. */
   fromElsewhere: boolean;
 };
 
 /**
- * What to do when a signed-in page opens, from the browser copy, what the
- * browser remembers, and the account copy:
- * - first sync of this browser with this account: the union of both copies,
- *   sent back — nothing ticked on either side is lost;
- * - nothing changed here since the last sync: the account copy, as it is;
- * - changes waiting here: merged with the account copy (three-way, from the
- *   last agreed version), and sent.
- * A browser last synced with another account takes this account's copy
- * rather than mixing two players' collections.
+ * First sync takes the union (nothing ticked is lost); a browser synced with another account takes this one's
+ * copy rather than mixing two players'.
  */
 export function reconcile(
   local: StoredOwnership,
@@ -140,11 +113,8 @@ export function readSyncMeta(raw: string | null): SyncMeta | null {
   }
 }
 
-// ── Backup file ────────────────────────────────────────────────────
-
 export const BACKUP_FORMAT = "mlbbdex-collection";
 export const BACKUP_VERSION = 1;
-/** A backup is a few kilobytes: anything past this is not one. */
 export const MAX_BACKUP_BYTES = 256 * 1024;
 
 export interface Backup {
@@ -170,11 +140,7 @@ export type BackupRead =
   | { ok: true; collection: StoredOwnership; ignored: number }
   | { ok: false; reason: "size" | "json" | "format" | "version" | "empty" };
 
-/**
- * Reads a backup file back. Also accepts the browser save itself
- * (`{ heros, skins }`), which is what a player copying their storage by hand
- * would have. Entries the catalogue does not know are dropped and counted.
- */
+/** Also accepts the raw browser save (`{ heros, skins }`); unknown entries are dropped and counted. */
 export function readBackup(text: string, heroes: ReadonlySet<string>, skins: ReadonlySet<string>): BackupRead {
   if (text.length > MAX_BACKUP_BYTES) return { ok: false, reason: "size" };
   let v: unknown;

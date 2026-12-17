@@ -1,11 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/**
- * Layout of a tool page: the tool on the width of the page, its notes (the
- * method, the sources, the links to related tools) in a column beside it
- * from `xl` up, under it below. The notes are read once; the tool is used
- * every time, and gets the room.
- */
 export function ToolLayout({
   aside,
   className,

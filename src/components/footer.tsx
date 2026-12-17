@@ -45,15 +45,9 @@ function GithubMark() {
 }
 
 /**
- * Site footer: the brand's signature (Dex, a line, his page and the
- * Discord), the site's map in six columns, and its credits.
- *
- * Rendered in the browser's bundle rather than on the server: the same
- * forty links in every page wrote their markup out twice, in the HTML and
- * again in the RSC payload. As a client component, the payload only names
- * it; its labels come from the shared catalog (`footer`, `nav`). The year
- * comes from the server, which rendered the page, so that the browser does
- * not write another one over it.
+ * A client component on purpose: as a server component, its forty links were
+ * written twice (HTML and RSC payload). The year comes from the server so the
+ * browser does not overwrite it.
  */
 export function Footer({ locale, year }: { locale: Locale; year: number }) {
   const t = useT();

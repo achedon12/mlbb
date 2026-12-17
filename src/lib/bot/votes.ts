@@ -2,40 +2,28 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 
 /**
- * Vote webhooks of the bot lists, verified the way each list documents it.
- *
- * - **top.gg, v1 webhooks**: `x-topgg-signature: t=<unix>,v1=<hex>`, the hex
- *   HMAC-SHA256 of `${t}.${rawBody}` keyed with the webhook secret
- *   (`whs_…`); a timestamp more than five minutes old is refused. Payload
- *   `{ type: "vote.create" | "webhook.test", data: { user: { platform_id } } }`.
- * - **top.gg, legacy (v0)**: the secret typed in the bot's settings, sent as
- *   is in `Authorization`. Payload `{ user, type: "upvote" | "test" }`.
- * - **discordbotlist.com**: the webhook secret, sent as is in
- *   `Authorization`. Payload `{ id, username, avatar, admin }`.
- *
- * Every comparison runs in constant time. Pure module: no request, no
- * database, tested on its own.
+ * Vote webhooks verified as each list documents it (top.gg v1 HMAC, top.gg v0 and discordbotlist.com shared
+ * secret), in constant time.
  */
 
 export const TOPGG_SIGNATURE_HEADER = "x-topgg-signature";
 export const TOPGG_MAX_AGE_S = 300;
-/** A list secret shorter than this is treated as unset: the route does not exist. */
+/** Shorter is treated as unset: the route does not exist. */
 export const MIN_WEBHOOK_SECRET = 16;
 
 const digest = (v: string) => createHash("sha256").update(v).digest();
 
-/** Constant time whatever the lengths: both sides are hashed first. */
+/** Both sides are hashed first, so the time does not depend on the lengths. */
 export function sameValue(given: string, expected: string): boolean {
   return timingSafeEqual(digest(given), digest(expected));
 }
 
-/** `Authorization` as top.gg (v0) and discordbotlist.com send it: the secret itself. */
+/** top.gg v0 and discordbotlist.com send the secret itself. */
 export function authorizationMatches(header: string | null, secret: string): boolean {
   if (!header || secret.length < MIN_WEBHOOK_SECRET) return false;
   return sameValue(header, secret);
 }
 
-/** Parsed `t=…,v1=…` header, or null when malformed. */
 export function parseTopggSignature(header: string): { timestamp: number; signatures: string[] } | null {
   let timestamp: number | null = null;
   const signatures: string[] = [];
@@ -55,7 +43,6 @@ export function parseTopggSignature(header: string): { timestamp: number; signat
 
 export type SignatureVerdict = { ok: true; signature: string } | { ok: false };
 
-/** top.gg v1: signature over `${t}.${rawBody}`, fresh within five minutes. */
 export function verifyTopggSignature(header: string | null, rawBody: string, secret: string, now = Date.now()): SignatureVerdict {
   if (!header || secret.length < MIN_WEBHOOK_SECRET) return { ok: false };
   const parsed = parseTopggSignature(header);
@@ -72,7 +59,7 @@ export function verifyTopggSignature(header: string | null, rawBody: string, sec
 
 const snowflake = z.string().regex(/^\d{17,20}$/);
 
-/** The voter's Discord id, null for a test event (acknowledged, not counted). */
+/** Null for a test event (acknowledged, not counted). */
 export const topggVote = z.union([
   z
     .object({

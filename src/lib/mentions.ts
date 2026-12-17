@@ -1,10 +1,7 @@
 /**
  * Heroes an article talks about, for the "heroes in this article" column of a
- * reading page.
- *
- * A name counts when it appears as a whole word, with its capital: "Ruby"
- * the hero, not "ruby" the stone. They come back in the order the text first
- * names them, which is the order of importance an article usually follows.
+ * reading page. A name counts when it appears as a whole word, with its
+ * capital: "Ruby" the hero, not "ruby" the stone.
  */
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

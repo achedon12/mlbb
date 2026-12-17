@@ -2,14 +2,8 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * Portrait or icon of a hero.
- *
- * Images are served by the site itself, never from a third-party domain:
- * `npm run sync -- --images` stores them under `public/visuels/`. When an
- * image is missing, the initials are shown rather than a hole in the grid.
- *
- * Every hero thumbnail on the site goes through here, from the smallest
- * (dropdown list) to the hero page.
+ * Images are self-hosted under `public/visuels/` (`npm run sync -- --images`);
+ * initials stand in when one is missing.
  */
 const DIMENSIONS = {
   micro: { sizeClass: "size-6", px: 24, text: "text-[0.55rem]" },
@@ -54,17 +48,7 @@ export function HeroPortrait({
 
   return (
     <span className={frame}>
-      {/*
-        Fixed size: with width and height known, the browser only has two
-        versions to pick from (1x, 2x) instead of fifteen — tens of KB less
-        HTML on lists. Only the fluid skin keeps `sizes`.
-
-        Those two versions go through the optimiser. A stored icon is 128x128
-        and weighs 8 to 10 KB; the same icon re-encoded to AVIF at its real
-        display size is 0.8 to 2 KB, so a list of a hundred heroes drops from
-        roughly 1 MB to 100 KB. The two extra srcset entries cost about 200
-        bytes of HTML per thumbnail, which the first image already pays back.
-      */}
+      {/* Fixed size: only 1x/2x candidates instead of fifteen, tens of KB less HTML on lists. Optimised AVIF at display size is ~10x lighter than the stored 128 px icon. */}
       {dimensions.px === null ? (
         <Image
           src={source}

@@ -3,18 +3,7 @@ import { currentDiscordLogin } from "@/lib/community/server";
 import { confirmedProfile, sessionPlayer, type StateSession } from "@/lib/session";
 import type { Session } from "@/lib/session-client";
 
-/**
- * Session state for the header.
- *
- * Read after rendering, which leaves content pages generated at build time.
- * Names, plus the rank and level of a game profile for the home's member
- * block. `connected` is the game
- * account (what the builds and the account page need), even while the
- * login service cannot give its profile (`unavailable`): the nickname is
- * then the last one it gave, when known. Without a game account, `discord`
- * is the Discord login's display name; the header leads both to the
- * account page.
- */
+/** Session state for the header, read after rendering so content pages stay static. */
 export const dynamic = "force-dynamic";
 
 export async function GET() {

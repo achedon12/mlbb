@@ -3,11 +3,7 @@
 import { Command } from "lucide-react";
 import { OPEN_SEARCH_EVENT } from "@/components/global-search";
 
-/**
- * Opens the header's global search from the home page. The hero form only
- * looks up heroes and works without JavaScript; this button reaches
- * everything else the index holds (items, skins, skills, pages).
- */
+/** The hero form only searches heroes; this reaches everything else in the index. */
 export function SearchAllButton({ label }: { label: string }) {
   return (
     <button

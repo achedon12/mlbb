@@ -4,12 +4,8 @@ import { useEffect, useState } from "react";
 import { nextResetDaily, SERVER_TIMEZONE } from "@/lib/server-time";
 
 /**
- * Server time and the wait before the daily reset, ticking every half
- * minute, as a run of text in the home page's line of facts. The page is prerendered, so the server cannot know the time the
- * visitor reads it: until the first tick, dashes hold the place of the
- * digits, at the same width, so nothing shifts when they arrive.
- *
- * Labels come translated from the server component: the home catalogue
+ * The page is prerendered: until the first tick, same-width dashes hold the
+ * digits so nothing shifts. Labels come from the server so the home catalogue
  * stays out of the browser.
  */
 export function ServerTimeChip({

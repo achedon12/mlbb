@@ -13,9 +13,8 @@ import type { AdjustmentType } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 /**
- * Scope note: favourites are not tied to the game account — they live in
- * this browser. Saying so clearly avoids the belief that they follow from one
- * device to another, or depend on being signed in.
+ * Favourites live in this browser, not in the game account: say so to avoid
+ * assuming they sync.
  */
 function NoteRange() {
   const t = useT();
@@ -35,10 +34,7 @@ const TREND: Record<AdjustmentType, { icon: LucideIcon; color: string }> = {
   adjust: { icon: Minus, color: "text-azure-400" },
 };
 
-/**
- * Favourites affected by the latest patch: you see at a glance which were
- * buffed, nerfed or adjusted, without reading all the notes.
- */
+/** Favourites touched by the latest patch. */
 function AlertPatch({ favourites, patch }: { favourites: readonly string[]; patch: SummaryPatch }) {
   const t = useT();
   const keys = favourites.filter((slug) => slug in patch.types);
@@ -87,10 +83,8 @@ function AlertPatch({ favourites, patch }: { favourites: readonly string[]; patc
 }
 
 /**
- * List of favourite heroes, read from the browser. `lastPatch`, a summary of
- * a few hundred bytes, flags those the patch affected. The patch notification
- * toggle stays visible with no favourites: you can subscribe ahead of time, or
- * unsubscribe after removing everything.
+ * The patch notification toggle stays visible with no favourites, to subscribe
+ * ahead or unsubscribe after clearing.
  */
 export function AccountFavourites({ lastPatch = null }: { lastPatch?: SummaryPatch | null }) {
   const t = useT();

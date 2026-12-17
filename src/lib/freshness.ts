@@ -14,11 +14,8 @@ export function countAdjustments(adjustments: { type: AdjustmentType | null }[])
 
 /**
  * Freshness markers of the data pages: current patch and measurement date.
- *
  * Results leading to "tier list", "build" or "counter" all carry a month, a
- * year or a patch number in their title. Those values come here from the
- * synced data: titles, descriptions and "updated" mentions follow the syncs
- * with no manual edit.
+ * year or a patch number in their title.
  */
 
 /** Latest detailed patch, by version number. */

@@ -1,19 +1,9 @@
 import { LOCALE_INTL, type Locale } from "./config";
 import type { T } from "./t";
 
-/**
- * Labels of hero data taken from the wiki: resource, damage type,
- * range, region, specialties, and release date.
- *
- * The wiki publishes them in English. The catalog translates them under
- * `heroData.<field>.<key>`, the key being the value reduced to a slug
- * ("Moniyan Empire" → `moniyan-empire`). A value the catalog does not
- * know yet — a sync can bring a new one — is shown
- * as is rather than as a key.
- */
+/** Wiki values are English; the catalog translates them under `heroData.<field>.<slug>`, unknown ones show as is. */
 export type HeroField = "resource" | "damage" | "attack" | "region" | "specialty";
 
-/** Wiki typos, mapped to the correct value. */
 const ALIAS: Record<string, string> = { phyiscal: "physical" };
 
 const MONTH = [
@@ -21,7 +11,6 @@ const MONTH = [
   "july", "august", "september", "october", "november", "december",
 ];
 
-/** Strips a wiki link leftover: "[[Target|Label]]" or "Target|Label" keep the label. */
 export function valueWiki(value: string): string {
   return value
     .replace(/^\[\[(?:[^\]|]*\|)?([^\]]*)\]\]$/, "$1")
@@ -46,11 +35,7 @@ export function heroLabel(t: T, field: HeroField, value: string | null): string 
   return label === key ? valueWiki(value) : label;
 }
 
-/**
- * Release date in the page's language. The wiki writes "26 October 2021",
- * sometimes the month alone ("January 2017") or the year alone, which stays
- * as is; "TBA" denotes an announced hero.
- */
+/** The wiki writes "26 October 2021", sometimes month or year alone; "TBA" is an announced hero. */
 export function releaseDate(value: string | null, locale: Locale, t: T): string | null {
   if (!value) return null;
   const raw = valueWiki(value);

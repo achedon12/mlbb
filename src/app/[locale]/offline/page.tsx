@@ -6,14 +6,7 @@ import { DexScreen } from "@/components/dex-screen";
 import type { Locale } from "@/i18n/config";
 import { createT } from "@/i18n/translations";
 
-/**
- * "Offline" page.
- *
- * The service worker caches it as soon as it installs and serves it in
- * place of a never-visited page when the network is missing. It has no
- * business in a search engine. Without the network, Dex may not load:
- * the page reads the same without it.
- */
+/** Cached by the service worker at install, served in place of an unvisited page when offline. */
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = createT(locale);

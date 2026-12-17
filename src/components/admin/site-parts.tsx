@@ -31,7 +31,6 @@ export function SitePeriodBar({ t, f, path, period }: { t: T; f: AdminFormat; pa
   );
 }
 
-/** What every tile of a site page shares. */
 export const siteTile = (t: T, locale: Locale) => ({ changeLabel: t("pages.admin.vsPrevious"), noBase: t("pages.botAdmin.noBase"), locale });
 
 /** Columns over the period: one a day, or one a week past a month. */

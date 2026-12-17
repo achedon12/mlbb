@@ -11,11 +11,7 @@ import { coreItemsFor, countersFor } from "@/lib/tier-list-extras";
 /** Pictures per card. */
 const SHOWN = 3;
 
-/**
- * The end of a hero sub-page: the hero's other pages, each with what it
- * answers already showing (the key items, the faces of its counters and
- * partners, its skins). The page being read is left out.
- */
+/** The page being read is left out. */
 export function HeroNext({ slug, locale, current }: { slug: string; locale: Locale; current: string }) {
   const h = heroesBySlug.get(slug);
   if (!h) return null;

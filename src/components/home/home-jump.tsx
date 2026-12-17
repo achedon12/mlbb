@@ -16,11 +16,7 @@ const DOORS = [
   { href: "/esports", label: "nav.esports.label" },
 ];
 
-/**
- * The art of each door: the official artwork of the heroes ranked just
- * after the top five (the meta section shows those), one per door, so the
- * row changes with the meta and never repeats a face of the page above.
- */
+/** Heroes ranked just after the top five (shown above), so no face repeats. */
 function doorArts(n: number): string[] {
   const arts: string[] = [];
   for (const e of rankingFull.slice(5)) {
@@ -31,11 +27,6 @@ function doorArts(n: number): string[] {
   return arts;
 }
 
-/**
- * Where to go next, as one row of five tall image tiles of the game's art,
- * each named in large type over its foot: the tier list, the heroes, the
- * players' builds, the tools and esports. On a phone the row scrolls.
- */
 export function HomeJump({ locale, className }: { locale: Locale; className?: string }) {
   const t = createT(locale);
   const arts = doorArts(DOORS.length);

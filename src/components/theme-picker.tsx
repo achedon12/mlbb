@@ -8,14 +8,7 @@ import { cn } from "@/lib/utils";
 
 const ICONS: Record<ThemePreference, typeof Sun> = { auto: Monitor, light: Sun, dark: Moon };
 
-/**
- * The theme, in three positions: Auto (the system's), Light, Dark. A row of
- * native radio buttons, so the arrows move between them and a screen reader
- * hears one choice among three; each shows its icon and its name.
- *
- * Kept in the footer's bottom line, beside the cookie settings: a setting
- * one changes once, not a control of every page.
- */
+/** Native radio buttons, so arrow keys and screen readers work as a single choice. */
 export function ThemePicker({ className }: { className?: string }) {
   const t = useT();
   const name = useId();

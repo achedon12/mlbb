@@ -13,7 +13,6 @@ import { apiReport } from "@/lib/admin/matomo";
 import { sitePeriod, type SitePeriod } from "@/lib/admin/period";
 import { relativeChange } from "@/lib/bot/stats";
 
-/** Site admin panel: the calls of the public API, per endpoint and status (its own Matomo site). */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<Record<string, string | string[] | undefined>> };

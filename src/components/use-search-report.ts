@@ -7,10 +7,8 @@ import { trackSiteSearch } from "@/lib/analytics";
 export const SEARCH_SETTLE_MS = 1500;
 
 /**
- * Reports a catalogue's search field to Matomo's site search, once the
- * visitor stops typing, with the number of results — 0 files it under
- * "searches with no result", which shows what the visitors look for and do
- * not find. Each term once per page, however often the list re-renders.
+ * Sent to Matomo site search once typing stops; 0 results files it under "no
+ * result". Each term once per page.
  */
 export function useSearchReport(term: string, count: number, category: string) {
   const reported = useRef(new Set<string>());

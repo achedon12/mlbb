@@ -10,12 +10,8 @@ import type { Member } from "@/lib/community/identity";
 import { LinkAccounts, UnlinkAccounts } from "./link-accounts";
 
 /**
- * Who is writing, on the forum pages: the two ways in for a visitor (the
- * game account, or Discord when the site's Discord login is configured),
- * and for a member the name they post under, the Discord logout, and the
- * offer to link a Discord login to the game account beside it, or to unlink
- * them. Login and logout are a link and a form; only the link and unlink
- * offers need a script.
+ * Login and logout are a link and a form; only the link and unlink offers need
+ * a script.
  */
 
 const BUTTON = "btn";

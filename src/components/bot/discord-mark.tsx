@@ -1,11 +1,9 @@
 "use client";
 
 /**
- * Discord mark (Simple Icons, CC0): lucide 1.0 dropped brand icons.
- *
- * A client component for its weight only: its 1 KB path, drawn in the header
- * and the footer of every page, was written out in each page's RSC payload as
- * well as in its HTML. From the bundle, it is downloaded once.
+ * Simple Icons, CC0 (lucide 1.0 dropped brand icons). A client component for
+ * weight: its 1 KB path was otherwise written into every page's RSC payload as
+ * well as its HTML.
  */
 export function DiscordMark({ size = 16 }: { size?: number }) {
   return (

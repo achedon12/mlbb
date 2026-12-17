@@ -5,20 +5,7 @@ import { NO_STORE, allowPublish, currentPlayer, guardMutation, refused, viewerId
 import { StorageError, listBuilds, publishBuild } from "@/lib/community-builds-store";
 import { log, logError } from "@/lib/log";
 
-/**
- * Community builds.
- *
- * - GET, anyone: `?hero=<slug>` (optional), `sort=votes|recent|week`
- *   (default `votes`), `limit` 1-50 (default 20), `offset` (default 0).
- *   Answers `{ builds: PublicBuild[], total }`; `voted` and `own` are only
- *   true for a signed-in viewer.
- * - POST, signed-in players: `{ title, notes?, build: { hero, level, items,
- *   emblem, talents, spell } }`. Answers 201 `{ id, hero }`.
- *
- * Refusals: 400 invalid query or body (`error` says which field), 401 not
- * signed in, 403 other origin, 413/415 body, 429 rate or daily cap, 503
- * storage or login service unavailable.
- */
+/** Community builds: GET for anyone, POST for signed-in players (same origin, rate and daily caps). */
 export const dynamic = "force-dynamic";
 
 const intParam = (value: string | null, fallback: number, min: number, max: number): number | null => {

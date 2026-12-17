@@ -6,10 +6,8 @@ import { rememberDiscordPopupJoined } from "@/lib/discord-popup";
 import type { DiscordContext, DiscordPlacement } from "@/lib/discord-cta";
 
 /**
- * A link to the community server that counts its clicks: the event action
- * says where it sits ("Header join", "Inline join"…) and the name which
- * invitation it carried, so each one's pull can be compared in Matomo. A
- * click also retires the corner card: whoever joined needs no reminder.
+ * Tracks clicks by placement and invitation in Matomo. A click also retires the
+ * corner card.
  */
 export function DiscordJoinLink({
   href,

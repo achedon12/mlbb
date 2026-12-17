@@ -1,17 +1,9 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 
-/** Private or per-visitor routes: never worth a crawl. */
 const PRIVATE = ["/api/", "/*/account", "/*/login", "/*/u/"];
 
-/**
- * Search and answer-engine crawlers, named so that they are explicitly
- * welcome: OpenAI (search index, live browsing, training), Perplexity,
- * Anthropic, Google's and Apple's AI use flags. A crawler that matches a
- * named group ignores the `*` one, so each group repeats the private routes.
- * The public JSON API (`/api/v1/`, documented on /api-doc) stays open to
- * them: assistants answer from it on a user's request.
- */
+/** Named crawlers ignore the `*` group, so each group repeats the private routes. */
 const AI_CRAWLERS = [
   "GPTBot",
   "OAI-SearchBot",

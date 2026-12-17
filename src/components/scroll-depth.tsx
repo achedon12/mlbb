@@ -5,11 +5,9 @@ import { trackEvent } from "@/lib/analytics";
 import { newDepths, SCROLL_THRESHOLDS, type ScrollThreshold } from "@/lib/scroll-depth";
 
 /**
- * Scroll depth of a page: an event "Scroll 25%", "50%", "75%", "100%" in
- * `category`, named `name` (the hero), each once per page view. Nothing is
- * sent until the visitor scrolls, so a page that fits the screen does not
- * claim to have been read to the bottom. A passive listener, read once per
- * frame: it costs the scrolling nothing.
+ * Each threshold once per page view; nothing until the visitor scrolls, so a
+ * page that fits the screen does not count as read. Passive listener, read once
+ * per frame.
  */
 export function ScrollDepth({ category, name }: { category: string; name: string }) {
   useEffect(() => {

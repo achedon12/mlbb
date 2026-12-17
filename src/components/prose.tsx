@@ -10,11 +10,7 @@ type Block = { h?: string; p?: string; ul?: string[] };
 const substitute = (text: string, variables: Record<string, string>) =>
   text.replace(/\{(\w+)\}/g, (_, k) => variables[k] ?? `{${k}}`);
 
-/**
- * One line of prose: links `[text](url)` and code `` `code` ``, with the
- * `{key}` variables substituted. Also used by pages that lay out their
- * prose by hand (the bot's privacy page).
- */
+/** Also used by pages that lay out their prose by hand (the bot's privacy page). */
 export function inlineProse(text: string, variables: Record<string, string> = {}, key = "p"): React.ReactNode[] {
   const sub = (t: string) => substitute(t, variables);
   const out: React.ReactNode[] = [];
@@ -48,9 +44,8 @@ export function inlineProse(text: string, variables: Record<string, string> = {}
 }
 
 /**
- * Renders a prose page from the catalogue. Content = array of blocks:
- * heading `h`, paragraph `p`, or list `ul`. Text accepts links
- * `[text](url)`, code `` `code` `` and variables `{key}`.
+ * Blocks: heading `h`, paragraph `p`, list `ul`. Text accepts `[text](url)`, ``
+ * `code` `` and `{key}` variables.
  */
 export function Prose({
   locale,

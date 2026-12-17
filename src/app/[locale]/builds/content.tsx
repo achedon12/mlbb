@@ -19,12 +19,7 @@ import { listBuilds } from "@/lib/community-builds-store";
 import { heroesBySlug } from "@/lib/data";
 import { pageHref, paging, SIZE_CARDS, slicePage } from "@/lib/pager";
 
-/**
- * Community builds hub: the week's most voted builds, the heroes that have
- * some (as portraits, their count of builds in gold), and the latest ones. Rendered on each request - votes move all the
- * time - and indexable once enough heroes have builds (`HUB_INDEX_HEROES`):
- * it is the entry point of the section.
- */
+/** Rendered per request (votes move), indexable once enough heroes have builds (`HUB_INDEX_HEROES`). */
 export const dynamic = "force-dynamic";
 
 const PATH = "/builds";
@@ -33,7 +28,6 @@ const LATEST_COUNT = 12;
 
 export async function metaBuilds(locale: Locale, page = 1): Promise<Metadata> {
   const t = createT(locale);
-  // Until enough heroes have builds, the hub stays out of the index.
   const thin = !isHubIndexable((await listBuilds().catch(() => [])) ?? []);
   const meta = metaPaged(
     metaPage(locale, {
@@ -65,15 +59,12 @@ export async function CommunityBuilds({ locale, page = 1 }: { locale: Locale; pa
         .slice(0, WEEK_COUNT)
     : [];
   const latest = stored ? sortBuilds(stored, "recent", now).slice(0, LATEST_COUNT) : [];
-  // "Updated on" the day of the latest build; the measurement's day while there is none.
   const updated = latest[0]?.createdAt;
   const counts = new Map<string, number>();
   for (const b of stored ?? []) counts.set(b.build.hero, (counts.get(b.build.hero) ?? 0) + 1);
   const heroes = [...counts]
     .filter(([slug]) => heroesBySlug.has(slug))
     .sort((a, b) => b[1] - a[1] || heroOf(a[0]).name.localeCompare(heroOf(b[0]).name));
-  // The heroes that have builds grow with the section: read one page at a
-  // time, each page a real address the server answers.
   const view = paging(heroes.length, page, SIZE_CARDS);
   const heroesPage = slicePage(heroes, view.page, SIZE_CARDS);
 
@@ -94,7 +85,6 @@ export async function CommunityBuilds({ locale, page = 1 }: { locale: Locale; pa
     </div>
   );
 
-  // The poster: the hero with the most builds; Dex with an idea while there is none.
   const top = heroes[0];
   const topHero = top ? heroesBySlug.get(top[0]) : undefined;
   const create = (

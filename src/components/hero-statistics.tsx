@@ -38,10 +38,8 @@ const pointsOf = (series: SeriesRate, measure: Measure): PointCurve[] => pointsD
 const measured = (points: PointCurve[]) => points.flatMap((p) => (p.value === null ? [] : [p.value]));
 
 /**
- * A hero's statistics over time: daily rates over thirty days, win rate by
- * match duration, rank comparison and long history. Everything follows the
- * rank chosen at the top of the hero page; the data arrives with the page,
- * with no request when the rank changes.
+ * Follows the rank chosen on the hero page; all data ships with the page, no
+ * request on rank change.
  */
 export function HeroStatistics({
   name,
@@ -221,10 +219,8 @@ const COLOR_TYPE: Record<AdjustmentType, string> = {
 };
 
 /**
- * Effect of each patch on the win rate: average of the seven days before
- * against that of the seven days after, and a verdict ("did the nerf land?").
- * As long as the history does not cover a patch on both sides, a message says
- * so rather than an empty block; with no dated patch, nothing.
+ * Seven days before vs after each patch. Says so when history does not cover
+ * both sides; nothing without dated patches.
  */
 function EffectPatches({
   name,
@@ -314,10 +310,6 @@ function EffectPatches({
   );
 }
 
-/**
- * Win rate by match duration: tells whether the hero matters early or late in
- * the match, better than a hand-set "early" or "late" label.
- */
 function Duration({
   name,
   buckets,

@@ -8,14 +8,6 @@ import { fromWikis, pageSources, SOURCE_HOMES, SOURCE_NAMES, type PageSources, t
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-/**
- * « Sources » block at the bottom of a data page: what feeds each part of it
- * (with a link to the precise page read when there is one), the licence of
- * the texts taken from the wikis, the rights on the images, and the dates of
- * the last full sync and of the rate measurement. Quiet on purpose: small
- * muted text, after the content.
- */
-
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a href={href} rel="noopener noreferrer nofollow" target="_blank" className="text-gold-400 hover:underline">

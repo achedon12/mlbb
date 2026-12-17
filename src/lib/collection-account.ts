@@ -5,17 +5,10 @@ import { skinsCollectible } from "@/lib/collection";
 import { HERO_ID, MAX_HEROES, MAX_SKINS, SKIN_ID } from "@/lib/collection-sync";
 import { catalogSkins } from "@/lib/skin-catalog-server";
 
-/**
- * Server side of the collection kept on the game account: the request
- * schema, checked against the catalogue, and the storage. One row per
- * account, the whole set at once: the browser sends everything it has, and
- * a write only lands on the version it was based on (compare and set on
- * `updatedAt`), so a stale tab cannot silently overwrite a newer save.
- */
+/** One row per account; writes compare-and-set on `updatedAt` so a stale tab cannot overwrite a newer save. */
 
 let known: { heroes: Set<string>; skins: Set<string> } | null = null;
 
-/** Ids a collection may hold: the catalogue's heroes, and the skins the tool lets a player tick. */
 export function knownIds() {
   if (known) return known;
   const c = catalogSkins();
@@ -35,7 +28,7 @@ export const collectionInput = z
       .array(z.string().regex(SKIN_ID))
       .max(MAX_SKINS)
       .refine((ids) => ids.every((id) => knownIds().skins.has(id)), { message: "unknown skin" }),
-    /** `updatedAt` of the copy this write replaces; null when the browser knows none. */
+    /** Null when the browser knows none. */
     base: z.iso.datetime().nullable(),
   })
   .strict()
@@ -54,10 +47,7 @@ const shown = (row: { heroes: string[]; skins: string[]; updatedAt: Date }): Sav
   updatedAt: row.updatedAt.toISOString(),
 });
 
-/**
- * Opaque key of the account for the browser: tells it which account its
- * copy was synced with, without handing it the id the community stores.
- */
+/** Never hands the browser the id the community stores. */
 export const accountKey = (accountId: string) =>
   createHash("sha256").update(`mlbb-collection:${accountId}`).digest("base64url").slice(0, 16);
 
@@ -68,11 +58,7 @@ export async function readCollection(accountId: string): Promise<SavedCollection
 
 export type SaveResult = { ok: true; collection: SavedCollection } | { ok: false; current: SavedCollection | null };
 
-/**
- * Writes the set if the stored copy is still the one it was based on.
- * Otherwise nothing is written and the current copy comes back, for the
- * browser to merge and try again.
- */
+/** On a version conflict nothing is written and the current copy comes back for the browser to merge. */
 export async function saveCollection(accountId: string, input: CollectionInput, now = Date.now()): Promise<SaveResult> {
   const data = { heroes: input.heroes, skins: input.skins };
   if (input.base === null) {
@@ -84,7 +70,7 @@ export async function saveCollection(accountId: string, input: CollectionInput, 
     return { ok: false, current: await readCollection(accountId) };
   }
   const base = new Date(input.base);
-  // Always later than the version replaced, so two saves in one millisecond stay distinct versions.
+  // Always later than the version replaced, so two saves in one millisecond stay distinct.
   const updatedAt = new Date(Math.max(now, base.getTime() + 1));
   const { count } = await db().skinCollection.updateMany({ where: { accountId, updatedAt: base }, data: { ...data, updatedAt } });
   if (count === 1) return { ok: true, collection: { ...data, updatedAt: updatedAt.toISOString() } };

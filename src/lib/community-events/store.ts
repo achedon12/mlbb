@@ -5,27 +5,16 @@ import type { Lane } from "@/lib/types";
 import { MAX_PICKS, parisMonth, tallyTierVotes, type TierResults } from "./tier-vote";
 
 /**
- * The tier list vote and weekly challenge in Postgres, for the bot's routes
- * (`/api/bot/community/tier-vote`, `/challenge`). The vote is one per month
- * for every server (each gets its own posts); a challenge is one per server
- * and week.
- *
- * A post is claimed before the bot makes it (`claimUntil`, a lease), and
- * marked done with its ids after: a restart, or both site slots during a
- * deployment, never post twice. A lease left by a bot that died runs out.
+ * Posts are leased before the bot makes them and marked done after, so restarts or both deploy slots never post
+ * twice.
  */
 
 const LEASE_MS = 10 * 60_000;
-/** The challenge ids remembered to avoid repeats. */
 const RECENT_WEEKS = 30;
-
-// ─────────────────────────────────────────────────────────────
-// Tier list vote
-// ─────────────────────────────────────────────────────────────
 
 export type PicksAnswer = { status: "ok" | "closed" | "invalid"; heroes: string[] };
 
-/** Whether a month still takes votes: the current Paris month, not closed. */
+/** The current Paris month, not closed. */
 async function voteOpen(month: string, now: Date): Promise<boolean> {
   if (month !== parisMonth(now)) return false;
   const row = await db().communityTierMonth.findUnique({ where: { month }, select: { closedAt: true } });
@@ -37,7 +26,7 @@ export async function picksOf(month: string, discordUserId: string, lane: Lane, 
   return { status: (await voteOpen(month, now)) ? "ok" : "closed", heroes: row?.heroes ?? [] };
 }
 
-/** Saves a member's picks for a lane (none: the lane's vote withdrawn). */
+/** None: the lane's vote withdrawn. */
 export async function saveVote(month: string, member: { discordUserId: string; discordUserName: string }, lane: Lane, heroes: string[], now: Date): Promise<PicksAnswer> {
   const unique = [...new Set(heroes)];
   if (unique.length > MAX_PICKS || unique.some((slug) => !heroesBySlug.get(slug)?.lanes.includes(lane))) return { status: "invalid", heroes: [] };
@@ -55,14 +44,12 @@ export async function saveVote(month: string, member: { discordUserId: string; d
   return { status: "ok", heroes: unique };
 }
 
-/** A server's posts for the month; null before its first claim. */
 export async function monthState(month: string, guildId: string) {
   const row = await db().communityTierPost.findUnique({ where: { month_guildId: { month, guildId } } });
   if (!row) return null;
   return { month, channelId: row.channelId, messageId: row.messageId, opened: Boolean(row.openedAt), closed: Boolean(row.closedAt) };
 }
 
-/** Claims a server's vote post (`open`) or results post (`close`) for the month; false when done or held. */
 export async function claimMonth(month: string, step: "open" | "close", now: Date, guildId: string): Promise<boolean> {
   await db().communityTierMonth.createMany({ data: [{ month }], skipDuplicates: true });
   await db().communityTierPost.createMany({ data: [{ month, guildId }], skipDuplicates: true });
@@ -83,10 +70,7 @@ export async function markOpened(month: string, guildId: string, channelId: stri
 
 const nameOf = (slug: string) => heroesBySlug.get(slug)?.name;
 
-/**
- * The month's tier list from its votes, computed once and stored on the
- * month, which stops taking votes: every server posts the same results.
- */
+/** Computed once and stored, closing the vote: every server posts the same results. */
 export async function computeResults(month: string, now: Date): Promise<TierResults> {
   const stored = await db().communityTierMonth.findUnique({ where: { month }, select: { results: true, closedAt: true } });
   if (stored?.closedAt && stored.results) return stored.results as unknown as TierResults;
@@ -101,7 +85,6 @@ export async function markClosed(month: string, guildId: string, messageId: stri
   await db().communityTierPost.update({ where: { month_guildId: { month, guildId } }, data: { resultsMessageId: messageId, closedAt: now, claimUntil: null } });
 }
 
-/** The latest published community tier list, for the site's page; null when none yet. */
 export async function latestResults(): Promise<TierResults | null> {
   const row = await db().communityTierMonth.findFirst({
     where: { closedAt: { not: null }, voters: { gt: 0 } },
@@ -110,10 +93,6 @@ export async function latestResults(): Promise<TierResults | null> {
   });
   return (row?.results as unknown as TierResults | null) ?? null;
 }
-
-// ─────────────────────────────────────────────────────────────
-// Weekly challenge
-// ─────────────────────────────────────────────────────────────
 
 export async function challengeState(week: string, guildId: string) {
   const [row, recent, role, entries] = await Promise.all([
@@ -163,7 +142,7 @@ export async function markWeekOpened(
   await db().weeklyChallenge.update({ where: { guildId_week: { guildId, week } }, data: { ...data, openedAt: now, claimUntil: null } });
 }
 
-/** Records new entries (a member already in keeps their first); returns the message ids taken. */
+/** A member already in keeps their first entry. */
 export async function addEntries(
   week: string,
   guildId: string,

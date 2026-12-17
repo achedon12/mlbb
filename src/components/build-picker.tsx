@@ -1,12 +1,7 @@
 import { LightImage } from "@/components/light-image";
 import Link from "@/components/link";
 
-/**
- * A build choice — emblem, talent or spell: the icon first, the name second.
- * In game, these choices are recognised by their icon long before their name
- * is read. Without a known image, the initial stands in. With `href`, the
- * choice leads to its page (emblem, spell).
- */
+/** Icon first: these choices are recognised by their icon before their name. */
 export function BuildPicker({
   label,
   name,

@@ -5,12 +5,8 @@ import { checkTempVoice, tempVoiceHubView, tempVoiceInput, tempVoiceRows } from 
 import { logError } from "@/lib/log";
 
 /**
- * Saves a server's temporary voice hubs from the dashboard, all at once
- * (an empty list turns the feature off). Like the settings save: the
- * server id comes from the path only, the bot is asked on this request
- * whether the user manages it and which voice channels it has; a hub that
- * is not one of them is refused. The bot's permissions are not required to
- * save (the dashboard warns): granting them must not need a second save.
+ * Saves temporary voice hubs (all at once). The bot is asked on this request whether the user manages the
+ * server and which voice channels exist; its own permissions are not required to save.
  */
 export const dynamic = "force-dynamic";
 
@@ -36,7 +32,6 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
       db().tempVoiceHub.deleteMany({ where: { guildId: id } }),
       db().tempVoiceHub.createMany({ data: rows }),
     ]);
-    // The bot applies the change now rather than when its cached copy expires.
     await refreshGuildQuietly(gate.config, id);
     return answer({ hubs: rows.map(tempVoiceHubView) });
   } catch (error) {

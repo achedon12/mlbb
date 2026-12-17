@@ -41,15 +41,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   });
 }
 
-/**
- * The week's free heroes, from the editorial file. A missing or stale list
- * is said in words — when it was last filled, and where the game shows it —
- * rather than showing an old week as if it were this one.
- *
- * The week's heroes stand as a row of posters, their official artwork
- * cropped tall; without a list, Dex says why, over a poster of the patch's
- * strongest heroes.
- */
+/** A missing or stale list is said in words rather than showing an old week as current. */
 export default async function FreeRotationPage({ params }: Params) {
   const { locale } = await params;
   const t = createT(locale);
@@ -76,7 +68,6 @@ export default async function FreeRotationPage({ params }: Params) {
         ]
       : [];
 
-  // The poster: the week's heroes, or, without a list, the patch's strongest.
   const poster = (heroes.length > 0 ? heroes.map((h) => h.slug) : rankingFull.slice(0, 5).map((e) => e.hero.slug))
     .slice(0, 5)
     .map(heroArt);
@@ -108,7 +99,6 @@ export default async function FreeRotationPage({ params }: Params) {
             <SectionTitle id="rotation-title" lead={t("pages.freeRotation.listLead", { n: heroes.length })}>
               {t("pages.freeRotation.listTitle")}
             </SectionTitle>
-            {/* A row of posters: the artwork cropped tall, the name over its foot. */}
             <ul className={cn("grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5", ENTRANCE)}>
               {heroes.map((h, i) => (
                 <li key={h.slug}>
@@ -163,7 +153,6 @@ export default async function FreeRotationPage({ params }: Params) {
               <p>{t("pages.freeRotation.how2")}</p>
             </div>
           </div>
-          {/* Where to go from here: three doors, the first one the catalogue. */}
           <ul className="grid gap-2">
             {[
               { href: "/heroes", label: t("pages.freeRotation.heroesLink") },

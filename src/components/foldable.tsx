@@ -2,17 +2,8 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Explanation folded away.
- *
- * Method notes, reading keys and source lists are worth keeping — a reader
- * must be able to challenge a figure — but they are not what the page is
- * about, and read one after another they push the actual content off the
- * screen. They go here: a `<details>` closed by default, whose content stays
- * in the document (search engines and the content smoke check still see it)
- * and opens without a line of JavaScript.
- *
- * No absolute or animated height: a closed block occupies its summary and
- * nothing else, so nothing moves while the page loads.
+ * A `<details>` closed by default: content stays in the document for crawlers
+ * and opens without JavaScript. No animated height, so nothing moves on load.
  */
 export function Foldable({
   label,

@@ -11,12 +11,7 @@ export interface GuessOption {
   icon: string | null;
 }
 
-/**
- * Quiz answer field: a dropdown list that narrows as you type
- * (ARIA "combobox" pattern). Arrows to browse, Enter to confirm
- * the highlighted suggestion, Escape to close. Picking a suggestion
- * counts as the answer: no typo possible.
- */
+/** ARIA combobox. Picking a suggestion counts as the answer, so no typo is possible. */
 export function GuessField({
   options,
   excluded,

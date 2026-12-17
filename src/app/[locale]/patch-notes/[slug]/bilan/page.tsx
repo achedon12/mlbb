@@ -23,17 +23,7 @@ import { newestFirst } from "@/lib/patch-version";
 import { DAYS_IMPACT, THRESHOLD_IMPACT, formatGap, plural } from "@/lib/trends";
 import { cn } from "@/lib/utils";
 
-/**
- * "Bilan du patch": the story of what a patch did to the win rates, told in
- * chapters as the page scrolls (winners, losers, surprises), each one
- * commented by Dex. Only measured facts (`patchRecap`): a hero without a
- * measure on both sides of the patch is left out, and the page says when
- * the sample is small or missing.
- *
- * Rendered at build time for the patches the history covers; any other
- * patch on its first request (it then explains why there is no measure).
- * An analysis slug or an unknown version falls on the 404.
- */
+/** Patch recap from measured facts only (`patchRecap`); unmeasured patches render on first request and say why. */
 export const dynamicParams = true;
 
 export function generateStaticParams() {
@@ -60,7 +50,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     type: "article",
     published: found.patch.date ?? undefined,
   });
-  // Without a measure the page only says so: nothing to index.
   return measured ? meta : { ...meta, robots: { index: false, follow: true } };
 }
 
@@ -154,8 +143,6 @@ export default async function PatchRecapPage({ params }: Params) {
           ? t("pages.patchRecap.averagesNerf", { nerf: formatGap(recap.meanNerf, intl) })
           : null;
 
-  // A measured recap is an article: dated by its patch, modified with the
-  // latest measurement it reads. Without a measure the page is not indexed.
   const structuredData = hasRecap(recap)
     ? guideData(
         {
@@ -188,7 +175,6 @@ export default async function PatchRecapPage({ params }: Params) {
           { name: `Patch ${v}`, href: notesHref },
           {
             name: t("pages.patchRecap.crumb"),
-            // Every recap the history covers, to move from one patch to the next.
             siblings: recapVersions()
               .map((version) => patchDetails[version]!)
               .sort(newestFirst)

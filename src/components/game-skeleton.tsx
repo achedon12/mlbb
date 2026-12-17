@@ -1,14 +1,7 @@
 import { Skeleton } from "@/components/dex-states";
 import { cn } from "@/lib/utils";
 
-/**
- * The wait of a daily game, drawn as the game itself: the round tabs, the
- * stage with its title, Dex's line, the clues and the answer field, all in
- * bevelled skeletons the blade passes over. Same footprint as the drawn
- * game, so nothing jumps when it lands; the sweep stops under
- * `prefers-reduced-motion` (globals.css). Announced politely through
- * `label`, kept for screen readers only. Server-safe, no hook.
- */
+/** Same footprint as the game so nothing jumps when it lands. Server-safe, no hook. */
 export function GameSkeleton({
   label,
   steps = 0,
