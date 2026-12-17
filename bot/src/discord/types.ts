@@ -27,9 +27,9 @@ export interface Services {
   logger: CommandLogger;
   mlbbdle: DayStore<MlbbdleProgress>;
   quiz: DayStore<QuizProgress>;
-  /** The official server's `/lfg` and onboarding; null or absent when off (`discord/community.ts`). */
+  /** `/lfg` and the onboarding; null or absent without the site (`discord/community.ts`). */
   community?: Community | null;
-  /** The official server's support tickets; null or absent when off (`discord/support.ts`). */
+  /** The support tickets; null or absent without the site (`discord/support.ts`). */
   support?: Support | null;
 }
 
@@ -45,8 +45,6 @@ export interface Command {
   ephemeral?: boolean;
   /** Only usable in a server (leaderboards, settings). */
   guildOnly?: boolean;
-  /** Registered in the official server only, and refused anywhere else. */
-  supportOnly?: boolean;
   /**
    * Answers from memory, well within Discord's three seconds: no "thinking…"
    * first, the reply is sent at once (one round trip to Discord instead of

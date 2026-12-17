@@ -6,9 +6,7 @@ import {
   type Client,
   type Guild,
   type GuildMember,
-  type RESTPostAPIChatInputApplicationCommandsJSONBody,
 } from "discord.js";
-import { COMMANDS, SUPPORT_COMMANDS } from "../commands/index.js";
 import type { Config } from "../config.js";
 import { lfgMessage } from "../embeds/lfg.js";
 import { makeView } from "../embeds/common.js";
@@ -19,18 +17,17 @@ import { OnboardingRoles, type CreateRoleResult, type OnboardingRoleSpec } from 
 import { classifyError, errorLabel } from "../managers/poster.js";
 import { retryStartup } from "../managers/startup-retry.js";
 import { cleanName, CATEGORY_MAX_CHANNELS, type TempVoiceManager } from "../managers/temp-voice.js";
-import { CommunityApi } from "../site/community.js";
+import { activeCommunityGuilds, CommunityApi } from "../site/community.js";
 import type { SiteClient } from "../site/internal-api.js";
 import { MemberRateLimit } from "./role-menus.js";
 
 /**
- * The official server's community features (`/lfg`, the welcome
- * onboarding, `/community`), wired to a shard. All of it exists only when
- * `SUPPORT_GUILD_ID` and the site are configured, and acts in that one
- * server: its commands are registered there alone (never globally), and
- * every interaction or event from another server is ignored.
+ * The community features (`/lfg`, the welcome onboarding, `/community`),
+ * wired to a shard, in every server it holds. On whenever the site is
+ * configured; each server turns its parts on with `/community` or the
+ * dashboard.
  *
- * Permissions the bot needs there: Manage Roles (its role above the
+ * Permissions the bot needs in a server: Manage Roles (its role above the
  * onboarding roles) to create and give them, Manage Channels on the LFG
  * voice category, and View Channel / Send Messages / Embed Links in the
  * LFG and welcome channels. Missing ones cost a log line and that action,
@@ -38,7 +35,6 @@ import { MemberRateLimit } from "./role-menus.js";
  */
 
 export interface Community {
-  guildId: string;
   api: CommunityApi;
   lfg: LfgManager;
   roles: OnboardingRoles;
@@ -48,20 +44,6 @@ export interface Community {
   pickLimit: MemberRateLimit;
   /** Creates the group's voice channel; null when it cannot. */
   createVoice(post: LfgPost, name: string): Promise<string | null>;
-}
-
-/** Is this interaction or event in the official server, with the features on? */
-export const inSupportGuild = (config: Pick<Config, "SUPPORT_GUILD_ID">, guildId: string | null | undefined): boolean =>
-  Boolean(config.SUPPORT_GUILD_ID) && guildId === config.SUPPORT_GUILD_ID;
-
-/**
- * The guild commands of the official server: the community ones when the
- * features are on; plus the global list when the developer's test server
- * is that same server (one PUT replaces every guild command there).
- */
-export function supportCommandBodies(config: Pick<Config, "SUPPORT_GUILD_ID" | "DEV_GUILD_ID">, enabled: boolean): RESTPostAPIChatInputApplicationCommandsJSONBody[] {
-  const dev = config.DEV_GUILD_ID && config.DEV_GUILD_ID === config.SUPPORT_GUILD_ID ? COMMANDS : [];
-  return [...dev, ...(enabled ? SUPPORT_COMMANDS : [])].map((c) => c.data());
 }
 
 const forbidden = (error: unknown) => classifyError(error) === "forbidden";
@@ -77,14 +59,13 @@ export function canPostIn(guild: Guild, channelId: string | null): boolean {
 }
 
 export function createCommunity(client: Client, config: Config, site: SiteClient | null, tempVoice: TempVoiceManager | null): Community | null {
-  const guildId = config.SUPPORT_GUILD_ID;
-  if (!guildId || !site) return null;
+  if (!site) return null;
   const api = new CommunityApi(site);
   const viewFor = () => makeView(config.SITE_URL, "lfg");
 
   /** The message of a post, re-rendered over REST (timer, restart). */
   const edit = async (post: LfgPost, closed: LfgCloseReason | null): Promise<EditResult> => {
-    const settings = await api.settings(guildId).catch(() => null);
+    const settings = await api.settings(post.guildId).catch(() => null);
     const body = lfgMessage(viewFor(), post, closed, { voice: Boolean(settings?.lfgVoiceCategoryId) });
     try {
       await client.rest.patch(Routes.channelMessage(post.channelId, post.messageId), { body: { ...body, allowed_mentions: { parse: [] } } });
@@ -131,8 +112,8 @@ export function createCommunity(client: Client, config: Config, site: SiteClient
   });
 
   async function createVoice(post: LfgPost, name: string): Promise<string | null> {
-    const guild = client.guilds.cache.get(guildId!);
-    const settings = await api.settings(guildId!).catch(() => null);
+    const guild = client.guilds.cache.get(post.guildId);
+    const settings = await api.settings(post.guildId).catch(() => null);
     const categoryId = settings?.lfgVoiceCategoryId;
     const me = guild?.members.me;
     if (!guild || !me || !categoryId) return null;
@@ -166,7 +147,6 @@ export function createCommunity(client: Client, config: Config, site: SiteClient
   }
 
   return {
-    guildId,
     api,
     lfg,
     roles,
@@ -178,32 +158,38 @@ export function createCommunity(client: Client, config: Config, site: SiteClient
 }
 
 /**
- * After the shard is ready, in the shard holding the official server only:
- * its guild commands set (or emptied when the features are off), its open
- * `/lfg` posts restored. Never throws.
+ * After the shard is ready: the official server's guild commands of the
+ * previous releases removed (they are global now), and the open `/lfg`
+ * posts of this shard's servers restored. Never throws.
  */
-export async function startCommunity(client: Client, config: Config, community: Community | null): Promise<void> {
-  const guildId = config.SUPPORT_GUILD_ID;
-  if (!guildId || !client.guilds.cache.has(guildId)) return;
-  try {
-    await client.application?.commands.set(supportCommandBodies(config, community !== null), guildId);
-    log.info("official server commands registered", { enabled: community !== null });
-  } catch (error) {
-    log.warn("official server commands not registered", { error: errorLabel(error) });
+export async function startCommunity(client: Client, config: Config, community: Community | null, site: SiteClient | null): Promise<void> {
+  const official = config.SUPPORT_GUILD_ID;
+  // A test registration in that same server (DEV_GUILD_ID) is the developer's: left alone.
+  if (official && official !== config.DEV_GUILD_ID && client.guilds.cache.has(official)) {
+    try {
+      await client.application?.commands.set([], official);
+    } catch (error) {
+      log.warn("official server's old guild commands not removed", { error: errorLabel(error) });
+    }
   }
+  if (!community || !site) return;
   // In the background: during a deploy the site restarts too, so the read is tried again until it works.
-  if (community) void retryStartup("lfg posts restore", () => community.lfg.restore(guildId));
+  void retryStartup("lfg posts restore", async () => {
+    const { lfg } = await activeCommunityGuilds(site);
+    for (const guildId of lfg) if (client.guilds.cache.has(guildId)) await community.lfg.restore(guildId);
+  });
 }
 
 /**
- * A member joined the official server: greeted with the onboarding
- * message in the configured channel, or by direct message when that is
- * switched on and no channel is set. Never throws.
+ * A member joined a server: greeted with the onboarding message in the
+ * configured channel, or by direct message when that is switched on and no
+ * channel is set; nothing when neither. Never throws.
  */
 export async function welcomeMember(community: Community, member: GuildMember, siteUrl: string): Promise<void> {
-  if (member.user.bot || member.guild.id !== community.guildId) return;
+  if (member.user.bot) return;
   try {
     const settings = await community.api.settings(member.guild.id);
+    if (!settings.onboardingChannelId && !settings.onboardingDm) return;
     const view = makeView(siteUrl, "onboarding");
     const body = onboardingMessage(view, member.guild.id, { id: member.id, name: member.displayName, guildName: member.guild.name });
     if (settings.onboardingChannelId) {

@@ -14,10 +14,10 @@ export interface SiteRequester {
 }
 
 /**
- * The official server's community settings and open `/lfg` posts, on the
- * site (`/api/bot/guilds/:id/community`, `/api/bot/guilds/:id/lfg`). Only
- * the bot writes them (its `/community` command, the onboarding's roles,
- * the posts), so the cache is updated by its own writes.
+ * A server's community settings and open `/lfg` posts, on the site
+ * (`/api/bot/guilds/:id/community`, `/api/bot/guilds/:id/lfg`). The bot
+ * writes them (`/community`, the onboarding's roles, the posts) and so does
+ * the dashboard, which asks the shard to forget its copy (`forget`).
  */
 
 const ROLE_KEY = /^[a-z]{2,8}_[a-z0-9]{1,16}$/;
@@ -35,6 +35,11 @@ export const communitySettings = unwrap(
         Object.fromEntries(Object.entries(map).filter((e): e is [string, string] => ROLE_KEY.test(e[0]) && typeof e[1] === "string" && snowflake.safeParse(e[1]).success)),
       )
       .catch({}),
+    // Absent from a site from before: off.
+    predictionsChannelId: snowflake.nullable().catch(null),
+    weeklyChampionsChannelId: snowflake.nullable().catch(null),
+    tierVoteChannelId: snowflake.nullable().catch(null),
+    weeklyChallengeChannelId: snowflake.nullable().catch(null),
   }),
 );
 export type CommunitySettings = z.infer<typeof communitySettings>;
@@ -45,7 +50,15 @@ export const DEFAULT_COMMUNITY: CommunitySettings = {
   onboardingChannelId: null,
   onboardingDm: false,
   onboardingRoles: {},
+  predictionsChannelId: null,
+  weeklyChampionsChannelId: null,
+  tierVoteChannelId: null,
+  weeklyChallengeChannelId: null,
 };
+
+/** The community events' channels, as the site names its columns. */
+export const EVENT_FEATURES = ["predictionsChannelId", "weeklyChampionsChannelId", "tierVoteChannelId", "weeklyChallengeChannelId"] as const;
+export type EventFeature = (typeof EVENT_FEATURES)[number];
 
 export type CommunityPatch = Partial<CommunitySettings>;
 
@@ -82,8 +95,31 @@ export const lfgPosts = unwrap(
 
 const SETTINGS_TTL_MS = 2 * 60 * 1000;
 
+const eventTargets = z.object({
+  guilds: z
+    .array(z.unknown())
+    .transform((list) => list.flatMap((g) => {
+      const parsed = z.object({ guildId: snowflake, channelId: snowflake }).safeParse(g);
+      return parsed.success ? [parsed.data] : [];
+    }))
+    .catch([]),
+});
+export type EventTarget = { guildId: string; channelId: string };
+
+/** The servers with a channel for this community event, for the manager's rounds. */
+export async function eventTargetsOf(site: SiteRequester, feature: EventFeature): Promise<EventTarget[]> {
+  return (await site.request("GET", `/api/bot/community/channels?feature=${feature}`, eventTargets)).guilds;
+}
+
+const activeGuilds = z.object({ lfg: z.array(snowflake).catch([]), tickets: z.array(snowflake).catch([]) });
+
+/** The servers with open `/lfg` posts or tickets, read back after a restart. */
+export function activeCommunityGuilds(site: SiteRequester): Promise<z.infer<typeof activeGuilds>> {
+  return site.request("GET", "/api/bot/community/active", activeGuilds);
+}
+
 export class CommunityApi {
-  private readonly cache = new TtlCache<CommunitySettings>(SETTINGS_TTL_MS, 10);
+  private readonly cache = new TtlCache<CommunitySettings>(SETTINGS_TTL_MS, 5_000);
 
   constructor(private readonly site: SiteRequester) {}
 
@@ -96,6 +132,11 @@ export class CommunityApi {
         throw error;
       }
     });
+  }
+
+  /** The dashboard saved this server: read again next time. */
+  forget(guildId: string): void {
+    this.cache.delete(guildId);
   }
 
   async update(guildId: string, patch: CommunityPatch): Promise<CommunitySettings> {

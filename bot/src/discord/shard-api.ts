@@ -54,6 +54,8 @@ export interface GuildLists {
   roles: RoleChoice[];
   manageRoles: boolean;
   voiceChannels: VoiceChannelChoice[];
+  /** Category channels: where tickets and `/lfg` voice channels open. */
+  categories: { id: string; name: string }[];
   manageChannels: boolean;
   moveMembers: boolean;
 }
@@ -198,6 +200,10 @@ export function createShardApi(client: Client, hooks: ShardHooks = {}): ShardApi
         .filter((c) => c.type === ChannelType.GuildVoice)
         .sort((a, b) => ("rawPosition" in a && "rawPosition" in b ? a.rawPosition - b.rawPosition : 0))
         .map((c) => ({ id: c.id, name: c.name, category: c.parent?.name ?? null }));
+      const categories = guild.channels.cache
+        .filter((c) => c.type === ChannelType.GuildCategory)
+        .sort((a, b) => ("rawPosition" in a && "rawPosition" in b ? a.rawPosition - b.rawPosition : 0))
+        .map((c) => ({ id: c.id, name: c.name }));
       return {
         defaultChannelId: channels.some((c) => c.id === guild.systemChannelId) ? guild.systemChannelId : null,
         chatChannelId: fallbackChannel(channels, [
@@ -210,6 +216,7 @@ export function createShardApi(client: Client, hooks: ShardHooks = {}): ShardApi
         roles,
         manageRoles: me.permissions.has(PermissionFlagsBits.ManageRoles),
         voiceChannels: voiceChannels.slice(0, 500),
+        categories: categories.slice(0, 500),
         manageChannels: me.permissions.has(PermissionFlagsBits.ManageChannels),
         moveMembers: me.permissions.has(PermissionFlagsBits.MoveMembers),
       };

@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { commandMap, COMMANDS, COMPONENTS, SUPPORT_COMMANDS } from "../src/commands/index.js";
+import { commandMap, COMMANDS, COMPONENTS } from "../src/commands/index.js";
 import { lockedPost, matchPost, parseChoice, resolvedPost, seriesScores, teamCustomId, voteReply } from "../src/community/predictions.js";
 import { applyRotation, ensureRole, type DiscordRole, type RoleApi } from "../src/community/roles.js";
 import { champions, dueWeek, parisTime, rotation, weeklyPost } from "../src/community/weekly.js";
 import { makeView } from "../src/embeds/common.js";
 import { CommunityEvents, type MessageApi } from "../src/managers/community-events.js";
-import type { PredictionsApi, MatchView, ResolveTask, SyncAnswer, WeeklyEntry } from "../src/site/predictions.js";
-import { DEFAULT_SETTINGS } from "../src/site/schemas.js";
+import type { GuildWork, PredictionsApi, MatchView, ResolveTask, SyncAnswer, WeeklyEntry } from "../src/site/predictions.js";
 
 const view = makeView("https://mlbbdex.com", "test");
 const GUILD = "100000000000000001";
@@ -205,17 +204,28 @@ describe("community roles", () => {
 // The manager, against fakes
 // ─────────────────────────────────────────────────────────────
 
-const EMPTY: SyncAnswer = { post: [], lock: [], resolve: [], days: [], oracle: [] };
+const OTHER = "100000000000000002";
+const OTHER_CHANNEL = "200000000000000011";
+const work = (over: Partial<GuildWork> = {}): GuildWork => ({ guildId: GUILD, channelId: CHANNEL, post: [], lock: [], resolve: [], days: [], oracle: [], ...over });
+const sync = (...guilds: GuildWork[]): SyncAnswer => ({ guilds });
+const EMPTY = sync();
 
-function setup(sync: SyncAnswer, opts: { now?: number; weekly?: WeeklyEntry[] } = {}) {
+function setup(answer: SyncAnswer, opts: { now?: number; weekly?: WeeklyEntry[]; champions?: { guildId: string; channelId: string }[] } = {}) {
   const records = new Map<string, { status: string; data: Record<string, unknown> }>();
   const marks: unknown[] = [];
+  const claims = new Set<string>();
   const posted: { channelId: string; body: unknown }[] = [];
   const edited: string[] = [];
   let found: string | null = null;
   const api = {
-    syncPredictions: async () => sync,
-    markMatch: async (id: number, change: unknown) => marks.push({ id, ...(change as object) }),
+    syncPredictions: async () => answer,
+    markMatch: async (id: number, guildId: string, change: unknown) => marks.push({ id, guildId, ...(change as object) }),
+    claimPost: async (id: number, guildId: string) => {
+      if (claims.has(`${guildId}:${id}`)) return false;
+      claims.add(`${guildId}:${id}`);
+      return true;
+    },
+    releasePost: async (id: number, guildId: string) => claims.delete(`${guildId}:${id}`),
     vote: async () => ({ status: "locked" as const }),
     predictionBoard: async () => ({ slug: null, tournament: null, url: null, entries: [], me: null, predictors: 0 }),
     record: async (key: string) => {
@@ -244,80 +254,108 @@ function setup(sync: SyncAnswer, opts: { now?: number; weekly?: WeeklyEntry[] } 
     },
   };
   const roles = fakeRoles();
-  const settings = { ...DEFAULT_SETTINGS, dailyMlbbdleChannelId: CHANNEL, announcements: { ...DEFAULT_SETTINGS.announcements, esports: { channelId: CHANNEL, roleId: null, failing: false } } };
+  const channels: Record<string, string[]> = { [GUILD]: [CHANNEL], [OTHER]: [OTHER_CHANNEL] };
   const manager = new CommunityEvents({
-    guildId: GUILD,
     api,
     messages,
     roles: roles.api,
-    settings: async () => settings,
-    ownsChannel: async (id) => id === CHANNEL,
+    championTargets: async () => opts.champions ?? [{ guildId: GUILD, channelId: CHANNEL }],
+    ownsChannel: async (guild, id) => (channels[guild] ?? []).includes(id),
     siteUrl: "https://mlbbdex.com",
     now: () => opts.now ?? Date.parse("2026-12-17T12:00:00Z"),
   });
-  return { manager, records, marks, posted, edited, roles, setFound: (id: string | null) => (found = id) };
+  return { manager, records, marks, claims, posted, edited, roles, setFound: (id: string | null) => (found = id) };
 }
 
 describe("community manager", () => {
   it("posts a match once, and records a post found after a restart instead of posting again", async () => {
-    const s = setup({ ...EMPTY, post: [match()] });
+    const s = setup(sync(work({ post: [match()] })));
     await s.manager.predictions();
     expect(s.posted).toHaveLength(1);
-    expect(s.marks).toEqual([{ id: 7, posted: { channelId: CHANNEL, messageId: "600000000000000001" } }]);
+    expect(s.marks).toEqual([{ id: 7, guildId: GUILD, posted: { channelId: CHANNEL, messageId: "600000000000000001" } }]);
+    // Claimed and posted: the same work again (the site not updated yet) posts nothing.
+    await s.manager.predictions();
+    expect(s.posted).toHaveLength(1);
+    s.claims.clear();
     s.setFound("600000000000000042");
     await s.manager.predictions();
     expect(s.posted).toHaveLength(1);
-    expect(s.marks[1]).toEqual({ id: 7, posted: { channelId: CHANNEL, messageId: "600000000000000042" } });
+    expect(s.marks[1]).toEqual({ id: 7, guildId: GUILD, posted: { channelId: CHANNEL, messageId: "600000000000000042" } });
+  });
+
+  it("posts the same match in every server with a channel, each under its own claim", async () => {
+    const s = setup(sync(work({ post: [match()] }), work({ guildId: OTHER, channelId: OTHER_CHANNEL, post: [match()] })));
+    await s.manager.predictions();
+    expect(s.posted.map((p) => p.channelId)).toEqual([CHANNEL, OTHER_CHANNEL]);
+    expect([...s.claims].sort()).toEqual([`${GUILD}:7`, `${OTHER}:7`]);
   });
 
   it("closes and settles posts where they are", async () => {
     const posted = match({ channelId: CHANNEL, messageId: "600000000000000001" });
-    const s = setup({
-      ...EMPTY,
-      lock: [posted],
-      resolve: [{ ...posted, id: 8, messageId: "600000000000000002", result: { winner: 1, scoreA: 3, scoreB: 0 }, void: false, shares: { total: 0, a: 0, b: 0, percentA: 0, percentB: 0 }, correct: 0, exact: 0 }],
-    });
+    const s = setup(
+      sync(
+        work({
+          lock: [posted],
+          resolve: [{ ...posted, id: 8, messageId: "600000000000000002", result: { winner: 1, scoreA: 3, scoreB: 0 }, void: false, shares: { total: 0, a: 0, b: 0, percentA: 0, percentB: 0 }, correct: 0, exact: 0 }],
+        }),
+      ),
+    );
     await s.manager.predictions();
     expect(s.edited).toEqual(["600000000000000001", "600000000000000002"]);
-    expect(s.marks).toEqual([{ id: 7, locked: true }, { id: 8, resolved: true }]);
+    expect(s.marks).toEqual([{ id: 7, guildId: GUILD, locked: true }, { id: 8, guildId: GUILD, resolved: true }]);
   });
 
-  it("posts a match day's leaderboard once, and crowns the Oracle with a role", async () => {
+  it("posts a match day's leaderboard once, and crowns the Oracle with that server's role", async () => {
     const standing = { rank: 1, discordUserId: "300000000000000001", discordUserName: "Ana", points: 9, correct: 5, exact: 2, played: 6 };
-    const day = { key: "predictions:day:m8:2026-12-20", slug: "m8", tournament: "M8", url: "/esports/m8", day: "2026-12-20", entries: [standing] };
-    const oracle = { ...day, key: "predictions:oracle:m8", day: null, winners: [standing] };
-    const s = setup({ ...EMPTY, days: [day], oracle: [oracle] });
+    const day = { key: `predictions:day:${GUILD}:m8:2026-12-20`, slug: "m8", tournament: "M8", url: "/esports/m8", day: "2026-12-20", entries: [standing] };
+    const oracle = { ...day, key: `predictions:oracle:${GUILD}:m8`, day: null, winners: [standing] };
+    const s = setup(sync(work({ days: [day], oracle: [oracle] })));
     await s.manager.predictions();
     await s.manager.predictions();
     expect(s.posted).toHaveLength(2);
     expect(s.roles.calls).toEqual(["create Oracle of M8", "move 500000000000000009 9", "add 300000000000000001"]);
-    expect(s.records.get("role:oracle:m8")?.data).toEqual({ roleId: "500000000000000009" });
-    expect(s.records.get("predictions:oracle:m8")).toEqual({ status: "done", data: { roleId: "500000000000000009", winners: ["300000000000000001"] } });
+    expect(s.records.get(`role:oracle:${GUILD}:m8`)?.data).toEqual({ roleId: "500000000000000009" });
+    expect(s.records.get(`predictions:oracle:${GUILD}:m8`)).toEqual({ status: "done", data: { roleId: "500000000000000009", winners: ["300000000000000001"] } });
   });
 
-  it("does nothing outside the official server's channels", async () => {
-    const s = setup({ ...EMPTY, post: [match()] });
-    (s.manager as unknown as { deps: { predictionsChannelId: string } }).deps.predictionsChannelId = "200000000000000099";
+  it("does nothing in a channel that is not that server's, and waits an hour there", async () => {
+    const s = setup(sync(work({ channelId: OTHER_CHANNEL, post: [match()] })));
     await s.manager.predictions();
     expect(s.posted).toEqual([]);
     expect(s.marks).toEqual([]);
+    expect(s.claims.size).toBe(0);
   });
 
-  it("crowns the week's champions once, moving the role from last week's", async () => {
+  it("crowns each server's champions of the week once, moving its role from last week's", async () => {
     const weekly = [
       { rank: 1, discordUserId: "300000000000000001", discordUserName: "Ana", points: 40, days: 6, plays: 9, streak: 12 },
       { rank: 2, discordUserId: "300000000000000002", discordUserName: "Ben", points: 30, days: 5, plays: 6, streak: 0 },
     ];
     const s = setup(EMPTY, { weekly, now: Date.parse("2026-12-14T09:00:00Z") });
-    s.records.set("role:weekly", { status: "done", data: { roleId: "500000000000000001", holders: ["300000000000000002", "300000000000000003"] } });
+    s.records.set(`role:weekly:${GUILD}`, { status: "done", data: { roleId: "500000000000000001", holders: ["300000000000000002", "300000000000000003"] } });
     s.roles.roles.push({ id: "500000000000000001", name: "Champion of the week", position: 4 });
     await s.manager.weekly();
     await s.manager.weekly();
     expect(s.posted).toHaveLength(1);
     expect(s.posted[0]!.channelId).toBe(CHANNEL);
     expect(s.roles.calls).toEqual(["remove 300000000000000003", "add 300000000000000001"]);
-    expect(s.records.get("role:weekly")?.data).toEqual({ roleId: "500000000000000001", holders: ["300000000000000002", "300000000000000001"] });
-    expect(s.records.get("weekly:2026-12-07")?.status).toBe("done");
+    expect(s.records.get(`role:weekly:${GUILD}`)?.data).toEqual({ roleId: "500000000000000001", holders: ["300000000000000002", "300000000000000001"] });
+    expect(s.records.get(`weekly:${GUILD}:2026-12-07`)?.status).toBe("done");
+  });
+
+  it("posts the champions in every listed server, and skips one done by another process", async () => {
+    const s = setup(EMPTY, {
+      now: Date.parse("2026-12-14T09:00:00Z"),
+      champions: [
+        { guildId: GUILD, channelId: CHANNEL },
+        { guildId: OTHER, channelId: OTHER_CHANNEL },
+      ],
+    });
+    s.records.set(`weekly:${OTHER}:2026-12-07`, { status: "done", data: {} });
+    await s.manager.weekly();
+    expect(s.posted.map((p) => p.channelId)).toEqual([CHANNEL]);
+    // No winner and no role yet: no role is created for nothing.
+    expect(s.roles.calls).toEqual([]);
   });
 
   it("waits for Monday morning", async () => {
@@ -327,13 +365,13 @@ describe("community manager", () => {
   });
 });
 
-describe("official server commands", () => {
-  it("are not global, but answered, in English only", () => {
+describe("community commands", () => {
+  it("are global, answered, in English only", () => {
     const global = COMMANDS.map((c) => c.data().name);
-    for (const c of SUPPORT_COMMANDS) {
+    for (const name of ["lfg", "community", "staff", "predictions"]) {
+      const c = commandMap().get(name)!;
       const data = c.data();
-      expect(global).not.toContain(data.name);
-      expect(commandMap().get(data.name)).toBe(c);
+      expect(global).toContain(data.name);
       expect(data.name).toMatch(/^[-_a-z0-9]{1,32}$/);
       expect(data.description).toBeTruthy();
       expect(data.name_localizations ?? null).toBeNull();

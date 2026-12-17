@@ -1,6 +1,5 @@
 import { MessageFlags, type GuildMember } from "discord.js";
 import { checkGuildRoles } from "../discord/auto-roles.js";
-import { inSupportGuild } from "../discord/community.js";
 import type { ComponentHandler } from "../discord/types.js";
 import { ONBOARDING_PREFIX, onboardingReply } from "../embeds/onboarding.js";
 import { log } from "../log.js";
@@ -8,8 +7,9 @@ import { applyChange, ONBOARDING_GROUPS, ONBOARDING_REASON, planGroupChange, spe
 import { errorLabel } from "../managers/poster.js";
 
 /**
- * Picks in the onboarding message (`onb:<server>:<group>`), in the official
- * server or in a newcomer's direct messages. The values are role keys; the
+ * Picks in the onboarding message (`onb:<server>:<group>`), in that server
+ * or in a newcomer's direct messages (the server must be on the shard that
+ * receives them: the first one, for a direct message). The values are role keys; the
  * roles of that group are created when missing (`OnboardingRoles`), then
  * the picks become exactly the member's roles of the group.
  *
@@ -28,9 +28,9 @@ export const onboardingPicker: ComponentHandler = {
       community !== undefined &&
       community !== null &&
       !rest.length &&
-      inSupportGuild(ctx.services.config, guildId) &&
+      /^\d{17,20}$/.test(guildId ?? "") &&
       (ONBOARDING_GROUPS as readonly string[]).includes(group ?? "") &&
-      // In a server, only the official one's own message.
+      // In a server, only that server's own message.
       (interaction.guildId === null || interaction.guildId === guildId);
     if (!valid || !interaction.isStringSelectMenu() || !community) {
       await interaction.reply({ content: ctx.t("ui.onboarding.unknown"), flags: MessageFlags.Ephemeral });

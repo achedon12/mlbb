@@ -199,15 +199,21 @@ Everything is free: no plans, no paywall, no payment code.
   registered channel, read by each shard after a restart.
 - `POST /api/bot/temp-voice/forget` — `{channelIds: [...]}` (1 to 500):
   channels deleted or found gone.
-- `GET|POST /api/bot/guilds/:id/community` — the official server's
+- `GET|POST /api/bot/guilds/:id/community` — a server's
   community settings `{lfgChannelId, lfgVoiceCategoryId,
-  onboardingChannelId, onboardingDm, onboardingRoles: {key: roleId}}`;
+  onboardingChannelId, onboardingDm, onboardingRoles: {key: roleId},
+  predictionsChannelId, weeklyChampionsChannelId, tierVoteChannelId,
+  weeklyChallengeChannelId}` (an event channel null: that event is off);
   POST changes only the fields sent (the bot's `/community` command and
   the onboarding's role ids). 404 for a server unknown (or left, on POST).
 - `GET  /api/bot/guilds/:id/lfg` → `{posts: [...]}`, the open `/lfg` posts;
   `POST` `{post}` saves one as it now stands, `{closed: messageId}`
   forgets it. At most 200 open per server; a message id stays with its server.
-- `GET|POST /api/bot/guilds/:id/support` — the official server's support
+- `GET /api/bot/community/active` → `{lfg, tickets}`: the servers with open
+  `/lfg` posts or tickets, restored by their shard after a restart.
+- `GET /api/bot/community/channels?feature=<column>` → `{guilds: [{guildId,
+  channelId}]}`: the servers that set that event channel.
+- `GET|POST /api/bot/guilds/:id/support` — a server's support
   settings `{ticketCategoryId, ticketStaffRoleId, ticketLogChannelId,
   ticketDmTranscript, patchThreadChannelId, patchThreadsOff,
   patchThreadVersion}`; POST changes only the fields sent (`/staff`, and
@@ -730,23 +736,28 @@ with its `rank_*` emojis).
   the name template with a live preview, and warnings when the bot lacks
   Manage Channels or Move Members or a hub was deleted.
 
-## Official server: /lfg and welcome onboarding
+## Community: /lfg and welcome onboarding
 
-Only in the official MLBBDex server (`SUPPORT_GUILD_ID`), and only with the
-site configured (`BOT_API_SECRET`); unset, all of it is off. The shard
-holding that server registers `/lfg` and `/community` there as guild
-commands when it starts (never globally: `SUPPORT_COMMANDS` in
-`bot/src/commands/index.ts`), and every command, button or event from
-another server is ignored (`bot/src/discord/community.ts`).
+In every server, with the site configured (`BOT_API_SECRET`); unset, all
+of it is off. `/lfg`, `/community`, `/staff` and `/predictions` are global
+commands like the others. Each setting is also on the dashboard
+(`src/components/bot/community-sections.tsx`). Only the Linked Roles and
+"join with my roles" stay in the official server (`SUPPORT_GUILD_ID`); at
+start the shard holding it removes the guild commands an older bot
+registered there.
 
 - `/community` (Manage Server): `lfg [channel] [category]` sets where
   `/lfg` posts go (unset: where the command is used) and the category of
   the groups' voice channels (unset: no voice button); `welcome [channel]
   [dm]` where newcomers are greeted (or by direct message when no channel
   is set and `dm` is on, off by default); `panel` posts the role pickers in
-  the current channel for the members already there; `show`. Stored on
+  the current channel for the members already there (also "Post the role
+  pickers" on the dashboard, `POST /internal/guilds/:id/panel`); `events
+  feature [channel]` where the predictions, weekly champions, tier list
+  vote or weekly challenge go (no channel: off); `show`. Stored on
   `GuildSettings` (`lfgChannelId`, `lfgVoiceCategoryId`,
-  `onboardingChannelId`, `onboardingDm`, `onboardingRoles`).
+  `onboardingChannelId`, `onboardingDm`, `onboardingRoles`, the four
+  `*ChannelId` of the events).
 - `/lfg mode slots [lane] [rank] [note]`: a post with the author and the
   free slots (1 to 4 players wanted), "Join" / "Leave" / "Close" (author or
   Manage Messages) and, with a category set, "Voice channel". It closes
@@ -770,21 +781,23 @@ another server is ignored (`bot/src/discord/community.ts`).
   named apart from the verified linked roles) are created on first use
   with no permission, or adopted when a role of that exact name exists,
   and kept by id (`onboardingRoles`): a rename never duplicates them.
+  The pickers sent by DM work only when that server is on the shard that
+  receives the click (always so with one shard).
 - Permissions there: Manage Roles with the bot's role above the onboarding
   roles, Manage Channels (and View Channel, Connect) on the voice category,
   View Channel, Send Messages and Embed Links in the LFG and welcome
   channels. A missing one is logged and that action skipped.
 
-## Official server: support tickets and patch threads
+## Community: support tickets and patch threads
 
-Same gate as `/lfg` (`SUPPORT_GUILD_ID` and `BOT_API_SECRET`), same
-registration (`/staff` is in `SUPPORT_COMMANDS`), every click from another
-server refused (`bot/src/discord/support.ts`).
+Same gate as `/lfg` (`BOT_API_SECRET`), in every server
+(`bot/src/discord/support.ts`), also set on the dashboard.
 
 - `/staff` (Manage Server): `tickets role category [log] [dm]` sets the
   staff role, the category where ticket channels are created, the channel
   receiving transcripts and whether the member gets theirs by DM (off by
-  default); `panel [categories]` posts the ticket panel here (a menu of
+  default); `panel [categories]` posts the ticket panel here (or "Post the
+  ticket panel" on the dashboard; a menu of
   categories, on by default, and an "Open a ticket" button for "other");
   `patch [channel] [off]` where patch threads open (unset: on the
   announcement itself); `show`, with what the bot lacks. Stored on
@@ -809,8 +822,9 @@ server refused (`bot/src/discord/support.ts`).
   Privileged Gateway Intents): without it Discord returns other members'
   messages empty, and the transcript says so (the subject and description
   are always there, in the bot's own first message).
-- Patch threads: when the patch announcement is delivered to the official
-  server (its announcement settings must include patches), the manager
+- Patch threads (off until a server turns them on): when the patch
+  announcement is delivered to a server (its announcement settings must
+  include patches), the manager
   opens a thread on that message, or in the configured channel with a link
   to it, named "Patch X.Y.Z: buffed or nerfed?",
   and posts a native poll on the patch's buffed heroes (from the site's
@@ -826,10 +840,12 @@ server refused (`bot/src/discord/support.ts`).
   Polls, Read Message History. A missing one is logged and that action
   skipped.
 
-## Official server: predictions and weekly champions
+## Community: predictions and weekly champions
 
-Only in the server named by the bot's `SUPPORT_GUILD_ID` (off without it);
-the site needs no id of its own, the bot owns everything guild-specific.
+In every server that set the channel (`/community events` or the
+dashboard; `predictionsChannelId`, `weeklyChampionsChannelId`, null: off).
+One manager loop serves them all: each server's post is claimed on the
+site first, so two processes never post twice.
 
 - **Esports predictions** (`src/lib/predictions/`, bot
   `managers/community-events.ts`, `community/predictions.ts`). Every minute the
@@ -837,20 +853,21 @@ the site needs no id of its own, the bot owns everything guild-specific.
   live tracker's matches of an international event (M-series, MSC) whose
   two teams and start are known, within the next 24 h
   (`PredictionMatch`), copies their results, and answers what to post,
-  close and settle and which leaderboards are due. The bot posts "Who
+  close and settle and which leaderboards are due, per server
+  (`PredictionPost`, one per match and server). The bot posts "Who
   wins?" (a button per team, a menu for the exact series score; the length
   of the series is guessed from the finished ones of the same round, else
-  Bo3 Swiss / Bo5 bracket / Bo7 grand final) in `PREDICTIONS_CHANNEL_ID`,
-  else the server's esports announcements channel. A member's prediction
-  (`Prediction`, one per member and match) can change until the match
+  Bo3 Swiss / Bo5 bracket / Bo7 grand final) in the server's channel. A
+  member's prediction (`Prediction`, one per member and match, from
+  whichever server, scored once for everyone) can change until the match
   starts; the site refuses it after. At the start the post loses its
   buttons; with the result it shows the winner, the split per team and how
   many were right. 1 point for the winner, 2 more for the exact score; no
-  stake, no currency. `/predictions leaderboard`, registered for that server alone with the other official
-  server commands (`discord/community.ts`), shows the tournament's
-  board; one is posted after each match day (Paris days), and at the end
-  the first place gets an "Oracle of <tournament>" role (created if
-  missing, its id kept). A post is looked for among the channel's recent
+  stake, no currency. `/predictions leaderboard` shows the tournament's
+  board among that server's predictors; one is posted after each match day
+  (Paris days) in each server, and at the end its first place gets that
+  server's "Oracle of <tournament>" role (created or adopted by name, its
+  id kept). A post is looked for among the channel's recent
   messages before it is sent; leaderboards are claimed on the site first
   (`CommunityRecord`, `POST /api/bot/community/records`): a restart never
   posts twice.
@@ -863,8 +880,8 @@ the site needs no id of its own, the bot owns everything guild-specific.
   find, one less per extra guess, 3 at least; quiz 2 per right answer;
   streaks of consecutive days shown. The podium (ties at the third place
   included, five at most) gets the "Champion of the week" role, taken
-  from last week's holders. Posted in `WEEKLY_CHAMPIONS_CHANNEL_ID`, else
-  the server's MLBBdle (else quiz) daily channel.
+  from last week's holders; the role is created (or adopted by name) once
+  a server has winners, and kept by id. Posted in the server's channel.
 - Roles need Manage Roles and the bot's role above them; any refusal is
   logged and skipped, never fatal.
 
@@ -921,12 +938,14 @@ the site needs no id of its own, the bot owns everything guild-specific.
 - The community Discord server link (permanent invite,
   `NEXT_PUBLIC_DISCORD_INVITE_URL`) in the header, footer and `/bot`.
 
-## Official server: monthly tier list vote and weekly challenge
+## Community: monthly tier list vote and weekly challenge
 
-Only in the server named by `SUPPORT_GUILD_ID`, each feature off until its
-channel is set (`TIER_VOTE_CHANNEL_ID`, `WEEKLY_CHALLENGE_CHANNEL_ID`). Run
-by the manager process over REST (`bot/src/managers/tier-vote-challenge.ts`),
-every minute, in Paris time (`bot/src/community/schedule.ts`).
+In every server, each off until its channel is set (`/community events` or
+the dashboard; `tierVoteChannelId`, `weeklyChallengeChannelId`). Run by the
+manager process over REST (`bot/src/managers/tier-vote-challenge.ts`),
+every minute, in Paris time (`bot/src/community/schedule.ts`); the list of
+servers is read every 10 minutes, each server's post leased on its own
+(`CommunityTierPost`, `WeeklyChallenge` keyed by server and week).
 
 - **Community tier list vote** (bot `community/tier-vote.ts`,
   `commands/tier-vote.ts`; site `src/lib/community-events/`). On the 1st
@@ -935,18 +954,19 @@ every minute, in Paris time (`bot/src/community/schedule.ts`).
   lane's heroes (from the site's `/api/v1/heroes`) in one or two menus of
   25 options at most, up to five "strongest" heroes per lane, with the
   current picks preselected and a "remove all" button. Picks are saved at
-  once (`CommunityTierVote`, one row per member and lane) and changeable
+  once (`CommunityTierVote`, one row per member and lane, whatever server
+  it comes from: one vote per member and month) and changeable
   until the month ends in Paris; the site checks every hero belongs to the
   lane. On the 1st from 9:00 (caught up for a week) the past month's
   results are computed (`tallyTierVotes`: a hero's score is the share of
   its lane's voters who named it; S from 40 %, A 25 %, B 15 %, C 8 %, D
-  below), stored on `CommunityTierMonth` and posted, and the month's vote
-  post loses its buttons. The latest results show on
+  below), stored once on `CommunityTierMonth` and posted in every server,
+  and each server's vote post loses its buttons. The latest results show on
   `/[locale]/tier-list/community`, linked from the tier list.
 - **Weekly challenge** (bot `community/challenges.ts`, about thirty
   challenges, `community/challenge-entries.ts`). On Monday from 10:00
   (caught up until Saturday) the bot posts the week's challenge, drawn
-  stably from the week among those not given in the last 24 weeks; some
+  stably from the week among those not given there in the last 24 weeks; some
   name heroes from the live statistics (under 48 % win rate, most banned,
   least played, newest…). A public thread is opened on the post. Every two
   minutes the bot reads the thread: a member's first image post before
@@ -962,7 +982,7 @@ every minute, in Paris time (`bot/src/community/schedule.ts`).
   lease) and looked for among the channel's latest messages before it is
   sent: a restart never posts twice. A channel outside the server, a
   missing permission or role is logged (once an hour) and skipped.
-- Needs, in that server: View Channel, Send Messages, Embed Links, Read
+- Needs, in the server: View Channel, Send Messages, Embed Links, Read
   Message History, Add Reactions, Create Public Threads, Manage Threads (to
   lock the thread) and Manage Roles (the bot's role above the challenge
   role); and **Message Content Intent** in the developer portal, without
@@ -1057,10 +1077,8 @@ Bot: `DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `BOT_API_SECRET`,
 `SITE_URL` (public API) and `SITE_INTERNAL_URL` (`http://mlbb:3001`),
 `BOT_HTTP_HOST`, `BOT_HTTP_PORT`, `TOPGG_TOKEN`, `DBL_TOKEN`, `DBOTSGG_TOKEN`,
 `SUPPORT_SERVER_URL`, `SUPPORT_GUILD_ID` (the community server's id: no
-"Add to your server" button there; `/lfg`, `/community` and the welcome
-onboarding, the predictions and the weekly champions work there only),
-`PREDICTIONS_CHANNEL_ID`, `WEEKLY_CHAMPIONS_CHANNEL_ID` (optional, see
-"Official server: predictions and weekly champions").
+"Add to your server" button there, and its Linked Roles). The event
+channels are per server settings, no longer variables.
 
 Postgres: `POSTGRES_PASSWORD` (compose only).
 

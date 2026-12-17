@@ -4,7 +4,7 @@ import { isSnowflake } from "@/lib/bot/public";
 import { lfgRow, lfgSaveInput, lfgView, MAX_OPEN_LFG } from "@/lib/bot/community";
 
 /**
- * Open `/lfg` posts of the official server. GET: every one, for the bot
+ * Open `/lfg` posts of a server. GET: every one, for the bot
  * after a restart (it goes on with the open ones and closes the expired).
  * POST `{ post }`: saved as it now stands; `{ closed: messageId }`: the
  * group closed, forgotten. A post joined by a member with activity of

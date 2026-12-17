@@ -64,13 +64,13 @@ model GuildSettings {
   esportsRoleId          String? @db.VarChar(20)
   esportsFailing         Boolean @default(false)
 
-  dailyMlbbdleChannelId String? @db.VarChar(20)
-  dailyQuizChannelId    String? @db.VarChar(20)
+  dailyMlbbdleChannelId   String? @db.VarChar(20)
+  dailyQuizChannelId      String? @db.VarChar(20)
   dailyPickBanChannelId   String? @db.VarChar(20)
   dailyDraftSpyChannelId  String? @db.VarChar(20)
   dailyExactGoldChannelId String? @db.VarChar(20)
   /// Hour of the daily games post, 0 to 23, UTC.
-  dailyHourUtc          Int     @default(12)
+  dailyHourUtc            Int     @default(12)
 
   /// Posted when a member joins (`guildMemberAdd`). The text is the owner's
   /// own, with placeholders, at most 500 characters; nothing about the
@@ -107,8 +107,7 @@ model GuildSettings {
   botUpdatesOff       Boolean @default(false)
   botUpdatesChannelId String? @db.VarChar(20)
 
-  /// Official server only (the bot's SUPPORT_GUILD_ID), set with its
-  /// `/community` command. `/lfg` posts in `lfgChannelId` (null: where the
+  /// Any server, set with `/community` or the dashboard. `/lfg` posts in `lfgChannelId` (null: where the
   /// command was used); the group's voice channels are created in
   /// `lfgVoiceCategoryId` (null: no voice button). Newcomers are greeted in
   /// `onboardingChannelId`, or by direct message when `onboardingDm` is on
@@ -121,12 +120,12 @@ model GuildSettings {
   onboardingDm        Boolean @default(false)
   onboardingRoles     Json?
 
-  /// Official server only, set with its `/staff` command. Support tickets
+  /// Any server, set with `/staff` or the dashboard. Support tickets
   /// open as private channels in `ticketCategoryId`, seen by the member and
   /// `ticketStaffRoleId`; transcripts go to `ticketLogChannelId`, and to the
   /// member by direct message when `ticketDmTranscript` is on. A patch
   /// announcement there gets a discussion thread with a poll (on the
-  /// message, or in `patchThreadChannelId`), unless `patchThreadsOff`;
+  /// message, or in `patchThreadChannelId`), unless `patchThreadsOff` (the default);
   /// `patchThreadVersion` is the last patch that got one, so a restart
   /// never opens a second.
   ticketCategoryId     String? @db.VarChar(20)
@@ -134,7 +133,7 @@ model GuildSettings {
   ticketLogChannelId   String? @db.VarChar(20)
   ticketDmTranscript   Boolean @default(false)
   patchThreadChannelId String? @db.VarChar(20)
-  patchThreadsOff      Boolean @default(false)
+  patchThreadsOff      Boolean @default(true)
   patchThreadVersion   String? @db.VarChar(40)
 
   /// The weekly recap, posted here on Sunday evening (Paris); null: off.
@@ -151,6 +150,14 @@ model GuildSettings {
   levelUpChannelId  String? @db.VarChar(20)
   levelRoles        Json?
   streakRemindersOn Boolean @default(false)
+
+  /// Community events, each off while its channel is null: esports
+  /// predictions, the week's daily games champions, the monthly tier list
+  /// vote and the weekly challenge. Set with `/community events` or the dashboard.
+  predictionsChannelId     String? @db.VarChar(20)
+  weeklyChampionsChannelId String? @db.VarChar(20)
+  tierVoteChannelId        String? @db.VarChar(20)
+  weeklyChallengeChannelId String? @db.VarChar(20)
 
   /// The hourly daily-post round reads one hour's servers only.
   @@index([dailyHourUtc])
@@ -667,36 +674,37 @@ model EsportsLive {
   updatedAt   DateTime  @updatedAt
 }
 
-// ── The official server's predictions and weekly champions (src/lib/predictions, src/lib/bot/weekly.ts) ──
+// ── Esports predictions and weekly champions (src/lib/predictions, src/lib/bot/weekly.ts) ──
 
-/// An esports match the bot's main server predicts. Created from the live
+/// An esports match the servers predict. Created from the live
 /// tracker (`EsportsLive`) when the match gets close; `key` is the tracker's
 /// match key. `teamA` and `teamB` keep the tracker's order; `winner` (1 or 2)
-/// and the score are copied from it once the series is over. `messageId`:
-/// the bot's post in `channelId`; `lockedAt` and `resolvedAt`: when that post
-/// was edited at the start and with the result, so a restart never edits twice.
+/// and the score are copied from it once the series is over. The posts are
+/// `PredictionPost`, one per server (`channelId`, `messageId` and the dates
+/// here are from before, the official server's only).
 /// `void`: never played (or no longer tracked): no points.
 model PredictionMatch {
-  id          Int          @id @default(autoincrement())
-  slug        String       @db.VarChar(120)
-  key         String       @db.VarChar(300)
-  teamA       String       @db.VarChar(100)
-  teamB       String       @db.VarChar(100)
+  id          Int              @id @default(autoincrement())
+  slug        String           @db.VarChar(120)
+  key         String           @db.VarChar(300)
+  teamA       String           @db.VarChar(100)
+  teamB       String           @db.VarChar(100)
   startsAt    DateTime
   bestOf      Int
-  stage       String?      @db.VarChar(120)
-  round       String?      @db.VarChar(120)
+  stage       String?          @db.VarChar(120)
+  round       String?          @db.VarChar(120)
   winner      Int?
   scoreA      Int?
   scoreB      Int?
-  void        Boolean      @default(false)
-  channelId   String?      @db.VarChar(20)
-  messageId   String?      @db.VarChar(20)
+  void        Boolean          @default(false)
+  channelId   String?          @db.VarChar(20)
+  messageId   String?          @db.VarChar(20)
   postedAt    DateTime?
   lockedAt    DateTime?
   resolvedAt  DateTime?
-  createdAt   DateTime     @default(now())
+  createdAt   DateTime         @default(now())
   predictions Prediction[]
+  posts       PredictionPost[]
 
   @@unique([slug, key])
   @@index([startsAt])
@@ -714,9 +722,30 @@ model Prediction {
   scoreA          Int?
   scoreB          Int?
   updatedAt       DateTime        @default(now())
+  /// The server it was last made from: its leaderboards rank its own predictors.
+  guildId         String?         @db.VarChar(20)
 
   @@id([matchId, discordUserId])
   @@index([discordUserId])
+  @@index([guildId])
+}
+
+/// A match's "Who wins?" post in one server. `claimUntil`: the bot posts
+/// until then, so a restart never posts twice; `lockedAt` and `resolvedAt`:
+/// when the post was edited at the start and with the result.
+model PredictionPost {
+  matchId    Int
+  match      PredictionMatch @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  guildId    String          @db.VarChar(20)
+  channelId  String?         @db.VarChar(20)
+  messageId  String?         @db.VarChar(20)
+  postedAt   DateTime?
+  lockedAt   DateTime?
+  resolvedAt DateTime?
+  claimUntil DateTime?
+
+  @@id([matchId, guildId])
+  @@index([guildId])
 }
 
 /// What the bot did once in its main server (a match day's leaderboard, the
@@ -724,19 +753,19 @@ model Prediction {
 /// by key. `pending` while the bot works on it, `done` after: a restart
 /// never posts or gives twice. `data`: role ids, last holders.
 model CommunityRecord {
-  key       String   @id @db.VarChar(120)
+  key       String   @id @db.VarChar(200)
   status    String   @db.VarChar(16)
   data      Json     @default("{}")
   updatedAt DateTime @default(now())
 }
 
-// ── The official server's tier list vote and weekly challenge (src/lib/community-events) ──
+// ── The tier list vote and weekly challenge (src/lib/community-events) ──
 
-/// A month of the official Discord server's community tier list vote
-/// (`month`: YYYY-MM, Paris). `messageId`: the bot's vote post in
-/// `channelId`; `resultsMessageId`: its results post. `claimUntil`: the bot
-/// works on a post until then, so a restart never posts twice. `results`:
-/// the tier list computed at the end of the month (`tallyTierVotes`).
+/// A month of the community tier list vote, in every server that has it
+/// (`month`: YYYY-MM, Paris). `results`: the tier list computed at the end
+/// of the month (`tallyTierVotes`), once for every server; `closedAt`: since
+/// then. The posts are `CommunityTierPost` (the post columns here are from
+/// before, the official server's only).
 model CommunityTierMonth {
   month            String    @id @db.VarChar(7)
   channelId        String?   @db.VarChar(20)
@@ -748,6 +777,22 @@ model CommunityTierMonth {
   results          Json?
   claimUntil       DateTime?
   createdAt        DateTime  @default(now())
+}
+
+/// A month's vote post and results post in one server, claimed like the
+/// month (`claimUntil`). The votes and the results are the month's, shared
+/// by every server.
+model CommunityTierPost {
+  month            String    @db.VarChar(7)
+  guildId          String    @db.VarChar(20)
+  channelId        String?   @db.VarChar(20)
+  messageId        String?   @db.VarChar(20)
+  openedAt         DateTime?
+  resultsMessageId String?   @db.VarChar(20)
+  closedAt         DateTime?
+  claimUntil       DateTime?
+
+  @@id([month, guildId])
 }
 
 /// One member's "strongest heroes" of a lane for a month (five at most);
@@ -764,14 +809,16 @@ model CommunityTierVote {
   @@id([month, discordUserId, lane])
 }
 
-/// A week of the official server's challenge (`week`: its Monday, Paris).
+/// A week of a server's challenge (`week`: its Monday, Paris).
 /// `challengeId`: from the bot's list (`bot/src/community/challenges.ts`);
 /// `threadId`: where members post their screenshot; `lastMessageId`: how far
 /// the bot has read it. At the end, the winner and the "weekly challenge"
 /// role: `roleId` (remembered by id) and `holderId`, who holds it until the
 /// next announcement. `claimUntil`: as for the vote.
 model WeeklyChallenge {
-  week            String    @id @db.VarChar(10)
+  /// Rows from before every server had its own challenge are the official server's.
+  guildId         String    @default("1571086017287561237") @db.VarChar(20)
+  week            String    @db.VarChar(10)
   challengeId     String?   @db.VarChar(40)
   channelId       String?   @db.VarChar(20)
   messageId       String?   @db.VarChar(20)
@@ -786,12 +833,15 @@ model WeeklyChallenge {
   holderId        String?   @db.VarChar(20)
   claimUntil      DateTime?
   createdAt       DateTime  @default(now())
+
+  @@id([guildId, week])
 }
 
 /// A member's entry in a week's challenge: their first image post in the
 /// thread (one per member). `votes`: counted at the end (the vote emoji,
 /// the bot and the author left out).
 model WeeklyChallengeEntry {
+  guildId         String   @default("1571086017287561237") @db.VarChar(20)
   week            String   @db.VarChar(10)
   discordUserId   String   @db.VarChar(20)
   discordUserName String   @db.VarChar(64)
@@ -799,7 +849,7 @@ model WeeklyChallengeEntry {
   postedAt        DateTime
   votes           Int      @default(0)
 
-  @@id([week, discordUserId])
+  @@id([guildId, week, discordUserId])
 }
 
 // ── Activity levels and daily game streak reminders (src/lib/community-levels) ──

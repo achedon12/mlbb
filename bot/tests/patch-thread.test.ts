@@ -39,7 +39,7 @@ describe("poll options", () => {
 });
 
 function harness(settings: Partial<SupportSettings> = {}, post?: (route: string, options: { body?: unknown }) => unknown) {
-  let stored: SupportSettings = { ...DEFAULT_SUPPORT, ...settings };
+  let stored: SupportSettings = { ...DEFAULT_SUPPORT, patchThreadsOff: false, ...settings };
   const calls: { route: string; body: unknown }[] = [];
   const support = {
     settings: vi.fn(async () => stored),
@@ -53,7 +53,6 @@ function harness(settings: Partial<SupportSettings> = {}, post?: (route: string,
     }),
   };
   const threads = new PatchThreads({
-    guildId: GUILD,
     support,
     adjustments: async () => [adj("Layla", "buff"), adj("Tigreal", "buff"), adj("Fanny", "nerf")],
     rest: rest as never,

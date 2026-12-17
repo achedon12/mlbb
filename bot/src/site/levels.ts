@@ -54,9 +54,9 @@ export type ReminderDue = z.infer<typeof remindersDue>["due"][number];
 export function levelsApi(site: SiteRequester) {
   return {
     member: (user: string) => site.request("GET", `/api/bot/levels?user=${user}`, memberActivity),
-    board: (guildId: string, user: string, home: boolean) =>
-      site.request("GET", `/api/bot/levels?guild=${guildId}&user=${user}${home ? "&home=1" : ""}`, levelBoard),
-    sync: (home: string | null) => site.request("POST", "/api/bot/levels", levelSync, { action: "sync", home }, 30_000),
+    board: (guildId: string, user: string) => site.request("GET", `/api/bot/levels?guild=${guildId}&user=${user}`, levelBoard),
+    // `home: null`: what a site from before requires.
+    sync: () => site.request("POST", "/api/bot/levels", levelSync, { action: "sync", home: null }, 30_000),
     done: (guildId: string, user: string, milestone: number) => site.request("POST", "/api/bot/levels", anyBody, { action: "done", guildId, user, milestone }),
     release: (guildId: string, user: string) => site.request("POST", "/api/bot/levels", anyBody, { action: "release", guildId, user }),
     settings: (guildId: string) => site.request("GET", `/api/bot/guilds/${guildId}/levels`, levelsSettings),

@@ -84,17 +84,16 @@ export async function levelsOf(ids: string[]): Promise<Map<string, LevelView>> {
 }
 
 /**
- * The members a server knows through its activity: daily games played
- * there, `/lfg` groups there and, in the bot's own server (`home`), the
- * predictions and weekly challenges that only exist there.
+ * The members a server knows through its activity there: daily games,
+ * `/lfg` groups, predictions and weekly challenge entries.
  */
-export async function guildUsers(guildId: string, home: boolean, among?: string[]): Promise<string[]> {
+export async function guildUsers(guildId: string, among?: string[]): Promise<string[]> {
   const only = among ? { in: among } : undefined;
   const [daily, lfg, predictions, entries] = await Promise.all([
     db().dailyResult.findMany({ where: { guildId, discordUserId: only }, distinct: ["discordUserId"], select: { discordUserId: true }, take: BOARD_POOL }),
     db().lfgCredit.findMany({ where: { guildId, authorId: only }, distinct: ["authorId"], select: { authorId: true }, take: BOARD_POOL }),
-    home ? db().prediction.findMany({ where: { discordUserId: only }, distinct: ["discordUserId"], select: { discordUserId: true }, take: BOARD_POOL }) : [],
-    home ? db().weeklyChallengeEntry.findMany({ where: { discordUserId: only }, distinct: ["discordUserId"], select: { discordUserId: true }, take: BOARD_POOL }) : [],
+    db().prediction.findMany({ where: { guildId, discordUserId: only }, distinct: ["discordUserId"], select: { discordUserId: true }, take: BOARD_POOL }),
+    db().weeklyChallengeEntry.findMany({ where: { guildId, discordUserId: only }, distinct: ["discordUserId"], select: { discordUserId: true }, take: BOARD_POOL }),
   ]);
   return unique([...daily.map((r) => r.discordUserId), ...lfg.map((r) => r.authorId), ...predictions.map((r) => r.discordUserId), ...entries.map((r) => r.discordUserId)]);
 }
@@ -135,8 +134,8 @@ export interface BoardEntry {
 }
 
 /** A server's members by XP; `me` is the asker's place, also when outside the top. */
-export async function levelBoard(guildId: string, home: boolean, userId: string, size = BOARD_SIZE): Promise<{ entries: BoardEntry[]; me: BoardEntry | null; members: number }> {
-  const ids = await guildUsers(guildId, home);
+export async function levelBoard(guildId: string, userId: string, size = BOARD_SIZE): Promise<{ entries: BoardEntry[]; me: BoardEntry | null; members: number }> {
+  const ids = await guildUsers(guildId);
   const levels = await levelsOf(ids);
   const ranked = [...levels]
     .filter(([, l]) => l.xp > 0)
@@ -197,9 +196,9 @@ async function recentUsers(now: Date): Promise<string[]> {
 /**
  * One round: the servers with levels on, and the members who reached a
  * new milestone in one of them, each claimed (a lease) before it is handed
- * to the bot. `home`: the bot's own server.
+ * to the bot.
  */
-export async function levelSync(home: string | null, now: Date): Promise<{ guilds: LevelGuild[]; changes: LevelChange[] }> {
+export async function levelSync(now: Date): Promise<{ guilds: LevelGuild[]; changes: LevelChange[] }> {
   const settings = await db().guildSettings.findMany({
     where: { levelsOn: true, guild: { leftAt: null } },
     select: { guildId: true, levelUpChannelId: true, levelRoles: true },
@@ -218,7 +217,7 @@ export async function levelSync(home: string | null, now: Date): Promise<{ guild
   const changes: LevelChange[] = [];
   for (const g of guilds) {
     if (changes.length >= SYNC_MAX) break;
-    for (const id of await guildUsers(g.guildId, g.guildId === home, ranked)) {
+    for (const id of await guildUsers(g.guildId, ranked)) {
       if (changes.length >= SYNC_MAX) break;
       const l = levels.get(id)!;
       const was = known.get(`${g.guildId}:${id}`);

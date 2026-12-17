@@ -35,14 +35,9 @@ import { tierVoteHandler } from "./tier-vote.js";
 /** Every slash command, registered globally by `npm run deploy-commands`. */
 export const COMMANDS: Command[] = [
   hero, build, counter, tierlist, compare, item, emblem, spell, patch, skins, events,
-  nickname, mlbbdle, quiz, leaderboard, levels, reminders, servertime, profile, setup, recap, help, invite, about,
+  nickname, mlbbdle, quiz, leaderboard, levels, reminders, lfg, predictions, servertime, profile,
+  setup, community, staff, recap, help, invite, about,
 ];
-
-/**
- * The official server's own commands (`SUPPORT_GUILD_ID`), registered in
- * that server only by the shard holding it (`discord/community.ts`).
- */
-export const SUPPORT_COMMANDS: Command[] = [lfg, community, staff, predictions];
 
 export const COMPONENTS: ComponentHandler[] = [
   heroButtonsHandler,
@@ -56,11 +51,10 @@ export const COMPONENTS: ComponentHandler[] = [
   ticketHandler,
   predictHandler,
   streakHandler,
-  // The official server's monthly tier list vote (its buttons answer only there).
   tierVoteHandler,
 ];
 
 /** Commands by their English name, which is what interactions carry. */
 export function commandMap(): Map<string, Command> {
-  return new Map([...COMMANDS, ...SUPPORT_COMMANDS].map((c) => [c.data().name, c]));
+  return new Map(COMMANDS.map((c) => [c.data().name, c]));
 }

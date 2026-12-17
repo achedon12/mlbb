@@ -46,6 +46,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
       new Set(lists.channels.map((c) => c.id)),
       new Set(mentionableRoles(lists.roles).map((r) => r.id)),
       assignable,
+      { categories: new Set((lists.categories ?? []).map((c) => c.id)), textChannels: new Set(lists.channels.filter((c) => c.type === "text").map((c) => c.id)) },
     );
     if (!checked.ok) return refused(400, `unknown channel or role: ${checked.field}`);
 

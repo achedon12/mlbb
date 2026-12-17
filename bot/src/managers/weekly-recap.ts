@@ -69,8 +69,8 @@ export interface WeeklyRecapDeps {
   /** Whether a channel belongs to that server and the bot may post in it. */
   ownsChannel: (guildId: string, channelId: string) => Promise<boolean>;
   siteUrl: string;
-  /** The official server: its recap also shows the weekly challenge. */
-  supportGuildId?: string | undefined;
+  /** The servers with the weekly champions: their recap says when the podium comes. */
+  championGuilds?: () => Promise<string[]>;
   now?: () => number;
 }
 
@@ -81,6 +81,7 @@ export class WeeklyRecapManager {
   private week: string | null = null;
   private readonly done = new Set<string>();
   private targets: RecapTarget[] = [];
+  private champions = new Set<string>();
   private listedAt = 0;
   private readonly backoff = new Map<string, number>();
   private readonly warned = new Map<string, number>();
@@ -129,6 +130,7 @@ export class WeeklyRecapManager {
     }
     if (this.now() - this.listedAt >= LIST_MS) {
       this.targets = await this.deps.site.guilds();
+      this.champions = new Set((await this.deps.championGuilds?.().catch(() => [])) ?? []);
       this.listedAt = this.now();
     }
     for (const target of this.targets) {
@@ -158,7 +160,7 @@ export class WeeklyRecapManager {
       if (!existing) {
         const { from, to } = recapRange(week, this.now());
         const recap = await this.deps.site.recap(guildId, week, from, to);
-        const body = recapPost(makeView(this.deps.siteUrl, "weekly-recap"), week, recap, { official: guildId === this.deps.supportGuildId, members });
+        const body = recapPost(makeView(this.deps.siteUrl, "weekly-recap"), week, recap, { champions: this.champions.has(guildId), members });
         messageId = (await discord.post(channelId, body)).id;
       }
       await records.done(key, { messageId, ...(members === null ? {} : { members }) });

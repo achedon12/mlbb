@@ -263,3 +263,81 @@ describe("bot settings", () => {
     });
   });
 });
+
+describe("community sections of the dashboard", () => {
+  const CATEGORY = "555555555555555551";
+  const TEXT = new Set([CHANNEL]);
+  const more = { categories: new Set([CATEGORY]), textChannels: TEXT };
+  const channels = new Set([CHANNEL, OTHER_CHANNEL]);
+  const roles = new Set([ROLE]);
+  const full = (): SettingsInput => ({
+    ...input(),
+    tickets: { staffRoleId: ROLE, categoryId: CATEGORY, logChannelId: CHANNEL, dmTranscript: true },
+    lfg: { channelId: CHANNEL, voiceCategoryId: CATEGORY },
+    onboarding: { channelId: CHANNEL, dm: false },
+    patchThreads: { off: false, channelId: CHANNEL },
+    communityEvents: { predictionsChannelId: CHANNEL, weeklyChampionsChannelId: null, tierVoteChannelId: OTHER_CHANNEL, weeklyChallengeChannelId: null },
+  });
+
+  it("defaults: everything off, patch threads included", () => {
+    const view = settingsView("123456789012345678", null);
+    expect(view.tickets).toEqual({ staffRoleId: null, categoryId: null, logChannelId: null, dmTranscript: false });
+    expect(view.patchThreads).toEqual({ off: true, channelId: null });
+    expect(Object.values(view.communityEvents).every((id) => id === null)).toBe(true);
+  });
+
+  it("stays optional on the wire: a page from before saves without them", () => {
+    expect(settingsInput.safeParse(input()).success).toBe(true);
+    expect(settingsInput.safeParse(full()).success).toBe(true);
+    const row = settingsRow(input());
+    expect(row).not.toHaveProperty("ticketCategoryId");
+    expect(row).not.toHaveProperty("predictionsChannelId");
+  });
+
+  it("accepts ids of that server, and writes them", () => {
+    const checked = checkAgainstGuild(full(), channels, roles, new Set(), more);
+    expect(checked.ok).toBe(true);
+    const row = settingsRow(full());
+    expect(row).toMatchObject({ ticketStaffRoleId: ROLE, ticketCategoryId: CATEGORY, lfgVoiceCategoryId: CATEGORY, patchThreadsOff: false, predictionsChannelId: CHANNEL, tierVoteChannelId: OTHER_CHANNEL, weeklyChallengeChannelId: null });
+  });
+
+  it("refuses an id of another server, or of the wrong kind", () => {
+    const cases: [(v: SettingsInput) => void, string][] = [
+      [(v) => (v.tickets!.staffRoleId = ROLE_2), "tickets.staffRoleId"],
+      [(v) => (v.tickets!.categoryId = CHANNEL), "tickets.categoryId"],
+      [(v) => (v.tickets!.logChannelId = CATEGORY), "tickets.logChannelId"],
+      [(v) => (v.lfg!.voiceCategoryId = CHANNEL), "lfg.voiceCategoryId"],
+      [(v) => (v.onboarding!.channelId = "999999999999999999"), "onboarding.channelId"],
+      // A thread opens in a text channel only.
+      [(v) => (v.patchThreads!.channelId = OTHER_CHANNEL), "patchThreads.channelId"],
+      [(v) => (v.communityEvents!.weeklyChallengeChannelId = "999999999999999999"), "communityEvents.weeklyChallengeChannelId"],
+    ];
+    for (const [change, field] of cases) {
+      const value = full();
+      change(value);
+      expect(checkAgainstGuild(value, channels, roles, new Set(), more)).toEqual({ ok: false, field });
+    }
+  });
+
+  it("needs the staff role and the category together", () => {
+    const value = full();
+    value.tickets = { staffRoleId: ROLE, categoryId: null, logChannelId: null, dmTranscript: false };
+    expect(checkAgainstGuild(value, channels, roles, new Set(), more)).toEqual({ ok: false, field: "tickets" });
+    value.tickets = { staffRoleId: null, categoryId: null, logChannelId: null, dmTranscript: false };
+    expect(checkAgainstGuild(value, channels, roles, new Set(), more).ok).toBe(true);
+  });
+
+  it("drops the patch thread channel when they are off", () => {
+    const value = full();
+    value.patchThreads = { off: true, channelId: "999999999999999999" };
+    const checked = checkAgainstGuild(value, channels, roles, new Set(), more);
+    expect(checked.ok && checked.value.patchThreads).toEqual({ off: true, channelId: null });
+    expect(settingsRow(value)).toMatchObject({ patchThreadsOff: true, patchThreadChannelId: null });
+  });
+
+  it("refuses malformed ids in the new sections", () => {
+    for (const bad of [{ tickets: { staffRoleId: "x", categoryId: null, logChannelId: null, dmTranscript: false } }, { communityEvents: { predictionsChannelId: "12" } }, { lfg: { channelId: null } }]) {
+      expect(settingsInput.safeParse({ ...input(), ...bad }).success, JSON.stringify(bad)).toBe(false);
+    }
+  });
+});

@@ -20,15 +20,15 @@ import { errorLabel } from "../managers/poster.js";
 import type { SupportPatch, SupportSettings } from "../site/support.js";
 
 /**
- * `/staff`, the official server's support settings, registered in that
- * server only and limited to Manage Server (checked again here: a server
- * can override a command's default permission). Subcommands:
+ * `/staff`, a server's support settings (also on the dashboard), limited
+ * to Manage Server (checked again here: a server can override a command's
+ * default permission). Subcommands:
  * - `tickets role category [log] [dm]`: who answers tickets, where their
  *   channels open, where transcripts go, and whether the member gets theirs;
  * - `panel [categories]`: posts the "open a ticket" panel here;
  * - `patch [channel] [off]`: where patch discussion threads open (unset: on
  *   the announcement itself; a text channel, where a thread needs no
- *   starter message), or none at all;
+ *   starter message), or none at all (the default);
  * - `show`: the current settings, with what the bot lacks.
  */
 
@@ -82,7 +82,6 @@ export const staff: Command = {
   key: "staff",
   ephemeral: true,
   guildOnly: true,
-  supportOnly: true,
   data: () =>
     slash("staff", { guildOnly: true })
       .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
@@ -153,7 +152,7 @@ export const staff: Command = {
         { name: ctx.t("ui.staff.category"), value: at(settings.ticketCategoryId), inline: true },
         { name: ctx.t("ui.staff.logChannel"), value: at(settings.ticketLogChannelId), inline: true },
         { name: ctx.t("ui.staff.dm"), value: settings.ticketDmTranscript ? ctx.t("ui.community.on") : off, inline: true },
-        { name: ctx.t("ui.staff.openTickets"), value: String(support.tickets.count()), inline: true },
+        { name: ctx.t("ui.staff.openTickets"), value: String(support.tickets.count(guild.id)), inline: true },
         {
           name: ctx.t("ui.staff.patchThreads"),
           value: settings.patchThreadsOff ? off : settings.patchThreadChannelId ? at(settings.patchThreadChannelId) : ctx.t("ui.staff.onAnnouncement"),

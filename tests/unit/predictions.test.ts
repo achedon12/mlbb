@@ -9,6 +9,7 @@ import {
   localDay,
   oracles,
   rankPredictors,
+  rerank,
   resultOf,
   score,
   seriesScores,
@@ -209,6 +210,23 @@ describe("predictions leaderboard", () => {
     expect(oracles(tied).map((s) => s.discordUserId.slice(-1))).toEqual(["1", "2"]);
     expect(oracles(rankPredictors([p("300000000000000003", 2)]))).toEqual([]);
   });
+
+  it("ranks a server's own predictors again among themselves", () => {
+    const board = rankPredictors([
+      p("300000000000000001", 1, true), // 3
+      p("300000000000000002", 1), // 1
+      p("300000000000000003", 1), // 1
+      p("300000000000000004", 2), // 0
+    ]);
+    const mine = rerank(board, new Set(["300000000000000002", "300000000000000003", "300000000000000004"]));
+    expect(mine.map((s) => [s.discordUserId.slice(-1), s.rank])).toEqual([
+      ["2", 1],
+      ["3", 1],
+      ["4", 3],
+    ]);
+    expect(oracles(mine).map((s) => s.discordUserId.slice(-1))).toEqual(["2", "3"]);
+    expect(rerank(board, new Set())).toEqual([]);
+  });
 });
 
 describe("match days", () => {
@@ -302,14 +320,20 @@ describe("what the bot reads", () => {
     const board = rankPredictors([
       { discordUserId: "300000000000000001", discordUserName: "Ana", pick: 1, scoreA: 3, scoreB: 0, updatedAt: new Date(0), result: { winner: 1, scoreA: 3, scoreB: 0 } },
     ]);
-    const answer: SyncAnswer = {
+    const G = "100000000000000001";
+    const work = {
+      guildId: G,
+      channelId: "200000000000000001",
       post: [view],
       lock: [view],
-      resolve: [{ ...view, result: { winner: 1, scoreA: 3, scoreB: 0 }, void: false, shares: shares([1, 2]), correct: 1, exact: 1 }],
-      days: [{ key: "predictions:day:m8:2026-12-20", slug: "m8", tournament: "M8", url: "/esports/m8", day: "2026-12-20", entries: board }],
-      oracle: [{ key: "predictions:oracle:m8", slug: "m8", tournament: "M8", url: "/esports/m8", day: null, entries: board, winners: oracles(board) }],
+      resolve: [{ ...view, result: { winner: 1 as const, scoreA: 3, scoreB: 0 }, void: false, shares: shares([1, 2]), correct: 1, exact: 1 }],
+      days: [{ key: `predictions:day:${G}:m8:2026-12-20`, slug: "m8", tournament: "M8", url: "/esports/m8", day: "2026-12-20", entries: board }],
+      oracle: [{ key: `predictions:oracle:${G}:m8`, slug: "m8", tournament: "M8", url: "/esports/m8", day: null, entries: board, winners: oracles(board) }],
     };
-    expect(syncAnswer.parse(JSON.parse(JSON.stringify(answer)))).toEqual(answer);
+    const answer: SyncAnswer = { post: [], lock: [], resolve: [], days: [], oracle: [], guilds: [work] };
+    expect(syncAnswer.parse(JSON.parse(JSON.stringify(answer)))).toEqual({ guilds: [work] });
+    // A site from before: no per-server work, nothing done.
+    expect(syncAnswer.parse({ post: [view], lock: [], resolve: [], days: [], oracle: [] })).toEqual({ guilds: [] });
     const week = { week: "2026-12-07", entries: rankWeek([{ discordUserId: "1", discordUserName: "a", day: "2026-12-07", game: "quiz", score: 3 }], "2026-12-07") };
     expect(weeklyBoard.parse(week)).toEqual(week);
   });

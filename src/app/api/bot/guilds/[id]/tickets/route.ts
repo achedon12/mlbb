@@ -4,7 +4,7 @@ import { isSnowflake } from "@/lib/bot/public";
 import { MAX_ACTIVE_TICKETS, ticketRow, ticketSaveInput, ticketView } from "@/lib/bot/support";
 
 /**
- * Support tickets of the official server. GET: every one not deleted, for
+ * Support tickets of a server. GET: every one not deleted, for
  * the bot after a restart (it goes on with the open ones and deletes the
  * channels of the closed ones once due). POST `{ ticket }`: saved as it now
  * stands, keyed by its channel. A second ticket of the same member and

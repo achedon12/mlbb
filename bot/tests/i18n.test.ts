@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { COMMANDS, SUPPORT_COMMANDS } from "../src/commands/index.js";
+import { COMMANDS } from "../src/commands/index.js";
 import { HELP_ORDER } from "../src/commands/help.js";
 import { formatNumber, formatPercent, hasText, leafKeys, MESSAGES, t } from "../src/i18n/index.js";
 
@@ -16,7 +16,7 @@ const NAME = /^[-_a-z0-9]{1,32}$/;
 type Json = Record<string, unknown>;
 type Option = Json & { name: string; description: string; options?: Option[]; choices?: { name: string; value: unknown }[] };
 
-const built = [...COMMANDS, ...SUPPORT_COMMANDS].map((c) => c.data() as unknown as Option);
+const built = COMMANDS.map((c) => c.data() as unknown as Option);
 
 function walkOptions(options: Option[] | undefined, visit: (o: Option, path: string) => void, path: string): void {
   for (const o of options ?? []) {
@@ -65,8 +65,8 @@ describe("English texts", () => {
 describe("commands", () => {
   it("every command has an entry in en.json and a /help line", () => {
     const keys = Object.keys(MESSAGES.commands as object);
-    for (const c of [...COMMANDS, ...SUPPORT_COMMANDS]) expect(keys).toContain(c.key);
-    for (const key of keys) expect([...COMMANDS, ...SUPPORT_COMMANDS].map((c) => c.key)).toContain(key);
+    for (const c of COMMANDS) expect(keys).toContain(c.key);
+    for (const key of keys) expect(COMMANDS.map((c) => c.key)).toContain(key);
     for (const c of COMMANDS) if (c.key !== "help") expect(HELP_ORDER).toContain(c.key);
   });
 

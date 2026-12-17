@@ -219,9 +219,8 @@ describe("ticket manager", () => {
     const saved: Ticket[] = [];
     const deleted: string[] = [];
     const manager = new TicketManager({
-      guildId: GUILD,
       store: { list: async () => stored, save: async (_g, t) => void saved.push(t) },
-      exists: (id) => existing.has(id),
+      exists: (_g, id) => existing.has(id),
       deleteChannel: async (id) => {
         deleted.push(id);
         return "ok";
@@ -233,20 +232,20 @@ describe("ticket manager", () => {
 
   it("one ticket per member and category, one opening at a time", async () => {
     const { manager } = setup();
-    const release = manager.reserve(MEMBER, "bot");
+    const release = manager.reserve(GUILD, MEMBER, "bot");
     expect(release).not.toBeNull();
-    expect(manager.reserve(MEMBER, "bot")).toBeNull();
+    expect(manager.reserve(GUILD, MEMBER, "bot")).toBeNull();
     release!();
-    await manager.add(ticket());
-    expect(manager.reserve(MEMBER, "bot")).toBeNull();
-    expect(manager.openOf(MEMBER, "bot")?.channelId).toBe(CHANNEL);
+    await manager.add(GUILD, ticket());
+    expect(manager.reserve(GUILD, MEMBER, "bot")).toBeNull();
+    expect(manager.openOf(GUILD, MEMBER, "bot")?.channelId).toBe(CHANNEL);
     // Another category is free.
-    expect(manager.reserve(MEMBER, "site")).not.toBeNull();
+    expect(manager.reserve(GUILD, MEMBER, "site")).not.toBeNull();
   });
 
   it("applies an action only when its effects succeed, and saves it", async () => {
     const { manager, saved } = setup();
-    await manager.add(ticket());
+    await manager.add(GUILD, ticket());
     const failed = manager.act(CHANNEL, "close", "owner", MEMBER, async () => {
       throw new Error("Missing Permissions");
     });
@@ -266,7 +265,7 @@ describe("ticket manager", () => {
 
   it("refuses a second change while one runs", async () => {
     const { manager } = setup();
-    await manager.add(ticket());
+    await manager.add(GUILD, ticket());
     let finish!: () => void;
     const first = manager.act(CHANNEL, "claim", "staff", STAFF, () => new Promise<void>((resolve) => (finish = resolve)));
     expect(await manager.act(CHANNEL, "close", "staff", STAFF, async () => undefined)).toEqual({ ok: false, reason: "busy" });
@@ -281,7 +280,7 @@ describe("ticket manager", () => {
       const later = ticket({ channelId: "200000000000000011", status: "closed", closedAt: NOW, deleteAt: NOW + 60_000, category: "site" });
       const gone = ticket({ channelId: "200000000000000012", category: "idea" });
       const { manager, deleted, saved, tick } = setup([due, later, gone], new Set([due.channelId, later.channelId]));
-      await manager.restore();
+      await manager.restore(GUILD);
       // A ticket whose channel was deleted while the bot was away: deleted too.
       expect(saved.find((t) => t.channelId === gone.channelId)?.status).toBe("deleted");
       await vi.advanceTimersByTimeAsync(0);
@@ -289,8 +288,8 @@ describe("ticket manager", () => {
       tick(60_000);
       await vi.advanceTimersByTimeAsync(60_000);
       expect(deleted).toEqual([due.channelId, later.channelId]);
-      expect(manager.count()).toBe(0);
-      expect(manager.openOf(MEMBER, "site")).toBeUndefined();
+      expect(manager.count(GUILD)).toBe(0);
+      expect(manager.openOf(GUILD, MEMBER, "site")).toBeUndefined();
       manager.stop();
     } finally {
       vi.useRealTimers();
@@ -301,7 +300,7 @@ describe("ticket manager", () => {
     vi.useFakeTimers();
     try {
       const { manager, deleted, tick } = setup();
-      await manager.add(ticket());
+      await manager.add(GUILD, ticket());
       await manager.act(CHANNEL, "close", "staff", STAFF, async () => undefined);
       await manager.act(CHANNEL, "reopen", "staff", STAFF, async () => undefined);
       tick(TICKET_DELETE_DELAY_MS + 1);
@@ -316,7 +315,7 @@ describe("ticket manager", () => {
 
   it("forgets a ticket whose channel was deleted by hand", async () => {
     const { manager, saved } = setup();
-    await manager.add(ticket());
+    await manager.add(GUILD, ticket());
     await manager.channelGone(CHANNEL);
     expect(manager.get(CHANNEL)).toBeUndefined();
     expect(saved.at(-1)?.status).toBe("deleted");
