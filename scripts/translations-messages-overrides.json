@@ -8993,8 +8993,8 @@
       "text": "Settings"
     },
     "pages.botAdmin.settingsLead": {
-      "fr": "En lecture seule : les responsables du serveur les changent depuis leur tableau de bord.",
-      "text": "Read only: the server's managers change them from their dashboard."
+      "fr": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
+      "text": "To change them, open the server's dashboard (Manage Server permission needed)."
     },
     "pages.botAdmin.off": {
       "fr": "Désactivé",
@@ -9591,6 +9591,86 @@
     "prose.bot.servers": {
       "fr": "pour chaque serveur où le bot est présent : son nom et ses réglages ;",
       "text": "for each server the bot is in: its name and settings;"
+    },
+    "pages.admin.myServers": {
+      "fr": "Mes serveurs",
+      "text": "My servers"
+    },
+    "pages.botAdmin.editSettings": {
+      "fr": "Modifier les réglages",
+      "text": "Edit settings"
+    },
+    "memberDay.label": {
+      "fr": "Votre journée",
+      "text": "Your day"
+    },
+    "memberDay.hello": {
+      "fr": "Bon retour, {name}",
+      "text": "Welcome back, {name}"
+    },
+    "memberDay.helloAnon": {
+      "fr": "Bon retour",
+      "text": "Welcome back"
+    },
+    "memberDay.level": {
+      "fr": "Niveau {n}",
+      "text": "Level {n}"
+    },
+    "memberDay.celestial": {
+      "fr": "Niveau céleste {n}",
+      "text": "Celestial level {n}"
+    },
+    "memberDay.noStreak": {
+      "fr": "Pas de série en cours",
+      "text": "No streak running"
+    },
+    "memberDay.streak1": {
+      "fr": "Série de 1 jour",
+      "text": "1-day streak"
+    },
+    "memberDay.streak": {
+      "fr": "Série de {n} jours",
+      "text": "{n}-day streak"
+    },
+    "memberDay.best": {
+      "fr": "record : {n}",
+      "text": "best: {n}"
+    },
+    "memberDay.left": {
+      "fr": "Pas encore joués aujourd'hui",
+      "text": "Not played yet today"
+    },
+    "memberDay.allDone": {
+      "fr": "Tous les jeux du jour sont faits. À demain !",
+      "text": "All of today's games are done. See you tomorrow!"
+    },
+    "memberDay.account": {
+      "fr": "Mon compte",
+      "text": "My account"
+    },
+    "discordRoles.join": {
+      "fr": "Rejoindre avec mes rôles",
+      "text": "Join with my roles"
+    },
+    "discordRoles.hint": {
+      "fr": "Rejoignez le serveur Discord officiel en un clic : votre rang et votre voie y deviennent des rôles.",
+      "text": "Join the official Discord server in one click: your rank and lane become roles there."
+    },
+    "discordRoles.title": {
+      "fr": "Vos rôles sur Discord",
+      "text": "Your roles on Discord"
+    },
+    "discordRoles.text": {
+      "fr": "Rejoignez le serveur officiel MLBBDex en un clic : votre rang et votre voie principale y deviennent des rôles, mis à jour avec votre carte de profil Discord. Déjà membre ? Vos rôles sont simplement mis à jour.",
+      "text": "Join the official MLBBDex server in one click: your rank and main lane become roles there, kept up to date with your Discord profile card. Already a member? Your roles are simply updated."
+    },
+    "pages.discordCard.linkedRole.joined": {
+      "fr": "Vous êtes sur le serveur Discord MLBBDex. Pour y obtenir vos rôles de rang et de voie, connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord.",
+      "text": "You are on the MLBBDex Discord server. To get your rank and lane roles there, sign in with your game account on this page and link your Discord profile card to it."
+    },
+    "pages.discordCard.linkedRole.joinFailed": {
+      "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
+      "text": "We could not add you to the MLBBDex Discord server. Try again in a moment, or join it with the invite."
     }
   },
   "es": {
@@ -15257,6 +15337,90 @@
     "prose.bot.servers": {
       "fr": "pour chaque serveur où le bot est présent : son nom et ses réglages ;",
       "text": "para cada servidor donde está presente el bot: su nombre y configuración;"
+    },
+    "pages.admin.myServers": {
+      "fr": "Mes serveurs",
+      "text": "Mis servidores"
+    },
+    "pages.botAdmin.editSettings": {
+      "fr": "Modifier les réglages",
+      "text": "Editar ajustes"
+    },
+    "pages.botAdmin.settingsLead": {
+      "fr": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
+      "text": "Para cambiarlos, abre el panel del servidor (se necesita el permiso Gestionar servidor)."
+    },
+    "memberDay.label": {
+      "fr": "Votre journée",
+      "text": "Tu día"
+    },
+    "memberDay.hello": {
+      "fr": "Bon retour, {name}",
+      "text": "Hola de nuevo, {name}"
+    },
+    "memberDay.helloAnon": {
+      "fr": "Bon retour",
+      "text": "Hola de nuevo"
+    },
+    "memberDay.level": {
+      "fr": "Niveau {n}",
+      "text": "Nivel {n}"
+    },
+    "memberDay.celestial": {
+      "fr": "Niveau céleste {n}",
+      "text": "Nivel celestial {n}"
+    },
+    "memberDay.noStreak": {
+      "fr": "Pas de série en cours",
+      "text": "Sin racha en curso"
+    },
+    "memberDay.streak1": {
+      "fr": "Série de 1 jour",
+      "text": "Racha de 1 día"
+    },
+    "memberDay.streak": {
+      "fr": "Série de {n} jours",
+      "text": "Racha de {n} días"
+    },
+    "memberDay.best": {
+      "fr": "record : {n}",
+      "text": "récord: {n}"
+    },
+    "memberDay.left": {
+      "fr": "Pas encore joués aujourd'hui",
+      "text": "Aún sin jugar hoy"
+    },
+    "memberDay.allDone": {
+      "fr": "Tous les jeux du jour sont faits. À demain !",
+      "text": "Ya jugaste todos los juegos de hoy. ¡Hasta mañana!"
+    },
+    "memberDay.account": {
+      "fr": "Mon compte",
+      "text": "Mi cuenta"
+    },
+    "discordRoles.join": {
+      "fr": "Rejoindre avec mes rôles",
+      "text": "Unirme con mis roles"
+    },
+    "discordRoles.hint": {
+      "fr": "Rejoignez le serveur Discord officiel en un clic : votre rang et votre voie y deviennent des rôles.",
+      "text": "Únete al servidor oficial de Discord en un clic: tu rango y tu línea se convierten allí en roles."
+    },
+    "discordRoles.title": {
+      "fr": "Vos rôles sur Discord",
+      "text": "Tus roles en Discord"
+    },
+    "discordRoles.text": {
+      "fr": "Rejoignez le serveur officiel MLBBDex en un clic : votre rang et votre voie principale y deviennent des rôles, mis à jour avec votre carte de profil Discord. Déjà membre ? Vos rôles sont simplement mis à jour.",
+      "text": "Únete al servidor oficial de MLBBDex en un clic: tu rango y tu línea principal se convierten allí en roles, actualizados con tu tarjeta de perfil de Discord. ¿Ya eres miembro? Tus roles simplemente se actualizan."
+    },
+    "pages.discordCard.linkedRole.joined": {
+      "fr": "Vous êtes sur le serveur Discord MLBBDex. Pour y obtenir vos rôles de rang et de voie, connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord.",
+      "text": "Ya estás en el servidor de Discord de MLBBDex. Para obtener allí tus roles de rango y línea, inicia sesión con tu cuenta de juego en esta página y vincúlale tu tarjeta de perfil de Discord."
+    },
+    "pages.discordCard.linkedRole.joinFailed": {
+      "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
+      "text": "No pudimos añadirte al servidor de Discord de MLBBDex. Vuelve a intentarlo en un momento o únete con la invitación."
     }
   },
   "id": {
@@ -23059,6 +23223,90 @@
     "prose.gdpr.retention.sessions": {
       "fr": "Sessions : le jeton du compte de jeu jusqu'à son expiration (7 jours au plus), dans le cookie, et sur le serveur si vous reliez une carte /profile ; la session Discord, 7 jours.",
       "text": "Sesi: token akun game hingga habis masa berlakunya (paling lama 7 hari), di cookie, dan di server jika Anda menautkan kartu /profile; sesi Discord, 7 hari."
+    },
+    "pages.admin.myServers": {
+      "fr": "Mes serveurs",
+      "text": "Server saya"
+    },
+    "pages.botAdmin.editSettings": {
+      "fr": "Modifier les réglages",
+      "text": "Ubah pengaturan"
+    },
+    "pages.botAdmin.settingsLead": {
+      "fr": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
+      "text": "Untuk mengubahnya, buka dasbor server (perlu izin Kelola Server)."
+    },
+    "memberDay.label": {
+      "fr": "Votre journée",
+      "text": "Harimu"
+    },
+    "memberDay.hello": {
+      "fr": "Bon retour, {name}",
+      "text": "Selamat datang kembali, {name}"
+    },
+    "memberDay.helloAnon": {
+      "fr": "Bon retour",
+      "text": "Selamat datang kembali"
+    },
+    "memberDay.level": {
+      "fr": "Niveau {n}",
+      "text": "Level {n}"
+    },
+    "memberDay.celestial": {
+      "fr": "Niveau céleste {n}",
+      "text": "Level Celestial {n}"
+    },
+    "memberDay.noStreak": {
+      "fr": "Pas de série en cours",
+      "text": "Belum ada streak"
+    },
+    "memberDay.streak1": {
+      "fr": "Série de 1 jour",
+      "text": "Streak 1 hari"
+    },
+    "memberDay.streak": {
+      "fr": "Série de {n} jours",
+      "text": "Streak {n} hari"
+    },
+    "memberDay.best": {
+      "fr": "record : {n}",
+      "text": "rekor: {n}"
+    },
+    "memberDay.left": {
+      "fr": "Pas encore joués aujourd'hui",
+      "text": "Belum dimainkan hari ini"
+    },
+    "memberDay.allDone": {
+      "fr": "Tous les jeux du jour sont faits. À demain !",
+      "text": "Semua game hari ini sudah selesai. Sampai besok!"
+    },
+    "memberDay.account": {
+      "fr": "Mon compte",
+      "text": "Akun saya"
+    },
+    "discordRoles.join": {
+      "fr": "Rejoindre avec mes rôles",
+      "text": "Gabung dengan peranku"
+    },
+    "discordRoles.hint": {
+      "fr": "Rejoignez le serveur Discord officiel en un clic : votre rang et votre voie y deviennent des rôles.",
+      "text": "Gabung ke server Discord resmi dengan satu klik: rank dan lane-mu jadi peran di sana."
+    },
+    "discordRoles.title": {
+      "fr": "Vos rôles sur Discord",
+      "text": "Peranmu di Discord"
+    },
+    "discordRoles.text": {
+      "fr": "Rejoignez le serveur officiel MLBBDex en un clic : votre rang et votre voie principale y deviennent des rôles, mis à jour avec votre carte de profil Discord. Déjà membre ? Vos rôles sont simplement mis à jour.",
+      "text": "Gabung ke server resmi MLBBDex dengan satu klik: rank dan lane utamamu jadi peran di sana, selalu mengikuti kartu profil Discord-mu. Sudah jadi anggota? Peranmu cukup diperbarui."
+    },
+    "pages.discordCard.linkedRole.joined": {
+      "fr": "Vous êtes sur le serveur Discord MLBBDex. Pour y obtenir vos rôles de rang et de voie, connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord.",
+      "text": "Kamu sudah ada di server Discord MLBBDex. Untuk mendapatkan peran rank dan lane di sana, masuk dengan akun game di halaman ini lalu tautkan kartu profil Discord-mu."
+    },
+    "pages.discordCard.linkedRole.joinFailed": {
+      "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
+      "text": "Kami tidak bisa menambahkanmu ke server Discord MLBBDex. Coba lagi sebentar lagi, atau gabung lewat undangan."
     }
   },
   "it": {
@@ -28729,6 +28977,90 @@
     "prose.bot.servers": {
       "fr": "pour chaque serveur où le bot est présent : son nom et ses réglages ;",
       "text": "per ciascun server dove è presente il bot: il suo nome e le impostazioni;"
+    },
+    "pages.admin.myServers": {
+      "fr": "Mes serveurs",
+      "text": "I miei server"
+    },
+    "pages.botAdmin.editSettings": {
+      "fr": "Modifier les réglages",
+      "text": "Modifica impostazioni"
+    },
+    "pages.botAdmin.settingsLead": {
+      "fr": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
+      "text": "Per modificarle, apri la dashboard del server (serve il permesso Gestisci server)."
+    },
+    "memberDay.label": {
+      "fr": "Votre journée",
+      "text": "La tua giornata"
+    },
+    "memberDay.hello": {
+      "fr": "Bon retour, {name}",
+      "text": "Ciao di nuovo, {name}"
+    },
+    "memberDay.helloAnon": {
+      "fr": "Bon retour",
+      "text": "Ciao di nuovo"
+    },
+    "memberDay.level": {
+      "fr": "Niveau {n}",
+      "text": "Livello {n}"
+    },
+    "memberDay.celestial": {
+      "fr": "Niveau céleste {n}",
+      "text": "Livello celeste {n}"
+    },
+    "memberDay.noStreak": {
+      "fr": "Pas de série en cours",
+      "text": "Nessuna serie in corso"
+    },
+    "memberDay.streak1": {
+      "fr": "Série de 1 jour",
+      "text": "Serie di 1 giorno"
+    },
+    "memberDay.streak": {
+      "fr": "Série de {n} jours",
+      "text": "Serie di {n} giorni"
+    },
+    "memberDay.best": {
+      "fr": "record : {n}",
+      "text": "record: {n}"
+    },
+    "memberDay.left": {
+      "fr": "Pas encore joués aujourd'hui",
+      "text": "Non ancora giocati oggi"
+    },
+    "memberDay.allDone": {
+      "fr": "Tous les jeux du jour sont faits. À demain !",
+      "text": "Hai finito tutti i giochi di oggi. A domani!"
+    },
+    "memberDay.account": {
+      "fr": "Mon compte",
+      "text": "Il mio account"
+    },
+    "discordRoles.join": {
+      "fr": "Rejoindre avec mes rôles",
+      "text": "Entra con i miei ruoli"
+    },
+    "discordRoles.hint": {
+      "fr": "Rejoignez le serveur Discord officiel en un clic : votre rang et votre voie y deviennent des rôles.",
+      "text": "Entra nel server Discord ufficiale con un clic: il tuo rango e la tua lane diventano ruoli."
+    },
+    "discordRoles.title": {
+      "fr": "Vos rôles sur Discord",
+      "text": "I tuoi ruoli su Discord"
+    },
+    "discordRoles.text": {
+      "fr": "Rejoignez le serveur officiel MLBBDex en un clic : votre rang et votre voie principale y deviennent des rôles, mis à jour avec votre carte de profil Discord. Déjà membre ? Vos rôles sont simplement mis à jour.",
+      "text": "Entra nel server ufficiale di MLBBDex con un clic: il tuo rango e la tua lane principale diventano ruoli, aggiornati con la tua scheda profilo Discord. Sei già membro? I tuoi ruoli vengono semplicemente aggiornati."
+    },
+    "pages.discordCard.linkedRole.joined": {
+      "fr": "Vous êtes sur le serveur Discord MLBBDex. Pour y obtenir vos rôles de rang et de voie, connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord.",
+      "text": "Sei nel server Discord di MLBBDex. Per ottenere lì i ruoli di rango e di lane, accedi con il tuo account di gioco in questa pagina e collegagli la tua scheda profilo Discord."
+    },
+    "pages.discordCard.linkedRole.joinFailed": {
+      "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
+      "text": "Non è stato possibile aggiungerti al server Discord di MLBBDex. Riprova tra poco, oppure entra con l'invito."
     }
   },
   "fil": {
@@ -44755,6 +45087,90 @@
     "pages.bot.extras.languagesTitle": {
       "fr": "En anglais",
       "text": "Sa English"
+    },
+    "pages.admin.myServers": {
+      "fr": "Mes serveurs",
+      "text": "Aking mga server"
+    },
+    "pages.botAdmin.editSettings": {
+      "fr": "Modifier les réglages",
+      "text": "Baguhin ang settings"
+    },
+    "pages.botAdmin.settingsLead": {
+      "fr": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
+      "text": "Para baguhin ang mga ito, buksan ang dashboard ng server (kailangan ang pahintulot na Manage Server)."
+    },
+    "memberDay.label": {
+      "fr": "Votre journée",
+      "text": "Ang araw mo"
+    },
+    "memberDay.hello": {
+      "fr": "Bon retour, {name}",
+      "text": "Maligayang pagbabalik, {name}"
+    },
+    "memberDay.helloAnon": {
+      "fr": "Bon retour",
+      "text": "Maligayang pagbabalik"
+    },
+    "memberDay.level": {
+      "fr": "Niveau {n}",
+      "text": "Level {n}"
+    },
+    "memberDay.celestial": {
+      "fr": "Niveau céleste {n}",
+      "text": "Celestial level {n}"
+    },
+    "memberDay.noStreak": {
+      "fr": "Pas de série en cours",
+      "text": "Walang streak ngayon"
+    },
+    "memberDay.streak1": {
+      "fr": "Série de 1 jour",
+      "text": "1 araw na streak"
+    },
+    "memberDay.streak": {
+      "fr": "Série de {n} jours",
+      "text": "{n} araw na streak"
+    },
+    "memberDay.best": {
+      "fr": "record : {n}",
+      "text": "pinakamahaba: {n}"
+    },
+    "memberDay.left": {
+      "fr": "Pas encore joués aujourd'hui",
+      "text": "Hindi pa nalalaro ngayon"
+    },
+    "memberDay.allDone": {
+      "fr": "Tous les jeux du jour sont faits. À demain !",
+      "text": "Tapos na ang lahat ng laro ngayon. Kita tayo bukas!"
+    },
+    "memberDay.account": {
+      "fr": "Mon compte",
+      "text": "Ang aking account"
+    },
+    "discordRoles.join": {
+      "fr": "Rejoindre avec mes rôles",
+      "text": "Sumali kasama ang roles ko"
+    },
+    "discordRoles.hint": {
+      "fr": "Rejoignez le serveur Discord officiel en un clic : votre rang et votre voie y deviennent des rôles.",
+      "text": "Sumali sa opisyal na Discord server sa isang click: magiging roles doon ang rank at lane mo."
+    },
+    "discordRoles.title": {
+      "fr": "Vos rôles sur Discord",
+      "text": "Ang roles mo sa Discord"
+    },
+    "discordRoles.text": {
+      "fr": "Rejoignez le serveur officiel MLBBDex en un clic : votre rang et votre voie principale y deviennent des rôles, mis à jour avec votre carte de profil Discord. Déjà membre ? Vos rôles sont simplement mis à jour.",
+      "text": "Sumali sa opisyal na MLBBDex server sa isang click: magiging roles doon ang rank at main lane mo, na sumusunod sa Discord profile card mo. Member ka na? Maa-update lang ang roles mo."
+    },
+    "pages.discordCard.linkedRole.joined": {
+      "fr": "Vous êtes sur le serveur Discord MLBBDex. Pour y obtenir vos rôles de rang et de voie, connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord.",
+      "text": "Nasa MLBBDex Discord server ka na. Para makuha roon ang rank at lane roles mo, mag-sign in gamit ang game account mo sa page na ito at i-link dito ang Discord profile card mo."
+    },
+    "pages.discordCard.linkedRole.joinFailed": {
+      "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
+      "text": "Hindi ka namin naidagdag sa MLBBDex Discord server. Subukan ulit mamaya, o sumali gamit ang invite."
     }
   },
   "th": {
@@ -59669,6 +60085,90 @@
     "pages.bot.extras.languagesTitle": {
       "fr": "En anglais",
       "text": "ภาษาอังกฤษ"
+    },
+    "pages.admin.myServers": {
+      "fr": "Mes serveurs",
+      "text": "เซิร์ฟเวอร์ของฉัน"
+    },
+    "pages.botAdmin.editSettings": {
+      "fr": "Modifier les réglages",
+      "text": "แก้ไขการตั้งค่า"
+    },
+    "pages.botAdmin.settingsLead": {
+      "fr": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
+      "text": "หากต้องการแก้ไข ให้เปิดแดชบอร์ดของเซิร์ฟเวอร์ (ต้องมีสิทธิ์จัดการเซิร์ฟเวอร์)"
+    },
+    "memberDay.label": {
+      "fr": "Votre journée",
+      "text": "วันนี้ของคุณ"
+    },
+    "memberDay.hello": {
+      "fr": "Bon retour, {name}",
+      "text": "ยินดีต้อนรับกลับ {name}"
+    },
+    "memberDay.helloAnon": {
+      "fr": "Bon retour",
+      "text": "ยินดีต้อนรับกลับ"
+    },
+    "memberDay.level": {
+      "fr": "Niveau {n}",
+      "text": "เลเวล {n}"
+    },
+    "memberDay.celestial": {
+      "fr": "Niveau céleste {n}",
+      "text": "ระดับสวรรค์ {n}"
+    },
+    "memberDay.noStreak": {
+      "fr": "Pas de série en cours",
+      "text": "ยังไม่มีสตรีค"
+    },
+    "memberDay.streak1": {
+      "fr": "Série de 1 jour",
+      "text": "สตรีค 1 วัน"
+    },
+    "memberDay.streak": {
+      "fr": "Série de {n} jours",
+      "text": "สตรีค {n} วัน"
+    },
+    "memberDay.best": {
+      "fr": "record : {n}",
+      "text": "สถิติสูงสุด: {n}"
+    },
+    "memberDay.left": {
+      "fr": "Pas encore joués aujourd'hui",
+      "text": "วันนี้ยังไม่ได้เล่น"
+    },
+    "memberDay.allDone": {
+      "fr": "Tous les jeux du jour sont faits. À demain !",
+      "text": "เล่นเกมประจำวันครบแล้ว พรุ่งนี้เจอกันใหม่!"
+    },
+    "memberDay.account": {
+      "fr": "Mon compte",
+      "text": "บัญชีของฉัน"
+    },
+    "discordRoles.join": {
+      "fr": "Rejoindre avec mes rôles",
+      "text": "เข้าร่วมพร้อมบทบาทของฉัน"
+    },
+    "discordRoles.hint": {
+      "fr": "Rejoignez le serveur Discord officiel en un clic : votre rang et votre voie y deviennent des rôles.",
+      "text": "เข้าร่วมเซิร์ฟเวอร์ Discord ทางการในคลิกเดียว แรงก์และเลนของคุณจะกลายเป็นบทบาทในเซิร์ฟเวอร์"
+    },
+    "discordRoles.title": {
+      "fr": "Vos rôles sur Discord",
+      "text": "บทบาทของคุณบน Discord"
+    },
+    "discordRoles.text": {
+      "fr": "Rejoignez le serveur officiel MLBBDex en un clic : votre rang et votre voie principale y deviennent des rôles, mis à jour avec votre carte de profil Discord. Déjà membre ? Vos rôles sont simplement mis à jour.",
+      "text": "เข้าร่วมเซิร์ฟเวอร์ทางการของ MLBBDex ในคลิกเดียว แรงก์และเลนหลักของคุณจะกลายเป็นบทบาทในเซิร์ฟเวอร์ และอัปเดตตามการ์ดโปรไฟล์ Discord ของคุณ เป็นสมาชิกอยู่แล้ว? บทบาทของคุณจะถูกอัปเดตเท่านั้น"
+    },
+    "pages.discordCard.linkedRole.joined": {
+      "fr": "Vous êtes sur le serveur Discord MLBBDex. Pour y obtenir vos rôles de rang et de voie, connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord.",
+      "text": "คุณอยู่ในเซิร์ฟเวอร์ Discord ของ MLBBDex แล้ว หากต้องการรับบทบาทแรงก์และเลน ให้เข้าสู่ระบบด้วยบัญชีเกมในหน้านี้ แล้วเชื่อมการ์ดโปรไฟล์ Discord เข้ากับบัญชี"
+    },
+    "pages.discordCard.linkedRole.joinFailed": {
+      "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
+      "text": "ไม่สามารถเพิ่มคุณเข้าเซิร์ฟเวอร์ Discord ของ MLBBDex ได้ ลองอีกครั้งในอีกสักครู่ หรือเข้าร่วมด้วยคำเชิญ"
     }
   },
   "pt": {
@@ -72583,6 +73083,90 @@
     "prose.bot.servers": {
       "fr": "pour chaque serveur où le bot est présent : son nom et ses réglages ;",
       "text": "para cada servidor onde o bot está presente: seu nome e configurações;"
+    },
+    "pages.admin.myServers": {
+      "fr": "Mes serveurs",
+      "text": "Meus servidores"
+    },
+    "pages.botAdmin.editSettings": {
+      "fr": "Modifier les réglages",
+      "text": "Editar configurações"
+    },
+    "pages.botAdmin.settingsLead": {
+      "fr": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
+      "text": "Para alterá-las, abra o painel do servidor (é preciso a permissão Gerenciar servidor)."
+    },
+    "memberDay.label": {
+      "fr": "Votre journée",
+      "text": "Seu dia"
+    },
+    "memberDay.hello": {
+      "fr": "Bon retour, {name}",
+      "text": "Que bom te ver de novo, {name}"
+    },
+    "memberDay.helloAnon": {
+      "fr": "Bon retour",
+      "text": "Que bom te ver de novo"
+    },
+    "memberDay.level": {
+      "fr": "Niveau {n}",
+      "text": "Nível {n}"
+    },
+    "memberDay.celestial": {
+      "fr": "Niveau céleste {n}",
+      "text": "Nível celestial {n}"
+    },
+    "memberDay.noStreak": {
+      "fr": "Pas de série en cours",
+      "text": "Nenhuma sequência em andamento"
+    },
+    "memberDay.streak1": {
+      "fr": "Série de 1 jour",
+      "text": "Sequência de 1 dia"
+    },
+    "memberDay.streak": {
+      "fr": "Série de {n} jours",
+      "text": "Sequência de {n} dias"
+    },
+    "memberDay.best": {
+      "fr": "record : {n}",
+      "text": "recorde: {n}"
+    },
+    "memberDay.left": {
+      "fr": "Pas encore joués aujourd'hui",
+      "text": "Ainda não jogados hoje"
+    },
+    "memberDay.allDone": {
+      "fr": "Tous les jeux du jour sont faits. À demain !",
+      "text": "Você já jogou todos os jogos de hoje. Até amanhã!"
+    },
+    "memberDay.account": {
+      "fr": "Mon compte",
+      "text": "Minha conta"
+    },
+    "discordRoles.join": {
+      "fr": "Rejoindre avec mes rôles",
+      "text": "Entrar com meus cargos"
+    },
+    "discordRoles.hint": {
+      "fr": "Rejoignez le serveur Discord officiel en un clic : votre rang et votre voie y deviennent des rôles.",
+      "text": "Entre no servidor oficial do Discord com um clique: seu elo e sua lane viram cargos lá."
+    },
+    "discordRoles.title": {
+      "fr": "Vos rôles sur Discord",
+      "text": "Seus cargos no Discord"
+    },
+    "discordRoles.text": {
+      "fr": "Rejoignez le serveur officiel MLBBDex en un clic : votre rang et votre voie principale y deviennent des rôles, mis à jour avec votre carte de profil Discord. Déjà membre ? Vos rôles sont simplement mis à jour.",
+      "text": "Entre no servidor oficial do MLBBDex com um clique: seu elo e sua lane principal viram cargos lá, atualizados com seu cartão de perfil do Discord. Já é membro? Seus cargos são só atualizados."
+    },
+    "pages.discordCard.linkedRole.joined": {
+      "fr": "Vous êtes sur le serveur Discord MLBBDex. Pour y obtenir vos rôles de rang et de voie, connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord.",
+      "text": "Você está no servidor do MLBBDex no Discord. Para receber lá seus cargos de elo e de lane, entre com sua conta de jogo nesta página e vincule a ela seu cartão de perfil do Discord."
+    },
+    "pages.discordCard.linkedRole.joinFailed": {
+      "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
+      "text": "Não foi possível adicionar você ao servidor do MLBBDex no Discord. Tente de novo daqui a pouco ou entre pelo convite."
     }
   },
   "ru": {
@@ -86969,6 +87553,90 @@
     "pages.bot.extras.languagesText": {
       "fr": "Commandes et réponses en anglais, sur tous les serveurs. Le site, lui, reste dans votre langue.",
       "text": "Команды и ответы на английском, на любом сервере. Сам сайт остаётся на вашем языке."
+    },
+    "pages.admin.myServers": {
+      "fr": "Mes serveurs",
+      "text": "Мои серверы"
+    },
+    "pages.botAdmin.editSettings": {
+      "fr": "Modifier les réglages",
+      "text": "Изменить настройки"
+    },
+    "pages.botAdmin.settingsLead": {
+      "fr": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
+      "text": "Чтобы изменить их, откройте панель сервера (нужно право «Управлять сервером»)."
+    },
+    "memberDay.label": {
+      "fr": "Votre journée",
+      "text": "Ваш день"
+    },
+    "memberDay.hello": {
+      "fr": "Bon retour, {name}",
+      "text": "С возвращением, {name}"
+    },
+    "memberDay.helloAnon": {
+      "fr": "Bon retour",
+      "text": "С возвращением"
+    },
+    "memberDay.level": {
+      "fr": "Niveau {n}",
+      "text": "Уровень {n}"
+    },
+    "memberDay.celestial": {
+      "fr": "Niveau céleste {n}",
+      "text": "Небесный уровень {n}"
+    },
+    "memberDay.noStreak": {
+      "fr": "Pas de série en cours",
+      "text": "Серии пока нет"
+    },
+    "memberDay.streak1": {
+      "fr": "Série de 1 jour",
+      "text": "Серия: 1 день"
+    },
+    "memberDay.streak": {
+      "fr": "Série de {n} jours",
+      "text": "Серия: {n} дн."
+    },
+    "memberDay.best": {
+      "fr": "record : {n}",
+      "text": "рекорд: {n}"
+    },
+    "memberDay.left": {
+      "fr": "Pas encore joués aujourd'hui",
+      "text": "Ещё не сыграно сегодня"
+    },
+    "memberDay.allDone": {
+      "fr": "Tous les jeux du jour sont faits. À demain !",
+      "text": "Все игры дня пройдены. До завтра!"
+    },
+    "memberDay.account": {
+      "fr": "Mon compte",
+      "text": "Мой аккаунт"
+    },
+    "discordRoles.join": {
+      "fr": "Rejoindre avec mes rôles",
+      "text": "Вступить с моими ролями"
+    },
+    "discordRoles.hint": {
+      "fr": "Rejoignez le serveur Discord officiel en un clic : votre rang et votre voie y deviennent des rôles.",
+      "text": "Вступите на официальный Discord-сервер в один клик: ваш ранг и лайн станут там ролями."
+    },
+    "discordRoles.title": {
+      "fr": "Vos rôles sur Discord",
+      "text": "Ваши роли в Discord"
+    },
+    "discordRoles.text": {
+      "fr": "Rejoignez le serveur officiel MLBBDex en un clic : votre rang et votre voie principale y deviennent des rôles, mis à jour avec votre carte de profil Discord. Déjà membre ? Vos rôles sont simplement mis à jour.",
+      "text": "Вступите на официальный сервер MLBBDex в один клик: ваш ранг и основной лайн станут там ролями и будут обновляться вместе с карточкой профиля Discord. Уже на сервере? Роли просто обновятся."
+    },
+    "pages.discordCard.linkedRole.joined": {
+      "fr": "Vous êtes sur le serveur Discord MLBBDex. Pour y obtenir vos rôles de rang et de voie, connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord.",
+      "text": "Вы на Discord-сервере MLBBDex. Чтобы получить там роли ранга и лайна, войдите на этой странице с игровым аккаунтом и привяжите к нему карточку профиля Discord."
+    },
+    "pages.discordCard.linkedRole.joinFailed": {
+      "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
+      "text": "Не удалось добавить вас на Discord-сервер MLBBDex. Попробуйте ещё раз чуть позже или вступите по приглашению."
     }
   }
 }

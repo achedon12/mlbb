@@ -4084,8 +4084,11 @@
         "mlbbdle": "L'MLBBdle del giorno, in modalità classica o abilità.",
         "quiz": "Il quiz del giorno, con pulsanti per rispondere.",
         "leaderboard": "La classifica del server nei giochi del giorno: oggi, questa settimana o di sempre.",
+        "levels": "I livelli di attività del server: classifica e impostazioni per gli amministratori. L'XP arriva dai giochi del giorno, dai pronostici e dai gruppi, mai dalla chat.",
+        "reminders": "Attiva o disattiva il messaggio privato serale quando la tua serie di giochi del giorno sta per finire.",
         "servertime": "L'ora del server di gioco e i conti alla rovescia dei reset.",
         "setup": "Link al pannello di controllo del server (serve il permesso Gestisci server).",
+        "recap": "Un riepilogo settimanale ogni domenica sera nel canale scelto (serve il permesso Gestisci server).",
         "help": "I comandi per categoria, ciascuno con un esempio.",
         "invite": "Il link per aggiungere il bot a un altro server.",
         "about": "Versione, numero di server, link al sito, al server di supporto e al voto.",
@@ -4547,7 +4550,8 @@
       "allServers": "Tutti i server",
       "serverId": "Identificatore",
       "settings": "Impostazioni",
-      "settingsLead": "Sola lettura: i gestori dei server li modificano dalla loro dashboard.",
+      "editSettings": "Modifica impostazioni",
+      "settingsLead": "Per modificarle, apri la dashboard del server (serve il permesso Gestisci server).",
       "off": "Disattivato",
       "failing": "in errore",
       "defaultChannel": "Canale predefinito",
@@ -5267,7 +5271,9 @@
         "link": "Manca un passo: accedi con il tuo account di gioco in questa pagina e collegagli la tua scheda profilo Discord. I tuoi ruoli collegati si aggiorneranno appena sarà collegata.",
         "outside": "I ruoli collegati di MLBBDex sono disponibili solo sul server Discord ufficiale di MLBBDex.",
         "join": "Entra nel server",
-        "failed": "Il collegamento con Discord non è riuscito. Riprova dal menu Ruoli collegati del server."
+        "failed": "Il collegamento con Discord non è riuscito. Riprova dal menu Ruoli collegati del server.",
+        "joined": "Sei nel server Discord di MLBBDex. Per ottenere lì i ruoli di rango e di lane, accedi con il tuo account di gioco in questa pagina e collegagli la tua scheda profilo Discord.",
+        "joinFailed": "Non è stato possibile aggiungerti al server Discord di MLBBDex. Riprova tra poco, oppure entra con l'invito."
       },
       "card": {
         "wins": "Vittorie",
@@ -5785,6 +5791,7 @@
       "title": "Amministrazione del sito",
       "loading": "Caricamento numeri…",
       "moderation": "Moderazione",
+      "myServers": "I miei server",
       "panels": {
         "site": "Sito",
         "bot": "Bot Discord"
@@ -7768,5 +7775,25 @@
     "afterMlbbdle": "Trovare ! MLBBDex è gratuito e senza pubblicità: un caffè aiuta a mantenerlo tale.",
     "afterQuiz": "Quiz completato! MLBBDex è gratuito e senza pubblicità: un caffè aiuta a mantenerlo tale.",
     "later": "Dopo"
+  },
+  "memberDay": {
+    "label": "La tua giornata",
+    "hello": "Ciao di nuovo, {name}",
+    "helloAnon": "Ciao di nuovo",
+    "level": "Livello {n}",
+    "celestial": "Livello celeste {n}",
+    "noStreak": "Nessuna serie in corso",
+    "streak1": "Serie di 1 giorno",
+    "streak": "Serie di {n} giorni",
+    "best": "record: {n}",
+    "left": "Non ancora giocati oggi",
+    "allDone": "Hai finito tutti i giochi di oggi. A domani!",
+    "account": "Il mio account"
+  },
+  "discordRoles": {
+    "join": "Entra con i miei ruoli",
+    "hint": "Entra nel server Discord ufficiale con un clic: il tuo rango e la tua lane diventano ruoli.",
+    "title": "I tuoi ruoli su Discord",
+    "text": "Entra nel server ufficiale di MLBBDex con un clic: il tuo rango e la tua lane principale diventano ruoli, aggiornati con la tua scheda profilo Discord. Sei già membro? I tuoi ruoli vengono semplicemente aggiornati."
   }
 }

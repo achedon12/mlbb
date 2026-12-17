@@ -137,6 +137,21 @@ model GuildSettings {
   patchThreadsOff      Boolean @default(false)
   patchThreadVersion   String? @db.VarChar(40)
 
+  /// The weekly recap, posted here on Sunday evening (Paris); null: off.
+  /// Set with the bot's `/recap` command.
+  weeklyRecapChannelId String? @db.VarChar(20)
+
+  /// Activity levels (any server, off by default): XP from the daily games,
+  /// predictions, `/lfg` and the weekly challenge, never from chat. Level-ups
+  /// at milestones are posted in `levelUpChannelId` (null: roles only).
+  /// `levelRoles`: `{ milestone: roleId }` the bot created or adopted, kept
+  /// by id so a renamed role is never created twice. `streakRemindersOn`:
+  /// members with a streak get one DM in the evening before it ends.
+  levelsOn          Boolean @default(false)
+  levelUpChannelId  String? @db.VarChar(20)
+  levelRoles        Json?
+  streakRemindersOn Boolean @default(false)
+
   /// The hourly daily-post round reads one hour's servers only.
   @@index([dailyHourUtc])
 }
@@ -324,6 +339,8 @@ model DailyResult {
   @@index([guildId, game, day])
   /// Players per day, in the admin panel.
   @@index([day])
+  /// A member's streak, every server together.
+  @@index([discordUserId, day])
 }
 
 /// A vote on a bot list (top.gg, discordbotlist.com), for the admin stats.
@@ -783,4 +800,41 @@ model WeeklyChallengeEntry {
   votes           Int      @default(0)
 
   @@id([week, discordUserId])
+}
+
+// ── Activity levels and daily game streak reminders (src/lib/community-levels) ──
+
+/// A member's level milestone in a server with levels on: `milestone` is
+/// the last one whose role (and post) the bot handled there. XP itself is
+/// global, computed from the activity. `claimUntil`: the bot works on a
+/// level-up until then, so a restart never posts twice.
+model CommunityLevel {
+  guildId       String    @db.VarChar(20)
+  discordUserId String    @db.VarChar(20)
+  milestone     Int       @default(0)
+  claimUntil    DateTime?
+  updatedAt     DateTime  @default(now())
+
+  @@id([guildId, discordUserId])
+}
+
+/// An `/lfg` post that players joined, credited once to its author (the
+/// post's row is deleted when the group closes).
+model LfgCredit {
+  messageId String   @id @db.VarChar(20)
+  guildId   String   @db.VarChar(20)
+  authorId  String   @db.VarChar(20)
+  createdAt DateTime @default(now())
+
+  @@index([authorId])
+  @@index([guildId])
+}
+
+/// A member's daily game streak reminders: `optOut` stops them; `lastDay`
+/// (UTC, the games' day) is the day of the last one, claimed before the DM.
+model StreakReminder {
+  discordUserId String   @id @db.VarChar(20)
+  optOut        Boolean  @default(false)
+  lastDay       String?  @db.VarChar(10)
+  updatedAt     DateTime @default(now())
 }

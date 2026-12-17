@@ -58,6 +58,8 @@ export const HELP_CATEGORIES: HelpCategory[] = [
       { key: "mlbbdle", example: [["guess", "Miya"]] },
       { key: "quiz" },
       { key: "leaderboard", example: [["game", "choices.game.quiz"], ["period", "choices.period.week"]] },
+      { key: "levels" },
+      { key: "reminders", example: [["on", "true"]] },
     ],
   },
   {
@@ -68,7 +70,7 @@ export const HELP_CATEGORIES: HelpCategory[] = [
   {
     key: "setup",
     emoji: "⚙️",
-    commands: [{ key: "setup" }, { key: "help" }, { key: "invite" }, { key: "about" }],
+    commands: [{ key: "setup" }, { key: "recap" }, { key: "help" }, { key: "invite" }, { key: "about" }],
   },
 ];
 

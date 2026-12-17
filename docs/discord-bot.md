@@ -161,6 +161,11 @@ Everything is free: no plans, no paywall, no payment code.
 - `DailyResult`: guildId, day, game (`mlbbdle-classic`, `mlbbdle-skill`,
   `quiz`), discordUserId, discordUserName, guesses/points, createdAt. Unique
   (guildId, day, game, discordUserId). For the server leaderboards.
+- `CommunityLevel` (guildId + discordUserId), `LfgCredit`, `StreakReminder`:
+  activity levels and streak reminders, see `src/lib/community-levels/`
+  (XP rules and curve in `logic.ts`). Off per server until `/levels setup`
+  (or the dashboard) turns them on (`GuildSettings.levelsOn`,
+  `levelUpChannelId`, `streakRemindersOn`, `levelRoles`).
 - `ProfileCard`: discordKey (PK, a hash of the Discord id), accountId
   (unique, the community's hash of the in-game id and server), public,
   showId, snapshot (JSON), snapshotAt, linkedAt. The `/profile` card, see
@@ -246,6 +251,11 @@ Everything is free: no plans, no paywall, no payment code.
   bot's hourly round reads this, never every server's settings.
 - `POST /api/bot/daily/results`, `GET /api/bot/daily/leaderboard?guild=&game=&period=day|week|all`
   (summed per player by the database; "all" reads the last 366 days).
+- `GET  /api/bot/levels?user=` (level, XP, streak) or `?guild=&user=[&home=1]`
+  (a server's leaderboard); `POST /api/bot/levels` `sync` / `done` /
+  `release` (level-ups, each claimed). `GET|POST /api/bot/guilds/:id/levels`
+  (the server's levels settings and roles). `GET /api/bot/streaks` (today's
+  reminders), `POST` `claim` (once per member and day) / `set` (opt in or out).
 - `GET  /api/bot/profile?user=&viewer=&locale=` → the `/profile` card of
   `user` asked by `viewer`, as `image/png`, or `{reason}` in JSON when
   there is none to show (`notLinked`, `stale`, `unavailable`,
@@ -292,9 +302,10 @@ Everything is free: no plans, no paywall, no payment code.
   `message` (the text being edited, or null), `member` `{id, username, avatar}`
   (the dashboard user), `guildName` and `memberCount` (from the site's
   database), it posts that message instead, pinging nobody.
-- `POST /internal/linked-roles` `{user, want, roles}` → `{member, roles,
-  added, removed}`: linked roles in the official server (`SUPPORT_GUILD_ID`,
-  404 without one); see "Linked roles".
+- `POST /internal/linked-roles` `{user, want, roles, join?}` → `{member, roles,
+  added, removed, joined?, guild?}`: linked roles in the official server
+  (`SUPPORT_GUILD_ID`, 404 without one); with `join` (the member's
+  `guilds.join` access token), someone outside is added first; see "Linked roles".
 - `GET  /internal/stats` → shards, ping, guild count, uptime, memory.
 
 ## Commands
@@ -494,6 +505,19 @@ pushes the values as above, signs the member in with Discord on the site,
 and lands on `/account?linkedRole=ok|link|outside|failed#discord-card`.
 Without a card (`link`), the account page is where they link it: the values
 follow as soon as they do.
+
+**Join with my roles**: for a signed-in member, a link on the account page,
+the home page's member block and the Discord invitation blocks opens
+`/api/discord/linked-role/join`: the same exchange, sealed with a `join`
+mark, for `identify guilds.join role_connections.write`, ending on the same
+callback (no other redirect to register). The bot adds a member who is not
+in the official server (`PUT /guilds/{SUPPORT_GUILD_ID}/members/{user}` with
+their access token; the token is never logged, the error is not passed on),
+then the roles and values follow as above. Values pushed: the member lands
+in the server on Discord (`discord.com/channels/{guild}`); no card yet:
+`/account?linkedRole=joined`; not added: `joinFailed`, with the invite. The
+bot needs Create Invite in the official server to add members. Clicks are
+counted as `Discord` / `Roles connect` (name: where the link sits).
 
 **Keeping them current**: every new snapshot (link, refresh on the account
 page, `/profile` reading fresh figures) and every change of the "public"

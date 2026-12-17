@@ -120,6 +120,15 @@ const tempVoiceSetting = z
   })
   .catch({ hubs: [] });
 
+/** Activity levels and streak reminders: off unless the server turned them on. */
+export const levelsSetting = z
+  .object({
+    on: z.boolean().catch(false),
+    channelId: snowflake.nullable().catch(null),
+    streakReminders: z.boolean().catch(false),
+  })
+  .catch({ on: false, channelId: null, streakReminders: false });
+
 export const guildSettings = unwrap(
   z.preprocess(
     // Settings may list the announcement types at the top level or under
@@ -140,11 +149,13 @@ export const guildSettings = unwrap(
       dailyDraftSpyChannelId: snowflake.nullable().catch(null),
       dailyExactGoldChannelId: snowflake.nullable().catch(null),
       dailyHourUtc: z.number().int().min(0).max(23).catch(12),
+      weeklyRecapChannelId: snowflake.nullable().catch(null),
       // Absent from an older site: off.
       welcome: greetingSetting.default({ channelId: null, message: null, failing: false }),
       goodbye: greetingSetting.default({ channelId: null, message: null, failing: false }),
       autoRoles: autoRoleSetting.default({ roleIds: [], botRoleIds: [], failing: false, configuredBy: null }),
       tempVoice: tempVoiceSetting.default({ hubs: [] }),
+      levels: levelsSetting.default({ on: false, channelId: null, streakReminders: false }),
     }),
   ),
 );
@@ -160,10 +171,12 @@ export const DEFAULT_SETTINGS: GuildSettings = {
   dailyDraftSpyChannelId: null,
   dailyExactGoldChannelId: null,
   dailyHourUtc: 12,
+  weeklyRecapChannelId: null,
   welcome: { channelId: null, message: null, failing: false },
   goodbye: { channelId: null, message: null, failing: false },
   autoRoles: { roleIds: [], botRoleIds: [], failing: false, configuredBy: null },
   tempVoice: { hubs: [] },
+  levels: { on: false, channelId: null, streakReminders: false },
 };
 
 /** A voice channel the bot created from a hub, as the site keeps it. */

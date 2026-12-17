@@ -4084,8 +4084,11 @@
         "mlbbdle": "Ang MLBBdle ngayong araw, sa classic o skill mode.",
         "quiz": "Ang quiz ngayong araw, may mga button para sumagot.",
         "leaderboard": "Ang leaderboard ng server para sa mga daily game, ayon sa araw, linggo o lahat ng panahon.",
+        "levels": "Ang mga activity level ng server: leaderboard, at mga setting para sa mga admin. Galing ang XP sa mga daily game, prediction at grupo, hindi sa chat.",
+        "reminders": "I-on o i-off ang DM sa gabi kapag malapit nang matapos ang iyong daily game streak.",
         "servertime": "Ang oras ng game server at mga countdown sa reset.",
         "setup": "Link sa dashboard ng server (kailangan ang Manage Server permission).",
+        "recap": "Isang lingguhang recap tuwing Linggo ng gabi sa channel na pipiliin mo (kailangan ang Manage Server permission).",
         "help": "Ang mga command ayon sa kategorya, may halimbawa para sa bawat isa.",
         "invite": "Ang link upang idagdag ang bot sa isa pang server.",
         "about": "Bersyon, bilang ng server, mga link sa site, sa support server at sa pagboto.",
@@ -4547,7 +4550,8 @@
       "allServers": "Lahat ng mga server",
       "serverId": "Identifier",
       "settings": "Mga setting",
-      "settingsLead": "Basahin lamang: pinapalitan sila ng mga tagapamahala ng server mula sa kanilang dashboard.",
+      "editSettings": "Baguhin ang settings",
+      "settingsLead": "Para baguhin ang mga ito, buksan ang dashboard ng server (kailangan ang pahintulot na Manage Server).",
       "off": "Naka-off",
       "failing": "pumapalya",
       "defaultChannel": "Default na channel",
@@ -5267,7 +5271,9 @@
         "link": "Isa pang hakbang: mag-sign in gamit ang game account mo sa page na ito at i-link dito ang Discord profile card mo. Susunod ang linked roles mo kapag naka-link na ito.",
         "outside": "Sa opisyal na MLBBDex Discord server lang available ang MLBBDex linked roles.",
         "join": "Sumali sa server",
-        "failed": "Hindi natuloy ang pag-link sa Discord. Subukan ulit mula sa Linked Roles menu ng server."
+        "failed": "Hindi natuloy ang pag-link sa Discord. Subukan ulit mula sa Linked Roles menu ng server.",
+        "joined": "Nasa MLBBDex Discord server ka na. Para makuha roon ang rank at lane roles mo, mag-sign in gamit ang game account mo sa page na ito at i-link dito ang Discord profile card mo.",
+        "joinFailed": "Hindi ka namin naidagdag sa MLBBDex Discord server. Subukan ulit mamaya, o sumali gamit ang invite."
       },
       "card": {
         "wins": "Panalo",
@@ -5785,6 +5791,7 @@
       "title": "Pangangasiwa ng site",
       "loading": "Naglo-load ng mga numero...",
       "moderation": "Moderation",
+      "myServers": "Aking mga server",
       "panels": {
         "site": "Site",
         "bot": "Discord bot"
@@ -7768,5 +7775,25 @@
     "afterMlbbdle": "Hanapin ! Ang MLBBEx ay libre at walang ad: ang isang kape ay nakakatulong na panatilihin itong ganoon.",
     "afterQuiz": "Tapos na ang pagsusulit! Ang MLBBEx ay libre at walang ad: ang isang kape ay nakakatulong na panatilihin itong ganoon.",
     "later": "Mamaya"
+  },
+  "memberDay": {
+    "label": "Ang araw mo",
+    "hello": "Maligayang pagbabalik, {name}",
+    "helloAnon": "Maligayang pagbabalik",
+    "level": "Level {n}",
+    "celestial": "Celestial level {n}",
+    "noStreak": "Walang streak ngayon",
+    "streak1": "1 araw na streak",
+    "streak": "{n} araw na streak",
+    "best": "pinakamahaba: {n}",
+    "left": "Hindi pa nalalaro ngayon",
+    "allDone": "Tapos na ang lahat ng laro ngayon. Kita tayo bukas!",
+    "account": "Ang aking account"
+  },
+  "discordRoles": {
+    "join": "Sumali kasama ang roles ko",
+    "hint": "Sumali sa opisyal na Discord server sa isang click: magiging roles doon ang rank at lane mo.",
+    "title": "Ang roles mo sa Discord",
+    "text": "Sumali sa opisyal na MLBBDex server sa isang click: magiging roles doon ang rank at main lane mo, na sumusunod sa Discord profile card mo. Member ka na? Maa-update lang ang roles mo."
   }
 }

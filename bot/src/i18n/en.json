@@ -170,6 +170,48 @@
         }
       }
     },
+    "levels": {
+      "name": "levels",
+      "description": "Activity levels: this server's leaderboard, and their settings",
+      "sub": {
+        "top": {
+          "name": "top",
+          "description": "This server's members by level and XP"
+        },
+        "setup": {
+          "name": "setup",
+          "description": "Turn levels and streak reminders on or off (Manage Server)"
+        }
+      },
+      "options": {
+        "enabled": {
+          "name": "enabled",
+          "description": "Levels and level roles in this server"
+        },
+        "channel": {
+          "name": "channel",
+          "description": "Where level-ups are posted"
+        },
+        "reminders": {
+          "name": "reminders",
+          "description": "A DM in the evening to members whose daily game streak is about to end"
+        },
+        "noPosts": {
+          "name": "no-posts",
+          "description": "Post no level-ups: roles only"
+        }
+      }
+    },
+    "reminders": {
+      "name": "reminders",
+      "description": "Turn your daily game streak reminders on or off",
+      "options": {
+        "on": {
+          "name": "on",
+          "description": "Get a DM in the evening when your streak is about to end"
+        }
+      }
+    },
     "servertime": {
       "name": "servertime",
       "description": "MLBB server time and countdowns to the daily and weekly resets"
@@ -187,6 +229,16 @@
     "setup": {
       "name": "setup",
       "description": "Set up MLBBDex here: patch and skin alerts, daily games, welcome messages"
+    },
+    "recap": {
+      "name": "recap",
+      "description": "Post a weekly recap here every Sunday evening (leave empty to turn it off)",
+      "options": {
+        "channel": {
+          "name": "channel",
+          "description": "Text channel for the recap (leave empty to turn it off)"
+        }
+      }
     },
     "help": {
       "name": "help",
@@ -593,6 +645,12 @@
       "body": "Choose the announcement channels and the daily games of this server on the dashboard.",
       "button": "Open the dashboard"
     },
+    "recap": {
+      "title": "Weekly recap",
+      "on": "Every Sunday at {hour}:00 (Paris time), the week's recap goes to {channel}: daily games podium, best esports predictors, the most picked hero in ranked and the server's figures. Run /recap with no channel to turn it off.",
+      "off": "The weekly recap is off here. Run /recap with a channel to turn it on.",
+      "cannotPost": "⚠️ Dex cannot post there yet: give him View Channel, Send Messages and Embed Links in that channel."
+    },
     "help": {
       "title": "MLBBDex commands",
       "intro": "Mobile Legends: Bang Bang in your server: hero sheets, builds and counters measured on ranked games, the tier list, patch notes and daily games. Free.",
@@ -913,6 +971,63 @@
       "howPoints": "Points: MLBBdle 10 for a first-guess find, 1 less per extra guess (3 at least); quiz 2 per right answer. Played here with /mlbbdle and /quiz.",
       "empty": "Nobody played the daily games here last week. This week's podium is open: /mlbbdle and /quiz!",
       "role": "Champion of the week"
+    },
+    "recap": {
+      "title": "📅 Week in review · {from} to {to}",
+      "intro": "What happened on the server this week. See you next week!",
+      "empty": "A quiet week on the server. Play /mlbbdle, predict the next esports matches or join the weekly challenge to make the next recap!",
+      "dailyTitle": "🎮 Daily games",
+      "points": "**{points}** pts",
+      "dailyNote": "Final podium and role on Monday morning.",
+      "predictionsTitle": "🔮 Best predictors",
+      "predictorLine": "**{points}** pts · {correct}/{played} right",
+      "challengeTitle": "📸 Weekly challenge",
+      "challengeLine": "{name} wins with {votes}. Congratulations!",
+      "vote": "**1** vote",
+      "votes": "**{count}** votes",
+      "heroTitle": "🔥 Most picked hero in ranked",
+      "heroLine": "{hero} · {rate} pick rate this week",
+      "serverTitle": "👥 Server",
+      "members": "Members: **{count}**{change}",
+      "lfg": "LFG posts: **{count}**",
+      "tickets": "Tickets solved: **{count}**",
+      "button": "Open MLBBDex"
+    },
+    "levels": {
+      "roles": {
+        "5": "Lv 5 · Rookie",
+        "10": "Lv 10 · Regular",
+        "20": "Lv 20 · Veteran",
+        "35": "Lv 35 · Expert",
+        "50": "Lv 50 · Hall of Fame"
+      },
+      "profileTitle": "{name}'s activity",
+      "profileLevel": "**Level {level}** · {xp} XP",
+      "streakToday": "🔥 {days}-day daily game streak, today played",
+      "streakOpen": "🔥 {days}-day daily game streak: play today to keep it",
+      "streakNone": "No daily game streak yet: /mlbbdle and /quiz start one.",
+      "boardTitle": "📈 Levels · {server}",
+      "boardLine": "Level **{level}** · {xp} XP",
+      "boardEmpty": "Nobody has earned XP here yet. Play /mlbbdle and /quiz to start!",
+      "me": "You: #{rank}, level {level} ({xp} XP).",
+      "meNone": "You have no XP here yet.",
+      "how": "XP comes from activity, never from chat: 10 per daily game (+5 for an MLBBdle found in 3 guesses, +2 per right quiz answer), 15 per right esports prediction (+10 for the exact score), 20 per /lfg group that players joined (2 a day), 25 per weekly challenge entry (+75 for a win). Roles at levels 5, 10, 20, 35 and 50.",
+      "off": "Levels are off in this server. Someone with Manage Server can turn them on with /levels setup.",
+      "levelUp": "🎉 {user} reached **level {level}** and earns the {role} role!",
+      "setupTitle": "Levels and streak reminders",
+      "setupLevels": "Levels",
+      "setupChannel": "Level-up posts",
+      "setupReminders": "Streak reminders",
+      "rolesOnly": "None (roles only)",
+      "needsManageRoles": "The bot needs Manage Roles, with its role above the level roles, to give them."
+    },
+    "streaks": {
+      "title": "🔥 Your {days}-day streak is on the line",
+      "body": "You have played the daily games {days} days in a row. Today's game is still waiting: your streak ends {end}.",
+      "play": "Play now",
+      "stop": "Stop these reminders",
+      "turnedOn": "Streak reminders on: one DM in the evening when your streak is about to end (in servers that use them).",
+      "turnedOff": "Streak reminders off. Turn them back on anytime with /reminders on:True."
     }
   },
   "events": {

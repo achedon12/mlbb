@@ -4084,8 +4084,11 @@
         "mlbbdle": "MLBBdle hari ini, mode klasik atau skill.",
         "quiz": "Kuis hari ini, dengan tombol untuk menjawab.",
         "leaderboard": "Leaderboard server untuk game harian: hari ini, minggu ini, atau sepanjang masa.",
+        "levels": "Level aktivitas server: papan peringkat, dan pengaturan untuk admin. XP berasal dari game harian, prediksi, dan grup, bukan dari chat.",
+        "reminders": "Aktifkan atau matikan DM malam hari saat streak game harianmu akan berakhir.",
         "servertime": "Waktu server game dan hitung mundur reset.",
         "setup": "Link ke dasbor server (perlu izin Kelola Server).",
+        "recap": "Rekap mingguan setiap Minggu malam di saluran pilihanmu (perlu izin Kelola Server).",
         "help": "Perintah per kategori, masing-masing dengan contoh.",
         "invite": "Link untuk menambahkan bot ke server lain.",
         "about": "Versi, jumlah server, link ke situs, server bantuan, dan vote.",
@@ -4547,7 +4550,8 @@
       "allServers": "Semua server",
       "serverId": "Pengidentifikasi",
       "settings": "Pengaturan",
-      "settingsLead": "Hanya baca: manajer server mengubahnya dari dasbor mereka.",
+      "editSettings": "Ubah pengaturan",
+      "settingsLead": "Untuk mengubahnya, buka dasbor server (perlu izin Kelola Server).",
       "off": "Nonaktif",
       "failing": "gagal",
       "defaultChannel": "Channel bawaan",
@@ -5267,7 +5271,9 @@
         "link": "Satu langkah lagi: masuk dengan akun game di halaman ini lalu tautkan kartu profil Discord-mu. Peran tertautmu akan mengikuti begitu kartu ditautkan.",
         "outside": "Peran tertaut MLBBDex hanya tersedia di server Discord resmi MLBBDex.",
         "join": "Gabung ke server",
-        "failed": "Penautan dengan Discord gagal. Coba lagi dari menu Peran Tertaut di server."
+        "failed": "Penautan dengan Discord gagal. Coba lagi dari menu Peran Tertaut di server.",
+        "joined": "Kamu sudah ada di server Discord MLBBDex. Untuk mendapatkan peran rank dan lane di sana, masuk dengan akun game di halaman ini lalu tautkan kartu profil Discord-mu.",
+        "joinFailed": "Kami tidak bisa menambahkanmu ke server Discord MLBBDex. Coba lagi sebentar lagi, atau gabung lewat undangan."
       },
       "card": {
         "wins": "Menang",
@@ -5785,6 +5791,7 @@
       "title": "Administrasi situs",
       "loading": "Memuat nomor…",
       "moderation": "Moderasi",
+      "myServers": "Server saya",
       "panels": {
         "site": "Situs",
         "bot": "Bot Discord"
@@ -7768,5 +7775,25 @@
     "afterMlbbdle": "Menemukan ! MLBBDex gratis dan bebas iklan: kopi membantu menjaganya tetap seperti itu.",
     "afterQuiz": "Kuis selesai! MLBBDex gratis dan bebas iklan: kopi membantu menjaganya tetap seperti itu.",
     "later": "Nanti"
+  },
+  "memberDay": {
+    "label": "Harimu",
+    "hello": "Selamat datang kembali, {name}",
+    "helloAnon": "Selamat datang kembali",
+    "level": "Level {n}",
+    "celestial": "Level Celestial {n}",
+    "noStreak": "Belum ada streak",
+    "streak1": "Streak 1 hari",
+    "streak": "Streak {n} hari",
+    "best": "rekor: {n}",
+    "left": "Belum dimainkan hari ini",
+    "allDone": "Semua game hari ini sudah selesai. Sampai besok!",
+    "account": "Akun saya"
+  },
+  "discordRoles": {
+    "join": "Gabung dengan peranku",
+    "hint": "Gabung ke server Discord resmi dengan satu klik: rank dan lane-mu jadi peran di sana.",
+    "title": "Peranmu di Discord",
+    "text": "Gabung ke server resmi MLBBDex dengan satu klik: rank dan lane utamamu jadi peran di sana, selalu mengikuti kartu profil Discord-mu. Sudah jadi anggota? Peranmu cukup diperbarui."
   }
 }

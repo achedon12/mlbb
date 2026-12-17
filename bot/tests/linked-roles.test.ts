@@ -27,7 +27,7 @@ describe("linked role planning", () => {
 });
 
 /** A server in memory, behind the REST calls the module makes. */
-function fakeGuild(o: { member?: string[] | null; roles?: string[]; refuseCreate?: boolean; refuseAssign?: boolean }) {
+function fakeGuild(o: { member?: string[] | null; roles?: string[]; refuseCreate?: boolean; refuseAssign?: boolean; refuseJoin?: boolean }) {
   const roles = new Set(o.roles ?? []);
   const held = new Set(o.member ?? []);
   let next = 400000000000000000n;
@@ -50,8 +50,14 @@ function fakeGuild(o: { member?: string[] | null; roles?: string[]; refuseCreate
       roles.add(id);
       return { id };
     },
-    put: async (route: string) => {
+    put: async (route: string, options?: { body?: { access_token?: string } }) => {
       calls.push(`PUT ${route}`);
+      if (route === `/guilds/${GUILD}/members/${USER}`) {
+        if (o.refuseJoin) throw err(RESTJSONErrorCodes.MaximumNumberOfGuildsReached);
+        expect(options?.body).toEqual({ access_token: "user-token" });
+        o.member = [];
+        return;
+      }
       if (o.refuseAssign) throw err(RESTJSONErrorCodes.MissingPermissions);
       held.add(route.split("/").at(-1)!);
     },
@@ -108,5 +114,31 @@ describe("linked roles in the official server", () => {
     // Both left the site with no ids: the second uses the ones the first created.
     expect(b!.roles).toEqual(a!.roles);
     expect(g.calls.filter((c) => c.startsWith("POST")).length).toBe(LINKED_ROLE_SPECS.length);
+  });
+
+  it("adds someone outside the server with their own token, then gives the roles", async () => {
+    const g = fakeGuild({ member: null });
+    const result = await applyLinkedRoles(g.rest, GUILD, { user: USER, want: ["rank_epic"], roles: {}, join: "user-token" });
+    expect(result).toMatchObject({ member: true, joined: true, guild: GUILD, added: 1 });
+    expect(g.calls).toContain(`PUT /guilds/${GUILD}/members/${USER}`);
+    expect(g.held).toEqual(new Set([result.roles.rank_epic]));
+  });
+
+  it("does not add a member twice, and says so", async () => {
+    const g = fakeGuild({ member: [] });
+    expect(await applyLinkedRoles(g.rest, GUILD, { user: USER, want: [], roles: {}, join: "user-token" })).toMatchObject({ member: true, joined: false, guild: GUILD });
+    expect(g.calls).not.toContain(`PUT /guilds/${GUILD}/members/${USER}`);
+  });
+
+  it("changes nothing when Discord refuses to add the member", async () => {
+    const g = fakeGuild({ member: null, refuseJoin: true });
+    expect(await applyLinkedRoles(g.rest, GUILD, { user: USER, want: ["rank_epic"], roles: {}, join: "user-token" })).toEqual({
+      member: false,
+      roles: {},
+      added: 0,
+      removed: 0,
+      joined: false,
+      guild: GUILD,
+    });
   });
 });

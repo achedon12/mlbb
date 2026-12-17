@@ -4084,8 +4084,11 @@
         "mlbbdle": "El MLBBdle del día, en modo clásico o habilidad.",
         "quiz": "El quiz del día, con botones para responder.",
         "leaderboard": "La clasificación del servidor en los juegos del día: hoy, esta semana o histórica.",
+        "levels": "Los niveles de actividad del servidor: clasificación y ajustes para los administradores. La XP viene de los juegos del día, los pronósticos y los grupos, nunca del chat.",
+        "reminders": "Activa o desactiva el mensaje privado de la tarde cuando tu racha de juegos del día está a punto de terminar.",
         "servertime": "La hora del servidor del juego y las cuentas atrás de los reinicios.",
         "setup": "Enlace al panel de control del servidor (requiere el permiso Gestionar servidor).",
+        "recap": "Un resumen semanal cada domingo por la noche en el canal que elijas (requiere el permiso Gestionar servidor).",
         "help": "Los comandos por categoría, cada uno con un ejemplo.",
         "invite": "El enlace para añadir el bot a otro servidor.",
         "about": "Versión, número de servidores, enlaces a la web, al servidor de ayuda y al voto.",
@@ -4547,7 +4550,8 @@
       "allServers": "Todos los servidores",
       "serverId": "Identificador",
       "settings": "Ajustes",
-      "settingsLead": "Solo lectura: los administradores de servidores los cambian desde su panel.",
+      "editSettings": "Editar ajustes",
+      "settingsLead": "Para cambiarlos, abre el panel del servidor (se necesita el permiso Gestionar servidor).",
       "off": "Desactivado",
       "failing": "con errores",
       "defaultChannel": "Canal predeterminado",
@@ -5267,7 +5271,9 @@
         "link": "Un paso más: inicia sesión con tu cuenta de juego en esta página y vincúlale tu tarjeta de perfil de Discord. Tus roles vinculados se actualizarán en cuanto esté vinculada.",
         "outside": "Los roles vinculados de MLBBDex solo se ofrecen en el servidor oficial de Discord de MLBBDex.",
         "join": "Unirse al servidor",
-        "failed": "La vinculación con Discord no ha funcionado. Vuelve a intentarlo desde el menú Roles vinculados del servidor."
+        "failed": "La vinculación con Discord no ha funcionado. Vuelve a intentarlo desde el menú Roles vinculados del servidor.",
+        "joined": "Ya estás en el servidor de Discord de MLBBDex. Para obtener allí tus roles de rango y línea, inicia sesión con tu cuenta de juego en esta página y vincúlale tu tarjeta de perfil de Discord.",
+        "joinFailed": "No pudimos añadirte al servidor de Discord de MLBBDex. Vuelve a intentarlo en un momento o únete con la invitación."
       },
       "card": {
         "wins": "Victorias",
@@ -5785,6 +5791,7 @@
       "title": "Administración del sitio",
       "loading": "Cargando números…",
       "moderation": "Moderación",
+      "myServers": "Mis servidores",
       "panels": {
         "site": "Sitio",
         "bot": "Bot de Discord"
@@ -7768,5 +7775,25 @@
     "afterMlbbdle": "Encontrar ! MLBBDex es gratis y no tiene publicidad: un café ayuda a que siga siendo así.",
     "afterQuiz": "¡Prueba completada! MLBBDex es gratis y no tiene publicidad: un café ayuda a que siga siendo así.",
     "later": "Más tarde"
+  },
+  "memberDay": {
+    "label": "Tu día",
+    "hello": "Hola de nuevo, {name}",
+    "helloAnon": "Hola de nuevo",
+    "level": "Nivel {n}",
+    "celestial": "Nivel celestial {n}",
+    "noStreak": "Sin racha en curso",
+    "streak1": "Racha de 1 día",
+    "streak": "Racha de {n} días",
+    "best": "récord: {n}",
+    "left": "Aún sin jugar hoy",
+    "allDone": "Ya jugaste todos los juegos de hoy. ¡Hasta mañana!",
+    "account": "Mi cuenta"
+  },
+  "discordRoles": {
+    "join": "Unirme con mis roles",
+    "hint": "Únete al servidor oficial de Discord en un clic: tu rango y tu línea se convierten allí en roles.",
+    "title": "Tus roles en Discord",
+    "text": "Únete al servidor oficial de MLBBDex en un clic: tu rango y tu línea principal se convierten allí en roles, actualizados con tu tarjeta de perfil de Discord. ¿Ya eres miembro? Tus roles simplemente se actualizan."
   }
 }
