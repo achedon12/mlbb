@@ -16,14 +16,18 @@ import { purgeStaleCards } from "@/lib/discord-profile/store";
  * - delete the servers gone for 30 days and the old command logs, and the
  *   /profile cards whose figures are older than 30 days.
  *
- * Never throws: a database that is down only costs a log line.
+ * Never throws: a database that does not answer (a server busy swapping its
+ * containers) costs a log line, and another try a minute later.
  */
 
 const EVERY_MS = 6 * 3600_000;
 /** The bot may start after the site: a first flush that fails is tried again once. */
 const RETRY_FLUSH_MS = 60_000;
+/** Failed chores are tried again after this, this many times: the next round is six hours away. */
+export const RETRY_MS = 60_000;
+export const RETRIES = 5;
 
-async function chores(): Promise<void> {
+async function chores(retries = RETRIES): Promise<void> {
   const config = botConfig();
   if (!config) return;
   try {
@@ -39,6 +43,7 @@ async function chores(): Promise<void> {
     if (purged.guilds || purged.logs || cards) await log("info", "discord bot: retention", { ...purged, cards });
   } catch (error) {
     await logError("discord bot: startup chores failed", error);
+    if (retries > 0) setTimeout(() => void chores(retries - 1), RETRY_MS).unref();
   }
 }
 
