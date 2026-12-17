@@ -300,6 +300,8 @@ export function DailyGameResult<P, S>({
           {title}
         </h3>
         {children && <div className="mt-4">{children}</div>}
+        {/* Right under the result: on a phone, below the sharing and the figures it went unseen. */}
+        {!game.practice && <DailyNext from={game.id} day={game.day} className="mt-5" />}
         <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-start">
           {rows.length > 0 && (
             <pre aria-hidden className="font-sans text-xl leading-snug tracking-wider">
@@ -339,7 +341,6 @@ export function DailyGameResult<P, S>({
             </div>
           ))}
         </dl>
-        <DailyNext from={game.id} day={game.day} className="mt-6" />
           </>
         )}
       </div>
