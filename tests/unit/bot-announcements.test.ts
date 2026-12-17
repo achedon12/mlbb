@@ -94,10 +94,16 @@ describe("announcement detection", () => {
 
   it("records a type seen for the first time as a silent baseline, later ones as news", () => {
     const first = plan(detect(sources(), TODAY), new Set());
-    expect(first.every((r) => r.silent)).toBe(true);
+    expect(first.filter((r) => r.type !== "advanceServer").every((r) => r.silent)).toBe(true);
     const later = plan(detect(sources(), TODAY), new Set(["patches"]));
     expect(later.find((r) => r.type === "patches")!.silent).toBe(false);
     expect(later.find((r) => r.type === "skins")!.silent).toBe(true);
+  });
+
+  it("posts the first Advance Server version ever seen: it is always the one ahead of the live patch", () => {
+    const advance: Candidate = { type: "advanceServer", key: "2.2.40", payload: {} };
+    expect(plan([advance], new Set())).toEqual([{ ...advance, silent: false }]);
+    expect(plan([advance], new Set(["patches"]))[0].silent).toBe(false);
   });
 
   it("removes duplicates within one detection", () => {

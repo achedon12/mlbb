@@ -129,15 +129,20 @@ export function detect(sources: Sources, today: string): Candidate[] {
  * Rows to insert: the candidates, flagged `silent` for the types the
  * database has never seen. The insertion itself skips (type, key) pairs
  * already there, which is what makes the whole run idempotent. The bot's
- * own updates are never a baseline: each one is written to be posted.
+ * own updates are never a baseline: each one is written to be posted. Nor
+ * is an Advance Server version: only the one ahead of the live patch is ever
+ * a candidate, so it is current news, and as the type had never been seen,
+ * the first one would otherwise be kept silent and never posted.
  */
+const NEVER_BASELINE: ReadonlySet<string> = new Set([BOT_UPDATES, "advanceServer"]);
+
 export function plan(candidates: Candidate[], knownTypes: ReadonlySet<string>): (Candidate & { silent: boolean })[] {
   const seen = new Set<string>();
   return candidates.flatMap((c) => {
     const id = `${c.type}|${c.key}`;
     if (seen.has(id)) return [];
     seen.add(id);
-    return [{ ...c, silent: c.type !== BOT_UPDATES && !knownTypes.has(c.type) }];
+    return [{ ...c, silent: !NEVER_BASELINE.has(c.type) && !knownTypes.has(c.type) }];
   });
 }
 
