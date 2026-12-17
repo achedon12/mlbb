@@ -22,6 +22,8 @@ export const BOT_COMMANDS: { name: string; options?: string; category: BotCatego
   { name: "mlbbdle", options: "[guess] [mode]", category: "games" },
   { name: "quiz", category: "games" },
   { name: "leaderboard", options: "[game] [period]", category: "games" },
+  { name: "levels", options: "top | setup", category: "games" },
+  { name: "reminders", options: "<on>", category: "games" },
   { name: "nickname", options: "<text> [style]", category: "tools" },
   { name: "servertime", category: "tools" },
   { name: "profile", options: "[user]", category: "tools" },

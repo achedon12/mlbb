@@ -12,6 +12,7 @@ import { hero, heroButtonsHandler } from "./hero.js";
 import { invite } from "./invite.js";
 import { item } from "./item.js";
 import { leaderboard } from "./leaderboard.js";
+import { levels, reminders, streakHandler } from "./levels.js";
 import { lfg, lfgButtons } from "./lfg.js";
 import { mlbbdle } from "./mlbbdle.js";
 import { nickname, nicknameMenu } from "./nickname.js";
@@ -34,7 +35,7 @@ import { tierVoteHandler } from "./tier-vote.js";
 /** Every slash command, registered globally by `npm run deploy-commands`. */
 export const COMMANDS: Command[] = [
   hero, build, counter, tierlist, compare, item, emblem, spell, patch, skins, events,
-  nickname, mlbbdle, quiz, leaderboard, servertime, profile, setup, recap, help, invite, about,
+  nickname, mlbbdle, quiz, leaderboard, levels, reminders, servertime, profile, setup, recap, help, invite, about,
 ];
 
 /**
@@ -54,6 +55,7 @@ export const COMPONENTS: ComponentHandler[] = [
   onboardingPicker,
   ticketHandler,
   predictHandler,
+  streakHandler,
   // The official server's monthly tier list vote (its buttons answer only there).
   tierVoteHandler,
 ];

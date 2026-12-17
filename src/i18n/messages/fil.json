@@ -4084,6 +4084,8 @@
         "mlbbdle": "Ang MLBBdle ngayong araw, sa classic o skill mode.",
         "quiz": "Ang quiz ngayong araw, may mga button para sumagot.",
         "leaderboard": "Ang leaderboard ng server para sa mga daily game, ayon sa araw, linggo o lahat ng panahon.",
+        "levels": "Ang mga activity level ng server: leaderboard, at mga setting para sa mga admin. Galing ang XP sa mga daily game, prediction at grupo, hindi sa chat.",
+        "reminders": "I-on o i-off ang DM sa gabi kapag malapit nang matapos ang iyong daily game streak.",
         "servertime": "Ang oras ng game server at mga countdown sa reset.",
         "setup": "Link sa dashboard ng server (kailangan ang Manage Server permission).",
         "recap": "Isang lingguhang recap tuwing Linggo ng gabi sa channel na pipiliin mo (kailangan ang Manage Server permission).",

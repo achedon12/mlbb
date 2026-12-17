@@ -4084,6 +4084,8 @@
         "mlbbdle": "MLBBdle hari ini, mode klasik atau skill.",
         "quiz": "Kuis hari ini, dengan tombol untuk menjawab.",
         "leaderboard": "Leaderboard server untuk game harian: hari ini, minggu ini, atau sepanjang masa.",
+        "levels": "Level aktivitas server: papan peringkat, dan pengaturan untuk admin. XP berasal dari game harian, prediksi, dan grup, bukan dari chat.",
+        "reminders": "Aktifkan atau matikan DM malam hari saat streak game harianmu akan berakhir.",
         "servertime": "Waktu server game dan hitung mundur reset.",
         "setup": "Link ke dasbor server (perlu izin Kelola Server).",
         "recap": "Rekap mingguan setiap Minggu malam di saluran pilihanmu (perlu izin Kelola Server).",
