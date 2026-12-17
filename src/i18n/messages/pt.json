@@ -3018,7 +3018,8 @@
       },
       "tournament": {
         "intro": "{name}: classificação, resultados, picks e bans dos heróis e últimos drafts, com base em {games} partidas registradas na Liquipedia.",
-        "introUpcoming": "{name} ainda não começou. Classificações, drafts e estatísticas dos heróis aparecerão aqui assim que as primeiras partidas forem registradas."
+        "introUpcoming": "{name} ainda não começou. Classificações, drafts e estatísticas dos heróis aparecerão aqui assim que as primeiras partidas forem registradas.",
+        "introStarted": "{name} começou: calendário, classificações e chave abaixo. Resultados, picks e bans chegam com a atualização diária."
       },
       "facts": {
         "status": "Status",

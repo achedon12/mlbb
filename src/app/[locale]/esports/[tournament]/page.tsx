@@ -233,7 +233,9 @@ export default async function TournamentPage({ params }: Params) {
           lead={
             turn.games > 0
               ? t("pages.esports.tournament.intro", { name: turn.name, games: turn.games })
-              : t("pages.esports.tournament.introUpcoming", { name: turn.name })
+              : status === "upcoming"
+                ? t("pages.esports.tournament.introUpcoming", { name: turn.name })
+                : t("pages.esports.tournament.introStarted", { name: turn.name })
           }
         />
         {/* The scoreboard: each fact as a figure in the display face. */}
@@ -450,7 +452,7 @@ function StageSection({
   const tablesBlock = tables.length > 0 && (
     <div>
       <h3 className="mb-4 type-subtitle text-chalk-100">{t("pages.esports.view.standings")}</h3>
-      <div className={cn("grid gap-6", tables.length > 1 && "lg:grid-cols-2")}>
+      <div className={cn("grid gap-6", tables.length > 1 ? "lg:grid-cols-2" : !beside && "max-w-3xl")}>
         {tables.map((x, i) => (
           <StandingTable key={i} standing={x.standing} caption={x.caption} heading={x.heading} t={t} champion={turn.champion} />
         ))}
@@ -471,6 +473,7 @@ function StageSection({
         champion={turn.champion}
         now={now}
         label={t("pages.esports.view.listPicker", { title: name })}
+        wide={!beside}
       />
     </div>
   );
@@ -486,7 +489,7 @@ function StageSection({
       )}
       <div className="space-y-10">
         {beside ? (
-          <div className="grid gap-10 xl:grid-cols-[minmax(0,28rem)_minmax(0,1fr)]">
+          <div className="grid gap-10 xl:grid-cols-[minmax(0,34rem)_minmax(0,1fr)]">
             {tablesBlock}
             {listsBlock}
           </div>

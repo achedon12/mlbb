@@ -118,11 +118,11 @@ describe("layoutBracket", () => {
     expect(node(layout, 1, 0).y).toBe(0.5);
     expect(node(layout, 1, 1).y).toBe(2.5);
     expect(node(layout, 2, 0).y).toBe(1.5);
-    expect(layout.lowerTop).toBeCloseTo(4.6);
-    expect(node(layout, 3, 0).y).toBeCloseTo(4.6);
-    expect(node(layout, 5, 0).y).toBeCloseTo(5.1);
-    expect(node(layout, 7, 0).y).toBeCloseTo((1.5 + 5.1) / 2);
-    expect(layout.rows).toBeCloseTo(6.6);
+    expect(layout.lowerTop).toBeCloseTo(4.75);
+    expect(node(layout, 3, 0).y).toBeCloseTo(4.75);
+    expect(node(layout, 5, 0).y).toBeCloseTo(5.25);
+    expect(node(layout, 7, 0).y).toBeCloseTo((1.5 + 5.25) / 2);
+    expect(layout.rows).toBeCloseTo(6.75);
   });
 
   it("never stacks two matches of a column on each other", () => {

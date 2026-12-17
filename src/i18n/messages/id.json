@@ -3018,7 +3018,8 @@
       },
       "tournament": {
         "intro": "{name}: peringkat, hasil, pemilihan dan ban hero dan draft terbaru, pada {games} game yang dicatat di Liquipedia.",
-        "introUpcoming": "{name} belum dimulai. Peringkat, draft, dan statistik hero akan muncul di sini sejak game pertama."
+        "introUpcoming": "{name} belum dimulai. Peringkat, draft, dan statistik hero akan muncul di sini sejak game pertama.",
+        "introStarted": "{name} sudah dimulai: jadwal, klasemen, dan bracket ada di bawah. Hasil, pick, dan ban masuk lewat pembaruan harian."
       },
       "facts": {
         "status": "Status",

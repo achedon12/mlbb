@@ -9703,6 +9703,10 @@
     "pages.esports.view.started": {
       "fr": "a commencé",
       "text": "has started"
+    },
+    "pages.esports.tournament.introStarted": {
+      "fr": "{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.",
+      "text": "{name} has started: schedule, standings and bracket below. Results, picks and bans come in with the daily update."
     }
   },
   "es": {
@@ -15353,6 +15357,10 @@
     "pages.esports.view.started": {
       "fr": "a commencé",
       "text": "ha comenzado"
+    },
+    "pages.esports.tournament.introStarted": {
+      "fr": "{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.",
+      "text": "{name} ha comenzado: calendario, clasificaciones y cuadro a continuación. Los resultados, picks y bans llegan con la actualización diaria."
     }
   },
   "id": {
@@ -23159,6 +23167,10 @@
     "pages.esports.sides.lower": {
       "fr": "Tableau bas · {round}",
       "text": "Lower bracket · {round}"
+    },
+    "pages.esports.tournament.introStarted": {
+      "fr": "{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.",
+      "text": "{name} sudah dimulai: jadwal, klasemen, dan bracket ada di bawah. Hasil, pick, dan ban masuk lewat pembaruan harian."
     }
   },
   "it": {
@@ -28813,6 +28825,10 @@
     "pages.esports.view.started": {
       "fr": "a commencé",
       "text": "è iniziata"
+    },
+    "pages.esports.tournament.introStarted": {
+      "fr": "{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.",
+      "text": "{name} è iniziato: calendario, classifiche e tabellone qui sotto. Risultati, pick e ban arrivano con l'aggiornamento quotidiano."
     }
   },
   "fil": {
@@ -44855,6 +44871,10 @@
     "pages.esports.view.started": {
       "fr": "a commencé",
       "text": "nagsimula na"
+    },
+    "pages.esports.tournament.introStarted": {
+      "fr": "{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.",
+      "text": "Nagsimula na ang {name}: nasa ibaba ang iskedyul, standings at bracket. Darating ang mga resulta, pick at ban sa araw-araw na update."
     }
   },
   "th": {
@@ -59793,6 +59813,10 @@
     "pages.esports.view.started": {
       "fr": "a commencé",
       "text": "เริ่มแล้ว"
+    },
+    "pages.esports.tournament.introStarted": {
+      "fr": "{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.",
+      "text": "{name} เริ่มแล้ว: ตารางแข่ง ตารางคะแนน และสายการแข่งขันอยู่ด้านล่าง ผลการแข่ง การเลือกและการแบนจะอัปเดตทุกวัน"
     }
   },
   "pt": {
@@ -72675,6 +72699,10 @@
     "pages.esports.view.started": {
       "fr": "a commencé",
       "text": "começou"
+    },
+    "pages.esports.tournament.introStarted": {
+      "fr": "{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.",
+      "text": "{name} começou: calendário, classificações e chave abaixo. Resultados, picks e bans chegam com a atualização diária."
     }
   },
   "ru": {
@@ -87045,6 +87073,10 @@
     "pages.esports.view.started": {
       "fr": "a commencé",
       "text": "уже начался"
+    },
+    "pages.esports.tournament.introStarted": {
+      "fr": "{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.",
+      "text": "{name} уже начался: расписание, таблицы и сетка ниже. Результаты, пики и баны появляются с ежедневным обновлением."
     }
   }
 }

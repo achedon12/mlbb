@@ -3018,7 +3018,8 @@
       },
       "tournament": {
         "intro": "{name}: standings, results, hero picks and bans and the latest drafts, from {games} games recorded on Liquipedia.",
-        "introUpcoming": "{name} has not started yet. Standings, drafts and hero statistics will appear here as soon as the first games are recorded."
+        "introUpcoming": "{name} has not started yet. Standings, drafts and hero statistics will appear here as soon as the first games are recorded.",
+        "introStarted": "{name} has started: schedule, standings and bracket below. Results, picks and bans come in with the daily update."
       },
       "facts": {
         "status": "Status",

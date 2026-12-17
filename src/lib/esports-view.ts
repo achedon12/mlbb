@@ -73,7 +73,7 @@ export interface BracketLayout {
 }
 
 /** Space between the upper and the lower bracket, in match rows (room for the lower headers). */
-export const LOWER_GAP = 0.6;
+export const LOWER_GAP = 0.75;
 
 /**
  * Columns, links and vertical positions of an elimination bracket.

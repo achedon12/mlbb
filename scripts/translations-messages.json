@@ -49013,5 +49013,13 @@
   "ru|Prochain match": "Следующий матч",
   "ru|contre": "против",
   "ru|dans {time}": "в {time}",
-  "ru|a commencé": "началось"
+  "ru|a commencé": "началось",
+  "en|{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.": "{name} has started: program, rankings and table below. Results, picks and bans arrive with the daily update.",
+  "it|{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.": "{name} è iniziato: qui sotto programma, classifiche e tabella. Risultati, scelte e ban arrivano con l'aggiornamento quotidiano.",
+  "es|{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.": "{name} ha comenzado: programa, clasificaciones y tabla a continuación. Los resultados, selecciones y prohibiciones llegan con la actualización diaria.",
+  "id|{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.": "{name} telah dimulai: program, peringkat dan tabel di bawah. Hasil, pilihan dan larangan tiba dengan pembaruan harian.",
+  "fil|{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.": "Nagsimula na ang {name}: programa, ranggo at talahanayan sa ibaba. Dumating ang mga resulta, pagpili at pagbabawal kasama ang pang-araw-araw na pag-update.",
+  "th|{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.": "{name} เริ่มแล้ว: โปรแกรม อันดับ และตารางด้านล่าง ผลลัพธ์ การเลือก และการแบนมาพร้อมกับการอัปเดตรายวัน",
+  "pt|{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.": "{name} começou: programa, classificações e tabela abaixo. Resultados, escolhas e banimentos chegam com a atualização diária.",
+  "ru|{name} a commencé : programme, classements et tableau ci-dessous. Les résultats, picks et bans arrivent avec la mise à jour quotidienne.": "{name} стартовал: программа, рейтинги и таблица ниже. Результаты, пики и баны появляются в ежедневном обновлении."
 }

@@ -178,7 +178,9 @@ function BracketBoard({ bracket, t, locale, champion, title, crowns }: BracketPr
   const colLeft = (col: number) => `calc(${col} * 100% / ${cols})`;
   const colRight = (col: number) => `calc(${col + 1} * 100% / ${cols} - ${GAP}px)`;
   const width = `calc(100% / ${cols} - ${GAP}px)`;
-  const lowerHeader = layout.lowerTop === null ? null : top(layout.lowerTop) - 40;
+  const lowerHeader = layout.lowerTop === null ? null : top(layout.lowerTop) - 44;
+  const finals = layout.nodes.filter((n) => n.section === "final").map((n) => n.col);
+  const finalCol = finals.length ? Math.min(...finals) : null;
   const hasUpperIn = (col: number) => layout.nodes.some((n) => n.col === col && n.section === "upper");
 
   // Connectors: out of a card, along the gap, into the next one; decided ones drawn last, over the others.
@@ -225,7 +227,11 @@ function BracketBoard({ bracket, t, locale, champion, title, crowns }: BracketPr
             );
           })}
           {lowerHeader !== null && (
-            <span className="absolute inset-x-0 border-t border-dashed border-night-700" style={{ top: lowerHeader - 10 }} />
+            // The line between the two halves stops before the grand final, which sits across it.
+            <span
+              className="absolute left-0 border-t border-dashed border-night-700"
+              style={{ top: lowerHeader - 12, width: finalCol === null ? "100%" : `calc(${finalCol} * 100% / ${cols} - ${GAP}px)` }}
+            />
           )}
         </div>
         <ol>
@@ -361,6 +367,7 @@ export function MatchLists({
   champion,
   now,
   label,
+  wide = false,
 }: {
   lists: Bracket[];
   t: T;
@@ -368,10 +375,12 @@ export function MatchLists({
   champion: string | null;
   now: Date;
   label: string;
+  /** The full width of the page (no table beside): three cards a row on a desktop. */
+  wide?: boolean;
 }) {
   const matches = lists.map((b) => b.rounds.flatMap((r) => r.matches));
   const grid = (ms: BracketMatch[]) => (
-    <ul className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-3">
+    <ul className={cn("grid gap-3 sm:grid-cols-2", wide ? "xl:grid-cols-3" : "2xl:grid-cols-3")}>
       {ms.map((m, i) => (
         <li key={i}>
           <MatchCard match={m} t={t} locale={locale} champion={champion} />
@@ -536,19 +545,19 @@ export function StandingTable({
           <caption className="sr-only">{t("pages.esports.standings.caption", { title: caption })}</caption>
           <thead className="bg-night-800 font-heading text-xs uppercase text-chalk-400 sm:text-sm">
             <tr>
-              <th scope="col" className="w-14 px-2 py-2 text-left font-bold sm:w-16 sm:px-3">
+              <th scope="col" className="w-11 px-2 py-2 text-left font-bold sm:w-14 sm:px-3">
                 {t("pages.esports.standings.rank")}
               </th>
               <th scope="col" className="px-2 py-2 text-left font-medium sm:px-3">
                 {t("pages.esports.standings.team")}
               </th>
-              <th scope="col" className="w-16 px-2 py-2 text-right font-medium sm:w-20 sm:px-3">
+              <th scope="col" className="w-14 px-2 py-2 text-right font-medium sm:w-16 sm:px-3">
                 {t("pages.esports.standings.series")}
               </th>
-              <th scope="col" className="hidden w-20 px-3 py-2 text-right font-medium sm:table-cell">
+              <th scope="col" className="hidden w-16 px-3 py-2 text-right font-medium sm:table-cell">
                 {t("pages.esports.standings.games")}
               </th>
-              <th scope="col" className="w-12 px-2 py-2 text-right font-medium sm:w-16 sm:px-3">
+              <th scope="col" className="w-11 px-2 py-2 text-right font-medium sm:w-14 sm:px-3">
                 {t("pages.esports.standings.diff")}
               </th>
             </tr>

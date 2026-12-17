@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Children, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -40,14 +40,28 @@ export function RoundTabs({
   const [selected, setSelected] = useState(initial);
   const id = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const strip = useRef<HTMLDivElement>(null);
   const panels = Children.toArray(children);
+
+  /** Brings a tab into view by scrolling the strip only (never the page). */
+  const reveal = (i: number, behavior: ScrollBehavior) => {
+    const button = refs.current[i];
+    const box = strip.current;
+    if (!button || !box || box.scrollWidth <= box.clientWidth) return;
+    box.scrollTo({ left: button.offsetLeft - (box.clientWidth - button.offsetWidth) / 2, behavior });
+  };
+
+  // The round opened first may sit far along the strip (a grand final): show it.
+  useEffect(() => {
+    reveal(initial, "instant");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const select = (i: number, focus = false) => {
     const target = Math.max(0, Math.min(tabs.length - 1, i));
     setSelected(target);
-    const button = refs.current[target];
-    if (focus) button?.focus();
-    button?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    if (focus) refs.current[target]?.focus({ preventScroll: true });
+    reveal(target, "smooth");
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -58,13 +72,27 @@ export function RoundTabs({
     }
   };
 
+  // A single round needs no tabs: its name, then its matches.
+  if (tabs.length === 1) {
+    return (
+      <div className={className}>
+        <h4 className="font-heading text-sm font-bold uppercase text-gold-400">
+          {tabs[0].side && <span className="mr-2 text-chalk-400">{tabs[0].side}</span>}
+          {tabs[0].name}
+        </h4>
+        <div className="mt-3">{panels[0]}</div>
+      </div>
+    );
+  }
+
   return (
     <div className={className}>
       <div
+        ref={strip}
         role="tablist"
         aria-label={label}
         onKeyDown={onKeyDown}
-        className="-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0"
+        className="relative -mx-4 flex snap-x scroll-px-4 gap-1.5 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:scroll-px-0 sm:px-0"
       >
         {tabs.map((tab, i) => {
           const active = i === selected;
@@ -120,7 +148,7 @@ export function RoundTabs({
             type="button"
             onClick={() => select(selected - 1)}
             disabled={selected === 0}
-            className="btn btn-ghost min-h-11 gap-1 px-3 disabled:invisible"
+            className="btn btn-secondary btn-sm min-h-11 gap-1 px-3 disabled:invisible"
           >
             <ChevronLeft size={18} aria-hidden />
             <span className="max-w-[9rem] truncate">{tabs[selected - 1] ? tabs[selected - 1].name : previous}</span>
@@ -130,7 +158,7 @@ export function RoundTabs({
             type="button"
             onClick={() => select(selected + 1)}
             disabled={selected === tabs.length - 1}
-            className="btn btn-ghost min-h-11 gap-1 px-3 disabled:invisible"
+            className="btn btn-secondary btn-sm min-h-11 gap-1 px-3 disabled:invisible"
           >
             <span className="sr-only">({next})</span>
             <span className="max-w-[9rem] truncate">{tabs[selected + 1] ? tabs[selected + 1].name : next}</span>
