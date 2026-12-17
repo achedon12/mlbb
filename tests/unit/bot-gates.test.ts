@@ -60,6 +60,7 @@ const client = vi.hoisted(() => ({
     guild === "111111111111111111"
       ? {
           channels: [{ id: "333333333333333333", name: "news", type: "text" }],
+          categories: [{ id: "666666666666666661", name: "Tickets" }],
           roles: [
             { id: "555555555555555551", name: "Player", assignable: true, refusal: null },
             { id: "555555555555555552", name: "Mod", assignable: false, refusal: "dangerous" },
@@ -71,6 +72,7 @@ const client = vi.hoisted(() => ({
       : { channels: [], roles: [{ id: "555555555555555559", name: "Player", assignable: true, refusal: null }], manageRoles: true },
   ),
   testPost: vi.fn(async () => ({ ok: true })),
+  postPanel: vi.fn(async () => ({ ok: true })),
   refreshGuildQuietly: vi.fn(async () => undefined),
 }));
 vi.mock("@/lib/bot/client", async (original) => ({ ...(await original<object>()), ...client }));
@@ -112,6 +114,7 @@ const { signedHeaders } = await import("@/lib/bot/signature");
 const { sealSession } = await import("@/lib/bot/session");
 const { PUT } = await import("@/app/api/discord/guilds/[id]/settings/route");
 const testRoute = await import("@/app/api/discord/guilds/[id]/test/route");
+const panelRoute = await import("@/app/api/discord/guilds/[id]/panel/route");
 const backupRoute = await import("@/app/api/discord/admin/backup/route");
 const { z } = await import("zod");
 
@@ -352,6 +355,12 @@ describe("dashboard settings write", () => {
     expect(client.canManage).not.toHaveBeenCalled();
   });
 
+  it("checks the ticket category and staff role against the server", async () => {
+    const tickets = (categoryId: string) => ({ ...form(), tickets: { staffRoleId: MEMBER_ROLE, categoryId, logChannelId: null, dmTranscript: false } });
+    expect((await put(GUILD, tickets("666666666666666661"))).status).toBe(200);
+    expect((await put(GUILD, tickets(CHANNEL))).status).toBe(400);
+  });
+
   it("refuses a cross-origin request or a missing session", async () => {
     expect((await put(GUILD, form(), { origin: "https://evil.example" })).status).toBe(403);
     expect((await put(GUILD, form(), { "sec-fetch-site": "cross-site" })).status).toBe(403);
@@ -427,6 +436,39 @@ describe("dashboard greeting test", () => {
     expect((await post(GUILD, { ...ok, guildName: "@everyone" })).status).toBe(400);
     expect((await post(GUILD, ok, { origin: "https://evil.example" })).status).toBe(403);
     expect(client.testPost).not.toHaveBeenCalled();
+  });
+});
+
+describe("dashboard panel post", () => {
+  const post = (guild: string, body: unknown, headers: Record<string, string> = {}) =>
+    panelRoute.POST(
+      new Request(`${BASE}/api/discord/guilds/${guild}/panel`, {
+        method: "POST",
+        headers: { origin: "https://mlbbdex.com", "content-type": "application/json", "x-forwarded-for": "198.51.100.4", ...headers },
+        body: JSON.stringify(body),
+      }),
+      { params: Promise.resolve({ id: guild }) },
+    );
+
+  beforeEach(() => {
+    jar.session = sealSession(config, { id: USER, name: "Leo", avatar: null });
+    client.postPanel.mockClear();
+  });
+
+  it("asks the bot to post the panel in a channel of that server", async () => {
+    const response = await post(GUILD, { kind: "tickets", channelId: CHANNEL, categories: false });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ ok: true });
+    expect(client.postPanel).toHaveBeenCalledWith(expect.anything(), GUILD, "tickets", CHANNEL, false);
+  });
+
+  it("refuses another server, a foreign channel, an unknown kind or origin", async () => {
+    const ok = { kind: "onboarding", channelId: CHANNEL };
+    expect((await post(OTHER_GUILD, ok)).status).toBe(403);
+    expect((await post(GUILD, { ...ok, channelId: FOREIGN_CHANNEL })).status).toBe(400);
+    expect((await post(GUILD, { ...ok, kind: "everyone" })).status).toBe(400);
+    expect((await post(GUILD, ok, { origin: "https://evil.example" })).status).toBe(403);
+    expect(client.postPanel).not.toHaveBeenCalled();
   });
 });
 

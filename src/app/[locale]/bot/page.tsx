@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Gift, Languages, PartyPopper, Star, Wrench } from "lucide-react";
+import { CalendarHeart, Gift, Languages, PartyPopper, Star, Users, Wrench } from "lucide-react";
 import { DiscordMark } from "@/components/bot/discord-mark";
 import Link from "@/components/link";
 import { Dex } from "@/components/mascot";
@@ -69,6 +69,8 @@ const SHOWCASE = [
 
 const EXTRAS = [
   { key: "welcome", icon: PartyPopper },
+  { key: "community", icon: Users },
+  { key: "events", icon: CalendarHeart },
   { key: "tools", icon: Wrench },
   { key: "languages", icon: Languages },
   { key: "free", icon: Gift },

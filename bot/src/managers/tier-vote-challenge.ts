@@ -7,29 +7,33 @@ import { hintHeroes, pickChallenge, type HintHero, type HintRanking } from "../c
 import { applyRotation, ensureRole, type RoleApi } from "../community/roles.js";
 import { challengeCloseDue, challengeCutoff, challengeOpenDue, voteOpenDue, voteResultsDue } from "../community/schedule.js";
 import { endedPost, laneButtonId, resultsPost, votePost } from "../community/tier-vote.js";
+import type { EventTarget } from "../site/community.js";
 import type { CommunityEventsApi } from "../site/community-events.js";
 import { classifyError, errorLabel } from "./poster.js";
 
 /**
- * The official server's monthly tier list vote and weekly challenge, from
- * the manager process over REST, only in the server named by
- * SUPPORT_GUILD_ID and only for the features whose channel is set.
+ * The monthly tier list vote and the weekly challenge, from the manager
+ * process over REST, in every server that set their channel
+ * (`/community events` or the dashboard).
  *
- * Every minute:
- * - tier list vote: on the 1st (Paris) the past month's results are posted
- *   and its vote post loses its buttons, then the new month's vote is posted;
+ * Every minute, one server after the other:
+ * - tier list vote: on the 1st (Paris) the past month's results (the same
+ *   for every server: the votes are counted together) are posted and the
+ *   vote post loses its buttons, then the new month's vote is posted;
  * - weekly challenge: on Monday the week's challenge is posted with a thread;
  *   every two minutes the thread's new image posts become entries (the bot
  *   adds its vote emoji under each); on Sunday evening the votes are counted,
- *   the winner announced and the role moved to them.
+ *   the server's winner announced and its role moved to them.
  *
- * Each post is claimed on the site first (a lease), and looked for among
- * the channel's recent messages before it is sent: a restart never posts
- * twice. A missing channel or permission is logged (once an hour) and
- * skipped; nothing here throws out of a round.
+ * Each post is claimed on the site first (a lease per server), and looked
+ * for among the channel's recent messages before it is sent: a restart
+ * never posts twice. A server whose channel the bot cannot use waits an
+ * hour; nothing here throws out of a round.
  */
 
 const TICK_MS = 60_000;
+/** The servers' lists are asked again this often. */
+const LIST_MS = 10 * 60_000;
 /** The thread is read this often while the week's entries are open. */
 const SCAN_MS = 2 * 60_000;
 /** A warning repeated every minute would drown the log. */
@@ -115,22 +119,23 @@ export function messageContentEnabled(flags: number): boolean {
 }
 
 export interface TierVoteChallengeDeps {
-  guildId: string;
   botId: string;
   api: CommunityEventsApi;
   discord: EventsDiscord;
   roles: RoleApi;
-  /** Whether a channel belongs to the official server and the bot may use it. */
-  ownsChannel: (channelId: string) => Promise<boolean>;
+  /** The servers with a tier list vote channel, and with a weekly challenge channel. */
+  voteTargets: () => Promise<EventTarget[]>;
+  challengeTargets: () => Promise<EventTarget[]>;
+  /** Whether a channel belongs to that server and the bot may use it. */
+  ownsChannel: (guildId: string, channelId: string) => Promise<boolean>;
   /** The site's live statistics and heroes, for the challenges that name heroes. */
   stats: () => Promise<{ rankings: HintRanking[]; heroes: HintHero[] }>;
   siteUrl: string;
-  voteChannelId?: string | undefined;
-  challengeChannelId?: string | undefined;
   now?: () => number;
 }
 
 interface OpenWeek {
+  guildId: string;
   week: string;
   threadId: string;
   lastMessageId: string | null;
@@ -143,9 +148,14 @@ export class TierVoteChallengeManager {
   private running = false;
   private readonly warned = new Map<string, number>();
   private readonly backoff = new Map<string, number>();
-  /** Steps known done, to ask the site once rather than every minute. */
+  /** Steps known done (`step:period:server`), to ask the site once rather than every minute. */
   private readonly done = new Set<string>();
-  private open: OpenWeek | null = null;
+  /** Each server's week still taking entries. */
+  private readonly open = new Map<string, OpenWeek>();
+  private voteList: EventTarget[] = [];
+  private challengeList: EventTarget[] = [];
+  private listedAt = 0;
+  private intentChecked = false;
   private readonly now: () => number;
 
   constructor(private readonly deps: TierVoteChallengeDeps) {
@@ -154,11 +164,6 @@ export class TierVoteChallengeManager {
 
   start(): void {
     if (this.timer) return;
-    if (!this.deps.voteChannelId && !this.deps.challengeChannelId) {
-      log.info("community events off: neither TIER_VOTE_CHANNEL_ID nor WEEKLY_CHALLENGE_CHANNEL_ID is set");
-      return;
-    }
-    if (this.deps.challengeChannelId) void this.checkIntent();
     this.timer = setInterval(() => void this.tick(), TICK_MS);
     this.timer.unref();
     void this.tick();
@@ -170,6 +175,7 @@ export class TierVoteChallengeManager {
   }
 
   private async checkIntent(): Promise<void> {
+    this.intentChecked = true;
     try {
       if (!messageContentEnabled(await this.deps.discord.appFlags())) {
         log.warn(
@@ -185,18 +191,33 @@ export class TierVoteChallengeManager {
     if (this.running) return;
     this.running = true;
     try {
-      if (this.deps.voteChannelId) await this.tierVote().catch((error: unknown) => this.warn("vote", "tier list vote round failed", error));
-      if (this.deps.challengeChannelId) await this.challenge().catch((error: unknown) => this.warn("challenge", "weekly challenge round failed", error));
+      if (this.now() - this.listedAt >= LIST_MS) {
+        const [votes, challenges] = await Promise.all([this.deps.voteTargets(), this.deps.challengeTargets()]);
+        this.voteList = votes;
+        this.challengeList = challenges;
+        this.listedAt = this.now();
+        if (challenges.length && !this.intentChecked) void this.checkIntent();
+      }
+      for (const target of this.voteList) {
+        await this.tierVote(target).catch((error: unknown) => this.warn(`vote-${target.guildId}`, "tier list vote round failed", error, target.guildId));
+      }
+      const listed = new Set(this.challengeList.map((t) => t.guildId));
+      for (const guildId of this.open.keys()) if (!listed.has(guildId)) this.open.delete(guildId);
+      for (const target of this.challengeList) {
+        await this.challenge(target).catch((error: unknown) => this.warn(`challenge-${target.guildId}`, "weekly challenge round failed", error, target.guildId));
+      }
+    } catch (error) {
+      this.warn("lists", "community events: servers not listed", error);
     } finally {
       this.running = false;
     }
   }
 
-  private warn(topic: string, message: string, error?: unknown): void {
+  private warn(topic: string, message: string, error?: unknown, guildId?: string): void {
     const last = this.warned.get(topic) ?? 0;
     if (this.now() - last < QUIET_MS) return;
     this.warned.set(topic, this.now());
-    log.warn(message, error === undefined ? undefined : { error: errorLabel(error) });
+    log.warn(message, { ...(guildId ? { guild: guildId } : {}), ...(error === undefined ? {} : { error: errorLabel(error) }) });
   }
 
   private waiting(topic: string): boolean {
@@ -207,10 +228,10 @@ export class TierVoteChallengeManager {
     return makeView(this.deps.siteUrl, campaign);
   }
 
-  /** The channel, when it is the official server's and usable; else null, said once an hour. */
-  private async usable(channelId: string, topic: string): Promise<string | null> {
-    if (await this.deps.ownsChannel(channelId).catch(() => false)) return channelId;
-    this.warn(`${topic}-channel`, `${topic}: channel not in the community server, or not usable by the bot`);
+  /** The channel, when it is that server's and usable; else null, said once an hour. */
+  private async usable(guildId: string, channelId: string, topic: string): Promise<string | null> {
+    if (await this.deps.ownsChannel(guildId, channelId).catch(() => false)) return channelId;
+    this.warn(`${topic}-channel-${guildId}`, `${topic}: channel not usable by the bot`, undefined, guildId);
     return null;
   }
 
@@ -224,49 +245,49 @@ export class TierVoteChallengeManager {
   // Monthly tier list vote
   // ─────────────────────────────────────────────────────────────
 
-  async tierVote(): Promise<void> {
-    if (this.waiting("vote")) return;
+  async tierVote(target: EventTarget): Promise<void> {
+    if (this.waiting(`vote:${target.guildId}`)) return;
     const now = this.now();
     const past = voteResultsDue(now);
-    if (past && !this.done.has(`results:${past}`)) await this.voteResults(past);
+    if (past && !this.done.has(`results:${past}:${target.guildId}`)) await this.voteResults(target, past);
     const month = voteOpenDue(now);
-    if (month && !this.done.has(`vote:${month}`)) await this.voteOpen(month);
+    if (month && !this.done.has(`vote:${month}:${target.guildId}`)) await this.voteOpen(target, month);
   }
 
-  private async voteOpen(month: string): Promise<void> {
+  private async voteOpen({ guildId, channelId: wanted }: EventTarget, month: string): Promise<void> {
     const { api, discord } = this.deps;
-    const state = await api.monthState(month);
+    const state = await api.monthState(guildId, month);
     if (state?.opened) {
-      this.done.add(`vote:${month}`);
+      this.done.add(`vote:${month}:${guildId}`);
       return;
     }
-    const channelId = await this.usable(this.deps.voteChannelId!, "tier vote");
+    const channelId = await this.usable(guildId, wanted, "tier vote");
     if (!channelId) return;
-    if (!(await api.claimMonth(month, "open"))) return;
+    if (!(await api.claimMonth(guildId, month, "open"))) return;
     try {
       const marker = laneButtonId(month, "Gold");
       const existing = await this.findOwn(channelId, (m) => (m.components ?? []).some((row) => (row.components ?? []).some((c) => c.custom_id === marker)));
       const id = existing ?? (await discord.post(channelId, votePost(this.view("tier-vote"), month))).id;
-      await api.opened(month, channelId, id);
-      this.done.add(`vote:${month}`);
-      log.info("tier list vote posted", { month, found: Boolean(existing) });
+      await api.opened(guildId, month, channelId, id);
+      this.done.add(`vote:${month}:${guildId}`);
+      log.info("tier list vote posted", { guild: guildId, month, found: Boolean(existing) });
     } catch (error) {
-      await api.releaseMonth(month).catch(() => undefined);
-      if (refused(error)) this.backoff.set("vote", this.now() + BACKOFF_MS);
-      this.warn("vote-post", "tier list vote not posted, tried again later", error);
+      await api.releaseMonth(guildId, month).catch(() => undefined);
+      if (refused(error)) this.backoff.set(`vote:${guildId}`, this.now() + BACKOFF_MS);
+      this.warn(`vote-post-${guildId}`, "tier list vote not posted, tried again later", error, guildId);
     }
   }
 
-  private async voteResults(month: string): Promise<void> {
+  private async voteResults({ guildId, channelId: wanted }: EventTarget, month: string): Promise<void> {
     const { api, discord } = this.deps;
-    const state = await api.monthState(month);
+    const state = await api.monthState(guildId, month);
     if (!state?.opened || state.closed) {
-      this.done.add(`results:${month}`);
+      this.done.add(`results:${month}:${guildId}`);
       return;
     }
-    const channelId = await this.usable(state.channelId ?? this.deps.voteChannelId!, "tier vote");
+    const channelId = await this.usable(guildId, state.channelId ?? wanted, "tier vote");
     if (!channelId) return;
-    if (!(await api.claimMonth(month, "close"))) return;
+    if (!(await api.claimMonth(guildId, month, "close"))) return;
     try {
       const view = this.view("tier-vote");
       const results = await api.results(month);
@@ -277,13 +298,13 @@ export class TierVoteChallengeManager {
       if (state.messageId && state.channelId) {
         await discord.edit(state.channelId, state.messageId, endedPost(view, month)).catch((error: unknown) => log.info("tier vote post not closed", { error: errorLabel(error) }));
       }
-      await api.closedMonth(month, id);
-      this.done.add(`results:${month}`);
-      log.info("tier list vote results posted", { month, voters: results.voters });
+      await api.closedMonth(guildId, month, id);
+      this.done.add(`results:${month}:${guildId}`);
+      log.info("tier list vote results posted", { guild: guildId, month, voters: results.voters });
     } catch (error) {
-      await api.releaseMonth(month).catch(() => undefined);
-      if (refused(error)) this.backoff.set("vote", this.now() + BACKOFF_MS);
-      this.warn("vote-results", "tier list vote results not posted, tried again later", error);
+      await api.releaseMonth(guildId, month).catch(() => undefined);
+      if (refused(error)) this.backoff.set(`vote:${guildId}`, this.now() + BACKOFF_MS);
+      this.warn(`vote-results-${guildId}`, "tier list vote results not posted, tried again later", error, guildId);
     }
   }
 
@@ -291,33 +312,39 @@ export class TierVoteChallengeManager {
   // Weekly challenge
   // ─────────────────────────────────────────────────────────────
 
-  async challenge(): Promise<void> {
-    if (this.waiting("challenge")) return;
+  async challenge(target: EventTarget): Promise<void> {
+    const { guildId } = target;
+    if (this.waiting(`challenge:${guildId}`)) return;
     const now = this.now();
     const ending = challengeCloseDue(now);
-    if (ending && !this.done.has(`close:${ending}`)) await this.challengeClose(ending);
+    if (ending && !this.done.has(`close:${ending}:${guildId}`)) await this.challengeClose(target, ending);
     const week = challengeOpenDue(now);
-    if (week && !this.done.has(`open:${week}`)) await this.challengeOpen(week);
-    if (this.open && now < challengeCutoff(this.open.week) && now - this.open.scannedAt >= SCAN_MS) {
-      await this.scan(this.open, challengeCutoff(this.open.week)).catch((error: unknown) => this.warn("challenge-scan", "challenge thread not read, tried again later", error));
+    if (week && !this.done.has(`open:${week}:${guildId}`)) await this.challengeOpen(target, week);
+    const open = this.open.get(guildId);
+    if (open && now < challengeCutoff(open.week) && now - open.scannedAt >= SCAN_MS) {
+      await this.scan(open, challengeCutoff(open.week)).catch((error: unknown) =>
+        this.warn(`challenge-scan-${guildId}`, "challenge thread not read, tried again later", error, guildId),
+      );
     }
   }
 
-  private remember(week: string, threadId: string | null, lastMessageId: string | null, entries: readonly { discordUserId: string }[]): void {
-    this.done.add(`open:${week}`);
-    this.open = threadId ? { week, threadId, lastMessageId, entered: new Set(entries.map((e) => e.discordUserId)), scannedAt: 0 } : null;
+  private remember(guildId: string, week: string, threadId: string | null, lastMessageId: string | null, entries: readonly { discordUserId: string }[]): void {
+    this.done.add(`open:${week}:${guildId}`);
+    if (threadId) this.open.set(guildId, { guildId, week, threadId, lastMessageId, entered: new Set(entries.map((e) => e.discordUserId)), scannedAt: 0 });
+    else this.open.delete(guildId);
   }
 
-  private async challengeOpen(week: string): Promise<void> {
+  private async challengeOpen({ guildId, channelId: wanted }: EventTarget, week: string): Promise<void> {
     const { api, discord } = this.deps;
-    const state = await api.challengeState(week);
+    const state = await api.challengeState(guildId, week);
     if (state.week?.opened) {
-      this.remember(week, state.week.threadId, state.week.lastMessageId, state.entries);
+      if (!state.week.closed) this.remember(guildId, week, state.week.threadId, state.week.lastMessageId, state.entries);
+      else this.done.add(`open:${week}:${guildId}`);
       return;
     }
-    const channelId = await this.usable(this.deps.challengeChannelId!, "challenge");
+    const channelId = await this.usable(guildId, wanted, "challenge");
     if (!channelId) return;
-    if (!(await api.claimWeek(week, "open"))) return;
+    if (!(await api.claimWeek(guildId, week, "open"))) return;
     try {
       const view = this.view("weekly-challenge");
       const challenge = pickChallenge(week, state.recent);
@@ -334,13 +361,13 @@ export class TierVoteChallengeManager {
       const existing = await this.findOwn(channelId, (m) => (m.embeds ?? []).some((e) => e.url?.endsWith(marker)));
       const messageId = existing ?? (await discord.post(channelId, challengePost(view, week, challenge.id, hints, view.t("events.challenge.role")))).id;
       const threadId = await this.thread(channelId, messageId, threadName(view, week));
-      await api.openedWeek(week, { challengeId: challenge.id, channelId, messageId, threadId });
-      this.remember(week, threadId, null, []);
-      log.info("weekly challenge posted", { week, challenge: challenge.id, thread: Boolean(threadId) });
+      await api.openedWeek(guildId, week, { challengeId: challenge.id, channelId, messageId, threadId });
+      this.remember(guildId, week, threadId, null, []);
+      log.info("weekly challenge posted", { guild: guildId, week, challenge: challenge.id, thread: Boolean(threadId) });
     } catch (error) {
-      await api.releaseWeek(week).catch(() => undefined);
-      if (refused(error)) this.backoff.set("challenge", this.now() + BACKOFF_MS);
-      this.warn("challenge-post", "weekly challenge not posted, tried again later", error);
+      await api.releaseWeek(guildId, week).catch(() => undefined);
+      if (refused(error)) this.backoff.set(`challenge:${guildId}`, this.now() + BACKOFF_MS);
+      this.warn(`challenge-post-${guildId}`, "weekly challenge not posted, tried again later", error, guildId);
     }
   }
 
@@ -370,32 +397,36 @@ export class TierVoteChallengeManager {
       if (messages.length < 100) break;
     }
     if (!found.length && cursor === (open.lastMessageId ?? open.threadId)) return;
-    const { accepted } = await api.addEntries(open.week, found, cursor === open.threadId ? null : cursor);
+    const { accepted } = await api.addEntries(open.guildId, open.week, found, cursor === open.threadId ? null : cursor);
     open.lastMessageId = cursor === open.threadId ? open.lastMessageId : cursor;
     for (const e of found) open.entered.add(e.discordUserId);
     for (const messageId of accepted) {
       await discord.react(open.threadId, messageId, VOTE_EMOJI).catch((error: unknown) => this.warn("challenge-react", "vote emoji not added", error));
     }
-    if (accepted.length) log.info("challenge entries", { week: open.week, added: accepted.length });
+    if (accepted.length) log.info("challenge entries", { guild: open.guildId, week: open.week, added: accepted.length });
   }
 
-  private async challengeClose(week: string): Promise<void> {
-    const { api, discord, roles, guildId, botId } = this.deps;
-    let state = await api.challengeState(week);
+  private async challengeClose({ guildId, channelId: wanted }: EventTarget, week: string): Promise<void> {
+    const { api, discord, roles, botId } = this.deps;
+    let state = await api.challengeState(guildId, week);
     if (!state.week?.opened || state.week.closed) {
-      this.done.add(`close:${week}`);
+      this.done.add(`close:${week}:${guildId}`);
       return;
     }
-    if (!(await api.claimWeek(week, "close"))) return;
+    if (!(await api.claimWeek(guildId, week, "close"))) return;
     const threadId = state.week.threadId;
     const postedIn = state.week.channelId;
     try {
       const view = this.view("weekly-challenge");
       // The last entries before the cutoff, then the votes.
       if (threadId) {
-        const open = this.open?.week === week ? this.open : { week, threadId, lastMessageId: state.week.lastMessageId, entered: new Set(state.entries.map((e) => e.discordUserId)), scannedAt: 0 };
+        const held = this.open.get(guildId);
+        const open =
+          held?.week === week
+            ? held
+            : { guildId, week, threadId, lastMessageId: state.week.lastMessageId, entered: new Set(state.entries.map((e) => e.discordUserId)), scannedAt: 0 };
         await this.scan(open, challengeCutoff(week)).catch((error: unknown) => log.info("challenge final scan failed", { error: errorLabel(error) }));
-        state = await api.challengeState(week);
+        state = await api.challengeState(guildId, week);
       }
       const scored: Scored[] = [];
       for (const entry of state.entries) {
@@ -412,15 +443,15 @@ export class TierVoteChallengeManager {
 
       // The role first: moving it again is harmless, so a failed post retried later costs nothing.
       const name = view.t("events.challenge.role").slice(0, 100);
-      const role = await ensureRole(roles, guildId, state.role.roleId, { name, color: CHALLENGE_ROLE_COLOR }, "Weekly challenge");
+      const role = winner || state.role.roleId ? await ensureRole(roles, guildId, state.role.roleId, { name, color: CHALLENGE_ROLE_COLOR }, "Weekly challenge") : null;
       let holderId = state.role.holderId;
       if (role) {
         const after = await applyRotation(roles, guildId, role.id, roleChange(state.role.holderId, winner?.discordUserId ?? null), `Weekly challenge ${week}`);
         holderId = winner && after.holders.includes(winner.discordUserId) ? winner.discordUserId : (after.holders[0] ?? null);
       }
 
-      const channelId = postedIn ?? this.deps.challengeChannelId!;
-      if (await this.usable(channelId, "challenge")) {
+      const channelId = postedIn ?? wanted;
+      if (await this.usable(guildId, channelId, "challenge")) {
         const marker = challengeMarker(`${week}-result`);
         const existing = await this.findOwn(channelId, (m) => (m.embeds ?? []).some((e) => e.url?.endsWith(marker)));
         if (!existing) {
@@ -428,19 +459,19 @@ export class TierVoteChallengeManager {
         }
       }
       if (threadId) await discord.closeThread(threadId).catch((error: unknown) => log.info("challenge thread not closed (Manage Threads missing?)", { error: errorLabel(error) }));
-      await api.closedWeek(week, {
+      await api.closedWeek(guildId, week, {
         votes: scored.map((e) => ({ messageId: e.messageId, votes: e.votes })),
         winner: winner ? { discordUserId: winner.discordUserId, messageId: winner.messageId, votes: winner.votes } : null,
         roleId: role?.id ?? state.role.roleId,
         holderId,
       });
-      this.done.add(`close:${week}`);
-      if (this.open?.week === week) this.open = null;
-      log.info("weekly challenge closed", { week, entries: scored.length, winner: Boolean(winner) });
+      this.done.add(`close:${week}:${guildId}`);
+      if (this.open.get(guildId)?.week === week) this.open.delete(guildId);
+      log.info("weekly challenge closed", { guild: guildId, week, entries: scored.length, winner: Boolean(winner) });
     } catch (error) {
-      await api.releaseWeek(week).catch(() => undefined);
-      if (refused(error)) this.backoff.set("challenge", this.now() + BACKOFF_MS);
-      this.warn("challenge-close", "weekly challenge not closed, tried again later", error);
+      await api.releaseWeek(guildId, week).catch(() => undefined);
+      if (refused(error)) this.backoff.set(`challenge:${guildId}`, this.now() + BACKOFF_MS);
+      this.warn(`challenge-close-${guildId}`, "weekly challenge not closed, tried again later", error, guildId);
     }
   }
 }

@@ -55,6 +55,11 @@ vi.mock("@/lib/db", () => {
       }),
     },
     guildSettings: {
+      findMany: vi.fn(async ({ where, select }: { where: Record<string, unknown>; select: Record<string, boolean> }) => {
+        const field = Object.keys(select).find((k) => k !== "guildId")!;
+        expect(where).toMatchObject({ [field]: { not: null }, guild: { leftAt: null } });
+        return [...store.settings].filter(([id, row]) => row[field] && !guilds[id]!.leftAt).map(([guildId, row]) => ({ guildId, [field]: row[field] }));
+      }),
       upsert: vi.fn(async ({ where, create, update }: { where: { guildId: string }; create: Settings; update: Settings }) => {
         const current = store.settings.get(where.guildId);
         const next = current ? { ...current, ...update } : { ...create };
@@ -94,7 +99,8 @@ const { communityInput, communityView, communityWrite, lfgPostInput, lfgSaveInpu
 type LfgRow = import("@/lib/bot/community").LfgRow;
 const communityRoute = await import("@/app/api/bot/guilds/[id]/community/route");
 const lfgRoute = await import("@/app/api/bot/guilds/[id]/lfg/route");
-const { CommunityApi } = await import("../../bot/src/site/community");
+const channelsRoute = await import("@/app/api/bot/community/channels/route");
+const { CommunityApi, eventTargetsOf } = await import("../../bot/src/site/community");
 const { requestJson } = await import("../../bot/src/site/http");
 const { signedHeaders } = await import("../../bot/src/security/signing");
 
@@ -110,6 +116,7 @@ async function siteFetch(input: string, init?: RequestInit): Promise<Response> {
   const headers = new Headers(init?.headers);
   headers.set("x-forwarded-for", `203.0.113.${address % 250}`);
   const request = new Request(url, { method: init?.method, headers, body: init?.body });
+  if (url.pathname === "/api/bot/community/channels") return channelsRoute.GET(request);
   const match = /^\/api\/bot\/guilds\/(\d+)\/(community|lfg)$/.exec(url.pathname);
   if (!match) return new Response("{}", { status: 404 });
   const params = { params: Promise.resolve({ id: match[1]! }) };
@@ -154,7 +161,17 @@ beforeEach(() => {
 
 describe("pure shapes", () => {
   it("defaults when a server never saved anything, and drops an unreadable role map", () => {
-    expect(communityView(null)).toEqual({ lfgChannelId: null, lfgVoiceCategoryId: null, onboardingChannelId: null, onboardingDm: false, onboardingRoles: {} });
+    expect(communityView(null)).toEqual({
+      lfgChannelId: null,
+      lfgVoiceCategoryId: null,
+      onboardingChannelId: null,
+      onboardingDm: false,
+      onboardingRoles: {},
+      predictionsChannelId: null,
+      weeklyChampionsChannelId: null,
+      tierVoteChannelId: null,
+      weeklyChallengeChannelId: null,
+    });
     expect(communityView({ lfgChannelId: null, lfgVoiceCategoryId: null, onboardingChannelId: null, onboardingDm: true, onboardingRoles: { "BAD KEY": 1 } }).onboardingRoles).toEqual({});
   });
 
@@ -213,5 +230,17 @@ describe("the bot's client against the routes", () => {
     await expect(client.lfgSave(botPost({ guildId: OTHER_GUILD }))).rejects.toThrow();
     await client.lfgClose(GUILD, "444444444444444441");
     expect(await client.lfgList(GUILD)).toEqual([]);
+  });
+});
+
+describe("community event servers", () => {
+  it("lists the servers with that event's channel, the bot still in them", async () => {
+    await api().update(GUILD, { tierVoteChannelId: CHANNEL });
+    await api().update("111111111111111113", { predictionsChannelId: CHANNEL });
+    store.settings.set("111111111111111112", { tierVoteChannelId: CHANNEL });
+    expect(await eventTargetsOf(requester, "tierVoteChannelId")).toEqual([{ guildId: GUILD, channelId: CHANNEL }]);
+    expect(await eventTargetsOf(requester, "predictionsChannelId")).toEqual([{ guildId: "111111111111111113", channelId: CHANNEL }]);
+    expect(await eventTargetsOf(requester, "weeklyChallengeChannelId")).toEqual([]);
+    await expect(eventTargetsOf(requester, "lfgChannelId" as never)).rejects.toThrow();
   });
 });

@@ -4,12 +4,12 @@ import type { ComponentHandler, Context } from "../discord/types.js";
 import { communityEventsApi } from "../site/community-events.js";
 
 /**
- * The buttons and menus of the official server's monthly tier list vote
- * (`community/tier-vote.ts`): a lane button opens the member's own picker
- * (ephemeral), its menus and its clear button save at once. Anywhere but the
- * official server (a copy of the post, a forwarded message) the bot answers
- * that the vote lives there. The site checks the month is still open and
- * every hero belongs to the lane.
+ * The buttons and menus of the monthly tier list vote
+ * (`community/tier-vote.ts`), in any server that has its post: a lane
+ * button opens the member's own picker (ephemeral), its menus and its clear
+ * button save at once. One vote per member and month, whatever server it
+ * comes from; outside a server the bot answers that the vote lives there.
+ * The site checks the month is still open and every hero belongs to the lane.
  */
 
 export const tierVoteHandler: ComponentHandler = {
@@ -17,14 +17,13 @@ export const tierVoteHandler: ComponentHandler = {
   async handle(interaction, ctx, args) {
     const view: Context = ctx;
     const action = parseTierVoteId(args);
-    const community = ctx.services.config.SUPPORT_GUILD_ID;
     const site = ctx.services.site;
     const say = async (key: string, vars?: Record<string, string | number>) => {
       const content = view.t(key, vars);
       if (interaction.deferred || interaction.replied) await interaction.followUp({ content, flags: MessageFlags.Ephemeral });
       else await interaction.reply({ content, flags: MessageFlags.Ephemeral });
     };
-    if (!action || !site || !community || interaction.guildId !== community) {
+    if (!action || !site || !interaction.guildId) {
       await say("events.tierVote.elsewhere");
       return;
     }

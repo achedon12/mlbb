@@ -3,7 +3,7 @@ import { log } from "../log.js";
 import { classifyError, errorLabel } from "../managers/poster.js";
 
 /**
- * The roles the bot gives in the official server (the week's champions, a
+ * The roles the bot gives in a server (the week's champions, a
  * tournament's Oracle), over REST from the manager process. Every failure
  * (no Manage Roles, a role above the bot's own, a member gone) is logged and
  * skipped: a role never stops a post, and never crashes anything.

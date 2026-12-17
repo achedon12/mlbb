@@ -5,7 +5,7 @@ import { log } from "../log.js";
 import { classifyError, errorLabel } from "./poster.js";
 
 /**
- * Welcome onboarding, in the official server only: a newcomer is greeted
+ * Welcome onboarding, in any server that turns it on: a newcomer is greeted
  * with three pickers (languages, lanes, rank) giving them self-assignable
  * roles. The same pickers can be posted for everyone (`/community panel`).
  *

@@ -4,16 +4,26 @@ import { isSnowflake } from "@/lib/bot/public";
 import { communityInput, communityView, communityWrite } from "@/lib/bot/community";
 
 /**
- * The official server's community settings (`/lfg` channel and voice
- * category, welcome onboarding, the self-assignable roles kept by id),
- * read and written by the bot alone: its `/community` command is the only
- * editor, registered in that server only. Unknown server: 404.
+ * A server's community settings (`/lfg` channel and voice category,
+ * welcome onboarding, the self-assignable roles kept by id, the community
+ * events' channels), read and written by the bot (`/community`); the
+ * dashboard writes the same columns. Unknown server: 404.
  */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ id: string }> };
 
-const SELECT = { lfgChannelId: true, lfgVoiceCategoryId: true, onboardingChannelId: true, onboardingDm: true, onboardingRoles: true } as const;
+const SELECT = {
+  lfgChannelId: true,
+  lfgVoiceCategoryId: true,
+  onboardingChannelId: true,
+  onboardingDm: true,
+  onboardingRoles: true,
+  predictionsChannelId: true,
+  weeklyChampionsChannelId: true,
+  tierVoteChannelId: true,
+  weeklyChallengeChannelId: true,
+} as const;
 
 export async function GET(request: Request, { params }: Params) {
   const gate = await readSigned(request, null);

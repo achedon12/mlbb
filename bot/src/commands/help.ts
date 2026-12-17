@@ -59,18 +59,19 @@ export const HELP_CATEGORIES: HelpCategory[] = [
       { key: "quiz" },
       { key: "leaderboard", example: [["game", "choices.game.quiz"], ["period", "choices.period.week"]] },
       { key: "levels" },
+      { key: "predictions" },
       { key: "reminders", example: [["on", "true"]] },
     ],
   },
   {
     key: "tools",
     emoji: "🧰",
-    commands: [{ key: "nickname", example: [["text", "Shadow"], ["style", "choices.style.fraktur"]] }, { key: "servertime" }, { key: "profile" }],
+    commands: [{ key: "nickname", example: [["text", "Shadow"], ["style", "choices.style.fraktur"]] }, { key: "lfg" }, { key: "servertime" }, { key: "profile" }],
   },
   {
     key: "setup",
     emoji: "⚙️",
-    commands: [{ key: "setup" }, { key: "recap" }, { key: "help" }, { key: "invite" }, { key: "about" }],
+    commands: [{ key: "setup" }, { key: "community" }, { key: "staff" }, { key: "recap" }, { key: "help" }, { key: "invite" }, { key: "about" }],
   },
 ];
 

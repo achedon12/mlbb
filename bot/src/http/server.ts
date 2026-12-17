@@ -49,6 +49,8 @@ export interface InternalApi {
   publishRoleMenu(guildId: string, menu: RoleMenu): Promise<{ ok: boolean; messageId?: string; channelId?: string; error?: string }>;
   /** Deletes a deleted menu's message, in a channel of that server. */
   removeRoleMenu(guildId: string, channelId: string, messageId: string): Promise<{ ok: boolean }>;
+  /** The ticket panel or the welcome role pickers, posted from the dashboard. */
+  postPanel(guildId: string, kind: PanelKind, channelId: string, categories: boolean): Promise<{ ok: boolean; error?: string }>;
   /** Without `greeting`, the announcement test post. */
   testPost(guildId: string, channelId: string, greeting?: GreetingTest): Promise<{ ok: boolean; error?: string }>;
   stats(): Promise<unknown>;
@@ -97,6 +99,10 @@ const testPostBody = z.union([
 // `locale`: sent by sites from before the bot was English-only; ignored.
 const publishBody = z.object({ locale: z.string().max(10).optional(), menu: roleMenu }).strict();
 const removeBody = z.object({ channelId: z.string().regex(SNOWFLAKE), messageId: z.string().regex(SNOWFLAKE) }).strict();
+
+export const PANEL_KINDS = ["tickets", "onboarding"] as const;
+export type PanelKind = (typeof PANEL_KINDS)[number];
+const panelBody = z.object({ kind: z.enum(PANEL_KINDS), channelId: z.string().regex(SNOWFLAKE), categories: z.boolean().default(true) }).strict();
 
 function parseBody<T>(body: string, schema: z.ZodType<T>): T {
   let json: unknown;
@@ -231,6 +237,10 @@ export function createInternalServer({ secret: given, api, now = Date.now }: Ser
       if (third === "role-menus" && fourth === "publish" && parts.length === 5) {
         const { menu } = parseBody(body, publishBody);
         return send(res, 200, await api.publishRoleMenu(second, menu));
+      }
+      if (third === "panel" && parts.length === 4) {
+        const { kind, channelId, categories } = parseBody(body, panelBody);
+        return send(res, 200, await api.postPanel(second, kind, channelId, categories));
       }
       if (third === "role-menus" && fourth === "remove" && parts.length === 5) {
         const { channelId, messageId } = parseBody(body, removeBody);

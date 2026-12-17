@@ -18,7 +18,6 @@ import {
 } from "../src/managers/lfg.js";
 import { lfgButtonId, lfgMessage } from "../src/embeds/lfg.js";
 import { makeView } from "../src/embeds/common.js";
-import { inSupportGuild, supportCommandBodies } from "../src/discord/community.js";
 import { COMMANDS } from "../src/commands/index.js";
 
 const GUILD = "100000000000000001";
@@ -126,20 +125,9 @@ describe("lfg message", () => {
   });
 });
 
-describe("official server only", () => {
-  it("matches the configured server, and nothing when unset", () => {
-    expect(inSupportGuild({ SUPPORT_GUILD_ID: GUILD }, GUILD)).toBe(true);
-    expect(inSupportGuild({ SUPPORT_GUILD_ID: GUILD }, "999999999999999999")).toBe(false);
-    expect(inSupportGuild({ SUPPORT_GUILD_ID: undefined }, GUILD)).toBe(false);
-    expect(inSupportGuild({ SUPPORT_GUILD_ID: GUILD }, null)).toBe(false);
-  });
-
-  it("registers the community commands there, never the global list unless it is the test server", () => {
-    const names = (bodies: { name: string }[]) => bodies.map((b) => b.name).sort();
-    expect(names(supportCommandBodies({ SUPPORT_GUILD_ID: GUILD, DEV_GUILD_ID: undefined }, true))).toEqual(["community", "lfg", "predictions", "staff"]);
-    expect(supportCommandBodies({ SUPPORT_GUILD_ID: GUILD, DEV_GUILD_ID: undefined }, false)).toEqual([]);
-    expect(supportCommandBodies({ SUPPORT_GUILD_ID: GUILD, DEV_GUILD_ID: GUILD }, true)).toHaveLength(COMMANDS.length + 4);
-    expect(COMMANDS.map((c) => c.key)).not.toContain("lfg");
+describe("community commands", () => {
+  it("are registered everywhere with the others", () => {
+    expect(COMMANDS.map((c) => c.key)).toEqual(expect.arrayContaining(["lfg", "community", "staff", "predictions"]));
   });
 });
 

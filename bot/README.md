@@ -60,8 +60,14 @@ src/games/        MLBBdle comparison, quiz rounds, nicknames, server time
 
 `/hero`, `/build`, `/counter`, `/tierlist`, `/compare`, `/item`, `/emblem`,
 `/spell`, `/patch`, `/skins`, `/events`, `/nickname`, `/mlbbdle`, `/quiz`,
-`/leaderboard`, `/levels`, `/reminders`, `/servertime`, `/profile`, `/setup`,
-`/recap`, `/help`, `/invite`, `/about`.
+`/leaderboard`, `/levels`, `/reminders`, `/lfg`, `/predictions`,
+`/servertime`, `/profile`, `/setup`, `/community`, `/staff`, `/recap`,
+`/help`, `/invite`, `/about`.
+
+LFG, onboarding, tickets, patch threads, predictions, weekly champions, the
+tier list vote and the weekly challenge work in every server, set with
+`/community`, `/staff` or the dashboard. Only the Linked Roles stay in the
+official server (`SUPPORT_GUILD_ID`).
 
 Some commands use public API endpoints the site may not serve yet
 (`/api/v1/heroes/:slug/counters`, `/builds`, `/emblems`, `/spells`,

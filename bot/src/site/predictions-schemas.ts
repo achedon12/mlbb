@@ -58,12 +58,27 @@ const boardTask = z.object({
 });
 export type BoardTask = z.infer<typeof boardTask>;
 
-export const syncAnswer = z.object({
+/** One server's work; `channelId`: where new posts go (null: only edits of its posts). */
+const guildWork = z.object({
+  guildId: z.string(),
+  channelId: z.string().nullable().catch(null),
   post: z.array(matchView).catch([]),
   lock: z.array(matchView).catch([]),
   resolve: z.array(resolveTask).catch([]),
   days: z.array(boardTask).catch([]),
   oracle: z.array(boardTask).catch([]),
+});
+export type GuildWork = z.infer<typeof guildWork>;
+
+/** `guilds`: absent from a site from before (nothing done then). */
+export const syncAnswer = z.object({
+  guilds: z
+    .array(z.unknown())
+    .transform((list) => list.flatMap((g) => {
+      const parsed = guildWork.safeParse(g);
+      return parsed.success ? [parsed.data] : [];
+    }))
+    .catch([]),
 });
 export type SyncAnswer = z.infer<typeof syncAnswer>;
 

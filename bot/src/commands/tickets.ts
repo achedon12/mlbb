@@ -68,7 +68,7 @@ const REFUSALS: Record<TicketRefusal, string> = {
 
 function supportOf(interaction: RepliableInteraction, ctx: Context): Support | null {
   const support = ctx.services.support;
-  if (!support || !interaction.inCachedGuild() || interaction.guildId !== support.guildId) return null;
+  if (!support || !interaction.inCachedGuild()) return null;
   return support;
 }
 
@@ -79,7 +79,7 @@ const whisper = (interaction: RepliableInteraction, content: string) =>
 
 /** The panel: a category picked (or "other" from the button), the modal shown, nothing created yet. */
 async function askSubject(interaction: ButtonInteraction<"cached"> | StringSelectMenuInteraction<"cached">, ctx: Context, support: Support, category: TicketCategory) {
-  const existing = support.tickets.openOf(interaction.user.id, category);
+  const existing = support.tickets.openOf(interaction.guildId, interaction.user.id, category);
   if (existing) {
     await whisper(interaction, ctx.t("ui.tickets.alreadyOpen", { channel: `<#${existing.channelId}>` }));
     return;
@@ -96,9 +96,9 @@ async function openTicket(interaction: ModalSubmitInteraction<"cached">, ctx: Co
     await say(ctx.t("ui.tickets.slowDown"));
     return;
   }
-  const release = support.tickets.reserve(userId, category);
+  const release = support.tickets.reserve(guild.id, userId, category);
   if (!release) {
-    const existing = support.tickets.openOf(userId, category);
+    const existing = support.tickets.openOf(guild.id, userId, category);
     await say(existing ? ctx.t("ui.tickets.alreadyOpen", { channel: `<#${existing.channelId}>` }) : ctx.t("ui.tickets.refused.busy"));
     return;
   }
@@ -137,7 +137,7 @@ async function openTicket(interaction: ModalSubmitInteraction<"cached">, ctx: Co
       deleteAt: null,
     };
     try {
-      await support.tickets.add(ticket);
+      await support.tickets.add(guild.id, ticket);
     } catch (error) {
       // Not saved (the site refused or is down): no channel left behind.
       log.warn("ticket not saved", { error: errorLabel(error) });

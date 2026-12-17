@@ -175,6 +175,6 @@ describe("onboarding message", () => {
 describe("community settings from the site", () => {
   it("reads defaults from a partial answer and drops bad role entries", () => {
     const parsed = communitySettings.parse({ data: { lfgChannelId: "nope", onboardingDm: true, onboardingRoles: { lane_gold: id(1), "bad key": id(2), rank_epic: 5 } } });
-    expect(parsed).toEqual({ lfgChannelId: null, lfgVoiceCategoryId: null, onboardingChannelId: null, onboardingDm: true, onboardingRoles: { lane_gold: id(1) } });
+    expect(parsed).toEqual({ lfgChannelId: null, lfgVoiceCategoryId: null, onboardingChannelId: null, onboardingDm: true, onboardingRoles: { lane_gold: id(1) }, predictionsChannelId: null, weeklyChampionsChannelId: null, tierVoteChannelId: null, weeklyChallengeChannelId: null });
   });
 });

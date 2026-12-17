@@ -4,10 +4,9 @@ import { isSnowflake } from "@/lib/bot/public";
 import { supportInput, supportView, supportWrite } from "@/lib/bot/support";
 
 /**
- * The official server's support settings (tickets' category, staff role and
- * log channel; patch discussion threads), read and written by the bot alone:
- * its `/staff` command is the only editor, registered in that server only.
- * Unknown server: 404.
+ * A server's support settings (tickets' category, staff role and log
+ * channel; patch discussion threads), read and written by the bot
+ * (`/staff`); the dashboard writes the same columns. Unknown server: 404.
  */
 export const dynamic = "force-dynamic";
 

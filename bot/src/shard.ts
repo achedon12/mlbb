@@ -89,6 +89,8 @@ client.mlbbdex = createShardApi(client, {
   forget: (guildId) => {
     site?.forgetGuild(guildId);
     forgetGranters(guildId);
+    community?.api.forget(guildId);
+    support?.api.forget(guildId);
   },
 });
 
@@ -141,11 +143,10 @@ const tempVoice = site
     })
   : null;
 
-// The official server's /lfg and onboarding (SUPPORT_GUILD_ID): null when off.
+// /lfg, the onboarding and the support tickets, in every server: null without the site.
 const community = createCommunity(client, config, site, tempVoice);
 services.community = community;
-// The official server's support tickets: null when off.
-const support = createSupport(client, config, site);
+const support = createSupport(client, site);
 services.support = support;
 
 /** What auto-roles read of a member: its ids, bot or not, screening, and the call. */
@@ -196,9 +197,9 @@ client.once(Events.ClientReady, async (ready) => {
     // Channels left empty while the bot was down are deleted, gone ones forgotten.
     if (tempVoice) void retryStartup("temp voice sweep", () => tempVoice.sweep());
   }
-  // In the shard holding the official server only: its commands, its open /lfg posts, its tickets.
-  await startCommunity(client, config, community);
-  await startSupport(client, support);
+  // The open /lfg posts and tickets of this shard's servers.
+  await startCommunity(client, config, community, site);
+  await startSupport(client, support, site);
 });
 
 client.on(Events.InteractionCreate, (interaction) => {
@@ -222,9 +223,7 @@ client.on(Events.GuildDelete, (guild) => {
 // Bots added by the owner are not greeted; they get the bots' auto-roles.
 client.on(Events.GuildMemberAdd, (member) => {
   if (greeter && !member.user.bot) void greeter.handle("welcome", memberEvent(member));
-  if (community && member.guild.id === community.guildId && !member.user.bot) {
-    void welcomeMember(community, member, config.SITE_URL);
-  }
+  if (community && !member.user.bot) void welcomeMember(community, member, config.SITE_URL);
   if (autoRoler) void autoRoler.joined(joinedMember(member));
 });
 // A member passing the membership screening: Discord updates `pending`.
@@ -253,7 +252,7 @@ client.on(Events.VoiceStateUpdate, (oldState, newState) => {
 });
 client.on(Events.ChannelDelete, (channel) => {
   tempVoice?.channelDeleted(channel.id);
-  if (support && !channel.isDMBased() && channel.guildId === support.guildId) void support.tickets.channelGone(channel.id);
+  if (support && !channel.isDMBased()) void support.tickets.channelGone(channel.id);
 });
 
 // A new session (after a reconnect) starts without the status: set it again.

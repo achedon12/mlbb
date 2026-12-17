@@ -299,10 +299,16 @@ function fakeRoles(roles: DiscordRole[] = []) {
   return { api, calls };
 }
 
+const OTHER = "100000000000000002";
+const OTHER_VOTE = "200000000000000011";
+const VOTE = { guildId: GUILD, channelId: VOTE_CHANNEL };
+const CHALLENGE = { guildId: GUILD, channelId: CHALLENGE_CHANNEL };
+
 function setup(now: number) {
+  // Keyed `server:month` and `server:week`: every server has its own posts.
   const months = new Map<string, TierMonthState & { claimed: boolean }>();
   const weeks = new Map<string, NonNullable<ChallengeState["week"]> & { claimed: boolean; entries: ChallengeState["entries"]; roleId?: string | null; holderId?: string | null }>();
-  let role: ChallengeState["role"] = { roleId: null, holderId: null };
+  const roleOf = new Map<string, ChallengeState["role"]>();
   const posted: { channelId: string; body: { embeds?: { url?: string }[]; components?: unknown[] } }[] = [];
   const edited: string[] = [];
   const reactions: string[] = [];
@@ -310,61 +316,63 @@ function setup(now: number) {
   const thread: ThreadMessage[] = [];
   const voters: Record<string, string[]> = {};
   const clock = { now };
+  const targets = { vote: [VOTE], challenge: [CHALLENGE] };
+  const channels: Record<string, string[]> = { [GUILD]: [VOTE_CHANNEL, CHALLENGE_CHANNEL], [OTHER]: [OTHER_VOTE] };
 
   const api = {
-    monthState: async (month: string) => {
-      const m = months.get(month);
+    monthState: async (guild: string, month: string) => {
+      const m = months.get(`${guild}:${month}`);
       return m ? { month, channelId: m.channelId, messageId: m.messageId, opened: m.opened, closed: m.closed } : null;
     },
-    claimMonth: async (month: string, step: "open" | "close") => {
-      const m = months.get(month) ?? { month, channelId: null, messageId: null, opened: false, closed: false, claimed: false };
-      months.set(month, m);
+    claimMonth: async (guild: string, month: string, step: "open" | "close") => {
+      const m = months.get(`${guild}:${month}`) ?? { month, channelId: null, messageId: null, opened: false, closed: false, claimed: false };
+      months.set(`${guild}:${month}`, m);
       if (m.claimed || (step === "open" ? m.opened : !m.opened || m.closed)) return false;
       m.claimed = true;
       return true;
     },
-    releaseMonth: async (month: string) => {
-      months.get(month)!.claimed = false;
+    releaseMonth: async (guild: string, month: string) => {
+      months.get(`${guild}:${month}`)!.claimed = false;
     },
-    opened: async (month: string, channelId: string, messageId: string) => {
-      Object.assign(months.get(month)!, { channelId, messageId, opened: true, claimed: false });
+    opened: async (guild: string, month: string, channelId: string, messageId: string) => {
+      Object.assign(months.get(`${guild}:${month}`)!, { channelId, messageId, opened: true, claimed: false });
     },
     results: async (month: string): Promise<TierResults> => ({ month, voters: 2, lanes: [{ lane: "Gold", voters: 2, heroes: [{ slug: "a", name: "Alpha", votes: 2, share: 1, tier: "S" }] }] }),
-    closedMonth: async (month: string) => {
-      Object.assign(months.get(month)!, { closed: true, claimed: false });
+    closedMonth: async (guild: string, month: string) => {
+      Object.assign(months.get(`${guild}:${month}`)!, { closed: true, claimed: false });
     },
-    challengeState: async (week: string): Promise<ChallengeState> => {
-      const w = weeks.get(week);
+    challengeState: async (guild: string, week: string): Promise<ChallengeState> => {
+      const w = weeks.get(`${guild}:${week}`);
       return {
         week: w ? { week, challengeId: w.challengeId, channelId: w.channelId, messageId: w.messageId, threadId: w.threadId, lastMessageId: w.lastMessageId, opened: w.opened, closed: w.closed } : null,
         recent: [],
-        role,
+        role: roleOf.get(guild) ?? { roleId: null, holderId: null },
         entries: w?.entries ?? [],
       };
     },
-    claimWeek: async (week: string, step: "open" | "close") => {
-      const w = weeks.get(week) ?? { week, challengeId: null, channelId: null, messageId: null, threadId: null, lastMessageId: null, opened: false, closed: false, claimed: false, entries: [] };
-      weeks.set(week, w);
+    claimWeek: async (guild: string, week: string, step: "open" | "close") => {
+      const w = weeks.get(`${guild}:${week}`) ?? { week, challengeId: null, channelId: null, messageId: null, threadId: null, lastMessageId: null, opened: false, closed: false, claimed: false, entries: [] };
+      weeks.set(`${guild}:${week}`, w);
       if (w.claimed || (step === "open" ? w.opened : !w.opened || w.closed)) return false;
       w.claimed = true;
       return true;
     },
-    releaseWeek: async (week: string) => {
-      weeks.get(week)!.claimed = false;
+    releaseWeek: async (guild: string, week: string) => {
+      weeks.get(`${guild}:${week}`)!.claimed = false;
     },
-    openedWeek: async (week: string, data: { challengeId: string; channelId: string; messageId: string; threadId: string | null }) => {
-      Object.assign(weeks.get(week)!, data, { opened: true, claimed: false });
+    openedWeek: async (guild: string, week: string, data: { challengeId: string; channelId: string; messageId: string; threadId: string | null }) => {
+      Object.assign(weeks.get(`${guild}:${week}`)!, data, { opened: true, claimed: false });
     },
-    addEntries: async (week: string, entries: ChallengeState["entries"], last: string | null) => {
-      const w = weeks.get(week)!;
+    addEntries: async (guild: string, week: string, entries: ChallengeState["entries"], last: string | null) => {
+      const w = weeks.get(`${guild}:${week}`)!;
       const fresh = entries.filter((e) => !w.entries.some((x) => x.discordUserId === e.discordUserId));
       w.entries.push(...fresh);
       if (last) w.lastMessageId = last;
       return { accepted: fresh.map((e) => e.messageId) };
     },
-    closedWeek: async (week: string, data: { roleId: string | null; holderId: string | null }) => {
-      Object.assign(weeks.get(week)!, { closed: true, claimed: false });
-      role = { roleId: data.roleId, holderId: data.holderId };
+    closedWeek: async (guild: string, week: string, data: { roleId: string | null; holderId: string | null }) => {
+      Object.assign(weeks.get(`${guild}:${week}`)!, { closed: true, claimed: false });
+      roleOf.set(guild, { roleId: data.roleId, holderId: data.holderId });
     },
   } as unknown as CommunityEventsApi;
 
@@ -391,54 +399,71 @@ function setup(now: number) {
   };
   const roles = fakeRoles();
   const manager = new TierVoteChallengeManager({
-    guildId: GUILD,
     botId: BOT,
     api,
     discord,
     roles: roles.api,
-    ownsChannel: async (id) => id === VOTE_CHANNEL || id === CHALLENGE_CHANNEL,
+    voteTargets: async () => targets.vote,
+    challengeTargets: async () => targets.challenge,
+    ownsChannel: async (guild, id) => (channels[guild] ?? []).includes(id),
     stats: async () => ({ rankings: [{ slug: "a", name: "Alpha", winRate: 44, banRate: 1, pickRate: 1 }], heroes: [] }),
     siteUrl: "https://mlbbdex.com",
-    voteChannelId: VOTE_CHANNEL,
-    challengeChannelId: CHALLENGE_CHANNEL,
     now: () => clock.now,
   });
   const fresh = () =>
     new TierVoteChallengeManager({ ...(manager as unknown as { deps: ConstructorParameters<typeof TierVoteChallengeManager>[0] }).deps, now: () => clock.now });
-  return { manager, fresh, months, weeks, posted, edited, reactions, recent, thread, voters, roles, clock, role: () => role };
+  return { manager, fresh, months, weeks, posted, edited, reactions, recent, thread, voters, roles, clock, targets, role: () => roleOf.get(GUILD) };
 }
 
 describe("community events manager", () => {
   it("posts the month's vote once, even after a restart that lost the record", async () => {
     const s = setup(at("2026-12-01T10:00:00Z"));
-    await s.manager.tierVote();
-    await s.manager.tierVote();
+    await s.manager.tierVote(VOTE);
+    await s.manager.tierVote(VOTE);
     expect(s.posted).toHaveLength(1);
-    expect(s.months.get("2026-12")?.opened).toBe(true);
+    expect(s.months.get(`${GUILD}:2026-12`)?.opened).toBe(true);
     // The site never heard of the post (crash right after it): found in the channel, not posted again.
-    s.months.set("2026-12", { month: "2026-12", channelId: null, messageId: null, opened: false, closed: false, claimed: false });
-    await s.fresh().tierVote();
+    s.months.set(`${GUILD}:2026-12`, { month: "2026-12", channelId: null, messageId: null, opened: false, closed: false, claimed: false });
+    await s.fresh().tierVote(VOTE);
     expect(s.posted).toHaveLength(1);
-    expect(s.months.get("2026-12")?.messageId).toBe(s.recent[VOTE_CHANNEL]![0]!.id);
+    expect(s.months.get(`${GUILD}:2026-12`)?.messageId).toBe(s.recent[VOTE_CHANNEL]![0]!.id);
   });
 
   it("posts last month's results, closes its vote post, then opens the new month", async () => {
     const s = setup(at("2027-01-01T09:30:00Z"));
-    s.months.set("2026-12", { month: "2026-12", channelId: VOTE_CHANNEL, messageId: "600000000000000001", opened: true, closed: false, claimed: false });
-    await s.manager.tierVote();
+    s.months.set(`${GUILD}:2026-12`, { month: "2026-12", channelId: VOTE_CHANNEL, messageId: "600000000000000001", opened: true, closed: false, claimed: false });
+    await s.manager.tierVote(VOTE);
     expect(s.posted.map((p) => p.body.embeds?.[0]?.url?.endsWith("#2026-12"))).toEqual([true, false]);
     expect(s.edited).toEqual(["600000000000000001"]);
-    expect(s.months.get("2026-12")?.closed).toBe(true);
-    expect(s.months.get("2027-01")?.opened).toBe(true);
-    await s.fresh().tierVote();
+    expect(s.months.get(`${GUILD}:2026-12`)?.closed).toBe(true);
+    expect(s.months.get(`${GUILD}:2027-01`)?.opened).toBe(true);
+    await s.fresh().tierVote(VOTE);
     expect(s.posted).toHaveLength(2);
+  });
+
+  it("posts the vote in every server that has a channel, once each, in one round", async () => {
+    const s = setup(at("2026-12-01T10:00:00Z"));
+    s.targets.vote = [VOTE, { guildId: OTHER, channelId: OTHER_VOTE }];
+    s.targets.challenge = [];
+    await s.manager.tick();
+    await s.manager.tick();
+    await s.fresh().tick();
+    expect(s.posted.map((p) => p.channelId).sort()).toEqual([VOTE_CHANNEL, OTHER_VOTE].sort());
+    expect(s.months.get(`${OTHER}:2026-12`)?.opened).toBe(true);
+  });
+
+  it("leaves a server alone while another process holds its lease", async () => {
+    const s = setup(at("2026-12-01T10:00:00Z"));
+    s.months.set(`${GUILD}:2026-12`, { month: "2026-12", channelId: null, messageId: null, opened: false, closed: false, claimed: true });
+    await s.manager.tierVote(VOTE);
+    expect(s.posted).toEqual([]);
   });
 
   it("runs a whole challenge week: post and thread, entries with the vote emoji, winner and role", async () => {
     const s = setup(at("2026-12-14T09:00:00Z"));
-    await s.manager.challenge();
+    await s.manager.challenge(CHALLENGE);
     expect(s.posted).toHaveLength(1);
-    const week = s.weeks.get("2026-12-14")!;
+    const week = s.weeks.get(`${GUILD}:2026-12-14`)!;
     expect(week.opened).toBe(true);
     expect(week.threadId).toBe(week.messageId);
 
@@ -446,31 +471,30 @@ describe("community events manager", () => {
     const id = (n: number) => String(base + BigInt(n));
     s.thread.push(msg(id(1), "300000000000000001"), msg(id(2), "300000000000000002"), msg(id(3), "300000000000000001"), msg(id(4), "300000000000000003", { image: false }));
     s.clock.now = at("2026-12-15T12:00:00Z");
-    await s.manager.challenge();
+    await s.manager.challenge(CHALLENGE);
     expect(s.reactions).toEqual([id(1), id(2)]);
     // Read again two minutes later: nothing new, nothing added twice.
     s.clock.now = at("2026-12-15T12:03:00Z");
-    await s.manager.challenge();
+    await s.manager.challenge(CHALLENGE);
     expect(s.reactions).toHaveLength(2);
 
     s.voters[id(1)] = [BOT, "300000000000000002", "300000000000000009"];
     s.voters[id(2)] = [BOT, "300000000000000001", "300000000000000008", "300000000000000007"];
     s.clock.now = at("2026-12-20T19:05:00Z");
-    await s.manager.challenge();
-    await s.fresh().challenge();
+    await s.manager.challenge(CHALLENGE);
+    await s.fresh().challenge(CHALLENGE);
     expect(s.posted).toHaveLength(2);
     expect(s.posted[1]!.body.embeds![0]!.url).toMatch(/#challenge-2026-12-14-result$/);
     expect(s.roles.calls).toEqual(["create Weekly challenge", "move 500000000000000009 9", "add 300000000000000002"]);
     expect(s.role()).toEqual({ roleId: "500000000000000009", holderId: "300000000000000002" });
-    expect(s.weeks.get("2026-12-14")?.closed).toBe(true);
+    expect(s.weeks.get(`${GUILD}:2026-12-14`)?.closed).toBe(true);
   });
 
-  it("does nothing in a channel outside the official server", async () => {
+  it("does nothing in a channel that is not that server's", async () => {
     const s = setup(at("2026-12-01T10:00:00Z"));
-    (s.manager as unknown as { deps: { voteChannelId: string } }).deps.voteChannelId = "200000000000000099";
-    await s.manager.tierVote();
+    await s.manager.tierVote({ guildId: GUILD, channelId: "200000000000000099" });
     expect(s.posted).toEqual([]);
-    expect(s.months.size).toBe(0);
+    expect([...s.months.values()].some((m) => m.claimed || m.opened)).toBe(false);
   });
 
   it("knows when the screenshots are readable", () => {

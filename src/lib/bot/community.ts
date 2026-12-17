@@ -1,10 +1,11 @@
 import { z } from "zod";
 
 /**
- * The official server's community features, set and used by the bot only
- * (its `/community` and `/lfg` commands, its welcome onboarding): the
- * channels it uses, the self-assignable roles it keeps by id, and the open
- * `/lfg` posts it persists across restarts. Pure module, no database.
+ * A server's community features, set by the bot (`/community`) or the
+ * dashboard and used by the bot (`/lfg`, the welcome onboarding, the
+ * community events): the channels it uses, the self-assignable roles it
+ * keeps by id, and the open `/lfg` posts it persists across restarts. Pure
+ * module, no database.
  */
 
 const snowflake = z.string().regex(/^\d{17,20}$/);
@@ -26,26 +27,34 @@ export const communityInput = z
     onboardingChannelId: snowflake.nullable().optional(),
     onboardingDm: z.boolean().optional(),
     onboardingRoles: roleMap.optional(),
+    predictionsChannelId: snowflake.nullable().optional(),
+    weeklyChampionsChannelId: snowflake.nullable().optional(),
+    tierVoteChannelId: snowflake.nullable().optional(),
+    weeklyChallengeChannelId: snowflake.nullable().optional(),
   })
   .strict();
 export type CommunityInput = z.infer<typeof communityInput>;
 
-export interface CommunityView {
+/** The community events, each off while its channel is null. */
+export const EVENT_CHANNEL_FIELDS = ["predictionsChannelId", "weeklyChampionsChannelId", "tierVoteChannelId", "weeklyChallengeChannelId"] as const;
+export type EventChannelField = (typeof EVENT_CHANNEL_FIELDS)[number];
+
+export type CommunityView = {
   lfgChannelId: string | null;
   lfgVoiceCategoryId: string | null;
   onboardingChannelId: string | null;
   onboardingDm: boolean;
   onboardingRoles: Record<string, string>;
-}
+} & Record<EventChannelField, string | null>;
 
 /** The columns read here, as Prisma returns them. */
-export interface CommunityRow {
+export type CommunityRow = {
   lfgChannelId: string | null;
   lfgVoiceCategoryId: string | null;
   onboardingChannelId: string | null;
   onboardingDm: boolean;
   onboardingRoles: unknown;
-}
+} & Partial<Record<EventChannelField, string | null>>;
 
 /** A stored map that no longer reads (edited by hand): none, the bot adopts its roles again by name. */
 export function communityView(row: CommunityRow | null): CommunityView {
@@ -56,6 +65,10 @@ export function communityView(row: CommunityRow | null): CommunityView {
     onboardingChannelId: row?.onboardingChannelId ?? null,
     onboardingDm: row?.onboardingDm ?? false,
     onboardingRoles: roles.success ? roles.data : {},
+    predictionsChannelId: row?.predictionsChannelId ?? null,
+    weeklyChampionsChannelId: row?.weeklyChampionsChannelId ?? null,
+    tierVoteChannelId: row?.tierVoteChannelId ?? null,
+    weeklyChallengeChannelId: row?.weeklyChallengeChannelId ?? null,
   };
 }
 
@@ -69,6 +82,7 @@ export function communityWrite(input: CommunityInput): CommunityWrite {
   if (input.onboardingChannelId !== undefined) out.onboardingChannelId = input.onboardingChannelId;
   if (input.onboardingDm !== undefined) out.onboardingDm = input.onboardingDm;
   if (input.onboardingRoles !== undefined) out.onboardingRoles = input.onboardingRoles;
+  for (const field of EVENT_CHANNEL_FIELDS) if (input[field] !== undefined) out[field] = input[field];
   return out;
 }
 

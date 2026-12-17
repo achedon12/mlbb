@@ -93,7 +93,6 @@ describe("startup restores, with the site restarting", () => {
     let reads = 0;
     const ticket = { channelId: "500000000000000001", status: "open", deleteAt: null };
     const manager = new TicketManager({
-      guildId: "100000000000000001",
       store: {
         list: async () => {
           reads += 1;
@@ -105,7 +104,7 @@ describe("startup restores, with the site restarting", () => {
       exists: () => true,
       deleteChannel: async () => "ok",
     });
-    expect(await retryStartup("tickets restore", () => manager.restore(), c)).toBe(true);
+    expect(await retryStartup("tickets restore", () => manager.restore("100000000000000001"), c)).toBe(true);
     expect(reads).toBe(2);
     expect(c.waits).toEqual([5_000]);
     manager.stop();

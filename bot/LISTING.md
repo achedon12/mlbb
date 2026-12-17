@@ -71,6 +71,10 @@ plus a daily hero-guessing game for your community.
 - 👋 **Welcome and goodbye messages**, raid-safe (one message for a burst, not a flood).
 - 🎭 **Auto-roles** (optional): roles for new members and for bots, only ones the manager could give.
 - 🏅 **Role menus** (optional): a message where members pick their own roles, their rank for instance (one at a time or several), with your server's emojis.
+- 🤝 **Community** (optional): looking-for-group posts with a voice channel, role pickers for
+  newcomers, support tickets, patch threads with a poll.
+- 🏆 **Community events** (optional): esports predictions, weekly champions of the daily games,
+  a monthly tier list vote and a weekly screenshot challenge, each in the channel you pick.
 - 🧰 **Tools**: stylish nickname generator (21 fonts), server time and reset countdowns.
 - 🔎 **Autocomplete everywhere** and "did you mean…?" when a name has a typo.
 
@@ -89,10 +93,13 @@ plus a daily hero-guessing game for your community.
 | `/patch` | Latest patch notes, or any version |
 | `/skins`, `/events` | Newest skins, a hero's skins, current events |
 | `/mlbbdle`, `/quiz`, `/leaderboard` | Daily games and this server's rankings |
+| `/predictions` | This server's esports predictions leaderboard |
+| `/lfg` | Looking for group: post what you want to play, players join |
 | `/nickname`, `/servertime` | Stylish nickname, server time and resets |
 | `/profile` | Your Mobile Legends profile card: rank, win rate, top heroes |
 | `/setup` | This server's dashboard (Manage Server only) |
 | `/recap` | A weekly recap every Sunday evening in a channel (Manage Server only) |
+| `/community`, `/staff` | LFG, role pickers, community events, tickets and patch threads (Manage Server only) |
 | `/help`, `/invite`, `/about` | Help by category, invite link, about |
 
 ![Counters](https://mlbbdex.com/bot/screenshot-counter.webp)
@@ -150,6 +157,7 @@ and quiz, with a leaderboard for your server.
 - `/patch`, `/skins`, `/events`: the news, and automatic announcements in your channels.
 - `/mlbbdle`, `/quiz`, `/leaderboard`: daily games for your community.
 - Welcome and goodbye messages, nickname generator, server time.
+- `/lfg`, support tickets, esports predictions, a monthly tier list vote and a weekly challenge.
 
 ![Tier list](https://mlbbdex.com/bot/screenshot-tierlist.webp)
 
@@ -175,9 +183,9 @@ The free Mobile Legends: Bang Bang knowledge bot, companion of
 **Meta** — `/tierlist`, `/counter`, `/compare`
 **Patch & news** — `/patch`, `/events`, plus automatic announcements of patches, skins,
 events, Advance Server and esports results
-**Games** — `/mlbbdle` (guess today's hero), `/quiz`, `/leaderboard`
-**Tools** — `/nickname` (21 fonts), `/servertime`, `/profile` (your rank and top heroes as an image)
-**Server setup** — `/setup` (dashboard on mlbbdex.com), `/recap` (weekly recap), `/help`, `/invite`, `/about`
+**Games** — `/mlbbdle` (guess today's hero), `/quiz`, `/leaderboard`, `/predictions`
+**Tools** — `/nickname` (21 fonts), `/lfg`, `/servertime`, `/profile` (your rank and top heroes as an image)
+**Server setup** — `/setup` (dashboard on mlbbdex.com), `/community`, `/staff`, `/recap` (weekly recap), `/help`, `/invite`, `/about`
 
 ![Hero sheet](https://mlbbdex.com/bot/screenshot-hero.webp)
 

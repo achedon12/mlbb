@@ -3,7 +3,7 @@ import { log } from "../log.js";
 import { TICKET_CATEGORIES, TICKET_SUBJECT_MAX, type Ticket, type TicketCategory, type TicketStatus } from "../site/support.js";
 
 /**
- * Support tickets of the official server: the rules, kept apart from
+ * Support tickets of a server: the rules, kept apart from
  * Discord. A ticket is a private channel under the configured category,
  * seen by the member who opened it, the staff role and the bot only.
  *
@@ -240,24 +240,25 @@ export interface TicketStore {
 export type DeleteResult = "ok" | "gone" | "failed";
 
 export interface TicketManagerDeps {
-  guildId: string;
   store: TicketStore;
   /** Deletes a ticket's channel. */
   deleteChannel(channelId: string): Promise<DeleteResult>;
-  /** Does the channel still exist? (after a restart) */
-  exists(channelId: string): boolean;
+  /** Does the channel still exist in that server? (after a restart) */
+  exists(guildId: string, channelId: string): boolean;
   now?: () => number;
 }
 
 export type TicketOutcome = { ok: true; ticket: Ticket; before: Ticket } | { ok: false; reason: TicketRefusal };
 
 /**
- * The tickets of the official server, in memory and on the site. One change
- * at a time per ticket (a second click is refused as `busy`), one opening at
- * a time per member and category.
+ * The tickets of the servers this shard holds, in memory and on the site.
+ * One change at a time per ticket (a second click is refused as `busy`),
+ * one opening at a time per member, server and category.
  */
 export class TicketManager {
   private readonly tickets = new Map<string, Ticket>();
+  /** Each ticket's server, by its channel. */
+  private readonly guildOf = new Map<string, string>();
   private readonly busy = new Set<string>();
   private readonly opening = new Set<string>();
   private readonly timers = new Map<string, NodeJS.Timeout>();
@@ -267,18 +268,22 @@ export class TicketManager {
     this.now = deps.now ?? Date.now;
   }
 
-  /** Tickets not deleted yet. */
-  count(): number {
-    return this.tickets.size;
+  /** A server's tickets not deleted yet. */
+  count(guildId: string): number {
+    let n = 0;
+    for (const channelId of this.tickets.keys()) if (this.guildOf.get(channelId) === guildId) n += 1;
+    return n;
   }
 
   get(channelId: string): Ticket | undefined {
     return this.tickets.get(channelId);
   }
 
-  /** The member's ticket in that category that is not deleted yet. */
-  openOf(userId: string, category: TicketCategory): Ticket | undefined {
-    for (const t of this.tickets.values()) if (t.userId === userId && t.category === category && t.status !== "deleted") return t;
+  /** The member's ticket in that server and category that is not deleted yet. */
+  openOf(guildId: string, userId: string, category: TicketCategory): Ticket | undefined {
+    for (const t of this.tickets.values()) {
+      if (this.guildOf.get(t.channelId) === guildId && t.userId === userId && t.category === category && t.status !== "deleted") return t;
+    }
     return undefined;
   }
 
@@ -287,16 +292,17 @@ export class TicketManager {
    * null when a ticket is already there or being opened. Call the release
    * once done, whatever happened.
    */
-  reserve(userId: string, category: TicketCategory): (() => void) | null {
-    const key = `${userId}:${category}`;
-    if (this.opening.has(key) || this.openOf(userId, category)) return null;
+  reserve(guildId: string, userId: string, category: TicketCategory): (() => void) | null {
+    const key = `${guildId}:${userId}:${category}`;
+    if (this.opening.has(key) || this.openOf(guildId, userId, category)) return null;
     this.opening.add(key);
     return () => this.opening.delete(key);
   }
 
   /** A new ticket, its channel created: saved first; a refusal of the site throws. */
-  async add(ticket: Ticket): Promise<void> {
-    await this.deps.store.save(this.deps.guildId, ticket);
+  async add(guildId: string, ticket: Ticket): Promise<void> {
+    await this.deps.store.save(guildId, ticket);
+    this.guildOf.set(ticket.channelId, guildId);
     this.tickets.set(ticket.channelId, ticket);
   }
 
@@ -324,10 +330,14 @@ export class TicketManager {
 
   /** Saves a ticket as it now stands and (un)schedules its deletion. */
   private async commit(ticket: Ticket): Promise<void> {
-    if (ticket.status === "deleted") this.tickets.delete(ticket.channelId);
-    else this.tickets.set(ticket.channelId, ticket);
+    const guildId = this.guildOf.get(ticket.channelId);
+    if (ticket.status === "deleted") {
+      this.tickets.delete(ticket.channelId);
+      this.guildOf.delete(ticket.channelId);
+    } else this.tickets.set(ticket.channelId, ticket);
     this.schedule(ticket);
-    await this.deps.store.save(this.deps.guildId, ticket).catch((error: unknown) => log.warn("ticket not saved", { error }));
+    if (!guildId) return;
+    await this.deps.store.save(guildId, ticket).catch((error: unknown) => log.warn("ticket not saved", { error }));
   }
 
   private schedule(ticket: Ticket): void {
@@ -374,11 +384,12 @@ export class TicketManager {
    * Throws when the site cannot be read, for the caller to try again
    * (`retryStartup`); a second run picks up where the first stopped.
    */
-  async restore(): Promise<void> {
-    const list = await this.deps.store.list(this.deps.guildId);
+  async restore(guildId: string): Promise<void> {
+    const list = await this.deps.store.list(guildId);
     for (const ticket of list) {
-      if (ticket.status === "deleted") continue;
-      if (!this.deps.exists(ticket.channelId)) {
+      if (ticket.status === "deleted" || this.tickets.has(ticket.channelId)) continue;
+      this.guildOf.set(ticket.channelId, guildId);
+      if (!this.deps.exists(guildId, ticket.channelId)) {
         this.tickets.set(ticket.channelId, ticket);
         await this.channelGone(ticket.channelId);
         continue;
@@ -386,7 +397,7 @@ export class TicketManager {
       this.tickets.set(ticket.channelId, ticket);
       this.schedule(ticket);
     }
-    log.info("tickets restored", { count: this.tickets.size });
+    log.info("tickets restored", { guild: guildId, count: this.count(guildId) });
   }
 
   stop(): void {

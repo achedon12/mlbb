@@ -5,8 +5,9 @@ import type { SupportApi } from "../site/support.js";
 import { classifyError, errorLabel } from "./poster.js";
 
 /**
- * Patch day in the official server: when the bot's patch announcement is
- * posted there, a discussion thread opens on that message (or in the
+ * Patch day, in the servers that turned it on (`/staff patch` or the
+ * dashboard): when the bot's patch announcement is posted there, a
+ * discussion thread opens on that message (or in the
  * channel the staff picked), titled "Patch X.Y.Z: buffed or nerfed?", with
  * a native poll on the patch's buffed heroes, open 48 hours.
  *
@@ -75,7 +76,6 @@ export function patchPollMessage(version: string, options: string[]): RESTPostAP
 }
 
 export interface PatchThreadDeps {
-  guildId: string;
   support: Pick<SupportApi, "settings" | "update">;
   /** The patch's adjustments (the site's patch data, in English). */
   adjustments(version: string): Promise<Adjustment[]>;
@@ -90,15 +90,16 @@ export interface Announced {
 }
 
 export class PatchThreads {
-  /** Versions being handled in this process. */
+  /** Server and version pairs being handled in this process. */
   private readonly running = new Set<string>();
 
   constructor(private readonly deps: PatchThreadDeps) {}
 
   /** A patch announcement was posted. Never throws. */
   async announced(a: Announced): Promise<"opened" | "skipped" | "failed"> {
-    if (a.guildId !== this.deps.guildId || this.running.has(a.version)) return "skipped";
-    this.running.add(a.version);
+    const key = `${a.guildId}:${a.version}`;
+    if (this.running.has(key)) return "skipped";
+    this.running.add(key);
     try {
       const settings = await this.deps.support.settings(a.guildId, { fresh: true });
       if (settings.patchThreadsOff || settings.patchThreadVersion === a.version) return "skipped";
@@ -107,7 +108,7 @@ export class PatchThreads {
       await this.deps.support.update(a.guildId, { patchThreadVersion: a.version });
       try {
         await this.open(a, settings.patchThreadChannelId);
-        log.info("patch thread opened", { version: a.version });
+        log.info("patch thread opened", { guild: a.guildId, version: a.version });
         return "opened";
       } catch (error) {
         if ((error as { code?: unknown }).code === RESTJSONErrorCodes.ThreadAlreadyCreatedForMessage) return "skipped";
@@ -119,7 +120,7 @@ export class PatchThreads {
       log.warn("patch thread skipped", { version: a.version, error: errorLabel(error) });
       return "failed";
     } finally {
-      this.running.delete(a.version);
+      this.running.delete(key);
     }
   }
 

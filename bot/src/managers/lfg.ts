@@ -1,7 +1,7 @@
 import { log } from "../log.js";
 
 /**
- * `/lfg` ("looking for group"), in the official server only: a member posts
+ * `/lfg` ("looking for group"), in any server: a member posts
  * what they want to play (mode, rank, the role wanted, how many players),
  * the others join with a button, and the post closes itself once full,
  * after `LFG_TTL_MS`, or when its author (or a moderator) closes it.
