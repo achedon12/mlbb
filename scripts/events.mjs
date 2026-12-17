@@ -209,15 +209,19 @@ const EVENT_NAMES = [
  */
 const LISTED_ELSEWHERE = /\b(?:starlight|collector)\b/i;
 
-/** Plain text lines of a section's HTML. */
+/** Plain text, never HTML: what is left of a tag goes, then entities are decoded, `&amp;` last. */
 export function htmlLines(html) {
-  return String(html ?? "")
-    .replace(/<(?:br|\/p|\/li|\/div|\/h\d)\b[^>]*>/gi, "\n")
-    .replace(/<[^>]+>/g, "")
+  let text = String(html ?? "").replace(/<(?:br|\/p|\/li|\/div|\/h\d)\b[^>]*>/gi, "\n");
+  for (let before = ""; before !== text; ) {
+    before = text;
+    text = text.replace(/<[^<>]*>/g, "");
+  }
+  return text
+    .replace(/[<>]/g, "")
     .replace(/&nbsp;|&#160;/g, " ")
-    .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&amp;/g, "&")
     .split("\n")
     .map((l) => l.replace(/\s+/g, " ").trim())
     .filter(Boolean);

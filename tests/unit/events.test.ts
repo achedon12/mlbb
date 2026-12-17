@@ -264,6 +264,7 @@ describe("script: events dated by the patch notes", () => {
 
   it("reads the plain lines of a section's HTML", () => {
     expect(htmlLines("<p>A&nbsp;b</p><ul><li>c &amp; d</li></ul>")).toEqual(["A b", "c & d"]);
+    expect(htmlLines("<scr<b>ipt>x &amp;lt; y")).toEqual(["x &lt; y"]);
   });
 
   it("names an event only from the words the notes use", () => {
