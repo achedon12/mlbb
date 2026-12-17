@@ -100,7 +100,7 @@ export async function readTournament(
   if (toRead.length || moduleChanged) {
     const read = await counted.contents([...toRead, ...(moduleChanged ? [heroModule!.title] : [])]);
     for (const [t, c] of read) {
-      if (t === heroModule?.title) cache.heroNames = { revid: c.revid, table: readAliasTable(c.text) };
+      if (t === heroModule?.title) cache.heroNames = { revid: c.revid, table: readAliasTable(c.text) as Record<string, string> };
       else cache.pages[t] = { revid: c.revid, timestamp: c.timestamp, analysis: analyzePage(c.text) };
     }
   }
