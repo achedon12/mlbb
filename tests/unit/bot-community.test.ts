@@ -85,8 +85,9 @@ const { communityInput, communityView, communityWrite, lfgPostInput, lfgSaveInpu
 type LfgRow = import("@/lib/bot/community").LfgRow;
 const communityRoute = await import("@/app/api/bot/guilds/[id]/community/route");
 const lfgRoute = await import("@/app/api/bot/guilds/[id]/lfg/route");
-const { SiteClient } = await import("../../bot/src/site/internal-api");
 const { CommunityApi } = await import("../../bot/src/site/community");
+const { requestJson } = await import("../../bot/src/site/http");
+const { signedHeaders } = await import("../../bot/src/security/signing");
 
 const BASE = "http://mlbb:3001";
 let address = 0;
@@ -107,7 +108,18 @@ async function siteFetch(input: string, init?: RequestInit): Promise<Response> {
   return init?.method === "POST" ? route.POST(request, params) : route.GET(request, params);
 }
 
-const api = () => new CommunityApi(new SiteClient(BASE, SECRET, siteFetch, 0));
+/** The bot's signed request (`SiteClient.request`, which also pulls discord.js types, not installed for the site). */
+const requester = {
+  request<T>(method: "GET" | "POST", path: string, schema: import("zod").ZodType<T>, body?: unknown): Promise<T> {
+    const raw = body === undefined ? "" : JSON.stringify(body);
+    return requestJson(siteFetch, `${BASE}${path}`, schema, {
+      method,
+      headers: { accept: "application/json", ...(raw ? { "content-type": "application/json" } : {}), ...signedHeaders(SECRET, method, path, raw) },
+      ...(raw ? { body: raw } : {}),
+    });
+  },
+};
+const api = () => new CommunityApi(requester);
 
 const botPost = (over: Record<string, unknown> = {}) => ({
   messageId: "444444444444444441",

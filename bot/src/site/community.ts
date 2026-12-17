@@ -2,8 +2,16 @@ import { z } from "zod";
 import { TtlCache } from "../cache.js";
 import { LFG_MAX_SLOTS, type LfgPost } from "../managers/lfg.js";
 import { NotFoundError } from "./http.js";
-import type { SiteClient } from "./internal-api.js";
 import { anyBody, snowflake, unwrap } from "./schemas.js";
+
+/**
+ * The signed request of `SiteClient` (`internal-api.ts`), all this needs.
+ * Kept as an interface so this file pulls nothing of discord.js: the site's
+ * own tests run it against the real routes.
+ */
+export interface SiteRequester {
+  request<T>(method: "GET" | "POST", path: string, schema: z.ZodType<T>, body?: unknown): Promise<T>;
+}
 
 /**
  * The official server's community settings and open `/lfg` posts, on the
@@ -77,7 +85,7 @@ const SETTINGS_TTL_MS = 2 * 60 * 1000;
 export class CommunityApi {
   private readonly cache = new TtlCache<CommunitySettings>(SETTINGS_TTL_MS, 10);
 
-  constructor(private readonly site: SiteClient) {}
+  constructor(private readonly site: SiteRequester) {}
 
   settings(guildId: string): Promise<CommunitySettings> {
     return this.cache.getOrLoad(guildId, async () => {
