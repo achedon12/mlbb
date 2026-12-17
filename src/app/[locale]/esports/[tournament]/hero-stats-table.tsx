@@ -95,7 +95,7 @@ export function HeroStatsTable({ rows, name }: { rows: HeroStatRow[]; name: stri
               <tr key={r.slug} className="group border-t border-night-800">
                 <th
                   scope="row"
-                  className="sticky left-0 z-10 bg-night-900 px-2 py-1.5 text-left font-normal group-hover:bg-night-800 sm:w-44 sm:max-w-44 sm:px-3"
+                  className="sticky left-0 z-10 bg-night-900 px-2 py-1.5 text-left font-normal group-hover:bg-night-800 max-sm:w-full sm:w-44 sm:max-w-44 sm:px-3"
                 >
                   <Link href={`/heroes/${r.slug}`} prefetch={false} className="flex min-w-0 items-center gap-2.5">
                     <LightImage
@@ -107,11 +107,11 @@ export function HeroStatsTable({ rows, name }: { rows: HeroStatRow[]; name: stri
                       className="bevel-sm size-7 shrink-0 bg-night-800 object-cover"
                     />
                     {/* On a phone, the name's width is bounded so it truncates rather than widen the table. */}
-                    <span className="min-w-0 max-sm:max-w-[calc(100vw-16rem)]">
+                    <span className="min-w-0 max-sm:max-w-[calc(100vw-14.5rem)]">
                       <b className="block truncate font-heading font-bold text-chalk-100 transition-colors group-hover:text-gold-400">
                         {r.name}
                       </b>
-                      <span className="block text-xs text-chalk-400 sm:hidden">
+                      <span className="block truncate text-xs text-chalk-400 sm:hidden">
                         {t("pages.esportsUI.picks")} {r.picks} · {t("pages.esportsUI.bans")} {r.bans}
                       </span>
                     </span>

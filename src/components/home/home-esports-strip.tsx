@@ -31,16 +31,28 @@ export async function HomeEsportsStrip({ locale }: { locale: Locale }) {
           {t("home.esportsStrip.running", { name: tournament.shortName })}
         </span>
         <span className="min-w-0 flex-1">
-          {/* On a phone: the tournament on its own line, the match under it. */}
-          <span className="flex items-center gap-2 text-xs sm:hidden">
+          {/*
+            On a phone: the tournament and the moment on a first line (the
+            next match's start, "live", "latest result"), the teams alone on
+            the second, at full width.
+          */}
+          <span className="flex min-w-0 items-center gap-2 text-xs sm:hidden">
             <span aria-hidden className="size-2 shrink-0 rounded-full bg-blood-400 motion-safe:animate-pulse" />
             <span className="shrink-0 font-heading font-bold uppercase tracking-wide text-gold-400">
               {t("home.esportsStrip.running", { name: tournament.shortName })}
             </span>
-            {state === "next" && match.date && <MatchTime iso={match.date} locale={locale} className="truncate text-chalk-400" />}
+            <span aria-hidden className="text-chalk-500">·</span>
+            {state === "next" && match.date ? (
+              <span className="min-w-0 truncate text-chalk-300">
+                <span className="sr-only">{t("home.esportsStrip.next")} </span>
+                <MatchTime iso={match.date} locale={locale} />
+              </span>
+            ) : (
+              <span className="min-w-0 truncate font-semibold text-chalk-300">{t(`home.esportsStrip.${state}`)}</span>
+            )}
           </span>
           <span className="flex min-w-0 items-baseline gap-2 text-sm text-chalk-300">
-            <span className="shrink-0 font-semibold text-chalk-400">{t(`home.esportsStrip.${state}`)}</span>
+            <span className="shrink-0 font-semibold text-chalk-400 max-sm:hidden">{t(`home.esportsStrip.${state}`)}</span>
             <span className="truncate font-heading text-base font-bold text-chalk-100 transition-colors group-hover:text-gold-300">
               {decided ? (
                 <>
