@@ -5,8 +5,9 @@ name: Docker image
 # sync. The image is pushed nowhere: the server rebuilds its own, and this build
 # only checks that it builds.
 #
-# On a pull request touching the image (Dockerfile, dependencies, Next config),
-# build only: the regression is caught before merging.
+# On a release pull request (to main) touching the image (Dockerfile,
+# dependencies, Next config), build only: the regression is caught before
+# production.
 #
 # Also called by the sync when it pushed with GITHUB_TOKEN, for lack of a
 # deploy key: such a push triggers no workflow.
@@ -14,6 +15,8 @@ on:
   push:
     branches: [main]
   pull_request:
+    # A release only: the image is checked before it reaches production.
+    branches: [main]
     paths:
       - Dockerfile
       - docker-compose.yml
@@ -44,6 +47,11 @@ on:
 
 permissions:
   contents: read
+
+# On a pull request, a new push cancels the build of the previous one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
