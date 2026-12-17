@@ -9587,6 +9587,18 @@
     "pages.adminUI.backupFailed": {
       "fr": "La sauvegarde a échoué : voir le journal.",
       "text": "The backup failed: see the log."
+    },
+    "pages.nicknameUI.nextLabel": {
+      "fr": "Et maintenant ?",
+      "text": "What next?"
+    },
+    "pages.nicknameUI.nextGames": {
+      "fr": "Les jeux du jour",
+      "text": "Today's games"
+    },
+    "pages.nicknameUI.nextTierList": {
+      "fr": "La tier list",
+      "text": "The tier list"
     }
   },
   "es": {
@@ -15121,6 +15133,18 @@
     "pages.botAdmin.alerts.errorRate": {
       "fr": "Commandes en erreur, 5 % ou plus du total",
       "text": "Comandos con error, 5 % o más del total"
+    },
+    "pages.nicknameUI.nextLabel": {
+      "fr": "Et maintenant ?",
+      "text": "¿Y ahora?"
+    },
+    "pages.nicknameUI.nextGames": {
+      "fr": "Les jeux du jour",
+      "text": "Los juegos del día"
+    },
+    "pages.nicknameUI.nextTierList": {
+      "fr": "La tier list",
+      "text": "La tier list"
     }
   },
   "id": {
@@ -22799,6 +22823,18 @@
     "pages.botAdmin.alerts.errorRate": {
       "fr": "Commandes en erreur, 5 % ou plus du total",
       "text": "Perintah gagal, 5% atau lebih dari total"
+    },
+    "pages.nicknameUI.nextLabel": {
+      "fr": "Et maintenant ?",
+      "text": "Lalu apa?"
+    },
+    "pages.nicknameUI.nextGames": {
+      "fr": "Les jeux du jour",
+      "text": "Game hari ini"
+    },
+    "pages.nicknameUI.nextTierList": {
+      "fr": "La tier list",
+      "text": "Tier list"
     }
   },
   "it": {
@@ -28337,6 +28373,18 @@
     "pages.botAdmin.alerts.errorRate": {
       "fr": "Commandes en erreur, 5 % ou plus du total",
       "text": "Comandi in errore, 5% o più del totale"
+    },
+    "pages.nicknameUI.nextLabel": {
+      "fr": "Et maintenant ?",
+      "text": "E adesso?"
+    },
+    "pages.nicknameUI.nextGames": {
+      "fr": "Les jeux du jour",
+      "text": "I giochi del giorno"
+    },
+    "pages.nicknameUI.nextTierList": {
+      "fr": "La tier list",
+      "text": "La tier list"
     }
   },
   "fil": {
@@ -44263,6 +44311,18 @@
     "pages.botAdmin.alerts.errorRate": {
       "fr": "Commandes en erreur, 5 % ou plus du total",
       "text": "Mga pumalyang command, 5% o higit pa ng kabuuan"
+    },
+    "pages.nicknameUI.nextLabel": {
+      "fr": "Et maintenant ?",
+      "text": "Ano'ng susunod?"
+    },
+    "pages.nicknameUI.nextGames": {
+      "fr": "Les jeux du jour",
+      "text": "Mga laro ngayong araw"
+    },
+    "pages.nicknameUI.nextTierList": {
+      "fr": "La tier list",
+      "text": "Ang tier list"
     }
   },
   "th": {
@@ -59085,6 +59145,18 @@
     "pages.botAdmin.alerts.errorRate": {
       "fr": "Commandes en erreur, 5 % ou plus du total",
       "text": "คำสั่งที่ล้มเหลว 5% ขึ้นไปของทั้งหมด"
+    },
+    "pages.nicknameUI.nextLabel": {
+      "fr": "Et maintenant ?",
+      "text": "ต่อไปทำอะไรดี?"
+    },
+    "pages.nicknameUI.nextGames": {
+      "fr": "Les jeux du jour",
+      "text": "เกมประจำวัน"
+    },
+    "pages.nicknameUI.nextTierList": {
+      "fr": "La tier list",
+      "text": "Tier list"
     }
   },
   "pt": {
@@ -71851,6 +71923,18 @@
     "pages.botAdmin.alerts.errorRate": {
       "fr": "Commandes en erreur, 5 % ou plus du total",
       "text": "Comandos com erro, 5% ou mais do total"
+    },
+    "pages.nicknameUI.nextLabel": {
+      "fr": "Et maintenant ?",
+      "text": "E agora?"
+    },
+    "pages.nicknameUI.nextGames": {
+      "fr": "Les jeux du jour",
+      "text": "Os jogos do dia"
+    },
+    "pages.nicknameUI.nextTierList": {
+      "fr": "La tier list",
+      "text": "A tier list"
     }
   },
   "ru": {
@@ -86105,6 +86189,18 @@
     "pages.botAdmin.alerts.errorRate": {
       "fr": "Commandes en erreur, 5 % ou plus du total",
       "text": "Команды с ошибкой, 5 % и более от общего числа"
+    },
+    "pages.nicknameUI.nextLabel": {
+      "fr": "Et maintenant ?",
+      "text": "Что дальше?"
+    },
+    "pages.nicknameUI.nextGames": {
+      "fr": "Les jeux du jour",
+      "text": "Игры дня"
+    },
+    "pages.nicknameUI.nextTierList": {
+      "fr": "La tier list",
+      "text": "Тир-лист"
     }
   }
 }

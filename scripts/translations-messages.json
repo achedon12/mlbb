@@ -48813,5 +48813,13 @@
   "fil|Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici, sinon un salon de discussion où il peut écrire.": "Isang maikling mensahe kapag ang bot ay nakakuha ng mga function, nang hindi binabanggit. Ang default na channel ay ang channel ng mga mensahe ng system ng Discord; kung ito ay hindi magagamit, ang bot ay gumagamit ng isang silid na napili na dito, kung hindi man ay isang chat room kung saan maaari itong magsulat.",
   "th|Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici, sinon un salon de discussion où il peut écrire.": "ข้อความสั้นเมื่อบอทได้รับฟังก์ชั่นโดยไม่ต้องเอ่ยถึง ช่องเริ่มต้นคือช่องข้อความระบบของ Discord หากไม่พร้อมใช้งาน บอทจะใช้ห้องที่เลือกไว้แล้วที่นี่ มิฉะนั้นจะเป็นห้องสนทนาที่สามารถเขียนได้",
   "pt|Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici, sinon un salon de discussion où il peut écrire.": "Uma mensagem curta quando o bot ganha funções, sem menção. O canal padrão é o canal de mensagens do sistema do Discord; caso não esteja disponível, o bot utiliza uma sala já escolhida aqui, caso contrário, uma sala de chat onde pode escrever.",
-  "ru|Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici, sinon un salon de discussion où il peut écrire.": "Короткое сообщение, когда бот обретает функции, без упоминания. Каналом по умолчанию является канал системных сообщений Discord; если он недоступен, бот использует уже выбранную здесь комнату, иначе чат, куда он может писать."
+  "ru|Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici, sinon un salon de discussion où il peut écrire.": "Короткое сообщение, когда бот обретает функции, без упоминания. Каналом по умолчанию является канал системных сообщений Discord; если он недоступен, бот использует уже выбранную здесь комнату, иначе чат, куда он может писать.",
+  "en|Et maintenant ?": "And now ?",
+  "it|Et maintenant ?": "E adesso?",
+  "es|Et maintenant ?": "¿Y ahora?",
+  "id|Et maintenant ?": "Dan sekarang?",
+  "fil|Et maintenant ?": "At ngayon?",
+  "th|Et maintenant ?": "แล้วตอนนี้ล่ะ?",
+  "pt|Et maintenant ?": "E agora?",
+  "ru|Et maintenant ?": "А сейчас?"
 }

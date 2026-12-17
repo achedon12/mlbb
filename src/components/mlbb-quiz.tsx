@@ -491,6 +491,8 @@ function Summary({
         </p>
       )}
       {daily && <StreakBadge stats={stats} today={day} className="mt-4" />}
+      {/* Right under the score: on a phone, below the sharing it went unseen. */}
+      {daily && <DailyNext from="quiz" day={day} className="mt-5" />}
 
       <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-start">
         <div>
@@ -550,7 +552,6 @@ function Summary({
 
       {daily && (
         <>
-          <DailyNext from="quiz" day={day} className="mt-6" />
           <h4 className="mt-8 text-xs uppercase tracking-wide text-chalk-500">{t("pages.quizUI.statsTitle")}</h4>
           <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {(

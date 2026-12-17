@@ -376,6 +376,9 @@ function WinPanel({
           </Link>
         </div>
 
+        {/* Right under the answer: on a phone, below the sharing it went unseen. */}
+        <DailyNext from="mlbbdle" day={puzzle.day} className="mt-5" />
+
         <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-start">
           <div className="min-w-0">
             <pre aria-hidden className="overflow-x-auto font-sans text-lg leading-snug tracking-wider sm:text-xl">
@@ -420,8 +423,6 @@ function WinPanel({
             </div>
           </div>
         </div>
-
-        <DailyNext from="mlbbdle" day={puzzle.day} className="mt-6" />
 
         {yesterday && (
           <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-chalk-300">
