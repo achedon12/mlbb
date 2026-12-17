@@ -417,6 +417,62 @@ test.describe("on a phone", () => {
     }).toPass();
     await expect(page).toHaveURL(/#builds$/);
   });
+
+  test("the chip row stays under the site header while the page scrolls", async ({ page }) => {
+    await page.goto("/fr/heroes/masha");
+    const stats = chips(page).getByRole("button", { name: /^stats$/i });
+    await expect(async () => {
+      await stats.click();
+      await expect(stats).toHaveAttribute("aria-current", "true", { timeout: 1_000 });
+    }).toPass();
+    // The section jumped to starts below the row, not under it.
+    await expect(chips(page)).toBeInViewport();
+    await expect(async () => {
+      const row = await chips(page).boundingBox();
+      const heading = await header(page, /^stats$/i).boundingBox();
+      expect(row && heading && heading.y >= row.y + row.height - 1).toBe(true);
+    }).toPass();
+  });
+});
+
+test.describe("on a small phone, the first screen", () => {
+  test.use({ viewport: { width: 360, height: 800 } });
+  const glance = (page: Page) => page.getByRole("region", { name: /^en bref$/i });
+
+  test("answers with the tier, win rate, build, counters and allies", async ({ page }) => {
+    await page.goto("/fr/heroes/layla");
+    await expect(glance(page)).toBeVisible();
+    const stats = glance(page).getByRole("link", { name: /palier .*victoire/i });
+    const build = glance(page).getByRole("link", { name: /build le plus jou[ée]/i });
+    const counters = glance(page).getByRole("link", { name: /contr[ée] par/i });
+    const allies = glance(page).getByRole("link", { name: /meilleurs alli[ée]s/i });
+    for (const link of [stats, build, counters, allies]) await expect(link).toBeInViewport({ ratio: 1 });
+    await expect(stats).toHaveAttribute("href", "#stats");
+    await expect(build).toHaveAttribute("href", "#builds");
+    await expect(counters).toHaveAttribute("href", "#counters");
+    await expect(allies).toHaveAttribute("href", "#counters");
+    // Role and lane, on the poster just above.
+    await expect(page.getByText(/^tireur$/i).first()).toBeInViewport();
+
+    await expect(async () => {
+      await allies.click();
+      await expect(
+        page.getByRole("heading", { level: 2, name: /^contres/i }).first().getByRole("button"),
+      ).toHaveAttribute("aria-expanded", "true", { timeout: 1_000 });
+    }).toPass();
+    await expect(page).toHaveURL(/#counters$/);
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width).toBeLessThanOrEqual(360);
+  });
+
+  test("of a hero not measured yet says so instead of empty boxes", async ({ page }) => {
+    await page.goto("/fr/heroes/dori");
+    await expect(glance(page)).toBeVisible();
+    await expect(glance(page)).toContainText(/pas encore assez de parties class[ée]es/i);
+    await expect(glance(page).getByRole("link", { name: /build le plus jou[ée]|contr[ée] par|meilleurs alli[ée]s/i })).toHaveCount(0);
+    // The shortcuts to the sections are still there.
+    await expect(glance(page).getByRole("navigation").getByRole("link", { name: /comp[ée]tences/i })).toBeVisible();
+  });
 });
 
 test("the sources block names the wikis and the data dates", async ({ page }) => {

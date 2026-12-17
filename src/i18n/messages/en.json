@@ -489,6 +489,14 @@
         "emblem": "Emblem",
         "buildWin": "{rate}% win rate",
         "counteredBy": "Countered by",
+        "allies": "Best allies",
+        "notMeasured": "Not enough ranked games yet to measure {list}.",
+        "missing": {
+          "winRate": "the win rate",
+          "build": "the build",
+          "counters": "the counters",
+          "allies": "the allies"
+        },
         "jump": "Shortcuts to sections"
       },
       "answer": {

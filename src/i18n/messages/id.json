@@ -489,6 +489,14 @@
         "emblem": "Emblem",
         "buildWin": "Win rate {rate}%",
         "counteredBy": "Di-counter oleh",
+        "allies": "Rekan terbaik",
+        "notMeasured": "Belum cukup pertandingan ranked untuk mengukur {list}.",
+        "missing": {
+          "winRate": "win rate",
+          "build": "build",
+          "counters": "counter",
+          "allies": "rekan setim"
+        },
         "jump": "Pintasan ke bagian"
       },
       "answer": {

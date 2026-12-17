@@ -489,6 +489,14 @@
         "emblem": "Emblème",
         "buildWin": "{rate} % de victoire",
         "counteredBy": "Contré par",
+        "allies": "Meilleurs alliés",
+        "notMeasured": "Pas encore assez de parties classées pour mesurer {list}.",
+        "missing": {
+          "winRate": "le taux de victoire",
+          "build": "le build",
+          "counters": "les contres",
+          "allies": "les alliés"
+        },
         "jump": "Raccourcis vers les sections"
       },
       "answer": {

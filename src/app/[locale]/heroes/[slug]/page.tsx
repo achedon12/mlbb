@@ -351,19 +351,39 @@ export default async function HeroPage({ params }: Params) {
       </section>
     ) : null;
 
-  // The hero at a glance, under the poster: the win rate, the most played
-  // build with its emblem and the three worst matchups, each leading to its
-  // section. What the poster already shows (role, lane, tier) is left out.
+  // The hero at a glance, under the poster: tier and win rate, the most
+  // played build with its emblem, the three worst matchups and the three best
+  // allies, each leading to its section. Role and lane stay on the poster.
   const glanceJumps = [
     { id: "skills", label: t("pages.heroDetail.tab.skills") },
     ...(hasCounters || hasTeammates || analysis ? [{ id: "counters", label: t("pages.heroDetail.tab.counters") }] : []),
     ...(hasBuilds || analysis ? [{ id: "builds", label: t("pages.heroDetail.tab.builds") }] : []),
     { id: "stats", label: t("pages.heroDetail.tab.stats") },
   ];
+  // What the glance cannot show yet, said in one line: a hero released days
+  // ago has no measured rate, build, counters or allies.
+  const hasWinRate = !!rankedEntry || Object.keys(statsRanks).length > 0;
+  const hasReference = !!reference && reference.items.length > 0;
+  const hasWeak = Object.values(countersShown).some((c) => c && c.weak.length > 0);
+  const hasMates = Object.values(teammatesShown).some((l) => l && l.length > 0);
+  const notMeasured = [
+    ...(hasWinRate ? [] : [t("pages.heroDetail.glance.missing.winRate")]),
+    ...(hasReference ? [] : [t("pages.heroDetail.glance.missing.build")]),
+    ...(hasWeak ? [] : [t("pages.heroDetail.glance.missing.counters")]),
+    ...(hasMates ? [] : [t("pages.heroDetail.glance.missing.allies")]),
+  ];
   const glance = (
     <HeroGlance
       slug={h.slug}
-      winRates={valuesByRank((s) => percent.format(s.winRate))}
+      winRates={{
+        ...(rankedEntry ? { all: percent.format(rankedEntry.winRate) } : {}),
+        ...valuesByRank((s) => percent.format(s.winRate)),
+      }}
+      tiers={{ ...(rankedEntry ? { all: rankedEntry.tier } : {}), ...mapValues(statsRanks, (s) => s.tier) }}
+      alliesByRank={mapValues(teammatesShown, (list) =>
+        (list ?? []).slice(0, 3).map((x) => ({ slug: x.slug, name: x.name, portrait: x.portrait })),
+      )}
+      missing={notMeasured.length > 0 ? t("pages.heroDetail.glance.notMeasured", { list: listNames(locale, notMeasured) }) : null}
       build={
         reference && reference.items.length > 0
           ? {
@@ -488,7 +508,7 @@ export default async function HeroPage({ params }: Params) {
         their own depth with the pointer and the scroll (PosterParallax).
       */}
       <PosterParallax aria-labelledby="hero-name" className="scheme-dark relative isolate overflow-hidden bg-night-950">
-        <div aria-hidden className="relative h-[22rem] overflow-hidden sm:h-[30rem] lg:h-[37rem] xl:h-[41rem]">
+        <div aria-hidden className="relative h-[17rem] overflow-hidden sm:h-[30rem] lg:h-[37rem] xl:h-[41rem]">
           <div className="cine-art absolute inset-0">
             {background ? (
               <ShowcaseArt
@@ -536,7 +556,7 @@ export default async function HeroPage({ params }: Params) {
           />
         </div>
 
-        <div className="page-wrap relative -mt-36 grid gap-x-12 gap-y-6 pb-8 sm:-mt-48 sm:pb-10 lg:-mt-64 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div className="page-wrap relative -mt-28 grid gap-x-12 gap-y-6 pb-8 sm:-mt-48 sm:pb-10 lg:-mt-64 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div className="cine-name min-w-0">
             {h.title && <p className="hero-accent-text font-heading text-lg font-bold uppercase sm:text-xl">{h.title}</p>}
             <h1 id="hero-name" className="affiche-name type-giant mt-1 break-words text-chalk-100">
@@ -571,7 +591,9 @@ export default async function HeroPage({ params }: Params) {
           </div>
 
           {rankedEntry && (
-            <Cascade className="flex flex-wrap items-end gap-x-4 gap-y-3 sm:gap-x-6">
+            // On a phone the glance under the poster carries tier and win rate:
+            // without the big figures, it fits on the first screen.
+            <Cascade className="flex flex-wrap items-end gap-x-4 gap-y-3 max-sm:hidden sm:gap-x-6">
               <span className="mb-2 [--i:2]">
                 <BadgeTier tier={rankedEntry.tier} size="lg" />
               </span>
@@ -598,10 +620,14 @@ export default async function HeroPage({ params }: Params) {
           )}
         </div>
       </PosterParallax>
-      <div className="page-wrap">
-        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-chalk-300 sm:text-base">{answer.join(" ")}</p>
+      {/*
+        Below `lg` the glance comes first: on a phone it is the first screen's
+        answer. From `lg` the sentences lead, the glance a strip under them.
+      */}
+      <div className="page-wrap flex flex-col gap-6 pt-6">
+        {glance}
+        <p className="max-w-3xl text-sm leading-relaxed text-chalk-300 sm:text-base lg:order-first">{answer.join(" ")}</p>
       </div>
-      <div className="page-wrap">{glance}</div>
 
       {/* ── Facts, rank and ratings ───────────────────────────────────────
         The portrait follows the skin chosen in the gallery; the facts follow

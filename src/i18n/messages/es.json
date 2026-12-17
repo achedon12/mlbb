@@ -489,6 +489,14 @@
         "emblem": "Emblema",
         "buildWin": "{rate} % de victorias",
         "counteredBy": "Contrarrestado por",
+        "allies": "Mejores aliados",
+        "notMeasured": "Aún no hay suficientes partidas clasificatorias para medir {list}.",
+        "missing": {
+          "winRate": "la tasa de victorias",
+          "build": "la build",
+          "counters": "los counters",
+          "allies": "los aliados"
+        },
         "jump": "Accesos directos a secciones"
       },
       "answer": {
