@@ -261,6 +261,58 @@
           "description": "Mostra le impostazioni attuali"
         }
       }
+    },
+    "staff": {
+      "name": "staff",
+      "description": "Server ufficiale: ticket di supporto e thread delle patch (staff)",
+      "options": {
+        "role": {
+          "name": "ruolo",
+          "description": "Ruolo dello staff che vede e risponde ai ticket"
+        },
+        "category": {
+          "name": "categoria",
+          "description": "Categoria in cui vengono creati i canali dei ticket"
+        },
+        "log": {
+          "name": "registro",
+          "description": "Canale che riceve le trascrizioni (vuoto: nessuno)"
+        },
+        "dm": {
+          "name": "dm",
+          "description": "Invia la trascrizione anche al membro in DM (disattivato di default)"
+        },
+        "categories": {
+          "name": "categorie",
+          "description": "Mostra il menu delle categorie (attivo di default)"
+        },
+        "channel": {
+          "name": "canale",
+          "description": "Canale dei thread delle patch (vuoto: sull'annuncio)"
+        },
+        "off": {
+          "name": "disattiva",
+          "description": "Disattiva i thread delle patch"
+        }
+      },
+      "sub": {
+        "tickets": {
+          "name": "ticket",
+          "description": "Ruolo dello staff, categoria e canale registro dei ticket"
+        },
+        "panel": {
+          "name": "pannello",
+          "description": "Pubblica il pannello dei ticket in questo canale"
+        },
+        "patch": {
+          "name": "patch",
+          "description": "Dove si aprono il thread e il sondaggio di una patch"
+        },
+        "show": {
+          "name": "mostra",
+          "description": "Mostra le impostazioni del supporto"
+        }
+      }
     }
   },
   "choices": {
@@ -718,6 +770,80 @@
       "unchanged": "Niente da cambiare: sono già i tuoi ruoli.",
       "refused": "MLBBDex non può assegnare questi ruoli ora: servono Gestire i ruoli e il suo ruolo sopra di essi.",
       "unknown": "Questi menu non sono più attivi."
+    },
+    "staff": {
+      "panelPosted": "Pannello dei ticket pubblicato.",
+      "title": "Impostazioni del supporto",
+      "staffRole": "Ruolo dello staff",
+      "category": "Categoria dei ticket",
+      "logChannel": "Canale delle trascrizioni",
+      "dm": "Trascrizione in DM",
+      "openTickets": "Ticket non eliminati",
+      "patchThreads": "Thread delle patch",
+      "onAnnouncement": "Sull'annuncio",
+      "cannotLog": "MLBBDex non può pubblicare le trascrizioni in {channel}: servono Visualizzare il canale, Inviare messaggi, Incorporare link e Allegare file.",
+      "cannotThread": "MLBBDex non può aprire thread delle patch in {channel}: servono Creare thread pubblici, Inviare messaggi nei thread e Creare sondaggi.",
+      "problems": {
+        "staff_role_gone": "Il ruolo dello staff non esiste più.",
+        "category_gone": "La categoria dei ticket non esiste più.",
+        "category_permissions": "MLBBDex ha bisogno di Visualizzare il canale, Gestire i canali e Gestire i ruoli (Gestire i permessi) sulla categoria dei ticket.",
+        "category_full": "La categoria dei ticket è piena (50 canali)."
+      }
+    },
+    "tickets": {
+      "categories": {
+        "site": "Bug del sito",
+        "bot": "Bot",
+        "account": "Account / profilo",
+        "idea": "Suggerimento",
+        "other": "Altro"
+      },
+      "panelTitle": "Serve aiuto?",
+      "panelBody": "Apri un ticket e il team ti risponde in un canale privato che vedete solo tu e lo staff.\nScegli una categoria qui sotto, oppure usa il pulsante per tutto il resto.",
+      "pickPlaceholder": "Scegli una categoria…",
+      "open": "Apri un ticket",
+      "modalTitle": "Ticket: {category}",
+      "subject": "Oggetto",
+      "description": "Descrivi la tua richiesta",
+      "close": "Chiudi",
+      "claim": "Prendi in carico",
+      "reopen": "Riapri",
+      "delete": "Elimina",
+      "statusOpen": "Aperto",
+      "statusClaimed": "Preso in carico da {staff}",
+      "statusClosed": "Chiuso",
+      "category": "Categoria",
+      "openedBy": "Aperto da",
+      "status": "Stato",
+      "welcome": "nuovo ticket di {member}. Il team risponderà qui.",
+      "closedBy": "Ticket chiuso da {member}.",
+      "transcriptSaved": "La trascrizione è stata salvata.",
+      "transcriptNotSaved": "Nessuna trascrizione salvata (nessun canale registro).",
+      "deletedIn": "Questo canale verrà eliminato {when}, a meno che lo staff non lo riapra.",
+      "closedByField": "Chiuso da",
+      "claimedBy": "Preso in carico da",
+      "alreadyOpen": "Hai già un ticket in questa categoria: {channel}",
+      "slowDown": "Rallenta un po', poi riprova.",
+      "empty": "Compila l'oggetto e la descrizione.",
+      "unavailable": "I ticket non sono disponibili al momento. Contatta lo staff.",
+      "failed": "Non è stato possibile aprire o modificare il ticket. Riprova tra poco.",
+      "created": "Il tuo ticket è aperto: {channel}",
+      "dmTranscript": "Il tuo ticket “{subject}” su {server} è stato chiuso. Ecco la sua trascrizione.",
+      "claimedNotice": "{staff} si occupa di questo ticket.",
+      "reopenedNotice": "Ticket riaperto da {staff}.",
+      "refused": {
+        "unknown": "Questo ticket non esiste più.",
+        "notAllowed": "Solo lo staff può farlo.",
+        "alreadyClaimed": "Qualcuno si sta già occupando di questo ticket.",
+        "closed": "Questo ticket è già chiuso.",
+        "notClosed": "Chiudi prima il ticket.",
+        "busy": "Un'altra modifica è in corso, riprova tra un secondo."
+      }
+    },
+    "patchThread": {
+      "name": "Patch {version}: buff o nerf?",
+      "question": "Patch {version}: quale eroe ci guadagna di più?",
+      "intro": "La patch {version} è uscita. Quali modifiche cambieranno il meta? Discutetene qui e votate nel sondaggio (48 h)."
     }
   },
   "labels": {

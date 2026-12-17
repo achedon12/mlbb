@@ -23,6 +23,7 @@ import { serverCount } from "./commands/about.js";
 import { presenceAt, PresenceRotator } from "./discord/presence.js";
 import { SiteClient } from "./site/internal-api.js";
 import { createCommunity, startCommunity, welcomeMember } from "./discord/community.js";
+import { createSupport, startSupport } from "./discord/support.js";
 
 /**
  * One shard: a gateway connection serving part of the servers, started by
@@ -143,6 +144,9 @@ const tempVoice = site
 // The official server's /lfg and onboarding (SUPPORT_GUILD_ID): null when off.
 const community = createCommunity(client, config, site, tempVoice);
 services.community = community;
+// The official server's support tickets: null when off.
+const support = createSupport(client, config, site);
+services.support = support;
 
 /** What auto-roles read of a member: its ids, bot or not, screening, and the call. */
 function joinedMember(member: GuildMember): JoinedMember {
@@ -194,6 +198,7 @@ client.once(Events.ClientReady, async (ready) => {
   }
   // In the shard holding the official server only: its commands, its open /lfg posts.
   await startCommunity(client, config, community);
+  await startSupport(client, support);
 });
 
 client.on(Events.InteractionCreate, (interaction) => {
@@ -246,7 +251,10 @@ client.on(Events.VoiceStateUpdate, (oldState, newState) => {
     to: newState.channelId,
   });
 });
-client.on(Events.ChannelDelete, (channel) => tempVoice?.channelDeleted(channel.id));
+client.on(Events.ChannelDelete, (channel) => {
+  tempVoice?.channelDeleted(channel.id);
+  if (support && !channel.isDMBased() && channel.guildId === support.guildId) void support.tickets.channelGone(channel.id);
+});
 
 // A new session (after a reconnect) starts without the status: set it again.
 client.on(Events.ShardReady, () => void presence.refresh());
@@ -270,6 +278,7 @@ async function shutdown(signal: string): Promise<void> {
   autoRoler?.stop();
   tempVoice?.stop();
   community?.lfg.stop();
+  support?.tickets.stop();
   await services.logger.stop().catch(() => undefined);
   await client.destroy();
   process.exit(0);

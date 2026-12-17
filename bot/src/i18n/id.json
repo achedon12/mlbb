@@ -261,6 +261,58 @@
           "description": "Lihat pengaturan saat ini"
         }
       }
+    },
+    "staff": {
+      "name": "staff",
+      "description": "Server resmi: tiket dukungan dan thread patch (staf)",
+      "options": {
+        "role": {
+          "name": "peran",
+          "description": "Peran staf yang melihat dan menjawab tiket"
+        },
+        "category": {
+          "name": "kategori",
+          "description": "Kategori tempat channel tiket dibuat"
+        },
+        "log": {
+          "name": "log",
+          "description": "Channel yang menerima transkrip (kosong: tidak ada)"
+        },
+        "dm": {
+          "name": "dm",
+          "description": "Kirim juga transkrip ke anggota lewat DM (mati secara bawaan)"
+        },
+        "categories": {
+          "name": "daftar-kategori",
+          "description": "Tampilkan menu kategori (aktif secara bawaan)"
+        },
+        "channel": {
+          "name": "channel",
+          "description": "Channel untuk thread patch (kosong: di pengumuman)"
+        },
+        "off": {
+          "name": "matikan",
+          "description": "Matikan thread patch"
+        }
+      },
+      "sub": {
+        "tickets": {
+          "name": "tiket",
+          "description": "Peran staf, kategori, dan channel log tiket"
+        },
+        "panel": {
+          "name": "panel",
+          "description": "Kirim panel tiket di channel ini"
+        },
+        "patch": {
+          "name": "patch",
+          "description": "Tempat thread diskusi dan polling patch dibuka"
+        },
+        "show": {
+          "name": "tampilkan",
+          "description": "Tampilkan pengaturan dukungan"
+        }
+      }
     }
   },
   "choices": {
@@ -718,6 +770,80 @@
       "unchanged": "Tidak ada yang berubah: ini sudah role kamu.",
       "refused": "MLBBDex belum bisa memberikan role ini: perlu izin Kelola Role dan role-nya di atas role tersebut.",
       "unknown": "Menu ini sudah tidak aktif."
+    },
+    "staff": {
+      "panelPosted": "Panel tiket dikirim.",
+      "title": "Pengaturan dukungan",
+      "staffRole": "Peran staf",
+      "category": "Kategori tiket",
+      "logChannel": "Channel transkrip",
+      "dm": "Transkrip lewat DM",
+      "openTickets": "Tiket yang belum dihapus",
+      "patchThreads": "Thread patch",
+      "onAnnouncement": "Di pengumuman",
+      "cannotLog": "MLBBDex tidak bisa mengirim transkrip di {channel}: perlu Lihat Channel, Kirim Pesan, Sematkan Tautan, dan Lampirkan File.",
+      "cannotThread": "MLBBDex tidak bisa membuka thread patch di {channel}: perlu Buat Thread Publik, Kirim Pesan di Thread, dan Buat Polling.",
+      "problems": {
+        "staff_role_gone": "Peran staf sudah tidak ada.",
+        "category_gone": "Kategori tiket sudah tidak ada.",
+        "category_permissions": "MLBBDex memerlukan Lihat Channel, Kelola Channel, dan Kelola Peran (Kelola Izin) di kategori tiket.",
+        "category_full": "Kategori tiket penuh (50 channel)."
+      }
+    },
+    "tickets": {
+      "categories": {
+        "site": "Bug situs",
+        "bot": "Bot",
+        "account": "Akun / profil",
+        "idea": "Saran",
+        "other": "Lainnya"
+      },
+      "panelTitle": "Butuh bantuan?",
+      "panelBody": "Buka tiket dan tim akan menjawab di channel pribadi yang hanya bisa dilihat kamu dan staf.\nPilih kategori di bawah, atau gunakan tombol untuk hal lainnya.",
+      "pickPlaceholder": "Pilih kategori…",
+      "open": "Buka tiket",
+      "modalTitle": "Tiket: {category}",
+      "subject": "Subjek",
+      "description": "Jelaskan permintaanmu",
+      "close": "Tutup",
+      "claim": "Tangani",
+      "reopen": "Buka lagi",
+      "delete": "Hapus",
+      "statusOpen": "Terbuka",
+      "statusClaimed": "Ditangani oleh {staff}",
+      "statusClosed": "Ditutup",
+      "category": "Kategori",
+      "openedBy": "Dibuka oleh",
+      "status": "Status",
+      "welcome": "tiket baru dari {member}. Tim akan menjawab di sini.",
+      "closedBy": "Tiket ditutup oleh {member}.",
+      "transcriptSaved": "Transkrip sudah disimpan.",
+      "transcriptNotSaved": "Tidak ada transkrip yang disimpan (tidak ada channel log).",
+      "deletedIn": "Channel ini akan dihapus {when}, kecuali staf membukanya lagi.",
+      "closedByField": "Ditutup oleh",
+      "claimedBy": "Ditangani oleh",
+      "alreadyOpen": "Kamu sudah punya tiket di kategori ini: {channel}",
+      "slowDown": "Pelan-pelan, lalu coba lagi.",
+      "empty": "Isi subjek dan deskripsinya.",
+      "unavailable": "Tiket sedang tidak tersedia. Hubungi staf.",
+      "failed": "Tiket tidak bisa dibuka atau diubah. Coba lagi sebentar lagi.",
+      "created": "Tiketmu sudah dibuka: {channel}",
+      "dmTranscript": "Tiketmu “{subject}” di {server} sudah ditutup. Ini transkripnya.",
+      "claimedNotice": "{staff} menangani tiket ini.",
+      "reopenedNotice": "Tiket dibuka lagi oleh {staff}.",
+      "refused": {
+        "unknown": "Tiket ini sudah tidak ada.",
+        "notAllowed": "Hanya staf yang bisa melakukan ini.",
+        "alreadyClaimed": "Seseorang sudah menangani tiket ini.",
+        "closed": "Tiket ini sudah ditutup.",
+        "notClosed": "Tutup tiketnya dulu.",
+        "busy": "Ada perubahan lain yang sedang berjalan, coba lagi sebentar."
+      }
+    },
+    "patchThread": {
+      "name": "Patch {version}: buff atau nerf?",
+      "question": "Patch {version}: hero mana yang paling diuntungkan?",
+      "intro": "Patch {version} sudah rilis. Perubahan mana yang akan mengguncang meta? Diskusikan di sini dan pilih di polling (48 jam)."
     }
   },
   "labels": {

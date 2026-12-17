@@ -22,6 +22,8 @@ import { quiz, quizButtonsHandler } from "./quiz.js";
 import { roleMenuHandler } from "./role-menu.js";
 import { servertime } from "./servertime.js";
 import { setup } from "./setup.js";
+import { staff } from "./staff.js";
+import { ticketHandler } from "./tickets.js";
 import { skins } from "./skins.js";
 import { spell } from "./spell.js";
 import { tierlist } from "./tierlist.js";
@@ -36,7 +38,7 @@ export const COMMANDS: Command[] = [
  * The official server's own commands (`SUPPORT_GUILD_ID`), registered in
  * that server only by the shard holding it (`discord/community.ts`).
  */
-export const SUPPORT_COMMANDS: Command[] = [lfg, community];
+export const SUPPORT_COMMANDS: Command[] = [lfg, community, staff];
 
 export const COMPONENTS: ComponentHandler[] = [
   heroButtonsHandler,
@@ -47,6 +49,7 @@ export const COMPONENTS: ComponentHandler[] = [
   roleMenuHandler,
   lfgButtons,
   onboardingPicker,
+  ticketHandler,
 ];
 
 /** Commands by their English name, which is what interactions carry. */

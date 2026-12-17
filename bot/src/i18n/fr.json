@@ -261,6 +261,58 @@
           "description": "Afficher les réglages actuels"
         }
       }
+    },
+    "staff": {
+      "name": "staff",
+      "description": "Serveur officiel : tickets de support et fils de patch (staff)",
+      "options": {
+        "role": {
+          "name": "rôle",
+          "description": "Rôle du staff qui voit et répond aux tickets"
+        },
+        "category": {
+          "name": "catégorie",
+          "description": "Catégorie où les salons des tickets sont créés"
+        },
+        "log": {
+          "name": "journal",
+          "description": "Salon qui reçoit les transcriptions (vide : aucun)"
+        },
+        "dm": {
+          "name": "mp",
+          "description": "Envoyer aussi la transcription au membre en MP (désactivé par défaut)"
+        },
+        "categories": {
+          "name": "catégories",
+          "description": "Afficher le menu des catégories (activé par défaut)"
+        },
+        "channel": {
+          "name": "salon",
+          "description": "Salon des fils de patch (vide : sur l'annonce)"
+        },
+        "off": {
+          "name": "désactiver",
+          "description": "Désactiver les fils de patch"
+        }
+      },
+      "sub": {
+        "tickets": {
+          "name": "tickets",
+          "description": "Rôle du staff, catégorie et salon de journal des tickets"
+        },
+        "panel": {
+          "name": "panneau",
+          "description": "Publier le panneau des tickets dans ce salon"
+        },
+        "patch": {
+          "name": "patch",
+          "description": "Où s'ouvrent le fil de discussion et le sondage d'un patch"
+        },
+        "show": {
+          "name": "afficher",
+          "description": "Afficher les réglages du support"
+        }
+      }
     }
   },
   "choices": {
@@ -718,6 +770,80 @@
       "unchanged": "Rien à changer : ce sont déjà tes rôles.",
       "refused": "MLBBDex ne peut pas donner ces rôles pour l'instant : il lui faut Gérer les rôles et son rôle au-dessus d'eux.",
       "unknown": "Ces menus ne sont plus actifs."
+    },
+    "staff": {
+      "panelPosted": "Panneau des tickets publié.",
+      "title": "Réglages du support",
+      "staffRole": "Rôle du staff",
+      "category": "Catégorie des tickets",
+      "logChannel": "Salon des transcriptions",
+      "dm": "Transcription en MP",
+      "openTickets": "Tickets non supprimés",
+      "patchThreads": "Fils de patch",
+      "onAnnouncement": "Sur l'annonce",
+      "cannotLog": "MLBBDex ne peut pas publier les transcriptions dans {channel} : il lui faut Voir le salon, Envoyer des messages, Intégrer des liens et Joindre des fichiers.",
+      "cannotThread": "MLBBDex ne peut pas ouvrir de fils de patch dans {channel} : il lui faut Créer des fils publics, Envoyer des messages dans les fils et Créer des sondages.",
+      "problems": {
+        "staff_role_gone": "Le rôle du staff n'existe plus.",
+        "category_gone": "La catégorie des tickets n'existe plus.",
+        "category_permissions": "MLBBDex a besoin de Voir le salon, Gérer les salons et Gérer les rôles (Gérer les permissions) sur la catégorie des tickets.",
+        "category_full": "La catégorie des tickets est pleine (50 salons)."
+      }
+    },
+    "tickets": {
+      "categories": {
+        "site": "Bug du site",
+        "bot": "Bot",
+        "account": "Compte / profil",
+        "idea": "Suggestion",
+        "other": "Autre"
+      },
+      "panelTitle": "Besoin d'aide ?",
+      "panelBody": "Ouvre un ticket et l'équipe te répond dans un salon privé que seuls toi et le staff voyez.\nChoisis une catégorie ci-dessous, ou utilise le bouton pour tout le reste.",
+      "pickPlaceholder": "Choisis une catégorie…",
+      "open": "Ouvrir un ticket",
+      "modalTitle": "Ticket : {category}",
+      "subject": "Sujet",
+      "description": "Décris ta demande",
+      "close": "Fermer",
+      "claim": "Prendre en charge",
+      "reopen": "Rouvrir",
+      "delete": "Supprimer",
+      "statusOpen": "Ouvert",
+      "statusClaimed": "Pris en charge par {staff}",
+      "statusClosed": "Fermé",
+      "category": "Catégorie",
+      "openedBy": "Ouvert par",
+      "status": "Statut",
+      "welcome": "nouveau ticket de {member}. L'équipe répondra ici.",
+      "closedBy": "Ticket fermé par {member}.",
+      "transcriptSaved": "La transcription a été enregistrée.",
+      "transcriptNotSaved": "Aucune transcription enregistrée (pas de salon de journal).",
+      "deletedIn": "Ce salon sera supprimé {when}, sauf si le staff le rouvre.",
+      "closedByField": "Fermé par",
+      "claimedBy": "Pris en charge par",
+      "alreadyOpen": "Tu as déjà un ticket dans cette catégorie : {channel}",
+      "slowDown": "Doucement, réessaie dans un instant.",
+      "empty": "Remplis le sujet et la description.",
+      "unavailable": "Les tickets ne sont pas disponibles pour le moment. Contacte le staff.",
+      "failed": "Le ticket n'a pas pu être ouvert ou modifié. Réessaie dans un instant.",
+      "created": "Ton ticket est ouvert : {channel}",
+      "dmTranscript": "Ton ticket « {subject} » sur {server} a été fermé. Voici sa transcription.",
+      "claimedNotice": "{staff} prend en charge ce ticket.",
+      "reopenedNotice": "Ticket rouvert par {staff}.",
+      "refused": {
+        "unknown": "Ce ticket n'existe plus.",
+        "notAllowed": "Seul le staff peut faire ça.",
+        "alreadyClaimed": "Quelqu'un s'occupe déjà de ce ticket.",
+        "closed": "Ce ticket est déjà fermé.",
+        "notClosed": "Ferme d'abord le ticket.",
+        "busy": "Une autre modification est en cours, réessaie dans une seconde."
+      }
+    },
+    "patchThread": {
+      "name": "Patch {version} : buffé ou nerfé ?",
+      "question": "Patch {version} : quel héros sort le plus gagnant ?",
+      "intro": "Le patch {version} est sorti. Quels changements vont bousculer la méta ? Discutez ici et votez dans le sondage (48 h)."
     }
   },
   "labels": {

@@ -33,6 +33,7 @@ model Guild {
   tempVoiceHubs     TempVoiceHub[]
   tempVoiceChannels TempVoiceChannel[]
   lfgPosts          LfgPost[]
+  supportTickets    SupportTicket[]
 
   @@index([leftAt])
   /// Joins per day, in the admin panel.
@@ -121,6 +122,22 @@ model GuildSettings {
   onboardingChannelId String? @db.VarChar(20)
   onboardingDm        Boolean @default(false)
   onboardingRoles     Json?
+
+  /// Official server only, set with its `/staff` command. Support tickets
+  /// open as private channels in `ticketCategoryId`, seen by the member and
+  /// `ticketStaffRoleId`; transcripts go to `ticketLogChannelId`, and to the
+  /// member by direct message when `ticketDmTranscript` is on. A patch
+  /// announcement there gets a discussion thread with a poll (on the
+  /// message, or in `patchThreadChannelId`), unless `patchThreadsOff`;
+  /// `patchThreadVersion` is the last patch that got one, so a restart
+  /// never opens a second.
+  ticketCategoryId     String? @db.VarChar(20)
+  ticketStaffRoleId    String? @db.VarChar(20)
+  ticketLogChannelId   String? @db.VarChar(20)
+  ticketDmTranscript   Boolean @default(false)
+  patchThreadChannelId String? @db.VarChar(20)
+  patchThreadsOff      Boolean @default(false)
+  patchThreadVersion   String? @db.VarChar(40)
 
   /// The hourly daily-post round reads one hour's servers only.
   @@index([dailyHourUtc])
@@ -214,6 +231,30 @@ model LfgPost {
   createdAt      DateTime @default(now())
 
   @@index([guildId])
+}
+
+/// A support ticket of the official server: a private channel under the
+/// configured category, keyed by that channel. Kept after it closes (the
+/// channel is deleted a few minutes later) as a record; `status`: `open`,
+/// `claimed`, `closed` or `deleted`. The bot allows one ticket per member
+/// and category that is not `deleted`.
+model SupportTicket {
+  channelId String    @id @db.VarChar(20)
+  guildId   String    @db.VarChar(20)
+  guild     Guild     @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  userId    String    @db.VarChar(20)
+  category  String    @db.VarChar(16)
+  subject   String    @db.VarChar(100)
+  status    String    @db.VarChar(10)
+  claimedBy String?   @db.VarChar(20)
+  closedBy  String?   @db.VarChar(20)
+  createdAt DateTime  @default(now())
+  closedAt  DateTime?
+  /// When a closed ticket's channel is deleted, if no one reopens it first.
+  deleteAt  DateTime?
+
+  @@index([guildId, status])
+  @@index([guildId, userId])
 }
 
 /// Something worth posting, detected in the site's own data. Unique by
