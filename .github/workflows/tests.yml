@@ -36,6 +36,12 @@ jobs:
 
   browser:
     name: Browser (Playwright)
+    # On a pull request, only for a release (to main), or one labelled "e2e"
+    # (read at the next push). Pushes to develop and main still run them.
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.base_ref == 'main' ||
+      contains(github.event.pull_request.labels.*.name, 'e2e')
     runs-on: ubuntu-latest
     # Read by the admin panels' step alone; the other steps run without a
     # database, as a site deployed without the bot.
