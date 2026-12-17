@@ -4547,7 +4547,8 @@
       "allServers": "Tous les serveurs",
       "serverId": "Identifiant",
       "settings": "Réglages",
-      "settingsLead": "En lecture seule : les responsables du serveur les changent depuis leur tableau de bord.",
+      "editSettings": "Modifier les réglages",
+      "settingsLead": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
       "off": "Désactivé",
       "failing": "en échec",
       "defaultChannel": "Salon par défaut",
@@ -5785,6 +5786,7 @@
       "title": "Administration du site",
       "loading": "Chargement des chiffres…",
       "moderation": "Modération",
+      "myServers": "Mes serveurs",
       "panels": {
         "site": "Site",
         "bot": "Bot Discord"

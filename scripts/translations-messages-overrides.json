@@ -8993,8 +8993,8 @@
       "text": "Settings"
     },
     "pages.botAdmin.settingsLead": {
-      "fr": "En lecture seule : les responsables du serveur les changent depuis leur tableau de bord.",
-      "text": "Read only: the server's managers change them from their dashboard."
+      "fr": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
+      "text": "To change them, open the server's dashboard (Manage Server permission needed)."
     },
     "pages.botAdmin.off": {
       "fr": "Désactivé",
@@ -9591,6 +9591,14 @@
     "prose.bot.servers": {
       "fr": "pour chaque serveur où le bot est présent : son nom et ses réglages ;",
       "text": "for each server the bot is in: its name and settings;"
+    },
+    "pages.admin.myServers": {
+      "fr": "Mes serveurs",
+      "text": "My servers"
+    },
+    "pages.botAdmin.editSettings": {
+      "fr": "Modifier les réglages",
+      "text": "Edit settings"
     }
   },
   "es": {
@@ -15257,6 +15265,18 @@
     "prose.bot.servers": {
       "fr": "pour chaque serveur où le bot est présent : son nom et ses réglages ;",
       "text": "para cada servidor donde está presente el bot: su nombre y configuración;"
+    },
+    "pages.admin.myServers": {
+      "fr": "Mes serveurs",
+      "text": "Mis servidores"
+    },
+    "pages.botAdmin.editSettings": {
+      "fr": "Modifier les réglages",
+      "text": "Editar ajustes"
+    },
+    "pages.botAdmin.settingsLead": {
+      "fr": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
+      "text": "Para cambiarlos, abre el panel del servidor (se necesita el permiso Gestionar servidor)."
     }
   },
   "id": {
@@ -23059,6 +23079,18 @@
     "prose.gdpr.retention.sessions": {
       "fr": "Sessions : le jeton du compte de jeu jusqu'à son expiration (7 jours au plus), dans le cookie, et sur le serveur si vous reliez une carte /profile ; la session Discord, 7 jours.",
       "text": "Sesi: token akun game hingga habis masa berlakunya (paling lama 7 hari), di cookie, dan di server jika Anda menautkan kartu /profile; sesi Discord, 7 hari."
+    },
+    "pages.admin.myServers": {
+      "fr": "Mes serveurs",
+      "text": "Server saya"
+    },
+    "pages.botAdmin.editSettings": {
+      "fr": "Modifier les réglages",
+      "text": "Ubah pengaturan"
+    },
+    "pages.botAdmin.settingsLead": {
+      "fr": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
+      "text": "Untuk mengubahnya, buka dasbor server (perlu izin Kelola Server)."
     }
   },
   "it": {
@@ -28729,6 +28761,18 @@
     "prose.bot.servers": {
       "fr": "pour chaque serveur où le bot est présent : son nom et ses réglages ;",
       "text": "per ciascun server dove è presente il bot: il suo nome e le impostazioni;"
+    },
+    "pages.admin.myServers": {
+      "fr": "Mes serveurs",
+      "text": "I miei server"
+    },
+    "pages.botAdmin.editSettings": {
+      "fr": "Modifier les réglages",
+      "text": "Modifica impostazioni"
+    },
+    "pages.botAdmin.settingsLead": {
+      "fr": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
+      "text": "Per modificarle, apri la dashboard del server (serve il permesso Gestisci server)."
     }
   },
   "fil": {
@@ -44755,6 +44799,18 @@
     "pages.bot.extras.languagesTitle": {
       "fr": "En anglais",
       "text": "Sa English"
+    },
+    "pages.admin.myServers": {
+      "fr": "Mes serveurs",
+      "text": "Aking mga server"
+    },
+    "pages.botAdmin.editSettings": {
+      "fr": "Modifier les réglages",
+      "text": "Baguhin ang settings"
+    },
+    "pages.botAdmin.settingsLead": {
+      "fr": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
+      "text": "Para baguhin ang mga ito, buksan ang dashboard ng server (kailangan ang pahintulot na Manage Server)."
     }
   },
   "th": {
@@ -59669,6 +59725,18 @@
     "pages.bot.extras.languagesTitle": {
       "fr": "En anglais",
       "text": "ภาษาอังกฤษ"
+    },
+    "pages.admin.myServers": {
+      "fr": "Mes serveurs",
+      "text": "เซิร์ฟเวอร์ของฉัน"
+    },
+    "pages.botAdmin.editSettings": {
+      "fr": "Modifier les réglages",
+      "text": "แก้ไขการตั้งค่า"
+    },
+    "pages.botAdmin.settingsLead": {
+      "fr": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
+      "text": "หากต้องการแก้ไข ให้เปิดแดชบอร์ดของเซิร์ฟเวอร์ (ต้องมีสิทธิ์จัดการเซิร์ฟเวอร์)"
     }
   },
   "pt": {
@@ -72583,6 +72651,18 @@
     "prose.bot.servers": {
       "fr": "pour chaque serveur où le bot est présent : son nom et ses réglages ;",
       "text": "para cada servidor onde o bot está presente: seu nome e configurações;"
+    },
+    "pages.admin.myServers": {
+      "fr": "Mes serveurs",
+      "text": "Meus servidores"
+    },
+    "pages.botAdmin.editSettings": {
+      "fr": "Modifier les réglages",
+      "text": "Editar configurações"
+    },
+    "pages.botAdmin.settingsLead": {
+      "fr": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
+      "text": "Para alterá-las, abra o painel do servidor (é preciso a permissão Gerenciar servidor)."
     }
   },
   "ru": {
@@ -86969,6 +87049,18 @@
     "pages.bot.extras.languagesText": {
       "fr": "Commandes et réponses en anglais, sur tous les serveurs. Le site, lui, reste dans votre langue.",
       "text": "Команды и ответы на английском, на любом сервере. Сам сайт остаётся на вашем языке."
+    },
+    "pages.admin.myServers": {
+      "fr": "Mes serveurs",
+      "text": "Мои серверы"
+    },
+    "pages.botAdmin.editSettings": {
+      "fr": "Modifier les réglages",
+      "text": "Изменить настройки"
+    },
+    "pages.botAdmin.settingsLead": {
+      "fr": "Pour les modifier, ouvrez le tableau de bord du serveur (permission Gérer le serveur requise).",
+      "text": "Чтобы изменить их, откройте панель сервера (нужно право «Управлять сервером»)."
     }
   }
 }

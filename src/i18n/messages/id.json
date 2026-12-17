@@ -4547,7 +4547,8 @@
       "allServers": "Semua server",
       "serverId": "Pengidentifikasi",
       "settings": "Pengaturan",
-      "settingsLead": "Hanya baca: manajer server mengubahnya dari dasbor mereka.",
+      "editSettings": "Ubah pengaturan",
+      "settingsLead": "Untuk mengubahnya, buka dasbor server (perlu izin Kelola Server).",
       "off": "Nonaktif",
       "failing": "gagal",
       "defaultChannel": "Channel bawaan",
@@ -5785,6 +5786,7 @@
       "title": "Administrasi situs",
       "loading": "Memuat nomor…",
       "moderation": "Moderasi",
+      "myServers": "Server saya",
       "panels": {
         "site": "Situs",
         "bot": "Bot Discord"

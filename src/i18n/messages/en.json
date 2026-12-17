@@ -4547,7 +4547,8 @@
       "allServers": "All servers",
       "serverId": "ID",
       "settings": "Settings",
-      "settingsLead": "Read only: the server's managers change them from their dashboard.",
+      "editSettings": "Edit settings",
+      "settingsLead": "To change them, open the server's dashboard (Manage Server permission needed).",
       "off": "Off",
       "failing": "failing",
       "defaultChannel": "Default channel",
@@ -5785,6 +5786,7 @@
       "title": "Site administration",
       "loading": "Loading the figures…",
       "moderation": "Moderation",
+      "myServers": "My servers",
       "panels": {
         "site": "Site",
         "bot": "Discord bot"
