@@ -489,6 +489,14 @@
         "emblem": "Emblem",
         "buildWin": "{rate}% win rate",
         "counteredBy": "Sinalungat ng",
+        "allies": "Pinakamahusay na kakampi",
+        "notMeasured": "Kulang pa ang mga ranked na laban para masukat ang {list}.",
+        "missing": {
+          "winRate": "win rate",
+          "build": "build",
+          "counters": "counter",
+          "allies": "kakampi"
+        },
         "jump": "Mga shortcut sa mga seksyon"
       },
       "answer": {

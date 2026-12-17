@@ -69,7 +69,11 @@ const onMobileChange = (refresh: () => void) => {
   query.addEventListener("change", refresh);
   return () => query.removeEventListener("change", refresh);
 };
-/** Sticky site header (4rem) plus the chip row: a section scrolled to lands under both. */
+/**
+ * Sticky site header (4rem) plus the chip row: a section scrolled to lands
+ * under both. The sections' `scroll-mt-[8.25rem]` is the same distance, for
+ * the scrolls the browser makes itself (a header reached with the keyboard).
+ */
 const STICKY_OFFSET = 132;
 
 export function Tabs({
@@ -265,7 +269,7 @@ export function Tabs({
                 onClick={() => jump(o.id)}
                 className={cn(
                   classesChip(o.id === reading),
-                  "inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap font-heading font-bold uppercase",
+                  "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap font-heading font-bold uppercase",
                 )}
               >
                 {o.label}
@@ -355,7 +359,7 @@ export function Tabs({
             ref={(el) => {
               sections.current[o.id] = el;
             }}
-            className={cn("max-md:border-b max-md:border-night-800", o.id !== active && "md:hidden")}
+            className={cn("max-md:scroll-mt-[8.25rem] max-md:border-b max-md:border-night-800", o.id !== active && "md:hidden")}
           >
             <h2 className="md:hidden">
               <button
@@ -364,7 +368,7 @@ export function Tabs({
                 aria-expanded={open}
                 aria-controls={panelId}
                 onClick={() => toggle(o.id)}
-                className="flex min-h-14 w-full items-center gap-2 py-3 text-left font-heading text-xl font-bold uppercase leading-none text-chalk-100"
+                className="flex min-h-14 w-full scroll-mt-[8.25rem] items-center gap-2 py-3 text-left font-heading text-xl font-bold uppercase leading-none text-chalk-100"
               >
                 <span className="min-w-0 flex-1">
                   {o.label}

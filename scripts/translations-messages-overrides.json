@@ -9716,6 +9716,30 @@
       "fr": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant.",
       "text": "Latest nicknames copied with the nickname generator (five at most), to find them again when you come back."
     },
+    "pages.heroDetail.glance.allies": {
+      "fr": "Meilleurs alliés",
+      "text": "Best allies"
+    },
+    "pages.heroDetail.glance.notMeasured": {
+      "fr": "Pas encore assez de parties classées pour mesurer {list}.",
+      "text": "Not enough ranked games yet to measure {list}."
+    },
+    "pages.heroDetail.glance.missing.winRate": {
+      "fr": "le taux de victoire",
+      "text": "the win rate"
+    },
+    "pages.heroDetail.glance.missing.build": {
+      "fr": "le build",
+      "text": "the build"
+    },
+    "pages.heroDetail.glance.missing.counters": {
+      "fr": "les contres",
+      "text": "the counters"
+    },
+    "pages.heroDetail.glance.missing.allies": {
+      "fr": "les alliés",
+      "text": "the allies"
+    },
     "pages.esports.view.stagesNav": {
       "fr": "Phases du tournoi",
       "text": "Tournament stages"
@@ -15485,6 +15509,30 @@
     "prose.gdpr.storage.nicknames": {
       "fr": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant.",
       "text": "Últimos nicks copiados con el generador de nicks (cinco como máximo), para encontrarlos al volver."
+    },
+    "pages.heroDetail.glance.allies": {
+      "fr": "Meilleurs alliés",
+      "text": "Mejores aliados"
+    },
+    "pages.heroDetail.glance.notMeasured": {
+      "fr": "Pas encore assez de parties classées pour mesurer {list}.",
+      "text": "Aún no hay suficientes partidas clasificatorias para medir {list}."
+    },
+    "pages.heroDetail.glance.missing.winRate": {
+      "fr": "le taux de victoire",
+      "text": "la tasa de victorias"
+    },
+    "pages.heroDetail.glance.missing.build": {
+      "fr": "le build",
+      "text": "la build"
+    },
+    "pages.heroDetail.glance.missing.counters": {
+      "fr": "les contres",
+      "text": "los counters"
+    },
+    "pages.heroDetail.glance.missing.allies": {
+      "fr": "les alliés",
+      "text": "los aliados"
     },
     "pages.esports.view.stagesNav": {
       "fr": "Phases du tournoi",
@@ -23396,6 +23444,30 @@
       "fr": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant.",
       "text": "Nickname terakhir yang disalin dengan generator nickname (maksimal lima), agar bisa ditemukan lagi saat kembali."
     },
+    "pages.heroDetail.glance.allies": {
+      "fr": "Meilleurs alliés",
+      "text": "Rekan terbaik"
+    },
+    "pages.heroDetail.glance.notMeasured": {
+      "fr": "Pas encore assez de parties classées pour mesurer {list}.",
+      "text": "Belum cukup pertandingan ranked untuk mengukur {list}."
+    },
+    "pages.heroDetail.glance.missing.winRate": {
+      "fr": "le taux de victoire",
+      "text": "win rate"
+    },
+    "pages.heroDetail.glance.missing.build": {
+      "fr": "le build",
+      "text": "build"
+    },
+    "pages.heroDetail.glance.missing.counters": {
+      "fr": "les contres",
+      "text": "counter"
+    },
+    "pages.heroDetail.glance.missing.allies": {
+      "fr": "les alliés",
+      "text": "rekan setim"
+    },
     "pages.esports.view.stagesNav": {
       "fr": "Phases du tournoi",
       "text": "Babak turnamen"
@@ -29181,6 +29253,30 @@
     "prose.gdpr.storage.nicknames": {
       "fr": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant.",
       "text": "Ultimi nickname copiati con il generatore di nickname (al massimo cinque), per ritrovarli al ritorno."
+    },
+    "pages.heroDetail.glance.allies": {
+      "fr": "Meilleurs alliés",
+      "text": "Alleati migliori"
+    },
+    "pages.heroDetail.glance.notMeasured": {
+      "fr": "Pas encore assez de parties classées pour mesurer {list}.",
+      "text": "Non ci sono ancora abbastanza partite classificate per misurare {list}."
+    },
+    "pages.heroDetail.glance.missing.winRate": {
+      "fr": "le taux de victoire",
+      "text": "il tasso di vittoria"
+    },
+    "pages.heroDetail.glance.missing.build": {
+      "fr": "le build",
+      "text": "la build"
+    },
+    "pages.heroDetail.glance.missing.counters": {
+      "fr": "les contres",
+      "text": "i counter"
+    },
+    "pages.heroDetail.glance.missing.allies": {
+      "fr": "les alliés",
+      "text": "gli alleati"
     },
     "pages.esports.view.stagesNav": {
       "fr": "Phases du tournoi",
@@ -45336,6 +45432,30 @@
       "fr": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant.",
       "text": "Mga huling nickname na kinopya sa nickname generator (hanggang lima), para makita ulit pagbalik mo."
     },
+    "pages.heroDetail.glance.allies": {
+      "fr": "Meilleurs alliés",
+      "text": "Pinakamahusay na kakampi"
+    },
+    "pages.heroDetail.glance.notMeasured": {
+      "fr": "Pas encore assez de parties classées pour mesurer {list}.",
+      "text": "Kulang pa ang mga ranked na laban para masukat ang {list}."
+    },
+    "pages.heroDetail.glance.missing.winRate": {
+      "fr": "le taux de victoire",
+      "text": "win rate"
+    },
+    "pages.heroDetail.glance.missing.build": {
+      "fr": "le build",
+      "text": "build"
+    },
+    "pages.heroDetail.glance.missing.counters": {
+      "fr": "les contres",
+      "text": "counter"
+    },
+    "pages.heroDetail.glance.missing.allies": {
+      "fr": "les alliés",
+      "text": "kakampi"
+    },
     "pages.esports.view.stagesNav": {
       "fr": "Phases du tournoi",
       "text": "Mga yugto ng torneo"
@@ -60386,6 +60506,30 @@
       "fr": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant.",
       "text": "ชื่อล่าสุดที่คัดลอกด้วยเครื่องมือสร้างชื่อ (สูงสุดห้าชื่อ) เพื่อให้หาเจออีกครั้งเมื่อกลับมา"
     },
+    "pages.heroDetail.glance.allies": {
+      "fr": "Meilleurs alliés",
+      "text": "เพื่อนร่วมทีมที่ดีที่สุด"
+    },
+    "pages.heroDetail.glance.notMeasured": {
+      "fr": "Pas encore assez de parties classées pour mesurer {list}.",
+      "text": "ยังมีเกมแรงก์ไม่มากพอที่จะวัด{list}"
+    },
+    "pages.heroDetail.glance.missing.winRate": {
+      "fr": "le taux de victoire",
+      "text": "อัตราชนะ"
+    },
+    "pages.heroDetail.glance.missing.build": {
+      "fr": "le build",
+      "text": "บิลด์"
+    },
+    "pages.heroDetail.glance.missing.counters": {
+      "fr": "les contres",
+      "text": "เคาน์เตอร์"
+    },
+    "pages.heroDetail.glance.missing.allies": {
+      "fr": "les alliés",
+      "text": "เพื่อนร่วมทีม"
+    },
     "pages.esports.view.stagesNav": {
       "fr": "Phases du tournoi",
       "text": "รอบการแข่งขันของทัวร์นาเมนต์"
@@ -73379,6 +73523,30 @@
     "prose.gdpr.storage.nicknames": {
       "fr": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant.",
       "text": "Últimos nicks copiados com o gerador de nicks (cinco no máximo), para encontrá-los ao voltar."
+    },
+    "pages.heroDetail.glance.allies": {
+      "fr": "Meilleurs alliés",
+      "text": "Melhores aliados"
+    },
+    "pages.heroDetail.glance.notMeasured": {
+      "fr": "Pas encore assez de parties classées pour mesurer {list}.",
+      "text": "Ainda não há partidas ranqueadas suficientes para medir {list}."
+    },
+    "pages.heroDetail.glance.missing.winRate": {
+      "fr": "le taux de victoire",
+      "text": "a taxa de vitória"
+    },
+    "pages.heroDetail.glance.missing.build": {
+      "fr": "le build",
+      "text": "a build"
+    },
+    "pages.heroDetail.glance.missing.counters": {
+      "fr": "les contres",
+      "text": "os counters"
+    },
+    "pages.heroDetail.glance.missing.allies": {
+      "fr": "les alliés",
+      "text": "os aliados"
     },
     "pages.esports.view.stagesNav": {
       "fr": "Phases du tournoi",
@@ -87861,6 +88029,30 @@
     "prose.gdpr.storage.nicknames": {
       "fr": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant.",
       "text": "Последние ники, скопированные в генераторе ников (не более пяти), чтобы найти их при следующем визите."
+    },
+    "pages.heroDetail.glance.allies": {
+      "fr": "Meilleurs alliés",
+      "text": "Лучшие союзники"
+    },
+    "pages.heroDetail.glance.notMeasured": {
+      "fr": "Pas encore assez de parties classées pour mesurer {list}.",
+      "text": "Пока недостаточно рейтинговых матчей, чтобы измерить {list}."
+    },
+    "pages.heroDetail.glance.missing.winRate": {
+      "fr": "le taux de victoire",
+      "text": "процент побед"
+    },
+    "pages.heroDetail.glance.missing.build": {
+      "fr": "le build",
+      "text": "сборку"
+    },
+    "pages.heroDetail.glance.missing.counters": {
+      "fr": "les contres",
+      "text": "контрпики"
+    },
+    "pages.heroDetail.glance.missing.allies": {
+      "fr": "les alliés",
+      "text": "союзников"
     },
     "pages.esports.view.stagesNav": {
       "fr": "Phases du tournoi",
