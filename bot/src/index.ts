@@ -8,14 +8,23 @@ import { greetingMessage } from "./embeds/greetings.js";
 import { createInternalServer, type InternalApi } from "./http/server.js";
 import { log } from "./log.js";
 import { DailyPoster } from "./managers/daily-poster.js";
+import { CommunityEvents, restMessages } from "./managers/community-events.js";
+import { restRoles } from "./community/roles.js";
+import { predictionsApi } from "./site/predictions.js";
 import { DeliveryService } from "./managers/delivery.js";
+import { TierVoteChallengeManager, restEventsDiscord } from "./managers/tier-vote-challenge.js";
+import { communityEventsApi } from "./site/community-events.js";
 import { Fleet } from "./managers/fleet.js";
 import { ListingPoster, postCommandsToDbl } from "./managers/listing.js";
 import { COMMANDS } from "./commands/index.js";
 import { classifyError, errorLabel, restPoster } from "./managers/poster.js";
 import { messageRest, publishRoleMenu, removeRoleMenuMessage } from "./managers/role-menu-publisher.js";
+import { serializedLinkedRoles } from "./managers/linked-roles.js";
 import { statsAnswer } from "./managers/stats.js";
 import { SiteClient } from "./site/internal-api.js";
+import { GameData } from "./site/game-data.js";
+import { SupportApi } from "./site/support.js";
+import { PatchThreads } from "./managers/patch-thread.js";
 import { BOT_VERSION } from "./version.js";
 
 /**
@@ -91,6 +100,18 @@ async function guildEmojis(guildId: string): Promise<Emoji[] | null> {
   });
 }
 
+// The official server only: a discussion thread and a poll on its patch announcement.
+const gameData = new GameData(config.SITE_URL);
+const patchThreads =
+  site && config.SUPPORT_GUILD_ID
+    ? new PatchThreads({
+        guildId: config.SUPPORT_GUILD_ID,
+        support: new SupportApi(site),
+        adjustments: async (version, locale) => (await gameData.patch(version, locale))?.adjustments ?? [],
+        rest,
+      })
+    : null;
+
 const delivery = site
   ? new DeliveryService({
       site,
@@ -99,11 +120,51 @@ const delivery = site
       ownsChannel,
       defaultChannel: async (guildId) => (await fleet.channels(guildId))?.defaultChannelId ?? null,
       chatChannel: async (guildId) => (await fleet.channels(guildId))?.chatChannelId ?? null,
+      onSent: (a, target, channelId, messageId) => {
+        if (!patchThreads || a.type !== "patches" || target.guildId !== config.SUPPORT_GUILD_ID) return;
+        const version = (a.payload as { version?: unknown }).version;
+        if (typeof version !== "string") return;
+        void patchThreads.announced({ guildId: target.guildId, channelId, messageId, version, locale: target.locale });
+      },
     })
   : null;
 const daily = site
   ? new DailyPoster({ site, poster, siteUrl: config.SITE_URL, botId: clientId, ownsChannel })
   : null;
+// The official server's predictions and weekly champions: there only, off without its id.
+const supportGuildId = config.SUPPORT_GUILD_ID;
+const communityEvents =
+  site && supportGuildId
+    ? new CommunityEvents({
+        guildId: supportGuildId,
+        api: predictionsApi(site),
+        messages: restMessages(rest, clientId),
+        roles: restRoles(rest, clientId),
+        settings: () => site.settings(supportGuildId),
+        ownsChannel: (channelId) => ownsChannel(supportGuildId, channelId),
+        siteUrl: config.SITE_URL,
+        predictionsChannelId: config.PREDICTIONS_CHANNEL_ID,
+        weeklyChannelId: config.WEEKLY_CHAMPIONS_CHANNEL_ID,
+      })
+    : null;
+// The official server's monthly tier list vote and weekly challenge: there only, each off without its channel.
+const eventsGuildId = config.SUPPORT_GUILD_ID;
+const tierVoteChallenge =
+  site && eventsGuildId
+    ? new TierVoteChallengeManager({
+        guildId: eventsGuildId,
+        botId: clientId,
+        api: communityEventsApi(site),
+        discord: restEventsDiscord(rest),
+        roles: restRoles(rest, clientId),
+        locale: () => site.guildLocale(eventsGuildId),
+        ownsChannel: (channelId) => ownsChannel(eventsGuildId, channelId),
+        stats: async () => ({ rankings: (await gameData.rankings()).heroes, heroes: await gameData.heroes() }),
+        siteUrl: config.SITE_URL,
+        voteChannelId: config.TIER_VOTE_CHANNEL_ID,
+        challengeChannelId: config.WEEKLY_CHALLENGE_CHANNEL_ID,
+      })
+    : null;
 const listing = new ListingPoster(clientId, { topgg: config.TOPGG_TOKEN, dbl: config.DBL_TOKEN, dbotsgg: config.DBOTSGG_TOKEN }, async () => ({
   guilds: (await fleet.guilds()).length,
   shards: fleet.shardCount,
@@ -122,8 +183,11 @@ async function fullSync(): Promise<void> {
   }
 }
 
+const linkedRoles = serializedLinkedRoles(rest, config.SUPPORT_GUILD_ID);
+
 const api: InternalApi = {
   ready: () => ready,
+  linkedRoles,
   manageableGuilds: (userId) => fleet.manageable(userId),
   isManageable: (guildId, userId) => fleet.isManageable(guildId, userId),
   channels: (guildId) => fleet.channels(guildId),
@@ -207,7 +271,9 @@ async function shutdown(signal: string): Promise<void> {
   log.info("stopping", { signal });
   delivery?.stop();
   daily?.stop();
+  communityEvents?.stop();
   listing.stop();
+  tierVoteChallenge?.stop();
   if (fullSyncTimer) clearInterval(fullSyncTimer);
   server.close();
   // Each shard flushes its command logs on SIGTERM before leaving.
@@ -234,7 +300,9 @@ fullSyncTimer = setInterval(() => void fullSync(), FULL_SYNC_INTERVAL_MS);
 fullSyncTimer.unref();
 delivery?.start();
 daily?.start();
+communityEvents?.start();
 listing.start();
+tierVoteChallenge?.start();
 // Once per start: discordbotlist.com lists the commands from what it was
 // last sent, so a deploy that changed them shows there too.
 if (config.DBL_TOKEN) void postCommandsToDbl(clientId, config.DBL_TOKEN, COMMANDS.map((c) => c.data()));

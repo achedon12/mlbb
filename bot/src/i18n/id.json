@@ -199,6 +199,130 @@
     "about": {
       "name": "tentang",
       "description": "Tentang MLBBDex: versi, server, uptime, situs, server bantuan, dan vote"
+    },
+    "lfg": {
+      "name": "lfg",
+      "description": "Cari grup: posting mode yang ingin kamu mainkan dan biarkan pemain bergabung",
+      "options": {
+        "mode": {
+          "name": "mode",
+          "description": "Mode permainan"
+        },
+        "slots": {
+          "name": "slot",
+          "description": "Pemain yang dicari selain kamu (1 sampai 4)"
+        },
+        "lane": {
+          "name": "lane",
+          "description": "Role yang dicari"
+        },
+        "rank": {
+          "name": "rank",
+          "description": "Rank permainan"
+        },
+        "note": {
+          "name": "catatan",
+          "description": "Catatan singkat (tanpa mention)"
+        }
+      }
+    },
+    "predictions": {
+      "name": "prediksi",
+      "description": "Prediksi esports di server resmi MLBBDex",
+      "sub": {
+        "leaderboard": {
+          "name": "peringkat",
+          "description": "Peringkat prediksi turnamen yang sedang berjalan"
+        }
+      }
+    },
+    "community": {
+      "name": "komunitas",
+      "description": "Server resmi: saluran LFG, kategori suara, dan sambutan anggota baru",
+      "options": {
+        "channel": {
+          "name": "saluran",
+          "description": "Saluran teks (kosongkan untuk menghapus)"
+        },
+        "category": {
+          "name": "kategori",
+          "description": "Kategori saluran suara grup (kosong: tanpa suara)"
+        },
+        "dm": {
+          "name": "dm",
+          "description": "Sambut lewat pesan langsung jika tidak ada saluran (nonaktif secara bawaan)"
+        }
+      },
+      "sub": {
+        "lfg": {
+          "name": "lfg",
+          "description": "Tempat posting /lfg dan tempat saluran suaranya dibuat"
+        },
+        "welcome": {
+          "name": "sambutan",
+          "description": "Tempat anggota baru disambut dengan pilihan role"
+        },
+        "panel": {
+          "name": "panel",
+          "description": "Posting pilihan role di saluran ini, untuk semua orang"
+        },
+        "show": {
+          "name": "lihat",
+          "description": "Lihat pengaturan saat ini"
+        }
+      }
+    },
+    "staff": {
+      "name": "staff",
+      "description": "Server resmi: tiket dukungan dan thread patch (staf)",
+      "options": {
+        "role": {
+          "name": "peran",
+          "description": "Peran staf yang melihat dan menjawab tiket"
+        },
+        "category": {
+          "name": "kategori",
+          "description": "Kategori tempat channel tiket dibuat"
+        },
+        "log": {
+          "name": "log",
+          "description": "Channel yang menerima transkrip (kosong: tidak ada)"
+        },
+        "dm": {
+          "name": "dm",
+          "description": "Kirim juga transkrip ke anggota lewat DM (mati secara bawaan)"
+        },
+        "categories": {
+          "name": "daftar-kategori",
+          "description": "Tampilkan menu kategori (aktif secara bawaan)"
+        },
+        "channel": {
+          "name": "channel",
+          "description": "Channel untuk thread patch (kosong: di pengumuman)"
+        },
+        "off": {
+          "name": "matikan",
+          "description": "Matikan thread patch"
+        }
+      },
+      "sub": {
+        "tickets": {
+          "name": "tiket",
+          "description": "Peran staf, kategori, dan channel log tiket"
+        },
+        "panel": {
+          "name": "panel",
+          "description": "Kirim panel tiket di channel ini"
+        },
+        "patch": {
+          "name": "patch",
+          "description": "Tempat thread diskusi dan polling patch dibuka"
+        },
+        "show": {
+          "name": "tampilkan",
+          "description": "Tampilkan pengaturan dukungan"
+        }
+      }
     }
   },
   "choices": {
@@ -261,6 +385,33 @@
       "superscript": "Eksponen",
       "strikethrough": "Batang",
       "underline": "Menggarisbawahi"
+    },
+    "lfgMode": {
+      "ranked": "Ranked",
+      "classic": "Classic",
+      "brawl": "Brawl",
+      "custom": "Custom",
+      "arcade": "Arcade"
+    },
+    "lfgRank": {
+      "warrior": "Warrior",
+      "elite": "Elite",
+      "master": "Master",
+      "grandmaster": "Grandmaster",
+      "epic": "Epic",
+      "legend": "Legend",
+      "mythic": "Mythic",
+      "honor": "Mythical Honor",
+      "glory": "Mythical Glory",
+      "immortal": "Mythical Immortal"
+    },
+    "lfgLane": {
+      "any": "Role apa saja",
+      "gold": "Gold Lane",
+      "exp": "EXP Lane",
+      "mid": "Mid Lane",
+      "jungle": "Jungle",
+      "roam": "Roam"
     }
   },
   "ui": {
@@ -553,6 +704,156 @@
         "body": "Tiga dari item ini harganya pas dengan gold hari ini. Yang mana?",
         "rules": "Pilih tiga item yang totalnya tepat sama dengan anggaran. Kamu punya empat percobaan, dan setiap percobaan memberi tahu kelebihan atau kekurangan gold. Jangan tulis jawabannya di sini sebelum besok, ya!"
       }
+    },
+    "community": {
+      "unavailable": "Perintah ini hanya berfungsi di server resmi MLBBDex.",
+      "cannotPost": "MLBBDex tidak dapat memposting di {channel}: perlu izin Lihat Saluran, Kirim Pesan, dan Sematkan Tautan.",
+      "panelPosted": "Pilihan role diposting.",
+      "needsManageChannels": "MLBBDex memerlukan izin Kelola Saluran pada kategori suara untuk membuat saluran grup.",
+      "needsManageRoles": "MLBBDex memerlukan izin Kelola Role, dengan role-nya di atas role sambutan, untuk memberikannya.",
+      "title": "Pengaturan server resmi",
+      "lfgChannel": "Saluran LFG",
+      "anyChannel": "Di tempat /lfg digunakan",
+      "lfgCategory": "Kategori suara",
+      "welcomeChannel": "Saluran sambutan",
+      "welcomeDm": "Sambutan lewat DM",
+      "roles": "Role yang dikelola",
+      "on": "Aktif",
+      "off": "Nonaktif"
+    },
+    "lfg": {
+      "title": "Cari grup · {mode}",
+      "titleClosed": "Grup ditutup · {mode}",
+      "by": "Diposting oleh {user}",
+      "rank": "Rank",
+      "anyRank": "Rank apa saja",
+      "lane": "Role dicari",
+      "slots": "Pemain",
+      "players": "Grup",
+      "freeSlot": "slot kosong",
+      "voice": "Saluran suara",
+      "status": "Status",
+      "closesAt": "Terbuka, ditutup {time}",
+      "closed": {
+        "full": "Penuh: selamat bermain!",
+        "expired": "Ditutup setelah satu jam tanpa penuh.",
+        "author": "Ditutup oleh pembuatnya.",
+        "moderator": "Ditutup oleh moderator."
+      },
+      "join": "Gabung",
+      "leave": "Keluar",
+      "voiceButton": "Saluran suara",
+      "close": "Tutup",
+      "alreadyOpen": "Kamu sudah punya grup terbuka: {link}. Tutup dulu sebelum memposting yang lain.",
+      "slowDown": "Pelan-pelan: tunggu sebentar sebelum mencoba lagi.",
+      "cannotPost": "Grupmu tidak dapat diposting: MLBBDex tidak bisa menulis di saluran LFG maupun di sini. Hubungi moderator.",
+      "posted": "Grupmu sudah diposting: {link}. Akan tertutup sendiri saat penuh atau setelah satu jam.",
+      "refused": {
+        "unknown": "Grup ini sudah tidak terbuka.",
+        "expired": "Grup ini sudah kedaluwarsa.",
+        "author": "Ini grupmu sendiri: tutup saja.",
+        "already": "Kamu sudah ada di grup ini.",
+        "full": "Grup ini sudah penuh.",
+        "notMember": "Kamu tidak ada di grup ini.",
+        "notAllowed": "Hanya pembuatnya atau moderator yang dapat menutup grup ini."
+      },
+      "joined": "Kamu bergabung dengan grup.",
+      "left": "Kamu keluar dari grup.",
+      "closedByYou": "Grup ditutup.",
+      "full": "Grup sudah penuh: selamat bermain!",
+      "voiceFailed": "Saluran suara tidak dapat dibuat. Minta moderator memeriksa izin MLBBDex.",
+      "voiceReady": "Saluran suara grup: {channel}. Dihapus setelah kosong."
+    },
+    "onboarding": {
+      "pick": {
+        "lang": "Bahasa yang kamu gunakan",
+        "lane": "Lane yang kamu mainkan",
+        "rank": "Rank kamu"
+      },
+      "welcomeTitle": "Selamat datang, {name}!",
+      "panelTitle": "Pilih role kamu",
+      "welcomeBody": "Senang kamu bergabung di {server}. Ceritakan sedikit tentang dirimu agar lebih cepat menemukan rekan tim.",
+      "panelBody": "Pilih bahasa, lane, dan rank kamu: pemain lain dapat melihatnya, dan /lfg menampilkannya di samping namamu.",
+      "howTo": "Gunakan menu di bawah; kamu bisa mengubahnya kapan saja. Lalu coba /lfg untuk mencari grup.",
+      "linkedRoles": "Ingin role rank dan lane terverifikasi? Tautkan kartu MLBB kamu di MLBBDex, lalu pilih linked role server.",
+      "linkButton": "Tautkan kartu MLBB saya",
+      "unchanged": "Tidak ada yang berubah: ini sudah role kamu.",
+      "refused": "MLBBDex belum bisa memberikan role ini: perlu izin Kelola Role dan role-nya di atas role tersebut.",
+      "unknown": "Menu ini sudah tidak aktif."
+    },
+    "staff": {
+      "panelPosted": "Panel tiket dikirim.",
+      "title": "Pengaturan dukungan",
+      "staffRole": "Peran staf",
+      "category": "Kategori tiket",
+      "logChannel": "Channel transkrip",
+      "dm": "Transkrip lewat DM",
+      "openTickets": "Tiket yang belum dihapus",
+      "patchThreads": "Thread patch",
+      "onAnnouncement": "Di pengumuman",
+      "cannotLog": "MLBBDex tidak bisa mengirim transkrip di {channel}: perlu Lihat Channel, Kirim Pesan, Sematkan Tautan, dan Lampirkan File.",
+      "cannotThread": "MLBBDex tidak bisa membuka thread patch di {channel}: perlu Buat Thread Publik, Kirim Pesan di Thread, dan Buat Polling.",
+      "problems": {
+        "staff_role_gone": "Peran staf sudah tidak ada.",
+        "category_gone": "Kategori tiket sudah tidak ada.",
+        "category_permissions": "MLBBDex memerlukan Lihat Channel, Kelola Channel, dan Kelola Peran (Kelola Izin) di kategori tiket.",
+        "category_full": "Kategori tiket penuh (50 channel)."
+      }
+    },
+    "tickets": {
+      "categories": {
+        "site": "Bug situs",
+        "bot": "Bot",
+        "account": "Akun / profil",
+        "idea": "Saran",
+        "other": "Lainnya"
+      },
+      "panelTitle": "Butuh bantuan?",
+      "panelBody": "Buka tiket dan tim akan menjawab di channel pribadi yang hanya bisa dilihat kamu dan staf.\nPilih kategori di bawah, atau gunakan tombol untuk hal lainnya.",
+      "pickPlaceholder": "Pilih kategori…",
+      "open": "Buka tiket",
+      "modalTitle": "Tiket: {category}",
+      "subject": "Subjek",
+      "description": "Jelaskan permintaanmu",
+      "close": "Tutup",
+      "claim": "Tangani",
+      "reopen": "Buka lagi",
+      "delete": "Hapus",
+      "statusOpen": "Terbuka",
+      "statusClaimed": "Ditangani oleh {staff}",
+      "statusClosed": "Ditutup",
+      "category": "Kategori",
+      "openedBy": "Dibuka oleh",
+      "status": "Status",
+      "welcome": "tiket baru dari {member}. Tim akan menjawab di sini.",
+      "closedBy": "Tiket ditutup oleh {member}.",
+      "transcriptSaved": "Transkrip sudah disimpan.",
+      "transcriptNotSaved": "Tidak ada transkrip yang disimpan (tidak ada channel log).",
+      "deletedIn": "Channel ini akan dihapus {when}, kecuali staf membukanya lagi.",
+      "closedByField": "Ditutup oleh",
+      "claimedBy": "Ditangani oleh",
+      "alreadyOpen": "Kamu sudah punya tiket di kategori ini: {channel}",
+      "slowDown": "Pelan-pelan, lalu coba lagi.",
+      "empty": "Isi subjek dan deskripsinya.",
+      "unavailable": "Tiket sedang tidak tersedia. Hubungi staf.",
+      "failed": "Tiket tidak bisa dibuka atau diubah. Coba lagi sebentar lagi.",
+      "created": "Tiketmu sudah dibuka: {channel}",
+      "dmTranscript": "Tiketmu “{subject}” di {server} sudah ditutup. Ini transkripnya.",
+      "claimedNotice": "{staff} menangani tiket ini.",
+      "reopenedNotice": "Tiket dibuka lagi oleh {staff}.",
+      "refused": {
+        "unknown": "Tiket ini sudah tidak ada.",
+        "notAllowed": "Hanya staf yang bisa melakukan ini.",
+        "alreadyClaimed": "Seseorang sudah menangani tiket ini.",
+        "closed": "Tiket ini sudah ditutup.",
+        "notClosed": "Tutup tiketnya dulu.",
+        "busy": "Ada perubahan lain yang sedang berjalan, coba lagi sebentar."
+      }
+    },
+    "patchThread": {
+      "name": "Patch {version}: buff atau nerf?",
+      "question": "Patch {version}: hero mana yang paling diuntungkan?",
+      "intro": "Patch {version} sudah rilis. Perubahan mana yang akan mengguncang meta? Diskusikan di sini dan pilih di polling (48 jam)."
     }
   },
   "labels": {

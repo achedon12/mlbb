@@ -4,6 +4,7 @@ import { flushAnnouncements } from "./client";
 import { botConfig } from "./config";
 import { purgeExpired } from "./guild-store";
 import { purgeStaleCards } from "@/lib/discord-profile/store";
+import { dropOrphanLinkedRoles } from "@/lib/linked-roles/store";
 
 /**
  * Bot chores of the site process: at startup (a data sync arrives through
@@ -14,7 +15,8 @@ import { purgeStaleCards } from "@/lib/discord-profile/store";
  *   new ones right away (the bot also polls; a bot still starting just
  *   delivers them later);
  * - delete the servers gone for 30 days and the old command logs, and the
- *   /profile cards whose figures are older than 30 days.
+ *   /profile cards whose figures are older than 30 days, then the linked
+ *   role grants left without a card (their values cleared on Discord).
  *
  * Never throws: a database that does not answer (a server busy swapping its
  * containers) costs a log line, and another try a minute later.
@@ -40,7 +42,8 @@ async function chores(retries = RETRIES): Promise<void> {
     }
     const purged = await purgeExpired();
     const cards = await purgeStaleCards();
-    if (purged.guilds || purged.logs || cards) await log("info", "discord bot: retention", { ...purged, cards });
+    const linkedRoles = await dropOrphanLinkedRoles();
+    if (purged.guilds || purged.logs || cards || linkedRoles) await log("info", "discord bot: retention", { ...purged, cards, linkedRoles });
   } catch (error) {
     await logError("discord bot: startup chores failed", error);
     if (retries > 0) setTimeout(() => void chores(retries - 1), RETRY_MS).unref();

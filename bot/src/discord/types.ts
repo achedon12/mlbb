@@ -2,6 +2,7 @@ import type {
   AutocompleteInteraction,
   ButtonInteraction,
   ChatInputCommandInteraction,
+  ModalSubmitInteraction,
   RESTPostAPIChatInputApplicationCommandsJSONBody,
   StringSelectMenuInteraction,
 } from "discord.js";
@@ -11,6 +12,8 @@ import type { DayStore } from "../games/state.js";
 import type { QuizProgress } from "../games/quiz.js";
 import type { View } from "../embeds/common.js";
 import type { CommandLogger } from "../managers/command-logger.js";
+import type { Community } from "./community.js";
+import type { Support } from "./support.js";
 import type { GameData } from "../site/game-data.js";
 import type { SiteClient } from "../site/internal-api.js";
 
@@ -24,6 +27,10 @@ export interface Services {
   logger: CommandLogger;
   mlbbdle: DayStore<MlbbdleProgress>;
   quiz: DayStore<QuizProgress>;
+  /** The official server's `/lfg` and onboarding; null or absent when off (`discord/community.ts`). */
+  community?: Community | null;
+  /** The official server's support tickets; null or absent when off (`discord/support.ts`). */
+  support?: Support | null;
 }
 
 /** A reply's language and links (see `View`), plus the shard's services. */
@@ -38,6 +45,8 @@ export interface Command {
   ephemeral?: boolean;
   /** Only usable in a server (leaderboards, settings). */
   guildOnly?: boolean;
+  /** Registered in the official server only, and refused anywhere else. */
+  supportOnly?: boolean;
   /**
    * Answers from memory, well within Discord's three seconds: no "thinking…"
    * first, the reply is sent at once (one round trip to Discord instead of
@@ -54,4 +63,6 @@ export interface Command {
 export interface ComponentHandler {
   prefix: string;
   handle: (interaction: ButtonInteraction | StringSelectMenuInteraction, ctx: Context, args: string[]) => Promise<void>;
+  /** A modal of this prefix was submitted (its custom id routed the same way). */
+  modal?: (interaction: ModalSubmitInteraction, ctx: Context, args: string[]) => Promise<void>;
 }

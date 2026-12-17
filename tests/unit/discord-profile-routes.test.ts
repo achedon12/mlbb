@@ -43,9 +43,11 @@ const profileCard = {
   },
   create: async ({ data }: { data: Omit<Row, "public" | "showId"> & Partial<Row> }) => table.rows.push({ public: false, showId: true, ...data }),
 };
+/** No linked role grant here: the card routes call Discord only for those (linked-roles.test.ts). */
+const roleConnection = { findUnique: async () => null, deleteMany: async () => ({ count: 0 }) };
 vi.mock("@/lib/db", () => ({
   databaseConfigured: () => true,
-  db: () => ({ profileCard, $transaction: async (task: (tx: unknown) => Promise<unknown>) => task({ profileCard }) }),
+  db: () => ({ profileCard, roleConnection, $transaction: async (task: (tx: unknown) => Promise<unknown>) => task({ profileCard }) }),
 }));
 
 /** Drawing is tested on its own (discord-profile.test.ts): here, a stand-in PNG. */

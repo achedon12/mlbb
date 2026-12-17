@@ -76,6 +76,7 @@ const NOT_IN_MENUS: Record<string, string> = {
   "/bot/dashboard": "the bot page, once signed in with Discord",
   "/bot/privacy": "the bot page",
   "/bot/terms": "the bot page",
+  "/tier-list/community": "the tier list page's actions, and the bot's monthly vote posts",
   "/patch-notes/advance-server": "the patch notes list; the menu and the home page only while a source documents it (advance-fresh.ts)",
 };
 

@@ -703,6 +703,20 @@
         "draft": "I-pick at i-ban ang mga hero na ito sa isang ranked draft.",
         "lists": "Iba pang mga tier list",
         "top": "No. 1: {name}"
+      },
+      "community": {
+        "tab": "Tier list ng komunidad",
+        "title": "Tier list ng komunidad",
+        "metaTitle": "Tier list ng komunidad ng MLBB",
+        "description": "Ang pinakamalalakas na hero sa bawat lane ayon sa mga miyembro ng Discord server ng MLBBDex, binoboto bawat buwan.",
+        "lead": "Bawat buwan, pumipili ang mga miyembro ng Discord server ng MLBBDex ng hanggang limang pinakamalakas na hero sa bawat lane. Ang score ng isang hero ay ang bahagi ng mga botante ng lane nito na pumili rito.",
+        "method": "Mga tier: S mula {s} ng mga botante ng lane, A mula {a}, B mula {b}, C mula {c}, D kung mas mababa. Ang opisyal na tier list naman ay kinukuwenta mula sa stats ng laro.",
+        "month": "Botohan ng {month} · {voters} botante",
+        "laneVoters": "{count} botante",
+        "laneEmpty": "Walang boto para sa lane na ito ngayong buwan.",
+        "empty": "Kasalukuyang ginaganap ang unang botohan sa Discord server: lalabas dito ang resulta sa ika-1 ng susunod na buwan.",
+        "official": "Opisyal na tier list",
+        "join": "Ang botohan ngayong buwan ay nasa Discord server: piliin ang pinakamalalakas mong hero sa bawat lane."
       }
     },
     "patchNotes": {
@@ -5253,6 +5267,13 @@
       "errorDown": "Hindi sumasagot ang serbisyo ng laro: subukan ulit pagkalipas ng ilang minuto.",
       "errorExpired": "Nag-expire na ang game session mo: mag-log in ulit.",
       "error": "May natigil. Subukan muli sa isang sandali.",
+      "linkedRole": {
+        "ok": "Tapos na: nasa Discord profile mo na ang rank at stats mo. Bumalik sa Discord para makuha ang role.",
+        "link": "Isa pang hakbang: mag-sign in gamit ang game account mo sa page na ito at i-link dito ang Discord profile card mo. Susunod ang linked roles mo kapag naka-link na ito.",
+        "outside": "Sa opisyal na MLBBDex Discord server lang available ang MLBBDex linked roles.",
+        "join": "Sumali sa server",
+        "failed": "Hindi natuloy ang pag-link sa Discord. Subukan ulit mula sa Linked Roles menu ng server."
+      },
       "card": {
         "wins": "Panalo",
         "heroMatches": "{n} laban",

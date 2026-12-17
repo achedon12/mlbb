@@ -1,5 +1,5 @@
 import { REST, Routes } from "discord.js";
-import { COMMANDS } from "./commands/index.js";
+import { COMMANDS, SUPPORT_COMMANDS } from "./commands/index.js";
 import { ConfigError, loadConfig, requireDiscord } from "./config.js";
 import { log } from "./log.js";
 import { postCommandsToDbl } from "./managers/listing.js";
@@ -20,7 +20,10 @@ import { postCommandsToDbl } from "./managers/listing.js";
 try {
   const config = loadConfig();
   const { token, clientId } = requireDiscord(config);
-  const body = COMMANDS.map((c) => c.data());
+  // The official server's own commands are set by the bot when it starts
+  // (`discord/community.ts`); a test registration in that same server keeps them.
+  const keepSupport = config.DEV_GUILD_ID && config.DEV_GUILD_ID === config.SUPPORT_GUILD_ID;
+  const body = [...COMMANDS, ...(keepSupport ? SUPPORT_COMMANDS : [])].map((c) => c.data());
   const rest = new REST({ version: "10" }).setToken(token);
   const route = config.DEV_GUILD_ID ? Routes.applicationGuildCommands(clientId, config.DEV_GUILD_ID) : Routes.applicationCommands(clientId);
   const result = (await rest.put(route, { body })) as unknown[];

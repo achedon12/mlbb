@@ -154,9 +154,16 @@ services:
       TOPGG_TOKEN: ${TOPGG_TOKEN:-}
       DBL_TOKEN: ${DBL_TOKEN:-}
       DBOTSGG_TOKEN: ${DBOTSGG_TOKEN:-}
+      # The official server's monthly tier list vote and weekly challenge; empty: off.
+      TIER_VOTE_CHANNEL_ID: ${TIER_VOTE_CHANNEL_ID:-}
+      WEEKLY_CHALLENGE_CHANNEL_ID: ${WEEKLY_CHALLENGE_CHANNEL_ID:-}
       SUPPORT_SERVER_URL: ${NEXT_PUBLIC_DISCORD_INVITE_URL:-https://discord.gg/mw5RzvkkU3}
       # "MLBBDex • Mobile Legends", the server that invite opens.
       SUPPORT_GUILD_ID: ${SUPPORT_GUILD_ID:-1571086017287561237}
+      # Predictions and weekly champions there; empty: the server's esports
+      # announcements channel, and its MLBBdle (else quiz) daily channel.
+      PREDICTIONS_CHANNEL_ID: ${PREDICTIONS_CHANNEL_ID:-}
+      WEEKLY_CHAMPIONS_CHANNEL_ID: ${WEEKLY_CHAMPIONS_CHANNEL_ID:-}
     networks:
       - default
       - internal

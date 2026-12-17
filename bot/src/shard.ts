@@ -22,6 +22,8 @@ import { resolveLocale, t } from "./i18n/index.js";
 import { serverCount } from "./commands/about.js";
 import { presenceAt, PresenceRotator } from "./discord/presence.js";
 import { SiteClient } from "./site/internal-api.js";
+import { createCommunity, startCommunity, welcomeMember } from "./discord/community.js";
+import { createSupport, startSupport } from "./discord/support.js";
 
 /**
  * One shard: a gateway connection serving part of the servers, started by
@@ -139,6 +141,13 @@ const tempVoice = site
     })
   : null;
 
+// The official server's /lfg and onboarding (SUPPORT_GUILD_ID): null when off.
+const community = createCommunity(client, config, site, tempVoice);
+services.community = community;
+// The official server's support tickets: null when off.
+const support = createSupport(client, config, site);
+services.support = support;
+
 /** What auto-roles read of a member: its ids, bot or not, screening, and the call. */
 function joinedMember(member: GuildMember): JoinedMember {
   return {
@@ -187,6 +196,9 @@ client.once(Events.ClientReady, async (ready) => {
     // Channels left empty while the bot was down are deleted, gone ones forgotten.
     await tempVoice?.sweep().catch((error: unknown) => log.warn("temp voice sweep failed", { error }));
   }
+  // In the shard holding the official server only: its commands, its open /lfg posts.
+  await startCommunity(client, config, community);
+  await startSupport(client, support);
 });
 
 client.on(Events.InteractionCreate, (interaction) => {
@@ -210,6 +222,9 @@ client.on(Events.GuildDelete, (guild) => {
 // Bots added by the owner are not greeted; they get the bots' auto-roles.
 client.on(Events.GuildMemberAdd, (member) => {
   if (greeter && !member.user.bot) void greeter.handle("welcome", memberEvent(member));
+  if (community && member.guild.id === community.guildId && !member.user.bot) {
+    void site?.guildLocale(member.guild.id).then((locale) => welcomeMember(community, member, config.SITE_URL, locale));
+  }
   if (autoRoler) void autoRoler.joined(joinedMember(member));
 });
 // A member passing the membership screening: Discord updates `pending`.
@@ -236,7 +251,10 @@ client.on(Events.VoiceStateUpdate, (oldState, newState) => {
     to: newState.channelId,
   });
 });
-client.on(Events.ChannelDelete, (channel) => tempVoice?.channelDeleted(channel.id));
+client.on(Events.ChannelDelete, (channel) => {
+  tempVoice?.channelDeleted(channel.id);
+  if (support && !channel.isDMBased() && channel.guildId === support.guildId) void support.tickets.channelGone(channel.id);
+});
 
 // A new session (after a reconnect) starts without the status: set it again.
 client.on(Events.ShardReady, () => void presence.refresh());
@@ -259,6 +277,8 @@ async function shutdown(signal: string): Promise<void> {
   presence.stop();
   autoRoler?.stop();
   tempVoice?.stop();
+  community?.lfg.stop();
+  support?.tickets.stop();
   await services.logger.stop().catch(() => undefined);
   await client.destroy();
   process.exit(0);

@@ -82,6 +82,8 @@ export async function handleInteraction(
     try {
       if (command.guildOnly && !interaction.inGuild()) {
         await interaction.editReply({ content: ctx.t("ui.common.guildOnly") });
+      } else if (command.supportOnly && (!services.community || interaction.guildId !== services.config.SUPPORT_GUILD_ID)) {
+        await interaction.editReply({ content: ctx.t("ui.community.unavailable") });
       } else {
         await command.execute(interaction, ctx);
       }
@@ -97,6 +99,21 @@ export async function handleInteraction(
         durationMs: performance.now() - started,
         ok,
       });
+    }
+    return;
+  }
+
+  if (interaction.isModalSubmit()) {
+    const [prefix, ...args] = interaction.customId.split(":");
+    const handler = components.find((c) => c.prefix === prefix);
+    if (!handler?.modal) return;
+    const locale = await localeFor(services, interaction.guildId, interaction.locale);
+    const ctx = contextFor(services, locale, prefix ?? "modal");
+    try {
+      await handler.modal(interaction, ctx, args);
+    } catch (error) {
+      log.error("modal failed", { prefix, error });
+      await replyError(interaction, ctx, error);
     }
     return;
   }

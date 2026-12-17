@@ -199,6 +199,130 @@
     "about": {
       "name": "about",
       "description": "About MLBBDex: version, servers, uptime, website, support server and voting"
+    },
+    "lfg": {
+      "name": "lfg",
+      "description": "Looking for group: post what you want to play and let players join",
+      "options": {
+        "mode": {
+          "name": "mode",
+          "description": "Game mode"
+        },
+        "slots": {
+          "name": "slots",
+          "description": "Players wanted besides you (1 to 4)"
+        },
+        "lane": {
+          "name": "lane",
+          "description": "Role wanted"
+        },
+        "rank": {
+          "name": "rank",
+          "description": "Rank of the game"
+        },
+        "note": {
+          "name": "note",
+          "description": "A short note (no mentions)"
+        }
+      }
+    },
+    "predictions": {
+      "name": "predictions",
+      "description": "Esports predictions of the official MLBBDex server",
+      "sub": {
+        "leaderboard": {
+          "name": "leaderboard",
+          "description": "The predictions leaderboard of the current tournament"
+        }
+      }
+    },
+    "community": {
+      "name": "community",
+      "description": "Official server: LFG channel, voice category and welcome onboarding",
+      "options": {
+        "channel": {
+          "name": "channel",
+          "description": "Text channel (leave empty to clear)"
+        },
+        "category": {
+          "name": "category",
+          "description": "Category for the groups' voice channels (empty: no voice)"
+        },
+        "dm": {
+          "name": "dm",
+          "description": "Greet by direct message when no channel is set (off by default)"
+        }
+      },
+      "sub": {
+        "lfg": {
+          "name": "lfg",
+          "description": "Where /lfg posts go and where their voice channels are created"
+        },
+        "welcome": {
+          "name": "welcome",
+          "description": "Where newcomers are greeted with the role pickers"
+        },
+        "panel": {
+          "name": "panel",
+          "description": "Post the role pickers in this channel, for everyone"
+        },
+        "show": {
+          "name": "show",
+          "description": "Show the current settings"
+        }
+      }
+    },
+    "staff": {
+      "name": "staff",
+      "description": "Official server: support tickets and patch threads (staff)",
+      "options": {
+        "role": {
+          "name": "role",
+          "description": "Staff role that sees and answers tickets"
+        },
+        "category": {
+          "name": "category",
+          "description": "Category where ticket channels are created"
+        },
+        "log": {
+          "name": "log",
+          "description": "Channel that receives transcripts (empty: none)"
+        },
+        "dm": {
+          "name": "dm",
+          "description": "Also send the transcript to the member by DM (off by default)"
+        },
+        "categories": {
+          "name": "categories",
+          "description": "Show the category menu (on by default)"
+        },
+        "channel": {
+          "name": "channel",
+          "description": "Channel for patch threads (empty: on the announcement)"
+        },
+        "off": {
+          "name": "off",
+          "description": "Turn patch threads off"
+        }
+      },
+      "sub": {
+        "tickets": {
+          "name": "tickets",
+          "description": "Staff role, category and log channel of support tickets"
+        },
+        "panel": {
+          "name": "panel",
+          "description": "Post the ticket panel in this channel"
+        },
+        "patch": {
+          "name": "patch",
+          "description": "Where the patch discussion thread and poll open"
+        },
+        "show": {
+          "name": "show",
+          "description": "Show the current support settings"
+        }
+      }
     }
   },
   "choices": {
@@ -261,6 +385,33 @@
       "superscript": "Superscript",
       "strikethrough": "Strikethrough",
       "underline": "Underline"
+    },
+    "lfgMode": {
+      "ranked": "Ranked",
+      "classic": "Classic",
+      "brawl": "Brawl",
+      "custom": "Custom",
+      "arcade": "Arcade"
+    },
+    "lfgRank": {
+      "warrior": "Warrior",
+      "elite": "Elite",
+      "master": "Master",
+      "grandmaster": "Grandmaster",
+      "epic": "Epic",
+      "legend": "Legend",
+      "mythic": "Mythic",
+      "honor": "Mythical Honor",
+      "glory": "Mythical Glory",
+      "immortal": "Mythical Immortal"
+    },
+    "lfgLane": {
+      "any": "Any role",
+      "gold": "Gold lane",
+      "exp": "EXP lane",
+      "mid": "Mid lane",
+      "jungle": "Jungle",
+      "roam": "Roam"
     }
   },
   "ui": {
@@ -553,6 +704,156 @@
         "body": "Three of these items cost exactly today's gold. Which ones?",
         "rules": "Pick three items whose total lands exactly on the budget. You have four tries, and each one tells how much gold you are over or short. Please keep the answer out of this channel until tomorrow!"
       }
+    },
+    "community": {
+      "unavailable": "This command only works in the official MLBBDex server.",
+      "cannotPost": "MLBBDex cannot post in {channel}: it needs View Channel, Send Messages and Embed Links there.",
+      "panelPosted": "Role pickers posted.",
+      "needsManageChannels": "MLBBDex needs Manage Channels on the voice category to create the groups' voice channels.",
+      "needsManageRoles": "MLBBDex needs Manage Roles, with its role above the onboarding roles, to give them.",
+      "title": "Official server settings",
+      "lfgChannel": "LFG channel",
+      "anyChannel": "Where /lfg is used",
+      "lfgCategory": "Voice category",
+      "welcomeChannel": "Welcome channel",
+      "welcomeDm": "Welcome by DM",
+      "roles": "Roles kept",
+      "on": "On",
+      "off": "Off"
+    },
+    "lfg": {
+      "title": "Looking for group · {mode}",
+      "titleClosed": "Group closed · {mode}",
+      "by": "Posted by {user}",
+      "rank": "Rank",
+      "anyRank": "Any rank",
+      "lane": "Role wanted",
+      "slots": "Players",
+      "players": "Group",
+      "freeSlot": "free slot",
+      "voice": "Voice channel",
+      "status": "Status",
+      "closesAt": "Open, closes {time}",
+      "closed": {
+        "full": "Full: have a good game!",
+        "expired": "Closed after an hour without filling up.",
+        "author": "Closed by its author.",
+        "moderator": "Closed by a moderator."
+      },
+      "join": "Join",
+      "leave": "Leave",
+      "voiceButton": "Voice channel",
+      "close": "Close",
+      "alreadyOpen": "You already have an open group: {link}. Close it before posting another one.",
+      "slowDown": "Slow down: wait a little before trying again.",
+      "cannotPost": "Your group could not be posted: MLBBDex cannot post in the LFG channel or here. Ask a moderator.",
+      "posted": "Your group is posted: {link}. It closes itself when full or after an hour.",
+      "refused": {
+        "unknown": "This group is no longer open.",
+        "expired": "This group has expired.",
+        "author": "It is your own group: close it instead.",
+        "already": "You are already in this group.",
+        "full": "This group is full.",
+        "notMember": "You are not in this group.",
+        "notAllowed": "Only its author or a moderator can close this group."
+      },
+      "joined": "You joined the group.",
+      "left": "You left the group.",
+      "closedByYou": "Group closed.",
+      "full": "The group is full: have a good game!",
+      "voiceFailed": "The voice channel could not be created. Ask a moderator to check MLBBDex's permissions.",
+      "voiceReady": "Your group's voice channel: {channel}. It is deleted once empty."
+    },
+    "onboarding": {
+      "pick": {
+        "lang": "Languages you speak",
+        "lane": "Lanes you play",
+        "rank": "Your rank"
+      },
+      "welcomeTitle": "Welcome, {name}!",
+      "panelTitle": "Pick your roles",
+      "welcomeBody": "Glad to have you on {server}. Tell us a bit about you to find teammates faster.",
+      "panelBody": "Pick your languages, lanes and rank: other players see them, and /lfg shows them next to your name.",
+      "howTo": "Use the menus below; pick again any time to change. Then try /lfg to find a group.",
+      "linkedRoles": "Want a verified rank and lane role? Link your MLBB card on MLBBDex, then pick the server's linked role.",
+      "linkButton": "Link my MLBB card",
+      "unchanged": "Nothing to change: these are already your roles.",
+      "refused": "MLBBDex cannot give these roles right now: it needs Manage Roles and its role above them. Ask a moderator.",
+      "unknown": "These menus are no longer active."
+    },
+    "staff": {
+      "panelPosted": "Ticket panel posted.",
+      "title": "Support settings",
+      "staffRole": "Staff role",
+      "category": "Ticket category",
+      "logChannel": "Transcript channel",
+      "dm": "Transcript by DM",
+      "openTickets": "Tickets not deleted",
+      "patchThreads": "Patch threads",
+      "onAnnouncement": "On the announcement",
+      "cannotLog": "MLBBDex cannot post transcripts in {channel}: it needs View Channel, Send Messages, Embed Links and Attach Files.",
+      "cannotThread": "MLBBDex cannot open patch threads in {channel}: it needs Create Public Threads, Send Messages in Threads and Create Polls.",
+      "problems": {
+        "staff_role_gone": "The staff role no longer exists.",
+        "category_gone": "The ticket category no longer exists.",
+        "category_permissions": "MLBBDex needs View Channel, Manage Channels and Manage Roles (Manage Permissions) on the ticket category.",
+        "category_full": "The ticket category is full (50 channels)."
+      }
+    },
+    "tickets": {
+      "categories": {
+        "site": "Website bug",
+        "bot": "Bot",
+        "account": "Account / profile",
+        "idea": "Suggestion",
+        "other": "Other"
+      },
+      "panelTitle": "Need help?",
+      "panelBody": "Open a ticket and the team answers you in a private channel that only you and the staff can see.\nPick a category below, or use the button for anything else.",
+      "pickPlaceholder": "Choose a category…",
+      "open": "Open a ticket",
+      "modalTitle": "Ticket: {category}",
+      "subject": "Subject",
+      "description": "Describe your request",
+      "close": "Close",
+      "claim": "Take charge",
+      "reopen": "Reopen",
+      "delete": "Delete",
+      "statusOpen": "Open",
+      "statusClaimed": "Handled by {staff}",
+      "statusClosed": "Closed",
+      "category": "Category",
+      "openedBy": "Opened by",
+      "status": "Status",
+      "welcome": "new ticket from {member}. The team will answer here.",
+      "closedBy": "Ticket closed by {member}.",
+      "transcriptSaved": "The transcript was saved.",
+      "transcriptNotSaved": "No transcript was saved (no log channel).",
+      "deletedIn": "This channel will be deleted {when}, unless the staff reopens it.",
+      "closedByField": "Closed by",
+      "claimedBy": "Handled by",
+      "alreadyOpen": "You already have a ticket in this category: {channel}",
+      "slowDown": "Slow down a little, then try again.",
+      "empty": "Please fill in the subject and the description.",
+      "unavailable": "Tickets are not available right now. Please contact the staff.",
+      "failed": "The ticket could not be opened or changed. Please try again in a moment.",
+      "created": "Your ticket is open: {channel}",
+      "dmTranscript": "Your ticket “{subject}” on {server} was closed. Here is its transcript.",
+      "claimedNotice": "{staff} is taking care of this ticket.",
+      "reopenedNotice": "Ticket reopened by {staff}.",
+      "refused": {
+        "unknown": "This ticket no longer exists.",
+        "notAllowed": "Only the staff can do this.",
+        "alreadyClaimed": "Someone is already handling this ticket.",
+        "closed": "This ticket is already closed.",
+        "notClosed": "Close the ticket first.",
+        "busy": "Another change is in progress, try again in a second."
+      }
+    },
+    "patchThread": {
+      "name": "Patch {version}: buffed or nerfed?",
+      "question": "Patch {version}: which hero wins the most?",
+      "intro": "Patch {version} is out. Which changes will shake the meta? Discuss here and vote in the poll (48 h)."
     }
   },
   "labels": {

@@ -703,6 +703,20 @@
         "draft": "Pickez et bannissez ces héros dans une draft classée.",
         "lists": "Les autres tier lists",
         "top": "N°1 : {name}"
+      },
+      "community": {
+        "tab": "Tier list de la communauté",
+        "title": "Tier list de la communauté",
+        "metaTitle": "Tier list MLBB de la communauté",
+        "description": "Les héros les plus forts de chaque voie selon les membres du serveur Discord MLBBDex, votés chaque mois.",
+        "lead": "Chaque mois, les membres du serveur Discord MLBBDex désignent jusqu'à cinq héros parmi les plus forts de chaque voie. Le score d'un héros est la part des votants de sa voie qui l'ont cité.",
+        "method": "Paliers : S dès {s} des votants de la voie, A dès {a}, B dès {b}, C dès {c}, D en dessous. La tier list officielle, elle, se calcule à partir des statistiques du jeu.",
+        "month": "Vote de {month} · {voters} votants",
+        "laneVoters": "{count} votants",
+        "laneEmpty": "Aucun vote pour cette voie ce mois-ci.",
+        "empty": "Le premier vote est en cours sur le serveur Discord : les résultats apparaîtront ici le 1er du mois prochain.",
+        "official": "Tier list officielle",
+        "join": "Le vote du mois se passe sur le serveur Discord : choisis tes héros les plus forts de chaque voie."
       }
     },
     "patchNotes": {
@@ -5253,6 +5267,13 @@
       "errorDown": "Le service du jeu ne répond pas : réessayez dans quelques minutes.",
       "errorExpired": "Votre session de jeu a expiré : reconnectez-vous.",
       "error": "Quelque chose a coincé. Réessaie dans un instant.",
+      "linkedRole": {
+        "ok": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
+        "link": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
+        "outside": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+        "join": "Rejoindre le serveur",
+        "failed": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur."
+      },
       "card": {
         "wins": "Victoires",
         "heroMatches": "{n} parties",

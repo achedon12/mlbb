@@ -2,6 +2,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { z } from "zod";
 import { isLocale, type Locale } from "../i18n/index.js";
 import { log } from "../log.js";
+import { linkedRolesBody, type LinkedRolesInput, type LinkedRolesResult } from "../managers/linked-roles.js";
 import { ReplayGuard, SIGNATURE_HEADER, TIMESTAMP_HEADER, verify } from "../security/signing.js";
 import { GREETING_KINDS, GREETING_MAX_LENGTH, roleMenu, SNOWFLAKE, type RoleMenu } from "../site/schemas.js";
 
@@ -52,6 +53,8 @@ export interface InternalApi {
   /** Without `greeting`, the announcement test post. */
   testPost(guildId: string, channelId: string, locale: Locale, greeting?: GreetingTest): Promise<{ ok: boolean; error?: string }>;
   stats(): Promise<unknown>;
+  /** Linked roles in the official server; null when no official server is configured. */
+  linkedRoles(input: LinkedRolesInput): Promise<LinkedRolesResult | null>;
 }
 
 export interface ServerOptions {
@@ -251,6 +254,10 @@ export function createInternalServer({ secret: given, api, now = Date.now }: Ser
       const locale = isLocale(given) ? given : "en";
       const greeting = "member" in rest ? rest : undefined;
       return send(res, 200, await api.testPost(guildId, channelId, locale, greeting));
+    }
+    if (method === "POST" && first === "linked-roles" && parts.length === 2) {
+      const result = await api.linkedRoles(parseBody(body, linkedRolesBody));
+      return result ? send(res, 200, result) : send(res, 404, { error: "no_support_guild" });
     }
     if (method === "GET" && first === "stats" && parts.length === 2) {
       return send(res, 200, await api.stats());

@@ -49,6 +49,8 @@ export interface DeliveryDeps {
   defaultChannel?: (guildId: string) => Promise<string | null>;
   /** A chat channel the bot may post in, chosen by its name (`fallback-channel.ts`): the last resort. */
   chatChannel?: (guildId: string) => Promise<string | null>;
+  /** A post went out (the official server's patch threads follow it); must not throw. */
+  onSent?: (a: Announcement, target: Announcement["targets"][number], channelId: string, messageId: string) => void;
   now?: () => number;
 }
 
@@ -197,6 +199,11 @@ export class DeliveryService {
       this.retries.delete(key);
       summary.sent++;
       reports.push({ ...base, status: "sent", messageId: id });
+      try {
+        this.deps.onSent?.(a, target, channelId, id);
+      } catch (error) {
+        log.warn("after-post hook failed", { error });
+      }
     } catch (error) {
       const kind = classifyError(error);
       if (kind === "transient") {

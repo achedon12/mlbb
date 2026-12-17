@@ -199,6 +199,130 @@
     "about": {
       "name": "à-propos",
       "description": "À propos de MLBBDex : version, serveurs, disponibilité, site, serveur d'aide, vote"
+    },
+    "lfg": {
+      "name": "lfg",
+      "description": "Recherche de groupe : publie ce que tu veux jouer et laisse les joueurs rejoindre",
+      "options": {
+        "mode": {
+          "name": "mode",
+          "description": "Mode de jeu"
+        },
+        "slots": {
+          "name": "places",
+          "description": "Joueurs recherchés en plus de toi (1 à 4)"
+        },
+        "lane": {
+          "name": "lane",
+          "description": "Rôle recherché"
+        },
+        "rank": {
+          "name": "rang",
+          "description": "Rang de la partie"
+        },
+        "note": {
+          "name": "note",
+          "description": "Une courte note (sans mention)"
+        }
+      }
+    },
+    "predictions": {
+      "name": "pronostics",
+      "description": "Les pronostics esport du serveur officiel MLBBDex",
+      "sub": {
+        "leaderboard": {
+          "name": "classement",
+          "description": "Le classement des pronostics du tournoi en cours"
+        }
+      }
+    },
+    "community": {
+      "name": "communauté",
+      "description": "Serveur officiel : salon LFG, catégorie vocale et accueil des nouveaux",
+      "options": {
+        "channel": {
+          "name": "salon",
+          "description": "Salon textuel (vide pour retirer)"
+        },
+        "category": {
+          "name": "catégorie",
+          "description": "Catégorie des salons vocaux des groupes (vide : pas de vocal)"
+        },
+        "dm": {
+          "name": "mp",
+          "description": "Accueillir en message privé si aucun salon n'est défini (désactivé par défaut)"
+        }
+      },
+      "sub": {
+        "lfg": {
+          "name": "lfg",
+          "description": "Où vont les annonces /lfg et où leurs salons vocaux sont créés"
+        },
+        "welcome": {
+          "name": "accueil",
+          "description": "Où les nouveaux sont accueillis avec le choix des rôles"
+        },
+        "panel": {
+          "name": "panneau",
+          "description": "Publier le choix des rôles dans ce salon, pour tout le monde"
+        },
+        "show": {
+          "name": "afficher",
+          "description": "Afficher les réglages actuels"
+        }
+      }
+    },
+    "staff": {
+      "name": "staff",
+      "description": "Serveur officiel : tickets de support et fils de patch (staff)",
+      "options": {
+        "role": {
+          "name": "rôle",
+          "description": "Rôle du staff qui voit et répond aux tickets"
+        },
+        "category": {
+          "name": "catégorie",
+          "description": "Catégorie où les salons des tickets sont créés"
+        },
+        "log": {
+          "name": "journal",
+          "description": "Salon qui reçoit les transcriptions (vide : aucun)"
+        },
+        "dm": {
+          "name": "mp",
+          "description": "Envoyer aussi la transcription au membre en MP (désactivé par défaut)"
+        },
+        "categories": {
+          "name": "catégories",
+          "description": "Afficher le menu des catégories (activé par défaut)"
+        },
+        "channel": {
+          "name": "salon",
+          "description": "Salon des fils de patch (vide : sur l'annonce)"
+        },
+        "off": {
+          "name": "désactiver",
+          "description": "Désactiver les fils de patch"
+        }
+      },
+      "sub": {
+        "tickets": {
+          "name": "tickets",
+          "description": "Rôle du staff, catégorie et salon de journal des tickets"
+        },
+        "panel": {
+          "name": "panneau",
+          "description": "Publier le panneau des tickets dans ce salon"
+        },
+        "patch": {
+          "name": "patch",
+          "description": "Où s'ouvrent le fil de discussion et le sondage d'un patch"
+        },
+        "show": {
+          "name": "afficher",
+          "description": "Afficher les réglages du support"
+        }
+      }
     }
   },
   "choices": {
@@ -261,6 +385,33 @@
       "superscript": "Exposant",
       "strikethrough": "Barré",
       "underline": "Souligné"
+    },
+    "lfgMode": {
+      "ranked": "Classée",
+      "classic": "Normale",
+      "brawl": "Brawl",
+      "custom": "Personnalisée",
+      "arcade": "Arcade"
+    },
+    "lfgRank": {
+      "warrior": "Guerrier",
+      "elite": "Élite",
+      "master": "Maître",
+      "grandmaster": "Grand maître",
+      "epic": "Épique",
+      "legend": "Légende",
+      "mythic": "Mythique",
+      "honor": "Honneur mythique",
+      "glory": "Gloire mythique",
+      "immortal": "Immortel mythique"
+    },
+    "lfgLane": {
+      "any": "Peu importe",
+      "gold": "Lane d'or",
+      "exp": "Lane d'expérience",
+      "mid": "Lane du milieu",
+      "jungle": "Jungle",
+      "roam": "Roam"
     }
   },
   "ui": {
@@ -553,6 +704,156 @@
         "body": "Trois de ces objets coûtent exactement l'or du jour. Lesquels ?",
         "rules": "Choisis trois objets dont le total tombe pile sur le budget. Tu as quatre essais, et chacun donne l'écart en or. Merci de ne pas donner la réponse ici avant demain !"
       }
+    },
+    "community": {
+      "unavailable": "Cette commande ne fonctionne que sur le serveur officiel MLBBDex.",
+      "cannotPost": "MLBBDex ne peut pas publier dans {channel} : il lui faut Voir le salon, Envoyer des messages et Intégrer des liens.",
+      "panelPosted": "Choix des rôles publié.",
+      "needsManageChannels": "MLBBDex a besoin de Gérer les salons sur la catégorie vocale pour créer les salons des groupes.",
+      "needsManageRoles": "MLBBDex a besoin de Gérer les rôles, avec son rôle au-dessus des rôles d'accueil, pour les donner.",
+      "title": "Réglages du serveur officiel",
+      "lfgChannel": "Salon LFG",
+      "anyChannel": "Là où /lfg est utilisé",
+      "lfgCategory": "Catégorie vocale",
+      "welcomeChannel": "Salon d'accueil",
+      "welcomeDm": "Accueil en MP",
+      "roles": "Rôles gérés",
+      "on": "Activé",
+      "off": "Désactivé"
+    },
+    "lfg": {
+      "title": "Recherche de groupe · {mode}",
+      "titleClosed": "Groupe fermé · {mode}",
+      "by": "Publié par {user}",
+      "rank": "Rang",
+      "anyRank": "Tous rangs",
+      "lane": "Rôle recherché",
+      "slots": "Joueurs",
+      "players": "Groupe",
+      "freeSlot": "place libre",
+      "voice": "Salon vocal",
+      "status": "Statut",
+      "closesAt": "Ouvert, se ferme {time}",
+      "closed": {
+        "full": "Complet : bonne partie !",
+        "expired": "Fermé après une heure sans être complet.",
+        "author": "Fermé par son auteur.",
+        "moderator": "Fermé par un modérateur."
+      },
+      "join": "Rejoindre",
+      "leave": "Quitter",
+      "voiceButton": "Salon vocal",
+      "close": "Fermer",
+      "alreadyOpen": "Tu as déjà un groupe ouvert : {link}. Ferme-le avant d'en publier un autre.",
+      "slowDown": "Doucement : attends un peu avant de réessayer.",
+      "cannotPost": "Ton groupe n'a pas pu être publié : MLBBDex ne peut pas écrire dans le salon LFG ni ici. Préviens un modérateur.",
+      "posted": "Ton groupe est publié : {link}. Il se ferme tout seul quand il est complet ou au bout d'une heure.",
+      "refused": {
+        "unknown": "Ce groupe n'est plus ouvert.",
+        "expired": "Ce groupe a expiré.",
+        "author": "C'est ton propre groupe : ferme-le plutôt.",
+        "already": "Tu es déjà dans ce groupe.",
+        "full": "Ce groupe est complet.",
+        "notMember": "Tu n'es pas dans ce groupe.",
+        "notAllowed": "Seul son auteur ou un modérateur peut fermer ce groupe."
+      },
+      "joined": "Tu as rejoint le groupe.",
+      "left": "Tu as quitté le groupe.",
+      "closedByYou": "Groupe fermé.",
+      "full": "Le groupe est complet : bonne partie !",
+      "voiceFailed": "Le salon vocal n'a pas pu être créé. Demande à un modérateur de vérifier les permissions de MLBBDex.",
+      "voiceReady": "Le salon vocal du groupe : {channel}. Il est supprimé une fois vide."
+    },
+    "onboarding": {
+      "pick": {
+        "lang": "Langues que tu parles",
+        "lane": "Lanes que tu joues",
+        "rank": "Ton rang"
+      },
+      "welcomeTitle": "Bienvenue, {name} !",
+      "panelTitle": "Choisis tes rôles",
+      "welcomeBody": "Content de t'avoir sur {server}. Dis-nous en un peu plus sur toi pour trouver des coéquipiers plus vite.",
+      "panelBody": "Choisis tes langues, tes lanes et ton rang : les autres joueurs les voient, et /lfg les affiche à côté de ton nom.",
+      "howTo": "Utilise les menus ci-dessous ; tu peux changer à tout moment. Ensuite, essaie /lfg pour trouver un groupe.",
+      "linkedRoles": "Tu veux un rôle de rang et de lane vérifié ? Lie ta carte MLBB sur MLBBDex, puis choisis le rôle lié du serveur.",
+      "linkButton": "Lier ma carte MLBB",
+      "unchanged": "Rien à changer : ce sont déjà tes rôles.",
+      "refused": "MLBBDex ne peut pas donner ces rôles pour l'instant : il lui faut Gérer les rôles et son rôle au-dessus d'eux.",
+      "unknown": "Ces menus ne sont plus actifs."
+    },
+    "staff": {
+      "panelPosted": "Panneau des tickets publié.",
+      "title": "Réglages du support",
+      "staffRole": "Rôle du staff",
+      "category": "Catégorie des tickets",
+      "logChannel": "Salon des transcriptions",
+      "dm": "Transcription en MP",
+      "openTickets": "Tickets non supprimés",
+      "patchThreads": "Fils de patch",
+      "onAnnouncement": "Sur l'annonce",
+      "cannotLog": "MLBBDex ne peut pas publier les transcriptions dans {channel} : il lui faut Voir le salon, Envoyer des messages, Intégrer des liens et Joindre des fichiers.",
+      "cannotThread": "MLBBDex ne peut pas ouvrir de fils de patch dans {channel} : il lui faut Créer des fils publics, Envoyer des messages dans les fils et Créer des sondages.",
+      "problems": {
+        "staff_role_gone": "Le rôle du staff n'existe plus.",
+        "category_gone": "La catégorie des tickets n'existe plus.",
+        "category_permissions": "MLBBDex a besoin de Voir le salon, Gérer les salons et Gérer les rôles (Gérer les permissions) sur la catégorie des tickets.",
+        "category_full": "La catégorie des tickets est pleine (50 salons)."
+      }
+    },
+    "tickets": {
+      "categories": {
+        "site": "Bug du site",
+        "bot": "Bot",
+        "account": "Compte / profil",
+        "idea": "Suggestion",
+        "other": "Autre"
+      },
+      "panelTitle": "Besoin d'aide ?",
+      "panelBody": "Ouvre un ticket et l'équipe te répond dans un salon privé que seuls toi et le staff voyez.\nChoisis une catégorie ci-dessous, ou utilise le bouton pour tout le reste.",
+      "pickPlaceholder": "Choisis une catégorie…",
+      "open": "Ouvrir un ticket",
+      "modalTitle": "Ticket : {category}",
+      "subject": "Sujet",
+      "description": "Décris ta demande",
+      "close": "Fermer",
+      "claim": "Prendre en charge",
+      "reopen": "Rouvrir",
+      "delete": "Supprimer",
+      "statusOpen": "Ouvert",
+      "statusClaimed": "Pris en charge par {staff}",
+      "statusClosed": "Fermé",
+      "category": "Catégorie",
+      "openedBy": "Ouvert par",
+      "status": "Statut",
+      "welcome": "nouveau ticket de {member}. L'équipe répondra ici.",
+      "closedBy": "Ticket fermé par {member}.",
+      "transcriptSaved": "La transcription a été enregistrée.",
+      "transcriptNotSaved": "Aucune transcription enregistrée (pas de salon de journal).",
+      "deletedIn": "Ce salon sera supprimé {when}, sauf si le staff le rouvre.",
+      "closedByField": "Fermé par",
+      "claimedBy": "Pris en charge par",
+      "alreadyOpen": "Tu as déjà un ticket dans cette catégorie : {channel}",
+      "slowDown": "Doucement, réessaie dans un instant.",
+      "empty": "Remplis le sujet et la description.",
+      "unavailable": "Les tickets ne sont pas disponibles pour le moment. Contacte le staff.",
+      "failed": "Le ticket n'a pas pu être ouvert ou modifié. Réessaie dans un instant.",
+      "created": "Ton ticket est ouvert : {channel}",
+      "dmTranscript": "Ton ticket « {subject} » sur {server} a été fermé. Voici sa transcription.",
+      "claimedNotice": "{staff} prend en charge ce ticket.",
+      "reopenedNotice": "Ticket rouvert par {staff}.",
+      "refused": {
+        "unknown": "Ce ticket n'existe plus.",
+        "notAllowed": "Seul le staff peut faire ça.",
+        "alreadyClaimed": "Quelqu'un s'occupe déjà de ce ticket.",
+        "closed": "Ce ticket est déjà fermé.",
+        "notClosed": "Ferme d'abord le ticket.",
+        "busy": "Une autre modification est en cours, réessaie dans une seconde."
+      }
+    },
+    "patchThread": {
+      "name": "Patch {version} : buffé ou nerfé ?",
+      "question": "Patch {version} : quel héros sort le plus gagnant ?",
+      "intro": "Le patch {version} est sorti. Quels changements vont bousculer la méta ? Discutez ici et votez dans le sondage (48 h)."
     }
   },
   "labels": {

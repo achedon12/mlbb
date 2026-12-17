@@ -194,6 +194,23 @@ Everything is free: no plans, no paywall, no payment code.
   registered channel, read by each shard after a restart.
 - `POST /api/bot/temp-voice/forget` — `{channelIds: [...]}` (1 to 500):
   channels deleted or found gone.
+- `GET|POST /api/bot/guilds/:id/community` — the official server's
+  community settings `{lfgChannelId, lfgVoiceCategoryId,
+  onboardingChannelId, onboardingDm, onboardingRoles: {key: roleId}}`;
+  POST changes only the fields sent (the bot's `/community` command and
+  the onboarding's role ids). 404 for a server unknown (or left, on POST).
+- `GET  /api/bot/guilds/:id/lfg` → `{posts: [...]}`, the open `/lfg` posts;
+  `POST` `{post}` saves one as it now stands, `{closed: messageId}`
+  forgets it. At most 200 open per server; a message id stays with its server.
+- `GET|POST /api/bot/guilds/:id/support` — the official server's support
+  settings `{ticketCategoryId, ticketStaffRoleId, ticketLogChannelId,
+  ticketDmTranscript, patchThreadChannelId, patchThreadsOff,
+  patchThreadVersion}`; POST changes only the fields sent (`/staff`, and
+  the patch threads' version). 404 for a server unknown (or left, on POST).
+- `GET  /api/bot/guilds/:id/tickets` → `{tickets: [...]}`, every ticket not
+  deleted; `POST {ticket}` saves one as it now stands, keyed by its channel.
+  409 for a second ticket of the same member and category, a channel id of
+  another server's ticket, or past 200 tickets.
 - `GET  /api/bot/announcements/pending` → announcements with the guilds and
   channels still to deliver (the site creates announcements from its own
   data: new patch in `patches.json`, new skins in `skins.json`, events,
@@ -275,6 +292,9 @@ Everything is free: no plans, no paywall, no payment code.
   `message` (the text being edited, or null), `member` `{id, username, avatar}`
   (the dashboard user), `guildName` and `memberCount` (from the site's
   database), it posts that message instead, pinging nobody.
+- `POST /internal/linked-roles` `{user, want, roles}` → `{member, roles,
+  added, removed}`: linked roles in the official server (`SUPPORT_GUILD_ID`,
+  404 without one); see "Linked roles".
 - `GET  /internal/stats` → shards, ping, guild count, uptime, memory.
 
 ## Commands
@@ -389,6 +409,98 @@ the card is sent as an attachment with a link to the account page; every
 "no" (not linked, figures too old, not public, rate limited, site down)
 replaces the deferred reply with an ephemeral follow-up and, where there is
 one, a button to fix it on the site.
+
+## Linked roles
+
+Discord's **Linked Roles**, for the **official MLBBDex server only**
+(`SUPPORT_GUILD_ID`). A member opens a role in that server's menu → Linked
+Roles, goes through the site, and their values show on their profile under
+Connections ("MLBBDex", with the in-game name only when their card is
+public). Nothing is advertised to other servers (no bot page section, no
+`/setup` or `/help` text).
+
+**Other servers.** Discord offers the app in every server's Linked Roles
+menu and cannot be told otherwise, so the site enforces it: before pushing
+anything, it asks the bot (`POST /internal/linked-roles`, the bot token,
+`GET /guilds/{SUPPORT_GUILD_ID}/members/{user}`). Not a member: nothing is
+pushed, the connection is removed (`DELETE /users/@me/applications/{id}/role-connection`),
+and the flow lands on `/account?linkedRole=outside` with the server's
+invite. The same check runs on every later push, so leaving the server
+clears the connection at the next refresh of the card.
+
+**The bot's own roles.** Discord's public API has no endpoint to set a
+role's Linked Roles requirements (the "Links" tab; roles only expose a
+read-only `guild_connections` tag), so the bot does not rely on an admin
+setting them up: in the official server it keeps a fixed set of roles
+(`bot/src/managers/linked-roles.ts`: Epic, Legend, Mythic, Mythical Honor,
+Mythical Glory, Mythical Immortal, Gold Lane, EXP Lane, Mid Lane, Jungler,
+Roamer; no permissions, not hoisted, not mentionable). It creates any that
+is missing, recreates one that was deleted, and the site remembers their
+ids (`LinkedRoleSlot`) so a role an admin renamed is kept, not duplicated.
+On every push the site sends the roles the member qualifies for
+(`plannedRoleKeys`: their current rank from Epic up, and their main lane)
+and the bot gives those and takes the other managed ones, leaving every
+other role alone. Requests run one at a time in the bot. Missing Manage
+Roles or a role above the bot's own: a warning, that change skipped.
+
+**Fields** (`src/lib/linked-roles/schema.json`, at most five, integers),
+for admins who also want requirement-based roles:
+
+| Key | Condition | Value |
+| --- | --- | --- |
+| `rank_tier` | at least | current rank: 1 Warrior, 2 Elite, 3 Master, 4 Grandmaster, 5 Epic, 6 Legend, 7 Mythic, 8 Mythical Honor (25 points), 9 Mythical Glory (50), 10 Mythical Immortal (100) |
+| `mythic_points` | at least | stars since entering Mythic, 0 below |
+| `main_lane` | equal | lane of the season's most played heroes (first lane of each hero's sheet, weighted by matches): 1 Gold, 2 EXP, 3 Mid, 4 Jungle, 5 Roam |
+| `season_matches` | at least | matches of the latest season |
+| `win_rate` | at least | win rate of the latest season, whole percent |
+
+All from the `/profile` card's snapshot (`roleMetadata` in
+`src/lib/linked-roles/metadata.ts`). A value the snapshot does not hold (no
+rank, all-seasons figures only, no hero the site knows) is left out, which
+Discord counts as unmet. No card, or figures older than 30 days: no values,
+no role. Discord has no string field, so the lane is one integer compared
+with "equal" rather than five booleans. The MLBBdle streak was left out:
+five fields is Discord's limit, and the streak lives in the browser-synced
+progress (`PlayerSync`), not with the card.
+
+**Registering the fields**: once, and after any change to `schema.json`,
+with the bot token (`DISCORD_TOKEN`, `DISCORD_CLIENT_ID`; never printed):
+`npm run discord:role-metadata` (`-- --check` lists what Discord has,
+`-- --dry-run` prints the body). On the server, from the repository folder,
+without Node on the host:
+`docker run --rm --env-file .env -v "$PWD:/app:ro" -w /app node:22-alpine node scripts/discord-role-metadata.mjs`.
+
+**Developer Portal**: General Information → Linked Roles Verification URL
+`https://mlbbdex.com/api/discord/linked-role`; OAuth2 → Redirects
+`https://mlbbdex.com/api/discord/linked-role/callback`. In the official
+server, the bot's role must sit above the roles it manages (it creates them
+under its own) and hold Manage Roles.
+
+**Flow**: `/api/discord/linked-role` seals a state and PKCE verifier in a
+ten-minute cookie scoped to its routes and sends the member to Discord for
+`identify role_connections.write`. The callback checks the state, trades the
+code, keeps the grant (access and refresh tokens) sealed with
+`BOT_SESSION_SECRET` (purpose `roleConnection`) in `RoleConnection`, keyed by
+the same hash of the Discord id as `ProfileCard`, with the Discord id itself
+(the bot needs it to take the roles away even once the OAuth token is dead),
+applies the roles and
+pushes the values as above, signs the member in with Discord on the site,
+and lands on `/account?linkedRole=ok|link|outside|failed#discord-card`.
+Without a card (`link`), the account page is where they link it: the values
+follow as soon as they do.
+
+**Keeping them current**: every new snapshot (link, refresh on the account
+page, `/profile` reading fresh figures) and every change of the "public"
+option pushes again, in the background; the access token is renewed with
+the refresh token when it expires (one push at a time per member, a refresh
+token being single use). Unlinking the card, or moving it to another Discord
+account, takes the bot's roles away (by the stored id, whatever the OAuth
+token's state), removes the connection when the token still allows it, and
+drops the grant. A grant Discord no longer honours (refresh refused, or the
+connection push answered 401/403) has its roles taken away the same way.
+The row only goes once the bot confirmed: until then it stays, marked
+retired (`grant = ''`), and the six-hourly chores try again; they also
+handle grants left a week without a card (purged as stale, or never linked).
 
 ## Announcements
 
@@ -588,6 +700,145 @@ with its `rank_*` emojis).
   the name template with a live preview, and warnings when the bot lacks
   Manage Channels or Move Members or a hub was deleted.
 
+## Official server: /lfg and welcome onboarding
+
+Only in the official MLBBDex server (`SUPPORT_GUILD_ID`), and only with the
+site configured (`BOT_API_SECRET`); unset, all of it is off. The shard
+holding that server registers `/lfg` and `/community` there as guild
+commands when it starts (never globally: `SUPPORT_COMMANDS` in
+`bot/src/commands/index.ts`), and every command, button or event from
+another server is ignored (`bot/src/discord/community.ts`).
+
+- `/community` (Manage Server): `lfg [channel] [category]` sets where
+  `/lfg` posts go (unset: where the command is used) and the category of
+  the groups' voice channels (unset: no voice button); `welcome [channel]
+  [dm]` where newcomers are greeted (or by direct message when no channel
+  is set and `dm` is on, off by default); `panel` posts the role pickers in
+  the current channel for the members already there; `show`. Stored on
+  `GuildSettings` (`lfgChannelId`, `lfgVoiceCategoryId`,
+  `onboardingChannelId`, `onboardingDm`, `onboardingRoles`).
+- `/lfg mode slots [lane] [rank] [note]`: a post with the author and the
+  free slots (1 to 4 players wanted), "Join" / "Leave" / "Close" (author or
+  Manage Messages) and, with a category set, "Voice channel". It closes
+  itself when full or after 60 minutes, buttons removed. One open post per
+  author, 3 posts per 10 minutes, 8 clicks per 30 s; one change at a time
+  per post. The note is one line, 120 characters, mentions and masked
+  links removed; every message is sent with mentions off. Each member is
+  shown with one role when they have one: their highest rank (a verified
+  linked role before a self-declared one), else a lane role. Rules:
+  `bot/src/managers/lfg.ts`; posts are saved on the site (`LfgPost`) so a
+  restart goes on with the open ones and closes the expired ones.
+- The group's voice channel is created in the category (taking its
+  permissions), limited to the group's size, and handed to the temporary
+  voice channels' manager: deleted once empty, or after 5 minutes if
+  nobody joins, and swept after a restart like the others.
+- Onboarding: a newcomer gets an embed with three pickers (languages,
+  lanes, rank) and a link to the account page's Discord card (the linked
+  roles). Picks become exactly the member's roles of that group (the role
+  menus' `planRoleChange`, `set` action) after the role menus' checks
+  (`checkGuildRoles`). The roles ("English", "Plays Jungle", "Rank: Epic"...,
+  named apart from the verified linked roles) are created on first use
+  with no permission, or adopted when a role of that exact name exists,
+  and kept by id (`onboardingRoles`): a rename never duplicates them.
+- Permissions there: Manage Roles with the bot's role above the onboarding
+  roles, Manage Channels (and View Channel, Connect) on the voice category,
+  View Channel, Send Messages and Embed Links in the LFG and welcome
+  channels. A missing one is logged and that action skipped.
+
+## Official server: support tickets and patch threads
+
+Same gate as `/lfg` (`SUPPORT_GUILD_ID` and `BOT_API_SECRET`), same
+registration (`/staff` is in `SUPPORT_COMMANDS`), every click from another
+server refused (`bot/src/discord/support.ts`).
+
+- `/staff` (Manage Server): `tickets role category [log] [dm]` sets the
+  staff role, the category where ticket channels are created, the channel
+  receiving transcripts and whether the member gets theirs by DM (off by
+  default); `panel [categories]` posts the ticket panel here (a menu of
+  categories, on by default, and an "Open a ticket" button for "other");
+  `patch [channel] [off]` where patch threads open (unset: on the
+  announcement itself); `show`, with what the bot lacks. Stored on
+  `GuildSettings` (`ticket*`, `patchThread*`).
+- Tickets: a category picked (site bug, bot, account/profile, suggestion,
+  other) opens a modal (subject, one line, 100 characters; description,
+  1000), then a private text channel under the category: @everyone denied
+  View Channel, the member and the staff role allowed, the bot allowed to
+  manage it. Its first message pings the staff role (the only
+  mention allowed) with the subject and description escaped, and two
+  buttons: Close (member or staff) and Take charge (staff = the role or
+  Manage Server). Closing locks the member to read-only, posts the
+  transcript (`transcript-<channel>.txt`, messages oldest first,
+  attachments as links, 1000 messages at most) to the log channel and by
+  DM when on, and offers Reopen / Delete (staff); the channel is deleted 10
+  minutes later unless reopened. One ticket per member and category until
+  deleted, 3 openings per 10 minutes, 8 clicks per 30 s, one change at a
+  time per ticket. Tickets are saved on the site (`SupportTicket`): after a
+  restart, the open ones go on, due deletions happen, channels deleted by
+  hand are forgotten. Rules: `bot/src/managers/tickets.ts`.
+- Transcripts need the Message Content intent (developer portal, Bot >
+  Privileged Gateway Intents): without it Discord returns other members'
+  messages empty, and the transcript says so (the subject and description
+  are always there, in the bot's own first message).
+- Patch threads: when the patch announcement is delivered to the official
+  server (its announcement settings must include patches), the manager
+  opens a thread on that message, or in the configured channel with a link
+  to it, named "Patch X.Y.Z: buffed or nerfed?" in the server's language,
+  and posts a native poll on the patch's buffed heroes (from the site's
+  patch data, in the notes' order, 10 at most; none below 2) for 48 hours.
+  `patchThreadVersion` is written before the thread is made, so a restart
+  or a second delivery never opens another; a failure gives it back.
+  `bot/src/managers/patch-thread.ts`.
+- Permissions there: on the ticket category, View Channel, Manage Channels
+  and Manage Roles (Manage Permissions), plus Send Messages, Embed Links,
+  Attach Files, Read Message History; in the log channel, View Channel,
+  Send Messages, Embed Links, Attach Files; in the announcement (or patch
+  thread) channel, Create Public Threads, Send Messages in Threads, Create
+  Polls, Read Message History. A missing one is logged and that action
+  skipped.
+
+## Official server: predictions and weekly champions
+
+Only in the server named by the bot's `SUPPORT_GUILD_ID` (off without it);
+the site needs no id of its own, the bot owns everything guild-specific.
+
+- **Esports predictions** (`src/lib/predictions/`, bot
+  `managers/community-events.ts`, `community/predictions.ts`). Every minute the
+  bot calls `POST /api/bot/community/predictions/sync`: the site opens the
+  live tracker's matches of an international event (M-series, MSC) whose
+  two teams and start are known, within the next 24 h
+  (`PredictionMatch`), copies their results, and answers what to post,
+  close and settle and which leaderboards are due. The bot posts "Who
+  wins?" (a button per team, a menu for the exact series score; the length
+  of the series is guessed from the finished ones of the same round, else
+  Bo3 Swiss / Bo5 bracket / Bo7 grand final) in `PREDICTIONS_CHANNEL_ID`,
+  else the server's esports announcements channel. A member's prediction
+  (`Prediction`, one per member and match) can change until the match
+  starts; the site refuses it after. At the start the post loses its
+  buttons; with the result it shows the winner, the split per team and how
+  many were right. 1 point for the winner, 2 more for the exact score; no
+  stake, no currency. `/predictions leaderboard` (`/pronostics classement`
+  in French), registered for that server alone with the other official
+  server commands (`discord/community.ts`), shows the tournament's
+  board; one is posted after each match day (Paris days), and at the end
+  the first place gets an "Oracle of <tournament>" role (created if
+  missing, its id kept). A post is looked for among the channel's recent
+  messages before it is sent; leaderboards are claimed on the site first
+  (`CommunityRecord`, `POST /api/bot/community/records`): a restart never
+  posts twice.
+- **Weekly champions** (`src/lib/bot/weekly.ts`, bot `community/weekly.ts`).
+  On Monday from 9:00 (Paris), or on Tuesday if the bot was down,
+  last week's daily games played through the bot in that server
+  (`DailyResult`, MLBBdle both modes and quiz; the games played on the site
+  keep no per-player result on the server) are ranked
+  (`GET /api/bot/community/weekly`): MLBBdle 10 points for a first-guess
+  find, one less per extra guess, 3 at least; quiz 2 per right answer;
+  streaks of consecutive days shown. The podium (ties at the third place
+  included, five at most) gets the "Champion of the week" role, taken
+  from last week's holders. Posted in `WEEKLY_CHAMPIONS_CHANNEL_ID`, else
+  the server's MLBBdle (else quiz) daily channel.
+- Roles need Manage Roles and the bot's role above them; any refusal is
+  logged and skipped, never fatal.
+
 ## Site pages
 
 - `/[locale]/bot` — landing: what it does, live server count, command list
@@ -641,6 +892,54 @@ with its `rank_*` emojis).
   developer portal and the bot lists.
 - The community Discord server link (permanent invite,
   `NEXT_PUBLIC_DISCORD_INVITE_URL`) in the header, footer and `/bot`.
+
+## Official server: monthly tier list vote and weekly challenge
+
+Only in the server named by `SUPPORT_GUILD_ID`, each feature off until its
+channel is set (`TIER_VOTE_CHANNEL_ID`, `WEEKLY_CHALLENGE_CHANNEL_ID`). Run
+by the manager process over REST (`bot/src/managers/tier-vote-challenge.ts`),
+every minute, in Paris time (`bot/src/community/schedule.ts`).
+
+- **Community tier list vote** (bot `community/tier-vote.ts`,
+  `commands/tier-vote.ts`; site `src/lib/community-events/`). On the 1st
+  from 10:00 (caught up until the 25th) the bot posts the month's vote: a
+  button per lane. A click opens the member's own picker (ephemeral): the
+  lane's heroes (from the site's `/api/v1/heroes`) in one or two menus of
+  25 options at most, up to five "strongest" heroes per lane, with the
+  current picks preselected and a "remove all" button. Picks are saved at
+  once (`CommunityTierVote`, one row per member and lane) and changeable
+  until the month ends in Paris; the site checks every hero belongs to the
+  lane. On the 1st from 9:00 (caught up for a week) the past month's
+  results are computed (`tallyTierVotes`: a hero's score is the share of
+  its lane's voters who named it; S from 40 %, A 25 %, B 15 %, C 8 %, D
+  below), stored on `CommunityTierMonth` and posted, and the month's vote
+  post loses its buttons. The latest results show on
+  `/[locale]/tier-list/community`, linked from the tier list.
+- **Weekly challenge** (bot `community/challenges.ts`, about thirty
+  challenges, `community/challenge-entries.ts`). On Monday from 10:00
+  (caught up until Saturday) the bot posts the week's challenge, drawn
+  stably from the week among those not given in the last 24 weeks; some
+  name heroes from the live statistics (under 48 % win rate, most banned,
+  least played, newest…). A public thread is opened on the post. Every two
+  minutes the bot reads the thread: a member's first image post before
+  Sunday 20:00 is their entry (`WeeklyChallengeEntry`, one per member),
+  and gets the vote emoji 🔥. On Sunday from 20:00 (caught up until
+  Tuesday) the votes are counted (the emoji's reactions, the bot and the
+  author left out), the most voted entry wins (a tie goes to the earliest
+  entry; no winner without a vote), the "Weekly challenge" role (created
+  if missing, remembered by id on `WeeklyChallenge`) is taken from last
+  week's winner and given to the new one, the result is posted and the
+  thread locked.
+- Every post is claimed on the site first (`claimUntil`, a ten-minute
+  lease) and looked for among the channel's latest messages before it is
+  sent: a restart never posts twice. A channel outside the server, a
+  missing permission or role is logged (once an hour) and skipped.
+- Needs, in that server: View Channel, Send Messages, Embed Links, Read
+  Message History, Add Reactions, Create Public Threads, Manage Threads (to
+  lock the thread) and Manage Roles (the bot's role above the challenge
+  role); and **Message Content Intent** in the developer portal, without
+  which the screenshots in the thread are invisible to the bot (a warning
+  says so at start).
 
 ## Database backups
 
@@ -730,7 +1029,10 @@ Bot: `DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `BOT_API_SECRET`,
 `SITE_URL` (public API) and `SITE_INTERNAL_URL` (`http://mlbb:3001`),
 `BOT_HTTP_HOST`, `BOT_HTTP_PORT`, `TOPGG_TOKEN`, `DBL_TOKEN`, `DBOTSGG_TOKEN`,
 `SUPPORT_SERVER_URL`, `SUPPORT_GUILD_ID` (the community server's id: no
-"Add to your server" button there).
+"Add to your server" button there; `/lfg`, `/community` and the welcome
+onboarding, the predictions and the weekly champions work there only),
+`PREDICTIONS_CHANNEL_ID`, `WEEKLY_CHAMPIONS_CHANNEL_ID` (optional, see
+"Official server: predictions and weekly champions").
 
 Postgres: `POSTGRES_PASSWORD` (compose only).
 

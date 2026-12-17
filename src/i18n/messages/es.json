@@ -703,6 +703,20 @@
         "draft": "Elige y prohíbe a estos héroes en un draft clasificado.",
         "lists": "Otras tier lists",
         "top": "N° 1: {name}"
+      },
+      "community": {
+        "tab": "Tier list de la comunidad",
+        "title": "Tier list de la comunidad",
+        "metaTitle": "Tier list de MLBB de la comunidad",
+        "description": "Los héroes más fuertes de cada línea según los miembros del servidor de Discord de MLBBDex, votados cada mes.",
+        "lead": "Cada mes, los miembros del servidor de Discord de MLBBDex eligen hasta cinco de los héroes más fuertes de cada línea. La puntuación de un héroe es la parte de los votantes de su línea que lo citaron.",
+        "method": "Niveles: S desde el {s} de los votantes de la línea, A desde el {a}, B desde el {b}, C desde el {c}, D por debajo. La tier list oficial se calcula a partir de las estadísticas del juego.",
+        "month": "Votación de {month} · {voters} votantes",
+        "laneVoters": "{count} votantes",
+        "laneEmpty": "Ningún voto para esta línea este mes.",
+        "empty": "La primera votación está en curso en el servidor de Discord: los resultados aparecerán aquí el día 1 del mes que viene.",
+        "official": "Tier list oficial",
+        "join": "La votación del mes se hace en el servidor de Discord: elige tus héroes más fuertes de cada línea."
       }
     },
     "patchNotes": {
@@ -5253,6 +5267,13 @@
       "errorDown": "El servicio del juego no responde: inténtalo de nuevo en unos minutos.",
       "errorExpired": "Tu sesión de juego ha caducado: vuelve a iniciar sesión.",
       "error": "Something stuck. Inténtalo de nuevo en un momento.",
+      "linkedRole": {
+        "ok": "Listo: tu rango y tus estadísticas están en tu perfil de Discord. Vuelve a Discord para obtener el rol.",
+        "link": "Un paso más: inicia sesión con tu cuenta de juego en esta página y vincúlale tu tarjeta de perfil de Discord. Tus roles vinculados se actualizarán en cuanto esté vinculada.",
+        "outside": "Los roles vinculados de MLBBDex solo se ofrecen en el servidor oficial de Discord de MLBBDex.",
+        "join": "Unirse al servidor",
+        "failed": "La vinculación con Discord no ha funcionado. Vuelve a intentarlo desde el menú Roles vinculados del servidor."
+      },
       "card": {
         "wins": "Victorias",
         "heroMatches": "{n} partidas",

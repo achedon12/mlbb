@@ -32,6 +32,8 @@ model Guild {
   roleMenus         RoleMenu[]
   tempVoiceHubs     TempVoiceHub[]
   tempVoiceChannels TempVoiceChannel[]
+  lfgPosts          LfgPost[]
+  supportTickets    SupportTicket[]
 
   @@index([leftAt])
   /// Joins per day, in the admin panel.
@@ -107,6 +109,36 @@ model GuildSettings {
   botUpdatesOff       Boolean @default(false)
   botUpdatesChannelId String? @db.VarChar(20)
 
+  /// Official server only (the bot's SUPPORT_GUILD_ID), set with its
+  /// `/community` command. `/lfg` posts in `lfgChannelId` (null: where the
+  /// command was used); the group's voice channels are created in
+  /// `lfgVoiceCategoryId` (null: no voice button). Newcomers are greeted in
+  /// `onboardingChannelId`, or by direct message when `onboardingDm` is on
+  /// and no channel is set. `onboardingRoles`: `{ key: roleId }` of the
+  /// self-assignable roles the bot created or adopted, kept by id so a role
+  /// renamed by an admin is never created twice.
+  lfgChannelId        String? @db.VarChar(20)
+  lfgVoiceCategoryId  String? @db.VarChar(20)
+  onboardingChannelId String? @db.VarChar(20)
+  onboardingDm        Boolean @default(false)
+  onboardingRoles     Json?
+
+  /// Official server only, set with its `/staff` command. Support tickets
+  /// open as private channels in `ticketCategoryId`, seen by the member and
+  /// `ticketStaffRoleId`; transcripts go to `ticketLogChannelId`, and to the
+  /// member by direct message when `ticketDmTranscript` is on. A patch
+  /// announcement there gets a discussion thread with a poll (on the
+  /// message, or in `patchThreadChannelId`), unless `patchThreadsOff`;
+  /// `patchThreadVersion` is the last patch that got one, so a restart
+  /// never opens a second.
+  ticketCategoryId     String? @db.VarChar(20)
+  ticketStaffRoleId    String? @db.VarChar(20)
+  ticketLogChannelId   String? @db.VarChar(20)
+  ticketDmTranscript   Boolean @default(false)
+  patchThreadChannelId String? @db.VarChar(20)
+  patchThreadsOff      Boolean @default(false)
+  patchThreadVersion   String? @db.VarChar(40)
+
   /// The hourly daily-post round reads one hour's servers only.
   @@index([dailyHourUtc])
 }
@@ -175,6 +207,54 @@ model TempVoiceChannel {
   createdAt    DateTime @default(now())
 
   @@index([guildId])
+}
+
+/// An open `/lfg` post of the official server, keyed by its message: kept
+/// so that the bot, after a restart, goes on with the open groups and closes
+/// the expired ones. Deleted when the group closes (full, expired, closed by
+/// its author or a moderator). `members`: `[{ id, badge }]`, the author
+/// first; `badge` a role id shown next to the member, or null.
+model LfgPost {
+  messageId      String   @id @db.VarChar(20)
+  guildId        String   @db.VarChar(20)
+  guild          Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  channelId      String   @db.VarChar(20)
+  authorId       String   @db.VarChar(20)
+  mode           String   @db.VarChar(16)
+  rank           String?  @db.VarChar(16)
+  lane           String?  @db.VarChar(16)
+  slots          Int
+  note           String?  @db.VarChar(120)
+  members        Json
+  voiceChannelId String?  @db.VarChar(20)
+  expiresAt      DateTime
+  createdAt      DateTime @default(now())
+
+  @@index([guildId])
+}
+
+/// A support ticket of the official server: a private channel under the
+/// configured category, keyed by that channel. Kept after it closes (the
+/// channel is deleted a few minutes later) as a record; `status`: `open`,
+/// `claimed`, `closed` or `deleted`. The bot allows one ticket per member
+/// and category that is not `deleted`.
+model SupportTicket {
+  channelId String    @id @db.VarChar(20)
+  guildId   String    @db.VarChar(20)
+  guild     Guild     @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  userId    String    @db.VarChar(20)
+  category  String    @db.VarChar(16)
+  subject   String    @db.VarChar(100)
+  status    String    @db.VarChar(10)
+  claimedBy String?   @db.VarChar(20)
+  closedBy  String?   @db.VarChar(20)
+  createdAt DateTime  @default(now())
+  closedAt  DateTime?
+  /// When a closed ticket's channel is deleted, if no one reopens it first.
+  deleteAt  DateTime?
+
+  @@index([guildId, status])
+  @@index([guildId, userId])
 }
 
 /// Something worth posting, detected in the site's own data. Unique by
@@ -498,6 +578,33 @@ model ProfileCard {
   @@index([snapshotAt])
 }
 
+/// A Discord account's linked role grant (Discord "Linked Roles"): the OAuth
+/// grant with `role_connections.write`, sealed (AES-256-GCM, key from
+/// BOT_SESSION_SECRET), so the values Discord shows follow the card when its
+/// figures change (src/lib/linked-roles/). Keyed like `ProfileCard`, by the
+/// hash of the Discord id. Deleted with the card, when Discord revokes it,
+/// or by the chores a week after it was left without a card, each time once
+/// the bot has taken the member's roles away.
+model RoleConnection {
+  discordKey String   @id @db.VarChar(24)
+  /// The Discord user id: the bot takes the roles away by it even when the
+  /// OAuth grant no longer works.
+  discordId  String?  @db.VarChar(20)
+  /// Sealed grant; "" once retired, until the bot has taken the roles away.
+  grant      String
+  updatedAt  DateTime @updatedAt
+
+  @@index([updatedAt])
+}
+
+/// The roles the bot keeps for the linked roles in the official server
+/// (bot/src/managers/linked-roles.ts): their ids, so a role an admin renamed
+/// is kept rather than created again. One row per role of the fixed set.
+model LinkedRoleSlot {
+  key    String @id @db.VarChar(32)
+  roleId String @db.VarChar(20)
+}
+
 /// A visitor's report of wrong data on a hero, item, emblem, spell or patch
 /// notes page. Anonymous: no account, no address, nothing but what was
 /// typed and where. Open while `resolvedAt` is null; the moderation page
@@ -543,4 +650,139 @@ model EsportsLive {
   nextFetchAt DateTime?
   leaseUntil  DateTime?
   updatedAt   DateTime  @updatedAt
+}
+
+// ── The official server's predictions and weekly champions (src/lib/predictions, src/lib/bot/weekly.ts) ──
+
+/// An esports match the bot's main server predicts. Created from the live
+/// tracker (`EsportsLive`) when the match gets close; `key` is the tracker's
+/// match key. `teamA` and `teamB` keep the tracker's order; `winner` (1 or 2)
+/// and the score are copied from it once the series is over. `messageId`:
+/// the bot's post in `channelId`; `lockedAt` and `resolvedAt`: when that post
+/// was edited at the start and with the result, so a restart never edits twice.
+/// `void`: never played (or no longer tracked): no points.
+model PredictionMatch {
+  id          Int          @id @default(autoincrement())
+  slug        String       @db.VarChar(120)
+  key         String       @db.VarChar(300)
+  teamA       String       @db.VarChar(100)
+  teamB       String       @db.VarChar(100)
+  startsAt    DateTime
+  bestOf      Int
+  stage       String?      @db.VarChar(120)
+  round       String?      @db.VarChar(120)
+  winner      Int?
+  scoreA      Int?
+  scoreB      Int?
+  void        Boolean      @default(false)
+  channelId   String?      @db.VarChar(20)
+  messageId   String?      @db.VarChar(20)
+  postedAt    DateTime?
+  lockedAt    DateTime?
+  resolvedAt  DateTime?
+  createdAt   DateTime     @default(now())
+  predictions Prediction[]
+
+  @@unique([slug, key])
+  @@index([startsAt])
+}
+
+/// One member's prediction for one match: the team (1 or 2) and, optionally,
+/// the exact series score. Changeable until the match starts. Points only:
+/// nothing is staked.
+model Prediction {
+  matchId         Int
+  match           PredictionMatch @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  discordUserId   String          @db.VarChar(20)
+  discordUserName String          @db.VarChar(64)
+  pick            Int
+  scoreA          Int?
+  scoreB          Int?
+  updatedAt       DateTime        @default(now())
+
+  @@id([matchId, discordUserId])
+  @@index([discordUserId])
+}
+
+/// What the bot did once in its main server (a match day's leaderboard, the
+/// tournament's Oracle, a week's champions) and the roles it created there,
+/// by key. `pending` while the bot works on it, `done` after: a restart
+/// never posts or gives twice. `data`: role ids, last holders.
+model CommunityRecord {
+  key       String   @id @db.VarChar(120)
+  status    String   @db.VarChar(16)
+  data      Json     @default("{}")
+  updatedAt DateTime @default(now())
+}
+
+// ── The official server's tier list vote and weekly challenge (src/lib/community-events) ──
+
+/// A month of the official Discord server's community tier list vote
+/// (`month`: YYYY-MM, Paris). `messageId`: the bot's vote post in
+/// `channelId`; `resultsMessageId`: its results post. `claimUntil`: the bot
+/// works on a post until then, so a restart never posts twice. `results`:
+/// the tier list computed at the end of the month (`tallyTierVotes`).
+model CommunityTierMonth {
+  month            String    @id @db.VarChar(7)
+  channelId        String?   @db.VarChar(20)
+  messageId        String?   @db.VarChar(20)
+  openedAt         DateTime?
+  resultsMessageId String?   @db.VarChar(20)
+  closedAt         DateTime?
+  voters           Int       @default(0)
+  results          Json?
+  claimUntil       DateTime?
+  createdAt        DateTime  @default(now())
+}
+
+/// One member's "strongest heroes" of a lane for a month (five at most);
+/// changeable until the month ends. One row per member and lane: one vote
+/// set per member.
+model CommunityTierVote {
+  month           String   @db.VarChar(7)
+  discordUserId   String   @db.VarChar(20)
+  lane            String   @db.VarChar(10)
+  discordUserName String   @db.VarChar(64)
+  heroes          String[]
+  updatedAt       DateTime @default(now())
+
+  @@id([month, discordUserId, lane])
+}
+
+/// A week of the official server's challenge (`week`: its Monday, Paris).
+/// `challengeId`: from the bot's list (`bot/src/community/challenges.ts`);
+/// `threadId`: where members post their screenshot; `lastMessageId`: how far
+/// the bot has read it. At the end, the winner and the "weekly challenge"
+/// role: `roleId` (remembered by id) and `holderId`, who holds it until the
+/// next announcement. `claimUntil`: as for the vote.
+model WeeklyChallenge {
+  week            String    @id @db.VarChar(10)
+  challengeId     String?   @db.VarChar(40)
+  channelId       String?   @db.VarChar(20)
+  messageId       String?   @db.VarChar(20)
+  threadId        String?   @db.VarChar(20)
+  lastMessageId   String?   @db.VarChar(20)
+  openedAt        DateTime?
+  closedAt        DateTime?
+  winnerId        String?   @db.VarChar(20)
+  winnerMessageId String?   @db.VarChar(20)
+  winnerVotes     Int?
+  roleId          String?   @db.VarChar(20)
+  holderId        String?   @db.VarChar(20)
+  claimUntil      DateTime?
+  createdAt       DateTime  @default(now())
+}
+
+/// A member's entry in a week's challenge: their first image post in the
+/// thread (one per member). `votes`: counted at the end (the vote emoji,
+/// the bot and the author left out).
+model WeeklyChallengeEntry {
+  week            String   @db.VarChar(10)
+  discordUserId   String   @db.VarChar(20)
+  discordUserName String   @db.VarChar(64)
+  messageId       String   @unique @db.VarChar(20)
+  postedAt        DateTime
+  votes           Int      @default(0)
+
+  @@id([week, discordUserId])
 }
