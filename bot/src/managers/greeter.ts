@@ -1,6 +1,5 @@
 import { greetingMessage, greetingSummary, type GreetedMember } from "../embeds/greetings.js";
 import { makeView, type View } from "../embeds/common.js";
-import { resolveLocale } from "../i18n/index.js";
 import { log } from "../log.js";
 import type { GreetingKind, GuildSettings } from "../site/schemas.js";
 import { classifyError, errorLabel, type Poster } from "./poster.js";
@@ -30,8 +29,6 @@ export const BURST_MAX = 5;
 export interface MemberEvent {
   guildId: string;
   guildName: string;
-  /** Discord's preferred locale of the server, the fallback language. */
-  guildLocale: string | null;
   memberCount: number;
   member: GreetedMember;
 }
@@ -57,7 +54,7 @@ interface Window {
   held: number;
   /** ...but only the first few are kept, to greet them one by one. */
   queue: MemberEvent[];
-  /** Last event, for the server's name and language in a summary. */
+  /** Last event, for the server's name in a summary. */
   last: MemberEvent;
   timer: NodeJS.Timeout;
 }
@@ -166,7 +163,7 @@ export class Greeter {
       await this.fail(kind, event.guildId);
       return;
     }
-    const view = makeView(resolveLocale(settings.locale, event.guildLocale), this.deps.siteUrl, `greeting-${kind}`);
+    const view = makeView(this.deps.siteUrl, `greeting-${kind}`);
     try {
       await this.deps.poster.post(channelId, build(view, settings));
     } catch (error) {

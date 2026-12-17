@@ -1,5 +1,4 @@
 import { MessageFlags } from "discord.js";
-import { eventT } from "../community/i18n.js";
 import { lanePages, mergePicks, parseTierVoteId, pickerReply, MAX_PICKS, TIER_VOTE_PREFIX } from "../community/tier-vote.js";
 import type { ComponentHandler, Context } from "../discord/types.js";
 import { communityEventsApi } from "../site/community-events.js";
@@ -16,7 +15,7 @@ import { communityEventsApi } from "../site/community-events.js";
 export const tierVoteHandler: ComponentHandler = {
   prefix: TIER_VOTE_PREFIX,
   async handle(interaction, ctx, args) {
-    const view: Context = { ...ctx, t: (key, vars) => eventT(ctx.locale, key, vars) };
+    const view: Context = ctx;
     const action = parseTierVoteId(args);
     const community = ctx.services.config.SUPPORT_GUILD_ID;
     const site = ctx.services.site;

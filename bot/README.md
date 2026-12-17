@@ -2,8 +2,7 @@
 
 The Discord companion of [mlbbdex.com](https://mlbbdex.com): hero sheets,
 measured builds and counters, tier lists, patch notes, announcements, and the
-site's daily MLBBdle and quiz, in English, French, Italian, Spanish and
-Indonesian. Free, with no paid tier.
+site's daily MLBBdle and quiz, in English. Free, with no paid tier.
 
 Its own package, separate from the site: own `package.json`, lockfile and
 Docker image. It has **no database**: game data comes from the site's public
@@ -20,7 +19,7 @@ src/shard.ts      one gateway connection per shard: interactions, joins, leaves,
                   welcome and goodbye messages (member events reach shards only)
 src/commands/     one file per slash command (+ its buttons and menus)
 src/embeds/       pure embed builders, tested without Discord
-src/i18n/         one JSON per language: command names, options, replies
+src/i18n/         en.json: every text (command names, options, replies, posts), English only
 src/site/         public API client (cached), internal API client (signed)
 src/security/     HMAC signing and verification
 src/http/         the internal server the site calls
@@ -45,8 +44,12 @@ src/games/        MLBBdle comparison, quiz rounds, nicknames, server time
 - **Replies within 3 s**: every command is deferred first; autocomplete has
   a 2.5 s deadline. The lists most commands read (heroes, rankings,
   patches, items) are loaded when a shard starts and every 10 minutes, so
-  a command rarely waits on the site. The reply language is the server's
-  setting, else the member's Discord language, else English.
+  a command rarely waits on the site. Everything is in English (no
+  per-server or per-member language).
+- **Startup reads retried**: open `/lfg` posts, tickets and the temporary
+  voice channel sweep are read from the site in the background once a shard
+  is ready, tried again with backoff (up to every 30 s, for 10 minutes)
+  while the site restarts during a deploy.
 - **Status line**: rotates every 5 minutes between "Watching /help ·
   mlbbdex.com", "Playing /mlbbdle daily" and, from 25 servers, the server
   count; set again after every reconnect.
@@ -70,7 +73,7 @@ fall back to the written analysis, or to a link to the page on the site.
 cd bot
 npm install
 cp .env.example .env          # DISCORD_TOKEN and DISCORD_CLIENT_ID at least
-npm run deploy-commands       # once, and after any command or translation change
+npm run deploy-commands       # once, and after any command name or description change
 npm run dev                   # build, then start the manager and its shards
 ```
 
@@ -101,7 +104,7 @@ published on the host).
 | `GET /internal/guilds/:id/manageable?user=<id>` | `{manageable}` |
 | `GET /internal/guilds/:id/channels` | Channels the bot can post in, and roles, for the dashboard |
 | `POST /internal/announcements/flush` | Deliver pending announcements now (answers 202) |
-| `POST /internal/test-post` | `{guildId, channelId, locale}`: posts a test embed; with `kind` (`welcome`/`goodbye`), `message`, `member`, `guildName`, `memberCount`: that message, pinging nobody |
+| `POST /internal/test-post` | `{guildId, channelId}`: posts a test embed; with `kind` (`welcome`/`goodbye`), `message`, `member`, `guildName`, `memberCount`: that message, pinging nobody |
 | `GET /internal/stats` | Shards, ping, server count, uptime, memory |
 
 Every `/internal/*` request carries `X-MLBBDex-Timestamp` (unix seconds) and
@@ -131,7 +134,7 @@ address is rate limited. The bot signs its calls to the site the same way.
 
 - Posted by the shard on `guildMemberAdd` / `guildMemberRemove`, in the
   channel and with the text the server set on the dashboard (or the default
-  text in its language). Placeholders: `{user}`, `{username}`, `{server}`,
+  English text). Placeholders: `{user}`, `{username}`, `{server}`,
   `{count}`; on a goodbye `{user}` is the plain name.
 - The owner's text cannot ping: @everyone/@here are broken, role and user
   mentions removed, and `allowed_mentions` lets through the newcomer alone
@@ -151,8 +154,8 @@ npm run build
 docker build .
 ```
 
-The tests run offline: signing (replay, skew, tamper), translation
-completeness, option parsing, embed builders, delivery retries and backoff,
+The tests run offline: signing (replay, skew, tamper), the English
+texts (Discord's limits, no localizations, every key used present), option parsing, embed builders, delivery retries and backoff,
 the bot-list poster, the internal server, welcome and goodbye messages
 (rendering, sanitising, raid coalescing), and parity of the nickname styles
 with the site's `src/lib/nicknames.ts`.

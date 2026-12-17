@@ -1,77 +1,106 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { COMMANDS, SUPPORT_COMMANDS } from "../src/commands/index.js";
 import { HELP_ORDER } from "../src/commands/help.js";
-import { DISCORD_LOCALES, LOCALES, MESSAGES, leafKeys, resolveLocale, t } from "../src/i18n/index.js";
+import { formatNumber, formatPercent, hasText, leafKeys, MESSAGES, t } from "../src/i18n/index.js";
 
 /**
- * Localization completeness: a command, an option or a reply missing in one
- * language would show English to that language's players (or a raw key).
+ * The bot speaks English only: every command, option, choice and reply comes
+ * from `src/i18n/en.json`, with no localizations sent to Discord.
  */
 
-const enKeys = leafKeys(MESSAGES.en).sort();
-const discordLocales = LOCALES.flatMap((l) => DISCORD_LOCALES[l]);
-// Discord's rule for command and option names (lower case where the script has case).
-const NAME = /^[-_\p{L}\p{N}\p{sc=Deva}\p{sc=Thai}]{1,32}$/u;
+// Discord's rule for command and option names: lower case, 1 to 32 characters.
+const NAME = /^[-_a-z0-9]{1,32}$/;
 
-describe("translations", () => {
-  for (const locale of LOCALES) {
-    it(`${locale} has exactly the English keys`, () => {
-      const keys = leafKeys(MESSAGES[locale]).sort();
-      expect(keys.filter((k) => !enKeys.includes(k)), "keys unknown to English").toEqual([]);
-      expect(enKeys.filter((k) => !keys.includes(k)), "keys missing").toEqual([]);
-    });
+type Json = Record<string, unknown>;
+type Option = Json & { name: string; description: string; options?: Option[]; choices?: { name: string; value: unknown }[] };
 
-    it(`${locale} has no empty text and keeps every placeholder`, () => {
-      for (const key of enKeys) {
-        const text = t(locale, key);
-        expect(text.trim(), key).not.toBe("");
-        const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
-        expect(placeholders(text), key).toEqual(placeholders(t("en", key)));
-      }
-    });
+const built = [...COMMANDS, ...SUPPORT_COMMANDS].map((c) => c.data() as unknown as Option);
+
+function walkOptions(options: Option[] | undefined, visit: (o: Option, path: string) => void, path: string): void {
+  for (const o of options ?? []) {
+    visit(o, `${path} ${o.name}`);
+    walkOptions(o.options, visit, `${path} ${o.name}`);
   }
+}
 
-  it("valid command and option names in every language", () => {
-    for (const locale of LOCALES) {
-      const commands = MESSAGES[locale].commands as Record<string, { name: string; options?: Record<string, { name: string }> }>;
-      for (const [key, c] of Object.entries(commands)) {
-        expect(c.name, `${locale} ${key}`).toMatch(NAME);
-        expect(c.name, `${locale} ${key}`).toBe(c.name.toLowerCase());
-        for (const o of Object.values(c.options ?? {})) {
-          expect(o.name).toMatch(NAME);
-          expect(o.name).toBe(o.name.toLowerCase());
-        }
+describe("English texts", () => {
+  it("has no empty text", () => {
+    for (const key of leafKeys(MESSAGES)) expect(t(key).trim(), key).not.toBe("");
+  });
+
+  it("fills placeholders, and shows the key when a text is missing", () => {
+    expect(t("ui.build.title", { hero: "Layla" })).toBe("Layla: builds");
+    expect(t("does.not.exist")).toBe("does.not.exist");
+  });
+
+  it("formats numbers, rates and dates in English", () => {
+    expect(formatNumber(1234.5, 1)).toBe("1,234.5");
+    expect(formatPercent(52.3)).toBe("52.3%");
+    expect(formatPercent(null)).toBe("—");
+  });
+
+  it("knows every literal key the code asks for", () => {
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        const path = join(dir, name);
+        if (statSync(path).isDirectory()) walk(path);
+        else if (path.endsWith(".ts")) files.push(path);
+      }
+    };
+    walk(join(import.meta.dirname, "../src"));
+    const missing: string[] = [];
+    for (const file of files) {
+      const source = readFileSync(file, "utf8");
+      for (const m of source.matchAll(/\bt\(\s*"((?:commands|choices|ui|labels|community|events)\.[A-Za-z0-9_.]+)"/g)) {
+        if (!hasText(m[1]!)) missing.push(`${file}: ${m[1]}`);
       }
     }
+    expect(missing).toEqual([]);
   });
 });
 
 describe("commands", () => {
-  // The official server's own commands (registered there only) are held to the same rules, outside /help.
-  const built = [...COMMANDS, ...SUPPORT_COMMANDS].map((c) => c.data());
-
-  it("every command has an i18n entry and a /help line", () => {
-    const keys = Object.keys(MESSAGES.en.commands as object);
+  it("every command has an entry in en.json and a /help line", () => {
+    const keys = Object.keys(MESSAGES.commands as object);
     for (const c of [...COMMANDS, ...SUPPORT_COMMANDS]) expect(keys).toContain(c.key);
     for (const key of keys) expect([...COMMANDS, ...SUPPORT_COMMANDS].map((c) => c.key)).toContain(key);
     for (const c of COMMANDS) if (c.key !== "help") expect(HELP_ORDER).toContain(c.key);
   });
 
-  it("every name, description, option and choice is localized for every Discord locale", () => {
+  it("every command, option and choice has an English name and description within Discord's limits", () => {
     for (const cmd of built) {
-      for (const field of ["name_localizations", "description_localizations"] as const) {
-        expect(Object.keys(cmd[field] ?? {}).sort(), `${cmd.name} ${field}`).toEqual([...discordLocales].sort());
-      }
-      for (const option of cmd.options ?? []) {
-        expect(Object.keys(option.name_localizations ?? {}).sort(), `${cmd.name}.${option.name}`).toEqual([...discordLocales].sort());
-        expect(Object.keys(option.description_localizations ?? {}).sort()).toEqual([...discordLocales].sort());
-        for (const choice of ("choices" in option ? option.choices : undefined) ?? []) {
-          expect(Object.keys(choice.name_localizations ?? {}).sort(), `${cmd.name}.${option.name}=${choice.value}`).toEqual(
-            [...discordLocales].sort(),
-          );
-        }
-      }
+      expect(cmd.name).toMatch(NAME);
+      expect(cmd.description.length, cmd.name).toBeGreaterThan(0);
+      expect(cmd.description.length, cmd.name).toBeLessThanOrEqual(100);
+      walkOptions(
+        cmd.options,
+        (o, path) => {
+          expect(o.name, path).toMatch(NAME);
+          expect(o.description.length, path).toBeGreaterThan(0);
+          expect(o.description.length, path).toBeLessThanOrEqual(100);
+          for (const choice of o.choices ?? []) {
+            expect(choice.name.length, `${path}=${String(choice.value)}`).toBeGreaterThan(0);
+            expect(choice.name.length, `${path}=${String(choice.value)}`).toBeLessThanOrEqual(100);
+          }
+        },
+        cmd.name,
+      );
     }
+  });
+
+  it("sends no localizations to Discord", () => {
+    for (const cmd of built) expect(JSON.stringify(cmd), cmd.name).not.toMatch(/_localizations"\s*:\s*\{\s*"/);
+  });
+
+  it("uses the English names: /predictions, not /pronostics", () => {
+    const names = built.map((c) => c.name);
+    expect(names).toContain("predictions");
+    expect(names).toContain("community");
+    expect(names).toContain("leaderboard");
+    expect(names).not.toContain("pronostics");
   });
 
   it("names are unique and within Discord's per-command size", () => {
@@ -83,30 +112,12 @@ describe("commands", () => {
         if (x && typeof x === "object") {
           for (const [k, v] of Object.entries(x)) {
             if (["name", "description", "value"].includes(k) && typeof v === "string") total += v.length;
-            else if (k.endsWith("_localizations") && v) total += Object.values(v as Record<string, string>).join("").length;
             else walk(v);
           }
         }
       };
       walk(cmd);
       expect(total, cmd.name).toBeLessThan(8000);
-      expect(cmd.description.length).toBeLessThanOrEqual(100);
     }
-  });
-});
-
-describe("reply language", () => {
-  it("prefers the server setting, then the member's language, then English", () => {
-    expect(resolveLocale("fr", "es-ES")).toBe("fr");
-    expect(resolveLocale(null, "es-419")).toBe("es");
-    expect(resolveLocale(undefined, "id")).toBe("id");
-    expect(resolveLocale(null, "en-GB")).toBe("en");
-    expect(resolveLocale(null, "ja")).toBe("en");
-    expect(resolveLocale("de", "it")).toBe("it");
-  });
-
-  it("fills placeholders and falls back to English, then to the key", () => {
-    expect(t("fr", "ui.build.title", { hero: "Layla" })).toBe("Layla : builds");
-    expect(t("fr", "does.not.exist")).toBe("does.not.exist");
   });
 });

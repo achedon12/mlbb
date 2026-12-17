@@ -89,7 +89,7 @@ export const profile: Command = {
     }
     let card: ProfileCard | "siteDown";
     try {
-      card = await site.profileCard(target.id, interaction.user.id, ctx.locale);
+      card = await site.profileCard(target.id, interaction.user.id);
     } catch (error) {
       if (!(error instanceof SiteUnavailableError) && !(error instanceof NotFoundError)) throw error;
       card = "siteDown";

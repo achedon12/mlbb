@@ -1,6 +1,5 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { z } from "zod";
-import { isLocale, type Locale } from "../i18n/index.js";
 import { log } from "../log.js";
 import { linkedRolesBody, type LinkedRolesInput, type LinkedRolesResult } from "../managers/linked-roles.js";
 import { ReplayGuard, SIGNATURE_HEADER, TIMESTAMP_HEADER, verify } from "../security/signing.js";
@@ -47,11 +46,11 @@ export interface InternalApi {
   /** The dashboard saved this server: its shard forgets the settings and role menus it cached. */
   refresh(guildId: string): Promise<void>;
   /** Posts a role menu's message, or edits the one already posted. */
-  publishRoleMenu(guildId: string, locale: Locale, menu: RoleMenu): Promise<{ ok: boolean; messageId?: string; channelId?: string; error?: string }>;
+  publishRoleMenu(guildId: string, menu: RoleMenu): Promise<{ ok: boolean; messageId?: string; channelId?: string; error?: string }>;
   /** Deletes a deleted menu's message, in a channel of that server. */
   removeRoleMenu(guildId: string, channelId: string, messageId: string): Promise<{ ok: boolean }>;
   /** Without `greeting`, the announcement test post. */
-  testPost(guildId: string, channelId: string, locale: Locale, greeting?: GreetingTest): Promise<{ ok: boolean; error?: string }>;
+  testPost(guildId: string, channelId: string, greeting?: GreetingTest): Promise<{ ok: boolean; error?: string }>;
   stats(): Promise<unknown>;
   /** Linked roles in the official server; null when no official server is configured. */
   linkedRoles(input: LinkedRolesInput): Promise<LinkedRolesResult | null>;
@@ -72,7 +71,8 @@ class HttpError extends Error {
 const target = {
   guildId: z.string().regex(SNOWFLAKE),
   channelId: z.string().regex(SNOWFLAKE),
-  locale: z.string().optional(),
+  // Sent by sites from before the bot was English-only; ignored.
+  locale: z.string().max(10).optional(),
 };
 /** `kind` absent: the announcement test, as before greetings existed. */
 const testPostBody = z.union([
@@ -94,7 +94,8 @@ const testPostBody = z.union([
     .strict(),
 ]);
 
-const publishBody = z.object({ locale: z.string().optional(), menu: roleMenu }).strict();
+// `locale`: sent by sites from before the bot was English-only; ignored.
+const publishBody = z.object({ locale: z.string().max(10).optional(), menu: roleMenu }).strict();
 const removeBody = z.object({ channelId: z.string().regex(SNOWFLAKE), messageId: z.string().regex(SNOWFLAKE) }).strict();
 
 function parseBody<T>(body: string, schema: z.ZodType<T>): T {
@@ -228,8 +229,8 @@ export function createInternalServer({ secret: given, api, now = Date.now }: Ser
         return send(res, 202, { accepted: true });
       }
       if (third === "role-menus" && fourth === "publish" && parts.length === 5) {
-        const { locale, menu } = parseBody(body, publishBody);
-        return send(res, 200, await api.publishRoleMenu(second, isLocale(locale) ? locale : "en", menu));
+        const { menu } = parseBody(body, publishBody);
+        return send(res, 200, await api.publishRoleMenu(second, menu));
       }
       if (third === "role-menus" && fourth === "remove" && parts.length === 5) {
         const { channelId, messageId } = parseBody(body, removeBody);
@@ -250,10 +251,9 @@ export function createInternalServer({ secret: given, api, now = Date.now }: Ser
       }
       const parsed = testPostBody.safeParse(json);
       if (!parsed.success) throw new HttpError(400, "invalid_body");
-      const { guildId, channelId, locale: given, ...rest } = parsed.data;
-      const locale = isLocale(given) ? given : "en";
+      const { guildId, channelId, locale: _ignored, ...rest } = parsed.data;
       const greeting = "member" in rest ? rest : undefined;
-      return send(res, 200, await api.testPost(guildId, channelId, locale, greeting));
+      return send(res, 200, await api.testPost(guildId, channelId, greeting));
     }
     if (method === "POST" && first === "linked-roles" && parts.length === 2) {
       const result = await api.linkedRoles(parseBody(body, linkedRolesBody));

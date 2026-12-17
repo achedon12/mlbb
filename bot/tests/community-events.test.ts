@@ -3,7 +3,6 @@ import { COMPONENTS } from "../src/commands/index.js";
 import { countVotes, isImage, newEntries, pickWinner, roleChange, type Scored, type ThreadMessage } from "../src/community/challenge-entries.js";
 import { challengePost, winnerPost } from "../src/community/challenge-posts.js";
 import { CHALLENGES, hintHeroes, NO_REPEAT_WEEKS, pickChallenge } from "../src/community/challenges.js";
-import { EVENT_MESSAGES, eventView } from "../src/community/i18n.js";
 import type { DiscordRole, RoleApi } from "../src/community/roles.js";
 import {
   challengeCloseDue,
@@ -17,11 +16,12 @@ import {
   voteResultsDue,
 } from "../src/community/schedule.js";
 import { lanePages, mergePicks, parseTierVoteId, pickerReply, resultsPost, votePost, type VoteHero } from "../src/community/tier-vote.js";
-import { leafKeys, LOCALES } from "../src/i18n/index.js";
+import { makeView } from "../src/embeds/common.js";
+import { MESSAGES } from "../src/i18n/index.js";
 import { TierVoteChallengeManager, messageContentEnabled, type EventsDiscord } from "../src/managers/tier-vote-challenge.js";
 import type { ChallengeState, CommunityEventsApi, TierMonthState, TierResults } from "../src/site/community-events.js";
 
-const view = eventView("fr", "https://mlbbdex.com", "test");
+const view = makeView("https://mlbbdex.com", "test");
 const at = (iso: string) => Date.parse(iso);
 
 // ─────────────────────────────────────────────────────────────
@@ -90,13 +90,11 @@ describe("schedule", () => {
 // ─────────────────────────────────────────────────────────────
 
 describe("challenge list and rotation", () => {
-  it("has about thirty challenges, each with a text in every language", () => {
+  it("has about thirty challenges, each with its text", () => {
     expect(CHALLENGES.length).toBeGreaterThanOrEqual(30);
     expect(new Set(CHALLENGES.map((c) => c.id)).size).toBe(CHALLENGES.length);
-    for (const locale of LOCALES) {
-      const texts = EVENT_MESSAGES[locale].challenges as Record<string, string>;
-      expect(Object.keys(texts).sort(), locale).toEqual(CHALLENGES.map((c) => c.id).sort());
-    }
+    const texts = (MESSAGES.events as { challenges: Record<string, string> }).challenges;
+    expect(Object.keys(texts).sort()).toEqual(CHALLENGES.map((c) => c.id).sort());
   });
 
   it("never repeats a challenge within NO_REPEAT_WEEKS + 1 weeks, two years running", () => {
@@ -197,12 +195,12 @@ describe("challenge entries", () => {
   });
 
   it("posts the challenge and the result without pinging anyone but the winner", () => {
-    const post = challengePost(view, "2026-12-14", "underdog", ["Alpha"], "Défi de la semaine");
-    expect(post.embeds![0]!.description).toContain("48 %");
-    expect(post.embeds![0]!.description).toContain("Idées : Alpha");
+    const post = challengePost(view, "2026-12-14", "underdog", ["Alpha"], "Weekly challenge");
+    expect(post.embeds![0]!.description).toContain("48%");
+    expect(post.embeds![0]!.description).toContain("Ideas: Alpha");
     expect(post.embeds![0]!.url).toMatch(/#challenge-2026-12-14$/);
     expect(post.allowed_mentions).toEqual({ parse: [] });
-    const result = winnerPost(view, "2026-12-14", "1", "2", [scored("100", 5)], scored("100", 5), { name: "Défi de la semaine", id: "9" });
+    const result = winnerPost(view, "2026-12-14", "1", "2", [scored("100", 5)], scored("100", 5), { name: "Weekly challenge", id: "9" });
     expect(result.embeds![0]!.description).toContain("<@u100>");
     expect(result.embeds![0]!.description).toContain("<@&9>");
     expect(result.allowed_mentions).toEqual({ parse: [], users: ["u100"] });
@@ -245,7 +243,7 @@ describe("tier list vote", () => {
     const post = votePost(view, "2026-12");
     const [lanes] = post.components as { components: { custom_id?: string }[] }[];
     expect(lanes!.components.map((c) => c.custom_id)).toEqual(["ctv:l:2026-12:Gold", "ctv:l:2026-12:Exp", "ctv:l:2026-12:Mid", "ctv:l:2026-12:Jungle", "ctv:l:2026-12:Roam"]);
-    expect(post.embeds![0]!.title).toContain("décembre 2026");
+    expect(post.embeds![0]!.title).toContain("December 2026");
     const picker = pickerReply(view, "2026-12", "Exp", lanePages(heroes(42), "Exp"), ["h01", "h30"]);
     const rows = picker.components as unknown as { components: { custom_id: string; max_values?: number; options?: { value: string; default: boolean }[] }[] }[];
     expect(rows).toHaveLength(3);
@@ -263,25 +261,10 @@ describe("tier list vote", () => {
     };
     const post = resultsPost(view, results);
     expect(post.embeds![0]!.fields![0]!.value).toContain("**S** · Alpha");
-    expect(resultsPost(view, { month: "2026-12", voters: 0, lanes: [] }).embeds![0]!.description).toContain("Personne");
+    expect(resultsPost(view, { month: "2026-12", voters: 0, lanes: [] }).embeds![0]!.description).toContain("Nobody");
   });
 });
 
-describe("event texts", () => {
-  const en = leafKeys(EVENT_MESSAGES.en).sort();
-  for (const locale of LOCALES) {
-    it(`${locale} has exactly the English keys and placeholders`, () => {
-      expect(leafKeys(EVENT_MESSAGES[locale]).sort()).toEqual(en);
-      const vars = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
-      const v = eventView(locale, "https://mlbbdex.com", "t");
-      for (const key of en) {
-        const text = v.t(`events.${key}`);
-        expect(text.trim(), key).not.toBe("");
-        expect(vars(text), `${locale} ${key}`).toEqual(vars(eventView("en", "https://mlbbdex.com", "t").t(`events.${key}`)));
-      }
-    });
-  }
-});
 
 // ─────────────────────────────────────────────────────────────
 // The manager, against fakes
@@ -413,7 +396,6 @@ function setup(now: number) {
     api,
     discord,
     roles: roles.api,
-    locale: async () => "fr",
     ownsChannel: async (id) => id === VOTE_CHANNEL || id === CHALLENGE_CHANNEL,
     stats: async () => ({ rankings: [{ slug: "a", name: "Alpha", winRate: 44, banRate: 1, pickRate: 1 }], heroes: [] }),
     siteUrl: "https://mlbbdex.com",
@@ -478,7 +460,7 @@ describe("community events manager", () => {
     await s.fresh().challenge();
     expect(s.posted).toHaveLength(2);
     expect(s.posted[1]!.body.embeds![0]!.url).toMatch(/#challenge-2026-12-14-result$/);
-    expect(s.roles.calls).toEqual(["create Défi de la semaine", "move 500000000000000009 9", "add 300000000000000002"]);
+    expect(s.roles.calls).toEqual(["create Weekly challenge", "move 500000000000000009 9", "add 300000000000000002"]);
     expect(s.role()).toEqual({ roleId: "500000000000000009", holderId: "300000000000000002" });
     expect(s.weeks.get("2026-12-14")?.closed).toBe(true);
   });

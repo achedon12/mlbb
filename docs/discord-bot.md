@@ -117,9 +117,9 @@ Everything is free: no plans, no paywall, no payment code.
 
 ## Data model (Prisma)
 
-- `Guild`: id (Discord snowflake, PK), name, icon, memberCount, locale
-  (one of fr/en/it/es/id, default from the server's preferred locale),
-  joinedAt, leftAt (nullable), updatedAt.
+- `Guild`: id (Discord snowflake, PK), name, icon, memberCount,
+  joinedAt, leftAt (nullable), updatedAt. No language: the bot speaks
+  English only.
 - `GuildSettings` (1:1 Guild): for each announcement type —
   `patches`, `skins`, `events`, `advanceServer`, `esports` — a channel id
   (nullable = off) and an optional role id to mention; `dailyMlbbdleChannelId`,
@@ -147,7 +147,7 @@ Everything is free: no plans, no paywall, no payment code.
 - `TempVoiceHub`: id, guildId (cascade), channelId (a voice channel of the
   server; unique per server), userLimit (0 to 99, 0 = none), nameTemplate
   (≤ 80, `{user}` for the member's display name, null = the bot's default
-  name in the server's language). At most 5 per server.
+  name, in English). At most 5 per server.
 - `TempVoiceChannel`: channelId (PK), guildId (cascade), hubChannelId,
   ownerId, createdAt: a voice channel the bot created from a hub, kept
   until it is deleted, so that a restart finds it again.
@@ -168,7 +168,7 @@ Everything is free: no plans, no paywall, no payment code.
 
 ## Internal API (site, `/api/bot/*`, HMAC-signed)
 
-- `POST /api/bot/guilds/sync` — `{ full: boolean, guilds: [{id,name,icon,memberCount,locale}] }`.
+- `POST /api/bot/guilds/sync` — `{ full: boolean, guilds: [{id,name,icon,memberCount}] }`.
   Full sync on bot ready marks absent guilds as left.
 - `POST /api/bot/guilds/:id/join`, `POST /api/bot/guilds/:id/leave`.
 - `GET  /api/bot/guilds/:id/settings` → settings (defaults if none),
@@ -240,7 +240,7 @@ Everything is free: no plans, no paywall, no payment code.
   skill) and quiz rounds, computed with `src/lib/mlbbdle.ts` / `quiz.ts`
   exactly like the site, so Discord and site share the same daily puzzle.
 - `GET  /api/bot/daily/guilds?hour=0..23[&after=<guild id>]` →
-  `{ hour, guilds: [{guildId, locale, dailyMlbbdleChannelId, dailyQuizChannelId, …one per game}], next }`:
+  `{ hour, guilds: [{guildId, dailyMlbbdleChannelId, dailyQuizChannelId, …one per game}], next }`:
   the servers whose daily post goes out at that hour, a thousand per page
   (`next` = the `after` of the following page, null on the last). The
   bot's hourly round reads this, never every server's settings.
@@ -277,7 +277,7 @@ Everything is free: no plans, no paywall, no payment code.
   shard holding the server forgets its settings, role menus and the
   managers it looked up, so a save applies at once instead of within the
   2-minute cache.
-- `POST /internal/guilds/:id/role-menus/publish` `{locale, menu}` →
+- `POST /internal/guilds/:id/role-menus/publish` `{menu}` →
   `{ok, messageId, channelId}` or `{ok: false, error}` (`channel_not_available`,
   `missing_permissions`, `invalid_menu`): posts the menu's message, or
   edits the one already posted (posted again if it was deleted; a new one
@@ -287,7 +287,7 @@ Everything is free: no plans, no paywall, no payment code.
   deletes a deleted menu's message, in a channel of that server only.
 - `POST /internal/announcements/flush` → deliver pending now (called by the
   site after it creates announcements).
-- `POST /internal/test-post` `{guildId, channelId, locale}` → posts a test
+- `POST /internal/test-post` `{guildId, channelId}` → posts a test
   embed (the dashboard "send a test" button). With `kind: "welcome"|"goodbye"`,
   `message` (the text being edited, or null), `member` `{id, username, avatar}`
   (the dashboard user), `guildName` and `memberCount` (from the site's
@@ -299,12 +299,19 @@ Everything is free: no plans, no paywall, no payment code.
 
 ## Commands
 
-Every name, description and option has localizations for en (default), fr,
-it, es-ES, id (`setNameLocalizations` / `setDescriptionLocalizations`),
-from `bot/src/i18n/<locale>.json`. Replies use the server's locale setting,
-falling back to the interaction locale, then English. Every reply embed
-links back to the matching mlbbdex.com page (with the locale prefix and a
+The bot speaks English only. Every command, option and choice has an
+English name and description and no localizations; every reply, embed,
+button, menu, modal and automatic post is in English too. All the texts
+live in one file, `bot/src/i18n/en.json`, read with `t("ui.…")`. There is
+no per-server or per-member language. Every reply embed links back to the
+matching mlbbdex.com page (under `/en`, with a
 `?utm_source=discord&utm_medium=bot` tag so Matomo counts it as a campaign).
+
+At startup, the shard's one-shot site reads (open `/lfg` posts, tickets,
+the temporary voice channel sweep, the partial guild sync) run in the
+background and are tried again with backoff (5 s, 10 s, 20 s, then every
+30 s, for up to 10 minutes) when the site is unavailable, as it is for a
+moment during a deploy (`bot/src/managers/startup-retry.ts`).
 
 - `/hero <name>` — role, lanes, tier, win/pick/ban, best build, emblem,
   spells, combos; buttons: Build · Counters · Skins · Open on MLBBDex.
@@ -329,12 +336,12 @@ links back to the matching mlbbdex.com page (with the locale prefix and a
 - `/setup` — link to this server's dashboard page (ManageGuild only).
 - `/help` — an overview, then one page per family (Heroes & builds, Meta,
   Patch & news, Games, Tools, Server setup) switched with a select menu,
-  each command with a localized example; links: add to server, support
+  each command with an example; links: add to server, support
   server, website, vote on top.gg.
 - `/invite`, `/about` (version, servers, online since; links: invite, site,
   support server, vote, privacy).
 
-Autocomplete everywhere a hero/item/emblem/spell is asked, localized names.
+Autocomplete everywhere a hero/item/emblem/spell is asked, English names.
 All replies within 3 s (defer when calling the site; the main lists are
 warmed at start and every 10 minutes). Errors are a friendly embed, never a
 stack trace: a name that matches nothing gets "did you mean …?" with the
@@ -398,8 +405,7 @@ resvg), Rajdhani (SIL OFL, `public/fonts`), the emblems of
 `public/visuels/rangs` and the hero artworks of `public/visuels/heros`
 converted by sharp. The avatar (Moonton's CDN only) and the flag (Twemoji)
 are fetched with a short timeout; without them the card shows initials and
-the country code. Labels come from the site's catalogue in the server's bot
-language. A drawn card stays ten minutes in memory (keyed by the figures'
+the country code. Labels come from the site's catalogue, in English. A drawn card stays ten minutes in memory (keyed by the figures'
 date, the options and the language, forty at most), two draws run at a
 time, one draw is given up after 20 s. Per member typing the command: four
 a minute.
@@ -517,10 +523,10 @@ always reach the same shard), to the channel the server chose, as a small
 gold embed (the newcomer's avatar as thumbnail on a welcome).
 
 - Text: the owner's (up to 500 characters) or the default one in the
-  server's language (`ui.greetings` in the bot's i18n). Placeholders:
+  English one (`ui.greetings` in `bot/src/i18n/en.json`). Placeholders:
   `{user}` (a mention on a welcome, the plain name on a goodbye: someone
   who left is never pinged), `{username}`, `{server}`, `{count}` (member
-  count, formatted for the language).
+  count, formatted in English).
 - Safety: in the owner's text @everyone and @here are broken and role and
   user mentions removed; the names filled in are escaped; the welcome
   carries the newcomer's mention in `content` with `allowed_mentions` set
@@ -602,8 +608,8 @@ with its `rank_*` emojis).
 - Custom ids: `rolemenu:<menu id>` (select) and `rolemenu:<menu id>:clear`
   (button). The pick is acknowledged by re-sending the message's own
   components, which resets the menu on the member's screen (picking the
-  same role later still reaches the bot); the answer is ephemeral, in the
-  server's language, roles shown as mentions (never pinging).
+  same role later still reaches the bot); the answer is ephemeral, in
+  English, roles shown as mentions (never pinging).
 - Trust nothing in the interaction but which menu and which values: the
   bot reads the server's menus from the site (`GET
   /api/bot/guilds/:id/role-menus`, 2-minute cache per shard, forgotten
@@ -656,7 +662,7 @@ with its `rank_*` emojis).
   voice channels, e.g. "Custom games" with a limit of 10 and "Ranked"
   with 5) gets a voice channel of their own, created right below the hub
   in its category, named from the hub's template (`{user}` = their display
-  name; default "🎯 {user}'s lobby" in the server's language, clipped to
+  name; default "🎯 {user}'s lobby", clipped to
   100 characters), with the hub's user limit; the bot moves them in and
   deletes the channel once the last member leaves. The hub stays.
 - Intent `GuildVoiceStates` (not privileged); the voice state cache is on
@@ -782,7 +788,7 @@ server refused (`bot/src/discord/support.ts`).
 - Patch threads: when the patch announcement is delivered to the official
   server (its announcement settings must include patches), the manager
   opens a thread on that message, or in the configured channel with a link
-  to it, named "Patch X.Y.Z: buffed or nerfed?" in the server's language,
+  to it, named "Patch X.Y.Z: buffed or nerfed?",
   and posts a native poll on the patch's buffed heroes (from the site's
   patch data, in the notes' order, 10 at most; none below 2) for 48 hours.
   `patchThreadVersion` is written before the thread is made, so a restart
@@ -816,8 +822,7 @@ the site needs no id of its own, the bot owns everything guild-specific.
   starts; the site refuses it after. At the start the post loses its
   buttons; with the result it shows the winner, the split per team and how
   many were right. 1 point for the winner, 2 more for the exact score; no
-  stake, no currency. `/predictions leaderboard` (`/pronostics classement`
-  in French), registered for that server alone with the other official
+  stake, no currency. `/predictions leaderboard`, registered for that server alone with the other official
   server commands (`discord/community.ts`), shows the tournament's
   board; one is posted after each match day (Paris days), and at the end
   the first place gets an "Oracle of <tournament>" role (created if
@@ -847,7 +852,7 @@ the site needs no id of its own, the bot owns everything guild-specific.
   llms.txt; linked from the header/menus and footer.
 - `/[locale]/bot/dashboard` — login with Discord, list of the user's
   manageable servers (and "add the bot" for the others), per-server form:
-  language, announcement channels + role per type, daily games channel and
+  announcement channels + role per type, daily games channel and
   hour, welcome and goodbye messages (on/off, channel, optional text with
   the placeholders and a live preview), auto-roles (on/off, up to 3 roles
   for members and 3 for bots, a warning when the bot lacks Manage Roles or
@@ -860,8 +865,7 @@ the site needs no id of its own, the bot owns everything guild-specific.
     shard not ready, failing settings, failed deliveries, error rate of 5 %
     or more, failed or old backup), the bot's health, the main figures;
   - `/servers`: every server, searched by name or id, filtered (present,
-    failing, left), sorted and paged by the database; joins, leaves and
-    languages. `/servers/[id]`: one server's settings (read only), use
+    failing, left), sorted and paged by the database; joins and leaves. `/servers/[id]`: one server's settings (read only), use
     over 30 days and latest posts;
   - `/commands`: commands per bucket, errors, p95, users' languages, most
     active servers;
@@ -1045,8 +1049,10 @@ deployment without the bot.
 - Site: unit tests for HMAC signing/verification (replay, skew, tamper),
   OAuth state/PKCE, settings validation, announcement detection
   idempotence, daily puzzle parity with the site, leaderboard ranking.
-- Bot: unit tests for command option parsing, localization completeness
-  (every command has every locale, every i18n key in every file),
+- Bot: unit tests for command option parsing, the English texts (every
+  command, option and choice named and described within Discord's limits,
+  no localizations, every key the code uses present in `en.json`), the
+  startup retries,
   embed builders, signing, delivery retry/backoff, listing poster, and the
   welcome and goodbye messages (placeholders, sanitising, allowed
   mentions, raid coalescing with fake timers, failing channels, intents),

@@ -1,7 +1,7 @@
 import type { RESTPostAPIChannelMessageJSONBody } from "discord.js";
 import { baseEmbed, clip, COLORS, plain, withDex, type View } from "../embeds/common.js";
 import type { WeeklyEntry } from "../site/predictions.js";
-import { dayLabel } from "./predictions.js";
+import { matchDayLabel } from "./predictions.js";
 
 /**
  * The week's champions of the daily games in the official server, pure:
@@ -76,7 +76,7 @@ const MEDALS = ["🥇", "🥈", "🥉"];
 /** The Monday post: last week's leaderboard, streaks, and the champions. */
 export function weeklyPost(view: View, week: string, entries: WeeklyEntry[], winners: WeeklyEntry[], role: { name: string; id: string | null }): RESTPostAPIChannelMessageJSONBody {
   const roleText = role.id ? `<@&${role.id}>` : `**${plain(role.name)}**`;
-  const range = { from: dayLabel(view.locale, week), to: dayLabel(view.locale, shiftDay(week, 6)) };
+  const range = { from: matchDayLabel(week), to: matchDayLabel(shiftDay(week, 6)) };
   const lines = entries.length
     ? [
         winners.length

@@ -1,11 +1,9 @@
 import { ApplicationFlags, RESTJSONErrorCodes, Routes, type REST, type RESTPostAPIChannelMessageJSONBody } from "discord.js";
-import { COLORS } from "../embeds/common.js";
-import { type Locale } from "../i18n/index.js";
+import { COLORS, makeView } from "../embeds/common.js";
 import { log } from "../log.js";
 import { compareIds, countVotes, newEntries, pickWinner, roleChange, VOTE_EMOJI, type Entry, type Scored, type ThreadMessage } from "../community/challenge-entries.js";
 import { challengeMarker, challengePost, threadName, winnerPost } from "../community/challenge-posts.js";
 import { hintHeroes, pickChallenge, type HintHero, type HintRanking } from "../community/challenges.js";
-import { eventView } from "../community/i18n.js";
 import { applyRotation, ensureRole, type RoleApi } from "../community/roles.js";
 import { challengeCloseDue, challengeCutoff, challengeOpenDue, voteOpenDue, voteResultsDue } from "../community/schedule.js";
 import { endedPost, laneButtonId, resultsPost, votePost } from "../community/tier-vote.js";
@@ -40,8 +38,6 @@ const QUIET_MS = 60 * 60_000;
 const BACKOFF_MS = 60 * 60_000;
 /** Pages of 100 thread messages read in one scan, at most. */
 const SCAN_PAGES = 20;
-/** The official server speaks French; its dashboard setting wins. */
-const FALLBACK_LOCALE: Locale = "fr";
 export const CHALLENGE_ROLE_COLOR = COLORS.violet;
 
 /** Discord refused for good (no access, channel or message gone); a site error never counts as one. */
@@ -124,7 +120,6 @@ export interface TierVoteChallengeDeps {
   api: CommunityEventsApi;
   discord: EventsDiscord;
   roles: RoleApi;
-  locale: () => Promise<string | null>;
   /** Whether a channel belongs to the official server and the bot may use it. */
   ownsChannel: (channelId: string) => Promise<boolean>;
   /** The site's live statistics and heroes, for the challenges that name heroes. */
@@ -208,10 +203,8 @@ export class TierVoteChallengeManager {
     return (this.backoff.get(topic) ?? 0) > this.now();
   }
 
-  private async view(campaign: string) {
-    const setting = await this.deps.locale().catch(() => null);
-    const locale = (["en", "fr", "it", "es", "id"] as const).find((l) => l === setting) ?? FALLBACK_LOCALE;
-    return eventView(locale, this.deps.siteUrl, campaign);
+  private view(campaign: string) {
+    return makeView(this.deps.siteUrl, campaign);
   }
 
   /** The channel, when it is the official server's and usable; else null, said once an hour. */
@@ -253,7 +246,7 @@ export class TierVoteChallengeManager {
     try {
       const marker = laneButtonId(month, "Gold");
       const existing = await this.findOwn(channelId, (m) => (m.components ?? []).some((row) => (row.components ?? []).some((c) => c.custom_id === marker)));
-      const id = existing ?? (await discord.post(channelId, votePost(await this.view("tier-vote"), month))).id;
+      const id = existing ?? (await discord.post(channelId, votePost(this.view("tier-vote"), month))).id;
       await api.opened(month, channelId, id);
       this.done.add(`vote:${month}`);
       log.info("tier list vote posted", { month, found: Boolean(existing) });
@@ -275,7 +268,7 @@ export class TierVoteChallengeManager {
     if (!channelId) return;
     if (!(await api.claimMonth(month, "close"))) return;
     try {
-      const view = await this.view("tier-vote");
+      const view = this.view("tier-vote");
       const results = await api.results(month);
       const marker = `#${month}`;
       const existing = await this.findOwn(channelId, (m) => (m.embeds ?? []).some((e) => e.url?.endsWith(marker)));
@@ -326,7 +319,7 @@ export class TierVoteChallengeManager {
     if (!channelId) return;
     if (!(await api.claimWeek(week, "open"))) return;
     try {
-      const view = await this.view("weekly-challenge");
+      const view = this.view("weekly-challenge");
       const challenge = pickChallenge(week, state.recent);
       let hints: string[] = [];
       if (challenge.hint) {
@@ -397,7 +390,7 @@ export class TierVoteChallengeManager {
     const threadId = state.week.threadId;
     const postedIn = state.week.channelId;
     try {
-      const view = await this.view("weekly-challenge");
+      const view = this.view("weekly-challenge");
       // The last entries before the cutoff, then the votes.
       if (threadId) {
         const open = this.open?.week === week ? this.open : { week, threadId, lastMessageId: state.week.lastMessageId, entered: new Set(state.entries.map((e) => e.discordUserId)), scannedAt: 0 };

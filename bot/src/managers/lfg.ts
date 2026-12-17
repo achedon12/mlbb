@@ -253,17 +253,13 @@ export class LfgManager {
   /**
    * After the shard is ready: the server's stored posts, the expired ones
    * closed (their message edited, then forgotten), the others watched again.
+   * Null without a store; throws when the site cannot be read, for the
+   * caller to try again (`retryStartup`): nothing was changed then.
    */
   async restore(guildId: string): Promise<{ restored: number; closed: number } | null> {
     const store = this.deps.store;
     if (!store) return null;
-    let stored: LfgPost[];
-    try {
-      stored = await store.list(guildId);
-    } catch (error) {
-      log.warn("lfg posts not read", { error });
-      return null;
-    }
+    const stored = await store.list(guildId);
     let restored = 0;
     let closed = 0;
     for (const post of stored) {

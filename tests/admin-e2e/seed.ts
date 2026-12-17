@@ -30,10 +30,10 @@ export default async function seed() {
       }
     }
     await db.query(
-      `INSERT INTO "Guild" ("id", "name", "memberCount", "locale", "joinedAt", "leftAt", "updatedAt")
+      `INSERT INTO "Guild" ("id", "name", "memberCount", "joinedAt", "leftAt", "updatedAt")
        SELECT (100000000000000000 + n)::text,
               CASE WHEN n = 1 THEN 'Land of Dawn, the very long server name that has to wrap on a phone' ELSE 'Server ' || n END,
-              n * 137, (ARRAY['fr','en','id','es'])[1 + n % 4], now() - n * interval '1 day',
+              n * 137, now() - n * interval '1 day',
               CASE WHEN n % 14 = 0 THEN now() - interval '2 days' END, now()
        FROM generate_series(1, 42) n`,
     );

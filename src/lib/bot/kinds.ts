@@ -2,15 +2,6 @@
  * Announcement types and daily games: plain constants, in their own module
  * so the dashboard's client component gets them without zod.
  */
-/**
- * The languages the bot speaks (`bot/src/i18n/locales.ts`), fewer than the
- * site's: a server's language is picked among these only. A server set to a
- * site language the bot lacks would see the dashboard promise replies the
- * bot cannot write.
- */
-export const BOT_LOCALES = ["en", "fr", "it", "es", "id"] as const;
-export type BotLocale = (typeof BOT_LOCALES)[number];
-
 export const ANNOUNCEMENT_TYPES = ["patches", "skins", "events", "advanceServer", "esports"] as const;
 export type AnnouncementType = (typeof ANNOUNCEMENT_TYPES)[number];
 
@@ -102,14 +93,8 @@ export const MAX_TEMP_VOICE_HUBS = 5;
 export const TEMP_VOICE_NAME_MAX = 80;
 export const TEMP_VOICE_MAX_USER_LIMIT = 99;
 export const TEMP_VOICE_PLACEHOLDER = "{user}";
-/** The bot's default name, per bot language, for the dashboard's preview (`bot/src/i18n/*.json`, `ui.tempVoice.defaultName`). */
-export const TEMP_VOICE_DEFAULT_NAMES: Record<BotLocale, string> = {
-  en: "🎯 {user}'s lobby",
-  fr: "🎯 Salon de {user}",
-  it: "🎯 Lobby di {user}",
-  es: "🎯 Sala de {user}",
-  id: "🎯 Lobi {user}",
-};
+/** The bot's default name, for the dashboard's preview (`bot/src/i18n/en.json`, `ui.tempVoice.defaultName`). */
+export const TEMP_VOICE_DEFAULT_NAME = "🎯 {user}'s lobby";
 
 /**
  * The name the bot gives a hub's channel, for the dashboard's preview:

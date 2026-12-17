@@ -32,7 +32,7 @@ function progressKey(guildId: string, userId: string, mode: Mode): string {
 async function loadDaily(ctx: Context): Promise<Daily | null> {
   if (!ctx.services.site) return null;
   try {
-    return await ctx.services.site.daily(dayUtc(), ctx.locale);
+    return await ctx.services.site.daily(dayUtc());
   } catch (error) {
     log.warn("daily puzzle unavailable", { error });
     return null;
@@ -163,7 +163,7 @@ export const mlbbdle: Command = {
     const focused = String(interaction.options.getFocused());
     // The roster of the daily puzzle when cached, else the public hero list:
     // the names are the same.
-    const daily = ctx.services.site ? await ctx.services.site.daily(dayUtc(), ctx.locale).catch(() => null) : null;
+    const daily = ctx.services.site ? await ctx.services.site.daily(dayUtc()).catch(() => null) : null;
     const list: { slug: string; name: string }[] = daily?.mlbbdle.roster ?? (await ctx.services.data.heroes());
     return toChoices(searchByName(list, focused));
   },

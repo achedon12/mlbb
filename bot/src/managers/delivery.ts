@@ -180,7 +180,7 @@ export class DeliveryService {
     summary: FlushSummary,
   ): Promise<void> {
     const base = { announcementId: a.id, guildId: target.guildId };
-    const message = announcementMessage(a.type, a.payload, target.locale, target.roleId, this.deps.siteUrl);
+    const message = announcementMessage(a.type, a.payload, target.roleId, this.deps.siteUrl);
     if (!message) {
       summary.failed++;
       reports.push({ ...base, status: "failed", error: "invalid payload" });

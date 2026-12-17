@@ -2,7 +2,7 @@ import { ButtonStyle, ComponentType, type APIActionRowComponent, type APICompone
 import { baseEmbed, clip, COLORS, plain, type View } from "../embeds/common.js";
 import { LANES, type Lane } from "../site/game-data.js";
 import { COMMUNITY_TIERS, type TierResults } from "../site/community-events.js";
-import { monthLabel } from "./i18n.js";
+import { monthLabel } from "../i18n/index.js";
 
 /**
  * The official server's monthly community tier list vote, pure: the custom
@@ -74,7 +74,7 @@ const laneName = (view: View, lane: string) => view.t(`events.lanes.${lane}`);
 /** The month's vote post: what it is, a button per lane. */
 export function votePost(view: View, month: string): RESTPostAPIChannelMessageJSONBody {
   const embed = baseEmbed(view, COLORS.brand)
-    .setTitle(clip(view.t("events.tierVote.title", { month: monthLabel(view.locale, month) }), 256))
+    .setTitle(clip(view.t("events.tierVote.title", { month: monthLabel(month) }), 256))
     .setURL(view.link(SITE_PATH))
     .setDescription(clip([view.t("events.tierVote.intro", { max: MAX_PICKS }), "", view.t("events.tierVote.howTo")].join("\n"), 4096));
   const lanes: APIActionRowComponent<APIComponentInMessageActionRow> = {
@@ -130,7 +130,7 @@ export function pickerReply(view: View, month: string, lane: Lane, pages: readon
 /** The month's results: per lane, the heroes named, by tier. */
 export function resultsPost(view: View, results: TierResults): RESTPostAPIChannelMessageJSONBody {
   const embed = baseEmbed(view, COLORS.brand)
-    .setTitle(clip(view.t("events.tierVote.resultsTitle", { month: monthLabel(view.locale, results.month) }), 256))
+    .setTitle(clip(view.t("events.tierVote.resultsTitle", { month: monthLabel(results.month) }), 256))
     // The month at the end of the link marks the post, found again after a restart.
     .setURL(`${view.link(SITE_PATH)}#${results.month}`);
   if (!results.voters) {

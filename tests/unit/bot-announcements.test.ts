@@ -12,7 +12,6 @@ import {
 } from "@/lib/bot/announcements";
 import { announcementSources } from "@/lib/bot/announcement-store";
 
-import { BOT_LOCALES } from "@/lib/bot/kinds";
 import { BOT_UPDATE_NOTES } from "@/lib/bot/updates";
 
 const TODAY = "2026-11-14";
@@ -123,7 +122,6 @@ describe("pending deliveries", () => {
   const announcement: StoredAnnouncement = { id: 7, type: "patches", key: "2.2.16", payload: {}, createdAt: new Date("2026-11-10T00:00:00Z") };
   const guild = (id: string, settings: GuildTarget["settings"], joinedAt = "2026-11-01T00:00:00Z"): GuildTarget => ({
     guildId: id,
-    locale: "fr",
     joinedAt: new Date(joinedAt),
     settings,
   });
@@ -139,7 +137,7 @@ describe("pending deliveries", () => {
     ];
     const pending = pendingTargets([announcement], guilds, new Set(["7|5"]));
     expect(pending).toHaveLength(1);
-    expect(pending[0].targets).toEqual([{ guildId: "1", channelId: "c1", roleId: "r1", locale: "fr" }]);
+    expect(pending[0].targets).toEqual([{ guildId: "1", channelId: "c1", roleId: "r1" }]);
   });
 
   it("caps one answer and leaves out announcements with nobody left", () => {
@@ -163,7 +161,7 @@ describe("bot updates", () => {
 
   it("goes to every server that did not turn it off, with or without settings", () => {
     const update: StoredAnnouncement = { id: 9, type: "botUpdates", key: "1.1.0", payload: {}, createdAt: new Date("2026-11-10T00:00:00Z") };
-    const guild = (guildId: string, settings: GuildTarget["settings"], joinedAt = "2026-11-01T00:00:00Z") => ({ guildId, locale: "en", joinedAt: new Date(joinedAt), settings });
+    const guild = (guildId: string, settings: GuildTarget["settings"], joinedAt = "2026-11-01T00:00:00Z") => ({ guildId, joinedAt: new Date(joinedAt), settings });
     const targets = pendingTargets(
       [update],
       [
@@ -183,16 +181,15 @@ describe("bot updates", () => {
     ]);
   });
 
-  it("has notes for the bot's current version, short and in each of its languages", () => {
+  it("has notes for the bot's current version, short, in English", () => {
     const { version } = JSON.parse(readFileSync("bot/package.json", "utf8")) as { version: string };
     expect(BOT_UPDATE_NOTES[0].version).toBe(version);
     expect(new Set(BOT_UPDATE_NOTES.map((n) => n.version)).size).toBe(BOT_UPDATE_NOTES.length);
     for (const n of BOT_UPDATE_NOTES) {
-      for (const locale of BOT_LOCALES) {
-        expect(n.items[locale].length).toBe(n.items.en.length);
-        expect(n.items[locale].length).toBeLessThanOrEqual(6);
-        for (const line of n.items[locale]) expect(line.length).toBeLessThanOrEqual(120);
-      }
+      expect(Object.keys(n.items)).toEqual(["en"]);
+      expect(n.items.en.length).toBeGreaterThan(0);
+      expect(n.items.en.length).toBeLessThanOrEqual(6);
+      for (const line of n.items.en) expect(line.length).toBeLessThanOrEqual(120);
     }
   });
 });

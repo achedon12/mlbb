@@ -371,6 +371,8 @@ export class TicketManager {
   /**
    * After a restart: the tickets read back, those whose channel is gone
    * marked deleted, the closed ones deleted when due (or scheduled).
+   * Throws when the site cannot be read, for the caller to try again
+   * (`retryStartup`); a second run picks up where the first stopped.
    */
   async restore(): Promise<void> {
     const list = await this.deps.store.list(this.deps.guildId);

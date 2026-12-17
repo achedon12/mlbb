@@ -7,7 +7,7 @@ import { resolveByName, searchByName, toChoices } from "../search.js";
 import { withDetails } from "./emblem.js";
 import { replyNotFound } from "./shared.js";
 
-const spells = (ctx: Context) => withDetails(SPELLS, () => ctx.services.data.spells(ctx.locale));
+const spells = (ctx: Context) => withDetails(SPELLS, () => ctx.services.data.spells());
 
 export const spell: Command = {
   key: "spell",

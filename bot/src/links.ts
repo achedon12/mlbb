@@ -1,18 +1,18 @@
 import { PermissionFlagsBits } from "discord.js";
 import { DEFAULT_SITE_URL } from "./config.js";
-import type { Locale } from "./i18n/index.js";
+import { LANGUAGE } from "./i18n/index.js";
 
 /**
  * Links back to mlbbdex.com.
  *
- * Every page link carries the language prefix (the site serves one URL per
- * language) and a campaign tag, so Matomo counts the visits the bot brings
+ * Every page link carries the English prefix (the site serves one URL per
+ * language, the bot speaks English) and a campaign tag, so Matomo counts the visits the bot brings
  * as their own source instead of "direct" traffic. `utm_campaign` names the
  * command, to tell which ones send readers to the site.
  */
 
-export function siteLink(siteUrl: string, locale: Locale, path: string, campaign?: string): string {
-  const url = new URL(`${siteUrl}/${locale}${path === "/" ? "" : path}`);
+export function siteLink(siteUrl: string, path: string, campaign?: string): string {
+  const url = new URL(`${siteUrl}/${LANGUAGE}${path === "/" ? "" : path}`);
   url.searchParams.set("utm_source", "discord");
   url.searchParams.set("utm_medium", "bot");
   if (campaign) url.searchParams.set("utm_campaign", campaign);

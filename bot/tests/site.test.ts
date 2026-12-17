@@ -58,7 +58,6 @@ describe("internal API client", () => {
     expect((await client.settings("123456789012345678")).dailyHourUtc).toBe(12);
     await client.settings("123456789012345678");
     expect(fetch).toHaveBeenCalledTimes(1);
-    expect(await client.guildLocale(null)).toBeNull();
   });
 
   it("asks the site once for a burst of identical leaderboards, again after a new result", async () => {
@@ -83,13 +82,13 @@ describe("internal API client", () => {
     const B = "223456789012345678";
     const fetch = vi.fn(async (url: string, _init?: RequestInit) =>
       new URL(url).searchParams.get("after")
-        ? json({ guilds: [{ guildId: B, locale: "fr", dailyMlbbdleChannelId: null, dailyQuizChannelId: A }], next: null })
-        : json({ guilds: [{ guildId: A, locale: "xx", dailyMlbbdleChannelId: B, dailyQuizChannelId: "bad" }], next: A }),
+        ? json({ guilds: [{ guildId: B, dailyMlbbdleChannelId: null, dailyQuizChannelId: A }], next: null })
+        : json({ guilds: [{ guildId: A, dailyMlbbdleChannelId: B, dailyQuizChannelId: "bad" }], next: A }),
     );
     const client = new SiteClient("http://mlbb:3001", SECRET, fetch);
     expect(await client.dailyGuilds(7)).toEqual([
-      { guildId: A, locale: "en", dailyMlbbdleChannelId: B, dailyQuizChannelId: null, dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null },
-      { guildId: B, locale: "fr", dailyMlbbdleChannelId: null, dailyQuizChannelId: A, dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null },
+      { guildId: A, dailyMlbbdleChannelId: B, dailyQuizChannelId: null, dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null },
+      { guildId: B, dailyMlbbdleChannelId: null, dailyQuizChannelId: A, dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null },
     ]);
     expect(fetch.mock.calls.map(([url]) => new URL(url).pathname + new URL(url).search)).toEqual([
       "/api/bot/daily/guilds?hour=7",
@@ -102,16 +101,16 @@ describe("payload validation", () => {
   it("normalizes settings, flat or nested, and drops invalid ids", () => {
     const flat = guildSettings.parse({
       guildId: "1",
+      // Sent by sites from before the bot was English-only: ignored.
       locale: "fr",
       patches: { channelId: "123456789012345678", roleId: "@everyone", failing: false },
       dailyHourUtc: 30,
     });
-    expect(flat.locale).toBe("fr");
+    expect(flat).not.toHaveProperty("locale");
     expect(flat.announcements.patches).toEqual({ channelId: "123456789012345678", roleId: null, failing: false });
     expect(flat.announcements.skins.channelId).toBeNull();
     expect(flat.dailyHourUtc).toBe(12);
-    const nested = guildSettings.parse({ data: { locale: "xx", announcements: { esports: { channelId: "123456789012345678", roleId: null, failing: true } } } });
-    expect(nested.locale).toBe("en");
+    const nested = guildSettings.parse({ data: { announcements: { esports: { channelId: "123456789012345678", roleId: null, failing: true } } } });
     expect(nested.announcements.esports.failing).toBe(true);
   });
 
@@ -145,7 +144,7 @@ describe("public API client", () => {
     const data = new GameData("https://mlbbdex.com", fetch);
     expect(await data.counters("layla")).toBeNull();
     expect(await data.hero("../admin")).toBeNull();
-    expect(await data.patch("latest; rm", "en")).toBeNull();
+    expect(await data.patch("latest; rm")).toBeNull();
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 });

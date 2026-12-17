@@ -379,7 +379,7 @@ async function save(name, svg, density = 144) {
 
 // ── The replies shown ────────────────────────────────────────────────────
 const data = new GameData(SITE);
-const view = makeView("en", SITE, "listing");
+const view = makeView(SITE, "listing");
 const ctx = { ...view, services: { data, clientId: CLIENT_ID, config: {} } };
 const invite = inviteUrl(CLIENT_ID);
 const json = (builder) => builder.toJSON();
@@ -478,7 +478,7 @@ const banner = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630
 ${features.map((f, k) => `<rect x="64" y="${318 + k * 46}" width="10" height="10" transform="rotate(45 69 ${323 + k * 46})" fill="#e0a92e"/><text x="88" y="${330 + k * 46}" font-family="${FONT}" font-size="26" font-weight="500" fill="#dbe2f0">${esc(f)}</text>`).join("")}
 <rect x="64" y="528" width="236" height="52" rx="6" fill="#5865f2"/>
 <text x="182" y="561" font-family="${FONT}" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">Add to Discord</text>
-<text x="324" y="561" font-family="${FONT}" font-size="22" font-weight="500" fill="#b7c2da">100% free · 5 languages · mlbbdex.com</text>
+<text x="324" y="561" font-family="${FONT}" font-size="22" font-weight="500" fill="#b7c2da">100% free · in English · mlbbdex.com</text>
 <g transform="rotate(-3 960 300)"><rect x="${716}" y="${70}" width="${468}" height="${Math.min(470, shotMeta.height / 2 + 8)}" rx="10" fill="#000" opacity="0.35"/>
 <clipPath id="shot"><rect x="720" y="64" width="460" height="${Math.min(462, shotMeta.height / 2)}" rx="8"/></clipPath>
 <image href="data:image/png;base64,${shot.toString("base64")}" x="720" y="64" width="460" height="${shotMeta.height / 2}" clip-path="url(#shot)" preserveAspectRatio="xMidYMin slice"/></g>

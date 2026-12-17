@@ -63,7 +63,7 @@ beforeEach(() => {
 
 describe("guild sync", () => {
   it("writes a thousand servers per statement, plus one for the servers left", async () => {
-    const guilds = Array.from({ length: 2 * SYNC_CHUNK + 1 }, (_, i) => ({ id: id(i), name: "x", icon: null, memberCount: 1, locale: "en" }));
+    const guilds = Array.from({ length: 2 * SYNC_CHUNK + 1 }, (_, i) => ({ id: id(i), name: "x", icon: null, memberCount: 1 }));
     const result = await syncGuilds(true, [...guilds, guilds[0]]);
     expect(fake.state.transactions).toHaveLength(1);
     expect(fake.state.statements.filter((s) => s.startsWith("INSERT INTO"))).toHaveLength(3);
@@ -72,7 +72,7 @@ describe("guild sync", () => {
   });
 
   it("marks nobody as left on a partial sync", async () => {
-    await syncGuilds(false, [{ id: id(1), name: "x", icon: null, memberCount: 1, locale: "en" }]);
+    await syncGuilds(false, [{ id: id(1), name: "x", icon: null, memberCount: 1 }]);
     expect(fake.state.statements).toEqual([expect.stringMatching(/^INSERT INTO/)]);
   });
 });
@@ -112,7 +112,6 @@ describe("daily servers by hour", () => {
       guildId: id(i),
       dailyMlbbdleChannelId: null,
       dailyQuizChannelId: id(9), dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null,
-      guild: { locale: "xx" },
     }));
     const page = await dailyGuilds(7, id(0));
     expect(fake.state.settingsQuery).toMatchObject({
@@ -121,7 +120,7 @@ describe("daily servers by hour", () => {
       take: DAILY_PAGE + 1,
     });
     expect(page.guilds).toHaveLength(DAILY_PAGE);
-    expect(page.guilds[0].locale).toBe("en");
+    expect(page.guilds[0]).not.toHaveProperty("locale");
     expect(page.next).toBe(id(DAILY_PAGE - 1));
   });
 

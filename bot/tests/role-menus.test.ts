@@ -275,7 +275,7 @@ describe("the site's menus, as the bot reads them", () => {
 });
 
 describe("the menu's message", () => {
-  const view = makeView("fr", "https://mlbbdex.com");
+  const view = makeView("https://mlbbdex.com");
 
   it("has the server's title, a select of its roles with their emojis, and a remove button", () => {
     const body = roleMenuMessage(view, ranks);
@@ -287,7 +287,7 @@ describe("the menu's message", () => {
     const options = select.options as { label: string; value: string; emoji?: unknown }[];
     expect(options).toHaveLength(10);
     expect(options[9]).toEqual({ label: "Mythical Immortal", value: rankRole(9), emoji: { id: `9${rankRole(9).slice(1)}`, name: "rank_mythical_immortal", animated: false } });
-    expect(buttonRow!.components[0]).toMatchObject({ custom_id: "rolemenu:1:clear", label: "Retirer mon rôle" });
+    expect(buttonRow!.components[0]).toMatchObject({ custom_id: "rolemenu:1:clear", label: "Remove my role" });
     expect(roleMenuMessage(view, games).components?.[0]).toMatchObject({ components: [{ max_values: 3 }] });
   });
 
@@ -298,14 +298,14 @@ describe("the menu's message", () => {
     for (const bad of ["fire", "12", "<:x:1>", "<@123456789012345678>", "", null]) expect(componentEmoji(bad)).toBeUndefined();
   });
 
-  it("answers the member in the server's language, roles as mentions", () => {
-    expect(roleMenuReply(view, { kind: "changed", added: [LEGEND], removed: [EPIC] })).toBe(`Ajouté : <@&${LEGEND}>\nRetiré : <@&${EPIC}>`);
-    expect(roleMenuReply(view, { kind: "refused", reason: "granter" })).toContain("en pause");
+  it("answers the member in English, roles as mentions", () => {
+    expect(roleMenuReply(view, { kind: "changed", added: [LEGEND], removed: [EPIC] })).toBe(`Added: <@&${LEGEND}>\nRemoved: <@&${EPIC}>`);
+    expect(roleMenuReply(view, { kind: "refused", reason: "granter" })).toContain("paused");
   });
 });
 
 describe("publishing", () => {
-  const view = makeView("en", "https://mlbbdex.com");
+  const view = makeView("https://mlbbdex.com");
   const fakeRest = () => {
     const calls: string[] = [];
     const rest: MessageRest & { calls: string[] } = {

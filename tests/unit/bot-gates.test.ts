@@ -88,22 +88,21 @@ const store = vi.hoisted(() => ({
       name: "Land of Dawn",
       memberCount: 42,
       leftAt: null,
-      locale: "fr",
       settings: store.settings,
     })),
-    update: vi.fn((a: unknown) => a),
   },
-  guildSettings: { upsert: vi.fn((a: unknown) => a) },
+  guildSettings: {
+    upsert: vi.fn(async (a: unknown) => {
+      store.writes.push(a);
+      return { guildId: "111111111111111111", dailyHourUtc: 12 };
+    }),
+  },
 }));
 vi.mock("@/lib/db", () => ({
   databaseConfigured: () => true,
   db: () => ({
     guild: store.guild,
     guildSettings: store.guildSettings,
-    $transaction: async (ops: { create?: unknown; update?: unknown }[]) => {
-      store.writes.push(...ops);
-      return [{}, { guildId: GUILD, dailyHourUtc: 12 }];
-    },
   }),
 }));
 
@@ -177,7 +176,6 @@ describe("dashboard settings write", () => {
   const form = (
     o: { channel?: string | null; welcome?: string | null; mention?: string | null; roles?: string[]; botRoles?: string[] } = {},
   ) => ({
-    locale: "fr",
     announcements: Object.fromEntries(
       ["patches", "skins", "events", "advanceServer", "esports"].map((t) => [
         t,
@@ -213,7 +211,7 @@ describe("dashboard settings write", () => {
     const response = await put(GUILD, form({ channel: CHANNEL }));
     expect(response.status).toBe(200);
     expect(client.canManage).toHaveBeenCalledWith(expect.anything(), GUILD, USER);
-    expect(store.writes).toHaveLength(2);
+    expect(store.writes).toHaveLength(1);
     // The bot is told to read the server's settings again at once.
     expect(client.refreshGuildQuietly).toHaveBeenCalledWith(expect.anything(), GUILD);
   });
@@ -233,7 +231,7 @@ describe("dashboard settings write", () => {
   it("saves auto-roles the bot reported as assignable in that server", async () => {
     const response = await put(GUILD, form({ roles: [MEMBER_ROLE], botRoles: [MEMBER_ROLE] }));
     expect(response.status).toBe(200);
-    const upsert = store.writes[1] as { create: Record<string, unknown> };
+    const upsert = store.writes[0] as { create: Record<string, unknown> };
     expect(upsert.create).toMatchObject({
       autoRoleIds: [MEMBER_ROLE],
       botAutoRoleIds: [MEMBER_ROLE],
@@ -282,7 +280,7 @@ describe("dashboard settings write", () => {
       asCoManager();
       client.grants.set(CO_MANAGER, [MEMBER_ROLE]);
       expect((await putHere(form({ roles: [MEMBER_ROLE] }))).status).toBe(200);
-      expect((store.writes[1] as { create: Record<string, unknown> }).create).toMatchObject({ autoRolesConfiguredBy: CO_MANAGER });
+      expect((store.writes[0] as { create: Record<string, unknown> }).create).toMatchObject({ autoRolesConfiguredBy: CO_MANAGER });
     });
 
     it("lets another manager save unrelated settings without asking about the roles", async () => {
@@ -292,7 +290,7 @@ describe("dashboard settings write", () => {
       expect((await putHere(form({ channel: CHANNEL, roles: [MEMBER_ROLE] }))).status).toBe(200);
       expect(client.grantableRoles).not.toHaveBeenCalled();
       // The roles stay the first manager's.
-      expect((store.writes[1] as { update: Record<string, unknown> }).update).toMatchObject({ autoRolesConfiguredBy: USER, autoRoleFailing: false });
+      expect((store.writes[0] as { update: Record<string, unknown> }).update).toMatchObject({ autoRolesConfiguredBy: USER, autoRoleFailing: false });
     });
 
     it("keeps failing auto-roles failing when a manager who cannot give them saves", async () => {
@@ -300,7 +298,7 @@ describe("dashboard settings write", () => {
       asCoManager();
       client.grants.set(CO_MANAGER, []);
       expect((await putHere(form({ roles: [MEMBER_ROLE] }))).status).toBe(200);
-      expect((store.writes[1] as { update: Record<string, unknown> }).update).toMatchObject({
+      expect((store.writes[0] as { update: Record<string, unknown> }).update).toMatchObject({
         autoRolesConfiguredBy: USER,
         autoRoleFailing: true,
         autoRoleFailReason: "granter",
@@ -312,7 +310,7 @@ describe("dashboard settings write", () => {
       asCoManager();
       client.grants.set(CO_MANAGER, [MEMBER_ROLE]);
       expect((await putHere(form({ roles: [MEMBER_ROLE] }))).status).toBe(200);
-      expect((store.writes[1] as { update: Record<string, unknown> }).update).toMatchObject({
+      expect((store.writes[0] as { update: Record<string, unknown> }).update).toMatchObject({
         autoRolesConfiguredBy: CO_MANAGER,
         autoRoleFailing: false,
         autoRoleFailReason: null,
@@ -406,9 +404,9 @@ describe("dashboard greeting test", () => {
   });
 
   it("posts the text being edited, with the signed-in user and the server's own name", async () => {
-    const response = await post(GUILD, { channelId: CHANNEL, locale: "es", kind: "welcome", message: "  Hola {user}  " });
+    const response = await post(GUILD, { channelId: CHANNEL, kind: "welcome", message: "  Hola {user}  " });
     expect(response.status).toBe(200);
-    expect(client.testPost).toHaveBeenCalledWith(expect.anything(), GUILD, CHANNEL, "es", {
+    expect(client.testPost).toHaveBeenCalledWith(expect.anything(), GUILD, CHANNEL, {
       kind: "welcome",
       message: "Hola {user}",
       member: { id: USER, username: "Leo", avatar: AVATAR },
@@ -416,12 +414,12 @@ describe("dashboard greeting test", () => {
       memberCount: 42,
     });
     // Without a kind, the announcement test as before.
-    expect((await post(GUILD, { channelId: CHANNEL, locale: "fr" })).status).toBe(200);
-    expect(client.testPost).toHaveBeenLastCalledWith(expect.anything(), GUILD, CHANNEL, "fr", undefined);
+    expect((await post(GUILD, { channelId: CHANNEL })).status).toBe(200);
+    expect(client.testPost).toHaveBeenLastCalledWith(expect.anything(), GUILD, CHANNEL, undefined);
   });
 
   it("checks the user, the channel and the body like any other write", async () => {
-    const ok = { channelId: CHANNEL, locale: "en", kind: "goodbye", message: null };
+    const ok = { channelId: CHANNEL, kind: "goodbye", message: null };
     expect((await post(OTHER_GUILD, ok)).status).toBe(403);
     expect((await post(GUILD, { ...ok, channelId: FOREIGN_CHANNEL })).status).toBe(400);
     expect((await post(GUILD, { ...ok, kind: "raid" })).status).toBe(400);

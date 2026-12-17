@@ -43,12 +43,11 @@ describe.skipIf(!url)("bot database paths", async () => {
   const roleMenusRoute = await import("@/app/api/bot/guilds/[id]/role-menus/route");
   const { settingsRow } = await import("@/lib/bot/settings");
 
-  const entry = (n: number, extra: Partial<{ name: string; memberCount: number; locale: string }> = {}) => ({
+  const entry = (n: number, extra: Partial<{ name: string; memberCount: number }> = {}) => ({
     id: g(n),
     name: extra.name ?? `Server ${n}`,
     icon: null,
     memberCount: extra.memberCount ?? n,
-    locale: extra.locale ?? "fr",
   });
 
   beforeAll(async () => {
@@ -72,13 +71,12 @@ describe.skipIf(!url)("bot database paths", async () => {
     expect(await syncGuilds(true, many)).toEqual({ synced: 2_345, left: 0 });
     expect(await db().guild.count()).toBe(2_345);
 
-    // The dashboard changed a locale; the bot reports a new name and Discord's locale.
-    await db().guild.update({ where: { id: g(1) }, data: { locale: "it" } });
+    // The bot reports a new name.
     const joined = (await db().guild.findUniqueOrThrow({ where: { id: g(1) } })).joinedAt;
-    const again = [entry(1, { name: "Renamed", locale: "es-ES" }), entry(1, { name: "Renamed twice" }), ...many.slice(1, 2_000)];
+    const again = [entry(1, { name: "Renamed" }), entry(1, { name: "Renamed twice" }), ...many.slice(1, 2_000)];
     expect(await syncGuilds(true, again)).toEqual({ synced: 2_000, left: 345 });
     const one = await db().guild.findUniqueOrThrow({ where: { id: g(1) } });
-    expect(one).toMatchObject({ name: "Renamed twice", locale: "it", leftAt: null, joinedAt: joined });
+    expect(one).toMatchObject({ name: "Renamed twice", leftAt: null, joinedAt: joined });
     expect(await db().guild.count({ where: { leftAt: { not: null } } })).toBe(345);
 
     // A partial sync brings one back and marks nobody else.
@@ -122,14 +120,14 @@ describe.skipIf(!url)("bot database paths", async () => {
     await recordDeliveries([{ announcementId: (await db().announcement.findFirstOrThrow()).id, guildId: g(3), status: "sent" }]);
     const pending = await pendingAnnouncements();
     expect(pending).toHaveLength(1);
-    expect(pending[0].targets).toEqual([{ guildId: g(1), channelId: g(901), roleId: null, locale: "it" }]);
+    expect(pending[0].targets).toEqual([{ guildId: g(1), channelId: g(901), roleId: null }]);
   });
 
   it("offers a bot update to every server but those that turned it off", async () => {
     const DAY = 86_400_000;
     const ids = [g(9_001), g(9_002), g(9_003), g(9_004)];
     // There before the update, unlike the servers synced by this run.
-    await db().guild.createMany({ data: ids.map((id) => ({ id, name: "S", locale: "es", joinedAt: new Date(Date.now() - 6 * DAY) })) });
+    await db().guild.createMany({ data: ids.map((id) => ({ id, name: "S", joinedAt: new Date(Date.now() - 6 * DAY) })) });
     await db().guildSettings.createMany({
       data: [
         { guildId: ids[1], botUpdatesOff: true },
@@ -163,7 +161,7 @@ describe.skipIf(!url)("bot database paths", async () => {
     await db().guildSettings.create({ data: { guildId: g(2_100), dailyHourUtc: 8, dailyQuizChannelId: g(5) } });
     const first = await dailyGuilds(7, null);
     expect(first.guilds).toHaveLength(DAILY_PAGE);
-    expect(first.guilds[0]).toEqual({ guildId: g(11), locale: "fr", dailyMlbbdleChannelId: null, dailyQuizChannelId: g(5), dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null });
+    expect(first.guilds[0]).toEqual({ guildId: g(11), dailyMlbbdleChannelId: null, dailyQuizChannelId: g(5), dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null });
     const second = await dailyGuilds(7, first.next);
     // g(10) has no daily channel; servers marked as left are skipped too.
     const left = await db().guild.count({ where: { id: { in: ids }, leftAt: { not: null } } });
@@ -241,7 +239,6 @@ describe.skipIf(!url)("bot database paths", async () => {
 
     // Saving from the dashboard clears the flag, as for announcements.
     const row = settingsRow({
-      locale: "fr",
       announcements: {
         patches: { channelId: g(901), roleId: null },
         skins: { channelId: null, roleId: null },

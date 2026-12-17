@@ -14,21 +14,15 @@ export interface AboutFacts {
   startedAt: number;
 }
 
-/** The languages of the replies, each in its own name. */
-const LANGUAGES = "English · Français · Italiano · Español · Bahasa Indonesia";
-
 export function aboutEmbed(view: View, facts: AboutFacts): EmbedBuilder {
   const embed = baseEmbed(view, FAMILY_COLORS.setup)
     .setTitle(view.t("ui.about.title"))
     .setURL(view.link("/bot"))
     .setDescription(view.t("ui.about.body"))
     .addFields({ name: view.t("ui.about.version"), value: `\`${facts.version}\``, inline: true });
-  if (facts.servers !== null) embed.addFields({ name: view.t("ui.about.servers"), value: formatNumber(view.locale, facts.servers), inline: true });
+  if (facts.servers !== null) embed.addFields({ name: view.t("ui.about.servers"), value: formatNumber(facts.servers), inline: true });
   // A Discord timestamp: "3 days ago", in each reader's language.
-  embed.addFields(
-    { name: view.t("ui.about.uptime"), value: `<t:${Math.floor(facts.startedAt / 1000)}:R>`, inline: true },
-    { name: view.t("ui.about.languages"), value: LANGUAGES },
-  );
+  embed.addFields({ name: view.t("ui.about.uptime"), value: `<t:${Math.floor(facts.startedAt / 1000)}:R>`, inline: true });
   // Dex, the site's mascot, in the corner where the site's icon was.
   return withDex(view, embed, "reflexion");
 }

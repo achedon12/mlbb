@@ -32,8 +32,9 @@ function check(fields) {
     if (keys.has(f.key)) problems.push(`duplicate key: ${f.key}`);
     keys.add(f.key);
     if (!Number.isInteger(f.type) || f.type < 1 || f.type > 8) problems.push(`${f.key}: invalid type`);
-    for (const name of [f.name, ...Object.values(f.name_localizations ?? {})]) if (!name || name.length > 100) problems.push(`${f.key}: name length`);
-    for (const d of [f.description, ...Object.values(f.description_localizations ?? {})]) if (!d || d.length > 200) problems.push(`${f.key}: description length`);
+    if (!f.name || f.name.length > 100) problems.push(`${f.key}: name length`);
+    if (!f.description || f.description.length > 200) problems.push(`${f.key}: description length`);
+    if (f.name_localizations || f.description_localizations) problems.push(`${f.key}: English only, no localizations`);
   }
   return problems;
 }

@@ -64,9 +64,10 @@ describe("internal HTTP server", () => {
     expect((await call("GET", `/internal/guilds/323456789012345678/can-assign?user=${USER}`)).status).toBe(404);
     expect((await call("POST", "/internal/announcements/flush", "{}")).status).toBe(202);
     expect(api.flush).toHaveBeenCalled();
+    // `locale`: still sent by a site from before the bot was English-only, ignored.
     const body = JSON.stringify({ guildId: GUILD, channelId: USER, locale: "fr" });
     expect(await (await call("POST", "/internal/test-post", body)).json()).toEqual({ ok: true });
-    expect(api.testPost).toHaveBeenCalledWith(GUILD, USER, "fr", undefined);
+    expect(api.testPost).toHaveBeenCalledWith(GUILD, USER, undefined);
     expect((await call("GET", "/internal/stats")).status).toBe(200);
   });
 
@@ -88,13 +89,15 @@ describe("internal HTTP server", () => {
       messageChannelId: null,
     };
     const publish = (body: unknown) => call("POST", `/internal/guilds/${GUILD}/role-menus/publish`, JSON.stringify(body));
-    expect(await (await publish({ locale: "fr", menu })).json()).toEqual({ ok: true, messageId: USER, channelId: USER });
-    expect(api.publishRoleMenu).toHaveBeenCalledWith(GUILD, "fr", expect.objectContaining({ id: "7", mode: "single" }));
+    expect(await (await publish({ menu })).json()).toEqual({ ok: true, messageId: USER, channelId: USER });
+    expect(api.publishRoleMenu).toHaveBeenCalledWith(GUILD, expect.objectContaining({ id: "7", mode: "single" }));
+    // An older site still sends the language: accepted, ignored.
+    expect((await publish({ locale: "fr", menu })).status).toBe(200);
     // A menu that does not hold together is refused before the bot sees it.
     for (const bad of [{ ...menu, options: [] }, { ...menu, mode: "all" }, { ...menu, channelId: "x" }]) {
-      expect((await publish({ locale: "fr", menu: bad })).status, JSON.stringify(bad)).toBe(400);
+      expect((await publish({ menu: bad })).status, JSON.stringify(bad)).toBe(400);
     }
-    expect((await publish({ locale: "fr", menu, extra: 1 })).status).toBe(400);
+    expect((await publish({ menu, extra: 1 })).status).toBe(400);
     const remove = (body: unknown) => call("POST", `/internal/guilds/${GUILD}/role-menus/remove`, JSON.stringify(body));
     expect(await (await remove({ channelId: USER, messageId: USER })).json()).toEqual({ ok: true });
     expect(api.removeRoleMenu).toHaveBeenCalledWith(GUILD, USER, USER);
@@ -109,9 +112,9 @@ describe("internal HTTP server", () => {
       guildName: "Land of Dawn",
       memberCount: 42,
     };
-    const body = JSON.stringify({ guildId: GUILD, channelId: USER, locale: "it", ...greeting });
+    const body = JSON.stringify({ guildId: GUILD, channelId: USER, ...greeting });
     expect(await (await call("POST", "/internal/test-post", body)).json()).toEqual({ ok: true });
-    expect(api.testPost).toHaveBeenLastCalledWith(GUILD, USER, "it", greeting);
+    expect(api.testPost).toHaveBeenLastCalledWith(GUILD, USER, greeting);
 
     const bad = [
       { ...greeting, kind: "raid" },

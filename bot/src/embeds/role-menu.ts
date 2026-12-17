@@ -13,8 +13,8 @@ import { clip, COLORS, type View } from "./common.js";
 /**
  * The message of a role menu: the server's own title and text in an embed,
  * a select menu of its roles, and a button removing them. The title, text
- * and labels are the server's; the placeholder and the button speak the
- * server's language. Nothing in it can ping anyone.
+ * and labels are the server's; the placeholder and the button are the bot's
+ * (English). Nothing in it can ping anyone.
  */
 export function roleMenuMessage(view: View, menu: RoleMenu): RESTPostAPIChannelMessageJSONBody {
   const single = menu.mode === "single";

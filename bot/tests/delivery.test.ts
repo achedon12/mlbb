@@ -12,7 +12,7 @@ const PATCH: Announcement = {
   type: "patches",
   key: "2.1.90",
   payload: { version: "2.1.90", url: "/patch-notes/2.1.90", counts: { buff: 1, nerf: 1, adjust: 0 }, heroes: [] },
-  targets: [{ guildId: GUILD, channelId: CHANNEL, fallbackChannelId: null, roleId: null, locale: "en" }],
+  targets: [{ guildId: GUILD, channelId: CHANNEL, fallbackChannelId: null, roleId: null }],
 };
 
 const apiError = (status: number, code?: number) => Object.assign(new Error(`HTTP ${status}`), { status, code });
@@ -138,7 +138,7 @@ describe("announcement delivery", () => {
 });
 
 describe("daily posts", () => {
-  const settings = { ...DEFAULT_SETTINGS, locale: "fr" as const, dailyMlbbdleChannelId: CHANNEL, dailyHourUtc: 12 };
+  const settings = { ...DEFAULT_SETTINGS, dailyMlbbdleChannelId: CHANNEL, dailyHourUtc: 12 };
 
   function poster(recent: string[] = []) {
     return { post: vi.fn(async () => ({ id: "1" })), recentCustomIds: vi.fn(async () => recent) };
@@ -147,7 +147,7 @@ describe("daily posts", () => {
   const site = {
     dailyGuilds: vi.fn(async (hour: number) =>
       hour === settings.dailyHourUtc
-        ? [{ guildId: GUILD, locale: settings.locale, dailyMlbbdleChannelId: settings.dailyMlbbdleChannelId, dailyQuizChannelId: null, dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null }]
+        ? [{ guildId: GUILD, dailyMlbbdleChannelId: settings.dailyMlbbdleChannelId, dailyQuizChannelId: null, dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null }]
         : [],
     ),
     daily: vi.fn(async () => ({ number: 65, quiz: { numero: 65, manches: [] } }) as never),
@@ -213,15 +213,15 @@ describe("daily posts", () => {
 
   it("posts a game played on the site with today's question, its link and the rules button", async () => {
     const games = { number: 3, "pick-ban": "**EXP · Mid · Roam**", "draft-spy": "spy", "exact-gold": "gold" };
-    const channel = { guildId: GUILD, locale: "fr" as const, dailyMlbbdleChannelId: null, dailyQuizChannelId: null, dailyPickBanChannelId: CHANNEL, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: CHANNEL };
+    const channel = { guildId: GUILD, dailyMlbbdleChannelId: null, dailyQuizChannelId: null, dailyPickBanChannelId: CHANNEL, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: CHANNEL };
     const make = (d: unknown) => ({ dailyGuilds: vi.fn(async () => [channel]), daily: vi.fn(async () => d as never) });
     const p = poster();
     const daily = new DailyPoster({ site: make({ number: 65, quiz: null, games }), poster: p, siteUrl: "https://mlbbdex.com", botId: "1" });
     expect(await daily.run(12, "2026-12-18")).toBe(2);
     const first = JSON.stringify(p.post.mock.calls[0]);
     expect(first).toContain("daily:pick-ban:2026-12-18");
-    expect(first).toContain("https://mlbbdex.com/fr/pick-ban");
-    expect(first).toContain("Pick & Ban n° 3");
+    expect(first).toContain("https://mlbbdex.com/en/pick-ban");
+    expect(first).toContain("Pick & Ban #3 is out");
     expect(first).toContain("EXP · Mid · Roam");
     // An older site sends no game: nothing is posted.
     const none = poster();
@@ -238,7 +238,7 @@ describe("bot updates", () => {
     type: "botUpdates",
     key: "1.1.0",
     payload: { version: "1.1.0", url: "/games", items: { en: ["A new game"], fr: ["Un nouveau jeu"] } },
-    targets: [{ guildId: GUILD, channelId: null, fallbackChannelId: null, roleId: null, locale: "fr", ...target }],
+    targets: [{ guildId: GUILD, channelId: null, fallbackChannelId: null, roleId: null, ...target }],
   });
   const run = async (announcement: Announcement, defaultChannel: string | null, chatChannel: string | null = null) => {
     const reports: DeliveryReport[] = [];
@@ -255,12 +255,13 @@ describe("bot updates", () => {
     return { post, reports };
   };
 
-  it("posts once in the server's default channel, in its language, pinging nobody", async () => {
+  it("posts once in the server's default channel, in English, pinging nobody", async () => {
     const { post } = await run(update({ fallbackChannelId: OTHER }), CHANNEL);
     expect(post).toHaveBeenCalledTimes(1);
     const [channel, message] = post.mock.calls[0]!;
     expect(channel).toBe(CHANNEL);
-    expect(JSON.stringify(message)).toContain("Un nouveau jeu");
+    expect(JSON.stringify(message)).toContain("A new game");
+    expect(JSON.stringify(message)).not.toContain("Un nouveau jeu");
     expect(message).toMatchObject({ allowed_mentions: { parse: [], roles: [] } });
   });
 

@@ -33,13 +33,13 @@ export interface Services {
   support?: Support | null;
 }
 
-/** A reply's language and links (see `View`), plus the shard's services. */
+/** A reply's texts and links (see `View`), plus the shard's services. */
 export interface Context extends View {
   services: Services;
 }
 
 export interface Command {
-  /** Key in the i18n files, and the English name. */
+  /** Key in `i18n/en.json`, and the command name. */
   key: string;
   /** Replies only the author sees: anything personal (games, settings links). */
   ephemeral?: boolean;

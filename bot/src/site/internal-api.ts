@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import { TtlCache } from "../cache.js";
-import type { Locale } from "../i18n/index.js";
+import { LANGUAGE } from "../i18n/index.js";
 import { signedHeaders } from "../security/signing.js";
 import { NotFoundError, requestBinary, requestJson, SiteUnavailableError, type FetchLike } from "./http.js";
 import {
@@ -40,7 +40,6 @@ export interface GuildSummary {
   name: string;
   icon: string | null;
   memberCount: number;
-  locale: Locale;
 }
 
 export interface DeliveryReport {
@@ -54,7 +53,8 @@ export interface DeliveryReport {
 export interface CommandLogEntry {
   command: string;
   guildId: string | null;
-  locale: Locale;
+  /** The member's Discord language ("fr" for fr, "es" for es-ES): counts only, the bot replies in English. */
+  locale: string;
   durationMs: number;
   ok: boolean;
 }
@@ -238,16 +238,6 @@ export class SiteClient {
     this.roleMenuCache.delete(guildId);
   }
 
-  /** Locale setting of a server, or null; never throws (replies must not depend on it). */
-  async guildLocale(guildId: string | null): Promise<string | null> {
-    if (!guildId) return null;
-    try {
-      return (await this.settings(guildId)).locale;
-    } catch {
-      return null;
-    }
-  }
-
   async pendingAnnouncements(): Promise<Announcement[]> {
     return (await this.request("GET", "/api/bot/announcements/pending", pendingAnnouncements, undefined, 15_000)).announcements;
   }
@@ -260,15 +250,14 @@ export class SiteClient {
     return this.request("POST", "/api/bot/commands/log", anyBody, entries);
   }
 
-  daily(day: string, locale: Locale): Promise<Daily> {
-    return this.dailyCache.getOrLoad(`${day}:${locale}`, () =>
-      this.request("GET", `/api/bot/daily?day=${day}&locale=${locale}`, daily),
+  daily(day: string): Promise<Daily> {
+    return this.dailyCache.getOrLoad(day, () =>
+      this.request("GET", `/api/bot/daily?day=${day}&locale=${LANGUAGE}`, daily),
     );
   }
 
   /**
-   * Servers whose daily post goes out at `hour` (UTC), with their language
-   * and channels, every page of them: the site filters by hour, so the
+   * Servers whose daily post goes out at `hour` (UTC), with their channels, every page of them: the site filters by hour, so the
    * hourly round never reads every server's settings.
    */
   async dailyGuilds(hour: number): Promise<DailyGuild[]> {
@@ -292,13 +281,13 @@ export class SiteClient {
   }
 
   /**
-   * The /profile card of `user`, asked by `viewer`, in a site language. The
+   * The /profile card of `user`, asked by `viewer`, in English. The
    * site decides who may see what (one's own card once linked, someone
    * else's only when made public) and draws the PNG; nothing is cached
    * here, the site keeps the drawn cards a few minutes.
    */
-  async profileCard(user: string, viewer: string, locale: Locale): Promise<ProfileCard> {
-    const path = `/api/bot/profile?user=${user}&viewer=${viewer}&locale=${locale}`;
+  async profileCard(user: string, viewer: string): Promise<ProfileCard> {
+    const path = `/api/bot/profile?user=${user}&viewer=${viewer}&locale=${LANGUAGE}`;
     const send = () =>
       requestBinary(
         this.fetchImpl,

@@ -153,7 +153,7 @@ describe("keeping the roles", () => {
 });
 
 describe("onboarding message", () => {
-  const view = makeView("fr", "https://mlbbdex.com", "onboarding");
+  const view = makeView("https://mlbbdex.com", "onboarding");
 
   it("pings the newcomer alone, carries the server in the pickers and links the account page", () => {
     const body = onboardingMessage(view, GUILD, { id: id(1), name: "@everyone *x*", guildName: "MLBBDex" });
@@ -161,7 +161,7 @@ describe("onboarding message", () => {
     expect(body.allowed_mentions).toEqual({ parse: [], users: [id(1)] });
     const ids = body.components.flatMap((r) => r.components.map((c) => ("custom_id" in c ? c.custom_id : "url" in c ? c.url : null)));
     expect(ids.slice(0, 3)).toEqual([onboardingSelectId(GUILD, "lang"), onboardingSelectId(GUILD, "lane"), onboardingSelectId(GUILD, "rank")]);
-    expect(ids[3]).toMatch(/^https:\/\/mlbbdex\.com\/fr\/account\?.*#discord-card$/);
+    expect(ids[3]).toMatch(/^https:\/\/mlbbdex\.com\/en\/account\?.*#discord-card$/);
     expect(JSON.stringify(body.embeds)).not.toContain("@everyone");
   });
 

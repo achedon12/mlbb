@@ -6,7 +6,7 @@ import { baseEmbed, clip, withDex, type View } from "./common.js";
 /**
  * Welcome and goodbye messages, posted when a member joins or leaves.
  *
- * The text is the owner's (or the default one, in the server's language),
+ * The text is the owner's (or the bot's default one),
  * so it is treated as untrusted twice over: mentions in it are neutralised
  * before the placeholders are filled, the names that fill them are escaped,
  * and `allowed_mentions` lets through at most the newcomer, never a role,
@@ -82,7 +82,7 @@ export function greetingText(view: View, kind: GreetingKind, ctx: GreetingContex
       user: kind === "welcome" ? `<@${ctx.member.id}>` : username,
       username,
       server: escapeName(ctx.guildName),
-      count: formatNumber(view.locale, ctx.memberCount),
+      count: formatNumber(ctx.memberCount),
     }),
     4096,
   );
@@ -121,7 +121,7 @@ export function greetingMessage(
 export function greetingSummary(view: View, kind: GreetingKind, count: number): RESTPostAPIChannelMessageJSONBody {
   const key = kind === "welcome" ? "ui.greetings.welcomeRaid" : "ui.greetings.goodbyeRaid";
   return {
-    embeds: [withDex(view, baseEmbed(view).setDescription(view.t(key, { count: formatNumber(view.locale, count) })), "salut", "author").toJSON()],
+    embeds: [withDex(view, baseEmbed(view).setDescription(view.t(key, { count: formatNumber(count) })), "salut", "author").toJSON()],
     allowed_mentions: greetingMentions(null),
   };
 }
