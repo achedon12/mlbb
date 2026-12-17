@@ -103,6 +103,10 @@ const THEMED = [
   { name: "pick-ban", path: "/fr/pick-ban", widths: [360, 1440] },
   { name: "draft-spy", path: "/fr/draft-spy", widths: [360, 1440] },
   { name: "exact-gold", path: "/fr/exact-gold", widths: [360, 1440] },
+  // Tournaments: finished with a full bracket, a league with playoffs, one not started yet.
+  { name: "esports-m7", path: "/fr/esports/m7-world-championship", widths: [360, 1440] },
+  { name: "esports-mpl-id", path: "/fr/esports/mpl-id-season-18", widths: [360, 1440] },
+  { name: "esports-m8", path: "/fr/esports/m8-world-championship", widths: [360, 1440] },
 ];
 
 for (const scheme of ["light", "dark"] as const) {

@@ -3056,7 +3056,8 @@
       },
       "tournament": {
         "intro": "{name}: peringkat, hasil, pemilihan dan ban hero dan draft terbaru, pada {games} game yang dicatat di Liquipedia.",
-        "introUpcoming": "{name} belum dimulai. Peringkat, draft, dan statistik hero akan muncul di sini sejak game pertama."
+        "introUpcoming": "{name} belum dimulai. Peringkat, draft, dan statistik hero akan muncul di sini sejak game pertama.",
+        "introStarted": "{name} sudah dimulai: jadwal, klasemen, dan bracket ada di bawah. Hasil, pick, dan ban masuk lewat pembaruan harian."
       },
       "facts": {
         "status": "Status",
@@ -3086,14 +3087,14 @@
         "final": "Terakhir",
         "semifinal": "Semifinal",
         "quarterfinal": "Perempat final",
-        "round": "Menara {n}",
+        "round": "Ronde {n}",
         "week": "Minggu {n}",
         "day": "Hari {n}",
         "group": "Grup {letter}"
       },
       "sides": {
-        "upper": "Meja tinggi · {round}",
-        "lower": "Meja rendah · {round}"
+        "upper": "Upper bracket · {round}",
+        "lower": "Lower bracket · {round}"
       },
       "standings": {
         "caption": "Peringkat: {title}",
@@ -3228,6 +3229,36 @@
           "winRate": "Win rate",
           "mvps": "MVP"
         }
+      },
+      "view": {
+        "stagesNav": "Babak turnamen",
+        "upper": "Upper bracket",
+        "lower": "Lower bracket",
+        "standings": "Klasemen",
+        "matches": "Pertandingan",
+        "bracket": "Bracket",
+        "board": "Bracket lengkap: {title}",
+        "roundPicker": "Ronde: {title}",
+        "listPicker": "Pertandingan: {title}",
+        "previous": "Sebelumnya",
+        "next": "Berikutnya",
+        "advances": "Pemenang → {round}",
+        "crowned": "Pemenang meraih gelar juara",
+        "notPlayed": "belum dimainkan",
+        "dateTbd": "Tanggal belum dipastikan",
+        "swissRounds": "Ronde",
+        "swissBoard": "Ronde fase Swiss",
+        "swissRule": "Setiap ronde mempertemukan tim dengan rekor yang sama: {n} kemenangan lolos, {n} kekalahan tersingkir.",
+        "record": "Rekor {w}–{l}",
+        "tiers": {
+          "high": "Atas",
+          "mid": "Tengah",
+          "low": "Bawah"
+        },
+        "nextMatch": "Pertandingan berikutnya",
+        "vs": "vs",
+        "startsIn": "dalam {time}",
+        "started": "sudah dimulai"
       }
     },
     "esportsUI": {
