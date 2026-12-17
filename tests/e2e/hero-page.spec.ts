@@ -452,7 +452,7 @@ test.describe("on a small phone, the first screen", () => {
     await expect(counters).toHaveAttribute("href", "#counters");
     await expect(allies).toHaveAttribute("href", "#counters");
     // Role and lane, on the poster just above.
-    await expect(page.getByText(/^tireur$/i).first()).toBeInViewport();
+    await expect(page.getByText(/^tireur$/i).filter({ visible: true }).first()).toBeInViewport();
 
     await expect(async () => {
       await allies.click();

@@ -556,7 +556,7 @@ export default async function HeroPage({ params }: Params) {
           />
         </div>
 
-        <div className="page-wrap relative -mt-28 grid gap-x-12 gap-y-6 pb-8 sm:-mt-48 sm:pb-10 lg:-mt-64 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div className="page-wrap relative -mt-28 grid gap-x-12 gap-y-6 pb-5 sm:-mt-48 sm:pb-10 lg:-mt-64 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div className="cine-name min-w-0">
             {h.title && <p className="hero-accent-text font-heading text-lg font-bold uppercase sm:text-xl">{h.title}</p>}
             <h1 id="hero-name" className="affiche-name type-giant mt-1 break-words text-chalk-100">
@@ -773,6 +773,8 @@ export default async function HeroPage({ params }: Params) {
                         ))}
                       </div>
                     )}
+                    {/* Nothing measured yet (a hero just released): no empty column. */}
+                    {(rankedEntry || (reference && reference.items.length > 0) || (countersAll && countersAll.weak.length > 0)) && (
                     <dl className="grid content-start gap-5 lg:border-l lg:border-night-800 lg:pl-8">
                       {rankedEntry && (
                         <div className="flex items-center gap-4">
@@ -851,6 +853,7 @@ export default async function HeroPage({ params }: Params) {
                         </div>
                       )}
                     </dl>
+                    )}
                   </div>
                   {/* Nobody has written about this hero yet: said once, small, with the way to do it. */}
                   <p className="mt-6 border-t border-night-800 pt-4 text-sm leading-relaxed text-chalk-500">

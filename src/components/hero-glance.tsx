@@ -155,7 +155,7 @@ export function HeroGlance({
       )}
 
       {(hasCounters || hasAllies) && (
-        <div className="mt-3 grid grid-cols-2 gap-x-4 lg:mt-0 lg:min-w-0 lg:flex-1 lg:gap-x-8">
+        <div className="mt-3 grid grid-cols-2 gap-x-4 lg:mt-0 lg:min-w-0 lg:grid-cols-[repeat(2,minmax(0,13rem))] lg:gap-x-10">
           {hasCounters && (
             <GlanceHeroes to="counters" label={t("pages.heroDetail.glance.counteredBy")} heroes={counters} tone="text-blood-400" />
           )}
