@@ -13,7 +13,6 @@ import {
   tempVoiceOverwrites,
 } from "../src/discord/temp-voice.js";
 import { t } from "../src/i18n/index.js";
-import { LOCALES } from "../src/i18n/locales.js";
 import {
   CHANNEL_NAME_MAX,
   channelName,
@@ -67,13 +66,10 @@ describe("channel names", () => {
     expect(channelName(null, "", "🎯 {user}'s lobby")).toBe("🎯 ?'s lobby");
   });
 
-  it("has a default name in every bot language, with the placeholder", () => {
-    for (const locale of LOCALES) {
-      const name = t(locale, "ui.tempVoice.defaultName");
-      expect(name, locale).toContain("{user}");
-      expect(channelName(null, "Leo", name)).toContain("Leo");
-    }
-    expect(t("fr", "ui.tempVoice.defaultName")).not.toBe(t("en", "ui.tempVoice.defaultName"));
+  it("has an English default name, with the placeholder", () => {
+    const name = t("ui.tempVoice.defaultName");
+    expect(name).toContain("{user}");
+    expect(channelName(null, "Leo", name)).toBe("🎯 Leo's lobby");
   });
 });
 
@@ -310,7 +306,7 @@ describe("join to create", () => {
     expect(s.channels.has(RANKED)).toBe(true);
   });
 
-  it("uses the default name in the server's language without a template", async () => {
+  it("uses the English default name without a template", async () => {
     const s = setup();
     await s.voice(USER, HUB);
     expect(s.calls.create[0]).toEqual({ hub: HUB, name: "🎯 Leo's lobby", limit: 10 });
@@ -497,7 +493,8 @@ describe("the sweep after a restart", () => {
         },
       },
     });
-    expect(await manager.sweep()).toBeNull();
+    // Thrown for the startup retry to try again; nothing touched meanwhile.
+    await expect(manager.sweep()).rejects.toThrow("site down");
     expect(fake.calls.remove).toEqual([]);
   });
 });

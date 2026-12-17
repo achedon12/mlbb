@@ -13,7 +13,7 @@ import { canPostIn, type Community } from "../discord/community.js";
 import type { Command, ComponentHandler, Context } from "../discord/types.js";
 import { label } from "../embeds/common.js";
 import { LFG_ACTIONS, LFG_PREFIX, lfgMessage, type LfgAction } from "../embeds/lfg.js";
-import { localizations, t } from "../i18n/index.js";
+import { t } from "../i18n/index.js";
 import { log } from "../log.js";
 import {
   clampSlots,
@@ -42,9 +42,7 @@ import { errorLabel } from "../managers/poster.js";
 const slotsOption = (o: SlashCommandIntegerOption) =>
   o
     .setName(optionName("lfg", "slots"))
-    .setNameLocalizations(localizations("commands.lfg.options.slots.name"))
-    .setDescription(t("en", "commands.lfg.options.slots.description"))
-    .setDescriptionLocalizations(localizations("commands.lfg.options.slots.description"))
+    .setDescription(t("commands.lfg.options.slots.description"))
     .setRequired(true)
     .setMinValue(LFG_MIN_SLOTS)
     .setMaxValue(LFG_MAX_SLOTS);

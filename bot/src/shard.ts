@@ -15,10 +15,11 @@ import { checkGuildRoles } from "./discord/auto-roles.js";
 import { AutoRoler, type JoinedMember } from "./managers/auto-roler.js";
 import { Greeter, type MemberEvent } from "./managers/greeter.js";
 import { restPoster } from "./managers/poster.js";
+import { retryStartup } from "./managers/startup-retry.js";
 import { GameData, WARM_INTERVAL_MS } from "./site/game-data.js";
 import { discordTempVoice } from "./discord/temp-voice.js";
 import { TempVoiceManager } from "./managers/temp-voice.js";
-import { resolveLocale, t } from "./i18n/index.js";
+import { t } from "./i18n/index.js";
 import { serverCount } from "./commands/about.js";
 import { presenceAt, PresenceRotator } from "./discord/presence.js";
 import { SiteClient } from "./site/internal-api.js";
@@ -130,8 +131,7 @@ const autoRoler =
 const tempVoice = site
   ? new TempVoiceManager({
       settings: (guildId) => site.settings(guildId),
-      defaultName: (guildId, settings) =>
-        t(resolveLocale(settings.locale, client.guilds.cache.get(guildId)?.preferredLocale), "ui.tempVoice.defaultName"),
+      defaultName: () => t("ui.tempVoice.defaultName"),
       discord: discordTempVoice(client),
       registry: {
         register: (channel) => site.registerTempVoice(channel),
@@ -164,7 +164,6 @@ function memberEvent(member: GuildMember | PartialGuildMember): MemberEvent {
   return {
     guildId: member.guild.id,
     guildName: member.guild.name,
-    guildLocale: member.guild.preferredLocale,
     memberCount: member.guild.memberCount,
     member: { id: member.id, username: member.user.username, avatarUrl: member.user.displayAvatarURL({ size: 128 }) },
   };
@@ -190,13 +189,14 @@ client.once(Events.ClientReady, async (ready) => {
   // A partial sync refreshes names and member counts; the full one, which
   // also detects servers left while offline, is the manager's job.
   if (site) {
-    await site.syncGuilds(false, ready.guilds.cache.filter((g) => g.available).map(guildSummary)).catch((error: unknown) =>
-      log.warn("partial guild sync failed", { error }),
-    );
+    // Both tried again in the background until the site answers: during a
+    // deploy it restarts at the same time as the bot.
+    const summaries = ready.guilds.cache.filter((g) => g.available).map(guildSummary);
+    void retryStartup("partial guild sync", () => site.syncGuilds(false, summaries));
     // Channels left empty while the bot was down are deleted, gone ones forgotten.
-    await tempVoice?.sweep().catch((error: unknown) => log.warn("temp voice sweep failed", { error }));
+    if (tempVoice) void retryStartup("temp voice sweep", () => tempVoice.sweep());
   }
-  // In the shard holding the official server only: its commands, its open /lfg posts.
+  // In the shard holding the official server only: its commands, its open /lfg posts, its tickets.
   await startCommunity(client, config, community);
   await startSupport(client, support);
 });
@@ -223,7 +223,7 @@ client.on(Events.GuildDelete, (guild) => {
 client.on(Events.GuildMemberAdd, (member) => {
   if (greeter && !member.user.bot) void greeter.handle("welcome", memberEvent(member));
   if (community && member.guild.id === community.guildId && !member.user.bot) {
-    void site?.guildLocale(member.guild.id).then((locale) => welcomeMember(community, member, config.SITE_URL, locale));
+    void welcomeMember(community, member, config.SITE_URL);
   }
   if (autoRoler) void autoRoler.joined(joinedMember(member));
 });

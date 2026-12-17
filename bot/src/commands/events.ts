@@ -7,7 +7,7 @@ export const events: Command = {
   key: "events",
   data: () => slash("events").toJSON(),
   async execute(interaction, ctx) {
-    const list = await ctx.services.data.events(ctx.locale);
+    const list = await ctx.services.data.events();
     await interaction.editReply({
       embeds: [list ? eventsEmbed(ctx, list) : unavailableEmbed(ctx, "/events")],
       components: [openRow(ctx, "/events")],

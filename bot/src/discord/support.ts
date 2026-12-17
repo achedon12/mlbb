@@ -14,6 +14,7 @@ import {
 import type { Config } from "../config.js";
 import { log } from "../log.js";
 import { errorLabel } from "../managers/poster.js";
+import { retryStartup } from "../managers/startup-retry.js";
 import { CATEGORY_MAX_CHANNELS } from "../managers/temp-voice.js";
 import {
   formatTranscript,
@@ -103,7 +104,8 @@ export async function startSupport(client: Client, support: Support | null): Pro
   } catch (error) {
     log.warn("tickets: application flags not read", { error: errorLabel(error) });
   }
-  await support.tickets.restore().catch((error: unknown) => log.warn("tickets restore failed", { error }));
+  // In the background: during a deploy the site restarts too, so the read is tried again until it works.
+  void retryStartup("tickets restore", () => support.tickets.restore());
 }
 
 /** Staff: the configured role, or Manage Server. Owner: who opened it. */

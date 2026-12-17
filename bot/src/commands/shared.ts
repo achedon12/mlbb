@@ -56,22 +56,6 @@ export async function rankingOf(ctx: Context, slug: string): Promise<RankingEntr
   }
 }
 
-/**
- * Item names in the reply language. Builds name items in English (the stats
- * API's language); the localized list is matched on the English one by slug.
- */
-export async function localizeItems(ctx: Context, names: string[]): Promise<string[]> {
-  if (ctx.locale === "en") return names;
-  try {
-    const [en, local] = await Promise.all([ctx.services.data.items("en"), ctx.services.data.items(ctx.locale)]);
-    const slugByName = new Map(en.map((i) => [i.name, i.slug]));
-    const nameBySlug = new Map(local.map((i) => [i.slug, i.name]));
-    return names.map((n) => nameBySlug.get(slugByName.get(n) ?? "") ?? n);
-  } catch {
-    return names;
-  }
-}
-
 /** Measured builds for a rank, else the written ones; the rank is null for written builds. */
 export async function buildsOf(ctx: Context, hero: HeroDetail, rank: Rank): Promise<{ builds: BuildView[]; rank: Rank | null }> {
   const measured = await ctx.services.data.builds(hero.slug).catch(() => null);
@@ -81,10 +65,7 @@ export async function buildsOf(ctx: Context, hero: HeroDetail, rank: Rank): Prom
       .sort((a, b) => (b.pickRate ?? 0) - (a.pickRate ?? 0))
       .slice(0, 5);
     if (list.length) {
-      const builds = await Promise.all(
-        list.map(async (b) => ({ ...b, items: await localizeItems(ctx, b.items) })),
-      );
-      return { builds, rank };
+      return { builds: list, rank };
     }
   }
   const written = hero.analysis?.builds ?? [];
@@ -95,7 +76,7 @@ export async function buildsOf(ctx: Context, hero: HeroDetail, rank: Rank): Prom
 /** The build the hero sheet shows: the most played measured one, or the first written one. */
 export async function topBuildOf(ctx: Context, hero: HeroDetail): Promise<BuildView | null> {
   const measured = bestBuild(await ctx.services.data.builds(hero.slug).catch(() => null));
-  if (measured) return { ...measured, items: await localizeItems(ctx, measured.items) };
+  if (measured) return measured;
   const written = hero.analysis?.builds[0];
   return written ? writtenBuild(ctx, written) : null;
 }
@@ -103,13 +84,13 @@ export async function topBuildOf(ctx: Context, hero: HeroDetail): Promise<BuildV
 type WrittenBuild = NonNullable<HeroDetail["analysis"]>["builds"][number];
 
 async function writtenBuild(ctx: Context, b: WrittenBuild): Promise<BuildView> {
-  return { items: await localizeItems(ctx, b.items), emblem: await localizeEmblem(ctx, b.emblem), spell: b.spell || null };
+  return { items: b.items, emblem: await emblemName(ctx, b.emblem), spell: b.spell || null };
 }
 
 /**
  * The analyses are written in French, the site's first language, emblems
  * included ("Emblème de soutien") while items keep their English names. The
- * emblem is recognised in either language and named in the reply's.
+ * emblem is recognised in either language and named in English.
  */
 const EMBLEM_WORDS: Record<string, string> = {
   tank: "tank", fighter: "combattant", assassin: "assassin", mage: "mage", marksman: "tireur", support: "soutien",
@@ -123,11 +104,11 @@ export function emblemSlug(name: string): string | null {
   return null;
 }
 
-export async function localizeEmblem(ctx: Context, name: string): Promise<string | null> {
+export async function emblemName(ctx: Context, name: string): Promise<string | null> {
   if (!name) return null;
   const slug = emblemSlug(name);
   if (!slug) return name;
-  const localized = (await ctx.services.data.emblems(ctx.locale).catch(() => null))?.find((e) => e.slug === slug)?.name;
+  const localized = (await ctx.services.data.emblems().catch(() => null))?.find((e) => e.slug === slug)?.name;
   return localized ?? EMBLEMS.find((e) => e.slug === slug)!.name;
 }
 

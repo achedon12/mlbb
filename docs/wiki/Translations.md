@@ -111,5 +111,5 @@ automatically.
    (`tools.serverTime.group` in `fr.json`) and the catalogue tests.
 4. A script the site fonts lack needs a fallback font (see above), and a
    glossary in `docs/glossary/` with its rules.
-5. The Discord bot has its own languages (`bot/src/i18n/locales.ts`): the
-   dashboard only offers those (`BOT_LOCALES`).
+5. Nothing for the Discord bot: it speaks English only
+   (`bot/src/i18n/en.json`), whatever the site's languages.

@@ -1,6 +1,6 @@
 import type { EmbedBuilder, RESTPostAPIChannelMessageJSONBody } from "discord.js";
 import type { z } from "zod";
-import type { Locale } from "../i18n/index.js";
+import { LANGUAGE } from "../i18n/index.js";
 import { PAYLOADS, type PostType } from "../site/schemas.js";
 import { baseEmbed, clip, COLORS, openRow, plain, withDex, type View, makeView } from "./common.js";
 
@@ -34,27 +34,27 @@ function withRole(roleId: string | null, body: RESTPostAPIChannelMessageJSONBody
  * The message of one announcement for one server, or null when the payload
  * does not have the shape of its type (the delivery is then marked failed).
  */
-/** "2026-11" as "November 2026" in the locale; the raw value when it is not a month. */
-export function monthName(month: string, locale: Locale): string {
+/** "2026-11" as "November 2026"; the raw value when it is not a month. */
+export function monthName(month: string): string {
   const m = /^(\d{4})-(\d{2})$/.exec(month);
   if (!m) return month;
   const date = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, 1));
-  return new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(date);
+  return new Intl.DateTimeFormat(LANGUAGE, { month: "long", year: "numeric", timeZone: "UTC" }).format(date);
 }
 
-/** "2026-12-01" as "1 December" in the locale; the raw value when it is not a day. */
-export function dayName(day: string, locale: Locale): string {
+/** "2026-12-01" as "December 1"; the raw value when it is not a day. */
+export function dayName(day: string): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day);
   if (!m) return day;
   const date = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
-  return new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", timeZone: "UTC" }).format(date);
+  return new Intl.DateTimeFormat(LANGUAGE, { day: "numeric", month: "long", timeZone: "UTC" }).format(date);
 }
 
 type GameEvent = NonNullable<z.infer<typeof PAYLOADS.events>["events"]>[number];
 
 /** "StarLight pass: December 2026", or the event's own name. */
 function eventLabel(view: View, e: GameEvent): string {
-  const month = monthName(e.start.slice(0, 7), view.locale);
+  const month = monthName(e.start.slice(0, 7));
   if (e.kind === "starlight") return view.t("ui.announce.eventStarlight", { month });
   if (e.kind === "collector") return view.t("ui.announce.eventCollector", { month });
   return plain(e.name);
@@ -65,12 +65,12 @@ function eventLabel(view: View, e: GameEvent): string {
  * month alone; then the skins it gives. Nothing the site did not send.
  */
 function eventLines(view: View, e: GameEvent): string {
-  const start = dayName(e.start, view.locale);
+  const start = dayName(e.start);
   const dates =
     e.start.length === 7
-      ? view.t("ui.announce.eventDuring", { month: monthName(e.start, view.locale) })
+      ? view.t("ui.announce.eventDuring", { month: monthName(e.start) })
       : e.end
-        ? view.t("ui.announce.eventDates", { start, end: dayName(e.end, view.locale) })
+        ? view.t("ui.announce.eventDates", { start, end: dayName(e.end) })
         : view.t("ui.announce.eventFrom", { start });
   const skins = e.skins.map((s) => `• ${plain(s.heroName)} — ${plain(s.name)}`);
   if (e.more) skins.push(`-# ${view.t("ui.announce.eventMore", { count: e.more })}`);
@@ -85,18 +85,17 @@ function eventsEmbed(view: View, embed: EmbedBuilder, events: GameEvent[], day: 
     return;
   }
   embed
-    .setTitle(clip(view.t("ui.announce.eventsTitle", { date: dayName(day, view.locale) }), 256))
+    .setTitle(clip(view.t("ui.announce.eventsTitle", { date: dayName(day) }), 256))
     .addFields(events.slice(0, 10).map((e) => ({ name: clip(eventLabel(view, e), 256), value: clip(eventLines(view, e), 1024) })));
 }
 
 export function announcementMessage(
   type: PostType,
   payload: unknown,
-  locale: Locale,
   roleId: string | null,
   siteUrl: string,
 ): RESTPostAPIChannelMessageJSONBody | null {
-  const view = makeView(locale, siteUrl, `announce-${type}`);
+  const view = makeView(siteUrl, `announce-${type}`);
   const embed = baseEmbed(view, COLOR_BY_TYPE[type]);
   let path: string;
 
@@ -131,8 +130,8 @@ export function announcementMessage(
         if (image) embed.setImage(image);
         break;
       }
-      // The monthly calendar post of before: the month, named in the server's language.
-      const title = p.data.title ?? monthName(p.data.month, locale);
+      // The monthly calendar post of before: the month, named in English.
+      const title = p.data.title ?? monthName(p.data.month);
       embed.setTitle(clip(view.t("ui.announce.eventTitle", { title }), 256));
       if (p.data.count !== undefined) embed.setDescription(view.t("ui.announce.eventBody", { count: p.data.count }));
       break;
@@ -173,7 +172,7 @@ export function announcementMessage(
       const p = PAYLOADS.botUpdates.safeParse(payload);
       if (!p.success) return null;
       path = p.data.url;
-      const items = p.data.items[locale] ?? p.data.items.en;
+      const items = p.data.items.en;
       embed
         .setTitle(view.t("ui.announce.updateTitle"))
         .setDescription(clip([...items.map((line) => `• ${line}`), "", `-# ${view.t("ui.announce.updateSettings")}`].join("\n"), 4096));

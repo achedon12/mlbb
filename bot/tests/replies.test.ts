@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { aboutEmbed } from "../src/commands/about.js";
-import { emblemSlug, localizeEmblem } from "../src/commands/shared.js";
+import { emblemSlug, emblemName } from "../src/commands/shared.js";
 import { loadConfig } from "../src/config.js";
 import { COLORS, errorEmbed, FAMILY_COLORS, listMore, makeView, notFoundEmbed, offersInvite, replyRow } from "../src/embeds/common.js";
 import { leaderboardEmbed, mlbbdleClassicEmbed } from "../src/embeds/daily.js";
@@ -23,8 +23,7 @@ import type { HeroDetail, RankingEntry } from "../src/site/game-data.js";
 import { VERSION } from "../src/version.js";
 
 const SITE = "https://mlbbdex.com";
-const en = makeView("en", SITE, "hero");
-const fr = makeView("fr", SITE, "hero");
+const en = makeView(SITE, "hero");
 const COMMUNITY = "1571086017287561237";
 const INVITE = inviteUrl("1571083624789581834");
 
@@ -90,12 +89,12 @@ describe("hero sheet visuals", () => {
 
 describe("embed style", () => {
   it("every reply has the source and the site in its footer, with the site's icon", () => {
-    for (const embed of [heroEmbed(fr, layla, null, null), tierlistEmbed(en, [], null, "/tier-list", null), errorEmbed(en, true)]) {
+    for (const embed of [heroEmbed(en, layla, null, null), tierlistEmbed(en, [], null, "/tier-list", null), errorEmbed(en, true)]) {
       const json = embed.toJSON();
       expect(json.footer?.text).toMatch(/^mlbbdex\.com · /);
       expect(json.footer?.icon_url).toBe(`${SITE}/icons/icon-192.png?v=2`);
     }
-    expect(heroEmbed(fr, layla, null, null).toJSON().footer?.text).toContain("Données");
+    expect(heroEmbed(en, layla, null, null).toJSON().footer?.text).toContain("Data");
   });
 
   it("colours a reply by its command family", () => {
@@ -114,9 +113,8 @@ describe("embed style", () => {
     expect(mlbbdleClassicEmbed(en, 1, [hero], hero, true).toJSON().fields ?? []).toEqual([]);
   });
 
-  it("says the site is down with a retry hint, in the reader's language", () => {
+  it("says the site is down with a retry hint", () => {
     expect(errorEmbed(en, true).toJSON().description).toContain("Try again in a minute");
-    expect(errorEmbed(fr, true).toJSON().description).toContain("Réessaie dans une minute");
   });
 });
 
@@ -133,9 +131,9 @@ describe("lists in fields", () => {
 
   it("the tier list says how many heroes each tier has", () => {
     const entries = [ranking, { ...ranking, slug: "miya", name: "Miya" }];
-    const json = tierlistEmbed(fr, entries, null, "/tier-list", "Mesuré le 2026-11-13").toJSON();
+    const json = tierlistEmbed(en, entries, null, "/tier-list", "Measured on 2026-11-13").toJSON();
     expect(json.fields?.[0]).toEqual({ name: "S · 2", value: "Layla, Miya" });
-    expect(json.description).toContain("-# Mesuré le 2026-11-13");
+    expect(json.description).toContain("-# Measured on 2026-11-13");
   });
 
   it("patch replies list the changed heroes with their arrow, then a count", () => {
@@ -180,7 +178,7 @@ describe("did you mean", () => {
   it("names the suggestions in the not-found reply, escaped", () => {
     const json = notFoundEmbed(en, "lyla", ["Layla", "Lylia"]).toJSON();
     expect(json.description).toBe("Dex found nothing for “lyla”.\nDid you mean **Layla**, **Lylia**?");
-    expect(notFoundEmbed(fr, "zz").toJSON().description).toContain("Choisis un nom parmi les suggestions");
+    expect(notFoundEmbed(en, "zz").toJSON().description).toContain("Pick a name from the suggestions");
     expect(notFoundEmbed(en, "x", ["*bold*"]).toJSON().description).toContain("**\\*bold\\***");
   });
 });
@@ -197,7 +195,7 @@ describe("link buttons under the main replies", () => {
     const withInvite = replyRow(en, "/tier-list", INVITE).toJSON().components;
     expect(withInvite.map((c) => ("label" in c ? c.label : null))).toEqual(["Open on MLBBDex", "Add to your server"]);
     expect(withInvite.map((c) => ("url" in c ? c.url : ""))[1]).toBe(INVITE);
-    expect(replyRow(fr, "/tier-list", null).toJSON().components).toHaveLength(1);
+    expect(replyRow(en, "/tier-list", null).toJSON().components).toHaveLength(1);
   });
 
   it("the hero sheet keeps its three buttons and adds the invite as the fifth", () => {
@@ -207,28 +205,29 @@ describe("link buttons under the main replies", () => {
 });
 
 describe("written builds", () => {
-  it("name the emblem in the reply's language, though the analyses write it in French", async () => {
+  it("name the emblem in English, though the analyses write it in French", async () => {
     expect(emblemSlug("Emblème de soutien")).toBe("support");
     expect(emblemSlug("Emblème d'assassin")).toBe("assassin");
     expect(emblemSlug("Marksman Emblem")).toBe("marksman");
     expect(emblemSlug("Custom thing")).toBeNull();
     const ctx = (emblems: { slug: string; name: string }[] | null) =>
-      ({ ...en, services: { data: { emblems: async () => emblems } } }) as unknown as Parameters<typeof localizeEmblem>[0];
-    expect(await localizeEmblem(ctx(null), "Emblème de tireur")).toBe("Marksman Emblem");
-    expect(await localizeEmblem(ctx([{ slug: "marksman", name: "Emblema Tiratore" }]), "Emblème de tireur")).toBe("Emblema Tiratore");
-    expect(await localizeEmblem(ctx(null), "")).toBeNull();
+      ({ ...en, services: { data: { emblems: async () => emblems } } }) as unknown as Parameters<typeof emblemName>[0];
+    expect(await emblemName(ctx(null), "Emblème de tireur")).toBe("Marksman Emblem");
+    expect(await emblemName(ctx([{ slug: "marksman", name: "Marksman Emblem" }]), "Emblème de tireur")).toBe("Marksman Emblem");
+    expect(await emblemName(ctx(null), "")).toBeNull();
   });
 });
 
 describe("/about", () => {
   it("shows the version, the servers and since when the bot is online", () => {
     const startedAt = Date.UTC(2026, 10, 14, 8);
-    const json = aboutEmbed(fr, { version: "1.2.0", servers: 12345, startedAt }).toJSON();
+    const json = aboutEmbed(en, { version: "1.2.0", servers: 12345, startedAt }).toJSON();
     const field = (name: string) => json.fields?.find((f) => f.name === name)?.value;
     expect(field("Version")).toBe("`1.2.0`");
-    expect(field("Serveurs")).toMatch(/^12\s345$/);
-    expect(field("En ligne depuis")).toBe(`<t:${startedAt / 1000}:R>`);
-    expect(field("Langues")).toContain("Bahasa Indonesia");
+    expect(field("Servers")).toBe("12,345");
+    expect(field("Online since")).toBe(`<t:${startedAt / 1000}:R>`);
+    // English only: no list of reply languages any more.
+    expect(json.fields?.map((f) => f.name)).toEqual(["Version", "Servers", "Online since"]);
   });
 
   it("leaves the server count out rather than showing a wrong one", () => {
@@ -255,7 +254,8 @@ describe("startup", () => {
     );
     const failed = await new GameData(SITE, fetch).warm();
     const paths = fetch.mock.calls.map(([url]) => new URL(url).pathname + new URL(url).search);
-    expect(paths).toEqual(expect.arrayContaining(["/api/v1/heroes", "/api/v1/rankings", "/api/v1/patches", "/api/v1/items?locale=id"]));
-    expect(failed).toBe(5);
+    expect(paths).toEqual(expect.arrayContaining(["/api/v1/heroes", "/api/v1/rankings", "/api/v1/patches", "/api/v1/items?locale=en"]));
+    expect(paths.filter((p) => p.startsWith("/api/v1/items"))).toEqual(["/api/v1/items?locale=en"]);
+    expect(failed).toBe(1);
   });
 });

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { TtlCache } from "../cache.js";
-import { LOCALES, type Locale } from "../i18n/locales.js";
+import { LANGUAGE } from "../i18n/index.js";
 import { NotFoundError, requestJson, type FetchLike } from "./http.js";
 
 /**
@@ -218,8 +218,8 @@ export class GameData {
     return this.optional(this.details, `/heroes/${slug}`, heroDetail);
   }
 
-  items(locale: Locale): Promise<Item[]> {
-    return this.get(this.lists, `/items?locale=${locale}`, z.array(item));
+  items(): Promise<Item[]> {
+    return this.get(this.lists, `/items?locale=${LANGUAGE}`, z.array(item));
   }
 
   patches(): Promise<Patch[]> {
@@ -238,35 +238,34 @@ export class GameData {
     return this.optional(this.details, `/heroes/${slug}/builds`, buildsHero);
   }
 
-  emblems(locale: Locale): Promise<NamedEntry[] | null> {
-    return this.optional(this.lists, `/emblems?locale=${locale}`, z.array(namedEntry));
+  emblems(): Promise<NamedEntry[] | null> {
+    return this.optional(this.lists, `/emblems?locale=${LANGUAGE}`, z.array(namedEntry));
   }
 
-  spells(locale: Locale): Promise<NamedEntry[] | null> {
-    return this.optional(this.lists, `/spells?locale=${locale}`, z.array(namedEntry));
+  spells(): Promise<NamedEntry[] | null> {
+    return this.optional(this.lists, `/spells?locale=${LANGUAGE}`, z.array(namedEntry));
   }
 
-  patch(version: string, locale: Locale): Promise<PatchDetail | null> {
+  patch(version: string): Promise<PatchDetail | null> {
     if (!/^\d+(\.\d+){1,3}$/.test(version)) return Promise.resolve(null);
-    return this.optional(this.details, `/patches/${version}?locale=${locale}`, patchDetail);
+    return this.optional(this.details, `/patches/${version}?locale=${LANGUAGE}`, patchDetail);
   }
 
   newestSkins(): Promise<SkinEntry[] | null> {
     return this.optional(this.lists, "/skins?limit=10", z.array(skinEntry));
   }
 
-  events(locale: Locale): Promise<EventEntry[] | null> {
-    return this.optional(this.lists, `/events?locale=${locale}`, z.array(eventEntry));
+  events(): Promise<EventEntry[] | null> {
+    return this.optional(this.lists, `/events?locale=${LANGUAGE}`, z.array(eventEntry));
   }
 
   /**
-   * Loads the lists most commands read (heroes, rankings, patches, items in
-   * every language), so the first commands after a start, or after an
+   * Loads the lists most commands read (heroes, rankings, patches, items), so the first commands after a start, or after an
    * entry expired, do not wait on the site. Returns how many loads failed;
    * a failure is not fatal: the command that needs it loads it again.
    */
   async warm(): Promise<number> {
-    const loads: Promise<unknown>[] = [this.heroes(), this.rankings(), this.patches(), ...LOCALES.map((l) => this.items(l))];
+    const loads: Promise<unknown>[] = [this.heroes(), this.rankings(), this.patches(), this.items()];
     const results = await Promise.allSettled(loads);
     return results.filter((r) => r.status === "rejected").length;
   }

@@ -29,9 +29,9 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
   try {
     const lists = await authorizeGuild(gate.config, id, gate.user.id);
     if (lists instanceof Response) return lists;
-    const guild = await db().guild.findUnique({ where: { id }, select: { id: true, leftAt: true, locale: true, settings: true } });
+    const guild = await db().guild.findUnique({ where: { id }, select: { id: true, leftAt: true, settings: true } });
     if (!guild || guild.leftAt) return refused(404, "unknown server");
-    const stored = settingsView(id, guild.locale, guild.settings).autoRoles;
+    const stored = settingsView(id, guild.settings).autoRoles;
     const unchanged = !autoRolesChanged(stored, gate.body.autoRoles);
     // Auto-roles: only the roles the bot reported as assignable, on this
     // request. Without Manage Roles they are still saved (the dashboard
@@ -57,13 +57,10 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     if (!autoRoles.ok) return refused(400, AUTO_ROLES_NOT_GRANTABLE);
 
     const row = settingsRow(checked.value, autoRoles.write);
-    const [, settings] = await db().$transaction([
-      db().guild.update({ where: { id }, data: { locale: checked.value.locale } }),
-      db().guildSettings.upsert({ where: { guildId: id }, create: { guildId: id, ...row }, update: row }),
-    ]);
+    const settings = await db().guildSettings.upsert({ where: { guildId: id }, create: { guildId: id, ...row }, update: row });
     // The bot applies the change now rather than when its cached copy expires.
     await refreshGuildQuietly(gate.config, id);
-    return answer(settingsView(id, checked.value.locale, settings));
+    return answer(settingsView(id, settings));
   } catch (error) {
     if (error instanceof BotUnavailable) return refused(503, "bot unavailable");
     await logError("discord dashboard: settings save failed", error, { guild: id });

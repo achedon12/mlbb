@@ -1085,8 +1085,8 @@
       "text": "No subscription, no vote lock, no locked feature: everything is free, for every server."
     },
     "pages.bot.extras.languagesText": {
-      "fr": "Commandes et réponses en anglais, français, italien, espagnol et indonésien, selon la langue du serveur ou de chaque membre.",
-      "text": "Commands and replies in English, French, Italian, Spanish and Indonesian, following the server's language or each member's."
+      "fr": "Commandes et réponses en anglais, sur tous les serveurs. Le site, lui, reste dans votre langue.",
+      "text": "Commands and replies in English, on every server. The site itself stays in your language."
     },
     "pages.bot.extras.toolsText": {
       "fr": "Générateur de pseudo stylé (21 styles), heure du serveur de jeu et comptes à rebours des remises à zéro.",
@@ -1129,20 +1129,20 @@
       "text": "Does the bot need the Administrator permission?"
     },
     "pages.bot.faq6a": {
-      "fr": "En anglais, français, italien, espagnol et indonésien. La langue se choisit pour tout le serveur dans le tableau de bord ; sinon, chaque membre reçoit la sienne.",
-      "text": "English, French, Italian, Spanish and Indonesian. The language can be set for the whole server in the dashboard; otherwise each member gets their own."
+      "fr": "En anglais, sur tous les serveurs et pour tous les membres. Le site MLBBDex, lui, existe dans votre langue.",
+      "text": "English, on every server and for every member. The MLBBDex site itself is available in your language."
     },
     "pages.bot.faq6q": {
       "fr": "Dans quelles langues répond-il ?",
       "text": "Which languages does it speak?"
     },
     "pages.bot.lead": {
-      "fr": "Builds, contres, tier list et patch notes de Mobile Legends: Bang Bang, mesurés sur les parties classées et mis à jour chaque jour, sur votre serveur. Plus un MLBBdle quotidien pour votre communauté. Gratuit, en cinq langues.",
-      "text": "Mobile Legends: Bang Bang builds, counters, tier list and patch notes, measured on ranked matches and updated daily, on your server. Plus a daily MLBBdle for your community. Free, in five languages."
+      "fr": "Builds, contres, tier list et patch notes de Mobile Legends: Bang Bang, mesurés sur les parties classées et mis à jour chaque jour, sur votre serveur. Plus un MLBBdle quotidien pour votre communauté. Gratuit, en anglais.",
+      "text": "Mobile Legends: Bang Bang builds, counters, tier list and patch notes, measured on ranked matches and updated daily, on your server. Plus a daily MLBBdle for your community. Free, in English."
     },
     "pages.bot.metaDescription": {
-      "fr": "Dex MLBB, le bot Discord gratuit de MLBBDex pour Mobile Legends : builds et contres mesurés sur les parties classées, tier list, patch notes, alertes de nouvelles apparences et MLBBdle du jour, en cinq langues.",
-      "text": "Dex MLBB, MLBBDex's free Discord bot for Mobile Legends: builds and counters measured on ranked matches, tier list, patch notes, new skin alerts and the daily MLBBdle, in five languages."
+      "fr": "Dex MLBB, le bot Discord gratuit de MLBBDex pour Mobile Legends : builds et contres mesurés sur les parties classées, tier list, patch notes, alertes de nouvelles apparences et MLBBdle du jour, en anglais.",
+      "text": "Dex MLBB, MLBBDex's free Discord bot for Mobile Legends: builds and counters measured on ranked matches, tier list, patch notes, new skin alerts and the daily MLBBdle, in English."
     },
     "pages.bot.metaTitle": {
       "fr": "Dex MLBB, le bot Discord Mobile Legends : builds, contres, tier list",
@@ -1313,8 +1313,8 @@
       "text": "The latest announcements posted on this server, and those that failed."
     },
     "pages.botDashboard.lead": {
-      "fr": "Réglez le bot pour chacun de vos serveurs : langue, annonces, jeux du jour, messages de bienvenue et rôles automatiques.",
-      "text": "Set the bot up for each of your servers: language, announcements, daily games, welcome messages and auto-roles."
+      "fr": "Réglez le bot pour chacun de vos serveurs : annonces, jeux du jour, messages de bienvenue et rôles automatiques.",
+      "text": "Set the bot up for each of your servers: announcements, daily games, welcome messages and auto-roles."
     },
     "pages.botDashboard.loginTitle": {
       "fr": "Connectez-vous pour régler le bot",
@@ -1349,8 +1349,8 @@
       "text": "Role menus: for each menu, the server's choice of channel, title, text, roles with their labels and emojis, the id of the published message and the Discord id of the manager who set it up are stored. When a member uses one, the bot gives or removes the role and keeps nothing about them, apart from an in-memory counter, a few seconds long, that limits changes made too close together."
     },
     "pages.botPrivacy.storedServer": {
-      "fr": "Pour chaque serveur : son identifiant, son nom, son icône, son nombre de membres, sa langue, ses réglages (salons, rôles, heure des jeux du jour, textes des messages de bienvenue et de départ) et la liste des annonces déjà publiées.",
-      "text": "For each server: its id, name, icon, member count, language, settings (channels, roles, daily games hour, welcome and goodbye message texts) and the list of announcements already posted."
+      "fr": "Pour chaque serveur : son identifiant, son nom, son icône, son nombre de membres, ses réglages (salons, rôles, heure des jeux du jour, textes des messages de bienvenue et de départ) et la liste des annonces déjà publiées.",
+      "text": "For each server: its id, name, icon, member count, settings (channels, roles, daily games hour, welcome and goodbye message texts) and the list of announcements already posted."
     },
     "pages.botPrivacy.tempVoice": {
       "fr": "Salons vocaux temporaires : le serveur enregistre ses salons d'entrée avec leur limite de membres et leur modèle de nom. Pour chaque salon vocal que le bot crée, il conserve l'identifiant du salon, du salon d'entrée et du membre pour qui il l'a créé, jusqu'à ce que le salon soit supprimé, ce qui arrive dès qu'il est vide. Pour savoir qui est dans quel salon vocal, le bot reçoit les états vocaux de Discord (intent « Guild Voice States »), les garde en mémoire et n'en enregistre aucun.",
@@ -1449,8 +1449,8 @@
       "text": "Give roles to members who join"
     },
     "pages.botUI.customHelp": {
-      "fr": "Laissez vide pour le message par défaut, dans la langue du serveur. 500 caractères au plus ; les mentions de rôles, @everyone et @here sont neutralisées.",
-      "text": "Leave it empty for the default message, in the server's language. 500 characters at most; role mentions, @everyone and @here are neutralised."
+      "fr": "Laissez vide pour le message par défaut, en anglais. 500 caractères au plus ; les mentions de rôles, @everyone et @here sont neutralisées.",
+      "text": "Leave it empty for the default message, in English. 500 characters at most; role mentions, @everyone and @here are neutralised."
     },
     "pages.botUI.customMessage": {
       "fr": "Message personnalisé (facultatif)",
@@ -1485,20 +1485,12 @@
       "text": "Post a message when a member joins"
     },
     "pages.botUI.greetingsLead": {
-      "fr": "Un message dans le salon de votre choix quand un membre arrive ou part, dans la langue du serveur. Seul le nouveau venu est mentionné ; si plus de 5 personnes arrivent en 10 secondes, le bot publie un seul message pour toutes.",
-      "text": "A message in the channel of your choice when a member joins or leaves, in the server's language. Only the newcomer is mentioned; when more than 5 people join within 10 seconds, the bot posts a single message for all of them."
+      "fr": "Un message dans le salon de votre choix quand un membre arrive ou part. Seul le nouveau venu est mentionné ; si plus de 5 personnes arrivent en 10 secondes, le bot publie un seul message pour toutes.",
+      "text": "A message in the channel of your choice when a member joins or leaves. Only the newcomer is mentioned; when more than 5 people join within 10 seconds, the bot posts a single message for all of them."
     },
     "pages.botUI.greetingsTitle": {
       "fr": "Bienvenue et départs",
       "text": "Welcome & goodbye"
-    },
-    "pages.botUI.languageLead": {
-      "fr": "La langue dans laquelle le bot répond et publie sur ce serveur, messages de bienvenue compris.",
-      "text": "The language the bot replies and posts in on this server, welcome messages included."
-    },
-    "pages.botUI.languageTitle": {
-      "fr": "Langue",
-      "text": "Language"
     },
     "pages.botUI.noChannels": {
       "fr": "Le bot ne peut publier dans aucun salon de ce serveur : donnez-lui les permissions Voir le salon, Envoyer des messages et Intégrer des liens dans au moins un salon, puis rechargez cette page.",
@@ -1573,8 +1565,8 @@
       "text": "Text"
     },
     "pages.botUI.roleMenus.descriptionHelp": {
-      "fr": "Facultatif, 1 000 caractères au plus. Vide : une phrase par défaut, dans la langue du serveur.",
-      "text": "Optional, 1,000 characters at most. Empty: a default sentence, in the server's language."
+      "fr": "Facultatif, 1 000 caractères au plus. Vide : une phrase par défaut, en anglais.",
+      "text": "Optional, 1,000 characters at most. Empty: a default sentence, in English."
     },
     "pages.botUI.roleMenus.edit": {
       "fr": "Modifier",
@@ -1865,8 +1857,8 @@
       "text": "Name of the channels created"
     },
     "pages.botUI.tempVoice.nameHelp": {
-      "fr": "Facultatif, {max} caractères au plus. {placeholder} est remplacé par le pseudo du membre. Vide : le nom par défaut, dans la langue du serveur.",
-      "text": "Optional, {max} characters at most. {placeholder} is replaced by the member's display name. Blank: the default name, in the server's language."
+      "fr": "Facultatif, {max} caractères au plus. {placeholder} est remplacé par le pseudo du membre. Vide : le nom par défaut, en anglais.",
+      "text": "Optional, {max} characters at most. {placeholder} is replaced by the member's display name. Blank: the default name, in English."
     },
     "pages.botUI.tempVoice.noVoiceChannels": {
       "fr": "Le bot ne voit aucun salon vocal sur ce serveur : créez-en un pour servir d'entrée, puis rechargez cette page.",
@@ -8976,10 +8968,6 @@
       "fr": "Commandes (30 j)",
       "text": "Commands (30 d)"
     },
-    "pages.botAdmin.language": {
-      "fr": "Langue",
-      "text": "Language"
-    },
     "pages.botAdmin.joinedOn": {
       "fr": "Ajouté le",
       "text": "Added on"
@@ -9591,6 +9579,18 @@
     "pages.discordCard.linkedRole.failed": {
       "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
       "text": "Linking with Discord did not work out. Try again from the server's Linked Roles menu."
+    },
+    "pages.bot.languages": {
+      "fr": "En anglais",
+      "text": "In English"
+    },
+    "pages.bot.extras.languagesTitle": {
+      "fr": "En anglais",
+      "text": "In English"
+    },
+    "prose.bot.servers": {
+      "fr": "pour chaque serveur où le bot est présent : son nom et ses réglages ;",
+      "text": "for each server the bot is in: its name and settings;"
     }
   },
   "es": {
@@ -9867,8 +9867,8 @@
       "text": "Bienvenida y despedida"
     },
     "pages.botUI.greetingsLead": {
-      "fr": "Un message dans le salon de votre choix quand un membre arrive ou part, dans la langue du serveur. Seul le nouveau venu est mentionné ; si plus de 5 personnes arrivent en 10 secondes, le bot publie un seul message pour toutes.",
-      "text": "Un mensaje en el canal que elijas cuando un miembro entra o sale, en el idioma del servidor. Solo se menciona al recién llegado; si entran más de 5 personas en 10 segundos, el bot publica un solo mensaje para todas."
+      "fr": "Un message dans le salon de votre choix quand un membre arrive ou part. Seul le nouveau venu est mentionné ; si plus de 5 personnes arrivent en 10 secondes, le bot publie un seul message pour toutes.",
+      "text": "Un mensaje en el canal que elijas cuando un miembro entra o sale. Solo se menciona al recién llegado; si entran más de 5 personas en 10 segundos, el bot publica un solo mensaje para todas."
     },
     "pages.botUI.greetingKinds.welcome": {
       "fr": "Message de bienvenue",
@@ -9891,8 +9891,8 @@
       "text": "Mensaje personalizado (opcional)"
     },
     "pages.botUI.customHelp": {
-      "fr": "Laissez vide pour le message par défaut, dans la langue du serveur. 500 caractères au plus ; les mentions de rôles, @everyone et @here sont neutralisées.",
-      "text": "Déjalo vacío para el mensaje predeterminado, en el idioma del servidor. 500 caracteres como máximo; las menciones de roles, @everyone y @here se neutralizan."
+      "fr": "Laissez vide pour le message par défaut, en anglais. 500 caractères au plus ; les mentions de rôles, @everyone et @here sont neutralisées.",
+      "text": "Déjalo vacío para el mensaje predeterminado, en inglés. 500 caracteres como máximo; las menciones de roles, @everyone y @here se neutralizan."
     },
     "pages.botUI.placeholders.user": {
       "fr": "mentionne le nouveau membre (son nom seul dans un message de départ)",
@@ -9915,8 +9915,8 @@
       "text": "Vista previa"
     },
     "pages.botPrivacy.storedServer": {
-      "fr": "Pour chaque serveur : son identifiant, son nom, son icône, son nombre de membres, sa langue, ses réglages (salons, rôles, heure des jeux du jour, textes des messages de bienvenue et de départ) et la liste des annonces déjà publiées.",
-      "text": "Para cada servidor: su id, nombre, icono, número de miembros, idioma, ajustes (canales, roles, hora de los juegos del día, textos de los mensajes de bienvenida y despedida) y la lista de anuncios ya publicados."
+      "fr": "Pour chaque serveur : son identifiant, son nom, son icône, son nombre de membres, ses réglages (salons, rôles, heure des jeux du jour, textes des messages de bienvenue et de départ) et la liste des annonces déjà publiées.",
+      "text": "Para cada servidor: su id, nombre, icono, número de miembros, ajustes (canales, roles, hora de los juegos del día, textos de los mensajes de bienvenida y despedida) y la lista de anuncios ya publicados."
     },
     "pages.botPrivacy.notStored": {
       "fr": "Le bot ne lit pas le contenu des messages et ne télécharge pas la liste des membres. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement à publier le message de bienvenue ou de départ, si le serveur l'a activé, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé : la connexion au tableau de bord sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
@@ -9947,12 +9947,12 @@
       "text": "Dex MLBB, el bot de Discord de Mobile Legends: builds, counters, tier list"
     },
     "pages.bot.metaDescription": {
-      "fr": "Dex MLBB, le bot Discord gratuit de MLBBDex pour Mobile Legends : builds et contres mesurés sur les parties classées, tier list, patch notes, alertes de nouvelles apparences et MLBBdle du jour, en cinq langues.",
-      "text": "Dex MLBB, el bot de Discord gratuito de MLBBDex para Mobile Legends: builds y counters medidos en partidas clasificatorias, tier list, notas de parche, avisos de nuevas skins y el MLBBdle del día, en cinco idiomas."
+      "fr": "Dex MLBB, le bot Discord gratuit de MLBBDex pour Mobile Legends : builds et contres mesurés sur les parties classées, tier list, patch notes, alertes de nouvelles apparences et MLBBdle du jour, en anglais.",
+      "text": "Dex MLBB, el bot de Discord gratuito de MLBBDex para Mobile Legends: builds y counters medidos en partidas clasificatorias, tier list, notas de parche, avisos de nuevas skins y el MLBBdle del día, en inglés."
     },
     "pages.bot.lead": {
-      "fr": "Builds, contres, tier list et patch notes de Mobile Legends: Bang Bang, mesurés sur les parties classées et mis à jour chaque jour, sur votre serveur. Plus un MLBBdle quotidien pour votre communauté. Gratuit, en cinq langues.",
-      "text": "Builds, counters, tier list y notas de parche de Mobile Legends: Bang Bang, medidos en partidas clasificatorias y actualizados cada día, directamente en tu servidor. Además, un MLBBdle diario para tu comunidad. Gratis, en cinco idiomas."
+      "fr": "Builds, contres, tier list et patch notes de Mobile Legends: Bang Bang, mesurés sur les parties classées et mis à jour chaque jour, sur votre serveur. Plus un MLBBdle quotidien pour votre communauté. Gratuit, en anglais.",
+      "text": "Builds, counters, tier list y notas de parche de Mobile Legends: Bang Bang, medidos en partidas clasificatorias y actualizados cada día, directamente en tu servidor. Además, un MLBBdle diario para tu comunidad. Gratis, en inglés."
     },
     "pages.bot.add": {
       "fr": "Ajouter à Discord",
@@ -9979,8 +9979,8 @@
       "text": "100 % gratis"
     },
     "pages.bot.languages": {
-      "fr": "5 langues",
-      "text": "5 idiomas"
+      "fr": "En anglais",
+      "text": "En inglés"
     },
     "pages.bot.noAdmin": {
       "fr": "Sans permission Administrateur",
@@ -10071,12 +10071,12 @@
       "text": "Generador de nicks con estilo (21 estilos), hora del servidor del juego y cuentas atrás de los reinicios."
     },
     "pages.bot.extras.languagesTitle": {
-      "fr": "Cinq langues",
-      "text": "Cinco idiomas"
+      "fr": "En anglais",
+      "text": "En inglés"
     },
     "pages.bot.extras.languagesText": {
-      "fr": "Commandes et réponses en anglais, français, italien, espagnol et indonésien, selon la langue du serveur ou de chaque membre.",
-      "text": "Comandos y respuestas en inglés, francés, italiano, español e indonesio, según el idioma del servidor o de cada miembro."
+      "fr": "Commandes et réponses en anglais, sur tous les serveurs. Le site, lui, reste dans votre langue.",
+      "text": "Comandos y respuestas en inglés, en todos los servidores. La web, en cambio, sigue en tu idioma."
     },
     "pages.bot.extras.freeTitle": {
       "fr": "Gratuit pour de bon",
@@ -10247,8 +10247,8 @@
       "text": "¿En qué idiomas responde?"
     },
     "pages.bot.faq6a": {
-      "fr": "En anglais, français, italien, espagnol et indonésien. La langue se choisit pour tout le serveur dans le tableau de bord ; sinon, chaque membre reçoit la sienne.",
-      "text": "En inglés, francés, italiano, español e indonesio. El idioma se elige para todo el servidor en el panel de control; si no, cada miembro recibe el suyo."
+      "fr": "En anglais, sur tous les serveurs et pour tous les membres. Le site MLBBDex, lui, existe dans votre langue.",
+      "text": "En inglés, en todos los servidores y para todos los miembros. La web de MLBBDex, en cambio, está disponible en tu idioma."
     },
     "pages.bot.faq7q": {
       "fr": "Quelles données le bot conserve-t-il ?",
@@ -10739,8 +10739,8 @@
       "text": "Texto"
     },
     "pages.botUI.roleMenus.descriptionHelp": {
-      "fr": "Facultatif, 1 000 caractères au plus. Vide : une phrase par défaut, dans la langue du serveur.",
-      "text": "Opcional, 1.000 caracteres como máximo. Vacío: una frase por defecto, en el idioma del servidor."
+      "fr": "Facultatif, 1 000 caractères au plus. Vide : une phrase par défaut, en anglais.",
+      "text": "Opcional, 1.000 caracteres como máximo. Vacío: una frase por defecto, en inglés."
     },
     "pages.botUI.roleMenus.options": {
       "fr": "Rôles du menu ({count}/{max})",
@@ -13519,8 +13519,8 @@
       "text": "Nombre de los canales creados"
     },
     "pages.botUI.tempVoice.nameHelp": {
-      "fr": "Facultatif, {max} caractères au plus. {placeholder} est remplacé par le pseudo du membre. Vide : le nom par défaut, dans la langue du serveur.",
-      "text": "Opcional, {max} caracteres como máximo. {placeholder} se sustituye por el nombre visible del miembro. Vacío: el nombre por defecto, en el idioma del servidor."
+      "fr": "Facultatif, {max} caractères au plus. {placeholder} est remplacé par le pseudo du membre. Vide : le nom par défaut, en anglais.",
+      "text": "Opcional, {max} caracteres como máximo. {placeholder} se sustituye por el nombre visible del miembro. Vacío: el nombre por defecto, en inglés."
     },
     "pages.botUI.tempVoice.preview": {
       "fr": "Exemple :",
@@ -15249,6 +15249,14 @@
     "pages.discordCard.linkedRole.failed": {
       "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
       "text": "La vinculación con Discord no ha funcionado. Vuelve a intentarlo desde el menú Roles vinculados del servidor."
+    },
+    "pages.botDashboard.lead": {
+      "fr": "Réglez le bot pour chacun de vos serveurs : annonces, jeux du jour, messages de bienvenue et rôles automatiques.",
+      "text": "Configura el bot para cada uno de tus servidores: anuncios, juegos del día, mensajes de bienvenida y roles automáticos."
+    },
+    "prose.bot.servers": {
+      "fr": "pour chaque serveur où le bot est présent : son nom et ses réglages ;",
+      "text": "para cada servidor donde está presente el bot: su nombre y configuración;"
     }
   },
   "id": {
@@ -17393,8 +17401,8 @@
       "text": "Sambutan & perpisahan"
     },
     "pages.botUI.greetingsLead": {
-      "fr": "Un message dans le salon de votre choix quand un membre arrive ou part, dans la langue du serveur. Seul le nouveau venu est mentionné ; si plus de 5 personnes arrivent en 10 secondes, le bot publie un seul message pour toutes.",
-      "text": "Pesan di saluran pilihanmu saat anggota bergabung atau keluar, dalam bahasa server. Hanya pendatang baru yang di-mention; jika lebih dari 5 orang bergabung dalam 10 detik, bot mengirim satu pesan untuk semuanya."
+      "fr": "Un message dans le salon de votre choix quand un membre arrive ou part. Seul le nouveau venu est mentionné ; si plus de 5 personnes arrivent en 10 secondes, le bot publie un seul message pour toutes.",
+      "text": "Pesan di saluran pilihanmu saat anggota bergabung atau keluar. Hanya pendatang baru yang di-mention; jika lebih dari 5 orang bergabung dalam 10 detik, bot mengirim satu pesan untuk semuanya."
     },
     "pages.botUI.greetingKinds.welcome": {
       "fr": "Message de bienvenue",
@@ -17417,8 +17425,8 @@
       "text": "Pesan khusus (opsional)"
     },
     "pages.botUI.customHelp": {
-      "fr": "Laissez vide pour le message par défaut, dans la langue du serveur. 500 caractères au plus ; les mentions de rôles, @everyone et @here sont neutralisées.",
-      "text": "Biarkan kosong untuk pesan bawaan, dalam bahasa server. Maksimal 500 karakter; mention peran, @everyone, dan @here dinetralkan."
+      "fr": "Laissez vide pour le message par défaut, en anglais. 500 caractères au plus ; les mentions de rôles, @everyone et @here sont neutralisées.",
+      "text": "Biarkan kosong untuk pesan bawaan, dalam bahasa Inggris. Maksimal 500 karakter; mention peran, @everyone, dan @here dinetralkan."
     },
     "pages.botUI.placeholders.user": {
       "fr": "mentionne le nouveau membre (son nom seul dans un message de départ)",
@@ -17441,8 +17449,8 @@
       "text": "Pratinjau"
     },
     "pages.botPrivacy.storedServer": {
-      "fr": "Pour chaque serveur : son identifiant, son nom, son icône, son nombre de membres, sa langue, ses réglages (salons, rôles, heure des jeux du jour, textes des messages de bienvenue et de départ) et la liste des annonces déjà publiées.",
-      "text": "Untuk setiap server: id, nama, ikon, jumlah anggota, bahasa, pengaturan (saluran, peran, jam game harian, teks pesan sambutan dan perpisahan) dan daftar pengumuman yang sudah diposting."
+      "fr": "Pour chaque serveur : son identifiant, son nom, son icône, son nombre de membres, ses réglages (salons, rôles, heure des jeux du jour, textes des messages de bienvenue et de départ) et la liste des annonces déjà publiées.",
+      "text": "Untuk setiap server: id, nama, ikon, jumlah anggota, pengaturan (saluran, peran, jam game harian, teks pesan sambutan dan perpisahan) dan daftar pengumuman yang sudah diposting."
     },
     "pages.botPrivacy.notStored": {
       "fr": "Le bot ne lit pas le contenu des messages et ne télécharge pas la liste des membres. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement à publier le message de bienvenue ou de départ, si le serveur l'a activé, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé : la connexion au tableau de bord sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
@@ -17473,12 +17481,12 @@
       "text": "Dex MLBB, bot Discord Mobile Legends: build, counter, tier list"
     },
     "pages.bot.metaDescription": {
-      "fr": "Dex MLBB, le bot Discord gratuit de MLBBDex pour Mobile Legends : builds et contres mesurés sur les parties classées, tier list, patch notes, alertes de nouvelles apparences et MLBBdle du jour, en cinq langues.",
-      "text": "Dex MLBB, bot Discord gratis dari MLBBDex untuk Mobile Legends: build dan counter yang diukur dari pertandingan ranked, tier list, patch notes, info skin baru, dan MLBBdle harian, dalam lima bahasa."
+      "fr": "Dex MLBB, le bot Discord gratuit de MLBBDex pour Mobile Legends : builds et contres mesurés sur les parties classées, tier list, patch notes, alertes de nouvelles apparences et MLBBdle du jour, en anglais.",
+      "text": "Dex MLBB, bot Discord gratis dari MLBBDex untuk Mobile Legends: build dan counter yang diukur dari pertandingan ranked, tier list, patch notes, info skin baru, dan MLBBdle harian, dalam bahasa Inggris."
     },
     "pages.bot.lead": {
-      "fr": "Builds, contres, tier list et patch notes de Mobile Legends: Bang Bang, mesurés sur les parties classées et mis à jour chaque jour, sur votre serveur. Plus un MLBBdle quotidien pour votre communauté. Gratuit, en cinq langues.",
-      "text": "Build, counter, tier list, dan patch note Mobile Legends: Bang Bang, diukur dari pertandingan ranked dan diperbarui setiap hari, langsung di server kamu. Ditambah MLBBdle harian untuk komunitas kamu. Gratis, dalam lima bahasa."
+      "fr": "Builds, contres, tier list et patch notes de Mobile Legends: Bang Bang, mesurés sur les parties classées et mis à jour chaque jour, sur votre serveur. Plus un MLBBdle quotidien pour votre communauté. Gratuit, en anglais.",
+      "text": "Build, counter, tier list, dan patch note Mobile Legends: Bang Bang, diukur dari pertandingan ranked dan diperbarui setiap hari, langsung di server kamu. Ditambah MLBBdle harian untuk komunitas kamu. Gratis, dalam bahasa Inggris."
     },
     "pages.bot.add": {
       "fr": "Ajouter à Discord",
@@ -17505,8 +17513,8 @@
       "text": "100% gratis"
     },
     "pages.bot.languages": {
-      "fr": "5 langues",
-      "text": "5 bahasa"
+      "fr": "En anglais",
+      "text": "Bahasa Inggris"
     },
     "pages.bot.noAdmin": {
       "fr": "Sans permission Administrateur",
@@ -17597,12 +17605,12 @@
       "text": "Generator nickname keren (21 gaya), waktu server game, dan hitung mundur reset."
     },
     "pages.bot.extras.languagesTitle": {
-      "fr": "Cinq langues",
-      "text": "Lima bahasa"
+      "fr": "En anglais",
+      "text": "Bahasa Inggris"
     },
     "pages.bot.extras.languagesText": {
-      "fr": "Commandes et réponses en anglais, français, italien, espagnol et indonésien, selon la langue du serveur ou de chaque membre.",
-      "text": "Perintah dan balasan dalam bahasa Inggris, Prancis, Italia, Spanyol, dan Indonesia, sesuai bahasa server atau bahasa tiap member."
+      "fr": "Commandes et réponses en anglais, sur tous les serveurs. Le site, lui, reste dans votre langue.",
+      "text": "Perintah dan balasan dalam bahasa Inggris, di semua server. Situsnya sendiri tetap dalam bahasamu."
     },
     "pages.bot.extras.freeTitle": {
       "fr": "Gratuit pour de bon",
@@ -17773,8 +17781,8 @@
       "text": "Bahasa apa saja yang didukung?"
     },
     "pages.bot.faq6a": {
-      "fr": "En anglais, français, italien, espagnol et indonésien. La langue se choisit pour tout le serveur dans le tableau de bord ; sinon, chaque membre reçoit la sienne.",
-      "text": "Inggris, Prancis, Italia, Spanyol, dan Indonesia. Bahasa bisa diatur untuk seluruh server di dasbor; jika tidak, setiap member mendapat bahasanya sendiri."
+      "fr": "En anglais, sur tous les serveurs et pour tous les membres. Le site MLBBDex, lui, existe dans votre langue.",
+      "text": "Bahasa Inggris, di semua server dan untuk semua member. Situs MLBBDex sendiri tersedia dalam bahasamu."
     },
     "pages.bot.faq7q": {
       "fr": "Quelles données le bot conserve-t-il ?",
@@ -18285,8 +18293,8 @@
       "text": "Teks"
     },
     "pages.botUI.roleMenus.descriptionHelp": {
-      "fr": "Facultatif, 1 000 caractères au plus. Vide : une phrase par défaut, dans la langue du serveur.",
-      "text": "Opsional, paling banyak 1.000 karakter. Kosong: kalimat bawaan, dalam bahasa server."
+      "fr": "Facultatif, 1 000 caractères au plus. Vide : une phrase par défaut, en anglais.",
+      "text": "Opsional, paling banyak 1.000 karakter. Kosong: kalimat bawaan, dalam bahasa Inggris."
     },
     "pages.botUI.roleMenus.options": {
       "fr": "Rôles du menu ({count}/{max})",
@@ -21145,8 +21153,8 @@
       "text": "Nama channel yang dibuat"
     },
     "pages.botUI.tempVoice.nameHelp": {
-      "fr": "Facultatif, {max} caractères au plus. {placeholder} est remplacé par le pseudo du membre. Vide : le nom par défaut, dans la langue du serveur.",
-      "text": "Opsional, maksimal {max} karakter. {placeholder} diganti dengan nama tampilan member. Kosong: nama bawaan, dalam bahasa server."
+      "fr": "Facultatif, {max} caractères au plus. {placeholder} est remplacé par le pseudo du membre. Vide : le nom par défaut, en anglais.",
+      "text": "Opsional, maksimal {max} karakter. {placeholder} diganti dengan nama tampilan member. Kosong: nama bawaan, dalam bahasa Inggris."
     },
     "pages.botUI.tempVoice.preview": {
       "fr": "Exemple :",
@@ -23031,6 +23039,26 @@
     "pages.discordCard.linkedRole.failed": {
       "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
       "text": "Penautan dengan Discord gagal. Coba lagi dari menu Peran Tertaut di server."
+    },
+    "pages.botDashboard.lead": {
+      "fr": "Réglez le bot pour chacun de vos serveurs : annonces, jeux du jour, messages de bienvenue et rôles automatiques.",
+      "text": "Atur bot untuk setiap server Anda: pengumuman, permainan hari ini, pesan selamat datang, dan peran otomatis."
+    },
+    "prose.bot.servers": {
+      "fr": "pour chaque serveur où le bot est présent : son nom et ses réglages ;",
+      "text": "untuk setiap server tempat bot berada: nama dan pengaturannya;"
+    },
+    "pages.discordCard.intro": {
+      "fr": "Affichez votre rang, votre taux de victoire et vos héros les plus joués en image sur Discord, avec la commande /profile du bot Dex MLBB.",
+      "text": "Tampilkan peringkat Anda, win rate, dan hero yang paling sering dimainkan dalam gambar di Discord, dengan perintah /profile dari bot Dex MLBB."
+    },
+    "pages.discordCard.linkOffer": {
+      "fr": "Reliez le compte Discord {name} à ce compte de jeu. Vos statistiques sont relues à chaque /profile.",
+      "text": "Tautkan akun Discord {name} ke akun game ini. Statistik Anda dibaca kembali di setiap /profile."
+    },
+    "prose.gdpr.retention.sessions": {
+      "fr": "Sessions : le jeton du compte de jeu jusqu'à son expiration (7 jours au plus), dans le cookie, et sur le serveur si vous reliez une carte /profile ; la session Discord, 7 jours.",
+      "text": "Sesi: token akun game hingga habis masa berlakunya (paling lama 7 hari), di cookie, dan di server jika Anda menautkan kartu /profile; sesi Discord, 7 hari."
     }
   },
   "it": {
@@ -23359,8 +23387,8 @@
       "text": "Benvenuto e addio"
     },
     "pages.botUI.greetingsLead": {
-      "fr": "Un message dans le salon de votre choix quand un membre arrive ou part, dans la langue du serveur. Seul le nouveau venu est mentionné ; si plus de 5 personnes arrivent en 10 secondes, le bot publie un seul message pour toutes.",
-      "text": "Un messaggio nel canale che scegli quando un membro entra o esce, nella lingua del server. Viene menzionato solo il nuovo arrivato; se più di 5 persone entrano in 10 secondi, il bot pubblica un solo messaggio per tutte."
+      "fr": "Un message dans le salon de votre choix quand un membre arrive ou part. Seul le nouveau venu est mentionné ; si plus de 5 personnes arrivent en 10 secondes, le bot publie un seul message pour toutes.",
+      "text": "Un messaggio nel canale che scegli quando un membro entra o esce. Viene menzionato solo il nuovo arrivato; se più di 5 persone entrano in 10 secondi, il bot pubblica un solo messaggio per tutte."
     },
     "pages.botUI.greetingKinds.welcome": {
       "fr": "Message de bienvenue",
@@ -23383,8 +23411,8 @@
       "text": "Messaggio personalizzato (facoltativo)"
     },
     "pages.botUI.customHelp": {
-      "fr": "Laissez vide pour le message par défaut, dans la langue du serveur. 500 caractères au plus ; les mentions de rôles, @everyone et @here sont neutralisées.",
-      "text": "Lascialo vuoto per il messaggio predefinito, nella lingua del server. Al massimo 500 caratteri; le menzioni dei ruoli, @everyone e @here vengono neutralizzate."
+      "fr": "Laissez vide pour le message par défaut, en anglais. 500 caractères au plus ; les mentions de rôles, @everyone et @here sont neutralisées.",
+      "text": "Lascialo vuoto per il messaggio predefinito, in inglese. Al massimo 500 caratteri; le menzioni dei ruoli, @everyone e @here vengono neutralizzate."
     },
     "pages.botUI.placeholders.user": {
       "fr": "mentionne le nouveau membre (son nom seul dans un message de départ)",
@@ -23407,8 +23435,8 @@
       "text": "Anteprima"
     },
     "pages.botPrivacy.storedServer": {
-      "fr": "Pour chaque serveur : son identifiant, son nom, son icône, son nombre de membres, sa langue, ses réglages (salons, rôles, heure des jeux du jour, textes des messages de bienvenue et de départ) et la liste des annonces déjà publiées.",
-      "text": "Per ogni server: il suo id, nome, icona, numero di membri, lingua, impostazioni (canali, ruoli, ora dei giochi del giorno, testi dei messaggi di benvenuto e di addio) e l'elenco degli annunci già pubblicati."
+      "fr": "Pour chaque serveur : son identifiant, son nom, son icône, son nombre de membres, ses réglages (salons, rôles, heure des jeux du jour, textes des messages de bienvenue et de départ) et la liste des annonces déjà publiées.",
+      "text": "Per ogni server: il suo id, nome, icona, numero di membri, impostazioni (canali, ruoli, ora dei giochi del giorno, testi dei messaggi di benvenuto e di addio) e l'elenco degli annunci già pubblicati."
     },
     "pages.botPrivacy.notStored": {
       "fr": "Le bot ne lit pas le contenu des messages et ne télécharge pas la liste des membres. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement à publier le message de bienvenue ou de départ, si le serveur l'a activé, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé : la connexion au tableau de bord sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
@@ -23439,12 +23467,12 @@
       "text": "Dex MLBB, il bot Discord di Mobile Legends: build, counter, tier list"
     },
     "pages.bot.metaDescription": {
-      "fr": "Dex MLBB, le bot Discord gratuit de MLBBDex pour Mobile Legends : builds et contres mesurés sur les parties classées, tier list, patch notes, alertes de nouvelles apparences et MLBBdle du jour, en cinq langues.",
-      "text": "Dex MLBB, il bot Discord gratuito di MLBBDex per Mobile Legends: build e counter misurati sulle partite classificate, tier list, note delle patch, avvisi sulle nuove skin e MLBBdle del giorno, in cinque lingue."
+      "fr": "Dex MLBB, le bot Discord gratuit de MLBBDex pour Mobile Legends : builds et contres mesurés sur les parties classées, tier list, patch notes, alertes de nouvelles apparences et MLBBdle du jour, en anglais.",
+      "text": "Dex MLBB, il bot Discord gratuito di MLBBDex per Mobile Legends: build e counter misurati sulle partite classificate, tier list, note delle patch, avvisi sulle nuove skin e MLBBdle del giorno, in inglese."
     },
     "pages.bot.lead": {
-      "fr": "Builds, contres, tier list et patch notes de Mobile Legends: Bang Bang, mesurés sur les parties classées et mis à jour chaque jour, sur votre serveur. Plus un MLBBdle quotidien pour votre communauté. Gratuit, en cinq langues.",
-      "text": "Build, counter, tier list e note delle patch di Mobile Legends: Bang Bang, misurati sulle partite classificate e aggiornati ogni giorno, direttamente nel tuo server. In più un MLBBdle quotidiano per la tua community. Gratuito, in cinque lingue."
+      "fr": "Builds, contres, tier list et patch notes de Mobile Legends: Bang Bang, mesurés sur les parties classées et mis à jour chaque jour, sur votre serveur. Plus un MLBBdle quotidien pour votre communauté. Gratuit, en anglais.",
+      "text": "Build, counter, tier list e note delle patch di Mobile Legends: Bang Bang, misurati sulle partite classificate e aggiornati ogni giorno, direttamente nel tuo server. In più un MLBBdle quotidiano per la tua community. Gratuito, in inglese."
     },
     "pages.bot.add": {
       "fr": "Ajouter à Discord",
@@ -23471,8 +23499,8 @@
       "text": "100% gratuito"
     },
     "pages.bot.languages": {
-      "fr": "5 langues",
-      "text": "5 lingue"
+      "fr": "En anglais",
+      "text": "In inglese"
     },
     "pages.bot.noAdmin": {
       "fr": "Sans permission Administrateur",
@@ -23563,12 +23591,12 @@
       "text": "Generatore di nickname con stile (21 stili), ora del server di gioco e conti alla rovescia dei reset."
     },
     "pages.bot.extras.languagesTitle": {
-      "fr": "Cinq langues",
-      "text": "Cinque lingue"
+      "fr": "En anglais",
+      "text": "In inglese"
     },
     "pages.bot.extras.languagesText": {
-      "fr": "Commandes et réponses en anglais, français, italien, espagnol et indonésien, selon la langue du serveur ou de chaque membre.",
-      "text": "Comandi e risposte in inglese, francese, italiano, spagnolo e indonesiano, secondo la lingua del server o di ogni membro."
+      "fr": "Commandes et réponses en anglais, sur tous les serveurs. Le site, lui, reste dans votre langue.",
+      "text": "Comandi e risposte in inglese, su tutti i server. Il sito, invece, resta nella tua lingua."
     },
     "pages.bot.extras.freeTitle": {
       "fr": "Gratuit pour de bon",
@@ -23739,8 +23767,8 @@
       "text": "In quali lingue risponde?"
     },
     "pages.bot.faq6a": {
-      "fr": "En anglais, français, italien, espagnol et indonésien. La langue se choisit pour tout le serveur dans le tableau de bord ; sinon, chaque membre reçoit la sienne.",
-      "text": "In inglese, francese, italiano, spagnolo e indonesiano. La lingua si sceglie per tutto il server nel pannello di controllo; altrimenti ogni membro riceve la propria."
+      "fr": "En anglais, sur tous les serveurs et pour tous les membres. Le site MLBBDex, lui, existe dans votre langue.",
+      "text": "In inglese, su tutti i server e per tutti i membri. Il sito MLBBDex, invece, è disponibile nella tua lingua."
     },
     "pages.bot.faq7q": {
       "fr": "Quelles données le bot conserve-t-il ?",
@@ -24227,8 +24255,8 @@
       "text": "Testo"
     },
     "pages.botUI.roleMenus.descriptionHelp": {
-      "fr": "Facultatif, 1 000 caractères au plus. Vide : une phrase par défaut, dans la langue du serveur.",
-      "text": "Facoltativo, al massimo 1.000 caratteri. Vuoto: una frase predefinita, nella lingua del server."
+      "fr": "Facultatif, 1 000 caractères au plus. Vide : une phrase par défaut, en anglais.",
+      "text": "Facoltativo, al massimo 1.000 caratteri. Vuoto: una frase predefinita, in inglese."
     },
     "pages.botUI.roleMenus.options": {
       "fr": "Rôles du menu ({count}/{max})",
@@ -26987,8 +27015,8 @@
       "text": "Nome dei canali creati"
     },
     "pages.botUI.tempVoice.nameHelp": {
-      "fr": "Facultatif, {max} caractères au plus. {placeholder} est remplacé par le pseudo du membre. Vide : le nom par défaut, dans la langue du serveur.",
-      "text": "Facoltativo, al massimo {max} caratteri. {placeholder} viene sostituito dal nome visualizzato del membro. Vuoto: il nome predefinito, nella lingua del server."
+      "fr": "Facultatif, {max} caractères au plus. {placeholder} est remplacé par le pseudo du membre. Vide : le nom par défaut, en anglais.",
+      "text": "Facoltativo, al massimo {max} caratteri. {placeholder} viene sostituito dal nome visualizzato del membro. Vuoto: il nome predefinito, in inglese."
     },
     "pages.botUI.tempVoice.preview": {
       "fr": "Exemple :",
@@ -28693,6 +28721,14 @@
     "pages.discordCard.linkedRole.failed": {
       "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
       "text": "Il collegamento con Discord non è riuscito. Riprova dal menu Ruoli collegati del server."
+    },
+    "pages.botDashboard.lead": {
+      "fr": "Réglez le bot pour chacun de vos serveurs : annonces, jeux du jour, messages de bienvenue et rôles automatiques.",
+      "text": "Imposta il bot per ciascuno dei tuoi server: annunci, giochi del giorno, messaggi di benvenuto e ruoli automatici."
+    },
+    "prose.bot.servers": {
+      "fr": "pour chaque serveur où le bot est présent : son nom et ses réglages ;",
+      "text": "per ciascun server dove è presente il bot: il suo nome e le impostazioni;"
     }
   },
   "fil": {
@@ -31665,8 +31701,8 @@
       "text": "Libre habambuhay"
     },
     "pages.bot.extras.languagesText": {
-      "fr": "Commandes et réponses en anglais, français, italien, espagnol et indonésien, selon la langue du serveur ou de chaque membre.",
-      "text": "Mga command at reply sa English, French, Italian, Spanish at Indonesian, ayon sa wika ng server o ng bawat member."
+      "fr": "Commandes et réponses en anglais, sur tous les serveurs. Le site, lui, reste dans votre langue.",
+      "text": "Mga command at reply sa English, sa bawat server. Ang site naman ay nananatili sa wika mo."
     },
     "pages.bot.extras.toolsText": {
       "fr": "Générateur de pseudo stylé (21 styles), heure du serveur de jeu et comptes à rebours des remises à zéro.",
@@ -31721,8 +31757,8 @@
       "text": "Kailangan ba ng bot ang Administrator permission?"
     },
     "pages.bot.faq6a": {
-      "fr": "En anglais, français, italien, espagnol et indonésien. La langue se choisit pour tout le serveur dans le tableau de bord ; sinon, chaque membre reçoit la sienne.",
-      "text": "English, French, Italian, Spanish at Indonesian. Puwedeng itakda ang wika para sa buong server sa dashboard; kung hindi, sariling wika ang matatanggap ng bawat member."
+      "fr": "En anglais, sur tous les serveurs et pour tous les membres. Le site MLBBDex, lui, existe dans votre langue.",
+      "text": "English, sa bawat server at para sa bawat member. Ang MLBBDex site naman ay available sa wika mo."
     },
     "pages.bot.faq6q": {
       "fr": "Dans quelles langues répond-il ?",
@@ -31745,12 +31781,12 @@
       "text": "Pareho ba ang MLBBdle sa Discord at sa site?"
     },
     "pages.bot.lead": {
-      "fr": "Builds, contres, tier list et patch notes de Mobile Legends: Bang Bang, mesurés sur les parties classées et mis à jour chaque jour, sur votre serveur. Plus un MLBBdle quotidien pour votre communauté. Gratuit, en cinq langues.",
-      "text": "Mga build, counter, tier list at patch notes ng Mobile Legends: Bang Bang, sinukat sa mga ranked match at ina-update araw-araw, mismo sa server mo. Dagdag pa ang daily MLBBdle para sa community mo. Libre, sa limang wika."
+      "fr": "Builds, contres, tier list et patch notes de Mobile Legends: Bang Bang, mesurés sur les parties classées et mis à jour chaque jour, sur votre serveur. Plus un MLBBdle quotidien pour votre communauté. Gratuit, en anglais.",
+      "text": "Mga build, counter, tier list at patch notes ng Mobile Legends: Bang Bang, sinukat sa mga ranked match at ina-update araw-araw, mismo sa server mo. Dagdag pa ang daily MLBBdle para sa community mo. Libre, sa English."
     },
     "pages.bot.metaDescription": {
-      "fr": "Dex MLBB, le bot Discord gratuit de MLBBDex pour Mobile Legends : builds et contres mesurés sur les parties classées, tier list, patch notes, alertes de nouvelles apparences et MLBBdle du jour, en cinq langues.",
-      "text": "Dex MLBB, ang libreng Mobile Legends Discord bot ng MLBBDex: mga build at counter na sinukat sa mga ranked match, tier list, patch notes, alerto sa mga bagong skin at ang daily MLBBdle, sa limang wika."
+      "fr": "Dex MLBB, le bot Discord gratuit de MLBBDex pour Mobile Legends : builds et contres mesurés sur les parties classées, tier list, patch notes, alertes de nouvelles apparences et MLBBdle du jour, en anglais.",
+      "text": "Dex MLBB, ang libreng Mobile Legends Discord bot ng MLBBDex: mga build at counter na sinukat sa mga ranked match, tier list, patch notes, alerto sa mga bagong skin at ang daily MLBBdle, sa English."
     },
     "pages.bot.metaTitle": {
       "fr": "Dex MLBB, le bot Discord Mobile Legends : builds, contres, tier list",
@@ -32137,8 +32173,8 @@
       "text": "Mga pinakabagong post"
     },
     "pages.botDashboard.lead": {
-      "fr": "Réglez le bot pour chacun de vos serveurs : langue, annonces, jeux du jour, messages de bienvenue et rôles automatiques.",
-      "text": "I-set up ang bot para sa bawat server mo: wika, mga anunsyo, mga daily game, mga welcome message at auto-roles."
+      "fr": "Réglez le bot pour chacun de vos serveurs : annonces, jeux du jour, messages de bienvenue et rôles automatiques.",
+      "text": "I-set up ang bot para sa bawat server mo: mga anunsyo, mga daily game, mga welcome message at auto-roles."
     },
     "pages.botDashboard.login": {
       "fr": "Se connecter avec Discord",
@@ -32245,8 +32281,8 @@
       "text": "Para sa mga leaderboard ng daily game: ang Discord ID at pangalan ng player, ang araw, ang game at ang score."
     },
     "pages.botPrivacy.storedServer": {
-      "fr": "Pour chaque serveur : son identifiant, son nom, son icône, son nombre de membres, sa langue, ses réglages (salons, rôles, heure des jeux du jour, textes des messages de bienvenue et de départ) et la liste des annonces déjà publiées.",
-      "text": "Para sa bawat server: ang ID, pangalan, icon, bilang ng member, wika, mga setting (mga channel, role, oras ng daily game, text ng mga welcome at goodbye message) at ang listahan ng mga anunsyong nai-post na."
+      "fr": "Pour chaque serveur : son identifiant, son nom, son icône, son nombre de membres, ses réglages (salons, rôles, heure des jeux du jour, textes des messages de bienvenue et de départ) et la liste des annonces déjà publiées.",
+      "text": "Para sa bawat server: ang ID, pangalan, icon, bilang ng member, mga setting (mga channel, role, oras ng daily game, text ng mga welcome at goodbye message) at ang listahan ng mga anunsyong nai-post na."
     },
     "pages.botPrivacy.storedTitle": {
       "fr": "Ce qui est conservé",
@@ -32397,8 +32433,8 @@
       "text": "Channel"
     },
     "pages.botUI.customHelp": {
-      "fr": "Laissez vide pour le message par défaut, dans la langue du serveur. 500 caractères au plus ; les mentions de rôles, @everyone et @here sont neutralisées.",
-      "text": "Iwanang blangko para sa default na mensahe, sa wika ng server. Hanggang 500 character; nine-neutralize ang mga role mention, @everyone at @here."
+      "fr": "Laissez vide pour le message par défaut, en anglais. 500 caractères au plus ; les mentions de rôles, @everyone et @here sont neutralisées.",
+      "text": "Iwanang blangko para sa default na mensahe, sa English. Hanggang 500 character; nine-neutralize ang mga role mention, @everyone at @here."
     },
     "pages.botUI.customMessage": {
       "fr": "Message personnalisé (facultatif)",
@@ -32457,8 +32493,8 @@
       "text": "Mag-post ng mensahe kapag may sumaling member"
     },
     "pages.botUI.greetingsLead": {
-      "fr": "Un message dans le salon de votre choix quand un membre arrive ou part, dans la langue du serveur. Seul le nouveau venu est mentionné ; si plus de 5 personnes arrivent en 10 secondes, le bot publie un seul message pour toutes.",
-      "text": "Isang mensahe sa channel na pipiliin mo kapag may member na sumali o umalis, sa wika ng server. Ang bagong dating lang ang mime-mention; kapag higit sa 5 tao ang sumali sa loob ng 10 segundo, iisang mensahe ang ipo-post ng bot para sa lahat."
+      "fr": "Un message dans le salon de votre choix quand un membre arrive ou part. Seul le nouveau venu est mentionné ; si plus de 5 personnes arrivent en 10 secondes, le bot publie un seul message pour toutes.",
+      "text": "Isang mensahe sa channel na pipiliin mo kapag may member na sumali o umalis. Ang bagong dating lang ang mime-mention; kapag higit sa 5 tao ang sumali sa loob ng 10 segundo, iisang mensahe ang ipo-post ng bot para sa lahat."
     },
     "pages.botUI.greetingsTitle": {
       "fr": "Bienvenue et départs",
@@ -32541,8 +32577,8 @@
       "text": "na-delete na role"
     },
     "pages.botUI.roleMenus.descriptionHelp": {
-      "fr": "Facultatif, 1 000 caractères au plus. Vide : une phrase par défaut, dans la langue du serveur.",
-      "text": "Opsyonal, hanggang 1,000 character. Kapag blangko: isang default na pangungusap, sa wika ng server."
+      "fr": "Facultatif, 1 000 caractères au plus. Vide : une phrase par défaut, en anglais.",
+      "text": "Opsyonal, hanggang 1,000 character. Kapag blangko: isang default na pangungusap, sa English."
     },
     "pages.botUI.roleMenus.edit": {
       "fr": "Modifier",
@@ -41825,8 +41861,8 @@
       "text": "para sa mga leaderboard ng mga daily game na nilalaro sa Discord: ang Discord ID at pangalan ng mga player at ang kanilang mga score."
     },
     "prose.bot.servers": {
-      "fr": "pour chaque serveur où le bot est présent : son nom, sa langue et ses réglages ;",
-      "text": "para sa bawat server kung saan naroon ang bot: ang pangalan, wika at mga setting nito;"
+      "fr": "pour chaque serveur où le bot est présent : son nom et ses réglages ;",
+      "text": "para sa bawat server kung saan naroon ang bot: ang pangalan at mga setting nito;"
     },
     "prose.community.account": {
       "fr": "si vous vous connectez avec votre compte de jeu : un identifiant de compte dérivé (une empreinte de votre ID de jeu et de votre serveur, jamais l'ID lui-même), votre pseudo de jeu et la date de votre première participation ;",
@@ -43057,8 +43093,8 @@
       "text": "Pangalan ng mga ginawang channel"
     },
     "pages.botUI.tempVoice.nameHelp": {
-      "fr": "Facultatif, {max} caractères au plus. {placeholder} est remplacé par le pseudo du membre. Vide : le nom par défaut, dans la langue du serveur.",
-      "text": "Opsyonal, hanggang {max} na character. Papalitan ang {placeholder} ng display name ng member. Blangko: ang default na pangalan, sa wika ng server."
+      "fr": "Facultatif, {max} caractères au plus. {placeholder} est remplacé par le pseudo du membre. Vide : le nom par défaut, en anglais.",
+      "text": "Opsyonal, hanggang {max} na character. Papalitan ang {placeholder} ng display name ng member. Blangko: ang default na pangalan, sa English."
     },
     "pages.botUI.tempVoice.preview": {
       "fr": "Exemple :",
@@ -44711,6 +44747,14 @@
     "pages.discordCard.linkedRole.failed": {
       "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
       "text": "Hindi natuloy ang pag-link sa Discord. Subukan ulit mula sa Linked Roles menu ng server."
+    },
+    "pages.bot.languages": {
+      "fr": "En anglais",
+      "text": "Sa English"
+    },
+    "pages.bot.extras.languagesTitle": {
+      "fr": "En anglais",
+      "text": "Sa English"
     }
   },
   "th": {
@@ -47483,8 +47527,8 @@
       "text": "ฟรีตลอดไป"
     },
     "pages.bot.extras.languagesText": {
-      "fr": "Commandes et réponses en anglais, français, italien, espagnol et indonésien, selon la langue du serveur ou de chaque membre.",
-      "text": "คำสั่งและคำตอบเป็นภาษาอังกฤษ ฝรั่งเศส อิตาลี สเปน และอินโดนีเซีย ตามภาษาของเซิร์ฟเวอร์หรือของสมาชิกแต่ละคน"
+      "fr": "Commandes et réponses en anglais, sur tous les serveurs. Le site, lui, reste dans votre langue.",
+      "text": "คำสั่งและคำตอบเป็นภาษาอังกฤษในทุกเซิร์ฟเวอร์ ส่วนเว็บไซต์ยังคงเป็นภาษาของคุณ"
     },
     "pages.bot.extras.toolsText": {
       "fr": "Générateur de pseudo stylé (21 styles), heure du serveur de jeu et comptes à rebours des remises à zéro.",
@@ -47531,8 +47575,8 @@
       "text": "บอทต้องใช้สิทธิ์ Administrator หรือไม่?"
     },
     "pages.bot.faq6a": {
-      "fr": "En anglais, français, italien, espagnol et indonésien. La langue se choisit pour tout le serveur dans le tableau de bord ; sinon, chaque membre reçoit la sienne.",
-      "text": "ภาษาอังกฤษ ฝรั่งเศส อิตาลี สเปน และอินโดนีเซีย ตั้งภาษาสำหรับทั้งเซิร์ฟเวอร์ได้ในแดชบอร์ด หากไม่ตั้ง สมาชิกแต่ละคนจะได้ภาษาของตัวเอง"
+      "fr": "En anglais, sur tous les serveurs et pour tous les membres. Le site MLBBDex, lui, existe dans votre langue.",
+      "text": "ภาษาอังกฤษ ในทุกเซิร์ฟเวอร์และสำหรับสมาชิกทุกคน ส่วนเว็บไซต์ MLBBDex มีให้ใช้ในภาษาของคุณ"
     },
     "pages.bot.faq6q": {
       "fr": "Dans quelles langues répond-il ?",
@@ -47551,12 +47595,12 @@
       "text": "MLBBdle บน Discord เหมือนกับบนเว็บไซต์หรือไม่?"
     },
     "pages.bot.lead": {
-      "fr": "Builds, contres, tier list et patch notes de Mobile Legends: Bang Bang, mesurés sur les parties classées et mis à jour chaque jour, sur votre serveur. Plus un MLBBdle quotidien pour votre communauté. Gratuit, en cinq langues.",
-      "text": "บิลด์ เคาน์เตอร์ Tier List และแพตช์โน้ตของ Mobile Legends: Bang Bang จากสถิติเกม Ranked อัปเดตทุกวัน ส่งตรงถึงเซิร์ฟเวอร์ของคุณ พร้อม MLBBdle รายวันสำหรับคอมมูนิตี้ ฟรี ในห้าภาษา"
+      "fr": "Builds, contres, tier list et patch notes de Mobile Legends: Bang Bang, mesurés sur les parties classées et mis à jour chaque jour, sur votre serveur. Plus un MLBBdle quotidien pour votre communauté. Gratuit, en anglais.",
+      "text": "บิลด์ เคาน์เตอร์ Tier List และแพตช์โน้ตของ Mobile Legends: Bang Bang จากสถิติเกม Ranked อัปเดตทุกวัน ส่งตรงถึงเซิร์ฟเวอร์ของคุณ พร้อม MLBBdle รายวันสำหรับคอมมูนิตี้ ฟรี เป็นภาษาอังกฤษ"
     },
     "pages.bot.metaDescription": {
-      "fr": "Dex MLBB, le bot Discord gratuit de MLBBDex pour Mobile Legends : builds et contres mesurés sur les parties classées, tier list, patch notes, alertes de nouvelles apparences et MLBBdle du jour, en cinq langues.",
-      "text": "Dex MLBB บอท Discord ฟรีของ MLBBDex สำหรับ Mobile Legends: บิลด์และเคาน์เตอร์จากสถิติเกม Ranked, Tier List, แพตช์โน้ต, แจ้งเตือนสกินใหม่ และ MLBBdle รายวัน ในห้าภาษา"
+      "fr": "Dex MLBB, le bot Discord gratuit de MLBBDex pour Mobile Legends : builds et contres mesurés sur les parties classées, tier list, patch notes, alertes de nouvelles apparences et MLBBdle du jour, en anglais.",
+      "text": "Dex MLBB บอท Discord ฟรีของ MLBBDex สำหรับ Mobile Legends: บิลด์และเคาน์เตอร์จากสถิติเกม Ranked, Tier List, แพตช์โน้ต, แจ้งเตือนสกินใหม่ และ MLBBdle รายวัน เป็นภาษาอังกฤษ"
     },
     "pages.bot.metaTitle": {
       "fr": "Dex MLBB, le bot Discord Mobile Legends : builds, contres, tier list",
@@ -47806,10 +47850,6 @@
       "fr": "Parties jouées",
       "text": "เกมที่เล่น"
     },
-    "pages.botAdmin.serverLocales": {
-      "fr": "Langue des serveurs",
-      "text": "ภาษาของเซิร์ฟเวอร์"
-    },
     "pages.botAdmin.shard": {
       "fr": "Shard {id}",
       "text": "Shard {id}"
@@ -47895,8 +47935,8 @@
       "text": "โพสต์ล่าสุด"
     },
     "pages.botDashboard.lead": {
-      "fr": "Réglez le bot pour chacun de vos serveurs : langue, annonces, jeux du jour, messages de bienvenue et rôles automatiques.",
-      "text": "ตั้งค่าบอทสำหรับแต่ละเซิร์ฟเวอร์ของคุณ: ภาษา การประกาศ เกมรายวัน ข้อความต้อนรับ และบทบาทอัตโนมัติ"
+      "fr": "Réglez le bot pour chacun de vos serveurs : annonces, jeux du jour, messages de bienvenue et rôles automatiques.",
+      "text": "ตั้งค่าบอทสำหรับแต่ละเซิร์ฟเวอร์ของคุณ: การประกาศ เกมรายวัน ข้อความต้อนรับ และบทบาทอัตโนมัติ"
     },
     "pages.botDashboard.login": {
       "fr": "Se connecter avec Discord",
@@ -48003,8 +48043,8 @@
       "text": "สำหรับลีดเดอร์บอร์ดของเกมรายวัน: Discord ID และชื่อของผู้เล่น วันที่ เกม และคะแนน"
     },
     "pages.botPrivacy.storedServer": {
-      "fr": "Pour chaque serveur : son identifiant, son nom, son icône, son nombre de membres, sa langue, ses réglages (salons, rôles, heure des jeux du jour, textes des messages de bienvenue et de départ) et la liste des annonces déjà publiées.",
-      "text": "สำหรับแต่ละเซิร์ฟเวอร์: ID ชื่อ ไอคอน จำนวนสมาชิก ภาษา การตั้งค่า (ช่อง บทบาท เวลาของเกมรายวัน ข้อความต้อนรับและข้อความอำลา) และรายการประกาศที่โพสต์ไปแล้ว"
+      "fr": "Pour chaque serveur : son identifiant, son nom, son icône, son nombre de membres, ses réglages (salons, rôles, heure des jeux du jour, textes des messages de bienvenue et de départ) et la liste des annonces déjà publiées.",
+      "text": "สำหรับแต่ละเซิร์ฟเวอร์: ID ชื่อ ไอคอน จำนวนสมาชิก การตั้งค่า (ช่อง บทบาท เวลาของเกมรายวัน ข้อความต้อนรับและข้อความอำลา) และรายการประกาศที่โพสต์ไปแล้ว"
     },
     "pages.botPrivacy.storedTitle": {
       "fr": "Ce qui est conservé",
@@ -48127,8 +48167,8 @@
       "text": "ช่อง"
     },
     "pages.botUI.customHelp": {
-      "fr": "Laissez vide pour le message par défaut, dans la langue du serveur. 500 caractères au plus ; les mentions de rôles, @everyone et @here sont neutralisées.",
-      "text": "เว้นว่างไว้เพื่อใช้ข้อความเริ่มต้นในภาษาของเซิร์ฟเวอร์ สูงสุด 500 อักขระ; การแท็กบทบาท @everyone และ @here จะถูกปิดการทำงาน"
+      "fr": "Laissez vide pour le message par défaut, en anglais. 500 caractères au plus ; les mentions de rôles, @everyone et @here sont neutralisées.",
+      "text": "เว้นว่างไว้เพื่อใช้ข้อความเริ่มต้นเป็นภาษาอังกฤษ สูงสุด 500 อักขระ; การแท็กบทบาท @everyone และ @here จะถูกปิดการทำงาน"
     },
     "pages.botUI.customMessage": {
       "fr": "Message personnalisé (facultatif)",
@@ -48179,8 +48219,8 @@
       "text": "โพสต์ข้อความเมื่อมีสมาชิกเข้าร่วม"
     },
     "pages.botUI.greetingsLead": {
-      "fr": "Un message dans le salon de votre choix quand un membre arrive ou part, dans la langue du serveur. Seul le nouveau venu est mentionné ; si plus de 5 personnes arrivent en 10 secondes, le bot publie un seul message pour toutes.",
-      "text": "ข้อความในช่องที่คุณเลือกเมื่อสมาชิกเข้าร่วมหรือออก ในภาษาของเซิร์ฟเวอร์ แท็กเฉพาะสมาชิกใหม่เท่านั้น; หากมีคนเข้าร่วมมากกว่า 5 คนภายใน 10 วินาที บอทจะโพสต์ข้อความเดียวสำหรับทุกคน"
+      "fr": "Un message dans le salon de votre choix quand un membre arrive ou part. Seul le nouveau venu est mentionné ; si plus de 5 personnes arrivent en 10 secondes, le bot publie un seul message pour toutes.",
+      "text": "ข้อความในช่องที่คุณเลือกเมื่อสมาชิกเข้าร่วมหรือออก แท็กเฉพาะสมาชิกใหม่เท่านั้น; หากมีคนเข้าร่วมมากกว่า 5 คนภายใน 10 วินาที บอทจะโพสต์ข้อความเดียวสำหรับทุกคน"
     },
     "pages.botUI.greetingsTitle": {
       "fr": "Bienvenue et départs",
@@ -48189,10 +48229,6 @@
     "pages.botUI.hourUtc": {
       "fr": "{hour} h UTC",
       "text": "{hour}:00 UTC"
-    },
-    "pages.botUI.languageLead": {
-      "fr": "La langue dans laquelle le bot répond et publie sur ce serveur, messages de bienvenue compris.",
-      "text": "ภาษาที่บอทใช้ตอบและโพสต์บนเซิร์ฟเวอร์นี้ รวมถึงข้อความต้อนรับ"
     },
     "pages.botUI.noChannels": {
       "fr": "Le bot ne peut publier dans aucun salon de ce serveur : donnez-lui les permissions Voir le salon, Envoyer des messages et Intégrer des liens dans au moins un salon, puis rechargez cette page.",
@@ -48255,8 +48291,8 @@
       "text": "บทบาทที่ถูกลบ"
     },
     "pages.botUI.roleMenus.descriptionHelp": {
-      "fr": "Facultatif, 1 000 caractères au plus. Vide : une phrase par défaut, dans la langue du serveur.",
-      "text": "ไม่บังคับ ไม่เกิน 1,000 อักขระ หากเว้นว่าง: ใช้ประโยคเริ่มต้นในภาษาของเซิร์ฟเวอร์"
+      "fr": "Facultatif, 1 000 caractères au plus. Vide : une phrase par défaut, en anglais.",
+      "text": "ไม่บังคับ ไม่เกิน 1,000 อักขระ หากเว้นว่าง: ใช้ประโยคเริ่มต้นเป็นภาษาอังกฤษ"
     },
     "pages.botUI.roleMenus.edit": {
       "fr": "Modifier",
@@ -56967,8 +57003,8 @@
       "text": "สำหรับลีดเดอร์บอร์ดของเกมรายวันที่เล่นใน Discord: Discord ID และชื่อของผู้เล่น และคะแนนของผู้เล่น"
     },
     "prose.bot.servers": {
-      "fr": "pour chaque serveur où le bot est présent : son nom, sa langue et ses réglages ;",
-      "text": "สำหรับแต่ละเซิร์ฟเวอร์ที่มีบอทอยู่: ชื่อ ภาษา และการตั้งค่า;"
+      "fr": "pour chaque serveur où le bot est présent : son nom et ses réglages ;",
+      "text": "สำหรับแต่ละเซิร์ฟเวอร์ที่มีบอทอยู่: ชื่อ และการตั้งค่า;"
     },
     "prose.bot.title": {
       "fr": "Bot Discord (facultatif)",
@@ -58111,8 +58147,8 @@
       "text": "ชื่อของช่องที่สร้าง"
     },
     "pages.botUI.tempVoice.nameHelp": {
-      "fr": "Facultatif, {max} caractères au plus. {placeholder} est remplacé par le pseudo du membre. Vide : le nom par défaut, dans la langue du serveur.",
-      "text": "ไม่บังคับ ไม่เกิน {max} ตัวอักษร {placeholder} จะถูกแทนด้วยชื่อที่แสดงของสมาชิก เว้นว่าง: ใช้ชื่อเริ่มต้นในภาษาของเซิร์ฟเวอร์"
+      "fr": "Facultatif, {max} caractères au plus. {placeholder} est remplacé par le pseudo du membre. Vide : le nom par défaut, en anglais.",
+      "text": "ไม่บังคับ ไม่เกิน {max} ตัวอักษร {placeholder} จะถูกแทนด้วยชื่อที่แสดงของสมาชิก เว้นว่าง: ใช้ชื่อเริ่มต้นเป็นภาษาอังกฤษ"
     },
     "pages.botUI.tempVoice.preview": {
       "fr": "Exemple :",
@@ -59625,6 +59661,14 @@
     "pages.discordCard.linkedRole.failed": {
       "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
       "text": "เชื่อมกับ Discord ไม่สำเร็จ ลองอีกครั้งจากเมนูบทบาทที่เชื่อมโยงของเซิร์ฟเวอร์"
+    },
+    "pages.bot.languages": {
+      "fr": "En anglais",
+      "text": "ภาษาอังกฤษ"
+    },
+    "pages.bot.extras.languagesTitle": {
+      "fr": "En anglais",
+      "text": "ภาษาอังกฤษ"
     }
   },
   "pt": {
@@ -61933,8 +61977,8 @@
       "text": "Sem assinatura, sem voto obrigatório, sem recurso bloqueado: tudo é gratuito, para todos os servidores."
     },
     "pages.bot.extras.languagesText": {
-      "fr": "Commandes et réponses en anglais, français, italien, espagnol et indonésien, selon la langue du serveur ou de chaque membre.",
-      "text": "Comandos e respostas em inglês, francês, italiano, espanhol e indonésio, de acordo com o idioma do servidor ou de cada membro."
+      "fr": "Commandes et réponses en anglais, sur tous les serveurs. Le site, lui, reste dans votre langue.",
+      "text": "Comandos e respostas em inglês, em todos os servidores. O site continua no seu idioma."
     },
     "pages.bot.extras.toolsText": {
       "fr": "Générateur de pseudo stylé (21 styles), heure du serveur de jeu et comptes à rebours des remises à zéro.",
@@ -61981,8 +62025,8 @@
       "text": "O bot precisa da permissão de Administrador?"
     },
     "pages.bot.faq6a": {
-      "fr": "En anglais, français, italien, espagnol et indonésien. La langue se choisit pour tout le serveur dans le tableau de bord ; sinon, chaque membre reçoit la sienne.",
-      "text": "Inglês, francês, italiano, espanhol e indonésio. O idioma pode ser definido para todo o servidor no painel; caso contrário, cada membro recebe o seu."
+      "fr": "En anglais, sur tous les serveurs et pour tous les membres. Le site MLBBDex, lui, existe dans votre langue.",
+      "text": "Em inglês, em todos os servidores e para todos os membros. O site MLBBDex, por sua vez, está disponível no seu idioma."
     },
     "pages.bot.faq7a": {
       "fr": "Le nom et les réglages de votre serveur, les publications déjà faites, et, pour les classements, l'identifiant et le pseudo Discord des joueurs des jeux du jour. Le détail est sur la page de confidentialité du bot.",
@@ -62001,12 +62045,12 @@
       "text": "Entrar no servidor"
     },
     "pages.bot.lead": {
-      "fr": "Builds, contres, tier list et patch notes de Mobile Legends: Bang Bang, mesurés sur les parties classées et mis à jour chaque jour, sur votre serveur. Plus un MLBBdle quotidien pour votre communauté. Gratuit, en cinq langues.",
-      "text": "Builds, counters, tier list e patch notes de Mobile Legends: Bang Bang, medidos em partidas ranqueadas e atualizados todos os dias, direto no seu servidor. E ainda um MLBBdle diário para a sua comunidade. Gratuito, em cinco idiomas."
+      "fr": "Builds, contres, tier list et patch notes de Mobile Legends: Bang Bang, mesurés sur les parties classées et mis à jour chaque jour, sur votre serveur. Plus un MLBBdle quotidien pour votre communauté. Gratuit, en anglais.",
+      "text": "Builds, counters, tier list e patch notes de Mobile Legends: Bang Bang, medidos em partidas ranqueadas e atualizados todos os dias, direto no seu servidor. E ainda um MLBBdle diário para a sua comunidade. Gratuito, em inglês."
     },
     "pages.bot.metaDescription": {
-      "fr": "Dex MLBB, le bot Discord gratuit de MLBBDex pour Mobile Legends : builds et contres mesurés sur les parties classées, tier list, patch notes, alertes de nouvelles apparences et MLBBdle du jour, en cinq langues.",
-      "text": "Dex MLBB, o bot de Discord gratuito do MLBBDex para Mobile Legends: builds e counters medidos em partidas ranqueadas, tier list, patch notes, alertas de novas skins e o MLBBdle do dia, em cinco idiomas."
+      "fr": "Dex MLBB, le bot Discord gratuit de MLBBDex pour Mobile Legends : builds et contres mesurés sur les parties classées, tier list, patch notes, alertes de nouvelles apparences et MLBBdle du jour, en anglais.",
+      "text": "Dex MLBB, o bot de Discord gratuito do MLBBDex para Mobile Legends: builds e counters medidos em partidas ranqueadas, tier list, patch notes, alertas de novas skins e o MLBBdle do dia, em inglês."
     },
     "pages.bot.metaTitle": {
       "fr": "Dex MLBB, le bot Discord Mobile Legends : builds, contres, tier list",
@@ -62297,8 +62341,8 @@
       "text": "Os últimos anúncios publicados neste servidor e os que falharam."
     },
     "pages.botDashboard.lead": {
-      "fr": "Réglez le bot pour chacun de vos serveurs : langue, annonces, jeux du jour, messages de bienvenue et rôles automatiques.",
-      "text": "Configure o bot para cada um dos seus servidores: idioma, anúncios, jogos do dia, mensagens de boas-vindas e cargos automáticos."
+      "fr": "Réglez le bot pour chacun de vos serveurs : annonces, jeux du jour, messages de bienvenue et rôles automatiques.",
+      "text": "Configure o bot para cada um dos seus servidores: anúncios, jogos do dia, mensagens de boas-vindas e cargos automáticos."
     },
     "pages.botDashboard.login": {
       "fr": "Se connecter avec Discord",
@@ -62389,8 +62433,8 @@
       "text": "Para os rankings dos jogos do dia: o ID e o nome no Discord do jogador, o dia, o jogo e a pontuação."
     },
     "pages.botPrivacy.storedServer": {
-      "fr": "Pour chaque serveur : son identifiant, son nom, son icône, son nombre de membres, sa langue, ses réglages (salons, rôles, heure des jeux du jour, textes des messages de bienvenue et de départ) et la liste des annonces déjà publiées.",
-      "text": "Para cada servidor: seu ID, nome, ícone, número de membros, idioma, configurações (canais, cargos, horário dos jogos do dia, textos das mensagens de boas-vindas e de despedida) e a lista de anúncios já publicados."
+      "fr": "Pour chaque serveur : son identifiant, son nom, son icône, son nombre de membres, ses réglages (salons, rôles, heure des jeux du jour, textes des messages de bienvenue et de départ) et la liste des annonces déjà publiées.",
+      "text": "Para cada servidor: seu ID, nome, ícone, número de membros, configurações (canais, cargos, horário dos jogos do dia, textos das mensagens de boas-vindas e de despedida) e a lista de anúncios já publicados."
     },
     "pages.botPrivacy.storedTitle": {
       "fr": "Ce qui est conservé",
@@ -62521,8 +62565,8 @@
       "text": "Canal"
     },
     "pages.botUI.customHelp": {
-      "fr": "Laissez vide pour le message par défaut, dans la langue du serveur. 500 caractères au plus ; les mentions de rôles, @everyone et @here sont neutralisées.",
-      "text": "Deixe vazio para usar a mensagem padrão, no idioma do servidor. No máximo 500 caracteres; menções de cargos, @everyone e @here são neutralizadas."
+      "fr": "Laissez vide pour le message par défaut, en anglais. 500 caractères au plus ; les mentions de rôles, @everyone et @here sont neutralisées.",
+      "text": "Deixe vazio para usar a mensagem padrão, em inglês. No máximo 500 caracteres; menções de cargos, @everyone e @here são neutralizadas."
     },
     "pages.botUI.dailyHour": {
       "fr": "Heure de publication",
@@ -62565,20 +62609,12 @@
       "text": "Publicar uma mensagem quando um membro entrar"
     },
     "pages.botUI.greetingsLead": {
-      "fr": "Un message dans le salon de votre choix quand un membre arrive ou part, dans la langue du serveur. Seul le nouveau venu est mentionné ; si plus de 5 personnes arrivent en 10 secondes, le bot publie un seul message pour toutes.",
-      "text": "Uma mensagem no canal que você escolher quando um membro entra ou sai, no idioma do servidor. Só o recém-chegado é mencionado; se mais de 5 pessoas entrarem em 10 segundos, o bot publica uma única mensagem para todas."
+      "fr": "Un message dans le salon de votre choix quand un membre arrive ou part. Seul le nouveau venu est mentionné ; si plus de 5 personnes arrivent en 10 secondes, le bot publie un seul message pour toutes.",
+      "text": "Uma mensagem no canal que você escolher quando um membro entra ou sai. Só o recém-chegado é mencionado; se mais de 5 pessoas entrarem em 10 segundos, o bot publica uma única mensagem para todas."
     },
     "pages.botUI.greetingsTitle": {
       "fr": "Bienvenue et départs",
       "text": "Boas-vindas e despedidas"
-    },
-    "pages.botUI.languageLead": {
-      "fr": "La langue dans laquelle le bot répond et publie sur ce serveur, messages de bienvenue compris.",
-      "text": "O idioma em que o bot responde e publica neste servidor, incluindo as mensagens de boas-vindas."
-    },
-    "pages.botUI.languageTitle": {
-      "fr": "Langue",
-      "text": "Idioma"
     },
     "pages.botUI.noChannels": {
       "fr": "Le bot ne peut publier dans aucun salon de ce serveur : donnez-lui les permissions Voir le salon, Envoyer des messages et Intégrer des liens dans au moins un salon, puis rechargez cette page.",
@@ -62641,8 +62677,8 @@
       "text": "cargo excluído"
     },
     "pages.botUI.roleMenus.descriptionHelp": {
-      "fr": "Facultatif, 1 000 caractères au plus. Vide : une phrase par défaut, dans la langue du serveur.",
-      "text": "Opcional, no máximo 1.000 caracteres. Vazio: uma frase padrão, no idioma do servidor."
+      "fr": "Facultatif, 1 000 caractères au plus. Vide : une phrase par défaut, en anglais.",
+      "text": "Opcional, no máximo 1.000 caracteres. Vazio: uma frase padrão, em inglês."
     },
     "pages.botUI.roleMenus.edit": {
       "fr": "Modifier",
@@ -70989,8 +71025,8 @@
       "text": "Nome dos canais criados"
     },
     "pages.botUI.tempVoice.nameHelp": {
-      "fr": "Facultatif, {max} caractères au plus. {placeholder} est remplacé par le pseudo du membre. Vide : le nom par défaut, dans la langue du serveur.",
-      "text": "Opcional, no máximo {max} caracteres. {placeholder} é substituído pelo nome de exibição do membro. Vazio: o nome padrão, no idioma do servidor."
+      "fr": "Facultatif, {max} caractères au plus. {placeholder} est remplacé par le pseudo du membre. Vide : le nom par défaut, en anglais.",
+      "text": "Opcional, no máximo {max} caracteres. {placeholder} é substituído pelo nome de exibição do membro. Vazio: o nome padrão, em inglês."
     },
     "pages.botUI.tempVoice.preview": {
       "fr": "Exemple :",
@@ -72535,6 +72571,18 @@
     "pages.discordCard.linkedRole.failed": {
       "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
       "text": "A vinculação com o Discord não deu certo. Tente de novo pelo menu Cargos vinculados do servidor."
+    },
+    "pages.bot.languages": {
+      "fr": "En anglais",
+      "text": "Em inglês"
+    },
+    "pages.bot.extras.languagesTitle": {
+      "fr": "En anglais",
+      "text": "Em inglês"
+    },
+    "prose.bot.servers": {
+      "fr": "pour chaque serveur où le bot est présent : son nom et ses réglages ;",
+      "text": "para cada servidor onde o bot está presente: seu nome e configurações;"
     }
   },
   "ru": {
@@ -75203,8 +75251,8 @@
       "text": "Нужно ли боту право «Администратор»?"
     },
     "pages.bot.faq6a": {
-      "fr": "En anglais, français, italien, espagnol et indonésien. La langue se choisit pour tout le serveur dans le tableau de bord ; sinon, chaque membre reçoit la sienne.",
-      "text": "На английском, французском, итальянском, испанском и индонезийском. Язык можно выбрать для всего сервера в панели управления; иначе каждый участник получает ответы на своём языке."
+      "fr": "En anglais, sur tous les serveurs et pour tous les membres. Le site MLBBDex, lui, existe dans votre langue.",
+      "text": "На английском, на любом сервере и для всех участников. Сам сайт MLBBDex доступен на вашем языке."
     },
     "pages.bot.faq7a": {
       "fr": "Le nom et les réglages de votre serveur, les publications déjà faites, et, pour les classements, l'identifiant et le pseudo Discord des joueurs des jeux du jour. Le détail est sur la page de confidentialité du bot.",
@@ -75223,12 +75271,12 @@
       "text": "Вступить на сервер"
     },
     "pages.bot.lead": {
-      "fr": "Builds, contres, tier list et patch notes de Mobile Legends: Bang Bang, mesurés sur les parties classées et mis à jour chaque jour, sur votre serveur. Plus un MLBBdle quotidien pour votre communauté. Gratuit, en cinq langues.",
-      "text": "Билды, контрпики, тир-лист и патч-ноуты Mobile Legends: Bang Bang по статистике рейтинговых матчей с ежедневным обновлением — прямо на вашем сервере. А ещё ежедневный MLBBdle для вашего сообщества. Бесплатно, на пяти языках."
+      "fr": "Builds, contres, tier list et patch notes de Mobile Legends: Bang Bang, mesurés sur les parties classées et mis à jour chaque jour, sur votre serveur. Plus un MLBBdle quotidien pour votre communauté. Gratuit, en anglais.",
+      "text": "Билды, контрпики, тир-лист и патч-ноуты Mobile Legends: Bang Bang по статистике рейтинговых матчей с ежедневным обновлением — прямо на вашем сервере. А ещё ежедневный MLBBdle для вашего сообщества. Бесплатно, на английском языке."
     },
     "pages.bot.metaDescription": {
-      "fr": "Dex MLBB, le bot Discord gratuit de MLBBDex pour Mobile Legends : builds et contres mesurés sur les parties classées, tier list, patch notes, alertes de nouvelles apparences et MLBBdle du jour, en cinq langues.",
-      "text": "Dex MLBB — бесплатный Discord-бот от MLBBDex для Mobile Legends: билды и контрпики по статистике рейтинговых матчей, тир-лист, патч-ноуты, оповещения о новых скинах и ежедневный MLBBdle на пяти языках."
+      "fr": "Dex MLBB, le bot Discord gratuit de MLBBDex pour Mobile Legends : builds et contres mesurés sur les parties classées, tier list, patch notes, alertes de nouvelles apparences et MLBBdle du jour, en anglais.",
+      "text": "Dex MLBB — бесплатный Discord-бот от MLBBDex для Mobile Legends: билды и контрпики по статистике рейтинговых матчей, тир-лист, патч-ноуты, оповещения о новых скинах и ежедневный MLBBdle на английском языке."
     },
     "pages.bot.metaTitle": {
       "fr": "Dex MLBB, le bot Discord Mobile Legends : builds, contres, tier list",
@@ -75498,10 +75546,6 @@
       "fr": "Joueurs par jour et par jeu",
       "text": "Игроков в день по играм"
     },
-    "pages.botAdmin.serverLocales": {
-      "fr": "Langue des serveurs",
-      "text": "Язык серверов"
-    },
     "pages.botAdmin.shard": {
       "fr": "Shard {id}",
       "text": "Шард {id}"
@@ -75567,8 +75611,8 @@
       "text": "Последние объявления, опубликованные на этом сервере, и те, что не удалось опубликовать."
     },
     "pages.botDashboard.lead": {
-      "fr": "Réglez le bot pour chacun de vos serveurs : langue, annonces, jeux du jour, messages de bienvenue et rôles automatiques.",
-      "text": "Настройте бота для каждого из ваших серверов: язык, объявления, ежедневные игры, приветственные сообщения и автороли."
+      "fr": "Réglez le bot pour chacun de vos serveurs : annonces, jeux du jour, messages de bienvenue et rôles automatiques.",
+      "text": "Настройте бота для каждого из ваших серверов: объявления, ежедневные игры, приветственные сообщения и автороли."
     },
     "pages.botDashboard.login": {
       "fr": "Se connecter avec Discord",
@@ -75643,8 +75687,8 @@
       "text": "Для рейтингов ежедневных игр: идентификатор и имя игрока в Discord, день, игра и результат."
     },
     "pages.botPrivacy.storedServer": {
-      "fr": "Pour chaque serveur : son identifiant, son nom, son icône, son nombre de membres, sa langue, ses réglages (salons, rôles, heure des jeux du jour, textes des messages de bienvenue et de départ) et la liste des annonces déjà publiées.",
-      "text": "Для каждого сервера: его идентификатор, название, иконка, число участников, язык, настройки (каналы, роли, час ежедневных игр, тексты приветственных и прощальных сообщений) и список уже опубликованных объявлений."
+      "fr": "Pour chaque serveur : son identifiant, son nom, son icône, son nombre de membres, ses réglages (salons, rôles, heure des jeux du jour, textes des messages de bienvenue et de départ) et la liste des annonces déjà publiées.",
+      "text": "Для каждого сервера: его идентификатор, название, иконка, число участников, настройки (каналы, роли, час ежедневных игр, тексты приветственных и прощальных сообщений) и список уже опубликованных объявлений."
     },
     "pages.botPrivacy.storedTitle": {
       "fr": "Ce qui est conservé",
@@ -75763,8 +75807,8 @@
       "text": "Канал"
     },
     "pages.botUI.customHelp": {
-      "fr": "Laissez vide pour le message par défaut, dans la langue du serveur. 500 caractères au plus ; les mentions de rôles, @everyone et @here sont neutralisées.",
-      "text": "Оставьте пустым для сообщения по умолчанию на языке сервера. Не более 500 символов; упоминания ролей, @everyone и @here обезвреживаются."
+      "fr": "Laissez vide pour le message par défaut, en anglais. 500 caractères au plus ; les mentions de rôles, @everyone et @here sont neutralisées.",
+      "text": "Оставьте пустым для сообщения по умолчанию на английском. Не более 500 символов; упоминания ролей, @everyone и @here обезвреживаются."
     },
     "pages.botUI.customMessage": {
       "fr": "Message personnalisé (facultatif)",
@@ -75811,8 +75855,8 @@
       "text": "Публиковать сообщение, когда участник вступает"
     },
     "pages.botUI.greetingsLead": {
-      "fr": "Un message dans le salon de votre choix quand un membre arrive ou part, dans la langue du serveur. Seul le nouveau venu est mentionné ; si plus de 5 personnes arrivent en 10 secondes, le bot publie un seul message pour toutes.",
-      "text": "Сообщение в выбранном канале, когда участник вступает на сервер или покидает его, на языке сервера. Упоминается только новичок; если за 10 секунд вступает больше 5 человек, бот публикует одно сообщение для всех."
+      "fr": "Un message dans le salon de votre choix quand un membre arrive ou part. Seul le nouveau venu est mentionné ; si plus de 5 personnes arrivent en 10 secondes, le bot publie un seul message pour toutes.",
+      "text": "Сообщение в выбранном канале, когда участник вступает на сервер или покидает его. Упоминается только новичок; если за 10 секунд вступает больше 5 человек, бот публикует одно сообщение для всех."
     },
     "pages.botUI.greetingsTitle": {
       "fr": "Bienvenue et départs",
@@ -75821,10 +75865,6 @@
     "pages.botUI.hourUtc": {
       "fr": "{hour} h UTC",
       "text": "{hour}:00 UTC"
-    },
-    "pages.botUI.languageLead": {
-      "fr": "La langue dans laquelle le bot répond et publie sur ce serveur, messages de bienvenue compris.",
-      "text": "Язык, на котором бот отвечает и публикует сообщения на этом сервере, включая приветственные."
     },
     "pages.botUI.noChannels": {
       "fr": "Le bot ne peut publier dans aucun salon de ce serveur : donnez-lui les permissions Voir le salon, Envoyer des messages et Intégrer des liens dans au moins un salon, puis rechargez cette page.",
@@ -75879,8 +75919,8 @@
       "text": "Не удалось удалить. Попробуйте ещё раз."
     },
     "pages.botUI.roleMenus.descriptionHelp": {
-      "fr": "Facultatif, 1 000 caractères au plus. Vide : une phrase par défaut, dans la langue du serveur.",
-      "text": "Необязательно, не более 1000 символов. Если пусто — стандартная фраза на языке сервера."
+      "fr": "Facultatif, 1 000 caractères au plus. Vide : une phrase par défaut, en anglais.",
+      "text": "Необязательно, не более 1000 символов. Если пусто — стандартная фраза на английском."
     },
     "pages.botUI.roleMenus.edit": {
       "fr": "Modifier",
@@ -84039,8 +84079,8 @@
       "text": "для рейтингов ежедневных игр в Discord: идентификаторы и имена игроков в Discord и их результаты."
     },
     "prose.bot.servers": {
-      "fr": "pour chaque serveur où le bot est présent : son nom, sa langue et ses réglages ;",
-      "text": "для каждого сервера, где есть бот: его название, язык и настройки;"
+      "fr": "pour chaque serveur où le bot est présent : son nom et ses réglages ;",
+      "text": "для каждого сервера, где есть бот: его название и настройки;"
     },
     "prose.bot.title": {
       "fr": "Bot Discord (facultatif)",
@@ -85223,8 +85263,8 @@
       "text": "Название создаваемых каналов"
     },
     "pages.botUI.tempVoice.nameHelp": {
-      "fr": "Facultatif, {max} caractères au plus. {placeholder} est remplacé par le pseudo du membre. Vide : le nom par défaut, dans la langue du serveur.",
-      "text": "Необязательно, не более {max} символов. {placeholder} заменяется отображаемым именем участника. Пусто — название по умолчанию на языке сервера."
+      "fr": "Facultatif, {max} caractères au plus. {placeholder} est remplacé par le pseudo du membre. Vide : le nom par défaut, en anglais.",
+      "text": "Необязательно, не более {max} символов. {placeholder} заменяется отображаемым именем участника. Пусто — название по умолчанию на английском."
     },
     "pages.botUI.tempVoice.preview": {
       "fr": "Exemple :",
@@ -86917,6 +86957,18 @@
     "pages.discordCard.linkedRole.failed": {
       "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
       "text": "Связать с Discord не удалось. Попробуйте снова из меню «Связанные роли» сервера."
+    },
+    "pages.bot.languages": {
+      "fr": "En anglais",
+      "text": "На английском"
+    },
+    "pages.bot.extras.languagesTitle": {
+      "fr": "En anglais",
+      "text": "На английском"
+    },
+    "pages.bot.extras.languagesText": {
+      "fr": "Commandes et réponses en anglais, sur tous les serveurs. Le site, lui, reste dans votre langue.",
+      "text": "Команды и ответы на английском, на любом сервере. Сам сайт остаётся на вашем языке."
     }
   }
 }

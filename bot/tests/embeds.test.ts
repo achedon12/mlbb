@@ -8,8 +8,7 @@ import type { HeroDetail } from "../src/site/game-data.js";
 import type { MlbbdleHero } from "../src/site/schemas.js";
 
 const SITE = "https://mlbbdex.com";
-const en = makeView("en", SITE, "hero");
-const fr = makeView("fr", SITE, "hero");
+const en = makeView(SITE, "hero");
 const ROLE = "123456789012345678";
 
 const layla: HeroDetail = {
@@ -34,13 +33,13 @@ const layla: HeroDetail = {
 const ranking = { slug: "layla", name: "Layla", tier: "S", winRate: 53.21, banRate: 1.5, pickRate: 4.2, score: 53.6 };
 
 describe("links", () => {
-  it("carry the language prefix and the campaign tags", () => {
-    const url = new URL(siteLink(SITE, "fr", "/heroes/layla", "hero"));
-    expect(url.pathname).toBe("/fr/heroes/layla");
+  it("carry the English prefix and the campaign tags", () => {
+    const url = new URL(siteLink(SITE, "/heroes/layla", "hero"));
+    expect(url.pathname).toBe("/en/heroes/layla");
     expect(url.searchParams.get("utm_source")).toBe("discord");
     expect(url.searchParams.get("utm_medium")).toBe("bot");
     expect(url.searchParams.get("utm_campaign")).toBe("hero");
-    expect(siteLink(SITE, "en", "/")).toBe("https://mlbbdex.com/en?utm_source=discord&utm_medium=bot");
+    expect(siteLink(SITE, "/")).toBe("https://mlbbdex.com/en?utm_source=discord&utm_medium=bot");
   });
 
   it("only accept site paths or https URLs as images", () => {
@@ -60,18 +59,18 @@ describe("links", () => {
 });
 
 describe("hero embeds", () => {
-  it("show roles, lanes, tier and rates in the reply language, and link to the hero page", () => {
-    const json = heroEmbed(fr, layla, ranking, { items: ["Bottes", "Lame"], emblem: "Marksman", spell: "Flicker" }).toJSON();
+  it("show roles, lanes, tier and rates, and link to the hero page", () => {
+    const json = heroEmbed(en, layla, ranking, { items: ["Bottes", "Lame"], emblem: "Marksman", spell: "Flicker" }).toJSON();
     expect(json.title).toBe("Layla — Malefic Gunner");
-    expect(json.url).toContain("/fr/heroes/layla?utm_source=discord");
+    expect(json.url).toContain("/en/heroes/layla?utm_source=discord");
     expect(json.thumbnail?.url).toBe("https://mlbbdex.com/visuels/heros/layla/icone.webp");
     const field = (name: string) => json.fields?.find((f) => f.name === name)?.value;
-    expect(field("Rôle")).toBe("Tireur");
-    expect(field("Lanes")).toBe("Or");
+    expect(field("Role")).toBe("Marksman");
+    expect(field("Lanes")).toBe("Gold Lane");
     expect(field("Tier")).toBe("**S**");
-    expect(field("Taux de victoire")).toMatch(/53,2\s?%/);
-    expect(field("Meilleur build")).toBe("Bottes · Lame");
-    expect(field("Compétences")).toBe("Malefic Gun · Void Projectile");
+    expect(field("Win rate")).toBe("53.2%");
+    expect(field("Best build")).toBe("Bottes · Lame");
+    expect(field("Skills")).toBe("Malefic Gun · Void Projectile");
   });
 
   it("works without a ranking or a build", () => {
@@ -114,7 +113,6 @@ describe("announcements", () => {
     const msg = announcementMessage(
       "patches",
       { version: "2.1.90", url: "/patch-notes/2.1.90", counts: { buff: 3, nerf: 2, adjust: 1 }, heroes: [] },
-      "en",
       ROLE,
       SITE,
     )!;
@@ -127,15 +125,15 @@ describe("announcements", () => {
   });
 
   it("an @everyone in a payload stays inert text", () => {
-    const msg = announcementMessage("skins", { hero: "layla", heroName: "@everyone", name: "@here", url: "/skins" }, "en", null, SITE)!;
+    const msg = announcementMessage("skins", { hero: "layla", heroName: "@everyone", name: "@here", url: "/skins" }, null, SITE)!;
     expect(msg.content).toBeUndefined();
     expect(msg.allowed_mentions?.parse).toEqual([]);
   });
 
   it("refuse a payload that does not match its type, or an off-site URL", () => {
-    expect(announcementMessage("patches", { version: "2.1.90" }, "en", null, SITE)).toBeNull();
-    expect(announcementMessage("events", { month: "2026-11", title: "x", url: "https://evil.example" }, "en", null, SITE)).toBeNull();
-    expect(announcementMessage("esports", null, "en", null, SITE)).toBeNull();
+    expect(announcementMessage("patches", { version: "2.1.90" }, null, SITE)).toBeNull();
+    expect(announcementMessage("events", { month: "2026-11", title: "x", url: "https://evil.example" }, null, SITE)).toBeNull();
+    expect(announcementMessage("esports", null, null, SITE)).toBeNull();
   });
 
   it("remind of a session of matches, times in each reader's zone", () => {
@@ -151,15 +149,15 @@ describe("announcements", () => {
       more: 1,
       expiresAt: "2026-12-17T06:10:00Z",
     };
-    const msg = announcementMessage("esports", payload, "fr", ROLE, SITE)!;
+    const msg = announcementMessage("esports", payload, ROLE, SITE)!;
     const embed = msg.embeds![0]!;
-    expect(embed.title).toBe("M8 World Championship : les matchs commencent bientôt");
-    expect(embed.description).toContain("Premier match <t:1797487800:f>.");
-    expect(embed.description).toContain("<t:1797487800:t> · **Saigon Phantom** contre **Titan Esports Club AR**\n-# Wildcard · Group A");
+    expect(embed.title).toBe("M8 World Championship: matches start soon");
+    expect(embed.description).toContain("First match <t:1797487800:f>.");
+    expect(embed.description).toContain("<t:1797487800:t> · **Saigon Phantom** vs **Titan Esports Club AR**\n-# Wildcard · Group A");
     // Names from the source are escaped, never markdown.
     expect(embed.description).toContain("\\*Team\\* Liquid");
-    expect(embed.description).toContain("…et 1 de plus sur le site.");
-    expect(embed.url).toContain("/fr/esports/m8-world-championship");
+    expect(embed.description).toContain("…and 1 more on the site.");
+    expect(embed.url).toContain("/en/esports/m8-world-championship");
     expect(msg.content).toBe(`<@&${ROLE}>`);
     expect(msg.components).toHaveLength(1);
   });
@@ -174,7 +172,6 @@ describe("announcements", () => {
         url: "/esports/m8-world-championship",
         matches: [{ teams: ["ONIC", "Team Liquid PH"], at: "2026-12-17T06:10:00Z", score: [1, 3], winner: 2, stage: "Swiss Stage", round: "Round 1" }],
       },
-      "en",
       null,
       SITE,
     )!;
@@ -192,7 +189,6 @@ describe("announcements", () => {
           { teams: ["C", "D"], score: null, winner: 1 },
         ],
       },
-      "en",
       null,
       SITE,
     )!;
@@ -202,15 +198,15 @@ describe("announcements", () => {
 
   it("still post a champion as before, and an unknown kind as a champion", () => {
     const base = { slug: "m7-world-championship", name: "M7 World Championship", status: "finished", winner: "Aurora Gaming PH", url: "/esports/m7-world-championship" };
-    expect(announcementMessage("esports", base, "en", null, SITE)!.embeds![0]!.description).toBe("Winner: Aurora Gaming PH");
-    expect(announcementMessage("esports", { ...base, kind: "something-new" }, "en", null, SITE)!.embeds![0]!.description).toBe("Winner: Aurora Gaming PH");
+    expect(announcementMessage("esports", base, null, SITE)!.embeds![0]!.description).toBe("Winner: Aurora Gaming PH");
+    expect(announcementMessage("esports", { ...base, kind: "something-new" }, null, SITE)!.embeds![0]!.description).toBe("Winner: Aurora Gaming PH");
   });
 
-  it("are written in the server's language", () => {
-    const msg = announcementMessage("advanceServer", { version: "2.2.20", url: "/patch-notes/advance-server/2.2.20" }, "id", null, SITE)!;
+  it("are written in English", () => {
+    const msg = announcementMessage("advanceServer", { version: "2.2.20", url: "/patch-notes/advance-server/2.2.20" }, null, SITE)!;
     expect(msg.embeds?.[0]?.title).toBe("Advance server: 2.2.20");
-    expect(msg.embeds?.[0]?.url).toContain("/id/patch-notes/advance-server/2.2.20");
-    expect(testMessage(fr).allowed_mentions?.parse).toEqual([]);
+    expect(msg.embeds?.[0]?.url).toContain("/en/patch-notes/advance-server/2.2.20");
+    expect(testMessage(en).allowed_mentions?.parse).toEqual([]);
   });
 });
 
@@ -258,12 +254,12 @@ describe("daily games", () => {
 });
 
 describe("events announcement", () => {
-  it("names the month in the server's language when the site sends no title", () => {
-    const msg = announcementMessage("events", { month: "2026-11", url: "/events/2026-11", count: 4 }, "fr", null, SITE)!;
+  it("names the month when the site sends no title", () => {
+    const msg = announcementMessage("events", { month: "2026-11", url: "/events/2026-11", count: 4 }, null, SITE)!;
     expect(msg).not.toBeNull();
-    expect(msg.embeds?.[0]?.title).toBe("Événements : novembre 2026");
-    expect(monthName("2026-11", "en")).toBe("November 2026");
-    expect(monthName("soon", "en")).toBe("soon");
+    expect(msg.embeds?.[0]?.title).toBe("Events: November 2026");
+    expect(monthName("2026-11")).toBe("November 2026");
+    expect(monthName("soon")).toBe("soon");
   });
 
   const starlight = {
@@ -286,7 +282,7 @@ describe("events announcement", () => {
   });
 
   it("shows one event with its dates, what it gives and its picture", () => {
-    const msg = announcementMessage("events", day([starlight]), "en", ROLE, SITE)!;
+    const msg = announcementMessage("events", day([starlight]), ROLE, SITE)!;
     const embed = msg.embeds![0]!;
     expect(embed.title).toBe("StarLight pass: December 2026");
     expect(embed.description).toBe("📅 December 1 → December 31\n• Suyou — Frostblade Duelist");
@@ -296,28 +292,28 @@ describe("events announcement", () => {
     expect(msg.allowed_mentions).toEqual(allowedMentionsFor(ROLE));
   });
 
-  it("groups the events of a day in one post, in the server's language", () => {
-    const msg = announcementMessage("events", day([starlight, collector]), "fr", null, SITE)!;
+  it("groups the events of a day in one post", () => {
+    const msg = announcementMessage("events", day([starlight, collector]), null, SITE)!;
     const embed = msg.embeds![0]!;
-    expect(embed.title).toBe("Événements en jeu à partir du 1 décembre");
-    expect(embed.fields?.map((f) => f.name)).toEqual(["Pass StarLight : décembre 2026", "Tirage Collector : décembre 2026"]);
+    expect(embed.title).toBe("In-game events from December 1");
+    expect(embed.fields?.map((f) => f.name)).toEqual(["StarLight pass: December 2026", "Collector draw: December 2026"]);
     // A Collector dated to the month only says so, nothing more; the skins left out are counted.
-    expect(embed.fields?.[1]?.value).toBe("📅 En décembre 2026\n• Bruno — The Purifier\n-# +2 autres");
+    expect(embed.fields?.[1]?.value).toBe("📅 During December 2026\n• Bruno — The Purifier\n-# +2 more");
   });
 
   it("gives an event without an end its start only, its name as the game writes it, escaped", () => {
     const draw = { id: "draw:x", kind: "draw", name: "The *Aspirants*", start: "2026-12-17", end: null, skins: [] };
-    const embed = announcementMessage("events", day([draw], { image: null }), "es", null, SITE)!.embeds![0]!;
+    const embed = announcementMessage("events", day([draw], { image: null }), null, SITE)!.embeds![0]!;
     expect(embed.title).toBe("The \\*Aspirants\\*");
-    expect(embed.description).toBe("📅 Desde el 17 de diciembre");
+    expect(embed.description).toBe("📅 From December 17");
     expect(embed.image).toBeUndefined();
   });
 
   it("refuses a malformed event list rather than posting half of it", () => {
-    expect(announcementMessage("events", day([{ ...starlight, start: "soon" }]), "en", null, SITE)).toBeNull();
-    expect(announcementMessage("events", day([]), "en", null, SITE)).toBeNull();
-    expect(dayName("2026-12-17", "it")).toBe("17 dicembre");
-    expect(dayName("soon", "en")).toBe("soon");
+    expect(announcementMessage("events", day([{ ...starlight, start: "soon" }]), null, SITE)).toBeNull();
+    expect(announcementMessage("events", day([]), null, SITE)).toBeNull();
+    expect(dayName("2026-12-17")).toBe("December 17");
+    expect(dayName("soon")).toBe("soon");
   });
 });
 
@@ -355,7 +351,6 @@ describe("skins announcement", () => {
     const msg = announcementMessage(
       "skins",
       { hero: "layla", heroName: "Layla", name: "Lumière", url: "/heroes/layla/skins#skin-lumiere" },
-      "en",
       null,
       SITE,
     );

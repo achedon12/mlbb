@@ -4,12 +4,11 @@ import { lockedPost, matchPost, parseChoice, resolvedPost, seriesScores, teamCus
 import { applyRotation, ensureRole, type DiscordRole, type RoleApi } from "../src/community/roles.js";
 import { champions, dueWeek, parisTime, rotation, weeklyPost } from "../src/community/weekly.js";
 import { makeView } from "../src/embeds/common.js";
-import { DISCORD_LOCALES, LOCALES } from "../src/i18n/index.js";
 import { CommunityEvents, type MessageApi } from "../src/managers/community-events.js";
 import type { PredictionsApi, MatchView, ResolveTask, SyncAnswer, WeeklyEntry } from "../src/site/predictions.js";
 import { DEFAULT_SETTINGS } from "../src/site/schemas.js";
 
-const view = makeView("fr", "https://mlbbdex.com", "test");
+const view = makeView("https://mlbbdex.com", "test");
 const GUILD = "100000000000000001";
 const CHANNEL = "200000000000000001";
 
@@ -60,8 +59,8 @@ describe("prediction posts", () => {
     expect(teams!.components.map((c) => c.label)).toEqual(["ONIC", "Team Falcons"]);
     expect(scores!.components[0]!.custom_id).toBe("predict:7:score");
     expect(scores!.components[0]!.options!.map((o) => o.value)).toEqual(["3-0", "3-1", "3-2", "2-3", "1-3", "0-3"]);
-    expect(scores!.components[0]!.options![4]!.label).toBe("Team Falcons gagne 3-1");
-    expect(post.embeds![0]!.title).toBe("Qui gagne ? ONIC contre Team Falcons");
+    expect(scores!.components[0]!.options![4]!.label).toBe("Team Falcons wins 3-1");
+    expect(post.embeds![0]!.title).toBe("Who wins? ONIC vs Team Falcons");
     expect(post.embeds![0]!.description).toContain("<t:1797768000:R>");
     expect(post.allowed_mentions).toEqual({ parse: [] });
   });
@@ -78,15 +77,15 @@ describe("prediction posts", () => {
     };
     const settled = resolvedPost(view, task);
     expect(settled.components).toEqual([]);
-    expect(settled.embeds![0]!.description).toContain("**Team Falcons** gagne 3-1");
+    expect(settled.embeds![0]!.description).toContain("**Team Falcons** wins 3-1");
     expect(settled.embeds![0]!.description).toContain("ONIC 25% · Team Falcons 75%");
-    expect(settled.embeds![0]!.description).toContain("3 bons pronostics, dont 1 au score exact");
+    expect(settled.embeds![0]!.description).toContain("✅ 3 right, 1 with the exact score");
     const off = resolvedPost(view, { ...task, result: null, void: true, shares: { total: 0, a: 0, b: 0, percentA: 0, percentB: 0 } });
-    expect(off.embeds![0]!.description).toContain("Match annulé");
+    expect(off.embeds![0]!.description).toContain("Match called off");
   });
 
   it("confirms a prediction with the score, winner first", () => {
-    expect(voteReply(view, { pick: 2, scoreA: 1, scoreB: 3 }, "ONIC", "Falcons", "2026-12-20T12:00:00.000Z")).toContain("**Falcons** gagne **3-1**");
+    expect(voteReply(view, { pick: 2, scoreA: 1, scoreB: 3 }, "ONIC", "Falcons", "2026-12-20T12:00:00.000Z")).toContain("**Falcons** wins **3-1**");
     expect(voteReply(view, { pick: 1, scoreA: null, scoreB: null }, "ONIC", "Falcons", "2026-12-20T12:00:00.000Z")).toContain("**ONIC**");
   });
 });
@@ -123,11 +122,11 @@ describe("weekly champions", () => {
   });
 
   it("shows streaks and the champions without pinging", () => {
-    const post = weeklyPost(view, "2026-12-07", [{ ...entry("300000000000000001", 1, 40), streak: 9 }], [entry("300000000000000001", 1, 40)], { name: "Champion de la semaine", id: "400000000000000001" });
+    const post = weeklyPost(view, "2026-12-07", [{ ...entry("300000000000000001", 1, 40), streak: 9 }], [entry("300000000000000001", 1, 40)], { name: "Champion of the week", id: "400000000000000001" });
     expect(post.embeds![0]!.description).toContain("<@300000000000000001>");
     expect(post.embeds![0]!.description).toContain("<@&400000000000000001>");
-    expect(post.embeds![0]!.description).toContain("🔥 9 jours d'affilée");
-    expect(post.embeds![0]!.title).toContain("lundi 7 décembre");
+    expect(post.embeds![0]!.description).toContain("🔥 9 days in a row");
+    expect(post.embeds![0]!.title).toContain("Monday, December 7");
     expect(post.allowed_mentions).toEqual({ parse: [] });
   });
 });
@@ -245,7 +244,7 @@ function setup(sync: SyncAnswer, opts: { now?: number; weekly?: WeeklyEntry[] } 
     },
   };
   const roles = fakeRoles();
-  const settings = { ...DEFAULT_SETTINGS, locale: "fr" as const, dailyMlbbdleChannelId: CHANNEL, announcements: { ...DEFAULT_SETTINGS.announcements, esports: { channelId: CHANNEL, roleId: null, failing: false } } };
+  const settings = { ...DEFAULT_SETTINGS, dailyMlbbdleChannelId: CHANNEL, announcements: { ...DEFAULT_SETTINGS.announcements, esports: { channelId: CHANNEL, roleId: null, failing: false } } };
   const manager = new CommunityEvents({
     guildId: GUILD,
     api,
@@ -291,7 +290,7 @@ describe("community manager", () => {
     await s.manager.predictions();
     await s.manager.predictions();
     expect(s.posted).toHaveLength(2);
-    expect(s.roles.calls).toEqual(["create Oracle du M8", "move 500000000000000009 9", "add 300000000000000001"]);
+    expect(s.roles.calls).toEqual(["create Oracle of M8", "move 500000000000000009 9", "add 300000000000000001"]);
     expect(s.records.get("role:oracle:m8")?.data).toEqual({ roleId: "500000000000000009" });
     expect(s.records.get("predictions:oracle:m8")).toEqual({ status: "done", data: { roleId: "500000000000000009", winners: ["300000000000000001"] } });
   });
@@ -311,7 +310,7 @@ describe("community manager", () => {
     ];
     const s = setup(EMPTY, { weekly, now: Date.parse("2026-12-14T09:00:00Z") });
     s.records.set("role:weekly", { status: "done", data: { roleId: "500000000000000001", holders: ["300000000000000002", "300000000000000003"] } });
-    s.roles.roles.push({ id: "500000000000000001", name: "Champion de la semaine", position: 4 });
+    s.roles.roles.push({ id: "500000000000000001", name: "Champion of the week", position: 4 });
     await s.manager.weekly();
     await s.manager.weekly();
     expect(s.posted).toHaveLength(1);
@@ -329,17 +328,15 @@ describe("community manager", () => {
 });
 
 describe("official server commands", () => {
-  it("are not global, but answered and localized everywhere", () => {
+  it("are not global, but answered, in English only", () => {
     const global = COMMANDS.map((c) => c.data().name);
     for (const c of SUPPORT_COMMANDS) {
       const data = c.data();
       expect(global).not.toContain(data.name);
       expect(commandMap().get(data.name)).toBe(c);
-      const discordLocales = LOCALES.filter((l) => l !== "en").flatMap((l) => DISCORD_LOCALES[l]);
-      for (const l of discordLocales) {
-        expect(data.name_localizations?.[l], `${data.name} ${l}`).toMatch(/^[-_\p{L}\p{N}]{1,32}$/u);
-        expect(data.description_localizations?.[l], `${data.name} ${l}`).toBeTruthy();
-      }
+      expect(data.name).toMatch(/^[-_a-z0-9]{1,32}$/);
+      expect(data.description).toBeTruthy();
+      expect(data.name_localizations ?? null).toBeNull();
     }
     expect(COMPONENTS.some((c) => c.prefix === "predict")).toBe(true);
     expect(teamCustomId(7, 1).length).toBeLessThan(100);

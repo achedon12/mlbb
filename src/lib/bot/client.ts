@@ -226,11 +226,10 @@ export interface GreetingTest {
 }
 
 /** "Send a test": the announcement sample, or a greeting when one is given. */
-export const testPost = (config: BotConfig, guildId: string, channelId: string, locale: string, greeting?: GreetingTest) =>
+export const testPost = (config: BotConfig, guildId: string, channelId: string, greeting?: GreetingTest) =>
   call(config, "POST", "/internal/test-post", z.object({ ok: z.boolean(), error: z.string().max(300).optional() }), {
     guildId,
     channelId,
-    locale,
     ...greeting,
   });
 
@@ -271,13 +270,13 @@ export interface BotRoleMenu {
 }
 
 /** Posts the menu's message, or edits the one already posted (moved when the channel changed). */
-export const publishRoleMenu = (config: BotConfig, guild: string, locale: string, menu: BotRoleMenu) =>
+export const publishRoleMenu = (config: BotConfig, guild: string, menu: BotRoleMenu) =>
   call(
     config,
     "POST",
     `/internal/guilds/${idOf(guild)}/role-menus/publish`,
     z.object({ ok: z.boolean(), messageId: snowflake.optional(), channelId: snowflake.optional(), error: z.string().max(300).optional() }),
-    { locale, menu },
+    { menu },
   );
 
 /** Deletes a deleted menu's message, best effort. */

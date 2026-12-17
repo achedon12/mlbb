@@ -107,7 +107,7 @@ const patchThreads =
     ? new PatchThreads({
         guildId: config.SUPPORT_GUILD_ID,
         support: new SupportApi(site),
-        adjustments: async (version, locale) => (await gameData.patch(version, locale))?.adjustments ?? [],
+        adjustments: async (version) => (await gameData.patch(version))?.adjustments ?? [],
         rest,
       })
     : null;
@@ -124,7 +124,7 @@ const delivery = site
         if (!patchThreads || a.type !== "patches" || target.guildId !== config.SUPPORT_GUILD_ID) return;
         const version = (a.payload as { version?: unknown }).version;
         if (typeof version !== "string") return;
-        void patchThreads.announced({ guildId: target.guildId, channelId, messageId, version, locale: target.locale });
+        void patchThreads.announced({ guildId: target.guildId, channelId, messageId, version });
       },
     })
   : null;
@@ -157,7 +157,6 @@ const tierVoteChallenge =
         api: communityEventsApi(site),
         discord: restEventsDiscord(rest),
         roles: restRoles(rest, clientId),
-        locale: () => site.guildLocale(eventsGuildId),
         ownsChannel: (channelId) => ownsChannel(eventsGuildId, channelId),
         stats: async () => ({ rankings: (await gameData.rankings()).heroes, heroes: await gameData.heroes() }),
         siteUrl: config.SITE_URL,
@@ -199,9 +198,9 @@ const api: InternalApi = {
     emojiCache.delete(guildId);
     await fleet.forget(guildId);
   },
-  async publishRoleMenu(guildId, locale, menu) {
+  async publishRoleMenu(guildId, menu) {
     channelCache.delete(guildId);
-    const result = await publishRoleMenu(messages, makeView(locale, config.SITE_URL, "role-menu"), menu, (channelId) =>
+    const result = await publishRoleMenu(messages, makeView(config.SITE_URL, "role-menu"), menu, (channelId) =>
       ownsChannel(guildId, channelId),
     );
     if (!result.ok) log.info("role menu not published", { guild: guildId, error: result.error });
@@ -212,10 +211,10 @@ const api: InternalApi = {
     if (!(await ownsChannel(guildId, channelId))) return { ok: false };
     return { ok: await removeRoleMenuMessage(messages, channelId, messageId) };
   },
-  async testPost(guildId, channelId, locale, greeting) {
+  async testPost(guildId, channelId, greeting) {
     channelCache.delete(guildId);
     if (!(await ownsChannel(guildId, channelId))) return { ok: false, error: "channel_not_available" };
-    const view = makeView(locale, config.SITE_URL, "test-post");
+    const view = makeView(config.SITE_URL, "test-post");
     // A greeting test shows the real message, with the dashboard user as
     // the member, but pings nobody: it is the owner trying, not a newcomer.
     const message = greeting

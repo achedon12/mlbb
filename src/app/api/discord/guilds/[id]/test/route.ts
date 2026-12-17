@@ -4,7 +4,6 @@ import { BotUnavailable, testPost } from "@/lib/bot/client";
 import { answer, authorizeGuild, guardDashboard, refused } from "@/lib/bot/dashboard-guard";
 import { logError } from "@/lib/log";
 import { GREETING_KINDS, greetingText, snowflake } from "@/lib/bot/settings";
-import { BOT_LOCALES } from "@/lib/bot/kinds";
 import { limitByMinute } from "@/lib/push-server";
 
 /**
@@ -18,7 +17,8 @@ import { limitByMinute } from "@/lib/push-server";
  */
 export const dynamic = "force-dynamic";
 
-const target = { channelId: snowflake, locale: z.enum(BOT_LOCALES) };
+// `locale`: sent by a dashboard page opened while the bot still had a language per server, ignored.
+const target = { channelId: snowflake, locale: z.string().max(10).optional() };
 const body = z.union([
   z.object(target).strict(),
   z.object({ ...target, kind: z.enum(GREETING_KINDS), message: greetingText }).strict(),
@@ -36,7 +36,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     const lists = await authorizeGuild(gate.config, id, gate.user.id);
     if (lists instanceof Response) return lists;
     if (!lists.channels.some((c) => c.id === gate.body.channelId)) return refused(400, "unknown channel");
-    let greeting: Parameters<typeof testPost>[4];
+    let greeting: Parameters<typeof testPost>[3];
     if ("kind" in gate.body) {
       const guild = await db().guild.findUnique({ where: { id }, select: { name: true, memberCount: true, leftAt: true } });
       if (!guild || guild.leftAt) return refused(404, "unknown server");
@@ -49,7 +49,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         memberCount: guild.memberCount,
       };
     }
-    const result = await testPost(gate.config, id, gate.body.channelId, gate.body.locale, greeting);
+    const result = await testPost(gate.config, id, gate.body.channelId, greeting);
     return answer({ ok: result.ok });
   } catch (error) {
     if (error instanceof BotUnavailable) return refused(503, "bot unavailable");

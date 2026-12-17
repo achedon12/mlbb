@@ -13,11 +13,11 @@ import type { Config } from "../config.js";
 import { lfgMessage } from "../embeds/lfg.js";
 import { makeView } from "../embeds/common.js";
 import { onboardingMessage } from "../embeds/onboarding.js";
-import { resolveLocale } from "../i18n/index.js";
 import { log } from "../log.js";
 import { LFG_CLICK_MAX, LFG_CLICK_WINDOW_MS, LFG_CREATE_MAX, LFG_CREATE_WINDOW_MS, LfgManager, type EditResult, type LfgCloseReason, type LfgPost } from "../managers/lfg.js";
 import { OnboardingRoles, type CreateRoleResult, type OnboardingRoleSpec } from "../managers/onboarding.js";
 import { classifyError, errorLabel } from "../managers/poster.js";
+import { retryStartup } from "../managers/startup-retry.js";
 import { cleanName, CATEGORY_MAX_CHANNELS, type TempVoiceManager } from "../managers/temp-voice.js";
 import { CommunityApi } from "../site/community.js";
 import type { SiteClient } from "../site/internal-api.js";
@@ -80,12 +80,12 @@ export function createCommunity(client: Client, config: Config, site: SiteClient
   const guildId = config.SUPPORT_GUILD_ID;
   if (!guildId || !site) return null;
   const api = new CommunityApi(site);
-  const viewFor = async () => makeView(resolveLocale(await site.guildLocale(guildId), null), config.SITE_URL, "lfg");
+  const viewFor = () => makeView(config.SITE_URL, "lfg");
 
   /** The message of a post, re-rendered over REST (timer, restart). */
   const edit = async (post: LfgPost, closed: LfgCloseReason | null): Promise<EditResult> => {
     const settings = await api.settings(guildId).catch(() => null);
-    const body = lfgMessage(await viewFor(), post, closed, { voice: Boolean(settings?.lfgVoiceCategoryId) });
+    const body = lfgMessage(viewFor(), post, closed, { voice: Boolean(settings?.lfgVoiceCategoryId) });
     try {
       await client.rest.patch(Routes.channelMessage(post.channelId, post.messageId), { body: { ...body, allowed_mentions: { parse: [] } } });
       return "ok";
@@ -191,7 +191,8 @@ export async function startCommunity(client: Client, config: Config, community: 
   } catch (error) {
     log.warn("official server commands not registered", { error: errorLabel(error) });
   }
-  await community?.lfg.restore(guildId).catch((error: unknown) => log.warn("lfg restore failed", { error }));
+  // In the background: during a deploy the site restarts too, so the read is tried again until it works.
+  if (community) void retryStartup("lfg posts restore", () => community.lfg.restore(guildId));
 }
 
 /**
@@ -199,11 +200,11 @@ export async function startCommunity(client: Client, config: Config, community: 
  * message in the configured channel, or by direct message when that is
  * switched on and no channel is set. Never throws.
  */
-export async function welcomeMember(community: Community, member: GuildMember, siteUrl: string, locale: string | null): Promise<void> {
+export async function welcomeMember(community: Community, member: GuildMember, siteUrl: string): Promise<void> {
   if (member.user.bot || member.guild.id !== community.guildId) return;
   try {
     const settings = await community.api.settings(member.guild.id);
-    const view = makeView(resolveLocale(locale, member.guild.preferredLocale), siteUrl, "onboarding");
+    const view = makeView(siteUrl, "onboarding");
     const body = onboardingMessage(view, member.guild.id, { id: member.id, name: member.displayName, guildName: member.guild.name });
     if (settings.onboardingChannelId) {
       if (!canPostIn(member.guild, settings.onboardingChannelId)) {

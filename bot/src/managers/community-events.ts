@@ -1,6 +1,5 @@
 import { Routes, type REST, type RESTPostAPIChannelMessageJSONBody } from "discord.js";
 import { makeView } from "../embeds/common.js";
-import { isLocale, type Locale } from "../i18n/index.js";
 import { log } from "../log.js";
 import { dayBoardPost, lockedPost, matchPost, oraclePost, resolvedPost, teamCustomId } from "../community/predictions.js";
 import { applyRotation, ensureRole, type RoleApi } from "../community/roles.js";
@@ -29,8 +28,6 @@ const TICK_MS = 60_000;
 
 /** Discord refused for good (no access, channel or message gone); a site error never counts as one. */
 const refused = (error: unknown) => Boolean(error && typeof error === "object" && "rawError" in error) && classifyError(error) === "forbidden";
-/** The official server speaks French; its dashboard setting wins. */
-const FALLBACK_LOCALE: Locale = "fr";
 /** A warning repeated every minute would drown the log. */
 const QUIET_MS = 60 * 60_000;
 
@@ -120,10 +117,6 @@ export class CommunityEvents {
     log.warn(message, error === undefined ? undefined : { error: errorLabel(error) });
   }
 
-  private async locale(settings: GuildSettings): Promise<Locale> {
-    return isLocale(settings.locale) ? settings.locale : FALLBACK_LOCALE;
-  }
-
   /** The channel, when it is the official server's and usable; else null, said once an hour. */
   private async usable(channelId: string | null | undefined, topic: string): Promise<string | null> {
     if (!channelId) {
@@ -146,7 +139,7 @@ export class CommunityEvents {
     const work = await api.syncPredictions();
     if (!work.post.length && !work.lock.length && !work.resolve.length && !work.days.length && !work.oracle.length) return;
     const settings = await this.deps.settings();
-    const view = makeView(await this.locale(settings), this.deps.siteUrl, "predictions");
+    const view = makeView(this.deps.siteUrl, "predictions");
 
     // Closed and settled posts are edited where they were posted.
     for (const m of work.lock) {
@@ -254,7 +247,7 @@ export class CommunityEvents {
     }
     try {
       const settings = await this.deps.settings();
-      const view = makeView(await this.locale(settings), this.deps.siteUrl, "weekly-champions");
+      const view = makeView(this.deps.siteUrl, "weekly-champions");
       const board = await api.weekly(guildId, week);
       const winners = champions(board.entries);
       const name = view.t("community.weekly.role").slice(0, 100);

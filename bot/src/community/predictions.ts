@@ -7,6 +7,7 @@ import {
   type RESTPostAPIChannelMessageJSONBody,
 } from "discord.js";
 import { baseEmbed, clip, COLORS, plain, withDex, type View } from "../embeds/common.js";
+import { LANGUAGE } from "../i18n/index.js";
 import type { BoardTask, MatchView, PredictionBoard, ResolveTask, Standing } from "../site/predictions.js";
 
 /**
@@ -160,15 +161,15 @@ export function boardLines(view: View, entries: Standing[]): string[] {
   );
 }
 
-/** A day in the official server's language and time zone ("samedi 20 décembre"). */
-export function dayLabel(locale: string, day: string): string {
-  return new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
+/** A match day, with its weekday ("Saturday, December 20"). */
+export function matchDayLabel(day: string): string {
+  return new Intl.DateTimeFormat(LANGUAGE, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
 }
 
 /** After a match day: the tournament's leaderboard so far. */
 export function dayBoardPost(view: View, task: BoardTask): RESTPostAPIChannelMessageJSONBody {
   const embed = baseEmbed(view, COLORS.brand)
-    .setTitle(clip(view.t("community.predictions.dayTitle", { day: task.day ? dayLabel(view.locale, task.day) : "", tournament: task.tournament }), 256))
+    .setTitle(clip(view.t("community.predictions.dayTitle", { day: task.day ? matchDayLabel(task.day) : "", tournament: task.tournament }), 256))
     .setURL(view.link(task.url))
     .setDescription(clip(task.entries.length ? boardLines(view, task.entries).join("\n") : view.t("community.predictions.boardEmpty"), 4096));
   withDex(view, embed, "victoire");

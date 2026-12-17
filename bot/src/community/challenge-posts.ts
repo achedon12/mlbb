@@ -1,7 +1,7 @@
 import type { RESTPostAPIChannelMessageJSONBody } from "discord.js";
 import { baseEmbed, clip, COLORS, plain, withDex, type View } from "../embeds/common.js";
 import { VOTE_EMOJI, type Scored } from "./challenge-entries.js";
-import { dayLabel } from "./i18n.js";
+import { dayLabel } from "../i18n/index.js";
 import { CHALLENGE_CLOSE_HOUR, shiftDay } from "./schedule.js";
 
 /** The weekly challenge's messages, pure. */
@@ -9,7 +9,7 @@ import { CHALLENGE_CLOSE_HOUR, shiftDay } from "./schedule.js";
 /** Marks the bot's own post of a week, found again after a restart: the embed's link ends with it. */
 export const challengeMarker = (week: string) => `#challenge-${week}`;
 
-const range = (view: View, week: string) => ({ from: dayLabel(view.locale, week), to: dayLabel(view.locale, shiftDay(week, 6)) });
+const range = (week: string) => ({ from: dayLabel(week), to: dayLabel(shiftDay(week, 6)) });
 
 /** Monday's post: the challenge, how to enter and vote, and the heroes that fit when it has a hint. */
 export function challengePost(view: View, week: string, challengeId: string, hints: readonly string[], role: string): RESTPostAPIChannelMessageJSONBody {
@@ -20,7 +20,7 @@ export function challengePost(view: View, week: string, challengeId: string, hin
     view.t("events.challenge.how", { hour: CHALLENGE_CLOSE_HOUR, emoji: VOTE_EMOJI, role: `**${plain(role)}**` }),
   ];
   const embed = baseEmbed(view, COLORS.violet)
-    .setTitle(clip(view.t("events.challenge.title", range(view, week)), 256))
+    .setTitle(clip(view.t("events.challenge.title", range(week)), 256))
     .setURL(`${view.link("/tier-list/community")}${challengeMarker(week)}`)
     .setDescription(clip(lines.join("\n"), 4096));
   return { embeds: [embed.toJSON()], allowed_mentions: { parse: [] } };
@@ -28,7 +28,7 @@ export function challengePost(view: View, week: string, challengeId: string, hin
 
 /** The thread's name: "Défi du 14 décembre". */
 export function threadName(view: View, week: string): string {
-  return clip(view.t("events.challenge.thread", { from: dayLabel(view.locale, week) }), 100);
+  return clip(view.t("events.challenge.thread", { from: dayLabel(week) }), 100);
 }
 
 const MEDALS = ["🥇", "🥈", "🥉"];
@@ -59,7 +59,7 @@ export function winnerPost(
         view.t("events.challenge.entries", { count: scored.length }),
       ];
   const embed = baseEmbed(view, COLORS.violet)
-    .setTitle(clip(`${view.t("events.challenge.winnerTitle")} · ${range(view, week).from}`, 256))
+    .setTitle(clip(`${view.t("events.challenge.winnerTitle")} · ${range(week).from}`, 256))
     .setURL(`${view.link("/tier-list/community")}${challengeMarker(`${week}-result`)}`)
     .setDescription(clip(lines.join("\n"), 4096));
   withDex(view, embed, winner ? "victoire" : "surpris");

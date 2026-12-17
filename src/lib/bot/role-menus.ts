@@ -28,7 +28,7 @@ const line = (max: number) =>
     .transform((text) => text.trim())
     .pipe(z.string().min(1).max(max).refine(noControl, "control characters"));
 
-/** The menu's text under its title; blank: the bot's default sentence in the server's language. */
+/** The menu's text under its title; blank: the bot's default sentence, in English. */
 const description = z
   .string()
   .transform((text) => text.replace(/\r\n?/g, "\n").trim())

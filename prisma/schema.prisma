@@ -21,8 +21,6 @@ model Guild {
   name        String    @db.VarChar(100)
   icon        String?   @db.VarChar(64)
   memberCount Int       @default(0)
-  /// One of the site languages: en, fr, it, es, id.
-  locale      String    @default("en") @db.VarChar(2)
   joinedAt    DateTime  @default(now())
   leftAt      DateTime?
   updatedAt   DateTime  @updatedAt

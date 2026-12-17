@@ -27,15 +27,14 @@ describe("poll options", () => {
   });
 
   it("makes no poll with fewer than two buffs", () => {
-    expect(patchPollMessage("fr", "1.9.20", ["Layla"])).toBeNull();
-    const poll = patchPollMessage("fr", "1.9.20", ["Layla", "Tigreal"])!;
+    expect(patchPollMessage("1.9.20", ["Layla"])).toBeNull();
+    const poll = patchPollMessage("1.9.20", ["Layla", "Tigreal"])!;
     expect(poll.poll).toMatchObject({ duration: POLL_HOURS, allow_multiselect: false, answers: [{ poll_media: { text: "Layla" } }, { poll_media: { text: "Tigreal" } }] });
     expect(poll.allowed_mentions).toEqual({ parse: [] });
   });
 
-  it("names the thread in the server's language", () => {
-    expect(patchThreadName("fr", "1.9.20")).toBe("Patch 1.9.20 : buffé ou nerfé ?");
-    expect(patchThreadName("en", "1.9.20")).toBe("Patch 1.9.20: buffed or nerfed?");
+  it("names the thread in English", () => {
+    expect(patchThreadName("1.9.20")).toBe("Patch 1.9.20: buffed or nerfed?");
   });
 });
 
@@ -62,13 +61,13 @@ function harness(settings: Partial<SupportSettings> = {}, post?: (route: string,
   return { threads, calls, stored: () => stored };
 }
 
-const announced = { guildId: GUILD, channelId: CHANNEL, messageId: MESSAGE, version: "1.9.20", locale: "fr" as const };
+const announced = { guildId: GUILD, channelId: CHANNEL, messageId: MESSAGE, version: "1.9.20" };
 
 describe("patch threads", () => {
   it("opens a thread on the announcement with its poll, once per patch", async () => {
     const h = harness();
     expect(await h.threads.announced(announced)).toBe("opened");
-    expect(h.calls[0]).toEqual({ route: Routes.threads(CHANNEL, MESSAGE), body: expect.objectContaining({ name: "Patch 1.9.20 : buffé ou nerfé ?" }) });
+    expect(h.calls[0]).toEqual({ route: Routes.threads(CHANNEL, MESSAGE), body: expect.objectContaining({ name: "Patch 1.9.20: buffed or nerfed?" }) });
     const poll = h.calls.find((c) => (c.body as { poll?: unknown }).poll);
     expect(poll?.route).toBe(Routes.channelMessages(THREAD));
     expect(h.stored().patchThreadVersion).toBe("1.9.20");
@@ -108,7 +107,7 @@ describe("delivery hook", () => {
       id: 1,
       type: "patches",
       payload: { version: "1.9.20", url: "/patch-notes/1.9.20", counts: { buff: 2, nerf: 1, adjust: 0 }, heroes: [] },
-      targets: [{ guildId: GUILD, channelId: CHANNEL, fallbackChannelId: null, roleId: null, locale: "fr" }],
+      targets: [{ guildId: GUILD, channelId: CHANNEL, fallbackChannelId: null, roleId: null }],
     } as unknown as Announcement;
     const seen: unknown[] = [];
     const service = new DeliveryService({

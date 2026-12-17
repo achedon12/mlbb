@@ -4,7 +4,7 @@ import { slash } from "../discord/builders.js";
 import { inSupportGuild } from "../discord/community.js";
 import type { Command, ComponentHandler, Context } from "../discord/types.js";
 import { dexNote } from "../embeds/common.js";
-import { localizations, t } from "../i18n/index.js";
+import { t } from "../i18n/index.js";
 import { predictionsApi } from "../site/predictions.js";
 
 /**
@@ -29,10 +29,8 @@ export const predictions: Command = {
     slash("predictions", { guildOnly: true })
       .addSubcommand((s) =>
         s
-          .setName(t("en", `${K}.sub.leaderboard.name`))
-          .setNameLocalizations(localizations(`${K}.sub.leaderboard.name`))
-          .setDescription(t("en", `${K}.sub.leaderboard.description`))
-          .setDescriptionLocalizations(localizations(`${K}.sub.leaderboard.description`)),
+          .setName(t(`${K}.sub.leaderboard.name`))
+          .setDescription(t(`${K}.sub.leaderboard.description`))
       )
       .toJSON(),
   async execute(interaction, ctx) {

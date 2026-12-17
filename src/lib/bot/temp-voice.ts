@@ -12,7 +12,7 @@ const snowflake = z.string().regex(/^\d{17,20}$/);
 /** Control characters: none in a channel name. */
 const CONTROL = /\p{Cc}/u;
 
-/** The new channel's name, `{user}` for the member; blank: the bot's default one, in the server's language. */
+/** The new channel's name, `{user}` for the member; blank: the bot's default one, in English. */
 export const nameTemplate = z
   .string()
   .transform((text) => text.trim())

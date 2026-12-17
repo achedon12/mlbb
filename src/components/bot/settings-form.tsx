@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarClock, Hand, Languages, Megaphone, RotateCcw, Send, UserPlus } from "lucide-react";
+import { CalendarClock, Hand, Megaphone, RotateCcw, Send, UserPlus } from "lucide-react";
 import { useId, useState } from "react";
 import { AutoRolesFieldset, type AutoRoleChoice } from "@/components/bot/auto-roles-fieldset";
 import {
@@ -17,17 +17,14 @@ import {
   type SectionState,
 } from "@/components/bot/dashboard-ui";
 import { GreetingsFieldset, type GreetingSample } from "@/components/bot/greetings-fieldset";
-import { LOCALE_NAME } from "@/i18n/config";
 import { useT } from "@/i18n/provider";
 import {
   ANNOUNCEMENT_TYPES,
   DAILY_CHANNEL_FIELDS,
   AUTO_ROLES_NOT_GRANTABLE,
-  BOT_LOCALES,
   GREETING_KINDS,
   type AnnouncementType,
   type AutoRoleFailure,
-  type BotLocale,
   type GreetingKind,
 } from "@/lib/bot/kinds";
 import type { GuildSettingsView, SettingsInput } from "@/lib/bot/settings";
@@ -39,7 +36,7 @@ import { cn } from "@/lib/utils";
  * `/api/discord/guilds/<id>/settings`, which checks everything again
  * (permission, channels, roles) before writing.
  *
- * One card per part (language, announcements, daily games, welcome and
+ * One card per part (announcements, daily games, welcome and
  * goodbye, auto-roles), each saying whether it is on, off or needs
  * attention, listed in a section index. Changes are kept in the page until
  * saved: a bar at the bottom says so, saves or discards them, and leaving
@@ -51,7 +48,6 @@ type Failing = { channels: Set<AnnouncementType | GreetingKind>; autoRoles: Auto
 
 function toInput(view: GuildSettingsView): SettingsInput {
   return {
-    locale: view.locale,
     announcements: Object.fromEntries(
       ANNOUNCEMENT_TYPES.map((t) => [t, { channelId: view[t].channelId, roleId: view[t].roleId }]),
     ) as SettingsInput["announcements"],
@@ -92,14 +88,12 @@ type Notify = (kind: "ok" | "error", text: string) => void;
 function TestButton({
   guildId,
   channelId,
-  locale,
   greeting,
   notify,
   label,
 }: {
   guildId: string;
   channelId: string | null;
-  locale: BotLocale;
   greeting?: { kind: GreetingKind; message: string | null };
   notify: Notify;
   /** What is tested, for screen readers ("Send a test: Patch notes"). */
@@ -109,7 +103,7 @@ function TestButton({
   const [busy, setBusy] = useState(false);
   const run = async () => {
     setBusy(true);
-    const response = await send(`/api/discord/guilds/${guildId}/test`, "POST", { channelId, locale, ...greeting });
+    const response = await send(`/api/discord/guilds/${guildId}/test`, "POST", { channelId, ...greeting });
     const ok = response?.ok && ((await response.json().catch(() => null)) as { ok?: boolean } | null)?.ok;
     setBusy(false);
     notify(ok ? "ok" : "error", ok ? t("pages.botUI.testSent") : t("pages.botUI.testFailed"));
@@ -273,7 +267,6 @@ export function SettingsForm({
         : { kind: "off", text: t("pages.botUI.statusOff") };
 
   const sections = [
-    { id: "language", title: t("pages.botUI.languageTitle") },
     { id: "announcements", title: t("pages.botUI.announcementsTitle"), state: announcementsState },
     { id: "daily", title: t("pages.botUI.dailyTitle"), state: count(dailyOn, DAILY_CHANNEL_FIELDS.length) },
     { id: "greetings", title: t("pages.botUI.greetingsTitle"), state: greetingsState },
@@ -287,23 +280,6 @@ export function SettingsForm({
       <SectionIndex items={index} />
 
       <div className="mt-5 min-w-0 space-y-6 lg:mt-0">
-        <Section id="language" icon={Languages} title={section("language").title} lead={t("pages.botUI.languageLead")}>
-          <div className="max-w-sm">
-            <Select
-              id={`${ids}-locale`}
-              label={t("pages.botUI.language")}
-              value={value.locale}
-              onChange={(locale) => setValue((v) => ({ ...v, locale: locale as BotLocale }))}
-            >
-              {BOT_LOCALES.map((l) => (
-                <option key={l} value={l}>
-                  {LOCALE_NAME[l]}
-                </option>
-              ))}
-            </Select>
-          </div>
-        </Section>
-
         <Section
           id="announcements"
           icon={Megaphone}
@@ -359,7 +335,7 @@ export function SettingsForm({
                         </option>
                       ))}
                     </Select>
-                    <TestButton guildId={guildId} channelId={setting.channelId} locale={value.locale} notify={push} label={name} />
+                    <TestButton guildId={guildId} channelId={setting.channelId} notify={push} label={name} />
                   </div>
                   {broken ? (
                     <div className="mt-3">
@@ -411,7 +387,7 @@ export function SettingsForm({
                 >
                   {channelOptions(channels, t("pages.botUI.off"))}
                 </Select>
-                <TestButton guildId={guildId} channelId={value[field]} locale={value.locale} notify={push} label={t(label)} />
+                <TestButton guildId={guildId} channelId={value[field]} notify={push} label={t(label)} />
               </div>
             ))}
             <div className="max-w-xs">
@@ -438,13 +414,11 @@ export function SettingsForm({
             failing={new Set(GREETING_KINDS.filter((kind) => failing.channels.has(kind)))}
             channels={channels}
             sample={sample}
-            locale={value.locale}
             onChange={(kind, greeting) => setValue((v) => ({ ...v, [kind]: greeting }))}
             testButton={(kind) => (
               <TestButton
                 guildId={guildId}
                 channelId={value[kind].channelId}
-                locale={value.locale}
                 greeting={{ kind, message: value[kind].message }}
                 notify={push}
                 label={t(`pages.botUI.greetingKinds.${kind}`)}

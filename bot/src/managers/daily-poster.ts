@@ -1,7 +1,6 @@
 import { makeView } from "../embeds/common.js";
 import { dailyPost, siteGamePost } from "../embeds/daily.js";
 import { dayUtc } from "../games/state.js";
-import { isLocale } from "../i18n/index.js";
 import { log } from "../log.js";
 import type { SiteClient } from "../site/internal-api.js";
 import { SITE_GAMES, type Daily, type SiteGame } from "../site/schemas.js";
@@ -105,7 +104,6 @@ export class DailyPoster {
     let failed = 0;
     await runLimited(
       guilds.map(({ guildId, ...settings }) => async () => {
-        const locale = isLocale(settings.locale) ? settings.locale : "en";
         for (const [game, channelId] of [
           ["mlbbdle", settings.dailyMlbbdleChannelId],
           ["quiz", settings.dailyQuizChannelId],
@@ -115,7 +113,7 @@ export class DailyPoster {
         ] as const) {
           if (!channelId) continue;
           if (this.deps.ownsChannel && !(await this.deps.ownsChannel(guildId, channelId).catch(() => false))) continue;
-          const result = await this.postOnce(game, day, channelId, locale);
+          const result = await this.postOnce(game, day, channelId);
           if (result === "sent") count++;
           if (result === "failed") failed++;
         }
@@ -130,7 +128,6 @@ export class DailyPoster {
     game: DailyGame,
     day: string,
     channelId: string,
-    locale: Parameters<typeof makeView>[0],
   ): Promise<"sent" | "skipped" | "failed"> {
     const key = `${day}:${game}:${channelId}`;
     if (this.posted.has(key)) return "skipped";
@@ -141,8 +138,8 @@ export class DailyPoster {
         this.posted.add(key);
         return "skipped";
       }
-      // Cached by the site client: one request per language and day.
-      const post = postOf(makeView(locale, this.deps.siteUrl, `daily-${game}`), game, day, await this.deps.site.daily(day, locale));
+      // Cached by the site client: one request per day.
+      const post = postOf(makeView(this.deps.siteUrl, `daily-${game}`), game, day, await this.deps.site.daily(day));
       if (!post) return "skipped";
       await this.deps.poster.post(channelId, post);
       this.posted.add(key);

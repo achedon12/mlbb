@@ -17,7 +17,7 @@ export async function withDetails(
   return { entries: catalog.map((e) => ({ ...e, name: details.get(e.slug)?.name ?? e.name })), details };
 }
 
-const emblems = (ctx: Context) => withDetails(EMBLEMS, () => ctx.services.data.emblems(ctx.locale));
+const emblems = (ctx: Context) => withDetails(EMBLEMS, () => ctx.services.data.emblems());
 
 export const emblem: Command = {
   key: "emblem",

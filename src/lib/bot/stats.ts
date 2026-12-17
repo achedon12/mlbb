@@ -185,7 +185,7 @@ export const GUILD_FAILING = [
  */
 export async function serverStats(window: StatsWindow, now = new Date()) {
   const { since, previousSince: before, pattern, keys } = periodOf(window, now);
-  const [totals, flowRows, biggest, locales, failing] = await limited([
+  const [totals, flowRows, biggest, failing] = await limited([
     () => db().$queryRaw<GuildTotals[]>`
       SELECT
         (COUNT(*) FILTER (WHERE "leftAt" IS NULL))::int AS "active",
@@ -209,9 +209,8 @@ export async function serverStats(window: StatsWindow, now = new Date()) {
         where: { leftAt: null },
         orderBy: { memberCount: "desc" },
         take: 8,
-        select: { id: true, name: true, icon: true, memberCount: true, locale: true },
+        select: { id: true, name: true, icon: true, memberCount: true },
       }),
-    () => db().guild.groupBy({ by: ["locale"], where: { leftAt: null }, _count: { _all: true } }),
     () => db().guildSettings.count({ where: { OR: GUILD_FAILING.map((f) => ({ [f]: true })), guild: { leftAt: null } } }),
   ] as const);
   const g = totals[0];
@@ -228,7 +227,6 @@ export async function serverStats(window: StatsWindow, now = new Date()) {
       keys,
     ).map((r) => ({ key: r.key, joins: r.values.join ?? 0, leaves: r.values.leave ?? 0 })),
     biggest,
-    locales: locales.map((l) => ({ locale: l.locale, count: l._count._all })).sort((a, b) => b.count - a.count),
   };
 }
 

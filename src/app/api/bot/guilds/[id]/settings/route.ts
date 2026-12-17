@@ -18,6 +18,6 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   return withDatabase("settings read", async () => {
     const guild = await db().guild.findUnique({ where: { id }, include: { settings: true, tempVoiceHubs: { orderBy: { id: "asc" } } } });
     if (!guild) return refusal(404, "unknown server");
-    return ok({ ...settingsView(guild.id, guild.locale, guild.settings), tempVoice: { hubs: guild.tempVoiceHubs.map(tempVoiceHubView) } });
+    return ok({ ...settingsView(guild.id, guild.settings), tempVoice: { hubs: guild.tempVoiceHubs.map(tempVoiceHubView) } });
   });
 }

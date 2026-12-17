@@ -205,10 +205,13 @@ describe("registered fields", () => {
     for (const f of METADATA_SCHEMA) {
       expect(f.key).toMatch(/^[a-z0-9_]{1,50}$/);
       expect(Object.values(METADATA_TYPE)).toContain(f.type);
-      for (const name of [f.name, ...Object.values(f.name_localizations)]) expect(name.length).toBeLessThanOrEqual(100);
-      for (const d of [f.description, ...Object.values(f.description_localizations)]) expect(d.length).toBeLessThanOrEqual(200);
-      expect(Object.keys(f.name_localizations).sort()).toEqual(["es-ES", "fr", "id", "it"]);
-      expect(Object.keys(f.description_localizations).sort()).toEqual(["es-ES", "fr", "id", "it"]);
+      expect(f.name.length).toBeGreaterThan(0);
+      expect(f.name.length).toBeLessThanOrEqual(100);
+      expect(f.description.length).toBeGreaterThan(0);
+      expect(f.description.length).toBeLessThanOrEqual(200);
+      // English only, like the rest of the bot.
+      expect(f).not.toHaveProperty("name_localizations");
+      expect(f).not.toHaveProperty("description_localizations");
     }
   });
 

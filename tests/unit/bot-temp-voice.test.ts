@@ -9,8 +9,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
  * checks, the default names shown in the preview (the bot's own), the
  * dashboard save, and the bot's signed routes (settings with the hubs,
  * registering, listing and forgetting the channels it created). The bot's
- * schemas are imported from `bot/src/site/schemas`, which pulls in zod and
- * the locale list only, never discord.js.
+ * schemas are imported from `bot/src/site/schemas`, which pulls in zod
+ * only, never discord.js.
  */
 
 const SECRET = "a".repeat(64);
@@ -57,9 +57,9 @@ type Hub = { id: number; guildId: string; channelId: string; userLimit: number; 
 type Temp = { guildId: string; channelId: string; hubChannelId: string; ownerId: string };
 const store = vi.hoisted(() => ({ hubs: [] as Hub[], temps: [] as Temp[], nextId: 1 }));
 vi.mock("@/lib/db", () => {
-  const guilds: Record<string, { id: string; leftAt: Date | null; locale: string }> = {
-    "111111111111111111": { id: "111111111111111111", leftAt: null, locale: "fr" },
-    "111111111111111112": { id: "111111111111111112", leftAt: new Date(), locale: "en" },
+  const guilds: Record<string, { id: string; leftAt: Date | null }> = {
+    "111111111111111111": { id: "111111111111111111", leftAt: null },
+    "111111111111111112": { id: "111111111111111112", leftAt: new Date() },
   };
   const db = {
     guild: {
@@ -103,9 +103,8 @@ vi.mock("@/lib/db", () => {
   return { databaseConfigured: () => true, db: () => db };
 });
 
-const { LOCALES: BOT_OWN_LOCALES } = await import("../../bot/src/i18n/locales");
 const { guildSettings, tempVoiceChannelsPage } = await import("../../bot/src/site/schemas");
-const { BOT_LOCALES, MAX_TEMP_VOICE_HUBS, TEMP_VOICE_DEFAULT_NAMES, TEMP_VOICE_NAME_MAX, tempVoicePreview } = await import("@/lib/bot/kinds");
+const { MAX_TEMP_VOICE_HUBS, TEMP_VOICE_DEFAULT_NAME, TEMP_VOICE_NAME_MAX, tempVoicePreview } = await import("@/lib/bot/kinds");
 const { checkTempVoice, nameTemplate, tempVoiceHubView, tempVoiceInput, tempVoiceRows } = await import("@/lib/bot/temp-voice");
 const { readBotConfig } = await import("@/lib/bot/config");
 const { sealSession } = await import("@/lib/bot/session");
@@ -166,26 +165,23 @@ describe("the dashboard's input", () => {
     const rows = tempVoiceRows(GUILD, tempVoiceInput.parse({ hubs: [hub(RANKED, 5, "Ranked {user}")] }));
     expect(rows).toEqual([{ guildId: GUILD, channelId: RANKED, userLimit: 5, nameTemplate: "Ranked {user}" }]);
     expect(tempVoiceHubView({ channelId: HUB, userLimit: 250, nameTemplate: null }).userLimit).toBe(99);
-    const parsed = guildSettings.parse({ locale: "fr", announcements: {}, tempVoice: { hubs: rows.map(tempVoiceHubView) } });
+    const parsed = guildSettings.parse({ announcements: {}, tempVoice: { hubs: rows.map(tempVoiceHubView) } });
     expect(parsed.tempVoice.hubs).toEqual([{ channelId: RANKED, userLimit: 5, nameTemplate: "Ranked {user}" }]);
   });
 });
 
-describe("default names", () => {
-  it("are the bot's own, in each of its languages", () => {
-    expect(Object.keys(TEMP_VOICE_DEFAULT_NAMES).sort()).toEqual([...BOT_OWN_LOCALES].sort());
-    for (const locale of BOT_LOCALES) {
-      const bot = JSON.parse(readFileSync(join(process.cwd(), "bot", "src", "i18n", `${locale}.json`), "utf8")) as {
-        ui: { tempVoice: { defaultName: string } };
-      };
-      expect(TEMP_VOICE_DEFAULT_NAMES[locale], locale).toBe(bot.ui.tempVoice.defaultName);
-      expect(TEMP_VOICE_DEFAULT_NAMES[locale]).toContain("{user}");
-    }
+describe("default name", () => {
+  it("is the bot's own, in English", () => {
+    const bot = JSON.parse(readFileSync(join(process.cwd(), "bot", "src", "i18n", "en.json"), "utf8")) as {
+      ui: { tempVoice: { defaultName: string } };
+    };
+    expect(TEMP_VOICE_DEFAULT_NAME).toBe(bot.ui.tempVoice.defaultName);
+    expect(TEMP_VOICE_DEFAULT_NAME).toContain("{user}");
   });
 
   it("preview like the bot names: template, else default, placeholder replaced, 100 characters at most", () => {
-    expect(tempVoicePreview(null, TEMP_VOICE_DEFAULT_NAMES.en, "Leo")).toBe("🎯 Leo's lobby");
-    expect(tempVoicePreview("Ranked · {user}", TEMP_VOICE_DEFAULT_NAMES.fr, "Leo")).toBe("Ranked · Leo");
+    expect(tempVoicePreview(null, TEMP_VOICE_DEFAULT_NAME, "Leo")).toBe("🎯 Leo's lobby");
+    expect(tempVoicePreview("Ranked · {user}", TEMP_VOICE_DEFAULT_NAME, "Leo")).toBe("Ranked · Leo");
     expect([...tempVoicePreview("{user}", "x", "y".repeat(300))].length).toBe(100);
   });
 });
@@ -305,7 +301,7 @@ describe("dashboard section", () => {
             ],
             manageChannels: false,
             moveMembers: true,
-            defaultName: TEMP_VOICE_DEFAULT_NAMES.en,
+            defaultName: TEMP_VOICE_DEFAULT_NAME,
             sampleUser: "Leo",
             state: { kind: "attention", text: "!" },
             ...props,

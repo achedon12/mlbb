@@ -15,8 +15,7 @@ const SITE = "https://mlbbdex.com";
 const SECRET = "k".repeat(64);
 const USER = "123456789012345678";
 const VIEWER = "223456789012345678";
-const en = makeView("en", SITE, "profile");
-const fr = makeView("fr", SITE, "profile");
+const en = makeView(SITE, "profile");
 const PNG = Buffer.from("89504e470d0a1a0a0000000d49484452", "hex");
 
 const button = (reply: ReturnType<typeof profileReply>) => reply.components[0]?.toJSON().components[0] as { label: string; url: string } | undefined;
@@ -36,11 +35,11 @@ describe("/profile replies", () => {
   });
 
   it("tells the owner how to link or update, privately", () => {
-    const notLinked = profileReply(fr, { reason: "notLinked" }, { own: true, targetName: "Leo" });
+    const notLinked = profileReply(en, { reason: "notLinked" }, { own: true, targetName: "Leo" });
     expect(notLinked.visibility).toBe("private");
-    expect(text(notLinked)).toMatch(/relié ton compte de jeu/);
-    expect(button(notLinked)!.label).toBe("Relier mon compte");
-    expect(button(notLinked)!.url).toContain("/fr/account");
+    expect(text(notLinked)).toMatch(/not linked your game account/);
+    expect(button(notLinked)!.label).toBe("Link my account");
+    expect(button(notLinked)!.url).toContain("/en/account");
     const stale = profileReply(en, { reason: "stale" }, { own: true, targetName: "Leo" });
     expect(text(stale)).toMatch(/30 days/);
     expect(button(stale)!.label).toBe("Update my card");
@@ -60,10 +59,10 @@ describe("/profile replies", () => {
     expect(down.components).toEqual([]);
   });
 
-  it("registers a localized command with one optional member option", () => {
+  it("registers an English-only command with one optional member option", () => {
     const data = profile.data();
     expect(data.name).toBe("profile");
-    expect(data.name_localizations?.fr).toBe("profil");
+    expect(data.name_localizations ?? null).toBeNull();
     expect(data.options).toHaveLength(1);
     expect(data.options![0]).toMatchObject({ name: "user", type: 6, required: false });
   });
@@ -73,14 +72,14 @@ describe("profile card call", () => {
   const png = () => new Response(new Uint8Array(PNG), { headers: { "content-type": "image/png" } });
   const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
-  it("signs the path with both ids and the language, as the site verifies it", async () => {
+  it("signs the path with both ids and the English language, as the site verifies it", async () => {
     const fetch = vi.fn(async (_url: string, _init?: RequestInit) => png());
     const client = new SiteClient("http://mlbb:3001", SECRET, fetch);
-    const card = await client.profileCard(USER, VIEWER, "fr");
+    const card = await client.profileCard(USER, VIEWER);
     expect(card).toEqual({ png: PNG });
     const [url, init] = fetch.mock.calls[0]!;
     const u = new URL(url);
-    expect(u.pathname + u.search).toBe(`/api/bot/profile?user=${USER}&viewer=${VIEWER}&locale=fr`);
+    expect(u.pathname + u.search).toBe(`/api/bot/profile?user=${USER}&viewer=${VIEWER}&locale=en`);
     const headers = init!.headers as Record<string, string>;
     expect(
       verify({ secret: SECRET, timestamp: headers["X-MLBBDex-Timestamp"], signature: headers["X-MLBBDex-Signature"], method: "GET", path: u.pathname + u.search, body: "" }),
@@ -89,13 +88,13 @@ describe("profile card call", () => {
 
   it("reads a refusal, an unknown reason as the least telling one", async () => {
     const client = (body: unknown) => new SiteClient("http://mlbb:3001", SECRET, vi.fn(async () => json(body)));
-    expect(await client({ reason: "notLinked" }).profileCard(USER, USER, "en")).toEqual({ reason: "notLinked" });
-    expect(await client({ reason: "somethingNew" }).profileCard(USER, VIEWER, "en")).toEqual({ reason: "unavailable" });
-    await expect(client([1, 2]).profileCard(USER, VIEWER, "en")).rejects.toBeInstanceOf(SiteUnavailableError);
+    expect(await client({ reason: "notLinked" }).profileCard(USER, USER)).toEqual({ reason: "notLinked" });
+    expect(await client({ reason: "somethingNew" }).profileCard(USER, VIEWER)).toEqual({ reason: "unavailable" });
+    await expect(client([1, 2]).profileCard(USER, VIEWER)).rejects.toBeInstanceOf(SiteUnavailableError);
   });
 
   it("turns a site error into SiteUnavailableError", async () => {
     const client = new SiteClient("http://mlbb:3001", SECRET, vi.fn(async () => json({ error: "drawing failed" }, 503)));
-    await expect(client.profileCard(USER, VIEWER, "en")).rejects.toBeInstanceOf(SiteUnavailableError);
+    await expect(client.profileCard(USER, VIEWER)).rejects.toBeInstanceOf(SiteUnavailableError);
   });
 });

@@ -158,7 +158,6 @@ export interface StoredAnnouncement {
 
 export interface GuildTarget {
   guildId: string;
-  locale: string;
   joinedAt: Date;
   /** Channel, role and failing flag of each type, as stored. */
   settings: Record<string, string | null | boolean | number | Date>;
@@ -171,7 +170,6 @@ export interface Target {
   /** A bot update's second choice, when the server has no usable default channel. */
   fallbackChannelId?: string | null;
   roleId: string | null;
-  locale: string;
 }
 
 /** A channel the owner already gave the bot for its posts, announcements first. */
@@ -214,7 +212,6 @@ export function pendingTargets(
           channelId: typeof own === "string" && own ? own : null,
           fallbackChannelId: chosenChannel(g.settings),
           roleId: null,
-          locale: g.locale,
         });
         left -= 1;
         continue;
@@ -225,7 +222,7 @@ export function pendingTargets(
       if (g.joinedAt > announcement.createdAt) continue;
       if (delivered.has(`${announcement.id}|${g.guildId}`)) continue;
       const roleId = g.settings[`${announcement.type}RoleId`];
-      targets.push({ guildId: g.guildId, channelId, roleId: typeof roleId === "string" && roleId ? roleId : null, locale: g.locale });
+      targets.push({ guildId: g.guildId, channelId, roleId: typeof roleId === "string" && roleId ? roleId : null });
       left -= 1;
     }
     if (targets.length) out.push({ announcement, targets });
