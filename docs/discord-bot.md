@@ -897,7 +897,7 @@ the site needs no id of its own, the bot owns everything guild-specific.
 
 Only in the server named by `SUPPORT_GUILD_ID`, each feature off until its
 channel is set (`TIER_VOTE_CHANNEL_ID`, `WEEKLY_CHALLENGE_CHANNEL_ID`). Run
-by the manager process over REST (`bot/src/managers/community-events.ts`),
+by the manager process over REST (`bot/src/managers/tier-vote-challenge.ts`),
 every minute, in Paris time (`bot/src/community/schedule.ts`).
 
 - **Community tier list vote** (bot `community/tier-vote.ts`,

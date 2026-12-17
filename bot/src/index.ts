@@ -13,7 +13,6 @@ import { restRoles } from "./community/roles.js";
 import { predictionsApi } from "./site/predictions.js";
 import { DeliveryService } from "./managers/delivery.js";
 import { TierVoteChallengeManager, restEventsDiscord } from "./managers/tier-vote-challenge.js";
-import { restRoles } from "./community/roles.js";
 import { communityEventsApi } from "./site/community-events.js";
 import { Fleet } from "./managers/fleet.js";
 import { ListingPoster, postCommandsToDbl } from "./managers/listing.js";

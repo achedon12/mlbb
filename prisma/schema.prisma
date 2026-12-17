@@ -713,6 +713,7 @@ model CommunityRecord {
   status    String   @db.VarChar(16)
   data      Json     @default("{}")
   updatedAt DateTime @default(now())
+}
 
 // ── The official server's tier list vote and weekly challenge (src/lib/community-events) ──
 
