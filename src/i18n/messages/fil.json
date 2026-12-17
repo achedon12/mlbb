@@ -489,6 +489,14 @@
         "emblem": "Emblem",
         "buildWin": "{rate}% win rate",
         "counteredBy": "Sinalungat ng",
+        "allies": "Pinakamahusay na kakampi",
+        "notMeasured": "Kulang pa ang mga ranked na laban para masukat ang {list}.",
+        "missing": {
+          "winRate": "win rate",
+          "build": "build",
+          "counters": "counter",
+          "allies": "kakampi"
+        },
         "jump": "Mga shortcut sa mga seksyon"
       },
       "answer": {
@@ -1330,8 +1338,8 @@
         "metaDescription": "Mobile Legends: Bang Bang sa {month}: {summary}"
       },
       "nickname": {
-        "title": "MLBB Stylish Name Generator: Unicode Nickname",
-        "description": "Stylish name generator para sa Mobile Legends: ang pangalan mo sa {n} Unicode style (bold, gothic, circled…) na may ꧁ ꧂, 亗, ★ na dekorasyon, makokopya sa isang tap. May character counter, libre, walang sign-up."
+        "title": "Stylish na Pangalan sa MLBB: Font at Simbolo na Kokopyahin",
+        "description": "Stylish name generator para sa Mobile Legends: ang pangalan mo sa {n} Unicode na istilo (bold, gothic, small caps…), mga dekorasyong ꧁ ꧂, 亗 at simbolo, kinokopya sa isang tap, may check ng haba. Libre, walang sign-up."
       },
       "drawCalculator": {
         "title": "MLBB Draw Calculator: Diamonds at Odds",
@@ -2554,7 +2562,13 @@
       "drawLink": "Nag-iipon ng diamonds para sa isang event skin?",
       "drawLinkAction": "Kalkulahin ang draw odds mo",
       "nextTitle": "Handa na ang nickname? Maglaro na",
-      "nextLead": "Ang tatlong pinakamahusay na hero ngayon, at ang mga laro ngayong araw."
+      "nextLead": "Ang tatlong pinakamahusay na hero ngayon, at ang mga laro ngayong araw.",
+      "q4": "Paano magpalit ng pangalan sa Mobile Legends?",
+      "a4": "Kopyahin ang nickname mo sa page na ito, tapos sa laro gumamit ng Rename Card (binebenta sa shop) at i-paste ito bilang bagong pangalan. Kung tanggihan ng laro, bumalik at sumubok ng iba: nandito pa rin sa browser mo ang mga huling nickname na kinopya mo.",
+      "q5": "Anong mga character ang gumagana sa pangalan sa MLBB?",
+      "a5": "Walang inilalabas na listahan ang Moonton. Standard na Unicode character lang ang gamit ng mga istilo rito, at iniiwasan ng mga dekorasyon at simbolo ang emoji at mga hindi nakikitang character. Ang character na wala sa font ng laro ay lumalabas na bakanteng kahon: kapag nangyari iyon, sumubok ng ibang istilo.",
+      "q6": "Ilang character ang puwede sa pangalan sa MLBB?",
+      "a6": "Walang opisyal na source; ayon sa isang third-party na guide, {min} hanggang {max} na character. Depende sa pagbilang ng laro, puwedeng dalawa ang bilang ng isang stylish na letra, kaya ipinapakita ng bawat istilo kung kasya ang nickname mo sa habang iyon."
     },
     "nicknameUI": {
       "example": "Shadow",
@@ -2635,7 +2649,31 @@
         "neon": "Neon",
         "warrior": "Warrior",
         "mystic": "Mystical"
-      }
+      },
+      "symbols": "Mga simbolo",
+      "symbolsLead": "I-tap ang isang simbolo para idagdag ito sa nickname kung nasaan ang cursor (sa dulo kung wala).",
+      "addSymbol": "Idagdag ang simbolong {symbol}",
+      "recentTitle": "Mga huling nickname mo",
+      "recentLead": "Naka-save sa browser na ito: i-tap ang isa para kopyahin ulit.",
+      "recentClear": "Burahin",
+      "copyRecent": "Kopyahin ulit ang {nickname}",
+      "stylesLead": "I-tap ang isang istilo para kopyahin. Nauuna ang pinakamadalas kopyahin.",
+      "moreStyles": "Ipakita ang {n} pang istilo",
+      "fewerStyles": "Mas kaunting istilo",
+      "fit": {
+        "ok": "OK ang haba",
+        "unsure": "Baka masyadong mahaba",
+        "long": "Masyadong mahaba",
+        "short": "Masyadong maikli"
+      },
+      "fitText": {
+        "ok": "{n} na character: pasok sa {min} hanggang {max} ayon sa isang guide, paano man magbilang ang laro.",
+        "unsure": "{n} na character, pero {u} sa UTF-16 units: lampas sa {max} ayon sa isang guide kung ganito magbilang ang laro. Mas ligtas: mas maikling pangalan o walang dekorasyon.",
+        "long": "{n} na character: lampas sa {max} ayon sa isang guide, puwede itong tanggihan ng laro.",
+        "short": "Kulang sa {min} na character ayon sa isang guide: puwede itong tanggihan ng laro."
+      },
+      "longTip": "Subukan ang mas maikling pangalan o walang dekorasyon.",
+      "copyAnyway": "Kopyahin pa rin"
     },
     "drawCalculator": {
       "title": "MLBB Draw Calculator",
@@ -6282,7 +6320,8 @@
         "timer": "Kasalukuyang laro (oras ng tab) at mga setting ng layunin ng timer.",
         "retribution": "Pinakamataas na mga marka ng pagsusulit sa Retribution.",
         "cache": "Upang gumana nang offline, ang site ay nagpapanatili din ng isang kopya ng mga pahina, mga larawan at data na tiningnan sa cache ng iyong browser (service worker): 250 mga pahina at 800 mga larawan sa karamihan, sa iyong device lamang. Ang mga pahinang naka-link sa isang koneksyon (account, login, dashboard at pangangasiwa ng bot, at anumang pahinang ipinapakita para sa isang naka-log in na bisita) ay hindi kailanman itatago doon, at ang pagdiskonekta ay binubura ang mga maaaring itago ng nakaraang bersyon ng site.",
-        "progress": "Katayuan ng pag-synchronize ng iyong pag-unlad sa iyong account (isang fingerprint ng account, hindi kailanman ang iyong ID), at memorya ng imbitasyong kumonekta: sarado (sa loob ng 60 araw) o sinundan."
+        "progress": "Katayuan ng pag-synchronize ng iyong pag-unlad sa iyong account (isang fingerprint ng account, hindi kailanman ang iyong ID), at memorya ng imbitasyong kumonekta: sarado (sa loob ng 60 araw) o sinundan.",
+        "nicknames": "Mga huling nickname na kinopya sa nickname generator (hanggang lima), para makita ulit pagbalik mo."
       },
       "audience": {
         "title": "Pagsukat ng madla",

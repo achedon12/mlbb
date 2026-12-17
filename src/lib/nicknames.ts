@@ -312,3 +312,77 @@ export function parseShared(search: string): { name: string; style: Style | null
     decoration: decoration ? (decorationByKey(decoration) ?? null) : null,
   };
 }
+
+/**
+ * Styles in the order visitors copy them on this page (Matomo, 28 days to
+ * 16 December 2026: bold 253 copies, small caps 191, italic 115…). The list
+ * shows them in this order, the most wanted within a phone's first screens.
+ */
+export const POPULAR_STYLES: readonly Style[] = [
+  "bold",
+  "smallCaps",
+  "italic",
+  "boldScript",
+  "monospace",
+  "script",
+  "boldItalic",
+  "boldFraktur",
+  "doubleStruck",
+  "superscript",
+  "sansBoldItalic",
+  "fraktur",
+  "sansBold",
+  "negativeCircled",
+  "strikethrough",
+  "sans",
+  "circled",
+  "fullWidth",
+  "squared",
+  "sansItalic",
+  "underline",
+];
+
+/** Styles listed before "more styles": about four copies in five go to these. */
+export const POPULAR_SHOWN = 10;
+
+/**
+ * How a nickname stands against the length the guide gives, the only figure
+ * known (`GUIDE_LENGTH`). Since the game's way of counting is not published,
+ * both measures are checked:
+ * - `ok`: within the range, whichever way the game counts;
+ * - `unsure`: within it in characters, over it in UTF-16 units (styled
+ *   letters outside the basic plane count two);
+ * - `long`: over it even in characters;
+ * - `short`: under the minimum.
+ * A reference point, not a promise: the game may refuse a character for
+ * other reasons, which the page says.
+ */
+export type Fit = "ok" | "unsure" | "long" | "short";
+
+export function fit(text: string): Fit {
+  const { codePoints: n, utf16Units: u } = measure(text);
+  if (n > GUIDE_LENGTH.max) return "long";
+  if (n < GUIDE_LENGTH.min) return "short";
+  if (u > GUIDE_LENGTH.max) return "unsure";
+  return "ok";
+}
+
+/**
+ * Single symbols to slip into the name (before, after, between two words).
+ * Same rule as the decorations: visible, in the basic plane, no combining
+ * mark and nothing an emoji keyboard owns (no `Emoji` property), so the game
+ * has no reason to swap it for a picture.
+ */
+export const SYMBOLS: readonly string[] = [
+  "ツ", "亗", "乂", "彡", "么", "〆", "メ", "★", "☆", "✦", "✧", "♛",
+  "♚", "❖", "ϟ", "☾", "✞", "✘", "ღ", "♡", "❀", "∆", "Ψ", "∞",
+];
+
+/**
+ * Inserts `piece` into `value` at `at` (a UTF-16 index, as the input's caret
+ * gives it, clamped to the text), and returns the new text and caret.
+ */
+export function insertAt(value: string, piece: string, at: number): { value: string; caret: number } {
+  const i = Math.max(0, Math.min(value.length, Number.isFinite(at) ? at : value.length));
+  return { value: value.slice(0, i) + piece + value.slice(i), caret: i + piece.length };
+}

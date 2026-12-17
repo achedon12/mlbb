@@ -341,6 +341,61 @@ test.describe("nickname generator", () => {
     }).toPass();
     await expect(page.getByRole("status").filter({ hasText: /copi[ée]/i })).toContainText(bold);
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(bold);
+    // Under the copied row: where it stands against the guide's length, and where to go next.
+    await expect(page.getByText(/3 caractères : dans les 3 à 16/).first()).toBeVisible();
+    await expect(page.getByRole("navigation", { name: /et maintenant/i })).toBeVisible();
+
+    // The copy is remembered in the browser: back on the page, it is one tap away.
+    await page.reload();
+    const recent = page.getByRole("region", { name: /vos derniers pseudos/i });
+    await expect(recent.getByRole("button", { name: `Copier à nouveau ${bold}` })).toBeVisible();
+    await page.evaluate(() => navigator.clipboard.writeText(""));
+    await recent.getByRole("button", { name: `Copier à nouveau ${bold}` }).click();
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(bold);
+    await recent.getByRole("button", { name: /^effacer$/i }).click();
+    await expect(page.getByRole("region", { name: /vos derniers pseudos/i })).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem("mlbb_pseudos"))).toBeNull();
+  });
+
+  test("each style says whether it fits, and a name over the guide's length asks before copying", async ({ page }) => {
+    await page.goto("/fr/tools/nickname");
+    const field = page.getByRole("textbox", { name: /votre pseudo/i });
+    const copy = page.getByRole("button", { name: /^copier le style gras$/i });
+    // 9 letters: 9 characters, but 18 UTF-16 units in bold.
+    await expect(async () => {
+      await field.fill("ShadowFox");
+      await expect(copy).toHaveAccessibleDescription(/peut-être trop long/i, { timeout: 1_000 });
+    }).toPass();
+    await expect(page.getByRole("button", { name: /^copier le style petites capitales$/i })).toHaveAccessibleDescription(/longueur ok/i);
+
+    // 18 letters: over the 16 of the guide, whichever way the game counts.
+    await field.fill("ShadowFoxTheHunter");
+    await expect(copy).toHaveAccessibleDescription(/^trop long$/i);
+    await page.evaluate(() => navigator.clipboard.writeText(""));
+    await copy.click();
+    await expect(page.getByRole("alert").filter({ hasText: /plus long que les 16/i })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("");
+    await page.getByRole("button", { name: /copier quand même/i }).click();
+    await expect(page.getByRole("status").filter({ hasText: /copi[ée]/i })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toHaveLength(36);
+  });
+
+  test("a symbol goes into the name, and the rarer styles are one tap away", async ({ page }) => {
+    await page.goto("/fr/tools/nickname");
+    const field = page.getByRole("textbox", { name: /votre pseudo/i });
+    const symbols = page.getByRole("button", { name: /symboles/i });
+    await expect(async () => {
+      await field.fill("Leo");
+      await symbols.click();
+      await expect(symbols).toHaveAttribute("aria-expanded", "true", { timeout: 1_000 });
+    }).toPass();
+    await page.getByRole("button", { name: "Ajouter le symbole ツ" }).click();
+    await expect(field).toHaveValue("Leoツ");
+
+    const underline = page.getByRole("button", { name: /^copier le style souligné$/i });
+    await expect(underline).toHaveCount(0);
+    await page.getByRole("button", { name: /voir les 11 autres styles/i }).click();
+    await expect(underline).toBeVisible();
   });
 
   test("the page leads on to the tier list, its top heroes and the daily games", async ({ page }) => {

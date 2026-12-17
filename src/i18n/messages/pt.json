@@ -489,6 +489,14 @@
         "emblem": "Emblema",
         "buildWin": "{rate}% de vitórias",
         "counteredBy": "Counterado por",
+        "allies": "Melhores aliados",
+        "notMeasured": "Ainda não há partidas ranqueadas suficientes para medir {list}.",
+        "missing": {
+          "winRate": "a taxa de vitória",
+          "build": "a build",
+          "counters": "os counters",
+          "allies": "os aliados"
+        },
         "jump": "Atalhos para seções"
       },
       "answer": {
@@ -1330,8 +1338,8 @@
         "metaDescription": "Mobile Legends: Bang Bang em {month}: {summary}"
       },
       "nickname": {
-        "title": "Nick estiloso para MLBB: gerador de nomes Unicode",
-        "description": "Gerador de nick estiloso para Mobile Legends: seu nome em {n} estilos Unicode (negrito, gótico, circulado…) e decorações ꧁ ꧂, 亗, ★, copiáveis com um toque. Contador de caracteres, grátis, sem cadastro."
+        "title": "Nick estiloso MLBB: letras e símbolos para copiar e colar",
+        "description": "Gerador de nick estiloso para Mobile Legends: seu nome em {n} estilos Unicode (negrito, gótico, versalete…), decorações ꧁ ꧂, 亗 e símbolos, copiado com um toque e com o tamanho verificado. Grátis, sem cadastro."
       },
       "drawCalculator": {
         "title": "Calculadora de sorteios de MLBB: diamantes e chances",
@@ -2554,7 +2562,13 @@
       "drawLink": "Juntando diamantes para uma skin de evento?",
       "drawLinkAction": "Calcule suas chances de sorteio",
       "nextTitle": "Apelido pronto? Hora de jogar",
-      "nextLead": "Os três melhores heróis do momento e os jogos de hoje."
+      "nextLead": "Os três melhores heróis do momento e os jogos de hoje.",
+      "q4": "Como mudar o nome no Mobile Legends?",
+      "a4": "Copie seu nick nesta página e, no jogo, use um cartão de renomear (Rename Card, vendido na loja) e cole-o como novo nome. Se o jogo recusar, volte e tente outro: seus últimos nicks copiados ficam aqui, no seu navegador.",
+      "q5": "Quais caracteres funcionam em um nick de MLBB?",
+      "a5": "A Moonton não publica uma lista. Os estilos desta página usam apenas caracteres Unicode padrão, e as decorações e símbolos oferecidos evitam emojis e caracteres invisíveis. Um caractere que falta na fonte do jogo aparece como um quadrado vazio: se isso acontecer, tente outro estilo.",
+      "q6": "Quantos caracteres pode ter um nick de MLBB?",
+      "a6": "Nenhuma fonte oficial informa; um guia de terceiros indica de {min} a {max} caracteres. Dependendo de como o jogo conta, uma letra estilizada pode contar em dobro: por isso cada estilo mostra se o seu nick cabe nesse tamanho."
     },
     "nicknameUI": {
       "example": "Sombra",
@@ -2635,7 +2649,31 @@
         "neon": "Néon",
         "warrior": "Guerreiro",
         "mystic": "Místico"
-      }
+      },
+      "symbols": "Símbolos",
+      "symbolsLead": "Toque em um símbolo para adicioná-lo ao nick onde está o cursor (no final, por padrão).",
+      "addSymbol": "Adicionar o símbolo {symbol}",
+      "recentTitle": "Seus últimos nicks",
+      "recentLead": "Guardados neste navegador: toque em um para copiá-lo de novo.",
+      "recentClear": "Apagar",
+      "copyRecent": "Copiar de novo {nickname}",
+      "stylesLead": "Toque em um estilo para copiá-lo. Os mais copiados primeiro.",
+      "moreStyles": "Ver mais {n} estilos",
+      "fewerStyles": "Menos estilos",
+      "fit": {
+        "ok": "Tamanho OK",
+        "unsure": "Talvez longo demais",
+        "long": "Longo demais",
+        "short": "Curto demais"
+      },
+      "fitText": {
+        "ok": "{n} caracteres: dentro dos {min} a {max} que um guia indica, seja qual for a forma de contar do jogo.",
+        "unsure": "{n} caracteres, mas {u} em unidades UTF-16: mais que os {max} que um guia indica, se o jogo contar assim. Mais seguro: um nome mais curto ou sem decoração.",
+        "long": "{n} caracteres: mais que os {max} que um guia indica, o jogo pode recusá-lo.",
+        "short": "Menos que os {min} caracteres que um guia indica: o jogo pode recusá-lo."
+      },
+      "longTip": "Tente um nome mais curto ou sem decoração.",
+      "copyAnyway": "Copiar mesmo assim"
     },
     "drawCalculator": {
       "title": "Calculadora de sorteios de MLBB",
@@ -6282,7 +6320,8 @@
         "timer": "Jogo atual (tempo da guia) e configurações do temporizador objetivo.",
         "retribution": "Melhores pontuações do Teste de Retribution.",
         "cache": "Para funcionar offline, o site também mantém uma cópia das páginas, imagens e dados visualizados no cache do seu navegador (service worker): 250 páginas e 800 imagens no máximo, apenas no seu dispositivo. As páginas vinculadas a uma conexão (conta, login, administração de dashboard e bot, e qualquer página exibida para um visitante logado) nunca são mantidas ali, e a desconexão apaga aquelas que uma versão anterior do site poderia ter mantido.",
-        "progress": "Status de sincronização do seu progresso com sua conta (uma impressão digital da conta, nunca seu ID) e memória do convite para conexão: fechado (por 60 dias) ou seguido."
+        "progress": "Status de sincronização do seu progresso com sua conta (uma impressão digital da conta, nunca seu ID) e memória do convite para conexão: fechado (por 60 dias) ou seguido.",
+        "nicknames": "Últimos nicks copiados com o gerador de nicks (cinco no máximo), para encontrá-los ao voltar."
       },
       "audience": {
         "title": "Medição de audiência",
