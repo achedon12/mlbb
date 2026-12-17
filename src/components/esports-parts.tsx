@@ -66,6 +66,18 @@ export function labelText(t: T, label: SourceLabel | null, fallback: string | nu
   return label.side ? t(`pages.esports.sides.${label.side}`, { round: base }) : base;
 }
 
+/**
+ * A round's name and, apart, its half of the bracket ("Upper bracket",
+ * "Quarterfinals"): tabs and column headers set them on two lines.
+ */
+export function roundParts(t: T, label: SourceLabel | null, fallback: string | null): { side: string | null; name: string | null } {
+  if (!label) return { side: null, name: fallback };
+  return {
+    side: label.side ? t(`pages.esports.view.${label.side}`) : null,
+    name: t(`pages.esports.rounds.${label.kind}`, { n: label.n ?? "", letter: label.letter ?? "" }),
+  };
+}
+
 const STATUS_STYLE: Record<Status, string> = {
   live: "border-blood-500/60 text-blood-500",
   upcoming: "border-azure-500/60 text-azure-400",

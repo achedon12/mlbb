@@ -3190,6 +3190,36 @@
           "winRate": "Victorias",
           "mvps": "MVP"
         }
+      },
+      "view": {
+        "stagesNav": "Fases del torneo",
+        "upper": "Cuadro superior",
+        "lower": "Cuadro inferior",
+        "standings": "Clasificación",
+        "matches": "Partidos",
+        "bracket": "Cuadro",
+        "board": "Cuadro completo: {title}",
+        "roundPicker": "Rondas: {title}",
+        "listPicker": "Partidos: {title}",
+        "previous": "Anterior",
+        "next": "Siguiente",
+        "advances": "Ganador → {round}",
+        "crowned": "El ganador se lleva el título",
+        "notPlayed": "aún no jugado",
+        "dateTbd": "Fecha por confirmar",
+        "swissRounds": "Rondas",
+        "swissBoard": "Rondas de la fase suiza",
+        "swissRule": "Cada ronda enfrenta a equipos con el mismo balance: {n} victorias clasifican, {n} derrotas eliminan.",
+        "record": "Balance {w}–{l}",
+        "tiers": {
+          "high": "Alto",
+          "mid": "Medio",
+          "low": "Bajo"
+        },
+        "nextMatch": "Próximo partido",
+        "vs": "vs",
+        "startsIn": "en {time}",
+        "started": "ha comenzado"
       }
     },
     "esportsUI": {

@@ -9599,6 +9599,110 @@
     "pages.nicknameUI.nextTierList": {
       "fr": "La tier list",
       "text": "The tier list"
+    },
+    "pages.esports.view.stagesNav": {
+      "fr": "Phases du tournoi",
+      "text": "Tournament stages"
+    },
+    "pages.esports.view.upper": {
+      "fr": "Tableau haut",
+      "text": "Upper bracket"
+    },
+    "pages.esports.view.lower": {
+      "fr": "Tableau bas",
+      "text": "Lower bracket"
+    },
+    "pages.esports.view.standings": {
+      "fr": "Classement",
+      "text": "Standings"
+    },
+    "pages.esports.view.matches": {
+      "fr": "Matchs",
+      "text": "Matches"
+    },
+    "pages.esports.view.bracket": {
+      "fr": "Tableau",
+      "text": "Bracket"
+    },
+    "pages.esports.view.board": {
+      "fr": "Tableau complet : {title}",
+      "text": "Full bracket: {title}"
+    },
+    "pages.esports.view.roundPicker": {
+      "fr": "Tours : {title}",
+      "text": "Rounds: {title}"
+    },
+    "pages.esports.view.listPicker": {
+      "fr": "Matchs : {title}",
+      "text": "Matches: {title}"
+    },
+    "pages.esports.view.previous": {
+      "fr": "Précédent",
+      "text": "Previous"
+    },
+    "pages.esports.view.next": {
+      "fr": "Suivant",
+      "text": "Next"
+    },
+    "pages.esports.view.advances": {
+      "fr": "Vainqueur → {round}",
+      "text": "Winner → {round}"
+    },
+    "pages.esports.view.crowned": {
+      "fr": "Le vainqueur remporte le tournoi",
+      "text": "The winner takes the title"
+    },
+    "pages.esports.view.notPlayed": {
+      "fr": "pas encore joué",
+      "text": "not played yet"
+    },
+    "pages.esports.view.dateTbd": {
+      "fr": "Date à confirmer",
+      "text": "Date to be confirmed"
+    },
+    "pages.esports.view.swissRounds": {
+      "fr": "Tours",
+      "text": "Rounds"
+    },
+    "pages.esports.view.swissBoard": {
+      "fr": "Tours de la phase suisse",
+      "text": "Swiss stage rounds"
+    },
+    "pages.esports.view.swissRule": {
+      "fr": "Chaque tour oppose des équipes au même bilan : {n} victoires qualifient, {n} défaites éliminent.",
+      "text": "Each round pits teams with the same record against each other: {n} wins qualify, {n} losses eliminate."
+    },
+    "pages.esports.view.record": {
+      "fr": "Bilan {w}–{l}",
+      "text": "Record {w}–{l}"
+    },
+    "pages.esports.view.tiers.high": {
+      "fr": "Haut",
+      "text": "High"
+    },
+    "pages.esports.view.tiers.mid": {
+      "fr": "Milieu",
+      "text": "Mid"
+    },
+    "pages.esports.view.tiers.low": {
+      "fr": "Bas",
+      "text": "Low"
+    },
+    "pages.esports.view.nextMatch": {
+      "fr": "Prochain match",
+      "text": "Next match"
+    },
+    "pages.esports.view.vs": {
+      "fr": "contre",
+      "text": "vs"
+    },
+    "pages.esports.view.startsIn": {
+      "fr": "dans {time}",
+      "text": "in {time}"
+    },
+    "pages.esports.view.started": {
+      "fr": "a commencé",
+      "text": "has started"
     }
   },
   "es": {
@@ -15145,6 +15249,110 @@
     "pages.nicknameUI.nextTierList": {
       "fr": "La tier list",
       "text": "La tier list"
+    },
+    "pages.esports.view.stagesNav": {
+      "fr": "Phases du tournoi",
+      "text": "Fases del torneo"
+    },
+    "pages.esports.view.upper": {
+      "fr": "Tableau haut",
+      "text": "Cuadro superior"
+    },
+    "pages.esports.view.lower": {
+      "fr": "Tableau bas",
+      "text": "Cuadro inferior"
+    },
+    "pages.esports.view.standings": {
+      "fr": "Classement",
+      "text": "Clasificación"
+    },
+    "pages.esports.view.matches": {
+      "fr": "Matchs",
+      "text": "Partidos"
+    },
+    "pages.esports.view.bracket": {
+      "fr": "Tableau",
+      "text": "Cuadro"
+    },
+    "pages.esports.view.board": {
+      "fr": "Tableau complet : {title}",
+      "text": "Cuadro completo: {title}"
+    },
+    "pages.esports.view.roundPicker": {
+      "fr": "Tours : {title}",
+      "text": "Rondas: {title}"
+    },
+    "pages.esports.view.listPicker": {
+      "fr": "Matchs : {title}",
+      "text": "Partidos: {title}"
+    },
+    "pages.esports.view.previous": {
+      "fr": "Précédent",
+      "text": "Anterior"
+    },
+    "pages.esports.view.next": {
+      "fr": "Suivant",
+      "text": "Siguiente"
+    },
+    "pages.esports.view.advances": {
+      "fr": "Vainqueur → {round}",
+      "text": "Ganador → {round}"
+    },
+    "pages.esports.view.crowned": {
+      "fr": "Le vainqueur remporte le tournoi",
+      "text": "El ganador se lleva el título"
+    },
+    "pages.esports.view.notPlayed": {
+      "fr": "pas encore joué",
+      "text": "aún no jugado"
+    },
+    "pages.esports.view.dateTbd": {
+      "fr": "Date à confirmer",
+      "text": "Fecha por confirmar"
+    },
+    "pages.esports.view.swissRounds": {
+      "fr": "Tours",
+      "text": "Rondas"
+    },
+    "pages.esports.view.swissBoard": {
+      "fr": "Tours de la phase suisse",
+      "text": "Rondas de la fase suiza"
+    },
+    "pages.esports.view.swissRule": {
+      "fr": "Chaque tour oppose des équipes au même bilan : {n} victoires qualifient, {n} défaites éliminent.",
+      "text": "Cada ronda enfrenta a equipos con el mismo balance: {n} victorias clasifican, {n} derrotas eliminan."
+    },
+    "pages.esports.view.record": {
+      "fr": "Bilan {w}–{l}",
+      "text": "Balance {w}–{l}"
+    },
+    "pages.esports.view.tiers.high": {
+      "fr": "Haut",
+      "text": "Alto"
+    },
+    "pages.esports.view.tiers.mid": {
+      "fr": "Milieu",
+      "text": "Medio"
+    },
+    "pages.esports.view.tiers.low": {
+      "fr": "Bas",
+      "text": "Bajo"
+    },
+    "pages.esports.view.nextMatch": {
+      "fr": "Prochain match",
+      "text": "Próximo partido"
+    },
+    "pages.esports.view.vs": {
+      "fr": "contre",
+      "text": "vs"
+    },
+    "pages.esports.view.startsIn": {
+      "fr": "dans {time}",
+      "text": "en {time}"
+    },
+    "pages.esports.view.started": {
+      "fr": "a commencé",
+      "text": "ha comenzado"
     }
   },
   "id": {
@@ -22835,6 +23043,122 @@
     "pages.nicknameUI.nextTierList": {
       "fr": "La tier list",
       "text": "Tier list"
+    },
+    "pages.esports.view.stagesNav": {
+      "fr": "Phases du tournoi",
+      "text": "Babak turnamen"
+    },
+    "pages.esports.view.upper": {
+      "fr": "Tableau haut",
+      "text": "Upper bracket"
+    },
+    "pages.esports.view.lower": {
+      "fr": "Tableau bas",
+      "text": "Lower bracket"
+    },
+    "pages.esports.view.standings": {
+      "fr": "Classement",
+      "text": "Klasemen"
+    },
+    "pages.esports.view.matches": {
+      "fr": "Matchs",
+      "text": "Pertandingan"
+    },
+    "pages.esports.view.bracket": {
+      "fr": "Tableau",
+      "text": "Bracket"
+    },
+    "pages.esports.view.board": {
+      "fr": "Tableau complet : {title}",
+      "text": "Bracket lengkap: {title}"
+    },
+    "pages.esports.view.roundPicker": {
+      "fr": "Tours : {title}",
+      "text": "Ronde: {title}"
+    },
+    "pages.esports.view.listPicker": {
+      "fr": "Matchs : {title}",
+      "text": "Pertandingan: {title}"
+    },
+    "pages.esports.view.previous": {
+      "fr": "Précédent",
+      "text": "Sebelumnya"
+    },
+    "pages.esports.view.next": {
+      "fr": "Suivant",
+      "text": "Berikutnya"
+    },
+    "pages.esports.view.advances": {
+      "fr": "Vainqueur → {round}",
+      "text": "Pemenang → {round}"
+    },
+    "pages.esports.view.crowned": {
+      "fr": "Le vainqueur remporte le tournoi",
+      "text": "Pemenang meraih gelar juara"
+    },
+    "pages.esports.view.notPlayed": {
+      "fr": "pas encore joué",
+      "text": "belum dimainkan"
+    },
+    "pages.esports.view.dateTbd": {
+      "fr": "Date à confirmer",
+      "text": "Tanggal belum dipastikan"
+    },
+    "pages.esports.view.swissRounds": {
+      "fr": "Tours",
+      "text": "Ronde"
+    },
+    "pages.esports.view.swissBoard": {
+      "fr": "Tours de la phase suisse",
+      "text": "Ronde fase Swiss"
+    },
+    "pages.esports.view.swissRule": {
+      "fr": "Chaque tour oppose des équipes au même bilan : {n} victoires qualifient, {n} défaites éliminent.",
+      "text": "Setiap ronde mempertemukan tim dengan rekor yang sama: {n} kemenangan lolos, {n} kekalahan tersingkir."
+    },
+    "pages.esports.view.record": {
+      "fr": "Bilan {w}–{l}",
+      "text": "Rekor {w}–{l}"
+    },
+    "pages.esports.view.tiers.high": {
+      "fr": "Haut",
+      "text": "Atas"
+    },
+    "pages.esports.view.tiers.mid": {
+      "fr": "Milieu",
+      "text": "Tengah"
+    },
+    "pages.esports.view.tiers.low": {
+      "fr": "Bas",
+      "text": "Bawah"
+    },
+    "pages.esports.view.nextMatch": {
+      "fr": "Prochain match",
+      "text": "Pertandingan berikutnya"
+    },
+    "pages.esports.view.vs": {
+      "fr": "contre",
+      "text": "vs"
+    },
+    "pages.esports.view.startsIn": {
+      "fr": "dans {time}",
+      "text": "dalam {time}"
+    },
+    "pages.esports.view.started": {
+      "fr": "a commencé",
+      "text": "sudah dimulai"
+    },
+    "pages.esports.rounds.round": {
+      "fr": "Tour {n}",
+      "text": "Ronde {n}"
+    },
+    "pages.esports.sides.upper": {
+      "fr": "Tableau haut · {round}",
+      "text": "Upper bracket · {round}"
+    },
+    "pages.esports.sides.lower": {
+      "fr": "Tableau bas · {round}",
+      "text": "Lower bracket · {round}"
     }
   },
   "it": {
@@ -28385,6 +28709,110 @@
     "pages.nicknameUI.nextTierList": {
       "fr": "La tier list",
       "text": "La tier list"
+    },
+    "pages.esports.view.stagesNav": {
+      "fr": "Phases du tournoi",
+      "text": "Fasi del torneo"
+    },
+    "pages.esports.view.upper": {
+      "fr": "Tableau haut",
+      "text": "Tabellone superiore"
+    },
+    "pages.esports.view.lower": {
+      "fr": "Tableau bas",
+      "text": "Tabellone inferiore"
+    },
+    "pages.esports.view.standings": {
+      "fr": "Classement",
+      "text": "Classifica"
+    },
+    "pages.esports.view.matches": {
+      "fr": "Matchs",
+      "text": "Partite"
+    },
+    "pages.esports.view.bracket": {
+      "fr": "Tableau",
+      "text": "Tabellone"
+    },
+    "pages.esports.view.board": {
+      "fr": "Tableau complet : {title}",
+      "text": "Tabellone completo: {title}"
+    },
+    "pages.esports.view.roundPicker": {
+      "fr": "Tours : {title}",
+      "text": "Turni: {title}"
+    },
+    "pages.esports.view.listPicker": {
+      "fr": "Matchs : {title}",
+      "text": "Partite: {title}"
+    },
+    "pages.esports.view.previous": {
+      "fr": "Précédent",
+      "text": "Precedente"
+    },
+    "pages.esports.view.next": {
+      "fr": "Suivant",
+      "text": "Successivo"
+    },
+    "pages.esports.view.advances": {
+      "fr": "Vainqueur → {round}",
+      "text": "Vincitore → {round}"
+    },
+    "pages.esports.view.crowned": {
+      "fr": "Le vainqueur remporte le tournoi",
+      "text": "Il vincitore conquista il titolo"
+    },
+    "pages.esports.view.notPlayed": {
+      "fr": "pas encore joué",
+      "text": "non ancora giocata"
+    },
+    "pages.esports.view.dateTbd": {
+      "fr": "Date à confirmer",
+      "text": "Data da confermare"
+    },
+    "pages.esports.view.swissRounds": {
+      "fr": "Tours",
+      "text": "Turni"
+    },
+    "pages.esports.view.swissBoard": {
+      "fr": "Tours de la phase suisse",
+      "text": "Turni della fase svizzera"
+    },
+    "pages.esports.view.swissRule": {
+      "fr": "Chaque tour oppose des équipes au même bilan : {n} victoires qualifient, {n} défaites éliminent.",
+      "text": "Ogni turno mette di fronte squadre con lo stesso bilancio: {n} vittorie qualificano, {n} sconfitte eliminano."
+    },
+    "pages.esports.view.record": {
+      "fr": "Bilan {w}–{l}",
+      "text": "Bilancio {w}–{l}"
+    },
+    "pages.esports.view.tiers.high": {
+      "fr": "Haut",
+      "text": "Alto"
+    },
+    "pages.esports.view.tiers.mid": {
+      "fr": "Milieu",
+      "text": "Medio"
+    },
+    "pages.esports.view.tiers.low": {
+      "fr": "Bas",
+      "text": "Basso"
+    },
+    "pages.esports.view.nextMatch": {
+      "fr": "Prochain match",
+      "text": "Prossima partita"
+    },
+    "pages.esports.view.vs": {
+      "fr": "contre",
+      "text": "vs"
+    },
+    "pages.esports.view.startsIn": {
+      "fr": "dans {time}",
+      "text": "tra {time}"
+    },
+    "pages.esports.view.started": {
+      "fr": "a commencé",
+      "text": "è iniziata"
     }
   },
   "fil": {
@@ -44323,6 +44751,110 @@
     "pages.nicknameUI.nextTierList": {
       "fr": "La tier list",
       "text": "Ang tier list"
+    },
+    "pages.esports.view.stagesNav": {
+      "fr": "Phases du tournoi",
+      "text": "Mga yugto ng torneo"
+    },
+    "pages.esports.view.upper": {
+      "fr": "Tableau haut",
+      "text": "Upper bracket"
+    },
+    "pages.esports.view.lower": {
+      "fr": "Tableau bas",
+      "text": "Lower bracket"
+    },
+    "pages.esports.view.standings": {
+      "fr": "Classement",
+      "text": "Standings"
+    },
+    "pages.esports.view.matches": {
+      "fr": "Matchs",
+      "text": "Mga laban"
+    },
+    "pages.esports.view.bracket": {
+      "fr": "Tableau",
+      "text": "Bracket"
+    },
+    "pages.esports.view.board": {
+      "fr": "Tableau complet : {title}",
+      "text": "Buong bracket: {title}"
+    },
+    "pages.esports.view.roundPicker": {
+      "fr": "Tours : {title}",
+      "text": "Mga round: {title}"
+    },
+    "pages.esports.view.listPicker": {
+      "fr": "Matchs : {title}",
+      "text": "Mga laban: {title}"
+    },
+    "pages.esports.view.previous": {
+      "fr": "Précédent",
+      "text": "Nakaraan"
+    },
+    "pages.esports.view.next": {
+      "fr": "Suivant",
+      "text": "Susunod"
+    },
+    "pages.esports.view.advances": {
+      "fr": "Vainqueur → {round}",
+      "text": "Panalo → {round}"
+    },
+    "pages.esports.view.crowned": {
+      "fr": "Le vainqueur remporte le tournoi",
+      "text": "Ang panalo ang kampeon ng torneo"
+    },
+    "pages.esports.view.notPlayed": {
+      "fr": "pas encore joué",
+      "text": "hindi pa nalalaro"
+    },
+    "pages.esports.view.dateTbd": {
+      "fr": "Date à confirmer",
+      "text": "Petsang kukumpirmahin"
+    },
+    "pages.esports.view.swissRounds": {
+      "fr": "Tours",
+      "text": "Mga round"
+    },
+    "pages.esports.view.swissBoard": {
+      "fr": "Tours de la phase suisse",
+      "text": "Mga round ng Swiss stage"
+    },
+    "pages.esports.view.swissRule": {
+      "fr": "Chaque tour oppose des équipes au même bilan : {n} victoires qualifient, {n} défaites éliminent.",
+      "text": "Bawat round ay naghaharap ng mga team na may parehong record: {n} panalo para makapasok, {n} talo para matanggal."
+    },
+    "pages.esports.view.record": {
+      "fr": "Bilan {w}–{l}",
+      "text": "Record {w}–{l}"
+    },
+    "pages.esports.view.tiers.high": {
+      "fr": "Haut",
+      "text": "High"
+    },
+    "pages.esports.view.tiers.mid": {
+      "fr": "Milieu",
+      "text": "Mid"
+    },
+    "pages.esports.view.tiers.low": {
+      "fr": "Bas",
+      "text": "Low"
+    },
+    "pages.esports.view.nextMatch": {
+      "fr": "Prochain match",
+      "text": "Susunod na laban"
+    },
+    "pages.esports.view.vs": {
+      "fr": "contre",
+      "text": "vs"
+    },
+    "pages.esports.view.startsIn": {
+      "fr": "dans {time}",
+      "text": "sa loob ng {time}"
+    },
+    "pages.esports.view.started": {
+      "fr": "a commencé",
+      "text": "nagsimula na"
     }
   },
   "th": {
@@ -59157,6 +59689,110 @@
     "pages.nicknameUI.nextTierList": {
       "fr": "La tier list",
       "text": "Tier list"
+    },
+    "pages.esports.view.stagesNav": {
+      "fr": "Phases du tournoi",
+      "text": "รอบการแข่งขันของทัวร์นาเมนต์"
+    },
+    "pages.esports.view.upper": {
+      "fr": "Tableau haut",
+      "text": "สายบน"
+    },
+    "pages.esports.view.lower": {
+      "fr": "Tableau bas",
+      "text": "สายล่าง"
+    },
+    "pages.esports.view.standings": {
+      "fr": "Classement",
+      "text": "ตารางคะแนน"
+    },
+    "pages.esports.view.matches": {
+      "fr": "Matchs",
+      "text": "แมตช์"
+    },
+    "pages.esports.view.bracket": {
+      "fr": "Tableau",
+      "text": "สายการแข่งขัน"
+    },
+    "pages.esports.view.board": {
+      "fr": "Tableau complet : {title}",
+      "text": "สายการแข่งขันทั้งหมด: {title}"
+    },
+    "pages.esports.view.roundPicker": {
+      "fr": "Tours : {title}",
+      "text": "รอบ: {title}"
+    },
+    "pages.esports.view.listPicker": {
+      "fr": "Matchs : {title}",
+      "text": "แมตช์: {title}"
+    },
+    "pages.esports.view.previous": {
+      "fr": "Précédent",
+      "text": "ก่อนหน้า"
+    },
+    "pages.esports.view.next": {
+      "fr": "Suivant",
+      "text": "ถัดไป"
+    },
+    "pages.esports.view.advances": {
+      "fr": "Vainqueur → {round}",
+      "text": "ผู้ชนะ → {round}"
+    },
+    "pages.esports.view.crowned": {
+      "fr": "Le vainqueur remporte le tournoi",
+      "text": "ผู้ชนะคว้าแชมป์"
+    },
+    "pages.esports.view.notPlayed": {
+      "fr": "pas encore joué",
+      "text": "ยังไม่ได้แข่ง"
+    },
+    "pages.esports.view.dateTbd": {
+      "fr": "Date à confirmer",
+      "text": "รอยืนยันวันแข่ง"
+    },
+    "pages.esports.view.swissRounds": {
+      "fr": "Tours",
+      "text": "รอบ"
+    },
+    "pages.esports.view.swissBoard": {
+      "fr": "Tours de la phase suisse",
+      "text": "รอบของ Swiss Stage"
+    },
+    "pages.esports.view.swissRule": {
+      "fr": "Chaque tour oppose des équipes au même bilan : {n} victoires qualifient, {n} défaites éliminent.",
+      "text": "แต่ละรอบจับคู่ทีมที่มีสถิติเท่ากัน: ชนะ {n} ครั้งผ่านเข้ารอบ แพ้ {n} ครั้งตกรอบ"
+    },
+    "pages.esports.view.record": {
+      "fr": "Bilan {w}–{l}",
+      "text": "สถิติ {w}–{l}"
+    },
+    "pages.esports.view.tiers.high": {
+      "fr": "Haut",
+      "text": "บน"
+    },
+    "pages.esports.view.tiers.mid": {
+      "fr": "Milieu",
+      "text": "กลาง"
+    },
+    "pages.esports.view.tiers.low": {
+      "fr": "Bas",
+      "text": "ล่าง"
+    },
+    "pages.esports.view.nextMatch": {
+      "fr": "Prochain match",
+      "text": "แมตช์ถัดไป"
+    },
+    "pages.esports.view.vs": {
+      "fr": "contre",
+      "text": "พบ"
+    },
+    "pages.esports.view.startsIn": {
+      "fr": "dans {time}",
+      "text": "อีก {time}"
+    },
+    "pages.esports.view.started": {
+      "fr": "a commencé",
+      "text": "เริ่มแล้ว"
     }
   },
   "pt": {
@@ -71935,6 +72571,110 @@
     "pages.nicknameUI.nextTierList": {
       "fr": "La tier list",
       "text": "A tier list"
+    },
+    "pages.esports.view.stagesNav": {
+      "fr": "Phases du tournoi",
+      "text": "Fases do torneio"
+    },
+    "pages.esports.view.upper": {
+      "fr": "Tableau haut",
+      "text": "Chave superior"
+    },
+    "pages.esports.view.lower": {
+      "fr": "Tableau bas",
+      "text": "Chave inferior"
+    },
+    "pages.esports.view.standings": {
+      "fr": "Classement",
+      "text": "Classificação"
+    },
+    "pages.esports.view.matches": {
+      "fr": "Matchs",
+      "text": "Partidas"
+    },
+    "pages.esports.view.bracket": {
+      "fr": "Tableau",
+      "text": "Chave"
+    },
+    "pages.esports.view.board": {
+      "fr": "Tableau complet : {title}",
+      "text": "Chave completa: {title}"
+    },
+    "pages.esports.view.roundPicker": {
+      "fr": "Tours : {title}",
+      "text": "Rodadas: {title}"
+    },
+    "pages.esports.view.listPicker": {
+      "fr": "Matchs : {title}",
+      "text": "Partidas: {title}"
+    },
+    "pages.esports.view.previous": {
+      "fr": "Précédent",
+      "text": "Anterior"
+    },
+    "pages.esports.view.next": {
+      "fr": "Suivant",
+      "text": "Próxima"
+    },
+    "pages.esports.view.advances": {
+      "fr": "Vainqueur → {round}",
+      "text": "Vencedor → {round}"
+    },
+    "pages.esports.view.crowned": {
+      "fr": "Le vainqueur remporte le tournoi",
+      "text": "O vencedor leva o título"
+    },
+    "pages.esports.view.notPlayed": {
+      "fr": "pas encore joué",
+      "text": "ainda não jogada"
+    },
+    "pages.esports.view.dateTbd": {
+      "fr": "Date à confirmer",
+      "text": "Data a confirmar"
+    },
+    "pages.esports.view.swissRounds": {
+      "fr": "Tours",
+      "text": "Rodadas"
+    },
+    "pages.esports.view.swissBoard": {
+      "fr": "Tours de la phase suisse",
+      "text": "Rodadas da fase suíça"
+    },
+    "pages.esports.view.swissRule": {
+      "fr": "Chaque tour oppose des équipes au même bilan : {n} victoires qualifient, {n} défaites éliminent.",
+      "text": "Cada rodada coloca frente a frente equipes com a mesma campanha: {n} vitórias classificam, {n} derrotas eliminam."
+    },
+    "pages.esports.view.record": {
+      "fr": "Bilan {w}–{l}",
+      "text": "Campanha {w}–{l}"
+    },
+    "pages.esports.view.tiers.high": {
+      "fr": "Haut",
+      "text": "Alta"
+    },
+    "pages.esports.view.tiers.mid": {
+      "fr": "Milieu",
+      "text": "Média"
+    },
+    "pages.esports.view.tiers.low": {
+      "fr": "Bas",
+      "text": "Baixa"
+    },
+    "pages.esports.view.nextMatch": {
+      "fr": "Prochain match",
+      "text": "Próxima partida"
+    },
+    "pages.esports.view.vs": {
+      "fr": "contre",
+      "text": "vs"
+    },
+    "pages.esports.view.startsIn": {
+      "fr": "dans {time}",
+      "text": "em {time}"
+    },
+    "pages.esports.view.started": {
+      "fr": "a commencé",
+      "text": "começou"
     }
   },
   "ru": {
@@ -86201,6 +86941,110 @@
     "pages.nicknameUI.nextTierList": {
       "fr": "La tier list",
       "text": "Тир-лист"
+    },
+    "pages.esports.view.stagesNav": {
+      "fr": "Phases du tournoi",
+      "text": "Этапы турнира"
+    },
+    "pages.esports.view.upper": {
+      "fr": "Tableau haut",
+      "text": "Верхняя сетка"
+    },
+    "pages.esports.view.lower": {
+      "fr": "Tableau bas",
+      "text": "Нижняя сетка"
+    },
+    "pages.esports.view.standings": {
+      "fr": "Classement",
+      "text": "Турнирная таблица"
+    },
+    "pages.esports.view.matches": {
+      "fr": "Matchs",
+      "text": "Матчи"
+    },
+    "pages.esports.view.bracket": {
+      "fr": "Tableau",
+      "text": "Сетка"
+    },
+    "pages.esports.view.board": {
+      "fr": "Tableau complet : {title}",
+      "text": "Вся сетка: {title}"
+    },
+    "pages.esports.view.roundPicker": {
+      "fr": "Tours : {title}",
+      "text": "Раунды: {title}"
+    },
+    "pages.esports.view.listPicker": {
+      "fr": "Matchs : {title}",
+      "text": "Матчи: {title}"
+    },
+    "pages.esports.view.previous": {
+      "fr": "Précédent",
+      "text": "Назад"
+    },
+    "pages.esports.view.next": {
+      "fr": "Suivant",
+      "text": "Далее"
+    },
+    "pages.esports.view.advances": {
+      "fr": "Vainqueur → {round}",
+      "text": "Победитель → {round}"
+    },
+    "pages.esports.view.crowned": {
+      "fr": "Le vainqueur remporte le tournoi",
+      "text": "Победитель забирает титул"
+    },
+    "pages.esports.view.notPlayed": {
+      "fr": "pas encore joué",
+      "text": "ещё не сыгран"
+    },
+    "pages.esports.view.dateTbd": {
+      "fr": "Date à confirmer",
+      "text": "Дата уточняется"
+    },
+    "pages.esports.view.swissRounds": {
+      "fr": "Tours",
+      "text": "Раунды"
+    },
+    "pages.esports.view.swissBoard": {
+      "fr": "Tours de la phase suisse",
+      "text": "Раунды швейцарской системы"
+    },
+    "pages.esports.view.swissRule": {
+      "fr": "Chaque tour oppose des équipes au même bilan : {n} victoires qualifient, {n} défaites éliminent.",
+      "text": "В каждом раунде встречаются команды с одинаковым счётом: {n} победы выводят дальше, {n} поражения выбивают."
+    },
+    "pages.esports.view.record": {
+      "fr": "Bilan {w}–{l}",
+      "text": "Счёт {w}–{l}"
+    },
+    "pages.esports.view.tiers.high": {
+      "fr": "Haut",
+      "text": "Верх"
+    },
+    "pages.esports.view.tiers.mid": {
+      "fr": "Milieu",
+      "text": "Середина"
+    },
+    "pages.esports.view.tiers.low": {
+      "fr": "Bas",
+      "text": "Низ"
+    },
+    "pages.esports.view.nextMatch": {
+      "fr": "Prochain match",
+      "text": "Следующий матч"
+    },
+    "pages.esports.view.vs": {
+      "fr": "contre",
+      "text": "против"
+    },
+    "pages.esports.view.startsIn": {
+      "fr": "dans {time}",
+      "text": "через {time}"
+    },
+    "pages.esports.view.started": {
+      "fr": "a commencé",
+      "text": "уже начался"
     }
   }
 }

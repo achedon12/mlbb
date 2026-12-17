@@ -3190,6 +3190,36 @@
           "winRate": "Win Rate",
           "mvps": "MVP"
         }
+      },
+      "view": {
+        "stagesNav": "รอบการแข่งขันของทัวร์นาเมนต์",
+        "upper": "สายบน",
+        "lower": "สายล่าง",
+        "standings": "ตารางคะแนน",
+        "matches": "แมตช์",
+        "bracket": "สายการแข่งขัน",
+        "board": "สายการแข่งขันทั้งหมด: {title}",
+        "roundPicker": "รอบ: {title}",
+        "listPicker": "แมตช์: {title}",
+        "previous": "ก่อนหน้า",
+        "next": "ถัดไป",
+        "advances": "ผู้ชนะ → {round}",
+        "crowned": "ผู้ชนะคว้าแชมป์",
+        "notPlayed": "ยังไม่ได้แข่ง",
+        "dateTbd": "รอยืนยันวันแข่ง",
+        "swissRounds": "รอบ",
+        "swissBoard": "รอบของ Swiss Stage",
+        "swissRule": "แต่ละรอบจับคู่ทีมที่มีสถิติเท่ากัน: ชนะ {n} ครั้งผ่านเข้ารอบ แพ้ {n} ครั้งตกรอบ",
+        "record": "สถิติ {w}–{l}",
+        "tiers": {
+          "high": "บน",
+          "mid": "กลาง",
+          "low": "ล่าง"
+        },
+        "nextMatch": "แมตช์ถัดไป",
+        "vs": "พบ",
+        "startsIn": "อีก {time}",
+        "started": "เริ่มแล้ว"
       }
     },
     "esportsUI": {

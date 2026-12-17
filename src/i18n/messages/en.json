@@ -3190,6 +3190,36 @@
           "winRate": "Win rate",
           "mvps": "MVP"
         }
+      },
+      "view": {
+        "stagesNav": "Tournament stages",
+        "upper": "Upper bracket",
+        "lower": "Lower bracket",
+        "standings": "Standings",
+        "matches": "Matches",
+        "bracket": "Bracket",
+        "board": "Full bracket: {title}",
+        "roundPicker": "Rounds: {title}",
+        "listPicker": "Matches: {title}",
+        "previous": "Previous",
+        "next": "Next",
+        "advances": "Winner → {round}",
+        "crowned": "The winner takes the title",
+        "notPlayed": "not played yet",
+        "dateTbd": "Date to be confirmed",
+        "swissRounds": "Rounds",
+        "swissBoard": "Swiss stage rounds",
+        "swissRule": "Each round pits teams with the same record against each other: {n} wins qualify, {n} losses eliminate.",
+        "record": "Record {w}–{l}",
+        "tiers": {
+          "high": "High",
+          "mid": "Mid",
+          "low": "Low"
+        },
+        "nextMatch": "Next match",
+        "vs": "vs",
+        "startsIn": "in {time}",
+        "started": "has started"
       }
     },
     "esportsUI": {

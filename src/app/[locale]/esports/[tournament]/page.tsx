@@ -12,6 +12,8 @@ import {
   TournamentNav,
 } from "@/components/esports-parts";
 import { TeamNameLink } from "@/components/esports-pro";
+import { BracketView, MatchLists, StandingTable, SwissBoard } from "@/components/esports-bracket";
+import { Countdown, MatchTime } from "@/components/esports-time";
 import { Card, Score, SectionTitle } from "@/components/ui";
 import Image from "next/image";
 import { Trophy } from "lucide-react";
@@ -21,7 +23,7 @@ import { percentText } from "@/components/esports-pro";
 import { HeroTile } from "@/components/hero-tile";
 import { Dex } from "@/components/mascot";
 import { PageLead } from "@/components/page-lead";
-import { LOCALE_HTML, type Locale } from "@/i18n/config";
+import { LOCALE_HTML, LOCALE_INTL, type Locale } from "@/i18n/config";
 import { ExtendMessages } from "@/i18n/provider";
 import { metaPage, notFoundMetadata } from "@/i18n/seo";
 import { createT, messagesPage, type T } from "@/i18n/translations";
@@ -32,12 +34,22 @@ import {
   tournaments,
   tournamentStatus,
   withRates,
-  type Bracket,
   type BracketMatch,
   type DraftMatch,
-  type Standing,
+  type Stage,
+  type Status,
   type Tournament,
 } from "@/lib/esports";
+import {
+  findMatchAt,
+  isDecided,
+  isMatchList,
+  isPlayed,
+  isSwissStage,
+  stageDates,
+  standingsFromMatches,
+  swissRounds,
+} from "@/lib/esports-view";
 import { hasPlayerStats, hasTeamPage, proTeams } from "@/lib/esports-players";
 import { serializeJsonLd } from "@/lib/html";
 import { site } from "@/lib/site";
@@ -100,17 +112,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   });
 }
 
-/** Zones marked by the source, drawn as a bar in front of the rank. */
-const ZONE_STYLE: Record<string, string> = {
-  up: "bg-azure-400",
-  seedup: "bg-azure-300",
-  stayup: "bg-azure-400",
-  stay: "bg-gold-400",
-  staydown: "bg-gold-500",
-  down: "bg-blood-400",
-};
-const knownZone = (z: string | null): z is string => z !== null && z in ZONE_STYLE;
-
 export default async function TournamentPage({ params }: Params) {
   const { locale, tournament } = await params;
   const turn = tournamentBySlug.get(tournament);
@@ -124,6 +125,7 @@ export default async function TournamentPage({ params }: Params) {
   const now = new Date();
   const status = tournamentStatus(turn, now);
   const stages = turn.stages.filter((s) => s.standings.length > 0 || s.brackets.length > 0);
+  const stageIds = stages.map((s, i) => `stage-${s.key || i}${stages.findIndex((x) => x.key === s.key) === i ? "" : `-${i}`}`);
   const rows: HeroStatRow[] = turn.heroes.map((h) => {
     const r = withRates(h, turn.games);
     return {
@@ -151,6 +153,11 @@ export default async function TournamentPage({ params }: Params) {
   const top = topHeroes(turn, 8);
 
   const fullDate = (d: string | null) => (d && d.length === 10 ? d : undefined);
+  const subEvents = stages.flatMap((s) => {
+    const d = stageDates(s);
+    const name = stageName(t, s.key, s.title);
+    return d && name ? [{ "@type": "SportsEvent", name: `${turn.name}: ${name}`, startDate: d.start, endDate: d.end }] : [];
+  });
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SportsEvent",
@@ -180,6 +187,8 @@ export default async function TournamentPage({ params }: Params) {
     competitor: proTeams
       .filter((team) => hasTeamPage(team.slug) && team.tournaments.some((x) => x.tournament === turn.slug))
       .map((team) => ({ "@type": "SportsTeam", name: team.name, url: `${site.url}/${locale}/esports/teams/${team.slug}` })),
+    // Each stage, dated by its first and last listed match.
+    ...(subEvents.length ? { subEvent: subEvents } : {}),
   };
 
   const dates = tournamentDates(t, locale, turn);
@@ -236,8 +245,18 @@ export default async function TournamentPage({ params }: Params) {
             </div>
           ))}
         </dl>
+        {status !== "finished" && turn.nextMatch && <NextMatch turn={turn} t={t} locale={locale} />}
         {hasPlayerStats(turn.slug) && <TournamentNav t={t} turn={turn} active="overview" />}
       </EditorialPoster>
+
+      <StageNav
+        t={t}
+        items={[
+          ...stages.map((stage, i) => ({ href: `#${stageIds[i]}`, name: stageName(t, stage.key, stage.title) || turn.shortName, status: stageStatus(stage, now) })),
+          ...(rows.length > 0 ? [{ href: "#tournament-heroes", name: t("pages.esports.heroes.title"), status: null }] : []),
+          ...(turn.drafts.length > 0 ? [{ href: "#tournament-drafts", name: t("pages.esports.drafts.title"), status: null }] : []),
+        ]}
+      />
 
       <div className={cn("page-wrap space-y-16 py-10 sm:space-y-20 sm:py-14", ENTRANCE)}>
         {turn.champion && (
@@ -251,45 +270,21 @@ export default async function TournamentPage({ params }: Params) {
           </div>
         )}
 
-        {stages.map((stage) => (
-          <section key={stage.page}>
-            <SectionTitle>{stageName(t, stage.key, stage.title) || turn.shortName}</SectionTitle>
-            <div className="space-y-8">
-              {stage.standings.length > 0 && (
-                <div className="grid gap-6 lg:grid-cols-2">
-                  {stage.standings.map((s, i) => (
-                    <StandingTable
-                      key={i}
-                      // A table titled like its stage ("Regular Season") would repeat the heading, untranslated.
-                      standing={
-                        s.title && !s.label && s.title.toLowerCase() === (stage.title ?? "").toLowerCase()
-                          ? { ...s, title: null }
-                          : s
-                      }
-                      caption={
-                        (s.title?.toLowerCase() === (stage.title ?? "").toLowerCase() ? null : labelText(t, s.label, s.title)) ??
-                        stageName(t, stage.key, stage.title)
-                      }
-                      t={t}
-                      champion={turn.champion}
-                    />
-                  ))}
-                </div>
-              )}
-              {stage.brackets.map((b, i) => (
-                <BracketView key={i} bracket={b} t={t} locale={locale} />
-              ))}
-            </div>
-          </section>
+        {stages.map((stage, i) => (
+          <StageSection
+            key={stage.page}
+            id={stageIds[i]}
+            stage={stage}
+            turn={turn}
+            t={t}
+            locale={locale}
+            now={now}
+            crowns={i === stages.length - 1}
+          />
         ))}
-        {stages.some((s) => s.standings.length > 0) && (
-          <p className="-mt-10 max-w-3xl text-xs leading-relaxed text-chalk-500">
-            {t("pages.esports.standings.rating")} {t("pages.esports.zones.rating")}
-          </p>
-        )}
 
         {rows.length > 0 && (
-          <section>
+          <section id="tournament-heroes" className="scroll-mt-32">
             <SectionTitle lead={t("pages.esports.heroes.intro", { games: turn.games })}>
               {t("pages.esports.heroes.title")}
             </SectionTitle>
@@ -317,7 +312,7 @@ export default async function TournamentPage({ params }: Params) {
         )}
 
         {turn.drafts.length > 0 && (
-          <section>
+          <section id="tournament-drafts" className="scroll-mt-32">
             <SectionTitle lead={t("pages.esports.drafts.intro", { n: turn.drafts.length })}>
               {t("pages.esports.drafts.title")}
             </SectionTitle>
@@ -337,146 +332,242 @@ export default async function TournamentPage({ params }: Params) {
   );
 }
 
-function StandingTable({ standing, caption, t, champion }: { standing: Standing; caption: string; t: T; champion: string | null }) {
-  const zones = [...new Set(standing.rows.map((r) => r.zone).filter(knownZone))];
-  const cell = "px-3 py-1.5 text-right";
-  return (
-    <div className="min-w-0">
-      {standing.label || standing.title ? (
-        <h3 className="mb-3 type-subtitle text-chalk-100">{caption}</h3>
-      ) : null}
-      <div className="bevel relative overflow-x-auto bg-night-900">
-        <table className="w-full min-w-[22rem] border-collapse text-sm tabular-nums">
-          <caption className="sr-only">{t("pages.esports.standings.caption", { title: caption })}</caption>
-          <thead className="bg-night-800 font-heading text-sm uppercase text-chalk-400">
-            <tr>
-              <th scope="col" className="w-12 px-3 py-2 text-left font-bold">
-                {t("pages.esports.standings.rank")}
-              </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
-                {t("pages.esports.standings.team")}
-              </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
-                {t("pages.esports.standings.series")}
-              </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
-                {t("pages.esports.standings.games")}
-              </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
-                {t("pages.esports.standings.diff")}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {standing.rows.map((r) => {
-              const diff = r.games[0] - r.games[1];
-              return (
-                <tr key={r.team} className="border-t border-night-800">
-                  <td className="display-caps relative px-3 py-1.5 text-xl text-chalk-300">
-                    {knownZone(r.zone) && (
-                      <span aria-hidden className={cn("absolute inset-y-1 left-0 w-1", ZONE_STYLE[r.zone])} />
-                    )}
-                    {r.rank}
-                    {knownZone(r.zone) && <span className="sr-only">, {t(`pages.esports.zones.${r.zone}`)}</span>}
-                  </td>
-                  <th scope="row" className="px-3 py-1.5 text-left font-semibold text-chalk-100">
-                    <span className="flex items-center gap-2.5">
-                      <TeamCrest name={r.team} size="sm" champion={r.team === champion} />
-                      <TeamNameLink name={r.team} className="truncate" />
-                    </span>
-                  </th>
-                  <td className={cn(cell, "text-chalk-100")}>
-                    {r.series[0]}–{r.series[1]}
-                  </td>
-                  <td className={cn(cell, "text-chalk-300")}>
-                    {r.games[0]}–{r.games[1]}
-                  </td>
-                  <td className={cn(cell, "text-chalk-500")}>{diff > 0 ? `+${diff}` : diff}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-      {zones.length > 0 && (
-        <ul
-          aria-label={t("pages.esports.zones.title")}
-          className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-chalk-500"
-        >
-          {zones.map((z) => (
-            <li key={z} className="flex items-center gap-1.5">
-              <span aria-hidden className={cn("h-3 w-1", ZONE_STYLE[z])} />
-              {t(`pages.esports.zones.${z}`)}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
+// ─────────────────────────────────────────────────────────────
+// Stages
+// ─────────────────────────────────────────────────────────────
+
+const stageMatches = (stage: Stage) => stage.brackets.flatMap((b) => b.rounds.flatMap((r) => r.matches));
+
+/** Over when every match has a winner, upcoming before the first one, live in between. */
+function stageStatus(stage: Stage, now: Date): Status | null {
+  const matches = stageMatches(stage);
+  if (matches.length === 0) return null;
+  if (matches.every(isDecided)) return "finished";
+  const first = stageDates(stage)?.start;
+  if (!matches.some(isPlayed) && first && new Date(first) > now) return "upcoming";
+  return "live";
 }
 
-function BracketView({ bracket, t, locale }: { bracket: Bracket; t: T; locale: Locale }) {
-  const title = labelText(t, bracket.label, bracket.title);
+/**
+ * The tournament's stages (and the sections under them) as a strip of
+ * anchors that stays under the site header: Wildcard, Swiss stage,
+ * Knockout… one tap away on a long page.
+ */
+function StageNav({ t, items }: { t: T; items: { href: string; name: string; status: Status | null }[] }) {
+  if (items.length < 2) return null;
   return (
-    <div>
-      {title && <h3 className="mb-3 type-subtitle text-chalk-100">{title}</h3>}
-      {/* Rounds side by side, left to right, like a broadcast bracket; it scrolls sideways on a phone. */}
-      <ol className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 [scrollbar-width:thin]">
-        {bracket.rounds.map((r, i) => (
-          <li key={i} className="flex w-64 shrink-0 snap-start flex-col sm:w-72">
-            <h4 className="font-heading text-sm font-bold uppercase text-gold-400">
-              {labelText(t, r.label, r.title) ?? t("pages.esports.rounds.round", { n: r.number ?? i + 1 })}
-            </h4>
-            <ul className="mt-2 flex flex-1 flex-col justify-around gap-2">
-              {r.matches.map((m, j) => (
-                <MatchLine key={j} match={m} t={t} locale={locale} />
-              ))}
-            </ul>
+    <nav
+      aria-label={t("pages.esports.view.stagesNav")}
+      className="sticky top-16 z-30 border-b border-night-800 bg-night-950/95 backdrop-blur-sm"
+    >
+      <ul className="page-wrap flex gap-1 overflow-x-auto [scrollbar-width:none]">
+        {items.map((item) => (
+          <li key={item.href} className="shrink-0">
+            <a
+              href={item.href}
+              className="flex min-h-12 items-center gap-2 whitespace-nowrap px-3 font-heading text-sm font-bold uppercase text-chalk-300 transition-colors hover:text-gold-400"
+            >
+              {item.status === "live" && <span aria-hidden className="size-1.5 rounded-full bg-blood-400 motion-safe:animate-pulse" />}
+              {item.name}
+              {item.status && <span className="sr-only">({t(`pages.esports.status.${item.status}`)})</span>}
+            </a>
           </li>
         ))}
-      </ol>
-    </div>
+      </ul>
+    </nav>
   );
 }
 
-function placeholderText(t: T, text: string | null): string {
-  const seed = /^seed (\d+)$/i.exec(text ?? "");
-  return seed ? t("pages.esports.match.seed", { n: seed[1] }) : t("pages.esports.match.tbd");
+/** "17 Dec – 20 Dec": the span of a stage, from its listed matches (UTC days). */
+function stageSpan(locale: Locale, stage: Stage): string | null {
+  const d = stageDates(stage);
+  if (!d) return null;
+  const day = (iso: string) =>
+    new Intl.DateTimeFormat(LOCALE_INTL[locale], { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(iso));
+  const [start, end] = [day(d.start), day(d.end)];
+  return start === end ? start : `${start} – ${end}`;
 }
 
-function MatchLine({ match: m, t, locale }: { match: BracketMatch; t: T; locale: Locale }) {
-  // A 0–0 before the first game would read as a result: a dash says "not played".
-  const played = m.winner !== null || (m.score !== null && m.score[0] + m.score[1] > 0);
-  const side = (i: 0 | 1) => {
-    const won = m.winner === i + 1;
-    return (
-      <div className={cn("flex items-center justify-between gap-3 px-3 py-1.5", won && "bg-night-800 shadow-[inset_3px_0_0_var(--color-gold-400)]")}>
-        <span
-          className={cn(
-            "min-w-0 truncate",
-            won ? "font-bold text-chalk-100" : m.winner ? "text-chalk-500" : "text-chalk-300",
-          )}
-        >
-          {m.teams[i] ?? placeholderText(t, m.placeholders[i])}
-          {won && <span className="sr-only"> ({t("pages.esports.match.winner")})</span>}
-        </span>
-        <span className={cn("display-caps shrink-0 text-xl", won ? "text-gold-400" : "text-chalk-500")}>
-          {played && m.score ? m.score[i] : "–"}
-        </span>
+/**
+ * One stage, laid out by its format: a Swiss stage as its standings and its
+ * rounds by record; a group stage or a regular season as standings beside
+ * the match lists (weeks, groups); an elimination stage as its bracket.
+ * Standings the source gives are shown as they are; a stage listed match by
+ * match without a table gets one recomputed from its results.
+ */
+function StageSection({
+  id,
+  stage,
+  turn,
+  t,
+  locale,
+  now,
+  crowns,
+}: {
+  id: string;
+  stage: Stage;
+  turn: Tournament;
+  t: T;
+  locale: Locale;
+  now: Date;
+  crowns: boolean;
+}) {
+  const name = stageName(t, stage.key, stage.title) || turn.shortName;
+  const status = stageStatus(stage, now);
+  const span = stageSpan(locale, stage);
+  const lists = stage.brackets.filter(isMatchList);
+  const trees = stage.brackets.filter((b) => !isMatchList(b));
+  const swiss = isSwissStage(stage) ? swissRounds(lists) : null;
+  const swissShown = swiss !== null && swiss.rounds.length > 0;
+  const plainLists = swissShown ? [] : lists;
+
+  const sameAsStage = (title: string | null) => (title ?? "").toLowerCase() === (stage.title ?? "").toLowerCase();
+  const tables: { standing: Stage["standings"][number]; caption: string; heading: string | null }[] = stage.standings.length
+    ? stage.standings.map((s) => {
+        // A table titled like its stage ("Regular Season") would repeat the heading, untranslated.
+        const own = s.title && sameAsStage(s.title) && !s.label ? null : labelText(t, s.label, s.title);
+        return { standing: s, caption: own ?? name, heading: own };
+      })
+    : [];
+  if (!tables.length) {
+    const groups = plainLists.length > 1 && plainLists.every((b) => b.label?.kind === "group") ? plainLists : null;
+    const sets = swissShown
+      ? [{ matches: lists.flatMap((b) => b.rounds.flatMap((r) => r.matches)), heading: null as string | null }]
+      : groups
+        ? groups.map((b) => ({ matches: b.rounds.flatMap((r) => r.matches), heading: labelText(t, b.label, b.title) }))
+        : plainLists.length
+          ? [{ matches: plainLists.flatMap((b) => b.rounds.flatMap((r) => r.matches)), heading: null }]
+          : [];
+    for (const set of sets) {
+      const rows = standingsFromMatches(set.matches, swissShown ? swiss!.target : null);
+      if (rows.length < 2) continue;
+      tables.push({ standing: { title: null, label: null, kind: swissShown ? "swiss" : "league", rows }, caption: set.heading ?? name, heading: set.heading });
+    }
+  }
+  const computed = tables.length > 0 && stage.standings.length === 0;
+  const beside = tables.length === 1 && plainLists.length > 0;
+
+  const tablesBlock = tables.length > 0 && (
+    <div>
+      <h3 className="mb-4 type-subtitle text-chalk-100">{t("pages.esports.view.standings")}</h3>
+      <div className={cn("grid gap-6", tables.length > 1 && "lg:grid-cols-2")}>
+        {tables.map((x, i) => (
+          <StandingTable key={i} standing={x.standing} caption={x.caption} heading={x.heading} t={t} champion={turn.champion} />
+        ))}
       </div>
-    );
-  };
+      <p className="mt-3 max-w-3xl text-xs leading-relaxed text-chalk-500">
+        {t("pages.esports.standings.rating")}
+        {!computed && <> {t("pages.esports.zones.rating")}</>}
+      </p>
+    </div>
+  );
+  const listsBlock = plainLists.length > 0 && (
+    <div className="min-w-0">
+      <h3 className="mb-4 type-subtitle text-chalk-100">{t("pages.esports.view.matches")}</h3>
+      <MatchLists
+        lists={plainLists}
+        t={t}
+        locale={locale}
+        champion={turn.champion}
+        now={now}
+        label={t("pages.esports.view.listPicker", { title: name })}
+      />
+    </div>
+  );
+
   return (
-    <li className="bevel-sm overflow-hidden bg-night-900 text-sm">
-      {side(0)}
-      <div aria-hidden className="h-px bg-night-700" />
-      {side(1)}
-      {m.date && (
-        <time dateTime={m.date} className="block px-3 pb-1.5 pt-1 text-xs text-chalk-500">
-          {shortDate(locale, m.date)}
-        </time>
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-32">
+      <SectionTitle id={`${id}-title`}>{name}</SectionTitle>
+      {(status || span) && (
+        <p className="-mt-2 mb-6 flex flex-wrap items-center gap-3 text-sm text-chalk-400 sm:-mt-4 sm:mb-8">
+          {status && <StatusBadge status={status} t={t} />}
+          {span && <span>{span}</span>}
+        </p>
       )}
-    </li>
+      <div className="space-y-10">
+        {beside ? (
+          <div className="grid gap-10 xl:grid-cols-[minmax(0,28rem)_minmax(0,1fr)]">
+            {tablesBlock}
+            {listsBlock}
+          </div>
+        ) : (
+          <>
+            {tablesBlock}
+            {listsBlock}
+          </>
+        )}
+        {swissShown && (
+          <div>
+            <h3 className="mb-2 type-subtitle text-chalk-100">{t("pages.esports.view.swissRounds")}</h3>
+            {swiss!.target && (
+              <p className="mb-5 max-w-3xl text-sm text-chalk-400">{t("pages.esports.view.swissRule", { n: swiss!.target })}</p>
+            )}
+            <SwissBoard rounds={swiss!.rounds} t={t} locale={locale} champion={turn.champion} now={now} />
+          </div>
+        )}
+        {trees.map((b, i) => {
+          const own = labelText(t, b.label, b.title);
+          // Two untitled brackets in a stage (a qualifier, then the finals) are numbered.
+          const heading = own ?? (trees.length > 1 ? `${t("pages.esports.view.bracket")} ${i + 1}` : t("pages.esports.view.bracket"));
+          return (
+            <div key={i}>
+              <h3 className="mb-4 type-subtitle text-chalk-100">{heading}</h3>
+              <BracketView
+                bracket={b}
+                t={t}
+                locale={locale}
+                champion={turn.champion}
+                crowns={crowns && i === trees.length - 1}
+                now={now}
+                title={own ?? (trees.length > 1 ? `${name}, ${heading}` : name)}
+              />
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * The next match, in the header while the tournament runs: who plays (or
+ * "to be decided"), when in the visitor's time and how long until it starts.
+ */
+function NextMatch({ turn, t, locale }: { turn: Tournament; t: T; locale: Locale }) {
+  const found = findMatchAt(turn.stages, turn.nextMatch);
+  const m = found?.match;
+  const team = (i: 0 | 1) => m?.teams[i] ?? null;
+  return (
+    <div className="bevel mt-8 max-w-2xl bg-night-900/85 p-4 sm:p-5">
+      <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs font-semibold uppercase tracking-wide">
+        <span className="text-gold-400">{t("pages.esports.view.nextMatch")}</span>
+        {found && <span className="text-chalk-400">{stageName(t, found.stage.key, found.stage.title)}</span>}
+      </p>
+      {m && (
+        <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 font-heading text-xl font-bold text-chalk-100 sm:text-2xl">
+          {[0, 1].map((i) => {
+            const name = team(i as 0 | 1);
+            return (
+              <span key={i} className="flex min-w-0 items-center gap-2">
+                {i === 1 && <span className="font-body text-sm font-semibold uppercase text-chalk-500">{t("pages.esports.view.vs")}</span>}
+                {name ? <TeamCrest name={name} size="sm" /> : null}
+                {name ? <TeamNameLink name={name} /> : <span className="italic text-chalk-400">{t("pages.esports.match.tbd")}</span>}
+              </span>
+            );
+          })}
+        </p>
+      )}
+      <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-chalk-300">
+        <MatchTime iso={turn.nextMatch!} locale={locale} weekday />
+        <span className="font-semibold text-gold-300">
+          <Countdown
+            iso={turn.nextMatch!}
+            locale={locale}
+            labels={{ in: t("pages.esports.view.startsIn", { time: "{time}" }), started: t("pages.esports.view.started") }}
+          />
+        </span>
+      </p>
+    </div>
   );
 }
 

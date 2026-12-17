@@ -3190,6 +3190,36 @@
           "winRate": "Win rate",
           "mvps": "MVP"
         }
+      },
+      "view": {
+        "stagesNav": "Mga yugto ng torneo",
+        "upper": "Upper bracket",
+        "lower": "Lower bracket",
+        "standings": "Standings",
+        "matches": "Mga laban",
+        "bracket": "Bracket",
+        "board": "Buong bracket: {title}",
+        "roundPicker": "Mga round: {title}",
+        "listPicker": "Mga laban: {title}",
+        "previous": "Nakaraan",
+        "next": "Susunod",
+        "advances": "Panalo → {round}",
+        "crowned": "Ang panalo ang kampeon ng torneo",
+        "notPlayed": "hindi pa nalalaro",
+        "dateTbd": "Petsang kukumpirmahin",
+        "swissRounds": "Mga round",
+        "swissBoard": "Mga round ng Swiss stage",
+        "swissRule": "Bawat round ay naghaharap ng mga team na may parehong record: {n} panalo para makapasok, {n} talo para matanggal.",
+        "record": "Record {w}–{l}",
+        "tiers": {
+          "high": "High",
+          "mid": "Mid",
+          "low": "Low"
+        },
+        "nextMatch": "Susunod na laban",
+        "vs": "vs",
+        "startsIn": "sa loob ng {time}",
+        "started": "nagsimula na"
       }
     },
     "esportsUI": {
