@@ -9,6 +9,7 @@ import { inlineProse } from "@/components/prose";
 import { ConsentSettingsButton } from "@/components/consent-banner";
 import { botPublished } from "@/lib/bot/public";
 import { CONSENT_KEY } from "@/lib/consent";
+import { HISTORY_KEY } from "@/lib/nickname-history";
 import { legal } from "@/lib/site";
 
 type Params = { params: Promise<{ locale: Locale }> };
@@ -56,6 +57,7 @@ const STORAGE: { keys: string[]; key: string }[] = [
   { keys: ["mlbb_tier_liste", "mlbb_tier_precedente"], key: "tierList" },
   { keys: ["mlbb_timer_match", "mlbb_timer_settings"], key: "timer" },
   { keys: ["mlbb_chatiment"], key: "retribution" },
+  { keys: [HISTORY_KEY], key: "nicknames" },
 ];
 
 const RETENTION = ["audience", "sessions", "community", "builds", "collection", "progress", "dataReports", "push", "bot", "profileCard", "logs", "backups", "rateLimits"];

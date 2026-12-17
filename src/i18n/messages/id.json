@@ -1330,8 +1330,8 @@
         "metaDescription": "Mobile Legends: Bang Bang di {month}: {summary}"
       },
       "nickname": {
-        "title": "Generator Nickname Keren MLBB: Nama Unicode",
-        "description": "Generator nama panggilan bergaya untuk Mobile Legends: nama Anda dalam {n} Gaya unicode (tebal, gotik, dilingkari, dll.) dan dekorasi ꧁ ꧂, 亗, ★, dapat disalin dengan isyarat. Counter karakter, gratis, tanpa registrasi."
+        "title": "Nama Keren MLBB: Font dan Simbol untuk Disalin",
+        "description": "Generator nickname keren untuk Mobile Legends: namamu dalam {n} gaya Unicode (tebal, gotik, huruf kapital kecil…), dekorasi ꧁ ꧂, 亗 dan simbol, disalin sekali ketuk, panjangnya dicek. Gratis, tanpa daftar."
       },
       "drawCalculator": {
         "title": "Kalkulator Draw MLBB: Diamond dan Peluang",
@@ -2554,7 +2554,13 @@
       "drawLink": "Menyimpan diamond untuk skin event?",
       "drawLinkAction": "Hitung peluang draw Anda",
       "nextTitle": "Nickname sudah siap? Saatnya main",
-      "nextLead": "Tiga hero terbaik saat ini, lalu game hari ini."
+      "nextLead": "Tiga hero terbaik saat ini, lalu game hari ini.",
+      "q4": "Bagaimana cara ganti nama di Mobile Legends?",
+      "a4": "Salin nickname-mu di halaman ini, lalu di dalam game gunakan Rename Card (dijual di toko) dan tempelkan sebagai nama baru. Jika game menolaknya, kembali dan coba yang lain: nickname terakhir yang kamu salin tetap ada di sini, di browser-mu.",
+      "q5": "Karakter apa saja yang bisa dipakai di nama MLBB?",
+      "a5": "Moonton tidak menerbitkan daftarnya. Gaya di halaman ini hanya memakai karakter Unicode standar, dan dekorasi serta simbol yang ditawarkan menghindari emoji dan karakter tak terlihat. Karakter yang tidak ada di font game tampil sebagai kotak kosong: jika itu terjadi, coba gaya lain.",
+      "q6": "Berapa karakter maksimal nama MLBB?",
+      "a6": "Tidak ada sumber resmi; sebuah panduan pihak ketiga menyebut {min} sampai {max} karakter. Tergantung cara game menghitung, satu huruf bergaya bisa dihitung dua, jadi setiap gaya menunjukkan apakah nickname-mu muat dalam panjang itu."
     },
     "nicknameUI": {
       "example": "Bayangan",
@@ -2635,7 +2641,31 @@
         "neon": "Neon",
         "warrior": "Warrior",
         "mystic": "Mistik"
-      }
+      },
+      "symbols": "Simbol",
+      "symbolsLead": "Ketuk simbol untuk menambahkannya ke nickname di posisi kursor (di akhir secara bawaan).",
+      "addSymbol": "Tambahkan simbol {symbol}",
+      "recentTitle": "Nickname terakhirmu",
+      "recentLead": "Disimpan di browser ini: ketuk salah satu untuk menyalinnya lagi.",
+      "recentClear": "Hapus",
+      "copyRecent": "Salin lagi {nickname}",
+      "stylesLead": "Ketuk gaya untuk menyalinnya. Yang paling sering disalin di atas.",
+      "moreStyles": "Lihat {n} gaya lainnya",
+      "fewerStyles": "Lebih sedikit gaya",
+      "fit": {
+        "ok": "Panjang OK",
+        "unsure": "Mungkin terlalu panjang",
+        "long": "Terlalu panjang",
+        "short": "Terlalu pendek"
+      },
+      "fitText": {
+        "ok": "{n} karakter: dalam batas {min} sampai {max} menurut sebuah panduan, apa pun cara game menghitung.",
+        "unsure": "{n} karakter, tetapi {u} unit UTF-16: lebih dari {max} menurut sebuah panduan, jika game menghitung begitu. Lebih aman: nama lebih pendek atau tanpa dekorasi.",
+        "long": "{n} karakter: lebih dari {max} menurut sebuah panduan, game bisa menolaknya.",
+        "short": "Kurang dari {min} karakter menurut sebuah panduan: game bisa menolaknya."
+      },
+      "longTip": "Coba nama yang lebih pendek atau tanpa dekorasi.",
+      "copyAnyway": "Tetap salin"
     },
     "drawCalculator": {
       "title": "Kalkulator Draw MLBB",
@@ -6313,7 +6343,8 @@
         "timer": "Permainan saat ini (waktu tab) dan pengaturan pengatur waktu objektif.",
         "retribution": "Nilai tes Retribution tertinggi.",
         "cache": "Agar berfungsi secara offline, situs ini juga menyimpan salinan halaman, gambar, dan data yang dilihat di cache browser Anda (pekerja layanan): paling banyak 250 halaman dan 800 gambar, hanya di perangkat Anda. Halaman-halaman yang ditautkan ke koneksi (akun, login, dasbor dan administrasi bot, dan halaman apa pun yang ditampilkan untuk pengunjung yang login) tidak pernah disimpan di sana, dan pemutusan koneksi akan menghapus halaman-halaman yang dapat disimpan oleh versi situs sebelumnya.",
-        "progress": "Status sinkronisasi kemajuan Anda dengan akun Anda (sidik jari akun, bukan ID Anda), dan memori undangan untuk terhubung: ditutup (selama 60 hari) atau diikuti."
+        "progress": "Status sinkronisasi kemajuan Anda dengan akun Anda (sidik jari akun, bukan ID Anda), dan memori undangan untuk terhubung: ditutup (selama 60 hari) atau diikuti.",
+        "nicknames": "Nickname terakhir yang disalin dengan generator nickname (maksimal lima), agar bisa ditemukan lagi saat kembali."
       },
       "audience": {
         "title": "Pengukuran penonton",

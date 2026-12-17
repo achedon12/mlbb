@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
   DECORATIONS,
+  GUIDE_LENGTH,
   INPUT_MAX,
+  POPULAR_SHOWN,
+  POPULAR_STYLES,
   PRESETS,
   STYLES,
+  SYMBOLS,
   decorate,
+  fit,
+  insertAt,
   measure,
   parseShared,
   pickRandom,
@@ -164,5 +170,72 @@ describe("shared links", () => {
     expect(parseShared("?s=bold")).toBeNull();
     expect(parseShared("?n=%E2%80%8B")).toBeNull();
     expect(parseShared("")).toBeNull();
+  });
+});
+
+describe("POPULAR_STYLES", () => {
+  it("lists every style exactly once", () => {
+    expect([...POPULAR_STYLES].sort()).toEqual([...STYLES].sort());
+  });
+
+  it("starts with the styles copied most", () => {
+    expect(POPULAR_STYLES.slice(0, 3)).toEqual(["bold", "smallCaps", "italic"]);
+    expect(POPULAR_SHOWN).toBeLessThan(POPULAR_STYLES.length);
+  });
+});
+
+describe("fit", () => {
+  it("is ok when both measures are within the guide's range", () => {
+    expect(fit("Ombre")).toBe("ok");
+    expect(fit(stylize("Ombre", "smallCaps"))).toBe("ok");
+    // 5 characters, 10 UTF-16 units: still within 16.
+    expect(fit(stylize("Ombre", "bold"))).toBe("ok");
+  });
+
+  it("is unsure when only the UTF-16 measure goes over the maximum", () => {
+    // 9 characters, 18 units.
+    const bold = stylize("ShadowFox", "bold");
+    expect(measure(bold)).toEqual({ codePoints: 9, utf16Units: 18 });
+    expect(fit(bold)).toBe("unsure");
+  });
+
+  it("is long over the maximum in characters, short under the minimum", () => {
+    expect(fit("a".repeat(GUIDE_LENGTH.max + 1))).toBe("long");
+    // Strikethrough doubles the characters: 9 letters become 18.
+    expect(fit(stylize("ShadowFox", "strikethrough"))).toBe("long");
+    expect(fit("ab")).toBe("short");
+    expect(fit("a".repeat(GUIDE_LENGTH.max))).toBe("ok");
+  });
+});
+
+describe("SYMBOLS", () => {
+  it("are single visible characters of the basic plane, with no emoji and no mark", () => {
+    expect(new Set(SYMBOLS).size).toBe(SYMBOLS.length);
+    for (const s of SYMBOLS) {
+      expect(Array.from(s), s).toHaveLength(1);
+      expect(s.codePointAt(0)!, s).toBeLessThan(0x10000);
+      expect(/\p{Emoji}|\p{Extended_Pictographic}|\p{M}|\s/u.test(s), s).toBe(false);
+      expect(FORBIDDEN.test(s), s).toBe(false);
+    }
+  });
+
+  it("survive sanitize and stylize unchanged", () => {
+    for (const s of SYMBOLS) {
+      expect(sanitize(`Leo${s}`), s).toBe(`Leo${s}`);
+      expect(stylize(s, "bold"), s).toBe(s);
+    }
+  });
+});
+
+describe("insertAt", () => {
+  it("inserts at the caret and moves the caret after the piece", () => {
+    expect(insertAt("Leo", "ツ", 0)).toEqual({ value: "ツLeo", caret: 1 });
+    expect(insertAt("Leo", "★", 2)).toEqual({ value: "Le★o", caret: 3 });
+  });
+
+  it("clamps a caret outside the text to its ends", () => {
+    expect(insertAt("Leo", "亗", 99).value).toBe("Leo亗");
+    expect(insertAt("Leo", "亗", -4).value).toBe("亗Leo");
+    expect(insertAt("Leo", "亗", Number.NaN).value).toBe("Leo亗");
   });
 });
