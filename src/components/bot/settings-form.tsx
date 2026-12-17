@@ -18,8 +18,7 @@ import {
 } from "@/components/bot/dashboard-ui";
 import { GreetingsFieldset, type GreetingSample } from "@/components/bot/greetings-fieldset";
 import { LOCALE_NAME } from "@/i18n/config";
-import { useLocale, useT } from "@/i18n/provider";
-import { plural } from "@/lib/player-format";
+import { useT } from "@/i18n/provider";
 import {
   ANNOUNCEMENT_TYPES,
   DAILY_CHANNEL_FIELDS,
@@ -486,30 +485,5 @@ export function SettingsForm({
 
       <Toasts toasts={toasts} dismiss={dismiss} />
     </form>
-  );
-}
-
-/** Super admin "flush announcements" button. */
-export function FlushButton() {
-  const t = useT();
-  const locale = useLocale();
-  const [status, setStatus] = useState<{ kind: "idle" | "busy" | "ok" | "error"; text?: string }>({ kind: "idle" });
-  const run = async () => {
-    setStatus({ kind: "busy", text: t("pages.botUI.flushing") });
-    const response = await send("/api/discord/admin/flush", "POST", {});
-    const data = response?.ok ? ((await response.json().catch(() => null)) as { created?: number } | null) : null;
-    setStatus(
-      data ? { kind: "ok", text: t(`pages.botUI.flushed.${plural(data.created ?? 0, locale)}`, { count: data.created ?? 0 }) } : { kind: "error", text: t("pages.botUI.flushFailed") },
-    );
-  };
-  return (
-    <div className="flex flex-wrap items-center gap-3">
-      <button type="button" onClick={run} disabled={status.kind === "busy"} className={PRIMARY}>
-        {t("pages.botUI.flush")}
-      </button>
-      <span role="status" className={cn("text-sm", status.kind === "error" ? "text-blood-400" : "text-chalk-300")}>
-        {status.text}
-      </span>
-    </div>
   );
 }

@@ -50,6 +50,13 @@ async function readAll(): Promise<StoredReminder[]> {
   return Array.isArray(stored?.rappels) ? stored.rappels : [];
 }
 
+/** Reminders waiting, per month: counts only. */
+export async function reminderMonths(): Promise<{ month: string; count: number }[]> {
+  const months = new Map<string, number>();
+  for (const r of await readAll()) months.set(r.mois, (months.get(r.mois) ?? 0) + 1);
+  return [...months].map(([month, count]) => ({ month, count })).sort((a, b) => a.month.localeCompare(b.month));
+}
+
 function edit<R>(change: (list: StoredReminder[]) => { list: StoredReminder[] | null; result: R }): Promise<R> {
   return serially(async () => {
     const { list, result } = change(await readAll());

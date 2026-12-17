@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ChevronRight, Gamepad2, LogIn, LogOut, Trophy } from "lucide-react";
 import { RankBadge } from "@/components/rank-badge";
+import { AdminEntry } from "@/components/admin/entry";
 import { AccountFavourites } from "@/components/account-favourites";
 import { AccountFriends } from "@/components/account-friends";
 import { AccountHubNav } from "@/components/account-hub-nav";
@@ -152,6 +153,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
             { id: "settings", label: t("pages.account.hub.nav.settings") },
           ]}
         />
+        <AdminEntry locale={locale} />
         <div className="page-wrap space-y-14 py-10 sm:space-y-20 sm:py-14">
           {progress}
           {favourites}
@@ -225,6 +227,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
       </AccountPoster>
 
       <AccountHubNav sections={nav} />
+      <AdminEntry locale={locale} />
 
       <div className="page-wrap space-y-14 py-10 sm:space-y-20 sm:py-14">
         {/* ── Season: the player's heroes, as artwork, then the figures ── */}

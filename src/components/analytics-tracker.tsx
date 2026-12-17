@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { notFoundTitle, trackEvent, trackPageView } from "@/lib/analytics";
+import { notFoundTitle, trackEvent, trackPageView, untracked } from "@/lib/analytics";
 
 /**
  * Counts every page, not only the first one. The App Router changes page
@@ -13,7 +13,8 @@ import { notFoundTitle, trackEvent, trackPageView } from "@/lib/analytics";
  * the new `<title>` after the address changes — sometimes well after, when
  * the metadata streams in. Past `TITLE_WAIT_MS`, the view leaves with the
  * title it has (two pages can share one). A page marked `data-not-found`
- * (the 404 page) is filed under Matomo's 404 convention, with its origin.
+ * (the 404 page) is filed under Matomo's 404 convention, with its origin;
+ * one marked `data-untracked` is not counted at all.
  *
  * Also notes whether the site runs as an installed app — the PWA is only
  * worth its upkeep if people use it.
@@ -31,6 +32,8 @@ export function AnalyticsTracker() {
     const send = () => {
       observer.disconnect();
       clearTimeout(timer);
+      // Not counted, nor named as where the next page was reached from.
+      if (untracked()) return;
       const url = window.location.href;
       const referrer = before?.url ?? document.referrer;
       const notFound = document.querySelector("[data-not-found]") !== null;

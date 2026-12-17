@@ -64,7 +64,13 @@ export default async function ModerationPage({ params, searchParams }: Params) {
       {header}
       <ExtendMessages messages={messagesPage(locale, ["pages.communityUI"])}>
         <div className="page-wrap space-y-12 py-10">
-          <UserBar t={t} locale={locale} user={user} />
+          <div>
+            <UserBar t={t} locale={locale} user={user} />
+            <Link href="/account/admin" prefetch={false} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-gold-400 hover:text-gold-300">
+              <span aria-hidden className="mr-1.5">←</span>
+              {t("pages.admin.title")}
+            </Link>
+          </div>
           {!data ? (
             <Unavailable t={t} />
           ) : (
