@@ -27,7 +27,8 @@ import type { SupportPatch, SupportSettings } from "../site/support.js";
  *   channels open, where transcripts go, and whether the member gets theirs;
  * - `panel [categories]`: posts the "open a ticket" panel here;
  * - `patch [channel] [off]`: where patch discussion threads open (unset: on
- *   the announcement itself), or none at all;
+ *   the announcement itself; a text channel, where a thread needs no
+ *   starter message), or none at all;
  * - `show`: the current settings, with what the bot lacks.
  */
 
@@ -97,7 +98,7 @@ export const staff: Command = {
           .addBooleanOption(boolOption("dm")),
       )
       .addSubcommand((s) => sub("panel")(s).addBooleanOption(boolOption("categories")))
-      .addSubcommand((s) => sub("patch")(s).addChannelOption(channelOption("channel", TEXT)).addBooleanOption(boolOption("off")))
+      .addSubcommand((s) => sub("patch")(s).addChannelOption(channelOption("channel", [ChannelType.GuildText])).addBooleanOption(boolOption("off")))
       .addSubcommand((s) => sub("show")(s))
       .toJSON(),
   async execute(interaction, ctx) {
