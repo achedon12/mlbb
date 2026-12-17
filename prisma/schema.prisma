@@ -651,3 +651,66 @@ model EsportsLive {
   leaseUntil  DateTime?
   updatedAt   DateTime  @updatedAt
 }
+
+// ── The official server's predictions and weekly champions (src/lib/predictions, src/lib/bot/weekly.ts) ──
+
+/// An esports match the bot's main server predicts. Created from the live
+/// tracker (`EsportsLive`) when the match gets close; `key` is the tracker's
+/// match key. `teamA` and `teamB` keep the tracker's order; `winner` (1 or 2)
+/// and the score are copied from it once the series is over. `messageId`:
+/// the bot's post in `channelId`; `lockedAt` and `resolvedAt`: when that post
+/// was edited at the start and with the result, so a restart never edits twice.
+/// `void`: never played (or no longer tracked): no points.
+model PredictionMatch {
+  id          Int          @id @default(autoincrement())
+  slug        String       @db.VarChar(120)
+  key         String       @db.VarChar(300)
+  teamA       String       @db.VarChar(100)
+  teamB       String       @db.VarChar(100)
+  startsAt    DateTime
+  bestOf      Int
+  stage       String?      @db.VarChar(120)
+  round       String?      @db.VarChar(120)
+  winner      Int?
+  scoreA      Int?
+  scoreB      Int?
+  void        Boolean      @default(false)
+  channelId   String?      @db.VarChar(20)
+  messageId   String?      @db.VarChar(20)
+  postedAt    DateTime?
+  lockedAt    DateTime?
+  resolvedAt  DateTime?
+  createdAt   DateTime     @default(now())
+  predictions Prediction[]
+
+  @@unique([slug, key])
+  @@index([startsAt])
+}
+
+/// One member's prediction for one match: the team (1 or 2) and, optionally,
+/// the exact series score. Changeable until the match starts. Points only:
+/// nothing is staked.
+model Prediction {
+  matchId         Int
+  match           PredictionMatch @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  discordUserId   String          @db.VarChar(20)
+  discordUserName String          @db.VarChar(64)
+  pick            Int
+  scoreA          Int?
+  scoreB          Int?
+  updatedAt       DateTime        @default(now())
+
+  @@id([matchId, discordUserId])
+  @@index([discordUserId])
+}
+
+/// What the bot did once in its main server (a match day's leaderboard, the
+/// tournament's Oracle, a week's champions) and the roles it created there,
+/// by key. `pending` while the bot works on it, `done` after: a restart
+/// never posts or gives twice. `data`: role ids, last holders.
+model CommunityRecord {
+  key       String   @id @db.VarChar(120)
+  status    String   @db.VarChar(16)
+  data      Json     @default("{}")
+  updatedAt DateTime @default(now())
+}

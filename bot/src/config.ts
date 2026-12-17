@@ -40,6 +40,10 @@ const schema = z.object({
   /** The community server: replies there do not offer "Add to your server". */
   SUPPORT_GUILD_ID: optional.refine((v) => v === undefined || SNOWFLAKE.test(v), "must be a server id (a snowflake)"),
   DEV_GUILD_ID: optional.refine((v) => v === undefined || SNOWFLAKE.test(v), "must be a server id (a snowflake)"),
+  /** Esports predictions in the community server: this channel, else its esports announcements channel. */
+  PREDICTIONS_CHANNEL_ID: optional.refine((v) => v === undefined || SNOWFLAKE.test(v), "must be a channel id (a snowflake)"),
+  /** The week's champions of the daily games: this channel, else the community server's MLBBdle (or quiz) channel. */
+  WEEKLY_CHAMPIONS_CHANNEL_ID: optional.refine((v) => v === undefined || SNOWFLAKE.test(v), "must be a channel id (a snowflake)"),
 });
 
 export type Config = z.infer<typeof schema>;

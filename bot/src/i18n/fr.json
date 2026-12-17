@@ -226,6 +226,16 @@
         }
       }
     },
+    "predictions": {
+      "name": "pronostics",
+      "description": "Les pronostics esport du serveur officiel MLBBDex",
+      "sub": {
+        "leaderboard": {
+          "name": "classement",
+          "description": "Le classement des pronostics du tournoi en cours"
+        }
+      }
+    },
     "community": {
       "name": "communauté",
       "description": "Serveur officiel : salon LFG, catégorie vocale et accueil des nouveaux",

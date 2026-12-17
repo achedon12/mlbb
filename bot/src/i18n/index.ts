@@ -4,6 +4,11 @@ import es from "./es.json" with { type: "json" };
 import fr from "./fr.json" with { type: "json" };
 import id from "./id.json" with { type: "json" };
 import it from "./it.json" with { type: "json" };
+import communityEn from "./community/en.json" with { type: "json" };
+import communityEs from "./community/es.json" with { type: "json" };
+import communityFr from "./community/fr.json" with { type: "json" };
+import communityId from "./community/id.json" with { type: "json" };
+import communityIt from "./community/it.json" with { type: "json" };
 import { LOCALES, type Locale } from "./locales.js";
 
 /**
@@ -29,7 +34,14 @@ export const DISCORD_LOCALES: Record<Locale, LocaleString[]> = {
 
 export type Messages = Record<string, unknown>;
 
-export const MESSAGES: Record<Locale, Messages> = { en, fr, it, es, id };
+/** The official server's predictions and weekly champions texts (`community/`) live apart, under `community.`. */
+export const MESSAGES: Record<Locale, Messages> = {
+  en: { ...en, community: communityEn },
+  fr: { ...fr, community: communityFr },
+  it: { ...it, community: communityIt },
+  es: { ...es, community: communityEs },
+  id: { ...id, community: communityId },
+};
 
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (LOCALES as readonly string[]).includes(value);

@@ -17,6 +17,7 @@ import { mlbbdle } from "./mlbbdle.js";
 import { nickname, nicknameMenu } from "./nickname.js";
 import { onboardingPicker } from "./onboarding.js";
 import { patch } from "./patch.js";
+import { predictHandler, predictions } from "./predictions.js";
 import { profile } from "./profile.js";
 import { quiz, quizButtonsHandler } from "./quiz.js";
 import { roleMenuHandler } from "./role-menu.js";
@@ -38,7 +39,7 @@ export const COMMANDS: Command[] = [
  * The official server's own commands (`SUPPORT_GUILD_ID`), registered in
  * that server only by the shard holding it (`discord/community.ts`).
  */
-export const SUPPORT_COMMANDS: Command[] = [lfg, community, staff];
+export const SUPPORT_COMMANDS: Command[] = [lfg, community, staff, predictions];
 
 export const COMPONENTS: ComponentHandler[] = [
   heroButtonsHandler,
@@ -50,6 +51,7 @@ export const COMPONENTS: ComponentHandler[] = [
   lfgButtons,
   onboardingPicker,
   ticketHandler,
+  predictHandler,
 ];
 
 /** Commands by their English name, which is what interactions carry. */

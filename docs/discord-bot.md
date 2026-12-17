@@ -796,6 +796,49 @@ server refused (`bot/src/discord/support.ts`).
   Polls, Read Message History. A missing one is logged and that action
   skipped.
 
+## Official server: predictions and weekly champions
+
+Only in the server named by the bot's `SUPPORT_GUILD_ID` (off without it);
+the site needs no id of its own, the bot owns everything guild-specific.
+
+- **Esports predictions** (`src/lib/predictions/`, bot
+  `managers/community-events.ts`, `community/predictions.ts`). Every minute the
+  bot calls `POST /api/bot/community/predictions/sync`: the site opens the
+  live tracker's matches of an international event (M-series, MSC) whose
+  two teams and start are known, within the next 24 h
+  (`PredictionMatch`), copies their results, and answers what to post,
+  close and settle and which leaderboards are due. The bot posts "Who
+  wins?" (a button per team, a menu for the exact series score; the length
+  of the series is guessed from the finished ones of the same round, else
+  Bo3 Swiss / Bo5 bracket / Bo7 grand final) in `PREDICTIONS_CHANNEL_ID`,
+  else the server's esports announcements channel. A member's prediction
+  (`Prediction`, one per member and match) can change until the match
+  starts; the site refuses it after. At the start the post loses its
+  buttons; with the result it shows the winner, the split per team and how
+  many were right. 1 point for the winner, 2 more for the exact score; no
+  stake, no currency. `/predictions leaderboard` (`/pronostics classement`
+  in French), registered for that server alone with the other official
+  server commands (`discord/community.ts`), shows the tournament's
+  board; one is posted after each match day (Paris days), and at the end
+  the first place gets an "Oracle of <tournament>" role (created if
+  missing, its id kept). A post is looked for among the channel's recent
+  messages before it is sent; leaderboards are claimed on the site first
+  (`CommunityRecord`, `POST /api/bot/community/records`): a restart never
+  posts twice.
+- **Weekly champions** (`src/lib/bot/weekly.ts`, bot `community/weekly.ts`).
+  On Monday from 9:00 (Paris), or on Tuesday if the bot was down,
+  last week's daily games played through the bot in that server
+  (`DailyResult`, MLBBdle both modes and quiz; the games played on the site
+  keep no per-player result on the server) are ranked
+  (`GET /api/bot/community/weekly`): MLBBdle 10 points for a first-guess
+  find, one less per extra guess, 3 at least; quiz 2 per right answer;
+  streaks of consecutive days shown. The podium (ties at the third place
+  included, five at most) gets the "Champion of the week" role, taken
+  from last week's holders. Posted in `WEEKLY_CHAMPIONS_CHANNEL_ID`, else
+  the server's MLBBdle (else quiz) daily channel.
+- Roles need Manage Roles and the bot's role above them; any refusal is
+  logged and skipped, never fatal.
+
 ## Site pages
 
 - `/[locale]/bot` — landing: what it does, live server count, command list
@@ -939,7 +982,9 @@ Bot: `DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `BOT_API_SECRET`,
 `BOT_HTTP_HOST`, `BOT_HTTP_PORT`, `TOPGG_TOKEN`, `DBL_TOKEN`, `DBOTSGG_TOKEN`,
 `SUPPORT_SERVER_URL`, `SUPPORT_GUILD_ID` (the community server's id: no
 "Add to your server" button there; `/lfg`, `/community` and the welcome
-onboarding work there only).
+onboarding, the predictions and the weekly champions work there only),
+`PREDICTIONS_CHANNEL_ID`, `WEEKLY_CHAMPIONS_CHANNEL_ID` (optional, see
+"Official server: predictions and weekly champions").
 
 Postgres: `POSTGRES_PASSWORD` (compose only).
 

@@ -1,0 +1,43 @@
+{
+  "predictions": {
+    "title": "¿Quién gana? {teamA} contra {teamB}",
+    "when": "Empieza {start} ({relative}) · al mejor de {bestOf}",
+    "how": "Elige un equipo abajo, y el resultado exacto si te atreves: {winner} punto por acertar el ganador, {exact} más por el resultado exacto. Puedes cambiar de opinión hasta que empiece el partido. Solo por diversión: solo puntos, nada en juego.",
+    "scorePlaceholder": "Resultado exacto (opcional, +{exact} puntos)",
+    "scoreOption": "{team} gana {score}",
+    "locked": "🔒 Pronósticos cerrados: el partido ha empezado. Resultado y puntos al terminar.",
+    "result": "🏆 **{team}** gana {score}",
+    "resultNoScore": "🏆 **{team}** gana{score}",
+    "void": "Partido cancelado o ya no seguido: sin puntos para este.",
+    "split": "Pronósticos: {teamA} {percentA} · {teamB} {percentB} ({total} en total)",
+    "right": "✅ {correct} aciertos, {exact} con el resultado exacto",
+    "noVotes": "Nadie pronosticó este partido.",
+    "voted": "Pronóstico guardado: **{team}**. Puedes cambiarlo hasta que empiece el partido ({start}).",
+    "votedScore": "Pronóstico guardado: **{team}** gana **{score}**. Puedes cambiarlo hasta que empiece el partido ({start}).",
+    "lockedReply": "Demasiado tarde: los pronósticos se cerraron al empezar el partido.",
+    "unknownReply": "Este partido ya no está abierto a pronósticos.",
+    "invalidReply": "Esa opción no corresponde a este partido.",
+    "elsewhere": "Los pronósticos de esports solo se hacen en el servidor oficial de MLBBDex.",
+    "boardTitle": "Clasificación de pronósticos · {tournament}",
+    "dayTitle": "Pronósticos tras el {day} · {tournament}",
+    "boardLine": "**{points}** pts ({correct} aciertos, {exact} exactos)",
+    "boardEmpty": "Aún no hay puntos: un pronóstico cuenta cuando termina el partido.",
+    "me": "Tú: n.º {rank} con {points} pts",
+    "meNone": "Aún no tienes pronósticos resueltos en este torneo.",
+    "predictors": "{count} participantes por ahora",
+    "oracleTitle": "🔮 El Oráculo de {tournament}",
+    "oracleText": "{names} leyó {tournament} mejor que nadie y recibe el rol {role}. ¡Enhorabuena!",
+    "oracleNone": "Nadie sumó puntos: no hay Oráculo esta vez.",
+    "oracleRole": "Oráculo de {tournament}"
+  },
+  "weekly": {
+    "title": "🏆 Campeones de la semana · del {from} al {to}",
+    "winners": "{names} dominan los juegos diarios de la semana pasada y llevan el rol {role} hasta el próximo lunes. ¡Bien jugado!",
+    "noWinners": "Nadie sumó lo suficiente para el podio esta vez.",
+    "line": "**{points}** pts · {days} días jugados",
+    "streak": " · 🔥 {streak} días seguidos",
+    "howPoints": "Puntos: MLBBdle 10 por acertar al primer intento, 1 menos por cada intento extra (mínimo 3); quiz 2 por respuesta correcta. Se juega aquí con /mlbbdle y /quiz.",
+    "empty": "Nadie jugó a los juegos diarios aquí la semana pasada. El podio de esta semana está abierto: ¡/mlbbdle y /quiz!",
+    "role": "Campeón de la semana"
+  }
+}

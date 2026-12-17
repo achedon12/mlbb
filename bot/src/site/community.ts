@@ -10,7 +10,7 @@ import { anyBody, snowflake, unwrap } from "./schemas.js";
  * own tests run it against the real routes.
  */
 export interface SiteRequester {
-  request<T>(method: "GET" | "POST", path: string, schema: z.ZodType<T>, body?: unknown): Promise<T>;
+  request<T>(method: "GET" | "POST", path: string, schema: z.ZodType<T>, body?: unknown, timeoutMs?: number): Promise<T>;
 }
 
 /**
