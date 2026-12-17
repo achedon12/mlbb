@@ -127,7 +127,7 @@ function setup(sync: LevelSync, opts: { members?: Record<string, string[]>; due?
     },
   };
   const roles = fakeRoles();
-  const manager = new LevelsManager({ api, discord, roles: roles.api, ownsChannel: async () => true, siteUrl: "https://mlbbdex.com", home: null, now: () => opts.now ?? Date.parse("2026-12-17T19:30:00Z") });
+  const manager = new LevelsManager({ api, discord, roles: roles.api, ownsChannel: async () => true, siteUrl: "https://mlbbdex.com", now: () => opts.now ?? Date.parse("2026-12-17T19:30:00Z") });
   return { manager, log, roles };
 }
 

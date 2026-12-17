@@ -280,21 +280,21 @@
     },
     "predictions": {
       "name": "predictions",
-      "description": "Esports predictions of the official MLBBDex server",
+      "description": "Esports predictions: this server's leaderboard",
       "sub": {
         "leaderboard": {
           "name": "leaderboard",
-          "description": "The predictions leaderboard of the current tournament"
+          "description": "This server's predictions leaderboard of the current tournament"
         }
       }
     },
     "community": {
       "name": "community",
-      "description": "Official server: LFG channel, voice category and welcome onboarding",
+      "description": "Server settings: LFG, welcome role pickers and community events",
       "options": {
         "channel": {
           "name": "channel",
-          "description": "Text channel (leave empty to clear)"
+          "description": "Text channel (leave empty to turn it off)"
         },
         "category": {
           "name": "category",
@@ -303,6 +303,10 @@
         "dm": {
           "name": "dm",
           "description": "Greet by direct message when no channel is set (off by default)"
+        },
+        "feature": {
+          "name": "feature",
+          "description": "The community event to set up"
         }
       },
       "sub": {
@@ -318,6 +322,10 @@
           "name": "panel",
           "description": "Post the role pickers in this channel, for everyone"
         },
+        "events": {
+          "name": "events",
+          "description": "Where predictions, weekly champions, the tier list vote or the weekly challenge go"
+        },
         "show": {
           "name": "show",
           "description": "Show the current settings"
@@ -326,7 +334,7 @@
     },
     "staff": {
       "name": "staff",
-      "description": "Official server: support tickets and patch threads (staff)",
+      "description": "Server settings: support tickets and patch threads (staff)",
       "options": {
         "role": {
           "name": "role",
@@ -464,6 +472,12 @@
       "mid": "Mid lane",
       "jungle": "Jungle",
       "roam": "Roam"
+    },
+    "communityEvent": {
+      "predictions": "Esports predictions",
+      "weekly-champions": "Weekly champions",
+      "tier-vote": "Tier list vote",
+      "weekly-challenge": "Weekly challenge"
     }
   },
   "ui": {
@@ -763,12 +777,12 @@
       }
     },
     "community": {
-      "unavailable": "This command only works in the official MLBBDex server.",
+      "unavailable": "This feature is not available right now. Try again later.",
       "cannotPost": "MLBBDex cannot post in {channel}: it needs View Channel, Send Messages and Embed Links there.",
       "panelPosted": "Role pickers posted.",
       "needsManageChannels": "MLBBDex needs Manage Channels on the voice category to create the groups' voice channels.",
       "needsManageRoles": "MLBBDex needs Manage Roles, with its role above the onboarding roles, to give them.",
-      "title": "Official server settings",
+      "title": "Community settings",
       "lfgChannel": "LFG channel",
       "anyChannel": "Where /lfg is used",
       "lfgCategory": "Voice category",
@@ -776,7 +790,12 @@
       "welcomeDm": "Welcome by DM",
       "roles": "Roles kept",
       "on": "On",
-      "off": "Off"
+      "off": "Off",
+      "predictionsChannel": "Esports predictions",
+      "championsChannel": "Weekly champions",
+      "tierVoteChannel": "Tier list vote",
+      "challengeChannel": "Weekly challenge",
+      "needsThreads": "The weekly challenge needs Create Public Threads, Add Reactions and Read Message History in {channel}."
     },
     "lfg": {
       "title": "Looking for group · {mode}",
@@ -949,7 +968,7 @@
       "lockedReply": "Too late: predictions closed when the match started.",
       "unknownReply": "This match is no longer open to predictions.",
       "invalidReply": "That choice does not fit this match.",
-      "elsewhere": "Esports predictions run on the official MLBBDex server only.",
+      "elsewhere": "Esports predictions take place in servers: use this in a server.",
       "boardTitle": "Predictions leaderboard · {tournament}",
       "dayTitle": "Predictions after {day} · {tournament}",
       "boardLine": "**{points}** pts ({correct} right, {exact} exact)",
@@ -1050,7 +1069,7 @@
       "clear": "Remove all",
       "tooMany": "{max} heroes at most per lane: remove one before adding another.",
       "closed": "This vote is over. This month's vote is in the latest vote message.",
-      "elsewhere": "This vote only takes place in the official MLBBDex server.",
+      "elsewhere": "The tier list vote takes place in servers: vote from a server's post.",
       "ended": "🔒 Vote over: the results are posted in this channel and on the site.",
       "resultsTitle": "🏆 Community tier list · {month}",
       "resultsIntro": "{voters} members voted. A hero's score: the share of its lane's voters who named it among the strongest.",

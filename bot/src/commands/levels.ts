@@ -59,7 +59,7 @@ export const levels: Command = {
         await interaction.editReply({ embeds: [dexNote(ctx, ctx.t("community.levels.off"))] });
         return;
       }
-      const board = await api.board(guild.id, interaction.user.id, guild.id === ctx.services.config.SUPPORT_GUILD_ID);
+      const board = await api.board(guild.id, interaction.user.id);
       await interaction.editReply({ embeds: [boardEmbed(ctx, board, guild.name)], allowedMentions: { parse: [] } });
       return;
     }

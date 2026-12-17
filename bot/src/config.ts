@@ -36,18 +36,10 @@ const schema = z.object({
   TOPGG_TOKEN: optional,
   DBL_TOKEN: optional,
   DBOTSGG_TOKEN: optional,
-  /** The official server's monthly tier list vote: posted in this channel; off without it. */
-  TIER_VOTE_CHANNEL_ID: optional.refine((v) => v === undefined || SNOWFLAKE.test(v), "must be a channel id (a snowflake)"),
-  /** The official server's weekly challenge: posted in this channel; off without it. */
-  WEEKLY_CHALLENGE_CHANNEL_ID: optional.refine((v) => v === undefined || SNOWFLAKE.test(v), "must be a channel id (a snowflake)"),
   SUPPORT_SERVER_URL: optional.pipe(z.url({ protocol: /^https$/ }).optional()),
-  /** The community server: replies there do not offer "Add to your server". */
+  /** The official server: its Linked Roles; replies there do not offer "Add to your server". */
   SUPPORT_GUILD_ID: optional.refine((v) => v === undefined || SNOWFLAKE.test(v), "must be a server id (a snowflake)"),
   DEV_GUILD_ID: optional.refine((v) => v === undefined || SNOWFLAKE.test(v), "must be a server id (a snowflake)"),
-  /** Esports predictions in the community server: this channel, else its esports announcements channel. */
-  PREDICTIONS_CHANNEL_ID: optional.refine((v) => v === undefined || SNOWFLAKE.test(v), "must be a channel id (a snowflake)"),
-  /** The week's champions of the daily games: this channel, else the community server's MLBBdle (or quiz) channel. */
-  WEEKLY_CHAMPIONS_CHANNEL_ID: optional.refine((v) => v === undefined || SNOWFLAKE.test(v), "must be a channel id (a snowflake)"),
 });
 
 export type Config = z.infer<typeof schema>;

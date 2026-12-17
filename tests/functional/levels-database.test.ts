@@ -63,7 +63,7 @@ describe.skipIf(!url)("levels database paths", async () => {
   });
 
   it("ranks a server's members", async () => {
-    const board = await levelBoard(GUILD, false, B);
+    const board = await levelBoard(GUILD, B);
     expect(board.entries.map((e) => e.discordUserId)).toEqual([A, B]);
     expect(board.me?.rank).toBe(2);
   });
@@ -72,12 +72,12 @@ describe.skipIf(!url)("levels database paths", async () => {
     await db().dailyResult.createMany({
       data: Array.from({ length: 30 }, (_, i) => ({ guildId: GUILD, day: shiftDay(today, -1 - i), game: "quiz", discordUserId: A, discordUserName: "A", score: 10 })),
     });
-    const first = await levelSync(null, now);
+    const first = await levelSync(now);
     expect(first.guilds).toEqual([{ guildId: GUILD, channelId: "200000000000000001", roles: {} }]);
     expect(first.changes).toEqual([expect.objectContaining({ guildId: GUILD, discordUserId: A, milestone: 5, announce: false })]);
-    expect((await levelSync(null, now)).changes).toEqual([]);
+    expect((await levelSync(now)).changes).toEqual([]);
     await levelDone(GUILD, A, 5, now);
-    expect((await levelSync(null, new Date(now.getTime() + 3_600_000))).changes).toEqual([]);
+    expect((await levelSync(new Date(now.getTime() + 3_600_000))).changes).toEqual([]);
   });
 
   it("reminds a streak once a day, never after opting out", async () => {

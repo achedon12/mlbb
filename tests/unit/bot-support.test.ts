@@ -138,7 +138,8 @@ describe("pure shapes", () => {
       ticketLogChannelId: null,
       ticketDmTranscript: false,
       patchThreadChannelId: null,
-      patchThreadsOff: false,
+      // Patch threads are opt-in.
+      patchThreadsOff: true,
       patchThreadVersion: null,
     });
   });
@@ -163,7 +164,7 @@ describe("pure shapes", () => {
 describe("the bot's client against the routes", () => {
   it("reads defaults, then saves the ticket settings and the patch thread", async () => {
     const client = api();
-    expect(await client.settings(GUILD)).toMatchObject({ ticketCategoryId: null, patchThreadsOff: false });
+    expect(await client.settings(GUILD)).toMatchObject({ ticketCategoryId: null, patchThreadsOff: true });
     await client.update(GUILD, { ticketStaffRoleId: ROLE, ticketCategoryId: CATEGORY, ticketLogChannelId: LOG, ticketDmTranscript: true });
     const saved = await client.update(GUILD, { patchThreadVersion: "1.9.20" });
     expect(saved).toMatchObject({ ticketStaffRoleId: ROLE, ticketCategoryId: CATEGORY, ticketLogChannelId: LOG, ticketDmTranscript: true, patchThreadVersion: "1.9.20" });

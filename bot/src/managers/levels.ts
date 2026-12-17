@@ -61,8 +61,6 @@ export interface LevelsDeps {
   roles: RoleApi;
   ownsChannel: (guildId: string, channelId: string) => Promise<boolean>;
   siteUrl: string;
-  /** The bot's own server: its predictions and challenges count as activity there. */
-  home: string | null;
   now?: () => number;
 }
 
@@ -112,7 +110,7 @@ export class LevelsManager {
     if (this.running.levels) return;
     this.running.levels = true;
     try {
-      const { guilds, changes } = await this.deps.api.sync(this.deps.home);
+      const { guilds, changes } = await this.deps.api.sync();
       const byId = new Map(guilds.map((g) => [g.guildId, g]));
       for (const change of changes) {
         const guild = byId.get(change.guildId);

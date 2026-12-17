@@ -3,9 +3,10 @@ import type { SiteRequester } from "./community.js";
 import { anyBody } from "./schemas.js";
 
 /**
- * The site's side of the official server's monthly tier list vote and weekly
- * challenge (`/api/bot/community/tier-vote`, `/api/bot/community/challenge`),
- * through the same signed client as everything else. Zod only, nothing of
+ * The site's side of the monthly tier list vote (one vote for every server,
+ * posts per server) and the weekly challenge (per server)
+ * (`/api/bot/community/tier-vote`, `/api/bot/community/challenge`), through
+ * the same signed client as everything else. Zod only, nothing of
  * discord.js: the site's tests can parse its own answers with these.
  */
 
@@ -76,25 +77,36 @@ export function communityEventsApi(site: SiteRequester) {
       site.request("POST", TIER_VOTE, picksAnswer, { action: "picks", month, discordUserId, lane }),
     vote: (month: string, discordUserId: string, discordUserName: string, lane: string, heroes: string[]) =>
       site.request("POST", TIER_VOTE, picksAnswer, { action: "vote", month, discordUserId, discordUserName, lane, heroes }),
-    monthState: async (month: string) => (await site.request("POST", TIER_VOTE, z.object({ state: monthState.nullable() }), { action: "state", month })).state,
-    claimMonth: async (month: string, step: "open" | "close") => (await site.request("POST", TIER_VOTE, claimed, { action: "claim", month, step })).claimed,
-    releaseMonth: (month: string) => site.request("POST", TIER_VOTE, anyBody, { action: "release", month }),
-    opened: (month: string, channelId: string, messageId: string) => site.request("POST", TIER_VOTE, anyBody, { action: "opened", month, channelId, messageId }),
+    monthState: async (guildId: string, month: string) =>
+      (await site.request("POST", TIER_VOTE, z.object({ state: monthState.nullable() }), { action: "state", month, guildId })).state,
+    claimMonth: async (guildId: string, month: string, step: "open" | "close") =>
+      (await site.request("POST", TIER_VOTE, claimed, { action: "claim", month, step, guildId })).claimed,
+    releaseMonth: (guildId: string, month: string) => site.request("POST", TIER_VOTE, anyBody, { action: "release", month, guildId }),
+    opened: (guildId: string, month: string, channelId: string, messageId: string) =>
+      site.request("POST", TIER_VOTE, anyBody, { action: "opened", month, channelId, messageId, guildId }),
+    /** The month's results, the same for every server (computed once, which ends the vote). */
     results: (month: string) => site.request("POST", TIER_VOTE, tierResults, { action: "results", month }),
-    closedMonth: (month: string, messageId: string | null) => site.request("POST", TIER_VOTE, anyBody, { action: "closed", month, messageId }),
+    closedMonth: (guildId: string, month: string, messageId: string | null) =>
+      site.request("POST", TIER_VOTE, anyBody, { action: "closed", month, messageId, guildId }),
 
     // ── Weekly challenge ─────────────────────────────────────
-    challengeState: (week: string) => site.request("POST", CHALLENGE, challengeState, { action: "state", week }),
-    claimWeek: async (week: string, step: "open" | "close") => (await site.request("POST", CHALLENGE, claimed, { action: "claim", week, step })).claimed,
-    releaseWeek: (week: string) => site.request("POST", CHALLENGE, anyBody, { action: "release", week }),
-    openedWeek: (week: string, data: { challengeId: string; channelId: string; messageId: string; threadId: string | null }) =>
-      site.request("POST", CHALLENGE, anyBody, { action: "opened", week, ...data }),
-    addEntries: (week: string, entries: { discordUserId: string; discordUserName: string; messageId: string; postedAt: string }[], lastMessageId: string | null) =>
-      site.request("POST", CHALLENGE, z.object({ accepted: z.array(z.string()).catch([]) }), { action: "entries", week, entries, lastMessageId }),
+    challengeState: (guildId: string, week: string) => site.request("POST", CHALLENGE, challengeState, { action: "state", week, guildId }),
+    claimWeek: async (guildId: string, week: string, step: "open" | "close") =>
+      (await site.request("POST", CHALLENGE, claimed, { action: "claim", week, step, guildId })).claimed,
+    releaseWeek: (guildId: string, week: string) => site.request("POST", CHALLENGE, anyBody, { action: "release", week, guildId }),
+    openedWeek: (guildId: string, week: string, data: { challengeId: string; channelId: string; messageId: string; threadId: string | null }) =>
+      site.request("POST", CHALLENGE, anyBody, { action: "opened", week, guildId, ...data }),
+    addEntries: (
+      guildId: string,
+      week: string,
+      entries: { discordUserId: string; discordUserName: string; messageId: string; postedAt: string }[],
+      lastMessageId: string | null,
+    ) => site.request("POST", CHALLENGE, z.object({ accepted: z.array(z.string()).catch([]) }), { action: "entries", week, guildId, entries, lastMessageId }),
     closedWeek: (
+      guildId: string,
       week: string,
       data: { votes: { messageId: string; votes: number }[]; winner: { discordUserId: string; messageId: string; votes: number } | null; roleId: string | null; holderId: string | null },
-    ) => site.request("POST", CHALLENGE, anyBody, { action: "closed", week, ...data }),
+    ) => site.request("POST", CHALLENGE, anyBody, { action: "closed", week, guildId, ...data }),
   };
 }
 export type CommunityEventsApi = ReturnType<typeof communityEventsApi>;

@@ -1,25 +1,24 @@
 import { MessageFlags } from "discord.js";
 import { PREDICT_PREFIX, leaderboardReply, parseChoice, voteReply } from "../community/predictions.js";
 import { slash } from "../discord/builders.js";
-import { inSupportGuild } from "../discord/community.js";
 import type { Command, ComponentHandler, Context } from "../discord/types.js";
 import { dexNote } from "../embeds/common.js";
 import { t } from "../i18n/index.js";
 import { predictionsApi } from "../site/predictions.js";
 
 /**
- * Esports predictions, in the official server only (SUPPORT_GUILD_ID):
- * `/predictions leaderboard`, registered there alone with the other
- * official server commands (`discord/community.ts`), and the
- * buttons and menu of the "Who wins?" posts. Anywhere else (a copy of the
- * post, a stale registration) the bot answers that they live there.
+ * Esports predictions, in any server: `/predictions leaderboard` (the
+ * server's own predictors) and the buttons and menu of the "Who wins?"
+ * posts, which the servers with a predictions channel get. One prediction
+ * per member and match, from whichever server; outside a server the bot
+ * answers that they live there.
  */
 
 const K = "commands.predictions";
 
-/** Whether this interaction comes from the official server, the only place predictions exist. */
+/** Predictions need a server and the site. */
 export function inCommunity(ctx: Context, guildId: string | null): boolean {
-  return inSupportGuild(ctx.services.config, guildId) && Boolean(ctx.services.site);
+  return Boolean(guildId) && Boolean(ctx.services.site);
 }
 
 export const predictions: Command = {
@@ -38,7 +37,7 @@ export const predictions: Command = {
       await interaction.editReply({ embeds: [dexNote(ctx, ctx.t("community.predictions.elsewhere"))] });
       return;
     }
-    const board = await predictionsApi(ctx.services.site).predictionBoard(interaction.user.id);
+    const board = await predictionsApi(ctx.services.site).predictionBoard(interaction.user.id, interaction.guildId!);
     await interaction.editReply({ embeds: [leaderboardReply(ctx, board)], allowedMentions: { parse: [] } });
   },
 };
@@ -60,6 +59,7 @@ export const predictHandler: ComponentHandler = {
     const name = (interaction.member && "displayName" in interaction.member ? interaction.member.displayName : null) ?? interaction.user.displayName;
     const answer = await predictionsApi(ctx.services.site).vote({
       ...choice,
+      guildId: interaction.guildId!,
       discordUserId: interaction.user.id,
       discordUserName: name.slice(0, 64) || interaction.user.username,
     });

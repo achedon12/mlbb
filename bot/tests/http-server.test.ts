@@ -20,6 +20,7 @@ const api: InternalApi = {
   refresh: vi.fn(async () => undefined),
   publishRoleMenu: vi.fn(async () => ({ ok: true, messageId: USER, channelId: USER })),
   removeRoleMenu: vi.fn(async () => ({ ok: true })),
+  postPanel: vi.fn(async () => ({ ok: true })),
   linkedRoles: vi.fn(async (input) => (input.user === USER ? { member: true, roles: { rank_epic: GUILD }, added: 1, removed: 0 } : null)),
 };
 
@@ -102,6 +103,17 @@ describe("internal HTTP server", () => {
     expect(await (await remove({ channelId: USER, messageId: USER })).json()).toEqual({ ok: true });
     expect(api.removeRoleMenu).toHaveBeenCalledWith(GUILD, USER, USER);
     expect((await remove({ channelId: "x", messageId: USER })).status).toBe(400);
+  });
+
+  it("posts a panel from the dashboard, checking its kind and channel", async () => {
+    const panel = (body: unknown) => call("POST", `/internal/guilds/${GUILD}/panel`, JSON.stringify(body));
+    expect(await (await panel({ kind: "tickets", channelId: USER })).json()).toEqual({ ok: true });
+    expect(api.postPanel).toHaveBeenCalledWith(GUILD, "tickets", USER, true);
+    await panel({ kind: "onboarding", channelId: USER, categories: false });
+    expect(api.postPanel).toHaveBeenLastCalledWith(GUILD, "onboarding", USER, false);
+    for (const bad of [{ kind: "nope", channelId: USER }, { kind: "tickets", channelId: "x" }, { kind: "tickets", channelId: USER, extra: 1 }]) {
+      expect((await panel(bad)).status, JSON.stringify(bad)).toBe(400);
+    }
   });
 
   it("passes a welcome or goodbye test on, with the text being edited", async () => {

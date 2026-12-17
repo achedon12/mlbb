@@ -214,6 +214,18 @@ export function rankPredictors(predictions: ScoredPrediction[]): Standing[] {
   return out;
 }
 
+/** The same leaderboard among `keep` only (a server's own predictors), ranked again. */
+export function rerank(standings: Standing[], keep: ReadonlySet<string>): Standing[] {
+  const out: Standing[] = [];
+  for (const s of standings) {
+    if (!keep.has(s.discordUserId)) continue;
+    const previous = out[out.length - 1];
+    const tied = previous && previous.points === s.points && previous.exact === s.exact && previous.correct === s.correct;
+    out.push({ ...s, rank: tied ? previous.rank : out.length + 1 });
+  }
+  return out;
+}
+
 /** The tournament's Oracle: every predictor sharing the first place, with at least one point. */
 export function oracles(standings: Standing[]): Standing[] {
   return standings.filter((s) => s.rank === 1 && s.points > 0);

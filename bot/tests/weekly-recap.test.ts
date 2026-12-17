@@ -51,7 +51,7 @@ describe("weekly recap schedule", () => {
 
 describe("weekly recap post", () => {
   it("shows every section with data, names never pinged", () => {
-    const body = recapPost(view, WEEK, full, { official: true, members: 112 });
+    const body = recapPost(view, WEEK, full, { champions: true, members: 112 });
     const embed = embedOf(body);
     expect(embed.url.endsWith(recapMarker(WEEK))).toBe(true);
     expect(embed.url.startsWith("https://mlbbdex.com/en")).toBe(true);
@@ -68,8 +68,8 @@ describe("weekly recap post", () => {
     expect(JSON.stringify(body.components)).toContain("https://mlbbdex.com/en?");
   });
 
-  it("leaves out what another server has no part in, and empty sections", () => {
-    const embed = embedOf(recapPost(view, WEEK, { ...full, lfgPosts: 0, ticketsClosed: 0, previousMembers: null }, { official: false, members: 50 }));
+  it("leaves out the champions' note without them, and empty sections", () => {
+    const embed = embedOf(recapPost(view, WEEK, { ...full, challenge: null, lfgPosts: 0, ticketsClosed: 0, previousMembers: null }, { champions: false, members: 50 }));
     const text = (embed.fields ?? []).map((f) => f.value).join("\n");
     expect(text).not.toContain("Snap");
     expect(text).not.toContain("Monday morning");
@@ -79,7 +79,7 @@ describe("weekly recap post", () => {
   });
 
   it("says the week was quiet when nothing happened", () => {
-    const embed = embedOf(recapPost(view, WEEK, empty, { official: false, members: null }));
+    const embed = embedOf(recapPost(view, WEEK, empty, { champions: false, members: null }));
     expect(embed.fields ?? []).toHaveLength(0);
     expect(embed.description).toContain("quiet week");
   });
@@ -141,7 +141,7 @@ describe("weekly recap manager", () => {
       discord,
       ownsChannel: async () => opts.owns ?? true,
       siteUrl: "https://mlbbdex.com",
-      supportGuildId: OFFICIAL,
+      championGuilds: async () => [OFFICIAL],
       now: () => now,
     });
     return { s, manager, setNow: (iso: string) => (now = at(iso)) };
@@ -156,9 +156,9 @@ describe("weekly recap manager", () => {
     await manager.tick();
     expect(s.posted).toHaveLength(2);
     expect(s.done.get(recapKey(GUILD, WEEK))).toEqual({ messageId: "m1", members: 120 });
-    // The challenge only in the official server.
-    expect(JSON.stringify(s.posted[0]!.body)).not.toContain("Snap");
-    expect(JSON.stringify(s.posted[1]!.body)).toContain("Snap");
+    // The champions' note only where the weekly champions are posted.
+    expect(JSON.stringify(s.posted[0]!.body)).not.toContain("Monday morning");
+    expect(JSON.stringify(s.posted[1]!.body)).toContain("Monday morning");
   });
 
   it("does nothing outside the window, nor for a server already claimed", async () => {

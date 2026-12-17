@@ -33,7 +33,7 @@ import { memberBadge, type BadgeRole } from "../managers/onboarding.js";
 import { errorLabel } from "../managers/poster.js";
 
 /**
- * `/lfg`, the official server's "looking for group" post, and its buttons
+ * `/lfg`, the "looking for group" post, and its buttons
  * (`lfg:join`, `lfg:leave`, `lfg:voice`, `lfg:close`). The rules and the
  * persistence are `LfgManager`'s (`managers/lfg.ts`); this reads Discord's
  * side: options, the member's roles, permissions, and answers.
@@ -63,7 +63,6 @@ export const lfg: Command = {
   key: "lfg",
   ephemeral: true,
   guildOnly: true,
-  supportOnly: true,
   data: () =>
     slash("lfg", { guildOnly: true })
       .addStringOption(choiceOption("lfg", "mode", "lfgMode", LFG_MODES, true))
@@ -161,7 +160,7 @@ export const lfgButtons: ComponentHandler = {
   async handle(interaction: ButtonInteraction | StringSelectMenuInteraction, ctx, args) {
     const action = args[0] as LfgAction | undefined;
     const community = ctx.services.community;
-    if (!interaction.isButton() || !action || !LFG_ACTIONS.includes(action) || args.length !== 1 || !community || !interaction.inCachedGuild() || interaction.guildId !== community.guildId) {
+    if (!interaction.isButton() || !action || !LFG_ACTIONS.includes(action) || args.length !== 1 || !community || !interaction.inCachedGuild()) {
       await interaction.reply({ content: ctx.t("ui.lfg.refused.unknown"), flags: MessageFlags.Ephemeral });
       return;
     }

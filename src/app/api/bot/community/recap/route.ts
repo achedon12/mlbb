@@ -11,8 +11,8 @@ import { isValidDay, shiftDay } from "@/lib/quiz";
  * A server's week, for the bot's Sunday recap: `?guild=&week=YYYY-MM-DD`
  * (its Monday) `&from=&to=` (the week in Paris, epoch ms). Per server: the
  * daily games podium, `/lfg` posts, tickets closed, last week's member
- * count. For everyone: the best predictors, the official server's challenge
- * winner, the most picked hero in ranked.
+ * count, its weekly challenge winner. For everyone: the best predictors,
+ * the most picked hero in ranked.
  */
 export const dynamic = "force-dynamic";
 
@@ -48,7 +48,7 @@ export async function GET(request: Request) {
           match: { select: { winner: true, scoreA: true, scoreB: true } },
         },
       }),
-      db().weeklyChallenge.findUnique({ where: { week }, select: { closedAt: true, winnerId: true, winnerVotes: true } }),
+      db().weeklyChallenge.findUnique({ where: { guildId_week: { guildId: guild, week } }, select: { closedAt: true, winnerId: true, winnerVotes: true } }),
       db().commandLog.count({ where: { command: "lfg", guildId: guild, ok: true, createdAt: range } }),
       db().supportTicket.count({ where: { guildId: guild, status: { in: ["closed", "deleted"] }, closedAt: range } }),
       db().communityRecord.findUnique({ where: { key: recapKey(guild, shiftDay(week, -7)) }, select: { data: true } }),
@@ -57,7 +57,7 @@ export async function GET(request: Request) {
     let winner: { discordUserId: string; discordUserName: string; votes: number } | null = null;
     if (challenge?.closedAt && challenge.winnerId) {
       const entry = await db().weeklyChallengeEntry.findUnique({
-        where: { week_discordUserId: { week, discordUserId: challenge.winnerId } },
+        where: { guildId_week_discordUserId: { guildId: guild, week, discordUserId: challenge.winnerId } },
         select: { discordUserName: true },
       });
       winner = { discordUserId: challenge.winnerId, discordUserName: entry?.discordUserName ?? "", votes: challenge.winnerVotes ?? 0 };

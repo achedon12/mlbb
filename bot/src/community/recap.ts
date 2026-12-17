@@ -30,9 +30,9 @@ export function recapRange(week: string, now: number): { from: number; to: numbe
   return { from: parisInstant(week, 0), to: Math.min(now, parisInstant(shiftDay(week, 7), 0)) };
 }
 
-/** Where the recap goes: the official server also gets its challenge and champions' role. */
+/** Where the recap goes: a server with the weekly champions gets a word about their podium. */
 export interface RecapPlace {
-  official: boolean;
+  champions: boolean;
   /** The server's member count now, when Discord said. */
   members: number | null;
 }
@@ -47,7 +47,7 @@ export function recapPost(view: View, week: string, recap: WeeklyRecap, place: R
 
   if (recap.leaders.length) {
     const lines = recap.leaders.map((e) => `${medal(e.rank)} ${plain(e.discordUserName)} · ${t("community.recap.points", { points: e.points })}`);
-    const note = place.official ? [t("community.recap.dailyNote")] : [];
+    const note = place.champions ? [t("community.recap.dailyNote")] : [];
     fields.push({ name: t("community.recap.dailyTitle"), value: [...lines, ...note].join("\n") });
   }
   if (recap.predictors.length) {
@@ -56,7 +56,7 @@ export function recapPost(view: View, week: string, recap: WeeklyRecap, place: R
     );
     fields.push({ name: t("community.recap.predictionsTitle"), value: lines.join("\n") });
   }
-  if (recap.challenge && place.official) {
+  if (recap.challenge) {
     const name = recap.challenge.discordUserName ? plain(recap.challenge.discordUserName) : `<@${recap.challenge.discordUserId}>`;
     fields.push({ name: t("community.recap.challengeTitle"), value: t("community.recap.challengeLine", { name, votes: recap.challenge.votes === 1 ? t("community.recap.vote") : t("community.recap.votes", { count: recap.challenge.votes }) }) });
   }

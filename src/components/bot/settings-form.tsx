@@ -3,10 +3,9 @@
 import { CalendarClock, Hand, Megaphone, RotateCcw, Send, UserPlus } from "lucide-react";
 import { useId, useState } from "react";
 import { AutoRolesFieldset, type AutoRoleChoice } from "@/components/bot/auto-roles-fieldset";
+import { communityInput, communitySections, CommunitySections, type CommunityValue } from "@/components/bot/community-sections";
 import {
-  FIELD,
   HELP,
-  LABEL,
   Notice,
   PRIMARY,
   SECONDARY,
@@ -16,6 +15,7 @@ import {
   useToasts,
   type SectionState,
 } from "@/components/bot/dashboard-ui";
+import { channelOptions, Select, send, type Notify } from "@/components/bot/form-controls";
 import { GreetingsFieldset, type GreetingSample } from "@/components/bot/greetings-fieldset";
 import { useT } from "@/i18n/provider";
 import {
@@ -61,6 +61,7 @@ function toInput(view: GuildSettingsView): SettingsInput {
     welcome: { channelId: view.welcome.channelId, message: view.welcome.message },
     goodbye: { channelId: view.goodbye.channelId, message: view.goodbye.message },
     autoRoles: { roleIds: view.autoRoles.roleIds, botRoleIds: view.autoRoles.botRoleIds },
+    ...communityInput(view),
   };
 }
 
@@ -68,21 +69,6 @@ const failingOf = (view: GuildSettingsView): Failing => ({
   channels: new Set([...ANNOUNCEMENT_TYPES, ...GREETING_KINDS].filter((key) => view[key].failing)),
   autoRoles: view.autoRoles.failing ? (view.autoRoles.failReason ?? "bot") : null,
 });
-
-async function send(url: string, method: "PUT" | "POST", body: unknown): Promise<Response | null> {
-  try {
-    return await fetch(url, {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-      credentials: "same-origin",
-    });
-  } catch {
-    return null;
-  }
-}
-
-type Notify = (kind: "ok" | "error", text: string) => void;
 
 /** `greeting`: test the welcome or goodbye message, with the text as it stands in the form. */
 function TestButton({
@@ -122,46 +108,6 @@ function TestButton({
   );
 }
 
-function Select({
-  id,
-  label,
-  labelClass,
-  value,
-  disabled,
-  onChange,
-  children,
-}: {
-  id: string;
-  label: string;
-  labelClass?: string;
-  value: string;
-  disabled?: boolean;
-  onChange: (value: string) => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="min-w-0">
-      <label htmlFor={id} className={cn(LABEL, labelClass)}>
-        {label}
-      </label>
-      <select id={id} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)} className={cn(FIELD, "mt-1.5")}>
-        {children}
-      </select>
-    </div>
-  );
-}
-
-const channelOptions = (channels: Channel[], none: string) => (
-  <>
-    <option value="">{none}</option>
-    {channels.map((c) => (
-      <option key={c.id} value={c.id}>
-        #{c.name}
-      </option>
-    ))}
-  </>
-);
-
 /** The section index: where each part is, and whether it is on. */
 function SectionIndex({ items }: { items: { id: string; title: string; state?: SectionState }[] }) {
   const t = useT();
@@ -199,12 +145,18 @@ export function SettingsForm({
   autoRoles,
   sample,
   extraSections = [],
+  categories = [],
+  textChannels = [],
 }: {
   guildId: string;
   initial: GuildSettingsView;
   channels: Channel[];
-  /** Roles an announcement may mention. */
+  /** Roles an announcement may mention (also the tickets' staff role). */
   roles: Channel[];
+  /** Category channels, for the tickets and `/lfg` voice channels. */
+  categories?: Channel[];
+  /** Plain text channels, for patch threads. */
+  textChannels?: Channel[];
   /** Every role, with whether the bot may give it, and its Manage Roles. */
   autoRoles: { roles: AutoRoleChoice[]; manageRoles: boolean };
   /** Who and what the welcome preview shows: the signed-in user, this server. */
@@ -272,7 +224,8 @@ export function SettingsForm({
     { id: "greetings", title: t("pages.botUI.greetingsTitle"), state: greetingsState },
     { id: "auto-roles", title: t("pages.botUI.autoRolesTitle"), state: autoRolesState },
   ];
-  const index = [...sections, ...extraSections];
+  const community = communityInput(value as Parameters<typeof communityInput>[0]);
+  const index = [...sections, ...communitySections(t, community), ...extraSections];
   const section = (id: string) => sections.find((s) => s.id === id)!;
 
   return (
@@ -436,6 +389,17 @@ export function SettingsForm({
             onChange={(next) => setValue((v) => ({ ...v, autoRoles: next }))}
           />
         </Section>
+
+        <CommunitySections
+          guildId={guildId}
+          value={community}
+          onChange={(patch: Partial<CommunityValue>) => setValue((v) => ({ ...v, ...patch }))}
+          channels={channels}
+          textChannels={textChannels}
+          categories={categories}
+          roles={roles}
+          notify={push}
+        />
 
         <div className="sticky bottom-0 z-40 -mx-4 border-t border-night-700 bg-night-950/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:mx-0 sm:border-x">
           <div className="flex flex-wrap items-center gap-3">

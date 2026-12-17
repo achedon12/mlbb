@@ -5,11 +5,12 @@ import { NotFoundError } from "./http.js";
 import { anyBody, snowflake, unwrap } from "./schemas.js";
 
 /**
- * The official server's support settings and tickets, on the site
- * (`/api/bot/guilds/:id/support`, `/api/bot/guilds/:id/tickets`). Only the
- * bot writes them (its `/staff` command, the tickets' buttons, the patch
- * threads), so the cache is updated by its own writes. Pulls nothing of
- * discord.js: the site's own tests run it against the real routes.
+ * A server's support settings and tickets, on the site
+ * (`/api/bot/guilds/:id/support`, `/api/bot/guilds/:id/tickets`). The bot
+ * writes them (`/staff`, the tickets' buttons, the patch threads) and so
+ * does the dashboard, which asks the shard to forget its copy (`forget`).
+ * Pulls nothing of discord.js: the site's own tests run it against the
+ * real routes.
  */
 
 /** The kinds of tickets the panel offers, as the site stores them. */
@@ -26,7 +27,7 @@ export const supportSettings = unwrap(
     ticketLogChannelId: snowflake.nullable().catch(null),
     ticketDmTranscript: z.boolean().catch(false),
     patchThreadChannelId: snowflake.nullable().catch(null),
-    patchThreadsOff: z.boolean().catch(false),
+    patchThreadsOff: z.boolean().catch(true),
     patchThreadVersion: z.string().max(40).nullable().catch(null),
   }),
 );
@@ -38,7 +39,8 @@ export const DEFAULT_SUPPORT: SupportSettings = {
   ticketLogChannelId: null,
   ticketDmTranscript: false,
   patchThreadChannelId: null,
-  patchThreadsOff: false,
+  // Opt-in, with `/staff patch` or the dashboard.
+  patchThreadsOff: true,
   patchThreadVersion: null,
 };
 
@@ -91,7 +93,7 @@ export const ticketList = unwrap(
 const SETTINGS_TTL_MS = 2 * 60 * 1000;
 
 export class SupportApi {
-  private readonly cache = new TtlCache<SupportSettings>(SETTINGS_TTL_MS, 10);
+  private readonly cache = new TtlCache<SupportSettings>(SETTINGS_TTL_MS, 5_000);
 
   constructor(private readonly site: SiteRequester) {}
 
@@ -108,6 +110,11 @@ export class SupportApi {
     const loaded = await this.load(guildId);
     this.cache.set(guildId, loaded);
     return loaded;
+  }
+
+  /** The dashboard saved this server: read again next time. */
+  forget(guildId: string): void {
+    this.cache.delete(guildId);
   }
 
   async update(guildId: string, patch: SupportPatch): Promise<SupportSettings> {

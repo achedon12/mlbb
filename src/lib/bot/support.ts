@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 /**
- * The official server's support tickets and patch discussion threads, set
- * and used by the bot only (its `/staff` command, its ticket buttons, its
+ * A server's support tickets and patch discussion threads, set by the bot
+ * (`/staff`) or the dashboard and used by the bot (its ticket buttons, its
  * patch announcements): the channels and the staff role it uses, and the
  * tickets it keeps across restarts. Pure module, no database.
  */
@@ -46,7 +46,8 @@ export const SUPPORT_DEFAULTS: SupportView = {
   ticketLogChannelId: null,
   ticketDmTranscript: false,
   patchThreadChannelId: null,
-  patchThreadsOff: false,
+  // Opt-in: a server turns them on with `/staff patch` or the dashboard.
+  patchThreadsOff: true,
   patchThreadVersion: null,
 };
 
@@ -58,7 +59,7 @@ export function supportView(row: Partial<SupportView> | null): SupportView {
     ticketLogChannelId: row?.ticketLogChannelId ?? null,
     ticketDmTranscript: row?.ticketDmTranscript ?? false,
     patchThreadChannelId: row?.patchThreadChannelId ?? null,
-    patchThreadsOff: row?.patchThreadsOff ?? false,
+    patchThreadsOff: row?.patchThreadsOff ?? true,
     patchThreadVersion: row?.patchThreadVersion ?? null,
   };
 }

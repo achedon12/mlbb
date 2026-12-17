@@ -80,18 +80,23 @@ const role = z.object({
 });
 /** A voice channel, for the temporary voice hub pickers. */
 const voiceChannel = z.object({ id: snowflake, name, category: name.nullable().default(null) });
+/** A category channel, for the tickets and `/lfg` voice pickers. */
+const category = z.object({ id: snowflake, name });
 export type BotChannel = z.infer<typeof channel>;
 export type BotRole = z.infer<typeof role>;
 export type BotVoiceChannel = z.infer<typeof voiceChannel>;
+export type BotCategory = z.infer<typeof category>;
 /**
  * `manageChannels` and `moveMembers`: what temporary voice channels need.
- * An older bot sends neither and no voice channel: the section shows none.
+ * An older bot sends neither and no voice channel (nor category): the
+ * sections show none.
  */
 export type GuildLists = {
   channels: BotChannel[];
   roles: BotRole[];
   manageRoles: boolean;
   voiceChannels: BotVoiceChannel[];
+  categories: BotCategory[];
   manageChannels: boolean;
   moveMembers: boolean;
 };
@@ -180,6 +185,7 @@ export const guildChannels = (config: BotConfig, guild: string): Promise<GuildLi
       roles: z.array(role).max(250),
       manageRoles: z.boolean().default(false),
       voiceChannels: z.array(voiceChannel).max(500).default([]),
+      categories: z.array(category).max(500).default([]),
       manageChannels: z.boolean().default(false),
       moveMembers: z.boolean().default(false),
     }),
@@ -231,6 +237,18 @@ export const testPost = (config: BotConfig, guildId: string, channelId: string, 
     guildId,
     channelId,
     ...greeting,
+  });
+
+/** The panels the dashboard can post: the ticket panel, the welcome role pickers. */
+export const PANEL_KINDS = ["tickets", "onboarding"] as const;
+export type PanelKind = (typeof PANEL_KINDS)[number];
+
+/** Posts a panel in a channel of the server; `categories`: the ticket panel's category menu. */
+export const postPanel = (config: BotConfig, guild: string, kind: PanelKind, channelId: string, categories = true) =>
+  call(config, "POST", `/internal/guilds/${idOf(guild)}/panel`, z.object({ ok: z.boolean(), error: z.string().max(300).optional() }), {
+    kind,
+    channelId,
+    categories,
   });
 
 export const flushAnnouncements = (config: BotConfig) => call(config, "POST", "/internal/announcements/flush", z.unknown(), {});

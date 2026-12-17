@@ -11,7 +11,6 @@ import {
   type Message,
   type TextChannel,
 } from "discord.js";
-import type { Config } from "../config.js";
 import { log } from "../log.js";
 import { errorLabel } from "../managers/poster.js";
 import { retryStartup } from "../managers/startup-retry.js";
@@ -32,17 +31,17 @@ import {
   type TicketActor,
   type TranscriptMessage,
 } from "../managers/tickets.js";
+import { activeCommunityGuilds } from "../site/community.js";
 import { SupportApi, type SupportSettings } from "../site/support.js";
 import type { SiteClient } from "../site/internal-api.js";
 import { MemberRateLimit } from "./role-menus.js";
 
 /**
- * The official server's support tickets, wired to a shard: on only when
- * `SUPPORT_GUILD_ID` and the site are configured, and acting in that one
- * server (its commands registered there alone, every other server's click
- * ignored), like the community features of `discord/community.ts`.
+ * Support tickets, wired to a shard, in every server it holds: on whenever
+ * the site is configured; a server sets them up with `/staff tickets` or
+ * the dashboard.
  *
- * Permissions the bot needs there: Manage Channels and Manage Roles on the
+ * Permissions the bot needs in a server: Manage Channels and Manage Roles on the
  * tickets' category (to create the private channels and set who sees
  * them), View Channel / Send Messages / Embed Links / Attach Files / Read
  * Message History in it and in the log channel. A missing one costs a log
@@ -50,7 +49,6 @@ import { MemberRateLimit } from "./role-menus.js";
  */
 
 export interface Support {
-  guildId: string;
   api: SupportApi;
   tickets: TicketManager;
   /** Members per window: opening tickets, clicking their buttons. */
@@ -60,14 +58,12 @@ export interface Support {
   messageContent: boolean;
 }
 
-export function createSupport(client: Client, config: Config, site: SiteClient | null): Support | null {
-  const guildId = config.SUPPORT_GUILD_ID;
-  if (!guildId || !site) return null;
+export function createSupport(client: Client, site: SiteClient | null): Support | null {
+  if (!site) return null;
   const api = new SupportApi(site);
   const tickets = new TicketManager({
-    guildId,
     store: { list: (id) => api.tickets(id), save: (id, ticket) => api.saveTicket(id, ticket) },
-    exists: (channelId) => client.guilds.cache.get(guildId)?.channels.cache.has(channelId) ?? false,
+    exists: (guildId, channelId) => client.guilds.cache.get(guildId)?.channels.cache.has(channelId) ?? false,
     async deleteChannel(channelId) {
       try {
         await client.rest.delete(Routes.channel(channelId), { reason: TICKET_REASON });
@@ -81,7 +77,6 @@ export function createSupport(client: Client, config: Config, site: SiteClient |
     },
   });
   return {
-    guildId,
     api,
     tickets,
     openLimit: new MemberRateLimit(TICKET_OPEN_MAX, TICKET_OPEN_WINDOW_MS, 5_000),
@@ -91,11 +86,11 @@ export function createSupport(client: Client, config: Config, site: SiteClient |
 }
 
 /**
- * After the shard is ready, in the shard holding the official server only:
- * the open tickets restored, the closed ones deleted when due. Never throws.
+ * After the shard is ready: the open tickets of its servers restored, the
+ * closed ones deleted when due. Never throws.
  */
-export async function startSupport(client: Client, support: Support | null): Promise<void> {
-  if (!support || !client.guilds.cache.has(support.guildId)) return;
+export async function startSupport(client: Client, support: Support | null, site: SiteClient | null): Promise<void> {
+  if (!support || !site) return;
   try {
     const app = await client.application?.fetch();
     const flags = app?.flags?.bitfield ?? 0;
@@ -105,7 +100,10 @@ export async function startSupport(client: Client, support: Support | null): Pro
     log.warn("tickets: application flags not read", { error: errorLabel(error) });
   }
   // In the background: during a deploy the site restarts too, so the read is tried again until it works.
-  void retryStartup("tickets restore", () => support.tickets.restore());
+  void retryStartup("tickets restore", async () => {
+    const { tickets } = await activeCommunityGuilds(site);
+    for (const guildId of tickets) if (client.guilds.cache.has(guildId)) await support.tickets.restore(guildId);
+  });
 }
 
 /** Staff: the configured role, or Manage Server. Owner: who opened it. */

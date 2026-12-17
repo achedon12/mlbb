@@ -174,6 +174,8 @@ export default async function GuildPage({ params }: Params) {
               initial={view}
               channels={lists.channels.map(({ id, name }) => ({ id, name }))}
               roles={mentionableRoles(lists.roles).map(({ id, name }) => ({ id, name }))}
+              categories={lists.categories}
+              textChannels={lists.channels.filter((c) => c.type === "text").map(({ id, name }) => ({ id, name }))}
               autoRoles={{ roles: roleChoices, manageRoles: lists.manageRoles }}
               sample={{ user: user.name, avatarUrl: discordImage("avatars", user.id, user.avatar, 128), server: guild.name, count: guild.memberCount }}
               extraSections={[
