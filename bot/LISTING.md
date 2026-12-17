@@ -35,11 +35,11 @@ One version for every list (top.gg caps it at 200 characters,
 discordbotlist.com and discord.bots.gg at less in their cards: the second
 one is for those).
 
-> The Mobile Legends (MLBB) Discord bot: hero builds and counters from ranked games, live tier list, patch notes, skin alerts and a daily MLBBdle. 100% free, 5 languages.
+> The Mobile Legends (MLBB) Discord bot: hero builds and counters from ranked games, live tier list, patch notes, skin alerts and a daily MLBBdle. 100% free, in English.
 
 (168 characters.)
 
-> Mobile Legends bot: MLBB builds, counters, tier list, patch notes and daily MLBBdle. Free, 5 languages.
+> Mobile Legends bot: MLBB builds, counters, tier list, patch notes and daily MLBBdle. Free, in English.
 
 (103 characters.)
 
@@ -103,10 +103,10 @@ plus a daily hero-guessing game for your community.
 No premium tier, no vote lock, no paywall: every command and every feature is free for
 every server.
 
-## 🌍 Five languages
+## 🌍 In English
 
-English, French, Italian, Spanish and Indonesian. Commands appear in your Discord
-language; replies follow the language set for the server, or each member's own.
+Commands, replies and posts are in English, on every server. The MLBBDex website
+itself is available in nine languages.
 
 ## 🔒 Privacy and permissions
 
@@ -152,7 +152,7 @@ and quiz, with a leaderboard for your server.
 
 ![Tier list](https://mlbbdex.com/bot/screenshot-tierlist.webp)
 
-**100% free** (no premium, no vote lock) · **5 languages** (EN, FR, IT, ES, ID) ·
+**100% free** (no premium, no vote lock) · **In English** ·
 **No Administrator permission** · [Support server](https://discord.gg/mw5RzvkkU3) ·
 [Privacy](https://mlbbdex.com/en/bot/privacy)
 ```
@@ -181,7 +181,7 @@ events, Advance Server and esports results
 ![Hero sheet](https://mlbbdex.com/bot/screenshot-hero.webp)
 
 - Builds and counters measured on ranked games, refreshed daily
-- 100% free, in English, French, Italian, Spanish and Indonesian
+- 100% free, in English
 - No Administrator permission, never reads messages
 - Support: https://discord.gg/mw5RzvkkU3 · Privacy: https://mlbbdex.com/en/bot/privacy
 ```

@@ -2,11 +2,10 @@ import { describe, expect, it } from "vitest";
 import { COMMANDS } from "../src/commands/index.js";
 import { exampleLine, HELP_CATEGORIES, HELP_ORDER, helpComponents, helpEmbed, parseHelpPage, type HelpLinks } from "../src/commands/help.js";
 import { FAMILIES, FAMILY_COLORS, makeView } from "../src/embeds/common.js";
-import { LOCALES, t } from "../src/i18n/index.js";
+import { t } from "../src/i18n/index.js";
 
 const SITE = "https://mlbbdex.com";
-const en = makeView("en", SITE, "help");
-const fr = makeView("fr", SITE, "help");
+const en = makeView(SITE, "help");
 const links: HelpLinks = {
   invite: "https://discord.com/oauth2/authorize?client_id=1571083624789581834",
   support: "https://discord.gg/mw5RzvkkU3",
@@ -21,25 +20,23 @@ describe("/help categories", () => {
     expect(new Set(HELP_ORDER).size).toBe(HELP_ORDER.length);
   });
 
-  it("every category and example exists in every language", () => {
-    for (const locale of LOCALES) {
-      for (const c of HELP_CATEGORIES) {
-        expect(t(locale, `ui.help.categories.${c.key}`)).not.toMatch(/^ui\./);
-        for (const e of c.commands) {
-          for (const [option, value] of e.example ?? []) {
-            expect(t(locale, `commands.${e.key}.options.${option}.name`), `${locale} ${e.key}.${option}`).not.toMatch(/^commands\./);
-            if (value.startsWith("choices.")) expect(t(locale, value), value).not.toBe(value);
-          }
+  it("every category and example has its text", () => {
+    for (const c of HELP_CATEGORIES) {
+      expect(t(`ui.help.categories.${c.key}`)).not.toMatch(/^ui\./);
+      for (const e of c.commands) {
+        for (const [option, value] of e.example ?? []) {
+          expect(t(`commands.${e.key}.options.${option}.name`), `${e.key}.${option}`).not.toMatch(/^commands\./);
+          if (value.startsWith("choices.")) expect(t(value), value).not.toBe(value);
         }
       }
     }
   });
 
-  it("examples use the reader's command and option names, and translated choices", () => {
+  it("examples use the command and option names, and the choices' labels", () => {
     const build = HELP_CATEGORIES[0]!.commands.find((e) => e.key === "build")!;
     expect(exampleLine(en, build)).toBe("/build hero:Chou rank:Mythical Glory");
     const nickname = HELP_CATEGORIES.find((c) => c.key === "tools")!.commands[0]!;
-    expect(exampleLine(fr, nickname)).toBe(`/${t("fr", "commands.nickname.name")} ${t("fr", "commands.nickname.options.text.name")}:Shadow ${t("fr", "commands.nickname.options.style.name")}:${t("fr", "choices.style.fraktur")}`);
+    expect(exampleLine(en, nickname)).toBe(`/nickname text:Shadow style:${t("choices.style.fraktur")}`);
     expect(exampleLine(en, { key: "quiz" })).toBe("/quiz");
   });
 
@@ -53,10 +50,10 @@ describe("/help categories", () => {
   });
 
   it("a category page shows each command's description and example, in its family's colour", () => {
-    const json = helpEmbed(fr, "meta").toJSON();
-    expect(json.title).toBe("📊 Méta");
+    const json = helpEmbed(en, "meta").toJSON();
+    expect(json.title).toBe("📊 Meta");
     expect(json.color).toBe(FAMILY_COLORS.meta);
-    expect(json.fields?.map((f) => f.name)).toEqual(["/tierlist", "/counter", "/compare"].map((n) => `/${t("fr", `commands.${n.slice(1)}.name`)}`));
+    expect(json.fields?.map((f) => f.name)).toEqual(["/tierlist", "/counter", "/compare"]);
     for (const f of json.fields ?? []) expect(f.value).toMatch(/\n`\/.+`$/);
   });
 

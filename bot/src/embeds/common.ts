@@ -1,5 +1,5 @@
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, escapeMarkdown } from "discord.js";
-import { formatPercent, translator, type Locale, type Translator } from "../i18n/index.js";
+import { formatPercent, t, type Translator } from "../i18n/index.js";
 import { assetUrl, dexImage, siteLink, type DexPose } from "../links.js";
 
 /** Site palette (`src/app/globals.css`): gold for the brand, the rest by meaning. */
@@ -40,9 +40,8 @@ export const FAMILY_COLORS: Record<Family, number> = {
  */
 export const FOOTER_ICON = "/icons/icon-192.png?v=2";
 
-/** What an embed builder needs: the language, its texts, and how to link to the site. */
+/** What an embed builder needs: its texts, and how to link to the site. */
 export interface View {
-  locale: Locale;
   t: Translator;
   link: (path: string) => string;
   asset: (path: string | null | undefined) => string | undefined;
@@ -51,13 +50,12 @@ export interface View {
   dex: (pose: DexPose) => string;
 }
 
-export function makeView(locale: Locale, siteUrl: string, campaign?: string): View {
+export function makeView(siteUrl: string, campaign?: string): View {
   return {
-    locale,
-    t: translator(locale),
-    link: (path) => siteLink(siteUrl, locale, path, campaign),
+    t,
+    link: (path) => siteLink(siteUrl, path, campaign),
     asset: (path) => assetUrl(siteUrl, path),
-    percent: (value) => formatPercent(locale, value),
+    percent: formatPercent,
     dex: (pose) => dexImage(pose, siteUrl),
   };
 }

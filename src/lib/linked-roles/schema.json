@@ -3,65 +3,30 @@
     "type": 2,
     "key": "rank_tier",
     "name": "Rank",
-    "name_localizations": { "fr": "Rang", "it": "Rango", "es-ES": "Rango", "id": "Rank" },
-    "description": "Current rank, at least: 1 Warrior, 2 Elite, 3 Master, 4 Grandmaster, 5 Epic, 6 Legend, 7 Mythic, 8 Honor, 9 Glory, 10 Immortal",
-    "description_localizations": {
-      "fr": "Rang actuel, au moins : 1 Guerrier, 2 Élite, 3 Maître, 4 Grand Maître, 5 Épique, 6 Légende, 7 Mythique, 8 Honneur, 9 Gloire, 10 Immortel",
-      "it": "Rango attuale, almeno: 1 Warrior, 2 Elite, 3 Master, 4 Grandmaster, 5 Epic, 6 Legend, 7 Mythic, 8 Honor, 9 Glory, 10 Immortal",
-      "es-ES": "Rango actual, como mínimo: 1 Guerrero, 2 Élite, 3 Maestro, 4 Gran Maestro, 5 Épico, 6 Leyenda, 7 Mítico, 8 Honor, 9 Gloria, 10 Inmortal",
-      "id": "Rank saat ini, minimal: 1 Warrior, 2 Elite, 3 Master, 4 Grandmaster, 5 Epic, 6 Legend, 7 Mythic, 8 Honor, 9 Glory, 10 Immortal"
-    }
+    "description": "Current rank, at least: 1 Warrior, 2 Elite, 3 Master, 4 Grandmaster, 5 Epic, 6 Legend, 7 Mythic, 8 Honor, 9 Glory, 10 Immortal"
   },
   {
     "type": 2,
     "key": "mythic_points",
     "name": "Mythic points",
-    "name_localizations": { "fr": "Points mythiques", "it": "Punti Mythic", "es-ES": "Puntos míticos", "id": "Poin Mythic" },
-    "description": "Mythic points (stars since Mythic), at least. 0 below Mythic",
-    "description_localizations": {
-      "fr": "Points mythiques (étoiles depuis Mythique), au moins. 0 sous Mythique",
-      "it": "Punti Mythic (stelle da Mythic), almeno. 0 sotto Mythic",
-      "es-ES": "Puntos míticos (estrellas desde Mítico), como mínimo. 0 por debajo de Mítico",
-      "id": "Poin Mythic (bintang sejak Mythic), minimal. 0 di bawah Mythic"
-    }
+    "description": "Mythic points (stars since Mythic), at least. 0 below Mythic"
   },
   {
     "type": 3,
     "key": "main_lane",
     "name": "Main lane",
-    "name_localizations": { "fr": "Voie principale", "it": "Corsia principale", "es-ES": "Línea principal", "id": "Lane utama" },
-    "description": "Lane of the most played heroes this season: 1 Gold, 2 EXP, 3 Mid, 4 Jungle, 5 Roam",
-    "description_localizations": {
-      "fr": "Voie des héros les plus joués de la saison : 1 Or, 2 EXP, 3 Mid, 4 Jungle, 5 Roam",
-      "it": "Corsia degli eroi più giocati della stagione: 1 Gold, 2 EXP, 3 Mid, 4 Jungle, 5 Roam",
-      "es-ES": "Línea de los héroes más jugados de la temporada: 1 Oro, 2 EXP, 3 Medio, 4 Jungla, 5 Roam",
-      "id": "Lane hero yang paling sering dimainkan musim ini: 1 Gold, 2 EXP, 3 Mid, 4 Jungle, 5 Roam"
-    }
+    "description": "Lane of the most played heroes this season: 1 Gold, 2 EXP, 3 Mid, 4 Jungle, 5 Roam"
   },
   {
     "type": 2,
     "key": "season_matches",
     "name": "Matches this season",
-    "name_localizations": { "fr": "Parties de la saison", "it": "Partite della stagione", "es-ES": "Partidas de la temporada", "id": "Pertandingan musim ini" },
-    "description": "Matches played this season, at least",
-    "description_localizations": {
-      "fr": "Parties jouées cette saison, au moins",
-      "it": "Partite giocate in questa stagione, almeno",
-      "es-ES": "Partidas jugadas esta temporada, como mínimo",
-      "id": "Pertandingan yang dimainkan musim ini, minimal"
-    }
+    "description": "Matches played this season, at least"
   },
   {
     "type": 2,
     "key": "win_rate",
     "name": "Win rate (%)",
-    "name_localizations": { "fr": "Taux de victoire (%)", "it": "Percentuale di vittorie (%)", "es-ES": "Tasa de victorias (%)", "id": "Win rate (%)" },
-    "description": "Win rate this season, in percent, at least",
-    "description_localizations": {
-      "fr": "Taux de victoire de la saison, en pourcentage, au moins",
-      "it": "Percentuale di vittorie della stagione, almeno",
-      "es-ES": "Tasa de victorias de la temporada, en porcentaje, como mínimo",
-      "id": "Win rate musim ini, dalam persen, minimal"
-    }
+    "description": "Win rate this season, in percent, at least"
   }
 ]

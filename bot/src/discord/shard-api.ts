@@ -1,5 +1,4 @@
 import { ChannelType, PermissionFlagsBits, RESTJSONErrorCodes, type Client, type Guild } from "discord.js";
-import { fromDiscordLocale } from "../i18n/index.js";
 import {
   granterFacts,
   granterRefusal,
@@ -110,7 +109,6 @@ export function guildSummary(guild: Guild): GuildSummary {
     name: guild.name.slice(0, 100),
     icon: guild.icon,
     memberCount: guild.memberCount ?? 0,
-    locale: fromDiscordLocale(guild.preferredLocale) ?? "en",
   };
 }
 

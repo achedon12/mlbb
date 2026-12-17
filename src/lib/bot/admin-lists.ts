@@ -64,7 +64,6 @@ export interface ServerRow {
   name: string;
   icon: string | null;
   memberCount: number;
-  locale: string;
   joinedAt: Date;
   leftAt: Date | null;
   commands: number;
@@ -82,7 +81,7 @@ export async function listServers(query: ServerQuery, now = new Date()) {
     SELECT COUNT(*)::int AS "total" FROM "Guild" g LEFT JOIN "GuildSettings" s ON s."guildId" = g."id" ${filter}`;
   const page = Math.min(query.page, Math.max(1, Math.ceil(total / PAGE_SIZE)));
   const rows = await db().$queryRaw<ServerRow[]>`
-    SELECT g."id", g."name", g."icon", g."memberCount", g."locale", g."joinedAt", g."leftAt",
+    SELECT g."id", g."name", g."icon", g."memberCount", g."joinedAt", g."leftAt",
            COALESCE(c."n", 0)::int AS "commands", ${FAILING_SQL} AS "failing"
     FROM "Guild" g
     LEFT JOIN "GuildSettings" s ON s."guildId" = g."id"

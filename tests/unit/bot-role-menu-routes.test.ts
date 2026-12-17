@@ -77,7 +77,7 @@ vi.mock("@/lib/db", () => {
   return {
     databaseConfigured: () => true,
     db: () => ({
-      guild: { findUnique: vi.fn(async () => ({ id: GUILD, leftAt: null, locale: "fr" })) },
+      guild: { findUnique: vi.fn(async () => ({ id: GUILD, leftAt: null })) },
       roleMenu: {
         findFirst: vi.fn(async ({ where }: { where: Record<string, unknown> }) => store.menus.find((m) => matches(m, where)) ?? null),
         findMany: vi.fn(async ({ where }: { where: Record<string, unknown> }) => store.menus.filter((m) => matches(m, where))),
@@ -237,7 +237,6 @@ describe("role menu publish and delete", () => {
     expect(client.publishRoleMenu).toHaveBeenCalledWith(
       expect.anything(),
       GUILD,
-      "fr",
       expect.objectContaining({ id: 1, mode: "single", configuredBy: USER, options: [expect.objectContaining({ roleId: EPIC }), expect.anything()] }),
     );
     const row = store.menus[0]!;

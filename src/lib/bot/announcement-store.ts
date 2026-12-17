@@ -134,7 +134,7 @@ export async function pendingAnnouncements(now = new Date()) {
         ...(update ? [{ settings: { is: null } }, { settings: { is: { botUpdatesOff: false } } }] : []),
       ],
     },
-    select: { id: true, locale: true, joinedAt: true, settings: { select: TARGET_COLUMNS } },
+    select: { id: true, joinedAt: true, settings: { select: TARGET_COLUMNS } },
   });
   if (!guilds.length) return [];
   const deliveries = await db().delivery.findMany({
@@ -144,7 +144,7 @@ export async function pendingAnnouncements(now = new Date()) {
   const delivered = new Set(deliveries.map((d) => `${d.announcementId}|${d.guildId}`));
   return pendingTargets(
     announcements,
-    guilds.map((g) => ({ guildId: g.id, locale: g.locale, joinedAt: g.joinedAt, settings: (g.settings ?? {}) as GuildTarget["settings"] })),
+    guilds.map((g) => ({ guildId: g.id, joinedAt: g.joinedAt, settings: (g.settings ?? {}) as GuildTarget["settings"] })),
     delivered,
   ).map(({ announcement: a, targets }) => ({
     id: a.id,

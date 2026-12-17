@@ -11,7 +11,7 @@ import { canPostIn } from "../discord/community.js";
 import type { Command } from "../discord/types.js";
 import { baseEmbed, FAMILY_COLORS } from "../embeds/common.js";
 import { onboardingMessage } from "../embeds/onboarding.js";
-import { localizations, t } from "../i18n/index.js";
+import { t } from "../i18n/index.js";
 import { log } from "../log.js";
 import { errorLabel } from "../managers/poster.js";
 import type { CommunityPatch, CommunitySettings } from "../site/community.js";
@@ -33,29 +33,23 @@ type Sub = "lfg" | "welcome" | "panel" | "show";
 
 const sub = (name: Sub) => (s: SlashCommandSubcommandBuilder) =>
   s
-    .setName(t("en", `commands.community.sub.${name}.name`))
-    .setNameLocalizations(localizations(`commands.community.sub.${name}.name`))
-    .setDescription(t("en", `commands.community.sub.${name}.description`))
-    .setDescriptionLocalizations(localizations(`commands.community.sub.${name}.description`));
+    .setName(t(`commands.community.sub.${name}.name`))
+    .setDescription(t(`commands.community.sub.${name}.description`))
 
 const channelOption = (option: string, types: ChannelType[]) => (o: SlashCommandChannelOption) =>
   o
     .setName(optionName("community", option))
-    .setNameLocalizations(localizations(`commands.community.options.${option}.name`))
-    .setDescription(t("en", `commands.community.options.${option}.description`))
-    .setDescriptionLocalizations(localizations(`commands.community.options.${option}.description`))
+    .setDescription(t(`commands.community.options.${option}.description`))
     .addChannelTypes(...(types as never[]));
 
 const boolOption = (option: string) => (o: SlashCommandBooleanOption) =>
   o
     .setName(optionName("community", option))
-    .setNameLocalizations(localizations(`commands.community.options.${option}.name`))
-    .setDescription(t("en", `commands.community.options.${option}.description`))
-    .setDescriptionLocalizations(localizations(`commands.community.options.${option}.description`));
+    .setDescription(t(`commands.community.options.${option}.description`))
 
 const TEXT = [ChannelType.GuildText, ChannelType.GuildAnnouncement];
 
-const subName = (name: Sub) => t("en", `commands.community.sub.${name}.name`);
+const subName = (name: Sub) => t(`commands.community.sub.${name}.name`);
 
 export const community: Command = {
   key: "community",

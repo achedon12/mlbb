@@ -1,7 +1,6 @@
 import { CircleAlert, Search } from "lucide-react";
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { LocaleBar } from "@/components/admin/bot-parts";
 import { FlowColumns, Kpi } from "@/components/admin/charts";
 import { AdminShell, botAdmin, botAdminMetadata } from "@/components/admin/shell";
 import { Block, Panel, Problem, Waiting } from "@/components/admin/ui";
@@ -124,7 +123,6 @@ async function Servers({ t, f, query }: { t: T; f: AdminFormat; query: ServerQue
             },
             { key: "members", label: t("pages.botAdmin.memberCount"), cell: (g) => f.number(g.memberCount) },
             { key: "commands", label: t("pages.botAdmin.commands30"), cell: (g) => f.number(g.commands) },
-            { key: "locale", label: t("pages.botAdmin.language"), cell: (g) => f.language(g.locale) },
             { key: "joined", label: t("pages.botAdmin.joinedOn"), cell: (g) => f.fullDay(g.joinedAt) },
           ]}
         />
@@ -149,21 +147,18 @@ async function Movement({ t, f, locale }: { t: T; f: AdminFormat; locale: Locale
           <Kpi label={t("pages.botAdmin.joins")} value={f.number(stats.joins.current)} change={relativeChange(stats.joins)} {...tile} />
           <Kpi label={t("pages.botAdmin.leaves")} value={f.number(stats.leaves.current)} change={relativeChange(stats.leaves)} goodWhenUp={false} {...tile} />
         </dl>
-        <div className="grid gap-4 xl:grid-cols-2">
-          <Panel title={t("pages.botAdmin.flowTitle")}>
-            <FlowColumns
-              title={t("pages.botAdmin.flowTitle")}
-              rows={stats.flow}
-              labels={labels}
-              long={long}
-              format={f.number}
-              joinsLabel={t("pages.botAdmin.joins")}
-              leavesLabel={t("pages.botAdmin.leaves")}
-              empty={t("pages.botAdmin.chartEmpty")}
-            />
-          </Panel>
-          <LocaleBar t={t} f={f} locale={locale} title={t("pages.botAdmin.serverLocales")} rows={stats.locales} />
-        </div>
+        <Panel title={t("pages.botAdmin.flowTitle")}>
+          <FlowColumns
+            title={t("pages.botAdmin.flowTitle")}
+            rows={stats.flow}
+            labels={labels}
+            long={long}
+            format={f.number}
+            joinsLabel={t("pages.botAdmin.joins")}
+            leavesLabel={t("pages.botAdmin.leaves")}
+            empty={t("pages.botAdmin.chartEmpty")}
+          />
+        </Panel>
       </div>
     </Block>
   );

@@ -59,17 +59,14 @@ const data = () => new GameData("https://mlbbdex.com", siteFetch);
 const https = /^https:\/\//;
 
 describe("the bot's reading of the public API", () => {
-  it("reads the hero list, a hero, the items in every language, the patches and the rankings", async () => {
+  it("reads the hero list, a hero, the items in English, the patches and the rankings", async () => {
     const d = data();
     const heroes = await d.heroes();
     expect(heroes.length).toBeGreaterThan(100);
     const hero = await d.hero(heroes[0].slug);
     expect(hero?.slug).toBe(heroes[0].slug);
-    const en = await d.items("en");
-    const fr = await d.items("fr");
-    expect(en.length).toBe(fr.length);
-    // `?locale=` is honoured: at least one item reads differently in French.
-    expect(fr.some((item, i) => item.name !== en[i].name || item.passive !== en[i].passive)).toBe(true);
+    // The bot speaks English only: it reads the English items.
+    expect((await d.items()).length).toBeGreaterThan(50);
     expect((await d.patches()).length).toBeGreaterThan(0);
     expect((await d.rankings()).heroes.length).toBeGreaterThan(0);
   });
@@ -79,7 +76,7 @@ describe("the bot's reading of the public API", () => {
     const slug = Object.keys(counters)[0];
     expect(await d.counters(slug)).not.toBeNull();
     expect(await d.builds(slug)).not.toBeNull();
-    expect((await d.patch(patches[0].version, "fr"))?.version).toBe(patches[0].version);
+    expect((await d.patch(patches[0].version))?.version).toBe(patches[0].version);
   });
 
   it("reads the newest skins, with absolute https artwork", async () => {
@@ -93,12 +90,12 @@ describe("the bot's reading of the public API", () => {
   });
 
   it("reads the current and upcoming events, dated and linked", async () => {
-    const events = await data().events("fr");
+    const events = await data().events();
     expect(events).not.toBeNull();
     for (const e of events!) {
       expect(Number.isNaN(Date.parse(e.start!))).toBe(false);
       expect(Date.parse(e.end!)).toBeGreaterThan(Date.parse(e.start!));
-      expect(e.link).toMatch(/^https:\/\/.+\/fr\/events\/\d{4}-\d{2}$/);
+      expect(e.link).toMatch(/^https:\/\/.+\/en\/events\/\d{4}-\d{2}$/);
       if (e.image) expect(e.image).toMatch(https);
     }
   });
@@ -106,8 +103,8 @@ describe("the bot's reading of the public API", () => {
   it("reads the emblems and the spells under the slugs of the bot's catalog", async () => {
     const { EMBLEMS, SPELLS } = await import("../../bot/src/catalog");
     const d = data();
-    const emblems = await d.emblems("fr");
-    const spells = await d.spells("fr");
+    const emblems = await d.emblems();
+    const spells = await d.spells();
     expect(emblems).not.toBeNull();
     expect(spells).not.toBeNull();
     const emblemSlugs = new Set(emblems!.map((e) => e.slug));
@@ -124,7 +121,7 @@ describe("the bot's reading of the public API", () => {
     asked.length = 0;
     const d = data();
     await d.warm();
-    await Promise.all([d.newestSkins(), d.events("en"), d.emblems("en"), d.spells("en")]);
+    await Promise.all([d.newestSkins(), d.events(), d.emblems(), d.spells()]);
     expect(asked.length).toBeGreaterThan(0);
     for (const path of asked) expect(ROUTES.some(([p]) => p.test(path)), path).toBe(true);
   });

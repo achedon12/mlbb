@@ -1,5 +1,5 @@
 import { ChannelType, RESTJSONErrorCodes, Routes, type REST, type RESTPostAPIChannelMessageJSONBody } from "discord.js";
-import { t, type Locale } from "../i18n/index.js";
+import { t } from "../i18n/index.js";
 import { log } from "../log.js";
 import type { SupportApi } from "../site/support.js";
 import { classifyError, errorLabel } from "./poster.js";
@@ -58,14 +58,14 @@ export function patchPollOptions(adjustments: readonly Adjustment[]): string[] {
   return out;
 }
 
-export const patchThreadName = (locale: Locale, version: string) => cut(t(locale, "ui.patchThread.name", { version }), THREAD_NAME_MAX);
+export const patchThreadName = (version: string) => cut(t("ui.patchThread.name", { version }), THREAD_NAME_MAX);
 
 /** The poll message, mentions off; null without enough buffs to choose from. */
-export function patchPollMessage(locale: Locale, version: string, options: string[]): RESTPostAPIChannelMessageJSONBody | null {
+export function patchPollMessage(version: string, options: string[]): RESTPostAPIChannelMessageJSONBody | null {
   if (options.length < POLL_MIN_ANSWERS) return null;
   return {
     poll: {
-      question: { text: cut(t(locale, "ui.patchThread.question", { version }), POLL_QUESTION_MAX) },
+      question: { text: cut(t("ui.patchThread.question", { version }), POLL_QUESTION_MAX) },
       answers: options.slice(0, POLL_MAX_ANSWERS).map((text) => ({ poll_media: { text } })),
       duration: POLL_HOURS,
       allow_multiselect: false,
@@ -77,8 +77,8 @@ export function patchPollMessage(locale: Locale, version: string, options: strin
 export interface PatchThreadDeps {
   guildId: string;
   support: Pick<SupportApi, "settings" | "update">;
-  /** The patch's adjustments, in the server's language (the site's patch data). */
-  adjustments(version: string, locale: Locale): Promise<Adjustment[]>;
+  /** The patch's adjustments (the site's patch data, in English). */
+  adjustments(version: string): Promise<Adjustment[]>;
   rest: Pick<REST, "post">;
 }
 
@@ -87,7 +87,6 @@ export interface Announced {
   channelId: string;
   messageId: string;
   version: string;
-  locale: Locale;
 }
 
 export class PatchThreads {
@@ -125,7 +124,7 @@ export class PatchThreads {
   }
 
   private async open(a: Announced, channelId: string | null): Promise<void> {
-    const name = patchThreadName(a.locale, a.version);
+    const name = patchThreadName(a.version);
     const link = `https://discord.com/channels/${a.guildId}/${a.channelId}/${a.messageId}`;
     let threadId: string;
     if (channelId) {
@@ -139,15 +138,15 @@ export class PatchThreads {
         reason: "MLBBDex patch discussion",
       })) as { id: string });
     }
-    const intro = t(a.locale, "ui.patchThread.intro", { version: a.version });
+    const intro = t("ui.patchThread.intro", { version: a.version });
     await this.deps.rest.post(Routes.channelMessages(threadId), {
       body: { content: channelId ? `${intro}\n${link}` : intro, allowed_mentions: { parse: [] } },
     });
-    const adjustments = await this.deps.adjustments(a.version, a.locale).catch((error: unknown) => {
+    const adjustments = await this.deps.adjustments(a.version).catch((error: unknown) => {
       log.warn("patch thread: the patch's heroes could not be read", { error: errorLabel(error) });
       return [];
     });
-    const poll = patchPollMessage(a.locale, a.version, patchPollOptions(adjustments));
+    const poll = patchPollMessage(a.version, patchPollOptions(adjustments));
     if (!poll) return;
     // A poll refused (Send Polls off in the thread) leaves the thread as it is.
     await this.deps.rest.post(Routes.channelMessages(threadId), { body: poll }).catch((error: unknown) =>

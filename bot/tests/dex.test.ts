@@ -13,8 +13,7 @@ import type { HeroDetail } from "../src/site/game-data.js";
 import type { MlbbdleHero } from "../src/site/schemas.js";
 
 const SITE = "https://mlbbdex.com";
-const en = makeView("en", SITE, "dex");
-const fr = makeView("fr", SITE, "dex");
+const en = makeView(SITE, "dex");
 const dex = (pose: string) => `${SITE}/mascot/dex-${pose}.webp`;
 
 const layla = {
@@ -40,7 +39,7 @@ describe("dexImage", () => {
 
   it("follows the configured site, without a doubled slash", () => {
     expect(dexImage("carte", "https://staging.example/")).toBe("https://staging.example/mascot/dex-carte.webp");
-    expect(makeView("en", "http://localhost:3001", "x").dex("idee")).toBe("http://localhost:3001/mascot/dex-idee.webp");
+    expect(makeView("http://localhost:3001", "x").dex("idee")).toBe("http://localhost:3001/mascot/dex-idee.webp");
   });
 
   it("has the six poses of the site's mascot", () => {
@@ -82,9 +81,9 @@ describe("Dex's pose by moment", () => {
     expect(limited.visibility === "private" && limited.embeds[0]!.toJSON().thumbnail?.url).toBe(dex("surpris"));
   });
 
-  it("speaks in the error texts, in the reader's language", () => {
-    expect(notFoundEmbed(fr, "zz").toJSON().description).toContain("Dex n'a rien trouvé pour « zz »");
-    expect(errorEmbed(fr, false).toJSON().description).toBe("Oups, Dex a trébuché. Réessaie dans un instant.");
+  it("speaks in the error texts", () => {
+    expect(notFoundEmbed(en, "zz").toJSON().description).toContain("Dex found nothing for “zz”");
+    expect(errorEmbed(en, false).toJSON().description).toBe("Oops, Dex tripped up. Try again in a moment.");
   });
 
   it("celebrates a solved game, a finished quiz and a working setup", () => {

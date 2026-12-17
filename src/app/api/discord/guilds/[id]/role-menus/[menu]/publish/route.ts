@@ -29,7 +29,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     const lists = await authorizeGuild(gate.config, id, gate.user.id);
     if (lists instanceof Response) return lists;
     const [guild, stored] = await Promise.all([
-      db().guild.findUnique({ where: { id }, select: { locale: true, leftAt: true } }),
+      db().guild.findUnique({ where: { id }, select: { leftAt: true } }),
       db().roleMenu.findFirst({ where: { id: menuId, guildId: id } }),
     ]);
     if (!guild || guild.leftAt) return refused(404, "unknown server");
@@ -39,7 +39,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     const roleIds = roleIdsOf(storedOptions(stored.options));
     if (!roleIds.length || roleIds.some((roleId) => !assignable.has(roleId))) return answer({ ok: false, error: ROLE_MENU_ROLES_UNAVAILABLE });
 
-    const result = await publishRoleMenu(gate.config, id, guild.locale, botRoleMenu(stored));
+    const result = await publishRoleMenu(gate.config, id, botRoleMenu(stored));
     if (!result.ok || !result.messageId) return answer({ ok: false, error: result.error ?? "failed" });
     // Both dates the same: "changes not published" compares them.
     const now = new Date();

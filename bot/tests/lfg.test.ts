@@ -109,7 +109,7 @@ describe("lfg rules", () => {
 });
 
 describe("lfg message", () => {
-  const view = makeView("en", "https://mlbbdex.com", "lfg");
+  const view = makeView("https://mlbbdex.com", "lfg");
 
   it("shows the buttons while open, the voice one only when configured", () => {
     const open = lfgMessage(view, post(), null);
@@ -292,7 +292,8 @@ describe("lfg manager", () => {
     const p = post();
     await manager.add(p);
     expect(await manager.join(p.messageId, { id: A, badge: null }, async () => "ok")).toMatchObject({ ok: true });
-    expect(await manager.restore(GUILD)).toBeNull();
+    // The restore says so, for the startup retry to try again later.
+    await expect(manager.restore(GUILD)).rejects.toThrow("down");
     manager.stop();
   });
 });

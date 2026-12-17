@@ -4,7 +4,7 @@ import { Fragment, useId, type ReactNode } from "react";
 import { useT } from "@/i18n/provider";
 import { LOCALE_INTL } from "@/i18n/config";
 import { GREETING_DEFAULTS } from "@/lib/bot/greeting-defaults";
-import { GREETING_KINDS, GREETING_MAX_LENGTH, GREETING_PLACEHOLDERS, type BotLocale, type GreetingKind } from "@/lib/bot/kinds";
+import { GREETING_KINDS, GREETING_MAX_LENGTH, GREETING_PLACEHOLDERS, type GreetingKind } from "@/lib/bot/kinds";
 import { FIELD, HELP, LABEL, Notice, StatusBadge, Toggle } from "@/components/bot/dashboard-ui";
 import { cn } from "@/lib/utils";
 
@@ -15,8 +15,8 @@ import { cn } from "@/lib/utils";
  *
  * The preview fills the placeholders the way the bot does
  * (`bot/src/embeds/greetings.ts`), with the signed-in user as the member.
- * The default text and the member count follow the server's language, as
- * chosen in the form: what is shown is what the bot will post.
+ * The default text and the member count are in English, the bot's only
+ * language: what is shown is what the bot will post.
  */
 
 export type GreetingValue = { channelId: string | null; message: string | null };
@@ -29,12 +29,12 @@ type Channel = { id: string; name: string };
 const NAMES = GREETING_PLACEHOLDERS.map((p) => p.slice(1, -1));
 
 /** The text as the bot would write it, `{user}` as a mention pill, `**bold**` in bold. */
-function Preview({ kind, text, sample, locale }: { kind: GreetingKind; text: string; sample: GreetingSample; locale: BotLocale }) {
+function Preview({ kind, text, sample }: { kind: GreetingKind; text: string; sample: GreetingSample }) {
   const values: Record<string, ReactNode> = {
     user: kind === "welcome" ? <span className="rounded bg-azure-500/25 px-1 text-azure-400">@{sample.user}</span> : sample.user,
     username: sample.user,
     server: sample.server,
-    count: new Intl.NumberFormat(LOCALE_INTL[locale]).format(sample.count),
+    count: new Intl.NumberFormat(LOCALE_INTL.en).format(sample.count),
   };
   const nodes = text.split(/(\*\*[^*]+\*\*|\{\w+\})/g).map((part, i) => {
     const name = /^\{(\w+)\}$/.exec(part)?.[1];
@@ -63,7 +63,6 @@ function GreetingCard({
   failing,
   channels,
   sample,
-  locale,
   onChange,
   test,
 }: {
@@ -72,16 +71,14 @@ function GreetingCard({
   failing: boolean;
   channels: Channel[];
   sample: GreetingSample;
-  locale: BotLocale;
   onChange: (value: GreetingValue) => void;
   test: ReactNode;
 }) {
   const t = useT();
   const ids = useId();
   const on = value.channelId !== null;
-  // The text the bot posts without one of the owner's: in the server's
-  // language (the form's select), not the page's.
-  const fallback = GREETING_DEFAULTS[locale][kind];
+  // The text the bot posts without one of the owner's: in English, whatever the page's language.
+  const fallback = GREETING_DEFAULTS[kind];
   const text = value.message?.trim() ? value.message : fallback;
   const length = value.message?.length ?? 0;
 
@@ -164,7 +161,7 @@ function GreetingCard({
 
           <div className="space-y-3">
             <p className={LABEL}>{t("pages.botUI.preview")}</p>
-            <Preview kind={kind} text={text} sample={sample} locale={locale} />
+            <Preview kind={kind} text={text} sample={sample} />
             {test}
           </div>
         </div>
@@ -179,7 +176,6 @@ export function GreetingsFieldset({
   failing,
   channels,
   sample,
-  locale,
   onChange,
   testButton,
 }: {
@@ -187,7 +183,6 @@ export function GreetingsFieldset({
   failing: ReadonlySet<GreetingKind>;
   channels: Channel[];
   sample: GreetingSample;
-  locale: BotLocale;
   onChange: (kind: GreetingKind, value: GreetingValue) => void;
   testButton: (kind: GreetingKind) => ReactNode;
 }) {
@@ -203,7 +198,6 @@ export function GreetingsFieldset({
           failing={failing.has(kind)}
           channels={channels}
           sample={sample}
-          locale={locale}
           onChange={(v) => onChange(kind, v)}
           test={testButton(kind)}
         />

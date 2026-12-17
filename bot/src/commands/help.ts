@@ -6,12 +6,11 @@ import { inviteUrl, voteUrl } from "../links.js";
 
 /**
  * /help: an overview, then one page per family of commands, switched with a
- * select menu. Each command comes with an example in the reader's language
- * (command and option names are localized too), and the reply ends with the
+ * select menu. Each command comes with an example, and the reply ends with the
  * links a newcomer looks for: invite, support server, website, vote.
  */
 
-/** An option of the example and its value; a value starting with "choices." is a choice label to translate. */
+/** An option of the example and its value; a value starting with "choices." is a choice label from `choices`. */
 type Example = [option: string, value: string][];
 
 export interface HelpEntry {

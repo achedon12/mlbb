@@ -186,7 +186,7 @@
     },
     "setup": {
       "name": "setup",
-      "description": "Set up MLBBDex here: language, patch and skin alerts, daily games, welcome messages"
+      "description": "Set up MLBBDex here: patch and skin alerts, daily games, welcome messages"
     },
     "help": {
       "name": "help",
@@ -590,12 +590,12 @@
       "getYours": "Get your card"
     },
     "setup": {
-      "body": "Choose the language, the announcement channels and the daily games of this server on the dashboard.",
+      "body": "Choose the announcement channels and the daily games of this server on the dashboard.",
       "button": "Open the dashboard"
     },
     "help": {
       "title": "MLBBDex commands",
-      "intro": "Mobile Legends: Bang Bang in your server: hero sheets, builds and counters measured on ranked games, the tier list, patch notes and daily games. Free, in five languages.",
+      "intro": "Mobile Legends: Bang Bang in your server: hero sheets, builds and counters measured on ranked games, the tier list, patch notes and daily games. Free.",
       "categories": {
         "heroes": "Heroes & builds",
         "meta": "Meta",
@@ -617,15 +617,14 @@
     },
     "about": {
       "title": "About MLBBDex",
-      "body": "MLBBDex is a free Mobile Legends: Bang Bang knowledge base: heroes, builds, counters, tier lists and patch notes, in English, French, Italian, Spanish and Indonesian. The bot brings it to your server. Dex, the site's mascot, comes along in the replies.",
+      "body": "MLBBDex is a free Mobile Legends: Bang Bang knowledge base: heroes, builds, counters, tier lists and patch notes, on mlbbdex.com in several languages. The bot brings it to your server, in English. Dex, the site's mascot, comes along in the replies.",
       "servers": "Servers",
       "site": "Website",
       "support": "Support server",
       "vote": "Vote",
       "privacy": "Privacy",
       "version": "Version",
-      "uptime": "Online since",
-      "languages": "Languages"
+      "uptime": "Online since"
     },
     "announce": {
       "patchTitle": "New patch: {version}",
@@ -871,6 +870,123 @@
       "Mid": "Mid Lane",
       "Jungle": "Jungle",
       "Roam": "Roam"
+    }
+  },
+  "community": {
+    "predictions": {
+      "title": "Who wins? {teamA} vs {teamB}",
+      "when": "Starts {start} ({relative}) · best of {bestOf}",
+      "how": "Pick a team below, and the exact score if you dare: {winner} point for the right winner, {exact} more for the exact score. You can change your mind until the match starts. Just for fun: points only, nothing at stake.",
+      "scorePlaceholder": "Exact score (optional, +{exact} points)",
+      "scoreOption": "{team} wins {score}",
+      "locked": "🔒 Predictions closed: the match has started. Result and points once it is over.",
+      "result": "🏆 **{team}** wins {score}",
+      "resultNoScore": "🏆 **{team}** wins{score}",
+      "void": "Match called off or no longer tracked: no points for this one.",
+      "split": "Predictions: {teamA} {percentA} · {teamB} {percentB} ({total} in all)",
+      "right": "✅ {correct} right, {exact} with the exact score",
+      "noVotes": "Nobody predicted this one.",
+      "voted": "Prediction saved: **{team}**. You can change it until the match starts ({start}).",
+      "votedScore": "Prediction saved: **{team}** wins **{score}**. You can change it until the match starts ({start}).",
+      "lockedReply": "Too late: predictions closed when the match started.",
+      "unknownReply": "This match is no longer open to predictions.",
+      "invalidReply": "That choice does not fit this match.",
+      "elsewhere": "Esports predictions run on the official MLBBDex server only.",
+      "boardTitle": "Predictions leaderboard · {tournament}",
+      "dayTitle": "Predictions after {day} · {tournament}",
+      "boardLine": "**{points}** pts ({correct} right, {exact} exact)",
+      "boardEmpty": "No points yet: predictions count once a match is over.",
+      "me": "You: #{rank} with {points} pts",
+      "meNone": "You have no settled prediction in this tournament yet.",
+      "predictors": "{count} predictors so far",
+      "oracleTitle": "🔮 The Oracle of {tournament}",
+      "oracleText": "{names} read {tournament} better than anyone and get the {role} role. Congratulations!",
+      "oracleNone": "Nobody scored a point: no Oracle this time.",
+      "oracleRole": "Oracle of {tournament}"
+    },
+    "weekly": {
+      "title": "🏆 Champions of the week · {from} to {to}",
+      "winners": "{names} top last week's daily games and wear the {role} role until next Monday. Well played!",
+      "noWinners": "Nobody scored enough for the podium this time.",
+      "line": "**{points}** pts · {days} days played",
+      "streak": " · 🔥 {streak} days in a row",
+      "howPoints": "Points: MLBBdle 10 for a first-guess find, 1 less per extra guess (3 at least); quiz 2 per right answer. Played here with /mlbbdle and /quiz.",
+      "empty": "Nobody played the daily games here last week. This week's podium is open: /mlbbdle and /quiz!",
+      "role": "Champion of the week"
+    }
+  },
+  "events": {
+    "lanes": {
+      "Gold": "Gold Lane",
+      "Exp": "EXP Lane",
+      "Mid": "Mid Lane",
+      "Jungle": "Jungle",
+      "Roam": "Roam"
+    },
+    "tierVote": {
+      "title": "🗳️ Community tier list · {month}",
+      "intro": "Which heroes are the strongest in each lane this month? Pick up to {max} heroes per lane. You can change your picks until the end of the month; results come out on the 1st, here and on the site.",
+      "howTo": "Click a lane below: only you see your picks.",
+      "site": "Community tier list",
+      "pickerTitle": "{lane} · your strongest heroes",
+      "pickerPicks": "Your picks ({count}/{max}): {heroes}",
+      "pickerNone": "No picks yet: choose up to {max} heroes in the menus.",
+      "placeholder": "Heroes {from} to {to}",
+      "clear": "Remove all",
+      "tooMany": "{max} heroes at most per lane: remove one before adding another.",
+      "closed": "This vote is over. This month's vote is in the latest vote message.",
+      "elsewhere": "This vote only takes place in the official MLBBDex server.",
+      "ended": "🔒 Vote over: the results are posted in this channel and on the site.",
+      "resultsTitle": "🏆 Community tier list · {month}",
+      "resultsIntro": "{voters} members voted. A hero's score: the share of its lane's voters who named it among the strongest.",
+      "resultsEmpty": "Nobody voted this month. The new month's vote comes right after!",
+      "laneEmpty": "No votes",
+      "laneVoters": "{count} voters"
+    },
+    "challenge": {
+      "title": "🎯 Weekly challenge · {from} to {to}",
+      "how": "Post an end-of-game screenshot in the thread below before Sunday {hour}:00. One entry per member: your first image counts. Vote for your favourites with {emoji}; the winner gets the {role} role for the following week.",
+      "hint": "Ideas: {heroes}",
+      "thread": "Challenge of {from}",
+      "winnerTitle": "🏅 Weekly challenge · result",
+      "winner": "{user} wins the challenge with {votes} votes and wears the {role} role until next Sunday. Well played!",
+      "noWinner": "No winner this week: no entry got a vote.",
+      "noEntries": "Nobody took up the challenge this week. The next one comes on Monday!",
+      "line": "{votes} votes",
+      "entries": "{count} entries",
+      "role": "Weekly challenge"
+    },
+    "challenges": {
+      "underdog": "Win a game with a hero under 48% win rate.",
+      "supportMvp": "Get MVP with a support.",
+      "noDeath": "Win a game without dying once.",
+      "quickWin": "Win a game in under 12 minutes.",
+      "hidden": "Win a game with one of the least played heroes right now.",
+      "banned": "Win a game with one of the most banned heroes right now.",
+      "assists": "Get at least 15 assists in a won game.",
+      "participation": "Win a game with at least 70% kill participation.",
+      "tankDamage": "Deal the most damage of your team while playing a tank.",
+      "offMeta": "Win a game with a hero outside their usual lane.",
+      "kda": "Finish a game with a KDA of at least 10.",
+      "behindKills": "Win a game with fewer kills than the enemy team.",
+      "loseMvp": "Get MVP in a loss: heads held high.",
+      "noMarksman": "Win a game with no marksman on your team.",
+      "supportKills": "Get at least 10 kills with a support.",
+      "strongest": "Win a game with one of the heroes with the best win rate right now.",
+      "brawl": "Win a Brawl game with a tank.",
+      "richest": "Finish a won game with the most gold of all ten players.",
+      "fighterRoam": "Win a game with a fighter in roam.",
+      "turrets": "Deal the most turret damage of the game.",
+      "serverStack": "Win a game with at least three server members on your team.",
+      "fresh": "Win a game with one of the newest heroes.",
+      "maniac": "Get a Maniac (four kills in a row), or better.",
+      "firstTime": "Win a game with a hero you had never played.",
+      "mostDamageTaken": "Take the most damage of the game and win anyway.",
+      "noBoots": "Win a game without buying boots.",
+      "duo": "Win a ranked game in duo with a server member.",
+      "mageExp": "Win a game with a mage in the EXP lane.",
+      "highScore": "Finish a game with a rating of at least 12.",
+      "teamKills": "Win a game where your team gets at least 30 kills."
     }
   }
 }

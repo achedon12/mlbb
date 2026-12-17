@@ -12,13 +12,12 @@ import {
   type GreetingContext,
 } from "../src/embeds/greetings.js";
 import { gatewayIntents, memberIntentEnabled } from "../src/discord/intents.js";
-import { LOCALES, MESSAGES } from "../src/i18n/index.js";
+import { MESSAGES } from "../src/i18n/index.js";
 import { BURST_MAX, BURST_WINDOW_MS, Greeter, type GreeterDeps, type MemberEvent } from "../src/managers/greeter.js";
 import { DEFAULT_SETTINGS, GREETING_MAX_LENGTH, guildSettings, type GuildSettings } from "../src/site/schemas.js";
 
 const SITE = "https://mlbbdex.com";
-const en = makeView("en", SITE);
-const fr = makeView("fr", SITE);
+const en = makeView(SITE);
 const GUILD = "123456789012345678";
 const CHANNEL = "223456789012345678";
 const USER = "323456789012345678";
@@ -32,9 +31,9 @@ const ctx = (custom: string | null = null, extra: Partial<GreetingContext> = {})
 });
 
 describe("greeting text", () => {
-  it("fills every placeholder, the count in the server's language", () => {
-    const text = greetingText(fr, "welcome", ctx("{user} · {username} · {server} · {count} · {unknown}"));
-    expect(text).toBe(`<@${USER}> · lay\\_la · Land of Dawn · 12\u202f345 · {unknown}`);
+  it("fills every placeholder, the count with English grouping", () => {
+    const text = greetingText(en, "welcome", ctx("{user} · {username} · {server} · {count} · {unknown}"));
+    expect(text).toBe(`<@${USER}> · lay\\_la · Land of Dawn · 12,345 · {unknown}`);
     expect(greetingText(en, "welcome", ctx("{count}"))).toBe("12,345");
   });
 
@@ -42,12 +41,12 @@ describe("greeting text", () => {
     expect(greetingText(en, "goodbye", ctx("Bye {user} ({username})"))).toBe("Bye lay\\_la (lay\\_la)");
   });
 
-  it("uses the default text in the server's language when the owner wrote none", () => {
-    const welcome = greetingText(fr, "welcome", ctx());
+  it("uses the default text when the owner wrote none", () => {
+    const welcome = greetingText(en, "welcome", ctx());
     expect(welcome).toContain(`<@${USER}>`);
     expect(welcome).toContain("Land of Dawn");
-    expect(welcome).toContain("12\u202f345");
-    expect(welcome).toContain("Salons et rôles");
+    expect(welcome).toContain("12,345");
+    expect(welcome).toContain("Channels & Roles");
     expect(greetingText(en, "goodbye", ctx("   "))).toBe("**lay\\_la** has left the server.");
   });
 
@@ -94,23 +93,21 @@ describe("greeting messages", () => {
     expect(test.allowed_mentions).toEqual({ parse: [], users: [], roles: [], replied_user: false });
     expect(test.embeds![0]!.title).toBe("Test");
 
-    const summary = greetingSummary(fr, "welcome", 1234);
+    const summary = greetingSummary(en, "welcome", 1234);
     expect(summary.allowed_mentions).toEqual(greetingMentions(null));
-    expect(summary.embeds![0]!.description).toBe("Bienvenue aux 1\u202f234 nouveaux membres ! Choisissez vos rôles dans Salons et rôles.");
+    expect(summary.embeds![0]!.description).toBe("Welcome to the 1,234 new members! Pick your roles in Channels & Roles.");
   });
 });
 
-describe("greeting translations", () => {
-  it("every language has the default texts with their placeholders", () => {
-    for (const locale of LOCALES) {
-      const g = (MESSAGES[locale] as { ui: { greetings: Record<string, string> } }).ui.greetings;
-      for (const p of ["{user}", "{server}", "{count}"]) expect(g.welcome, `${locale} welcome`).toContain(p);
-      expect(g.goodbye, `${locale} goodbye`).toContain("{username}");
-      // A goodbye names, never mentions.
-      expect(g.goodbye).not.toContain("{user}");
-      expect(g.welcomeRaid).toContain("{count}");
-      expect(g.goodbyeRaid).toContain("{count}");
-    }
+describe("greeting default texts", () => {
+  it("have their placeholders", () => {
+    const g = (MESSAGES as { ui: { greetings: Record<string, string> } }).ui.greetings;
+    for (const p of ["{user}", "{server}", "{count}"]) expect(g.welcome, "welcome").toContain(p);
+    expect(g.goodbye, "goodbye").toContain("{username}");
+    // A goodbye names, never mentions.
+    expect(g.goodbye).not.toContain("{user}");
+    expect(g.welcomeRaid).toContain("{count}");
+    expect(g.goodbyeRaid).toContain("{count}");
   });
 });
 
@@ -135,7 +132,7 @@ describe("gateway intents", () => {
 
 describe("greeting settings from the site", () => {
   it("are off when absent or unreadable, and clip an over-long text", () => {
-    expect(guildSettings.parse({ locale: "fr" }).welcome).toEqual({ channelId: null, message: null, failing: false });
+    expect(guildSettings.parse({}).welcome).toEqual({ channelId: null, message: null, failing: false });
     expect(guildSettings.parse({ welcome: "yes" }).welcome).toEqual({ channelId: null, message: null, failing: false });
     const parsed = guildSettings.parse({ goodbye: { channelId: CHANNEL, message: "x".repeat(900), failing: true } });
     expect(parsed.goodbye).toEqual({ channelId: CHANNEL, message: "x".repeat(GREETING_MAX_LENGTH), failing: true });
@@ -152,7 +149,6 @@ describe("greeter", () => {
   const event = (n: number, guildId = GUILD): MemberEvent => ({
     guildId,
     guildName: "Land of Dawn",
-    guildLocale: "en-US",
     memberCount: 100 + n,
     member: { id: `4${String(n).padStart(17, "0")}`, username: `member${n}`, avatarUrl: null },
   });

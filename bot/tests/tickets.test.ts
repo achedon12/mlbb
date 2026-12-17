@@ -188,14 +188,14 @@ describe("transcript", () => {
 });
 
 describe("ticket messages", () => {
-  const view = makeView("fr", "https://mlbbdex.com", "tickets");
+  const view = makeView("https://mlbbdex.com", "tickets");
 
   it("the panel offers every category and the button", () => {
     const panel = ticketPanelMessage(view, true);
     const ids = JSON.stringify(panel.components);
     expect(ids).toContain(TICKET_PICK_ID);
     expect(ids).toContain(TICKET_NEW_ID);
-    expect(ids).toContain("Ouvrir un ticket");
+    expect(ids).toContain("Open a ticket");
     expect(panel.allowed_mentions).toEqual({ parse: [] });
     expect(JSON.stringify(ticketPanelMessage(view, false).components)).not.toContain(TICKET_PICK_ID);
     expect(ticketModalId("idea")).toBe("ticket:modal:idea");

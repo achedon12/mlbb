@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { LOCALES } from "../i18n/locales.js";
 
 /**
  * Shapes of the site's internal API (`/api/bot/*`), validated on receipt:
@@ -9,7 +8,6 @@ import { LOCALES } from "../i18n/locales.js";
 
 export const SNOWFLAKE = /^\d{17,20}$/;
 export const snowflake = z.string().regex(SNOWFLAKE);
-const locale = z.enum(LOCALES).catch("en");
 
 /** `{ data: X }` and plain `X` are both accepted, so either side may wrap. */
 export const unwrap = <T extends z.ZodType>(schema: T) =>
@@ -133,7 +131,6 @@ export const guildSettings = unwrap(
       return { ...raw, announcements: Object.fromEntries(ANNOUNCEMENT_TYPES.map((t) => [t, raw[t]])) };
     },
     z.object({
-      locale: locale.nullable().catch(null),
       announcements: z.object(
         Object.fromEntries(ANNOUNCEMENT_TYPES.map((t) => [t, channelSetting])) as Record<AnnouncementType, typeof channelSetting>,
       ),
@@ -154,7 +151,6 @@ export const guildSettings = unwrap(
 export type GuildSettings = z.infer<typeof guildSettings>;
 
 export const DEFAULT_SETTINGS: GuildSettings = {
-  locale: null,
   announcements: Object.fromEntries(
     ANNOUNCEMENT_TYPES.map((t) => [t, { channelId: null, roleId: null, failing: false }]),
   ) as GuildSettings["announcements"],
@@ -253,7 +249,6 @@ export const announcementTarget = z.object({
   channelId: snowflake.nullable(),
   fallbackChannelId: snowflake.nullable().catch(null).default(null),
   roleId: snowflake.nullable().catch(null),
-  locale,
 });
 export type AnnouncementTarget = z.infer<typeof announcementTarget>;
 
@@ -360,7 +355,7 @@ export const PAYLOADS = {
       .optional(),
     more: z.number().int().min(0).max(999).optional(),
   }),
-  /** The update's lines, per language; English always there. */
+  /** The update's lines; the bot posts the English ones (older payloads have other languages too). */
   botUpdates: z.object({
     version: text(20),
     url: path,
@@ -482,7 +477,6 @@ export const dailyGuildsPage = unwrap(
       .array(
         z.object({
           guildId: snowflake,
-          locale,
           dailyMlbbdleChannelId: snowflake.nullable().catch(null),
           dailyQuizChannelId: snowflake.nullable().catch(null),
           // Absent from an older site: off.

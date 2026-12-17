@@ -19,7 +19,7 @@ const key = (guildId: string, userId: string) => `${guildId}:${userId}`;
 async function load(ctx: Context, day = dayUtc()): Promise<{ daily: Daily; steps: Step[] } | null> {
   if (!ctx.services.site) return null;
   try {
-    const daily = await ctx.services.site.daily(day, ctx.locale);
+    const daily = await ctx.services.site.daily(day);
     const steps = buildSteps(daily);
     return steps.length ? { daily, steps } : null;
   } catch (error) {

@@ -46,7 +46,7 @@ export const patch: Command = {
       });
       return;
     }
-    const detail = await ctx.services.data.patch(found.version, ctx.locale).catch(() => null);
+    const detail = await ctx.services.data.patch(found.version).catch(() => null);
     await interaction.editReply({
       embeds: [patchEmbed(ctx, found, detail, found === patches[0])],
       components: [replyRow(ctx, `/patch-notes/${found.version}`, inviteFor(ctx, interaction.guildId))],

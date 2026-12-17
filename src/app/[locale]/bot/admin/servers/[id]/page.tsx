@@ -52,11 +52,10 @@ export default async function BotServerPage({ params }: Params) {
     <AdminShell {...shell} title={guild.name}>
       <div className={`${PANEL} flex flex-col gap-5 sm:flex-row sm:items-center`}>
         <GuildIcon id={guild.id} icon={guild.icon} name={guild.name} size="lg" />
-        <dl className="grid min-w-0 flex-1 grid-cols-2 gap-x-6 gap-y-3 md:grid-cols-3 2xl:grid-cols-5">
+        <dl className="grid min-w-0 flex-1 grid-cols-2 gap-x-6 gap-y-3 md:grid-cols-4">
           {[
             [t("pages.botAdmin.serverId"), guild.id],
             [t("pages.botAdmin.memberCount"), f.number(guild.memberCount)],
-            [t("pages.botAdmin.language"), f.language(guild.locale)],
             [t("pages.botAdmin.joinedOn"), f.fullDay(guild.joinedAt)],
             [t("pages.botAdmin.state"), guild.leftAt ? t("pages.botAdmin.leftOn", { date: f.fullDay(guild.leftAt) }) : t("pages.botAdmin.present")],
           ].map(([label, value]) => (

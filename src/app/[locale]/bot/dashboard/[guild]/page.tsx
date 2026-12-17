@@ -15,7 +15,7 @@ import { botConfig } from "@/lib/bot/config";
 import { dashboardPageAllowed } from "@/lib/bot/dashboard-guard";
 import { botClientId, discordImage, isSnowflake } from "@/lib/bot/public";
 import { currentDiscordUser } from "@/lib/bot/session";
-import { roleMenuStatus, TEMP_VOICE_DEFAULT_NAMES } from "@/lib/bot/kinds";
+import { roleMenuStatus, TEMP_VOICE_DEFAULT_NAME } from "@/lib/bot/kinds";
 import { roleMenuView } from "@/lib/bot/role-menus";
 import { settingsView } from "@/lib/bot/settings";
 import { tempVoiceHubView } from "@/lib/bot/temp-voice";
@@ -108,7 +108,7 @@ export default async function GuildPage({ params }: Params) {
   ]);
   if (guild === undefined || menuRows === undefined) return message(t("pages.botDashboard.unreachable"));
   if (!guild || guild.leftAt) return message(t("pages.botDashboard.notAllowed"));
-  const view = settingsView(guild.id, guild.locale, guild.settings);
+  const view = settingsView(guild.id, guild.settings);
   const menus = menuRows.map(roleMenuView);
   // A menu set up by another manager who can no longer give its roles is
   // paused (the bot refuses every click): asked live, for a few managers at most.
@@ -201,7 +201,7 @@ export default async function GuildPage({ params }: Params) {
                 voiceChannels={lists.voiceChannels}
                 manageChannels={lists.manageChannels}
                 moveMembers={lists.moveMembers}
-                defaultName={TEMP_VOICE_DEFAULT_NAMES[view.locale]}
+                defaultName={TEMP_VOICE_DEFAULT_NAME}
                 sampleUser={user.name}
                 state={tempVoiceState}
               />

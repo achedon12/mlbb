@@ -171,7 +171,7 @@ export function TempVoiceSection({
   /** The bot's permissions in the server: without both, it creates nothing. */
   manageChannels: boolean;
   moveMembers: boolean;
-  /** The bot's default name in the server's language, `{user}` left in. */
+  /** The bot's default name, in English, `{user}` left in. */
   defaultName: string;
   /** Who the preview names: the signed-in user. */
   sampleUser: string;

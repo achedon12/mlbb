@@ -2,7 +2,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { Prisma } from "@/generated/prisma/client";
 import { DAILY_CHANNEL_FIELDS } from "./kinds";
-import { asLocale, snowflake } from "./settings";
+import { snowflake } from "./settings";
 
 /**
  * Servers the bot is in, as it reports them: full sync when it connects,
@@ -19,28 +19,21 @@ export const guildInfo = z.object({
   name: z.string().min(1).max(100),
   icon: z.string().max(64).nullable().optional(),
   memberCount: z.number().int().min(0).max(100_000_000),
-  // Discord's preferred locale ("fr", "es-ES", "pt-BR"): mapped to a site language.
-  locale: z.string().max(10),
+  // Not `.strict()`: the `locale` a bot of an older release still sends is dropped.
 });
 export const guildEntry = guildInfo.extend({ id: snowflake });
 export type GuildEntry = z.infer<typeof guildEntry>;
 
-/** "es-ES" -> "es", "id" -> "id", "pt-BR" -> "en". */
-export const siteLocaleOf = (discordLocale: string) => asLocale(discordLocale.slice(0, 2).toLowerCase());
-
-/**
- * Creating a server keeps the locale Discord gives; updating it later never
- * touches the locale: it belongs to the dashboard from then on.
- */
+/** A rejoin within the retention clears `leftAt` and keeps the settings. */
 export async function upsertGuild(id: string, info: z.infer<typeof guildInfo>): Promise<void> {
   await db().guild.upsert({
     where: { id },
-    create: { id, name: info.name, icon: info.icon ?? null, memberCount: info.memberCount, locale: siteLocaleOf(info.locale) },
+    create: { id, name: info.name, icon: info.icon ?? null, memberCount: info.memberCount },
     update: { name: info.name, icon: info.icon ?? null, memberCount: info.memberCount, leftAt: null },
   });
 }
 
-/** Rows per statement: 5 parameters each, far below Postgres' 65,535. */
+/** Rows per statement: 4 parameters each, far below Postgres' 65,535. */
 export const SYNC_CHUNK = 1_000;
 
 export function chunks<T>(list: T[], size: number): T[][] {
@@ -56,16 +49,15 @@ export function chunks<T>(list: T[], size: number): T[][] {
  * and, for a full sync, one update marking every other server as left.
  * A row whose values did not change is not rewritten.
  *
- * Same rules as `upsertGuild`: a new server takes Discord's locale, a known
- * one keeps the dashboard's; a rejoin within the retention keeps its
+ * Same rules as `upsertGuild`: a rejoin within the retention keeps its
  * settings and its first join date. Every value is a bound parameter.
  */
 export async function syncGuilds(full: boolean, guilds: GuildEntry[]): Promise<{ synced: number; left: number }> {
   const unique = [...new Map(guilds.map((g) => [g.id, g])).values()];
   const statements = chunks(unique, SYNC_CHUNK).map(
     (part) => db().$executeRaw`
-      INSERT INTO "Guild" ("id", "name", "icon", "memberCount", "locale", "updatedAt")
-      VALUES ${Prisma.join(part.map((g) => Prisma.sql`(${g.id}, ${g.name}, ${g.icon ?? null}, ${g.memberCount}, ${siteLocaleOf(g.locale)}, now())`))}
+      INSERT INTO "Guild" ("id", "name", "icon", "memberCount", "updatedAt")
+      VALUES ${Prisma.join(part.map((g) => Prisma.sql`(${g.id}, ${g.name}, ${g.icon ?? null}, ${g.memberCount}, now())`))}
       ON CONFLICT ("id") DO UPDATE SET
         "name" = EXCLUDED."name",
         "icon" = EXCLUDED."icon",
@@ -127,14 +119,13 @@ export async function dailyGuilds(hour: number, after: string | null) {
     },
     orderBy: { guildId: "asc" },
     take: DAILY_PAGE + 1,
-    select: { guildId: true, dailyMlbbdleChannelId: true, dailyQuizChannelId: true, dailyPickBanChannelId: true, dailyDraftSpyChannelId: true, dailyExactGoldChannelId: true, guild: { select: { locale: true } } },
+    select: { guildId: true, dailyMlbbdleChannelId: true, dailyQuizChannelId: true, dailyPickBanChannelId: true, dailyDraftSpyChannelId: true, dailyExactGoldChannelId: true },
   });
   const page = rows.slice(0, DAILY_PAGE);
   return {
     hour,
     guilds: page.map((r) => ({
       guildId: r.guildId,
-      locale: asLocale(r.guild.locale),
       dailyMlbbdleChannelId: r.dailyMlbbdleChannelId,
       dailyQuizChannelId: r.dailyQuizChannelId,
       dailyPickBanChannelId: r.dailyPickBanChannelId,

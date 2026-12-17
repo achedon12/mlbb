@@ -14,7 +14,6 @@ import {
   type AutoRoleSetting,
   type SettingsInput,
 } from "@/lib/bot/settings";
-import { siteLocaleOf } from "@/lib/bot/guild-store";
 
 const CHANNEL = "111111111111111111";
 const OTHER_CHANNEL = "222222222222222222";
@@ -27,7 +26,6 @@ const OTHER_ADMIN = "444444444444444442";
 
 function input(): SettingsInput {
   return {
-    locale: "fr",
     announcements: Object.fromEntries(ANNOUNCEMENT_TYPES.map((t) => [t, { channelId: null, roleId: null }])) as SettingsInput["announcements"],
     dailyMlbbdleChannelId: null,
     dailyQuizChannelId: null, dailyPickBanChannelId: null, dailyDraftSpyChannelId: null, dailyExactGoldChannelId: null,
@@ -41,22 +39,23 @@ function input(): SettingsInput {
 
 describe("bot settings", () => {
   it("gives the defaults to a server that never saved anything", () => {
-    const view = settingsView("123456789012345678", "id", null);
-    expect(view.locale).toBe("id");
+    const view = settingsView("123456789012345678", null);
+    expect(view).not.toHaveProperty("locale");
     expect(view.dailyHourUtc).toBe(DEFAULT_DAILY_HOUR);
     for (const t of ANNOUNCEMENT_TYPES) expect(view[t]).toEqual({ channelId: null, roleId: null, failing: false });
     // Welcome and goodbye messages are off until the owner picks a channel.
     for (const k of GREETING_KINDS) expect(view[k]).toEqual({ channelId: null, message: null, failing: false });
-    expect(settingsView("123456789012345678", "xx", null).locale).toBe("en");
   });
 
   it("accepts a complete, valid form", () => {
     const value = input();
     value.announcements.patches = { channelId: CHANNEL, roleId: ROLE };
     expect(settingsInput.safeParse(value).success).toBe(true);
+    // A page opened while servers still had a bot language sends one: ignored, not refused.
+    expect(settingsInput.safeParse({ ...value, locale: "fr" }).success).toBe(true);
   });
 
-  it("refuses bad ids, hours out of range, unknown languages and extra fields", () => {
+  it("refuses bad ids, hours out of range and extra fields", () => {
     const cases: ((v: SettingsInput & Record<string, unknown>) => void)[] = [
       (v) => (v.announcements.skins.channelId = "12345"),
       (v) => (v.announcements.skins.channelId = "1".repeat(21)),
@@ -64,9 +63,6 @@ describe("bot settings", () => {
       (v) => (v.dailyHourUtc = 24),
       (v) => (v.dailyHourUtc = -1),
       (v) => (v.dailyHourUtc = 1.5),
-      (v) => ((v as { locale: string }).locale = "de"),
-      // A site language the bot does not speak.
-      (v) => ((v as { locale: string }).locale = "ru"),
       (v) => (v.extra = true),
       (v) => ((v.announcements.events as Record<string, unknown>).mention = "everyone"),
       (v) => (v.welcome.channelId = "#general"),
@@ -136,7 +132,7 @@ describe("bot settings", () => {
     expect(row.patchesRoleId).toBe(ROLE);
     for (const t of ANNOUNCEMENT_TYPES) expect(row[`${t}Failing`]).toBe(false);
     for (const k of GREETING_KINDS) expect(row[`${k}Failing`]).toBe(false);
-    expect(settingsView("123456789012345678", "fr", row).patches).toEqual({ channelId: CHANNEL, roleId: ROLE, failing: false });
+    expect(settingsView("123456789012345678", row).patches).toEqual({ channelId: CHANNEL, roleId: ROLE, failing: false });
   });
 
   it("keeps a turned-off message's text, so turning it back on finds it", () => {
@@ -144,11 +140,11 @@ describe("bot settings", () => {
     value.welcome = { channelId: null, message: "Hi {user}" };
     const row = settingsRow(value);
     expect(row).toMatchObject({ welcomeChannelId: null, welcomeMessage: "Hi {user}", goodbyeChannelId: null, goodbyeMessage: null });
-    expect(settingsView("123456789012345678", "fr", row).welcome).toEqual({ channelId: null, message: "Hi {user}", failing: false });
+    expect(settingsView("123456789012345678", row).welcome).toEqual({ channelId: null, message: "Hi {user}", failing: false });
   });
 
   it("has auto-roles off by default, for people and bots", () => {
-    expect(settingsView("123456789012345678", "fr", null).autoRoles).toEqual({
+    expect(settingsView("123456789012345678", null).autoRoles).toEqual({
       roleIds: [],
       botRoleIds: [],
       failing: false,
@@ -193,7 +189,7 @@ describe("bot settings", () => {
     value.autoRoles = { roleIds: [ROLE], botRoleIds: [ROLE_2] };
     const row = settingsRow(value, { configuredBy: ADMIN, failing: false, failReason: null });
     expect(row).toMatchObject({ autoRoleIds: [ROLE], botAutoRoleIds: [ROLE_2], autoRoleFailing: false, autoRolesConfiguredBy: ADMIN });
-    expect(settingsView("123456789012345678", "fr", { ...row, autoRoleFailing: true, autoRoleFailReason: "granter" }).autoRoles).toEqual({
+    expect(settingsView("123456789012345678", { ...row, autoRoleFailing: true, autoRoleFailReason: "granter" }).autoRoles).toEqual({
       roleIds: [ROLE],
       botRoleIds: [ROLE_2],
       failing: true,
@@ -265,16 +261,5 @@ describe("bot settings", () => {
         write: { configuredBy: null, failing: false, failReason: null },
       });
     });
-  });
-
-  it("maps Discord's preferred locale to a site language", () => {
-    expect(siteLocaleOf("es-ES")).toBe("es");
-    expect(siteLocaleOf("fr")).toBe("fr");
-    expect(siteLocaleOf("id")).toBe("id");
-    // The site speaks Portuguese, Thai and Russian; the bot does not, yet.
-    expect(siteLocaleOf("pt-BR")).toBe("en");
-    expect(siteLocaleOf("th")).toBe("en");
-    expect(siteLocaleOf("ru")).toBe("en");
-    expect(siteLocaleOf("en-US")).toBe("en");
   });
 });

@@ -53,7 +53,7 @@ export function cleanName(name: string): string {
 }
 
 /**
- * The new channel's name: the hub's template (or the server language's
+ * The new channel's name: the hub's template (or the bot's
  * default), `{user}` replaced by the member's display name, clipped to
  * Discord's 100 characters. A name that comes out blank falls back to the
  * default one, then to the bare display name.
@@ -152,7 +152,7 @@ export interface TempVoiceRegistry {
 
 export interface TempVoiceDeps {
   settings: (guildId: string) => Promise<GuildSettings>;
-  /** The default channel name in the server's language, `{user}` left in. */
+  /** The default channel name, `{user}` left in. */
   defaultName: (guildId: string, settings: GuildSettings) => string;
   discord: TempVoiceDiscord;
   registry: TempVoiceRegistry | null;
@@ -233,18 +233,14 @@ export class TempVoiceManager {
   /**
    * After the shard is ready: the site's registered channels of this
    * shard's servers, deleted when empty, forgotten when gone, watched
-   * otherwise. Returns what was done, for the log and the tests.
+   * otherwise. Returns what was done, for the log and the tests; null
+   * without a registry. Throws when the site cannot be read, for the
+   * caller to try again (`retryStartup`): nothing was touched then.
    */
   async sweep(): Promise<SweepPlan | null> {
     const registry = this.deps.registry;
     if (!registry) return null;
-    let registered: TempVoiceChannel[];
-    try {
-      registered = await registry.list();
-    } catch (error) {
-      log.warn("temp voice channels not read", { error });
-      return null;
-    }
+    const registered = await registry.list();
     // Each server's hubs; null when its settings could not be read (the
     // site unreachable): its channels are left alone, nothing is deleted on a guess.
     const hubs = new Map<string, ReadonlySet<string> | null>();

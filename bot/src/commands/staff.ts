@@ -14,7 +14,7 @@ import { canLogIn, ticketSetupProblem } from "../discord/support.js";
 import type { Command, Context } from "../discord/types.js";
 import { baseEmbed, FAMILY_COLORS } from "../embeds/common.js";
 import { ticketPanelMessage } from "../embeds/tickets.js";
-import { localizations, t } from "../i18n/index.js";
+import { t } from "../i18n/index.js";
 import { log } from "../log.js";
 import { errorLabel } from "../managers/poster.js";
 import type { SupportPatch, SupportSettings } from "../site/support.js";
@@ -36,17 +36,13 @@ type Sub = "tickets" | "panel" | "patch" | "show";
 
 const sub = (name: Sub) => (s: SlashCommandSubcommandBuilder) =>
   s
-    .setName(t("en", `commands.staff.sub.${name}.name`))
-    .setNameLocalizations(localizations(`commands.staff.sub.${name}.name`))
-    .setDescription(t("en", `commands.staff.sub.${name}.description`))
-    .setDescriptionLocalizations(localizations(`commands.staff.sub.${name}.description`));
+    .setName(t(`commands.staff.sub.${name}.name`))
+    .setDescription(t(`commands.staff.sub.${name}.description`));
 
 const described = <T extends SlashCommandChannelOption | SlashCommandBooleanOption | SlashCommandRoleOption>(o: T, option: string): T =>
   o
     .setName(optionName("staff", option))
-    .setNameLocalizations(localizations(`commands.staff.options.${option}.name`))
-    .setDescription(t("en", `commands.staff.options.${option}.description`))
-    .setDescriptionLocalizations(localizations(`commands.staff.options.${option}.description`)) as T;
+    .setDescription(t(`commands.staff.options.${option}.description`)) as T;
 
 const channelOption = (option: string, types: ChannelType[], required = false) => (o: SlashCommandChannelOption) =>
   described(o, option)
@@ -57,7 +53,7 @@ const boolOption = (option: string) => (o: SlashCommandBooleanOption) => describ
 const roleOption = (option: string) => (o: SlashCommandRoleOption) => described(o, option).setRequired(true);
 
 const TEXT = [ChannelType.GuildText, ChannelType.GuildAnnouncement];
-const subName = (name: Sub) => t("en", `commands.staff.sub.${name}.name`);
+const subName = (name: Sub) => t(`commands.staff.sub.${name}.name`);
 
 /** What the bot needs to open a patch thread and its poll in a channel. */
 const THREAD_PERMISSIONS =

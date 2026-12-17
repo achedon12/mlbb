@@ -12,9 +12,7 @@ import { DAILY_CHANNEL_FIELDS,
   GREETING_MAX_LENGTH,
   AUTO_ROLE_FAILURES,
   MAX_AUTO_ROLES,
-  BOT_LOCALES,
   type AnnouncementType,
-  type BotLocale,
   type AutoRoleFailure,
   type GreetingKind,
 } from "./kinds";
@@ -64,7 +62,6 @@ export interface AutoRoleSetting {
 /** What `GET /api/bot/guilds/:id/settings` answers. */
 export type GuildSettingsView = {
   guildId: string;
-  locale: BotLocale;
   dailyMlbbdleChannelId: string | null;
   dailyQuizChannelId: string | null;
   dailyPickBanChannelId: string | null;
@@ -98,11 +95,8 @@ export type SettingsRow = {
   [K in `${GreetingKind}Failing`]: boolean;
 };
 
-export const asLocale = (value: string | null | undefined): BotLocale =>
-  (BOT_LOCALES as readonly string[]).includes(value ?? "") ? (value as BotLocale) : "en";
-
 /** Settings of a server, defaults when it never saved any. */
-export function settingsView(guildId: string, locale: string, row: SettingsRow | null): GuildSettingsView {
+export function settingsView(guildId: string, row: SettingsRow | null): GuildSettingsView {
   const announcements = Object.fromEntries(
     ANNOUNCEMENT_TYPES.map((type) => [
       type,
@@ -125,7 +119,6 @@ export function settingsView(guildId: string, locale: string, row: SettingsRow |
   ) as Record<GreetingKind, GreetingSetting>;
   return {
     guildId,
-    locale: asLocale(locale),
     ...announcements,
     ...greetings,
     dailyMlbbdleChannelId: row?.dailyMlbbdleChannelId ?? null,
@@ -169,7 +162,8 @@ export const autoRoleIds = z
 /** What the dashboard sends when saving. */
 export const settingsInput = z
   .object({
-    locale: z.enum(BOT_LOCALES),
+    // Sent by a dashboard page opened while the bot still had a language per server: ignored.
+    locale: z.string().max(10).optional(),
     announcements: z.object(
       Object.fromEntries(
         ANNOUNCEMENT_TYPES.map((t) => [t, z.object({ channelId: optionalId, roleId: optionalId }).strict()]),
