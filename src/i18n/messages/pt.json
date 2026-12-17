@@ -4547,7 +4547,8 @@
       "allServers": "Todos os servidores",
       "serverId": "Identificador",
       "settings": "Configurações",
-      "settingsLead": "Somente leitura: os gerentes de servidores os alteram em seu painel.",
+      "editSettings": "Editar configurações",
+      "settingsLead": "Para alterá-las, abra o painel do servidor (é preciso a permissão Gerenciar servidor).",
       "off": "Desativado",
       "failing": "com falha",
       "defaultChannel": "Canal padrão",
@@ -5785,6 +5786,7 @@
       "title": "Administração do site",
       "loading": "Carregando números…",
       "moderation": "Moderação",
+      "myServers": "Meus servidores",
       "panels": {
         "site": "Site",
         "bot": "Bot do Discord"

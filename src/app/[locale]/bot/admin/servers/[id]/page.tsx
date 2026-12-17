@@ -1,4 +1,4 @@
-import { CircleAlert } from "lucide-react";
+import { CircleAlert, SlidersHorizontal } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -8,6 +8,7 @@ import { AdminShell, botAdmin, botAdminMetadata } from "@/components/admin/shell
 import { Block, Empty, Panel, Problem, Waiting } from "@/components/admin/ui";
 import { GuildIcon } from "@/components/bot/dashboard-parts";
 import { CardsTable } from "@/components/cards-table";
+import Link from "@/components/link";
 import type { Locale } from "@/i18n/config";
 import { createT, type T } from "@/i18n/translations";
 import { adminFormat, bucketLabels } from "@/lib/admin/format";
@@ -19,7 +20,7 @@ import { DAILY_LABEL, gameLabel, postTypeLabel } from "@/lib/bot/type-label";
 
 /**
  * Bot admin panel, one server: what it turned on, where it fails, what it
- * runs. Read only: its settings belong to its managers. The channels' names
+ * runs. Its settings are changed on its dashboard. The channels' names
  * are asked live to the bot; without it, their ids are shown.
  */
 export const dynamic = "force-dynamic";
@@ -68,6 +69,14 @@ export default async function BotServerPage({ params }: Params) {
       </div>
 
       <Block id="settings" title={t("pages.botAdmin.settings")} lead={t("pages.botAdmin.settingsLead")}>
+        <Link
+          href={`/bot/dashboard/${guild.id}`}
+          prefetch={false}
+          className="bevel-sm mb-4 inline-flex min-h-11 items-center gap-2 border border-gold-500/70 bg-gold-500/15 px-4 text-sm font-semibold text-gold-400 transition-colors hover:bg-gold-500/25"
+        >
+          <SlidersHorizontal aria-hidden className="size-4 shrink-0" />
+          {t("pages.botAdmin.editSettings")}
+        </Link>
         <Suspense fallback={<Waiting t={t} tiles={0} panels={1} />}>
           <Settings t={t} detail={detail} config={gate.config} />
         </Suspense>

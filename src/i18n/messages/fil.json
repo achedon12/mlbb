@@ -4547,7 +4547,8 @@
       "allServers": "Lahat ng mga server",
       "serverId": "Identifier",
       "settings": "Mga setting",
-      "settingsLead": "Basahin lamang: pinapalitan sila ng mga tagapamahala ng server mula sa kanilang dashboard.",
+      "editSettings": "Baguhin ang settings",
+      "settingsLead": "Para baguhin ang mga ito, buksan ang dashboard ng server (kailangan ang pahintulot na Manage Server).",
       "off": "Naka-off",
       "failing": "pumapalya",
       "defaultChannel": "Default na channel",
@@ -5785,6 +5786,7 @@
       "title": "Pangangasiwa ng site",
       "loading": "Naglo-load ng mga numero...",
       "moderation": "Moderation",
+      "myServers": "Aking mga server",
       "panels": {
         "site": "Site",
         "bot": "Discord bot"

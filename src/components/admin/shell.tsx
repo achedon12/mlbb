@@ -10,6 +10,7 @@ import {
   Server,
   ServerCog,
   ShieldCheck,
+  SlidersHorizontal,
   Terminal,
   Users,
   Webhook,
@@ -67,6 +68,7 @@ const PANELS: { key: AdminPanel; icon: LucideIcon }[] = [
   { key: "bot", icon: Bot },
 ];
 const MODERATION = "/community/moderation";
+const MY_SERVERS = "/bot/dashboard";
 /** The bot's pages also need the application id (without it, the bot side is hidden). */
 const panels = () => PANELS.filter((p) => p.key === "site" || botClientId());
 
@@ -128,6 +130,16 @@ export function AdminShell<P extends AdminPanel>({
           <ShieldCheck aria-hidden className="size-4 shrink-0 max-sm:hidden" />
           {t("pages.admin.moderation")}
         </Link>
+        {botClientId() ? (
+          <Link
+            href={MY_SERVERS}
+            prefetch={false}
+            className="bevel-sm inline-flex min-h-11 items-center justify-center gap-2 border border-night-700 px-1.5 text-center text-sm font-semibold text-chalk-300"
+          >
+            <SlidersHorizontal aria-hidden className="size-4 shrink-0 max-sm:hidden" />
+            {t("pages.admin.myServers")}
+          </Link>
+        ) : null}
       </div>
       <nav aria-label={t(`pages.admin.panels.${panel}`)} className="sticky top-16 z-30 mt-3 border-b border-night-800 bg-night-950/95 backdrop-blur lg:hidden">
         <NavStrip className="page-wrap relative flex gap-2 overflow-x-auto py-2.5 [scrollbar-width:none]">
@@ -185,6 +197,16 @@ export function AdminShell<P extends AdminPanel>({
               <ShieldCheck aria-hidden className="size-4 shrink-0" />
               {t("pages.admin.moderation")}
             </Link>
+            {botClientId() ? (
+              <Link
+                href={MY_SERVERS}
+                prefetch={false}
+                className="bevel-sm flex min-h-10 items-center gap-3 px-3 pt-2 text-sm font-medium text-chalk-300 transition-colors hover:text-gold-400"
+              >
+                <SlidersHorizontal aria-hidden className="size-4 shrink-0" />
+                {t("pages.admin.myServers")}
+              </Link>
+            ) : null}
           </nav>
         </aside>
 
