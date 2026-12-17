@@ -498,6 +498,20 @@ model ProfileCard {
   @@index([snapshotAt])
 }
 
+/// A Discord account's linked role grant (Discord "Linked Roles"): the OAuth
+/// grant with `role_connections.write`, sealed (AES-256-GCM, key from
+/// BOT_SESSION_SECRET), so the values Discord shows follow the card when its
+/// figures change (src/lib/linked-roles/). Keyed like `ProfileCard`, by the
+/// hash of the Discord id. Deleted with the card, when Discord revokes it,
+/// or by the chores a week after it was left without a card.
+model RoleConnection {
+  discordKey String   @id @db.VarChar(24)
+  grant      String
+  updatedAt  DateTime @updatedAt
+
+  @@index([updatedAt])
+}
+
 /// A visitor's report of wrong data on a hero, item, emblem, spell or patch
 /// notes page. Anonymous: no account, no address, nothing but what was
 /// typed and where. Open while `resolvedAt` is null; the moderation page

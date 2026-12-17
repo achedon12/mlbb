@@ -4089,6 +4089,11 @@
         "emojis": "Usar emojis externos",
         "reactions": "Adicionar reações"
       },
+      "linkedRolesTitle": "Cargos vinculados",
+      "linkedRolesText": "Dê cargos automaticamente conforme a conta de jogo dos membros, por exemplo \"Mítico ou acima\" ou \"Main Jungle\". Os valores vêm do cartão /profile vinculado no site.",
+      "linkedRolesStep1": "Configurações do servidor → Cargos: abra ou crie um cargo, aba Vínculos, e adicione o requisito MLBBDex.",
+      "linkedRolesStep2": "Escolha as condições: elo (1 Guerreiro a 6 Lenda, 7 Mítico, 8 Honra, 9 Glória, 10 Imortal), pontos míticos, rota principal (1 Ouro, 2 EXP, 3 Meio, 4 Jungle, 5 Roam), partidas ou taxa de vitória da temporada.",
+      "linkedRolesStep3": "Os membros pegam o cargo no menu do servidor → Cargos vinculados. Ele acompanha as estatísticas a cada atualização do cartão.",
       "faqTitle": "Perguntas frequentes",
       "faq1q": "O bot é gratuito?",
       "faq1a": "Sim, totalmente: sem assinatura, sem recurso bloqueado, sem voto obrigatório, sem anúncios. Assim como o site, ele é bancado pelo próprio autor.",
@@ -5253,6 +5258,11 @@
       "errorDown": "O serviço do jogo não está respondendo: tente de novo em alguns minutos.",
       "errorExpired": "Sua sessão do jogo expirou: entre de novo.",
       "error": "Algo travou. Tente novamente em alguns instantes.",
+      "linkedRole": {
+        "ok": "Pronto: seu elo e suas estatísticas estão no seu perfil do Discord. Volte ao Discord para receber o cargo.",
+        "link": "Falta um passo: entre com sua conta de jogo nesta página e vincule a ela seu cartão de perfil do Discord. Seus cargos vinculados acompanham assim que ele for vinculado.",
+        "failed": "A vinculação com o Discord não deu certo. Tente de novo pelo menu Cargos vinculados do seu servidor."
+      },
       "card": {
         "wins": "Vitórias",
         "heroMatches": "{n} partidas",

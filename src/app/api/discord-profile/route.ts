@@ -11,6 +11,7 @@ import { sealGameToken } from "@/lib/discord-profile/token";
 import { identity } from "@/lib/mlbb-auth";
 import { forgetCard } from "@/lib/discord-profile/render-cache";
 import { cardByAccount, deleteCard, linkCard, refreshCard, setCardOptions } from "@/lib/discord-profile/store";
+import { dropLinkedRole, syncLinkedRole } from "@/lib/linked-roles/store";
 import { addressOf, limitByMinute } from "@/lib/push-server";
 import { tokenCurrent } from "@/lib/session";
 
@@ -24,6 +25,9 @@ import { tokenCurrent } from "@/lib/session";
  * - PATCH `{ public?, showId? }`: the card's two options (game login).
  * - DELETE: unlinks and deletes the card (game login: the game account's
  *   owner can always take it down, whichever Discord account it went to).
+ *
+ * Every change is passed on to Discord's linked roles of the card's Discord
+ * account (`syncLinkedRole`, `dropLinkedRole`), in the background.
  *
  * Same origin required, rate limited per address and per account. Answers
  * `{ ok: true }`; 401 `sign in required` / `expired`, 409 `notLinked`,
@@ -53,6 +57,13 @@ async function player(): Promise<string | NextResponse> {
   return p.id;
 }
 
+/** The linked roles of the game account's card follow its new figures or options, in the background. */
+function syncCardOf(account: string): void {
+  void cardByAccount(account)
+    .then((card) => (card ? syncLinkedRole(card.discordKey) : undefined))
+    .catch(() => null);
+}
+
 export async function POST(request: Request) {
   const refusal = gate(request);
   if (refusal) return refusal;
@@ -77,11 +88,15 @@ export async function POST(request: Request) {
   try {
     if (discord) {
       const discordKey = profileDiscordKey(discord.id);
-      await linkCard({ discordKey, accountId: account, snapshot: figures.data, token: sealed });
+      const moved = await linkCard({ discordKey, accountId: account, snapshot: figures.data, token: sealed });
       forgetCard(discordKey);
+      for (const key of moved) void dropLinkedRole(key);
+      void syncLinkedRole(discordKey);
       return answer({ ok: true });
     }
-    return (await refreshCard(account, figures.data, new Date(), sealed)) ? answer({ ok: true }) : refused(409, "notLinked");
+    if (!(await refreshCard(account, figures.data, new Date(), sealed))) return refused(409, "notLinked");
+    syncCardOf(account);
+    return answer({ ok: true });
   } catch (error) {
     return storageFailed("profile card save", error);
   }
@@ -95,7 +110,10 @@ export async function PATCH(request: Request) {
   const body = await readJsonBody(request, patchBody);
   if (body instanceof NextResponse) return body;
   try {
-    return (await setCardOptions(id, body.data)) ? answer({ ok: true }) : refused(409, "notLinked");
+    if (!(await setCardOptions(id, body.data))) return refused(409, "notLinked");
+    // The in-game name shows on Discord only while the card is public.
+    if (body.data.public !== undefined) syncCardOf(id);
+    return answer({ ok: true });
   } catch (error) {
     return storageFailed("profile card options", error);
   }
@@ -110,6 +128,7 @@ export async function DELETE(request: Request) {
     const card = await cardByAccount(id);
     if (!card || !(await deleteCard(id))) return refused(409, "notLinked");
     forgetCard(card.discordKey);
+    void dropLinkedRole(card.discordKey);
     return answer({ ok: true });
   } catch (error) {
     return storageFailed("profile card delete", error);

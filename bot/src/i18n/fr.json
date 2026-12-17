@@ -440,7 +440,9 @@
     },
     "setup": {
       "body": "Choisis la langue, les salons d'annonces et les jeux du jour de ce serveur sur le tableau de bord.",
-      "button": "Ouvrir le tableau de bord"
+      "button": "Ouvrir le tableau de bord",
+      "linkedRolesTitle": "Rôles liés",
+      "linkedRoles": "Donnez des rôles selon le rang, la voie ou le taux de victoire MLBB de vos membres : Paramètres du serveur → Rôles → un rôle → Liens → ajoutez MLBBDex. Les membres le réclament depuis le menu du serveur → Rôles liés."
     },
     "help": {
       "title": "Commandes de MLBBDex",

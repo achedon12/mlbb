@@ -35,18 +35,22 @@ export async function cardByAccount(accountId: string): Promise<StoredCard | nul
  * Both were proven on the same request: any earlier link of either one is
  * replaced (a player moving the card to another Discord account, or linking
  * another game account). The settings carry over when the pair stays the same.
+ * Answers the Discord accounts (keys) that lost their card in the move.
  */
-export async function linkCard(o: { discordKey: string; accountId: string; snapshot: ProfileSnapshot; token?: string | null; now?: Date }): Promise<void> {
+export async function linkCard(o: { discordKey: string; accountId: string; snapshot: ProfileSnapshot; token?: string | null; now?: Date }): Promise<string[]> {
   const now = o.now ?? new Date();
   const token = o.token ?? null;
-  await db().$transaction(async (tx) => {
+  return db().$transaction(async (tx) => {
     const same = await tx.profileCard.findUnique({ where: { discordKey: o.discordKey }, select: { accountId: true } });
     if (same?.accountId === o.accountId) {
       await tx.profileCard.update({ where: { discordKey: o.discordKey }, data: { snapshot: o.snapshot, snapshotAt: now, token } });
-      return;
+      return [];
     }
+    // The game account's card on another Discord account moves here: that one loses its card.
+    const moved = await tx.profileCard.findUnique({ where: { accountId: o.accountId }, select: { discordKey: true } });
     await tx.profileCard.deleteMany({ where: { OR: [{ discordKey: o.discordKey }, { accountId: o.accountId }] } });
     await tx.profileCard.create({ data: { discordKey: o.discordKey, accountId: o.accountId, snapshot: o.snapshot, snapshotAt: now, token, linkedAt: now } });
+    return moved && moved.discordKey !== o.discordKey ? [moved.discordKey] : [];
   });
 }
 

@@ -18,7 +18,18 @@ export const setup: Command = {
     }
     const url = ctx.link(`/bot/dashboard?guild=${interaction.guildId}`);
     await interaction.editReply({
-      embeds: [withDex(ctx, baseEmbed(ctx, FAMILY_COLORS.setup).setDescription(ctx.t("ui.setup.body")).setURL(url).setTitle(ctx.t("ui.setup.button")), "reflexion")],
+      embeds: [
+        withDex(
+          ctx,
+          baseEmbed(ctx, FAMILY_COLORS.setup)
+            .setDescription(ctx.t("ui.setup.body"))
+            .setURL(url)
+            .setTitle(ctx.t("ui.setup.button"))
+            // Discord's Linked Roles, set up in the server's own settings: the bot only explains where.
+            .addFields({ name: ctx.t("ui.setup.linkedRolesTitle"), value: ctx.t("ui.setup.linkedRoles") }),
+          "reflexion",
+        ),
+      ],
       components: [new ActionRowBuilder<ButtonBuilder>().addComponents(linkButton(ctx.t("ui.setup.button"), url))],
     });
   },

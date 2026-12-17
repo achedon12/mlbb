@@ -440,7 +440,9 @@
     },
     "setup": {
       "body": "Pilih bahasa, channel pengumuman, dan permainan harian server ini di dashboard.",
-      "button": "Buka dashboard"
+      "button": "Buka dashboard",
+      "linkedRolesTitle": "Peran Tertaut",
+      "linkedRoles": "Berikan peran sesuai rank, lane, atau win rate MLBB anggota: Pengaturan Server → Peran → pilih peran → Tautan → tambahkan MLBBDex. Anggota mengambilnya dari menu server → Peran Tertaut."
     },
     "help": {
       "title": "Perintah MLBBDex",

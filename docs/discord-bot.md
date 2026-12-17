@@ -390,6 +390,66 @@ the card is sent as an attachment with a link to the account page; every
 replaces the deferred reply with an ephemeral follow-up and, where there is
 one, a button to fix it on the site.
 
+## Linked roles
+
+Discord's **Linked Roles**: a server admin creates a role with a requirement
+"MLBBDex" (Server Settings → Roles → the role → Links) and conditions on the
+app's fields; a member opens the role in the server menu → Linked Roles,
+goes through the site, and Discord grants the role while their values meet
+the conditions. The values also show on the member's profile, under
+Connections ("MLBBDex", with the in-game name only when their card is public).
+
+**Fields** (`src/lib/linked-roles/schema.json`, at most five, integers):
+
+| Key | Condition | Value |
+| --- | --- | --- |
+| `rank_tier` | at least | current rank: 1 Warrior, 2 Elite, 3 Master, 4 Grandmaster, 5 Epic, 6 Legend, 7 Mythic, 8 Mythical Honor (25 points), 9 Mythical Glory (50), 10 Mythical Immortal (100) |
+| `mythic_points` | at least | stars since entering Mythic, 0 below |
+| `main_lane` | equal | lane of the season's most played heroes (first lane of each hero's sheet, weighted by matches): 1 Gold, 2 EXP, 3 Mid, 4 Jungle, 5 Roam |
+| `season_matches` | at least | matches of the latest season |
+| `win_rate` | at least | win rate of the latest season, whole percent |
+
+All from the `/profile` card's snapshot (`roleMetadata` in
+`src/lib/linked-roles/metadata.ts`). A value the snapshot does not hold (no
+rank, all-seasons figures only, no hero the site knows) is left out, which
+Discord counts as unmet. No card, or figures older than 30 days: no values,
+every linked role goes. Discord has no string field, so the lane is one
+integer compared with "equal" (one field, one role per lane) rather than
+five booleans. The MLBBdle streak was left out: five fields is Discord's
+limit, and the streak lives in the browser-synced progress (`PlayerSync`, a
+JSON blob under the community's account key), not with the card.
+
+**Registering the fields**: once, and after any change to `schema.json`,
+with the bot token (`DISCORD_TOKEN`, `DISCORD_CLIENT_ID`; never printed):
+`npm run discord:role-metadata` (`-- --check` lists what Discord has,
+`-- --dry-run` prints the body). On the server, from the repository folder,
+without Node on the host:
+`docker run --rm --env-file .env -v "$PWD:/app:ro" -w /app node:22-alpine node scripts/discord-role-metadata.mjs`.
+
+**Developer Portal**: General Information → Linked Roles Verification URL
+`https://mlbbdex.com/api/discord/linked-role`; OAuth2 → Redirects
+`https://mlbbdex.com/api/discord/linked-role/callback`.
+
+**Flow**: `/api/discord/linked-role` seals a state and PKCE verifier in a
+ten-minute cookie scoped to its routes and sends the member to Discord for
+`identify role_connections.write`. The callback checks the state, trades the
+code, keeps the grant (access and refresh tokens) sealed with
+`BOT_SESSION_SECRET` (purpose `roleConnection`) in `RoleConnection`, keyed by
+the same hash of the Discord id as `ProfileCard`, pushes the values with
+`PUT /users/@me/applications/{id}/role-connection`, signs the member in with
+Discord on the site, and lands on `/account?linkedRole=ok|link|failed#discord-card`.
+Without a card (`link`), the account page is where they link it: the values
+follow as soon as they do.
+
+**Keeping them current**: every new snapshot (link, refresh on the account
+page, `/profile` reading fresh figures) and every change of the "public"
+option pushes again, in the background; the access token is renewed with
+the refresh token when it expires (one push at a time per member, a refresh
+token being single use). Unlinking the card, or moving it to another Discord
+account, clears the values and drops the grant. A grant Discord no longer
+honours is dropped. The six-hourly chores clear and drop the grants left a
+week without a card (purged as stale, or never linked).
+
 ## Announcements
 
 Rich embeds (image, colour per type), one per type, posted to the configured

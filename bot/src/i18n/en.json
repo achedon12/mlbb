@@ -440,7 +440,9 @@
     },
     "setup": {
       "body": "Choose the language, the announcement channels and the daily games of this server on the dashboard.",
-      "button": "Open the dashboard"
+      "button": "Open the dashboard",
+      "linkedRolesTitle": "Linked roles",
+      "linkedRoles": "Give roles from your members' MLBB rank, lane or win rate: Server Settings → Roles → a role → Links → add MLBBDex. Members claim it in the server menu → Linked Roles."
     },
     "help": {
       "title": "MLBBDex commands",

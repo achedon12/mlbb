@@ -20,7 +20,20 @@ import { logError } from "@/lib/log";
  * only when the bot side and the database are configured. Its buttons'
  * texts (`pages.discordCard`) are given by the page.
  */
-export async function DiscordCardSection({ locale, roleId, zoneId, now }: { locale: Locale; roleId: number; zoneId: number; now: number }) {
+export async function DiscordCardSection({
+  locale,
+  roleId,
+  zoneId,
+  now,
+  notice,
+}: {
+  locale: Locale;
+  roleId: number;
+  zoneId: number;
+  now: number;
+  /** Shown under the intro: how the Discord linked role flow ended, when the page comes from it. */
+  notice?: React.ReactNode;
+}) {
   if (!databaseConfigured() || !botConfig()) return null;
   const t = createT(locale);
   const [discord, card] = await Promise.all([
@@ -48,6 +61,7 @@ export async function DiscordCardSection({ locale, roleId, zoneId, now }: { loca
           </h2>
           <div aria-hidden className="eclat mt-3 h-[3px] w-24" />
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-chalk-300 sm:text-base">{t("pages.discordCard.intro")}</p>
+          {notice && <div className="mt-4">{notice}</div>}
         </div>
         <span className="hidden shrink-0 md:block">
           <Dex pose="idee" height={150} still />

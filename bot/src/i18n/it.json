@@ -440,7 +440,9 @@
     },
     "setup": {
       "body": "Scegli la lingua, i canali degli annunci e i giochi del giorno di questo server nella dashboard.",
-      "button": "Apri la dashboard"
+      "button": "Apri la dashboard",
+      "linkedRolesTitle": "Ruoli collegati",
+      "linkedRoles": "Assegna ruoli in base a rango, corsia o percentuale di vittorie MLBB dei membri: Impostazioni server → Ruoli → un ruolo → Collegamenti → aggiungi MLBBDex. I membri lo ottengono dal menu del server → Ruoli collegati."
     },
     "help": {
       "title": "Comandi di MLBBDex",

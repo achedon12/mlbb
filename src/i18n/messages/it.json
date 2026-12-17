@@ -4089,6 +4089,11 @@
         "emojis": "Usa emoji esterni",
         "reactions": "Aggiungi reazioni"
       },
+      "linkedRolesTitle": "Ruoli collegati",
+      "linkedRolesText": "Assegna ruoli in automatico in base all'account di gioco dei membri, per esempio «Mythic e oltre» o «Main Jungle». I valori vengono dalla scheda /profile collegata sul sito.",
+      "linkedRolesStep1": "Impostazioni server → Ruoli: apri o crea un ruolo, scheda Collegamenti, e aggiungi il requisito MLBBDex.",
+      "linkedRolesStep2": "Scegli le condizioni: rango (da 1 Warrior a 6 Legend, 7 Mythic, 8 Honor, 9 Glory, 10 Immortal), punti Mythic, corsia principale (1 Gold, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), partite o percentuale di vittorie della stagione.",
+      "linkedRolesStep3": "I membri ottengono il ruolo dal menu del server → Ruoli collegati. Segue le loro statistiche a ogni aggiornamento della scheda.",
       "faqTitle": "Domande frequenti",
       "faq1q": "Il bot è gratuito?",
       "faq1a": "Sì, del tutto: niente abbonamento, nessuna funzione riservata, nessun voto obbligatorio, nessuna pubblicità. Come il sito, lo paga il suo autore.",
@@ -5253,6 +5258,11 @@
       "errorDown": "Il servizio del gioco non risponde: riprova tra qualche minuto.",
       "errorExpired": "La tua sessione di gioco è scaduta: accedi di nuovo.",
       "error": "Qualcosa si è bloccato. Riprova tra un attimo.",
+      "linkedRole": {
+        "ok": "Fatto: il tuo rango e le tue statistiche sono sul tuo profilo Discord. Torna su Discord per ottenere il ruolo.",
+        "link": "Manca un passo: accedi con il tuo account di gioco in questa pagina e collegagli la tua scheda profilo Discord. I tuoi ruoli collegati si aggiorneranno appena sarà collegata.",
+        "failed": "Il collegamento con Discord non è riuscito. Riprova dal menu Ruoli collegati del tuo server."
+      },
       "card": {
         "wins": "Vittorie",
         "heroMatches": "{n} partite",

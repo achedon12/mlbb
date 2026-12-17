@@ -4089,6 +4089,11 @@
         "emojis": "Use External Emojis",
         "reactions": "Add Reactions"
       },
+      "linkedRolesTitle": "Linked roles",
+      "linkedRolesText": "Give roles automatically from your members' game account, for example \"Mythic and above\" or \"Jungle main\". The values come from the /profile card linked on the site.",
+      "linkedRolesStep1": "Server Settings → Roles: open or create a role, Links tab, and add the MLBBDex requirement.",
+      "linkedRolesStep2": "Pick the conditions: rank (1 Warrior to 6 Legend, 7 Mythic, 8 Honor, 9 Glory, 10 Immortal), Mythic points, main lane (1 Gold, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), season matches or win rate.",
+      "linkedRolesStep3": "Members claim the role from the server menu → Linked Roles. It follows their stats every time their card updates.",
       "faqTitle": "Frequently asked questions",
       "faq1q": "Is the bot free?",
       "faq1a": "Yes, entirely: no subscription, no locked feature, no vote lock, no ads. Like the site, it is paid for by its author.",
@@ -5253,6 +5258,11 @@
       "errorDown": "The game's service is not answering: try again in a few minutes.",
       "errorExpired": "Your game session has expired: log in again.",
       "error": "Something got stuck. Try again in a moment.",
+      "linkedRole": {
+        "ok": "Done: your rank and stats are on your Discord profile. Go back to Discord to get the role.",
+        "link": "One more step: sign in with your game account on this page and link your Discord profile card to it. Your linked roles follow as soon as it is linked.",
+        "failed": "Linking with Discord did not work out. Try again from your server's Linked Roles menu."
+      },
       "card": {
         "wins": "Wins",
         "heroMatches": "{n} matches",
