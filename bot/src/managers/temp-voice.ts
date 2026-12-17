@@ -3,29 +3,8 @@ import type { GuildSettings, TempVoiceChannel, TempVoiceHub } from "../site/sche
 import { TEMP_VOICE_MAX_USER_LIMIT } from "../site/schemas.js";
 
 /**
- * Temporary voice channels ("join to create"). A member who joins one of a
- * server's hubs gets a voice channel of their own, created next to the hub
- * (same category), which they may rename, cap and moderate; the bot moves
- * them into it and deletes it once the last member leaves. The hub stays.
- *
- * Only the shard holding a server receives its voice events, so each
- * server is handled by one process; the channels created are kept by the
- * site (`TempVoiceChannel`), so that after a restart each shard deletes
- * the ones of its servers left empty, forgets the ones gone, and goes on
- * watching the others. A channel the bot did not create is never deleted:
- * only those it created, or the site lists as created by it, are touched.
- *
- * Abuse and races:
- * - a member already owning a channel of that server is sent back to it,
- *   not given a second one;
- * - a member hopping in and out of a hub gets at most one channel per
- *   `CREATE_COOLDOWN_MS`; one creation per member at a time;
- * - at most `MAX_TEMP_CHANNELS_PER_GUILD` channels per server;
- * - a member who left before being moved leaves an empty channel behind,
- *   deleted at once.
- *
- * Discord calls go through `TempVoiceDiscord` (`discord/temp-voice.ts`),
- * so this logic is tested without Discord.
+ * Temporary voice channels ("join to create"). Only channels the bot created
+ * (tracked on the site, to survive restarts) are ever deleted.
  */
 
 /** Between two channels created for the same member. */
@@ -53,10 +32,9 @@ export function cleanName(name: string): string {
 }
 
 /**
- * The new channel's name: the hub's template (or the bot's
- * default), `{user}` replaced by the member's display name, clipped to
- * Discord's 100 characters. A name that comes out blank falls back to the
- * default one, then to the bare display name.
+ * The new channel's name: the hub's template (or the bot's default),
+ * `{user}` replaced by the member's display name, clipped to Discord's
+ * 100 characters.
  */
 export function channelName(template: string | null, displayName: string, fallback: string): string {
   const user = cleanName(displayName) || "?";
@@ -233,9 +211,7 @@ export class TempVoiceManager {
   /**
    * After the shard is ready: the site's registered channels of this
    * shard's servers, deleted when empty, forgotten when gone, watched
-   * otherwise. Returns what was done, for the log and the tests; null
-   * without a registry. Throws when the site cannot be read, for the
-   * caller to try again (`retryStartup`): nothing was touched then.
+   * otherwise.
    */
   async sweep(): Promise<SweepPlan | null> {
     const registry = this.deps.registry;

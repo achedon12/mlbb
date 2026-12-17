@@ -32,13 +32,8 @@ import type { DiscordSession } from "@/lib/bot/session";
 import { cn } from "@/lib/utils";
 
 /**
- * The frame both admin panels share: the sections of the site's and the
- * bot's, down the side on a wide screen, as a row of chips under the header
- * on a phone, the moderation queue beside them.
- *
- * The frame grants nothing: each page checks the admin itself, before it
- * renders (`requireAdmin`, `botAdmin`). `data-untracked` keeps these pages
- * out of the audience figures they show.
+ * The frame grants nothing: each page checks the admin itself (`requireAdmin`,
+ * `botAdmin`). `data-untracked` keeps these pages out of the audience figures.
  */
 
 type Item = { key: string; href: string; icon: LucideIcon };

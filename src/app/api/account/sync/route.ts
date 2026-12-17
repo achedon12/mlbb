@@ -5,17 +5,8 @@ import { databaseConfigured } from "@/lib/db";
 import { addressOf, limitByMinute } from "@/lib/push-server";
 
 /**
- * The player's progress kept on the account (favourites, daily game stats
- * and streaks, practice records, reminder months), keyed on the account the
- * request proves: there is no id in the address or the body.
- * - GET: `{ available: false }` without a database; `{ available: true,
- *   connected: false }` for a visitor; signed in, `{ available: true,
- *   connected: true, account, sync }`, `sync` null until the first save.
- *   `account` is an opaque key, not the account id.
- * - PUT `{ data, base }`: replaces the whole copy, if the stored one is still
- *   the one `base` names (null: none yet). 200 `{ sync }`; 409 `{ error:
- *   "conflict", sync }` with the current copy, to merge and send again.
- * - DELETE: removes the account's copy and its public page. 204.
+ * Progress kept on the account, keyed on the account the request proves (no id in address or body).
+ * PUT replaces the copy only if `base` still names the stored one; 409 returns it for merging.
  */
 export const dynamic = "force-dynamic";
 

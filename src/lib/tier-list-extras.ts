@@ -4,12 +4,11 @@ import { movesWeek, type Motion, type WinStreak } from "./trends";
 import type { AdjustmentType, Lane } from "./types";
 
 /**
- * What a tier list page shows around its ranking, so that a visitor landing
- * on it from a search finds a next step: each hero's preview (who counters
- * it, what it builds), the week's movers of the lane or the role, the heroes
- * the live patch touched, and the short answer to the question the page is
- * searched for. Pure functions over the synced data, handed in by the page:
- * the tests feed them by hand.
+ * What a tier list page shows around its ranking, so that a visitor landing on
+ * it from a search finds a next step: each hero's preview (who counters it,
+ * what it builds), the week's movers of the lane or the role, the heroes the
+ * live patch touched, and the short answer to the question the page is searched
+ * for.
  */
 
 /** Counters shown in a hero's preview. */

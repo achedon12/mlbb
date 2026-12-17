@@ -2,18 +2,8 @@ import { keySearch } from "@/lib/utils";
 import { ORDER_TYPES, type EntrySearch } from "@/lib/search";
 
 /**
- * The global search's scorer: forgiving, small and fast enough to run on
- * every keystroke over the whole index (a few thousand entries) on a phone.
- *
- * A query finds an entry, from best to worst, by:
- * exact title, exact alias, title prefix, alias prefix, word prefix
- * ("sun" finds "Yi Sun-shin"), initials ("yss"), substring, detail (a skin's
- * hero), and only when none of those finds anything at all, a typo — a small
- * edit distance against a word or the start of one ("lylia" for Lylia,
- * "gusoin" for Gusion). Case, accents, punctuation and Cyrillic script are
- * folded first, on both sides.
- *
- * Lower scores are better; `null` is no match.
+ * The global search's scorer: forgiving, small and fast enough to run on every
+ * keystroke over the whole index (a few thousand entries) on a phone.
  */
 
 /** Cyrillic to Latin, so "Лейла" and a Cyrillic query meet a Latin title. */
@@ -214,9 +204,7 @@ export function closest(query: string, index: Prepared[], count = 4): EntrySearc
 
 /**
  * Is `query` a typo of `title`, by the global search's rule (a few edits
- * against the title, one of its words, or the start of one)? For the
- * catalogues' own search fields, tried only when nothing matches directly:
- * "soyou" finds Suyou, "carmila" Carmilla.
+ * against the title, one of its words, or the start of one)?
  */
 export function typoOf(query: string, title: string): boolean {
   const q = normalize(query).replace(/ /g, "");

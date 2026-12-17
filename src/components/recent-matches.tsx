@@ -13,11 +13,8 @@ import type { MatchShown } from "@/lib/player-profile";
 import { cn } from "@/lib/utils";
 
 /**
- * The player's recent matches, page by page.
- *
- * The first page arrives with the profile, rendered server-side; the next ones
- * are requested from a server action with only the pagination cursor, and are
- * appended to the list without reloading the rest of the profile.
+ * The first page is server-rendered; the next ones come from a server action
+ * given only the cursor.
  */
 export function RecentMatches({
   season,
@@ -166,11 +163,7 @@ function RowMatch({ match: p }: { match: MatchShown }) {
 
 const nothingToHear = () => () => {};
 
-/**
- * Match date. False during server render and hydration, true afterwards:
- * local time only appears once the reader's time zone is known, with no
- * mismatch between the server HTML and the browser's.
- */
+/** Local time only after hydration, so server HTML and browser agree. */
 function DateMatch({ seconds }: { seconds: number }) {
   const locale = useLocale();
   const hydrate = useSyncExternalStore(nothingToHear, () => true, () => false);

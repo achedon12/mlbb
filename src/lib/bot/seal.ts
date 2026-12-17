@@ -1,13 +1,8 @@
 import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from "node:crypto";
 
 /**
- * Sealed cookie values: AES-256-GCM, key derived from `BOT_SESSION_SECRET`
- * with HKDF, one key per purpose (the session, the OAuth exchange), so a
- * value sealed for one can never be opened as the other. GCM authenticates
- * as it encrypts: a changed byte opens as nothing.
- *
- * Every sealed value carries its own expiry, checked on opening, on top of
- * the cookie's: a copied cookie stops working at the same time.
+ * AES-256-GCM with one HKDF key per purpose, so a value sealed for one never opens as another. Each carries its
+ * own expiry.
  */
 
 export type Purpose = "session" | "oauth" | "gameToken" | "roleConnection";
@@ -23,7 +18,7 @@ export function seal(secret: string, purpose: Purpose, value: object, ttlS: numb
   return Buffer.concat([iv, cipher.getAuthTag(), data]).toString("base64url");
 }
 
-/** The value, or null: tampered, sealed with another key or purpose, expired, malformed. */
+/** Null when tampered, sealed for another purpose, expired or malformed. */
 export function unseal(secret: string, purpose: Purpose, sealed: string | undefined | null, now = Date.now()): unknown {
   if (!sealed || sealed.length > 4096 || !/^[A-Za-z0-9_-]+$/.test(sealed)) return null;
   const raw = Buffer.from(sealed, "base64url");

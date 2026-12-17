@@ -1,7 +1,5 @@
 /*
- * Tools and games: the arcade menu, the posters, the draft stage and the
- * games' reactions. Plain CSS on the site's tokens (globals.css); every
- * movement is a transform, short, and none runs on scroll or under
+ * Every movement is a short transform; none runs on scroll or under
  * `prefers-reduced-motion`.
  */
 

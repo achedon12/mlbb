@@ -1,11 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/**
- * The cookie banner: it only exists when Matomo is configured
- * (`NEXT_PUBLIC_MATOMO_URL`), so these tests run against a server started
- * with it — any address will do, the tracker failing to load changes
- * nothing here. Without it, they are skipped.
- */
+/** The banner only exists when Matomo is configured; any address will do. */
 test.skip(!process.env.NEXT_PUBLIC_MATOMO_URL, "Matomo is not configured: no banner to test");
 
 const banner = (page: Page) => page.getByRole("region", { name: /cookies de mesure d'audience/i });

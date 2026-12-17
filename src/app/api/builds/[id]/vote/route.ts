@@ -4,11 +4,7 @@ import { NO_STORE, allowVote, currentPlayer, guardMutation, refused } from "@/li
 import { voteBuild } from "@/lib/community-builds-store";
 import { logError } from "@/lib/log";
 
-/**
- * Vote for a community build, signed-in players only: one vote per account,
- * a second POST takes it back. No body. Answers `{ votes, voted }`; 401 not
- * signed in, 403 one's own build or other origin, 404 unknown, 429 too fast.
- */
+/** One vote per account; a second POST takes it back. */
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {

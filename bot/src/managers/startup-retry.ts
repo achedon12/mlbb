@@ -5,8 +5,7 @@ import { errorLabel } from "./poster.js";
  * One-shot work a shard does once it is ready (open /lfg posts and tickets
  * read back, temporary voice channels swept): it reads the site, and during
  * a deploy the site restarts at the same moment, so the first try often
- * meets a SiteUnavailableError. Tried again with backoff (5 s, 10 s, 20 s,
- * then every 30 s) until it works, for up to ten minutes. Never throws.
+ * meets a SiteUnavailableError.
  */
 
 export const RETRY_FIRST_DELAY_MS = 5_000;

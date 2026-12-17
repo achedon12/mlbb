@@ -2,12 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { botStats, BotUnavailable, refusalFor } from "@/lib/bot/client";
 import type { BotConfig } from "@/lib/bot/config";
 
-/**
- * The site's reading of the bot's `/internal/stats`, against the answer the
- * bot really sends. The shards report discord.js's `client.ws.status`, a
- * number (0 = Ready): a schema expecting a string refused every answer, and
- * the admin panel said "the bot does not answer" while `/health` was fine.
- */
+/** Shards report `client.ws.status` as a number (0 = Ready); a string schema once refused every answer. */
 
 const config: BotConfig = {
   apiSecret: "a".repeat(64),

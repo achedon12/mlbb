@@ -13,10 +13,7 @@ import type { SummaryRank, UsageHero } from "@/lib/usage-builds";
 import { cn } from "@/lib/utils";
 import motion from "@/components/catalogue-motion.module.css";
 
-/**
- * Blocks shared by the item, emblem and spell pages, rendered on the server:
- * tables readable without JavaScript, and by search engines.
- */
+/** Server-rendered: tables readable without JavaScript and by search engines. */
 
 const nameOf = (slug: string) => heroesBySlug.get(slug)?.name ?? slug;
 const portraitOf = (slug: string) => {
@@ -27,10 +24,7 @@ const portraitOf = (slug: string) => {
 const linkBuilds = (slug: string) => `/heroes/${slug}#builds`;
 const rate = (locale: Locale, v: number | null) => (v === null ? "—" : percentage(locale, v));
 
-/**
- * Heroes who take the choice: position, share of matches and win rate.
- * Beyond `limit`, the rest become a plain list of links.
- */
+/** Beyond `limit`, the rest become a plain list of links. */
 export function TableUsage({
   rows,
   legend,
@@ -47,9 +41,7 @@ export function TableUsage({
   const rest = rows.slice(limit);
   return (
     <>
-      {/* Four columns needed more than a 390 px screen and were put in a
-          sideways scroller. The position, already repeated under the name on
-          a phone, is dropped there; the rest fits as a table. */}
+      {/* Position is dropped on a phone (already under the name) so four columns fit 390 px. */}
       <CardsTable
         t={t}
         cards={false}
@@ -171,10 +163,6 @@ export interface EntryPart {
   href?: string;
 }
 
-/**
- * Associated choices (talents, spells, emblems), each with its share as a
- * slanted gauge; the first one, the most taken, gets its icon large.
- */
 export function PartsChoice({ entries, locale }: { entries: EntryPart[]; locale: Locale }) {
   return (
     <ul className="space-y-2">
@@ -204,10 +192,6 @@ export function PartsChoice({ entries, locale }: { entries: EntryPart[]; locale:
   );
 }
 
-/**
- * Grid of links to neighbouring pages (items of the same category, other emblems, other spells),
- * or, `ordered`, to a ranking (heroes who build an item the most).
- */
 export function ListLinks({
   links,
   ordered = false,

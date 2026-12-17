@@ -28,11 +28,7 @@ import {
 } from "@/lib/quiz";
 import { cn } from "@/lib/utils";
 
-/**
- * One quiz round: the prompt, the hints unlocked by each
- * wrong guess, the answer field and the guesses already played. No game state:
- * the daily challenge and practice mode hold the guesses, this view shows them.
- */
+/** Stateless: the daily challenge and practice mode hold the guesses. */
 
 export interface CatalogQuiz {
   heroes: QuizHero[];
@@ -226,11 +222,7 @@ export function RoundQuiz({
 
   return (
     <section data-mood={mood} className="relative p-4 sm:p-6">
-      {/*
-        The bevel (clip-path) is carried by a background layer: set on the
-        section, it clipped the field's suggestion list and hid the
-        "Browse heroes" window, even though it is fixed-positioned.
-      */}
+      {/* The bevel (clip-path) is on a background layer: on the section it clipped the suggestion list and the fixed roster window. */}
       <div aria-hidden className="game-stage absolute inset-0" />
       <div aria-hidden className="eclat absolute left-6 top-0 h-[3px] w-24" />
       <div className="relative">

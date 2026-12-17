@@ -1,13 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-/**
- * Browser tests (Playwright).
- *
- * In continuous integration, the app is built then served in production mode;
- * locally, the development server is reused if it is already running. The
- * tests target the user journey, not the pixel: they check that key pages
- * open and respond to interactions.
- */
+/** Browser tests: CI serves the production build; locally a running dev server is reused. */
 export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,

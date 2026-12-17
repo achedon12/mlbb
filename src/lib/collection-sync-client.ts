@@ -15,41 +15,28 @@ import {
 import type { Catalog } from "./skin-catalog";
 
 /**
- * Browser side of the account sync: the collection lives in `localStorage`
- * as before, and, signed in, every change is also sent to the account.
- *
- * Writes are whole sets, debounced, based on the version last agreed with
- * the server. A refusal because the account copy moved on (another device)
- * merges and sends again; a network failure or an outage retries with a
- * growing delay, and the `pending` flag kept in storage makes the queue
- * survive a reload or a night offline: the next visit sends it.
+ * A conflict merges and resends; failures retry with backoff, and the stored `pending` flag survives a reload or
+ * a night offline.
  */
 
 export type SyncStatus =
-  /** Reading the account copy. */
   | "checking"
-  /** The site keeps no account copies: this browser only. */
   | "browser"
-  /** Signed out: this browser only, signing in would sync. */
   | "signedOut"
   | "saving"
   | "saved"
-  /** Not sent yet, waiting for the connection to come back. */
   | "offline"
-  /** The service did not answer: kept here, retried. */
   | "retrying"
-  /** The account refused the save for good: kept in this browser only. */
   | "failed";
 
 export type SyncNotice = null | "merged" | "elsewhere";
 
-/** Statuses in which the account answered as signed in. */
 const SIGNED_IN: readonly SyncStatus[] = ["saving", "saved", "offline", "retrying", "failed"];
 
 const DEBOUNCE_MS = 1500;
 const RETRY_MIN_MS = 2000;
 const RETRY_MAX_MS = 60_000;
-/** Coming back to the tab rereads the account copy, at most this often. */
+/** At most this often when coming back to the tab. */
 const REFRESH_MS = 30_000;
 
 function storageGet(key: string): string | null {
@@ -98,11 +85,7 @@ async function fetchAccount(): Promise<Fetched> {
   }
 }
 
-/**
- * The collection a reader should use, for a page that only reads it (the
- * account value estimator): the browser copy, reconciled with the account
- * copy when signed in, as the collection tool would show it. Writes nothing.
- */
+/** For read-only pages: reconciled like the collection tool would show it, writes nothing. */
 export async function readSyncedCollection(): Promise<StoredOwnership> {
   const local = readOwnership(storageGet(KEY_COLLECTION));
   const account = await fetchAccount();
@@ -110,11 +93,6 @@ export async function readSyncedCollection(): Promise<StoredOwnership> {
   return reconcile(local, readSyncMeta(storageGet(KEY_COLLECTION_SYNC)), account.remote, account.account).result;
 }
 
-/**
- * State of the collection tool: the owned heroes and skins (null until the
- * catalogue and the save are read), the setter for the player's changes,
- * and where the collection is saved.
- */
 export function useCollectionSync(catalog: Catalog | null) {
   const [owned, setOwned] = useState<Ownership | null>(null);
   const [status, setStatus] = useState<SyncStatus>("checking");
@@ -124,7 +102,6 @@ export function useCollectionSync(catalog: Catalog | null) {
   const meta = useRef<SyncMeta | null>(null);
   const account = useRef<string | null>(null);
   const known = useRef<{ heroes: Set<string>; skins: Set<string> } | null>(null);
-  /** The next state change comes from the player, not from the server. */
   const dirty = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const retries = useRef(0);
@@ -181,7 +158,7 @@ export function useCollectionSync(catalog: Catalog | null) {
         else setStatus("saved");
         return;
       }
-      // Conflict: the account copy moved on elsewhere. Merge from the last agreed version, and send again.
+      // The account copy moved on elsewhere: merge from the last agreed version and resend.
       const remoteSet = remote ? { heros: remote.heros, skins: remote.skins } : { heros: [], skins: [] };
       const local = toStored(current.current!);
       const merged = remote ? mergeOwnership(m.base, local, remoteSet) : local;
@@ -202,18 +179,16 @@ export function useCollectionSync(catalog: Catalog | null) {
       return;
     }
     if (response?.status === 400 || response?.status === 403 || response?.status === 404) {
-      // Refused for good (an id the server no longer knows, a banned account, no storage): no loop.
+      // Refused for good (unknown id, banned account, no storage): no loop.
       setStatus("failed");
       return;
     }
-    // Network failure, rate limit, outage: try again later, longer each time.
     const delay = Math.min(RETRY_MAX_MS, RETRY_MIN_MS * 2 ** retries.current);
     retries.current += 1;
     setStatus(typeof navigator !== "undefined" && navigator.onLine === false ? "offline" : "retrying");
     timer.current = setTimeout(() => pushAgain.current(), delay);
   }, [apply]);
 
-  /** Reads the account copy and reconciles it with the browser's. */
   const sync = useCallback(async () => {
     lastRead.current = Date.now();
     const fetched = await fetchAccount();
@@ -224,7 +199,6 @@ export function useCollectionSync(catalog: Catalog | null) {
       return;
     }
     if (fetched.kind === "failed") {
-      // Signed in, but the login service or the storage did not answer: read again later.
       setStatus("retrying");
       clearTimeout(timer.current);
       timer.current = setTimeout(() => syncAgain.current(), Math.min(RETRY_MAX_MS, RETRY_MIN_MS * 2 ** retries.current));
@@ -249,7 +223,6 @@ export function useCollectionSync(catalog: Catalog | null) {
     pushAgain.current = () => void push();
   }, [sync, push]);
 
-  // Catalogue and save arrive together: the collection only shows once both are read.
   useEffect(() => {
     if (!catalog) return;
     known.current = { heroes: new Set(catalog.heroes.map((h) => h.slug)), skins: new Set(skinsCollectible(catalog).map((s) => s.id)) };
@@ -259,7 +232,6 @@ export function useCollectionSync(catalog: Catalog | null) {
     void sync();
   }, [catalog, apply, sync]);
 
-  // Every change is kept in the browser; the player's own ones are also queued for the account.
   useEffect(() => {
     if (!owned) return;
     storageSet(KEY_COLLECTION, writeOwnership(owned));
@@ -278,13 +250,12 @@ export function useCollectionSync(catalog: Catalog | null) {
     const online = () => {
       if (meta.current?.pending && account.current) void push();
     };
-    // Back to the tab: changes made on another device in the meantime show up.
     const visible = () => {
       if (document.visibilityState !== "visible" || !current.current || inFlight.current) return;
       if (meta.current?.pending || Date.now() - lastRead.current < REFRESH_MS) return;
       void sync();
     };
-    // Another tab of this browser saved: follow it (that tab sends it to the account).
+    // Another tab saved: follow it (that tab sends it to the account).
     const storage = (e: StorageEvent) => {
       if (e.key === KEY_COLLECTION_SYNC) meta.current = readSyncMeta(e.newValue);
       if (e.key !== KEY_COLLECTION || e.newValue === null || !current.current) return;
@@ -304,7 +275,6 @@ export function useCollectionSync(catalog: Catalog | null) {
   // A change still waiting when the page closes is flagged `pending`: the next visit sends it.
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  /** The player's change: kept here, and sent to the account when signed in. */
   const update = useCallback((fn: (before: Ownership) => Ownership) => {
     setOwned((before) => {
       if (!before) return before;

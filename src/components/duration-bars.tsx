@@ -2,10 +2,8 @@ import type { Bucket } from "@/lib/composition";
 import { cn } from "@/lib/utils";
 
 /**
- * Win rate per match-duration bucket, as bars, the best one in gold. Shared
- * by the hero page and the team analysis. The bucket labels come from the
- * caller, drawn from its own catalogue: each page only sends its own sections
- * to the browser (`messagesPage`).
+ * Bucket labels come from the caller: each page only sends its own message
+ * sections (`messagesPage`).
  */
 export function DurationBars({
   buckets,

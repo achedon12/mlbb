@@ -1,11 +1,4 @@
-/**
- * Launcher of the README key art (`scripts/readme-poster.tsx`): the poster
- * reuses the share images' pipeline (`src/lib/og`), written in TypeScript
- * with JSX and the `@/` alias, which plain Node does not resolve. jiti
- * compiles it on the fly, as the app's own bundler would.
- *
- *   npm run readme:poster
- */
+/** Runs `readme-poster.tsx` through jiti, since it uses TSX and the `@/` alias plain Node cannot resolve. */
 import { fileURLToPath } from "node:url";
 import { createJiti } from "jiti";
 

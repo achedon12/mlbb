@@ -10,15 +10,10 @@ import { TITLE_LINE_HEIGHT, fitTitle, shorten } from "./layout";
 
 /**
  * The portrait frame of the share images (1080 × 1350, 4:5, what feeds and
- * stories crop least): the official artwork across the top behind a
- * bevelled foot, the title in slanted condensed capitals overlapping it, the
- * card's own data in the middle, and at the foot Dex with one line in his
- * voice beside the address. Same palette, faces and signature as the
- * landscape frame (`frame.tsx`); satori only knows flex boxes.
- *
- * The social kit (`social-kit.tsx`) draws its square (1080 × 1080) and story
- * (1080 × 1920) in the same frame: `size` sets the image, `safeTop` and
- * `safeBottom` keep the words and Dex out of the bands a story app covers.
+ * stories crop least): the official artwork across the top behind a bevelled
+ * foot, the title in slanted condensed capitals overlapping it, the card's own
+ * data in the middle, and at the foot Dex with one line in his voice beside the
+ * address.
  */
 
 const SIDE = 64;

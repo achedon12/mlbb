@@ -56,16 +56,8 @@ import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /**
- * Retribution trainer: the monster takes the team's hits in a small arena —
- * it shakes, damage numbers fly off, its health bar melts — and the player
- * strikes (the spell, Space or Enter) as soon as its HP drops below their
- * Retribution damage. Too early, the spell hits nothing; too late, the enemy
- * jungler takes it. Each round ends on its timeline: your strike against the
- * enemy jungler's, in milliseconds.
- *
- * Everything runs in the browser, with no request: once the page has been
- * visited, the service worker serves it offline. Records and streaks stay on
- * the device.
+ * Everything runs in the browser and works offline once visited; records stay
+ * on the device.
  */
 const KEY_STORAGE = "mlbb_chatiment";
 const EVENT_RECORDS = "mlbb-chatiment";
@@ -243,10 +235,6 @@ function Buffer({ passed, title, points, reduced }: { passed: boolean; title: st
   );
 }
 
-/**
- * Timeline of a round, from the moment HP drops below the threshold: the
- * player's strike, when there was one, and the enemy jungler's.
- */
 function RowTime({
   you,
   enemy,

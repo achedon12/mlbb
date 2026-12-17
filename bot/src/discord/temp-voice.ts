@@ -16,25 +16,6 @@ import { errorLabel } from "../managers/poster.js";
 /**
  * The Discord side of temporary voice channels (`managers/temp-voice.ts`):
  * reading the shard's voice state cache, creating, moving, deleting.
- *
- * Permissions. The bot needs, in the server (or the hub's category):
- * Manage Channels to create and delete the channels, Move Members to move
- * the member in, and View Channel and Connect on the hub. A channel
- * created with permission overwrites may only allow or deny what the bot
- * holds itself in the server, so:
- * - the overwrites of the category (or of the hub, outside one, or when
- *   the category is full) are copied, each bit the bot lacks dropped;
- * - the member gets Manage Channels (rename, user limit), Move Members and
- *   Mute / Deafen Members in their channel, each only if the bot has it,
- *   and never a bit the server took from them: View Channel, Connect and
- *   Speak only if they hold them on the hub (a member denied Speak, or
- *   timed out, stays so in their own channel), no moderation bit denied to
- *   them or one of their roles by an overwrite of the hub or its category,
- *   nothing beyond that while timed out; the deny bits of their own
- *   overwrite are copied as they are;
- * - the bot gives itself View Channel, Connect, Manage Channels and Move
- *   Members there, so a category denying them cannot lock it out of the
- *   channel it has to delete.
  */
 
 /** Without these the bot creates nothing. */

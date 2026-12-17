@@ -4,12 +4,8 @@ import { useEffect } from "react";
 import { readSession, signedIn } from "@/lib/session-client";
 
 /**
- * Keeps the player's progress in step with the account, from the layout:
- * one read when a page loads, then a save after each change. Renders
- * nothing. Signed out (most visitors), it stops at the session the header
- * reads anyway: no sync request, only the "signed out" state the sign-in
- * prompts wait for. The sync code is
- * loaded after the page, never in its way.
+ * Syncs progress with the account: one read on load, a save after each change.
+ * Signed out, it makes no sync request; the sync code loads after the page.
  */
 export function AccountSync() {
   useEffect(() => {

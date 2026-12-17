@@ -6,9 +6,7 @@ import { readStats as readQuizStats } from "./quiz-storage";
 
 /**
  * Where a player stands today on the daily games: which ones are done, the
- * longest running streak and the best one. Read from what the games keep in
- * the browser (MLBBdle and the quiz also come back from the account sync):
- * nothing new is stored. `dayState` is pure, for the tests.
+ * longest running streak and the best one.
  */
 export type DailyGame = "mlbbdle" | "quiz" | DailyGameId;
 

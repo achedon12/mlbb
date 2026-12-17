@@ -1,24 +1,7 @@
 /**
- * The one way the sync scripts talk to the community API (arena.rone.dev).
- *
- * The API is a free service run by one person, limited to 50 requests per
- * 10 seconds. Its author asked for three things, all handled here:
- *
- * - each address asked once per run: a second call for the same address
- *   gets the same answer (same promise while it is in flight);
- * - answers kept on disk, so a retried step or a second run the same day does
- *   not ask again: the hero catalogue (hero list and sheets, items, emblems,
- *   spells, roles, ranks, combos) for days, since it only changes with a
- *   patch; the list of heroes, which tells a release, and the measures (academy counters, builds, trends, teammates, the
- *   ranking, duos) until the next daily run;
- * - requests spaced out: at most `inFlight` at once, and never two starting
- *   closer than `minInterval` ms. With the defaults (3 at once, 350 ms apart),
- *   a run never starts more than 29 requests in 10 seconds, against the API's
- *   limit of 50. A 429 or 503 waits as long as `Retry-After` asks, or longer at
- *   each attempt, and holds back every other request meanwhile.
- *
- * A failure (timeout, server error after every attempt) is not cached: the
- * next run asks again. A 404 is: the API has nothing for this address.
+ * Single client for the community API (arena.rone.dev), a free one-person service limited to 50 requests
+ * per 10 s. As its author asked: each address fetched once per run, answers cached on disk, requests
+ * spaced out (defaults stay under 29 per 10 s; 429/503 honour Retry-After). Failures are not cached; 404s are.
  */
 import { createHash } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
@@ -156,10 +139,7 @@ export function createArenaClient({
     throw lastError ?? new Error("API unreachable");
   }
 
-  /**
-   * JSON from an API address. Null when the API has nothing for it (404) or,
-   * unless `required`, when it does not answer after `attempts` tries.
-   */
+  /** Null on 404 or, unless `required`, when the API does not answer after `attempts` tries. */
   async function json(url, { attempts = 3, required = false } = {}) {
     let promise = pending.get(url);
     if (promise) {
@@ -183,7 +163,6 @@ export function createArenaClient({
     return promise.catch(() => null);
   }
 
-  /** One line for the end of a run. */
   function summary() {
     const { network, cached, deduplicated, failed, throttled } = stats;
     return `arena.rone.dev: ${network} requests sent, ${cached} answers from the cache, ${deduplicated} duplicates avoided, ${failed} addresses failed, ${throttled} rate-limit answers`;

@@ -61,27 +61,16 @@ import { NotFoundPage } from "@/components/not-found-page";
 
 type Params = { params: Promise<{ locale: Locale; tournament: string }> };
 
-/**
- * Rendered again five minutes at most after a visit: a running tournament
- * is read again from Liquipedia every half hour on match days
- * (`src/lib/esports-live/`), and its new results show without a deployment.
- */
+/** Live tournaments are re-read from Liquipedia on match days (`src/lib/esports-live/`): results show without a deploy. */
 export const revalidate = 300;
 
-/**
- * One tournament: standings and bracket results as the source lists them,
- * hero statistics (sortable) and the latest drafts, game by game (the
- * older matches folded, see `DraftGames`).
- */
 export function generateStaticParams() {
-  // The current editions only; the older ones are rendered on first
-  // request, then cached (src/lib/prerender.ts).
+  // Current editions only; older ones render on first request (src/lib/prerender.ts).
   return tournaments.filter((t) => t.current).map((t) => ({ tournament: t.slug }));
 }
 
 const heroName = (slug: string) => heroesBySlug.get(slug)?.name ?? slug;
 
-/** "MPL ID Season 18: …", "M7 World Championship: …", "MSC 2026: …". */
 function seoTitle(t: T, turn: Tournament): string {
   if (turn.series === "mpl") {
     return t("pages.esports.seo.mplTitle", { league: turn.shortName.replace(/\s+S\d+$/, ""), n: turn.number });
@@ -124,7 +113,6 @@ export default async function TournamentPage({ params }: Params) {
   const { locale, tournament } = await params;
   const turn = await shownTournament(tournament);
   if (!turn) {
-    // An older edition, not covered: the index lists those that are.
     const target = pastEditionRedirect(locale, tournament);
     if (target) permanentRedirect(target);
     return <NotFoundPage />;
@@ -148,11 +136,8 @@ export default async function TournamentPage({ params }: Params) {
     };
   });
 
-  // A tournament with no draft yet (it starts today) has no hero of its own:
-  // the pros' favourite stands in, as on its share image.
   const art = tournamentArt(turn)?.art ?? firstWithArt(proMeta(now).picked.map((h) => h.slug))?.art ?? null;
   const final = finalOf(turn);
-  // Heroes the champion drafted, most played first: the art of its highlight.
   const championPicks = new Map<string, number>();
   for (const m of turn.drafts) {
     const side = m.teams.indexOf(turn.champion ?? "");
@@ -193,11 +178,9 @@ export default async function TournamentPage({ params }: Params) {
         }
       : {}),
     isBasedOn: turn.sources[0]?.url,
-    // Teams with a page, among those listed for this tournament.
     competitor: proTeams
       .filter((team) => hasTeamPage(team.slug) && team.tournaments.some((x) => x.tournament === turn.slug))
       .map((team) => ({ "@type": "SportsTeam", name: team.name, url: `${site.url}/${locale}/esports/teams/${team.slug}` })),
-    // Each stage, dated by its first and last listed match.
     ...(subEvents.length ? { subEvent: subEvents } : {}),
   };
 
@@ -248,7 +231,6 @@ export default async function TournamentPage({ params }: Params) {
                 : t("pages.esports.tournament.introStarted", { name: turn.name })
           }
         />
-        {/* The scoreboard: each fact as a figure in the display face. */}
         <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 sm:flex sm:flex-wrap sm:gap-x-10">
           {facts.map(([label, value]) => (
             <div key={label} className="min-w-0">
@@ -344,13 +326,8 @@ export default async function TournamentPage({ params }: Params) {
   );
 }
 
-// ─────────────────────────────────────────────────────────────
-// Stages
-// ─────────────────────────────────────────────────────────────
-
 const stageMatches = (stage: Stage) => stage.brackets.flatMap((b) => b.rounds.flatMap((r) => r.matches));
 
-/** Over when every match has a winner, upcoming before the first one, live in between. */
 function stageStatus(stage: Stage, now: Date): Status | null {
   const matches = stageMatches(stage);
   if (matches.length === 0) return null;
@@ -360,11 +337,6 @@ function stageStatus(stage: Stage, now: Date): Status | null {
   return "live";
 }
 
-/**
- * The tournament's stages (and the sections under them) as a strip of
- * anchors that stays under the site header: Wildcard, Swiss stage,
- * Knockout… one tap away on a long page.
- */
 function StageNav({ t, items }: { t: T; items: { href: string; name: string; status: Status | null }[] }) {
   if (items.length < 2) return null;
   return (
@@ -390,7 +362,6 @@ function StageNav({ t, items }: { t: T; items: { href: string; name: string; sta
   );
 }
 
-/** "17 Dec – 20 Dec": the span of a stage, from its listed matches (UTC days). */
 function stageSpan(locale: Locale, stage: Stage): string | null {
   const d = stageDates(stage);
   if (!d) return null;
@@ -400,13 +371,7 @@ function stageSpan(locale: Locale, stage: Stage): string | null {
   return start === end ? start : `${start} – ${end}`;
 }
 
-/**
- * One stage, laid out by its format: a Swiss stage as its standings and its
- * rounds by record; a group stage or a regular season as standings beside
- * the match lists (weeks, groups); an elimination stage as its bracket.
- * Standings the source gives are shown as they are; a stage listed match by
- * match without a table gets one recomputed from its results.
- */
+/** One stage, laid out by its format; a stage without standings gets them recomputed from its results. */
 function StageSection({
   id,
   stage,
@@ -436,7 +401,6 @@ function StageSection({
   const sameAsStage = (title: string | null) => (title ?? "").toLowerCase() === (stage.title ?? "").toLowerCase();
   const tables: { standing: Stage["standings"][number]; caption: string; heading: string | null }[] = stage.standings.length
     ? stage.standings.map((s) => {
-        // A table titled like its stage ("Regular Season") would repeat the heading, untranslated.
         const own = s.title && sameAsStage(s.title) && !s.label ? null : labelText(t, s.label, s.title);
         return { standing: s, caption: own ?? name, heading: own };
       })
@@ -520,7 +484,6 @@ function StageSection({
         )}
         {trees.map((b, i) => {
           const own = labelText(t, b.label, b.title);
-          // Two untitled brackets in a stage (a qualifier, then the finals) are numbered.
           const heading = own ?? (trees.length > 1 ? `${t("pages.esports.view.bracket")} ${i + 1}` : t("pages.esports.view.bracket"));
           return (
             <div key={i}>
@@ -542,10 +505,6 @@ function StageSection({
   );
 }
 
-/**
- * The next match, in the header while the tournament runs: who plays (or
- * "to be decided"), when in the visitor's time and how long until it starts.
- */
 function NextMatch({ turn, t, locale }: { turn: Tournament; t: T; locale: Locale }) {
   const found = findMatchAt(turn.stages, turn.nextMatch);
   const m = found?.match;
@@ -584,7 +543,6 @@ function NextMatch({ turn, t, locale }: { turn: Tournament; t: T; locale: Locale
   );
 }
 
-/** Matches whose games are drawn on the server (the latest); the older ones open on demand. */
 const OPEN_DRAFTS = 1;
 
 function DraftCard({
@@ -646,7 +604,6 @@ function DraftCard({
   );
 }
 
-/** The champion's last won match of the last stage: the grand final. */
 function finalOf(turn: Tournament): BracketMatch | null {
   if (!turn.champion) return null;
   for (const stage of [...turn.stages].reverse()) {
@@ -661,12 +618,6 @@ function finalOf(turn: Tournament): BracketMatch | null {
   return null;
 }
 
-/**
- * The champion's highlight: a gold crest, the team's name set huge and the
- * grand final's score, the champion's side in gold. Behind it, the art of
- * the hero the champion drafted most in the final's games when the drafts
- * cover them.
- */
 function ChampionBlock({
   champion,
   final,

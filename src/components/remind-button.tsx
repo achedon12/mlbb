@@ -11,15 +11,9 @@ import { isReminded, monthStart, readReminders, writeReminder, type ReminderMemo
 import { cn } from "@/lib/utils";
 
 /**
- * "Remind me" for an upcoming month of skins and events.
- *
- * One tap: when this browser already allows notifications, a push reminder
- * is set; otherwise the tap opens a calendar file (`/api/calendar/<month>`),
- * the path that works on every phone, without permission or install. The
- * button then turns into a "you'll be reminded" state, with the other way
- * offered as a quiet second option. Without JavaScript, the link still
- * downloads the calendar file. Signed in, a reminder set on another device
- * shows here too (`synced`), with both ways offered for this one.
+ * Sets a push reminder when notifications are already allowed, otherwise opens
+ * a calendar file (`/api/calendar/<month>`), which works on every phone.
+ * Without JavaScript the link still downloads the file.
  */
 
 type Push = "unknown" | "unavailable" | "ask" | "granted";

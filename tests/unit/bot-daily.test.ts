@@ -6,10 +6,7 @@ import { GET as mlbbdleRoute } from "@/app/mlbbdle/day/[file]/route";
 import { GET as quizRoute } from "@/app/quiz/day/[file]/route";
 import { dayUtc, shiftDay } from "@/lib/quiz";
 
-/**
- * Discord and the site must play the same puzzle: the bot's daily payload is
- * compared with what the site's own day files serve, in every language.
- */
+/** Discord and the site must play the same puzzle, in every language. */
 const site = async (route: typeof mlbbdleRoute, file: string) =>
   (await route(new Request(`http://localhost/${file}`), { params: Promise.resolve({ file }) })).json();
 

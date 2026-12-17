@@ -1,12 +1,7 @@
 /**
- * Rank translation.
- *
- * The profile returns a numeric `rank_level` — 166 — which means nothing to a
- * reader. From Warrior to Legend, each division covers a fixed rankid
- * range, taken from the game's official table (rankid 1 to 135). Beyond that begins
- * the Mythic family, which no longer has divisions but "points": they
- * mark the move from Mythic to Mythic Honor (25), Mythic Glory
- * (50), then Immortal (100). Each tier has its official emblem.
+ * Rank translation. The profile returns a numeric `rank_level` — 166 — which means
+ * nothing to a reader. From Warrior to Legend, each division covers a fixed rankid
+ * range, taken from the game's official table (rankid 1 to 135).
  */
 import ranksData from "@/data/game/ranks.json";
 import { LOCALE_INTL, type Locale } from "@/i18n/config";
@@ -55,12 +50,9 @@ const TIERS: Tier[] = [
 const MYTHIC_MIN = 136;
 
 /**
- * rank_level matching the first mythic star.
- *
- * The official table (/api/academy/ranks) puts Legend V to I at 106-135:
- * mythic stars only count from 136, so an account at
- * 166 has 30 stars, not 60. Checked on a real account: rank_level
- * 166 = 30 stars (Honor).
+ * rank_level matching the first mythic star. The official table
+ * (/api/academy/ranks) puts Legend V to I at 106-135: mythic stars only count
+ * from 136, so an account at 166 has 30 stars, not 60.
  */
 const MYTHIC_BASE = 136;
 

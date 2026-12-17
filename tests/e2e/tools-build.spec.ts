@@ -1,11 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-/**
- * The build and number tools: each journey goes through the visitor's
- * inputs to a computed answer, and where the tool keeps its state in the
- * address, a reload brings the same answer back. Elements are reached by
- * role and accessible name only, so the tests outlive a redesign.
- */
+/** Elements are reached by role and accessible name only, so the tests outlive a redesign. */
 
 /** A figure as the French interface prints it ("4 448", "66,7"), as a number. */
 const figure = (text: string | null) => Number((text ?? "").replace(/[\s  ]/g, "").replace(",", ".").match(/-?\d+(\.\d+)?/)?.[0]);
@@ -33,7 +28,6 @@ test.describe("build simulator", () => {
     const bare = figure(await attack.textContent());
     expect(bare).toBeGreaterThan(0);
 
-    // Choosing the hero moves on to the items step.
     const steps = page.getByRole("navigation", { name: /[ée]tapes du build/i });
     await expect(steps.getByRole("button", { name: /^objets$/i })).toHaveAttribute("aria-current", "step");
     await page.getByRole("button", { name: /^emplacement 1 : ajouter/i }).click();
@@ -46,7 +40,6 @@ test.describe("build simulator", () => {
     await expect.poll(async () => figure(await attack.textContent())).toBeGreaterThan(bare);
     await expect(page).toHaveURL(/[?&]i=blade-of-despair(&|$)/);
 
-    // A second item takes the next slot.
     await page.getByRole("button", { name: /^emplacement 2 : ajouter/i }).click();
     const second = page.getByRole("dialog", { name: /emplacement 2/i });
     await second.getByRole("searchbox").fill("berserker");
@@ -62,7 +55,6 @@ test.describe("build simulator", () => {
     await expect(emblem).toHaveAttribute("aria-pressed", "true");
     await expect(page).toHaveURL(/[?&]e=[a-z0-9-]+/);
 
-    // Spell step.
     await page.getByRole("button", { name: /^[ée]tape suivante$/i }).click();
     const spellStep = page.getByRole("region", { name: /sort de combat/i });
     const spell = spellStep.getByRole("button", { pressed: false }).first();
@@ -172,7 +164,6 @@ test.describe("matchup matrix", () => {
     );
     await expect(mine.getByRole("button", { name: /retirer layla/i })).toBeVisible();
 
-    // Swapping the sides swaps the address.
     await page.getByRole("button", { name: /inverser les camps/i }).click();
     await expect(page).toHaveURL(/a=tigreal/);
     await expect(page).toHaveURL(/b=layla/);
@@ -225,7 +216,6 @@ test("the win-rate calculator gives the wins in a row and the games at a steady 
     await expect(page.getByRole("paragraph").filter({ hasText: /^25\s*victoires d'affil[ée]e$/i })).toBeVisible({ timeout: 1_000 });
   }).toPass();
 
-  // A preset target answers too.
   await page.getByRole("group", { name: /objectifs courants/i }).getByRole("button", { name: /^70 %$/i }).click();
   await expect(page.getByRole("textbox", { name: /^taux vis[ée]$/i })).toHaveValue("70");
   // (0.7 × 100 − 50) ÷ 0.3 = 66.7, rounded up.
@@ -250,17 +240,11 @@ test("the draw calculator gives the chance for a budget and the draws for a chan
   }).toPass();
   await expect(page.getByRole("term").filter({ hasText: /^tirages effectu[ée]s$/i })).toBeVisible();
 
-  // A wiki preset fills the fields.
   const presets = page.getByRole("group", { name: /[ée]v[ée]nements relev[ée]s/i });
   await presets.getByRole("button").first().click();
   await expect(presets.getByRole("button").first()).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("row").filter({ has: page.getByRole("rowheader", { name: /^50 %$/ }) })).toBeVisible();
 });
-
-/*
- * Match-side utilities: the objective timer, the server clock, the nickname
- * generator and the Retribution trainer.
- */
 
 test.describe("objective timer", () => {
   test("starts, shifts by 5 s, records and undoes a kill, and survives a reload", async ({ page }) => {

@@ -13,7 +13,6 @@ import { ExtendMessages } from "@/i18n/provider";
 import { createT, messagesPage } from "@/i18n/translations";
 import { dataTool, metaPage } from "@/i18n/seo";
 
-/** Description built from data: comparable heroes, measurement date and patch. */
 function descriptionComparator(locale: Locale): string {
   const t = createT(locale);
   return t("pages.seo.compare.descriptionThree", { n: allHeroes.length, date: longDate(locale), v: patchCurrent.version });
@@ -33,10 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 
 const tenth = (v: number) => Math.round(v * 10) / 10;
 
-/**
- * Comparator catalog: rates by rank as compact triplets (win,
- * ban, tier) — six ranks for 133 heroes fit in the page without weighing it down.
- */
+/** Compact triplets: six ranks for 133 heroes fit in the page. */
 const comparables: HeroComparable[] = allHeroes.map((h) => ({
   slug: h.slug,
   name: h.name,
@@ -52,7 +48,6 @@ const comparables: HeroComparable[] = allHeroes.map((h) => ({
   skins: h.skins.length,
 }));
 
-/** Rate range of each rank, over the whole catalog: the scale of the radar's "rate" axes. */
 const bounds: Partial<Record<(typeof RANKS_CLASSES)[number], BoundsRank>> = Object.fromEntries(
   RANKS_CLASSES.map((r) => {
     const entries = rankingOfRank(r);
@@ -61,11 +56,7 @@ const bounds: Partial<Record<(typeof RANKS_CLASSES)[number], BoundsRank>> = Obje
   }),
 );
 
-/**
- * Head-to-heads featured under the tool: for each of the top-ranked
- * heroes, its most one-sided measured duel. The search engines' path to the
- * `/compare/{a}-vs-{b}` pages, which no menu lists.
- */
+/** Featured duels: the crawlers' path to the `/compare/{a}-vs-{b}` pages, which no menu lists. */
 const FEATURED_DUELS = 12;
 function featuredDuels(): { a: string; b: string }[] {
   const seen = new Set<string>();

@@ -11,9 +11,8 @@ import { cn } from "@/lib/utils";
 const SHOWN = 6;
 
 /**
- * One slim row pointing to the week's free heroes. It renders nothing when
- * the list is missing or stale: a teaser for an empty page would be a dead
- * end, and the page itself already says why it is empty.
+ * Renders nothing when the list is missing or stale: a teaser for an empty page
+ * would be a dead end.
  */
 export function FreeRotationTeaser({ locale, className }: { locale: Locale; className?: string }) {
   const rotation = currentFreeRotation();

@@ -23,11 +23,7 @@ import {
 } from "@/lib/mlbbdle";
 import { cn } from "@/lib/utils";
 
-/**
- * MLBBdle boards: the classic-mode grid and the skill-mode puzzle. They hold
- * no game state: the daily puzzle and practice keep the guesses, these views
- * show them and report each new guess.
- */
+/** Stateless boards: the caller keeps the guesses. */
 
 export interface MlbbdleCatalog {
   heroes: MlbbdleHero[];
@@ -74,10 +70,6 @@ function verdictText(c: ComparedCell, column: Column, t: T): string {
     : t(`pages.mlbbdleUI.verdicts.${c.verdict}`);
 }
 
-/**
- * Answer field and "Browse heroes" window: type a name or pick from the
- * roster, by keyboard or by touch.
- */
 function HeroInput({
   catalog,
   excluded,
@@ -126,9 +118,8 @@ function HeroInput({
 }
 
 /**
- * Frame shared by both boards. The bevel (clip-path) sits on a background
- * layer: on the section itself it would clip the suggestion list and the
- * fixed "Browse heroes" window.
+ * The bevel (clip-path) sits on a background layer: on the section it would
+ * clip the suggestion list and the roster window.
  */
 function Board({
   label,
@@ -175,10 +166,6 @@ function Board({
     </section>
   );
 }
-
-// ─────────────────────────────────────────────────────────────
-// Classic mode
-// ─────────────────────────────────────────────────────────────
 
 export function ClassicGame({
   target,
@@ -336,10 +323,6 @@ function ClassicGrid({
     </div>
   );
 }
-
-// ─────────────────────────────────────────────────────────────
-// Skill mode
-// ─────────────────────────────────────────────────────────────
 
 export function SkillGame({
   puzzle,

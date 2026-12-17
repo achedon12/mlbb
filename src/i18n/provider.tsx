@@ -10,14 +10,7 @@ const Context = createContext<{ locale: Locale; messages: Tree; t: T }>({
   t: (key) => key,
 });
 
-/**
- * Makes the current language and its translation function available to
- * client components. The layout passes the shared catalog
- * (`messagesClient`); a page adds its own sections with
- * `ExtendMessages`. The four full catalogs weighed 150 KB of
- * JavaScript on every page, then the whole client catalog 46 KB of
- * data in every page.
- */
+/** The layout passes the shared catalog (`messagesClient`); pages add their own with `ExtendMessages`. */
 export function LocaleProvider({
   locale,
   messages,
@@ -42,7 +35,6 @@ function merge(base: Tree, above: Tree): Tree {
   return output;
 }
 
-/** Adds a page's own sections (`messagesPage`) to the current catalog. */
 export function ExtendMessages({ messages, children }: { messages: Tree; children: React.ReactNode }) {
   const parent = useContext(Context);
   const value = useMemo(() => {

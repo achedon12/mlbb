@@ -1,16 +1,6 @@
 /**
- * What counts as released.
- *
- * The wiki documents the game ahead of time: a hero announced on the test
- * server gets its data entry, its page and its artwork weeks before it ships
- * (Dori in November 2026: release "TBA", page marked `{{Unfinished}}`), and
- * the skin module lists skins dated "202X" or marked "Upcoming". The site
- * describes the live game only, so every list (heroes, skins, sitemap, draft,
- * quizzes, tier list, bot) goes through these rules.
- *
- * Shared by the sync (`scripts/sync.mjs`), which leaves unreleased entries out
- * of the data, and by the site (`src/lib/data.ts`), which applies the same
- * rules to data written by an older sync.
+ * What counts as released. The wiki documents heroes and skins weeks ahead of launch; the site describes
+ * the live game only. Shared by the sync and `src/lib/data.ts` (for data written by an older sync).
  */
 
 const MONTHS = {
@@ -19,12 +9,7 @@ const MONTHS = {
   jan: 1, feb: 2, mar: 3, apr: 4, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12,
 };
 
-/**
- * The first moment of the period a date names, in UTC, or null when the text
- * names none. A date can be precise to the day ("16 May 2016", "2024-01-01"),
- * the month ("December 2016", "2026-11") or the year ("2018"). "TBA", "202X"
- * and an empty field name nothing.
- */
+/** Start (UTC) of the day, month or year a date names; null for "TBA", "202X" or empty. */
 export function releaseStart(text) {
   if (text == null) return null;
   // Wiki links keep their label: "[[Patch Notes/1.4.66|16 March 2020]]".
@@ -53,11 +38,7 @@ export function releaseStart(text) {
   return null;
 }
 
-/**
- * "past" once the period a date names has started (a skin dated "2026-11"
- * is out on the 1st of November), "future" before, "unknown" when the text
- * names no date.
- */
+/** "past" once the named period has started, "future" before, "unknown" without a date. */
 export function releaseState(text, now = Date.now()) {
   const start = releaseStart(text);
   if (start == null) return "unknown";
@@ -71,14 +52,8 @@ const NOT_LIVE = /\b(upcoming|unreleased|tba|tbd|leak(?:ed|s)?|advanced? server|
 export const markedNotLive = (value) => value != null && NOT_LIVE.test(String(value));
 
 /**
- * Whether a hero is in the live game.
- *
- * `official` is the set of slugs of the heroes the game lists (the community
- * API, which relays Moonton's own hero list, or Liquipedia): a hero announced
- * on the wiki only is not in it. Without that list (both sources down), the
- * release date alone decides, which still leaves "TBA" out. A date in the
- * future always leaves the hero out, whatever the lists say; `unfinished`
- * flags a wiki page marked `{{Unfinished}}`.
+ * `official`: slugs the game lists (API or Liquipedia); without it the date alone decides. A future date
+ * always excludes; `unfinished` flags a `{{Unfinished}}` wiki page.
  */
 export function isReleasedHero(hero, { official = null, now = Date.now(), unfinished = false } = {}) {
   const state = releaseState(hero.release, now);
@@ -87,23 +62,13 @@ export function isReleasedHero(hero, { official = null, now = Date.now(), unfini
   return state === "past" && !unfinished;
 }
 
-/**
- * Whether the site lists a hero of the catalogue. The sync marks the heroes
- * it kept with `released: true`, after checking the official list; a
- * catalogue written before that field existed is judged on its dates.
- */
+/** Uses the sync's `released` flag; older catalogues are judged on their dates. */
 export function isListedHero(hero, now = Date.now()) {
   if (typeof hero.released === "boolean") return hero.released;
   return isReleasedHero(hero, { now });
 }
 
-/**
- * Whether a skin is out, from what the catalogue carries.
- *
- * The sync writes `released` once it has weighed every source (see
- * `skinRelease`). Data written before that field existed falls back on the
- * module's own fields: a past date and no "Upcoming"-like mark.
- */
+/** Uses the sync's `released` flag, else the module's date and "Upcoming"-like marks (older data). */
 export function isReleasedSkin(skin, now = Date.now()) {
   if (typeof skin.released === "boolean") return skin.released;
   if (markedNotLive(skin.availability) || markedNotLive(skin.label)) return false;
@@ -125,30 +90,10 @@ function dayOf(text) {
 }
 
 /**
- * Sync-side verdict on a skin, from every source.
- *
- * - `confirmed`: Liquipedia lists the skin in the hero's gallery, a list
- *   that follows the live game;
- * - `month`: the StarLight or Collector page dates the skin to a month
- *   ("2026-11");
- * - `base`: the hero's default skin, which ships with the hero;
- * - `heroRelease`: the hero's release date, to read a wrong year.
- *
- * The date shown follows these rules:
- *
- * - a dated month, when it has started, replaces a missing or unreadable
- *   module date ("202X"), and a module date of another month: the monthly
- *   pages are reviewed month by month, the module is not (Fredrinn's
- *   "Royal Marshal", StarLight of December 2025, is dated November 2025 in
- *   the module);
- * - a date still to come on a skin the other sources show as out is wrong,
- *   and is not shown. When it falls on the hero's release day in another
- *   year, the year is the typo and the hero's release date is used (Sora's
- *   "Azure Cloud", sold since Sora came out on 18 December 2025, is dated
- *   18 December 2026); otherwise the skin goes without a date.
- *
- * Returns the date to show, the verdict, and `dateFix`, the reason when the
- * module's date was replaced (null otherwise).
+ * Sync-side verdict on a skin from every source (`confirmed` by Liquipedia, monthly `month`, `base` skin,
+ * `heroRelease`). A started monthly date overrides the module's (reviewed monthly, unlike the module). A
+ * future date on a skin shown as out is wrong: if it matches the hero's release day in another year the
+ * year is a typo and the release date is used, else no date. `dateFix` gives the reason for a replaced date.
  */
 export function skinRelease(
   skin,

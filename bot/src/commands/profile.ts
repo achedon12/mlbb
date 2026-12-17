@@ -9,18 +9,8 @@ import type { ProfileCard } from "../site/internal-api.js";
 import { levelsApi } from "../site/levels.js";
 
 /**
- * /profile [user]: a member's Mobile Legends profile card, as an image drawn
- * by the site (`/api/bot/profile`). The site holds the link between Discord
- * and game accounts and decides who may see what:
- *
- * - your own card, once you linked it on mlbbdex.com (signed in there with
- *   your game account and this Discord account at once);
- * - someone else's, only if they made theirs public on the site.
- *
- * The card goes to the channel; every "no" (not linked, figures too old,
- * private, too many tries) is only shown to the member who asked, with the
- * way to fix it when there is one. In a server with levels on, the member's
- * level, XP and daily game streak come with it (alone when there is no card).
+ * /profile [user]: a member's profile card, drawn by the site, which decides
+ * who may see what. Every refusal is ephemeral.
  */
 
 /** Where the card is linked, updated and set: the account page's section. */

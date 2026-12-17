@@ -77,9 +77,7 @@ const DAILY_TTL_MS = 10 * 60 * 1000;
  * /leaderboard was the one command that reached the site on every use:
  * members spamming it (nine game and period pairs per server) could spend
  * the whole budget of signed calls the site accepts from the bot, and
- * settings, deliveries and results would then fail for every server. A
- * burst now costs one call per board and half a minute; a new result
- * clears that server's boards for its game, so a player sees their score.
+ * settings, deliveries and results would then fail for every server.
  */
 const LEADERBOARD_TTL_MS = 30 * 1000;
 
@@ -106,10 +104,8 @@ export class SiteClient {
     try {
       return await this.send(method, path, schema, body, timeoutMs);
     } catch (error) {
-      // The site refuses a signature it has already seen. Two identical calls
-      // in the same second (two members opening the same leaderboard) sign the
-      // same bytes: the second one is retried once, a second later, with a
-      // fresh timestamp and therefore a fresh signature.
+      // The site refuses a signature it has already seen: two identical calls in
+      // the same second are retried once, with a fresh timestamp.
       if (!(error instanceof SiteUnavailableError) || error.status !== 401) throw error;
       await new Promise((resolve) => setTimeout(resolve, this.retryDelayMs));
       return this.send(method, path, schema, body, timeoutMs);
@@ -163,9 +159,7 @@ export class SiteClient {
 
   /**
    * The bot could not post this server's welcome or goodbye message: the
-   * site marks it failing until the owner saves again. The cached copy is
-   * flagged at once, so the next member event does not try again while the
-   * cache is still fresh.
+   * site marks it failing until the owner saves again.
    */
   markGreetingFailing(guildId: string, kind: GreetingKind): Promise<unknown> {
     const cached = this.settingsCache.get(guildId);
@@ -184,12 +178,7 @@ export class SiteClient {
     return this.request("POST", `/api/bot/guilds/${guildId}/auto-role-failure`, anyBody, { reason });
   }
 
-  /**
-   * A server's role menus. Cached like the settings; the site asks the bot
-   * to forget them when the dashboard saves or publishes one (`forgetGuild`),
-   * and `fresh` skips the cache (a click on a message the cached copy does
-   * not know yet).
-   */
+  /** A server's role menus. */
   roleMenus(guildId: string, fresh = false): Promise<RoleMenu[]> {
     if (fresh) this.roleMenuCache.delete(guildId);
     return this.roleMenuCache.getOrLoad(guildId, async () => {
@@ -280,12 +269,7 @@ export class SiteClient {
     return stored;
   }
 
-  /**
-   * The /profile card of `user`, asked by `viewer`, in English. The
-   * site decides who may see what (one's own card once linked, someone
-   * else's only when made public) and draws the PNG; nothing is cached
-   * here, the site keeps the drawn cards a few minutes.
-   */
+  /** The /profile card of `user`, asked by `viewer`, in English. */
   async profileCard(user: string, viewer: string): Promise<ProfileCard> {
     const path = `/api/bot/profile?user=${user}&viewer=${viewer}&locale=${LANGUAGE}`;
     const send = () =>

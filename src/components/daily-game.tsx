@@ -17,12 +17,8 @@ import { recordSupportWin } from "@/lib/support-prompt";
 import { cn } from "@/lib/utils";
 
 /**
- * The frame of the newer daily games: the day's puzzle, the memory of the
- * game in progress, the stats, and the result panel (share text, streak,
- * countdown, next game). Each game brings its board and its rules.
- *
- * Matomo, category "Daily game": "Game start" on the first move, "Game end"
- * with the score, "Practice end"; all named after the game.
+ * Shared frame of the newer daily games; each game brings its board and rules.
+ * Matomo category "Daily game": "Game start", "Game end", "Practice end".
  */
 export const primaryButton =
   "bevel-sm inline-flex min-h-11 items-center justify-center gap-2 bg-gold-500 px-4 py-2 font-semibold text-night-950 transition-colors hover:bg-gold-400 disabled:cursor-not-allowed disabled:bg-night-700 disabled:text-chalk-500";
@@ -40,7 +36,6 @@ export interface DailyGame<P, S> {
   /** The game ended during this visit, not on an earlier one. */
   justFinished: boolean;
   stats: StatsQuiz;
-  /** Keeps a move. */
   play: (state: S) => void;
   /** Keeps the last move and records the day, with its score. */
   finish: (state: S, score: number) => void;

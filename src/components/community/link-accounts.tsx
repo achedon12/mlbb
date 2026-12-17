@@ -9,10 +9,8 @@ import { trackEvent } from "@/lib/analytics";
 import { refusal, send } from "./request";
 
 /**
- * Offer shown when this browser is signed in both ways (game account and
- * Discord) and the two are not linked yet: one button, confirmed by the
- * visitor, that links them (POST /api/community/link). Nothing is linked
- * behind the visitor's back.
+ * Shown when signed in both ways and not linked yet. Nothing is linked without
+ * the visitor's confirmation.
  */
 export function LinkAccounts() {
   const t = useT();
@@ -59,10 +57,8 @@ export function LinkAccounts() {
 }
 
 /**
- * For a browser signed in both ways with the two linked: a small link that
- * opens a confirmation, which says what unlinking does (DELETE
- * /api/community/link): the Discord login becomes a new member with no
- * history, and everything merged stays with the game account.
+ * Unlinking makes the Discord login a new member with no history; everything
+ * merged stays with the game account.
  */
 export function UnlinkAccounts() {
   const t = useT();

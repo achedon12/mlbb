@@ -8,14 +8,8 @@ import { logError } from "@/lib/log";
 import { addressOf, limitByMinute } from "@/lib/push-server";
 
 /**
- * Discord sends the user back here. The state must match the sealed one
- * (constant-time comparison), the code is traded with the PKCE verifier, the
- * user is read, and the token is let go. The session cookie then holds the
- * id, name and avatar hash only.
- *
- * Whatever happens, the redirect goes to one of the site's own pages: the
- * dashboard (or the admin panel) in the language the login started from,
- * with `?login=failed` when it did not work out.
+ * Discord OAuth return: constant-time state check, PKCE code exchange, then the token is dropped.
+ * Always redirects to one of the site's own pages.
  */
 export const dynamic = "force-dynamic";
 
@@ -33,7 +27,6 @@ export async function GET(request: Request) {
     if (failed) target.searchParams.set("login", "failed");
     const response = NextResponse.redirect(target, 303);
     response.headers.set("Cache-Control", "private, no-store");
-    // Single use: the state and verifier go, whatever the outcome.
     response.cookies.set(OAUTH_COOKIE, "", cookieOptions(0, OAUTH_PATH));
     return response;
   };
@@ -50,8 +43,7 @@ export async function GET(request: Request) {
       verifier: accepted.verifier,
     });
     if (!user) return back(true);
-    // A new sealed value at every login (fresh IV, fresh expiry): whatever
-    // session cookie the browser held before is replaced, never extended.
+    // A new sealed value at every login: any previous session cookie is replaced, never extended.
     const response = back(false);
     response.cookies.set(
       SESSION_COOKIE,

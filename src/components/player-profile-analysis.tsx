@@ -20,18 +20,7 @@ import type { MeasuredRank } from "@/lib/measured-ranks";
 import type { Lane, Role } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-/**
- * Player profile analyses: roles and lanes, trend, and what
- * the player's rank plays on their heroes.
- *
- * Stateless server components, like those of `player-profile`: they receive
- * already computed figures and the translation function. Only the chart is
- * a client component; it only receives numbers and dates.
- */
-
-// ─────────────────────────────────────────────────────────────
-// Roles and lanes
-// ─────────────────────────────────────────────────────────────
+/** Stateless server components; only the chart is a client component. */
 
 /** Table of matches by role or by lane, with strong and weak points flagged. */
 export function TableRoles<C extends Role | Lane>({
@@ -153,10 +142,6 @@ export function TableRoles<C extends Role | Lane>({
   );
 }
 
-// ─────────────────────────────────────────────────────────────
-// Trend
-// ─────────────────────────────────────────────────────────────
-
 function Tile({ label, tone, children }: { label: string; tone?: "good" | "bad"; children: React.ReactNode }) {
   return (
     <div className="bevel border border-night-700/70 bg-night-900/60 p-4">
@@ -267,10 +252,6 @@ export function EvolutionPlayer({
   );
 }
 
-// ─────────────────────────────────────────────────────────────
-// What the rank plays
-// ─────────────────────────────────────────────────────────────
-
 function ItemIconData({ item }: { item: ResolvedItem }) {
   const content = (
     <>
@@ -306,11 +287,6 @@ function LinkTab({ href, children }: { href: string; children: React.ReactNode }
   );
 }
 
-/**
- * Most played heroes against what the rank plays: the gap to the average rate,
- * the most played build at that rank and the heroes that give them trouble.
- * Each block leads to the matching tab of the hero page.
- */
 export function HeroRankSheets({
   sheets,
   bucket,

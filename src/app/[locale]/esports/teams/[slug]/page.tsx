@@ -20,10 +20,6 @@ import { NotFoundPage } from "@/components/not-found-page";
 
 type Params = { params: Promise<{ locale: Locale; slug: string }> };
 
-/**
- * One pro team: roster, record per tournament and every covered match, with
- * its drafts game by game (folded: a season is sixty games).
- */
 export function generateStaticParams() {
   // Rendered on first request, then cached (src/lib/prerender.ts).
   return [];
@@ -57,7 +53,6 @@ export default async function TeamPage({ params }: Params) {
   const sources = p.records.flatMap((r) => r.turn.sources.slice(0, 1));
   const record = (r: [number, number]) => t("pages.esports.pro.record", { wins: r[0], losses: r[1] });
   const gameRate = rate(p.games[0], p.games[0] + p.games[1]);
-  // The team's most drafted hero gives the poster its art.
   const picks = new Map<string, number>();
   for (const m of p.matches) {
     const side = m.teams.indexOf(slug);
@@ -240,7 +235,6 @@ export default async function TeamPage({ params }: Params) {
                 return (
                   <li key={i}>
                     {m.games.length === 0 ? (
-                      // A forfeit: no game, nothing to open.
                       <div className={cn(row, "bevel-sm bg-night-900")}>
                         {line}
                         <span className="text-xs text-chalk-500">{t("pages.esports.pro.team.forfeit")}</span>

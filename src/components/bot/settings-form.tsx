@@ -31,16 +31,9 @@ import type { GuildSettingsView, SettingsInput } from "@/lib/bot/settings";
 import { cn } from "@/lib/utils";
 
 /**
- * A server's settings form, on its dashboard page. The channel and role
- * lists come from the bot, through the page; the save goes to
- * `/api/discord/guilds/<id>/settings`, which checks everything again
- * (permission, channels, roles) before writing.
- *
- * One card per part (announcements, daily games, welcome and
- * goodbye, auto-roles), each saying whether it is on, off or needs
- * attention, listed in a section index. Changes are kept in the page until
- * saved: a bar at the bottom says so, saves or discards them, and leaving
- * the page asks first. Saves and test posts answer with a toast.
+ * Lists come from the bot through the page; `/api/discord/guilds/<id>/settings`
+ * re-checks permission, channels and roles before writing. Unsaved changes are
+ * kept in the page; leaving asks first.
  */
 
 type Channel = { id: string; name: string };

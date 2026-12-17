@@ -43,16 +43,7 @@ import { SupportCard } from "@/components/support-links";
 import { communityInvite } from "@/lib/bot/public";
 import { cn } from "@/lib/utils";
 
-/**
- * Stylish nickname generator, built for the phone it is mostly used on: the
- * name field, then every style in the order visitors copy them, a whole row
- * copying in one tap. Each row says whether the result fits the length a
- * guide gives, and a nickname longer than that asks once before it is copied.
- * The chosen style is previewed as the game shows it, ready-made looks pair
- * a style with a decoration, symbols slip into the name, and the last copied
- * nicknames stay in the browser for the next visit. Everything runs in the
- * browser; nothing is sent.
- */
+/** Built for phones. Everything runs in the browser; nothing is sent. */
 
 /** How long the copy confirmation stays on screen. */
 const TOAST_MS = 2500;
@@ -60,9 +51,8 @@ const TOAST_MS = 2500;
 const TOAST_LINK_MS = 4500;
 
 /**
- * Copies to the clipboard. The modern API fails outside a secure context or
- * without permission (some in-app browsers): fall back to a hidden text area,
- * then admit failure.
+ * The clipboard API fails outside a secure context or without permission (some
+ * in-app browsers): fall back to a hidden textarea.
  */
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -213,10 +203,7 @@ export function NicknameGenerator() {
     setLast({ style: s, from });
   }
 
-  /**
-   * A copy asked for: straight away, unless the nickname is over the guide's
-   * length — then once more, after the warning, with "copy anyway".
-   */
+  /** Over the guide's length, the copy asks once more after a warning. */
   function ask(s: Style, from: Origin) {
     const text = render(s);
     if (!text) return;
@@ -652,12 +639,7 @@ function FitBadge({ id, fit: state }: { id: string; fit: Fit }) {
   );
 }
 
-/**
- * The nickname as the game shows it, drawn in CSS: over the hero in a match
- * (name, level, health and mana bars) and on the profile card (framed avatar,
- * name). A likeness, not a capture: the game's own font may draw some
- * symbols differently, which the note under the preview says.
- */
+/** A CSS likeness, not a capture: the game's font may draw some symbols differently. */
 function NamePlates({ text, initial }: { text: string; initial: string }) {
   const t = useT();
   return (

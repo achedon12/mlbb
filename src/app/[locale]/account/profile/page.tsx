@@ -67,10 +67,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   };
 }
 
-/** Personal page: never cached. The service's responses are, briefly, on the server. */
 export const dynamic = "force-dynamic";
 
-/** Heroes shown in the table; the summary counts all of them. */
 const SHOWN_HEROES = 10;
 
 type History = Promise<Result<{ matches: MatchSummary[]; end: boolean }>>;
@@ -102,8 +100,7 @@ export default async function PlayerProfilePage({
   if (session.state !== "ok") return frame(<StateProfile type={session.state} t={t} />);
   const { token, profile } = session;
 
-  // Seasons first: every other route requires them. `/stats` carries
-  // them too, which serves as a fallback when `/season` does not answer.
+  // `/stats` also carries the seasons: a fallback when `/season` does not answer.
   const [stats, listSeasons] = await Promise.all([statistics(token), seasons(token)]);
   if (stats.status === "expired" || listSeasons.status === "expired") return frame(<StateProfile type="expired" t={t} />);
 
@@ -124,9 +121,7 @@ export default async function PlayerProfilePage({
   const [seasonHeroList, first] = await Promise.all([seasonHeroes(token, season), pageMatches(token, season, null)]);
   if (seasonHeroList.status === "expired" || first.status === "expired") return frame(<StateProfile type="expired" t={t} />);
 
-  // History started here, awaited further down under `Suspense`: the
-  // following pages load while the rest of the profile renders. The first one
-  // is already in memory. Without it, no point insisting.
+  // Started here, awaited under `Suspense` further down.
   const history: History | null = first.status === "ok" ? historyMatches(token, season) : null;
 
   const rank = readableRank(profile.rankCurrent);
@@ -289,7 +284,6 @@ export default async function PlayerProfilePage({
   );
 }
 
-/** History unavailable or session expired, stated in place of a deferred section. */
 function HistoryMissing({ state, t }: { state: "expired" | "unavailable"; t: T }) {
   return state === "expired" ? (
     <p className="mt-6 text-sm leading-relaxed text-chalk-400">{t("pages.accountProfile.expiredText")}</p>
@@ -298,14 +292,12 @@ function HistoryMissing({ state, t }: { state: "expired" | "unavailable"; t: T }
   );
 }
 
-/** Season progression: awaits the match history, started by the page. */
 async function DeferredEvolution({ history, t, locale }: { history: History; t: T; locale: Locale }) {
   const r = await history;
   if (r.status !== "ok") return <HistoryMissing state={r.status} t={t} />;
   return <EvolutionPlayer evo={evolution(r.data.matches)} end={r.data.end} t={t} locale={locale} />;
 }
 
-/** Lanes played over the history read: the same one, shared with the progression. */
 async function DeferredPositions({ history, t, locale }: { history: History; t: T; locale: Locale }) {
   const r = await history;
   if (r.status !== "ok") return <HistoryMissing state={r.status} t={t} />;
@@ -323,11 +315,7 @@ async function DeferredPositions({ history, t, locale }: { history: History; t: 
   );
 }
 
-/**
- * Opponents of the latest games. A separate server component, rendered under
- * `Suspense`: the detail of a dozen games takes time, the rest
- * of the profile does not have to wait for it. The token stays here, on the server.
- */
+/** Under `Suspense`: a dozen game details are slow. The token stays on the server. */
 async function OpponentAnalysis({
   token,
   season,

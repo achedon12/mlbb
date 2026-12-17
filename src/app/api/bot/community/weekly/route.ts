@@ -4,11 +4,6 @@ import { isSnowflake } from "@/lib/bot/public";
 import { rankWeek } from "@/lib/bot/weekly";
 import { isValidDay, shiftDay } from "@/lib/quiz";
 
-/**
- * A server's week at the daily games (MLBBdle and quiz played through the
- * bot, by Discord id): `?guild=&week=YYYY-MM-DD`, the week's Monday. The
- * points and streaks are `rankWeek`'s; earlier days are read for the streaks.
- */
 export const dynamic = "force-dynamic";
 
 /** Streaks are counted back this far at most. */

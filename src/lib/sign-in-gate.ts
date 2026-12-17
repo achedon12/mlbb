@@ -2,13 +2,8 @@ import { LOCALES } from "@/i18n/config";
 
 /**
  * The account pages ask a visitor with no login at all to sign in, from the
- * proxy, before anything renders: a plain 307 to the login form. Left to the
- * page, the redirect came after the account's loading state had started to
- * stream, so the visitor got a 200 and a meta refresh instead.
- *
- * Only the cookies' presence is read here, never their content: a cookie
- * that is there but expired or forged still reaches the page, which checks
- * it and answers as before.
+ * proxy, before anything renders: a plain 307 to the login form. Only the
+ * cookies' presence is read: the page still validates their content.
  */
 
 /** The game session (`src/lib/session.ts`). */

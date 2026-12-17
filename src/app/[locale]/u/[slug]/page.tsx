@@ -17,14 +17,7 @@ import { dayUtc } from "@/lib/quiz";
 
 type Params = { params: Promise<{ locale: Locale; slug: string }> };
 
-/**
- * A player's public progress page, at the random link they chose to share.
- * Only when its owner turned it on, and only the parts they picked: the name
- * of the login they use on the site, and their picture, favourites, quiz and
- * MLBBdle figures and badges if chosen. Never an id, a rank, a country or
- * anything from the game account beyond that. Not indexed: a link to share,
- * not a page to be found.
- */
+/** Public progress page: only what the owner turned on, never an id, rank or country. Not indexed. */
 export const dynamic = "force-dynamic";
 
 const load = cache(async (slug: string) => {
@@ -64,7 +57,6 @@ export default async function PublicProfilePage({ params }: Params) {
         name={view.name}
         kicker={t("pages.progress.publicKicker")}
         avatar={view.avatar}
-        // A picture from the game's or Discord's CDN, by an address the server checked.
         plainAvatar
         art={heroArt(view.favourites?.[0] ?? "layla")}
         artPosition="55% 20%"

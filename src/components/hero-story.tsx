@@ -16,12 +16,6 @@ import type { HeroStory as Story } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
 import { createT } from "@/i18n/translations";
 
-/**
- * A hero's story, laid out for reading: a highlighted tagline, the full-width
- * narrative with a drop cap, an illustrated identity card and the trivia as
- * cards.
- */
-
 type FieldText = "title" | "species" | "gender" | "age" | "origin" | "birthday";
 
 const FIELDS: { key: FieldText; label: string; icon: LucideIcon }[] = [
@@ -73,7 +67,6 @@ export function HeroStory({ story, name, locale }: { story: Story; name: string;
 
   return (
     <div className="space-y-12">
-      {/* Highlighted tagline. */}
       {tagline && (
         <figure className="relative overflow-hidden">
           <Quote
@@ -89,7 +82,6 @@ export function HeroStory({ story, name, locale }: { story: Story; name: string;
       )}
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
-        {/* The narrative, in a reading column. */}
         <div className="min-w-0">
           {lore.length > 0 ? (
             <section>
@@ -125,7 +117,6 @@ export function HeroStory({ story, name, locale }: { story: Story; name: string;
           )}
         </div>
 
-        {/* The identity card. */}
         {profile && (
           <aside className="bevel border border-night-700/60 bg-night-950/50 p-5 lg:sticky lg:top-24">
             <h2 className="font-heading text-sm font-bold uppercase tracking-wide text-chalk-100">
@@ -160,7 +151,6 @@ export function HeroStory({ story, name, locale }: { story: Story; name: string;
         )}
       </div>
 
-      {/* Trivia. */}
       {trivia.length > 0 && (
         <section className="border-t border-night-800 pt-10">
           <h2 className="flex items-center gap-2 font-heading text-sm font-bold uppercase tracking-[0.15em] text-azure-400">

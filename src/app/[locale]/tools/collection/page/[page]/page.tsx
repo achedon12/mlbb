@@ -5,11 +5,7 @@ import { readPage } from "@/lib/pager";
 import { Collection, metaCollection, pagesCollection } from "../../content";
 import { NotFoundPage } from "@/components/not-found-page";
 
-/**
- * A page of the hero list of the collection tool. The tool itself runs in the
- * browser, but its pager still points at real addresses: a middle click opens
- * one, and the page it names is the one the tool starts on.
- */
+/** The tool runs in the browser, but its pager points at real addresses (middle click opens one). */
 type Params = { params: Promise<{ locale: Locale; page: string }> };
 
 export function generateStaticParams() {

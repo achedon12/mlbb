@@ -3,19 +3,11 @@ import { ok, readSigned, refusal, withDatabase } from "@/lib/bot/internal";
 import { isSnowflake } from "@/lib/bot/public";
 import { lfgRow, lfgSaveInput, lfgView, MAX_OPEN_LFG } from "@/lib/bot/community";
 
-/**
- * Open `/lfg` posts of a server. GET: every one, for the bot
- * after a restart (it goes on with the open ones and closes the expired).
- * POST `{ post }`: saved as it now stands; `{ closed: messageId }`: the
- * group closed, forgotten. A post joined by a member with activity of
- * their own (daily games or predictions, not a fresh alt) is credited to
- * its author once, for the activity levels.
- */
+/** Open `/lfg` posts. A join by an active member (not a fresh alt) credits the author once for activity levels. */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ id: string }> };
 
-/** One of these accounts has played a daily game or made a prediction. */
 async function activeAccount(ids: string[]): Promise<boolean> {
   const [daily, prediction] = await Promise.all([
     db().dailyResult.findFirst({ where: { discordUserId: { in: ids } }, select: { day: true } }),

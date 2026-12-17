@@ -1,13 +1,5 @@
 /**
- * Translates the interface message catalogue.
- *
- * The source catalogue is `src/i18n/messages/fr.json` (French, the site's
- * original language); every other language of `LOCALES` is derived from it. The
- * `{variable}` markers are shielded before translation so they are not
- * altered, then restored.
- *
- * Like the rest, this script only runs by hand or in CI: the output is
- * versioned, the application never translates at runtime.
+ * Translates the interface catalogue from `fr.json` into every other locale, `{variable}` markers shielded.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { pause, translateBatch as translateBatchGoogle } from "./translation-google.mjs";
@@ -57,12 +49,9 @@ async function mapTree(tree, fn, path = "") {
 }
 
 /**
- * Hand corrections, per language and message key: `{ "fr": source, "text":
- * correction }`. They win over the translation and survive every rerun. The
- * cache is keyed by French text, so a word the French uses in two senses
- * ("Or", the lane and the metal) can only be told apart here. A correction
- * whose French source has since changed is ignored, with a warning: it
- * corrected a sentence that no longer exists.
+ * Hand corrections per language and key (`{ fr, text }`), winning over the translation. The cache is keyed
+ * by French text, so homonyms ("Or": lane vs metal) can only be fixed here. A correction whose French source
+ * changed is ignored with a warning.
  */
 const OVERRIDES = "scripts/translations-messages-overrides.json";
 const overrides = existsSync(OVERRIDES) ? JSON.parse(await readFile(OVERRIDES, "utf8")) : {};

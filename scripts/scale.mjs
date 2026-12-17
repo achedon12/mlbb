@@ -1,15 +1,7 @@
+/** The wiki's `{{scale}}` template as text: dropping it left 265 of 627 descriptions without figures. */
 /**
- * The wiki's `{{scale}}` template, written out as text.
- *
- * Skill descriptions on the wiki give their numbers through it: the damage,
- * the shield, the heal. Dropping it, as the site long did, left "dealing
- * damage" with no figure in 265 of 627 descriptions.
- */
-/**
- * `{{scale|base=300-400|total-pa=50|pd}}` as the game words it:
- * "300-400 (+50% Total Physical Attack) Physical Damage". Named arguments
- * are the scaling terms, the bare one the kind of effect. A term the table
- * does not know is left out rather than guessed.
+ * `{{scale|base=300-400|total-pa=50|pd}}` → "300-400 (+50% Total Physical Attack) Physical Damage".
+ * Unknown terms are left out rather than guessed.
  */
 const SCALE_TERMS = {
   "total-pa": "Total Physical Attack",

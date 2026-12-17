@@ -7,14 +7,7 @@ import type { Locale } from "@/i18n/config";
 import { createT } from "@/i18n/translations";
 import { communityInvite } from "@/lib/bot/public";
 
-/**
- * The last screen, one bold band of azure with dark ink in both themes:
- * why the site (one sentence with its real figures) at the left and, at the
- * right, the Discord server — the real logo set large, one line, the
- * button — when its invite is set. No support card here: on the home page
- * it was seen and never used; it waits for a finished game or a page read
- * to its end.
- */
+/** No support card on the home page: it was seen and never used there. */
 export function HomeCommunity({ locale, className }: { locale: Locale; className?: string }) {
   const t = createT(locale);
   const invite = communityInvite();

@@ -1,12 +1,7 @@
 import type { DailyGameId, SavedGame } from "./daily-games";
 import { STATS_EMPTY, type StatsQuiz } from "./quiz";
 
-/**
- * Memory of the newer daily games, in the browser only: the day being played
- * and the stats. Storage may be missing (private browsing, quota): every
- * access fails silently and the game then lasts for the visit. Not part of
- * the account sync.
- */
+/** Browser only, not part of the account sync. Storage may be missing: every access fails silently. */
 const gameKey = (id: DailyGameId) => `daily_${id}_game`;
 const statsKey = (id: DailyGameId) => `daily_${id}_stats`;
 

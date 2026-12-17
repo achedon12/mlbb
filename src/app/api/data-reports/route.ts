@@ -8,19 +8,8 @@ import { log } from "@/lib/log";
 import { addressOf, limitByMinute } from "@/lib/push-server";
 
 /**
- * Error reports on the data pages (hero, item, emblem, spell, patch notes).
- *
- * GET: `{ open }`, whether reports are taken (the database is configured);
- * the pages are prerendered, so the form asks before showing its button.
- *
- * POST, anyone, no account: `{ path, locale, text, correction?, source?,
- * website? }` (`website` is a honeypot: filled in, the report is dropped
- * and the answer is the same). Same origin required, a few per minute and
- * address, the address itself never stored. 201 `{ ok }`; 400 the field at
- * fault; 422 `links` (addresses go in `source`); 429 too fast or `full`.
- *
- * PATCH, moderators only (anyone else 404): `{ id }` closes a report, logged
- * with the other decisions.
+ * Data error reports. GET says whether reports are taken (pages are prerendered). POST is anonymous:
+ * `website` is a honeypot, the address is never stored. PATCH closes one (moderators, else 404).
  */
 export const dynamic = "force-dynamic";
 

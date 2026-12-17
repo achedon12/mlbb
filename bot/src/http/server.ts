@@ -6,13 +6,9 @@ import { ReplayGuard, SIGNATURE_HEADER, TIMESTAMP_HEADER, verify } from "../secu
 import { GREETING_KINDS, GREETING_MAX_LENGTH, roleMenu, SNOWFLAKE, type RoleMenu } from "../site/schemas.js";
 
 /**
- * The bot's internal HTTP server, called by the site only.
- *
- * Bound to the internal docker network (BOT_HTTP_HOST), never published.
- * Every route but `/health` requires the HMAC signature of the request,
- * verified in constant time within ±300 s; mutating calls cannot be replayed.
- * Bodies are capped at 64 KB and each source address is rate limited, which
- * still holds if the secret leaked.
+ * The bot's internal HTTP server, called by the site only, on the internal
+ * docker network. Every route but `/health` requires the HMAC signature;
+ * bodies are capped and each address rate limited, even if the secret leaked.
  */
 
 export const MAX_BODY_BYTES = 64 * 1024;

@@ -4,33 +4,17 @@ import { join } from "node:path";
 import { log, logError } from "@/lib/log";
 
 /**
- * Daily backups of the bot's Postgres database (docs/discord-bot.md).
- *
- * Run by the site process, the only one holding `DATABASE_URL`: `pg_dump`
- * (PostgreSQL 17 client, in the image) writes a compressed custom-format
- * dump into `BACKUP_DIR` (a mounted folder, `./backups` on the host), once a
- * day at 03:30 UTC, and only the three newest are kept. `pg_restore` reads
- * them back.
- *
- * - Atomic: the dump goes to a hidden `.partial` file, renamed once complete;
- *   a dump that fails or comes out empty is deleted, never listed.
- * - One run at a time: an in-process flag, and a lock file in the folder
- *   (created exclusively) for any other process sharing it. A lock older
- *   than the dump's timeout is a crashed run and is taken over.
- * - No secret in an argument (`ps` shows those): the connection is passed
- *   to pg_dump as PG* variables of its own environment, which inherits
- *   nothing else of the site's. Logs carry file names and sizes only.
- * - The outcome of the last run is kept in `status.json`, for the admin panel.
+ * Daily `pg_dump` of the database into `BACKUP_DIR`, three kept. Atomic (`.partial` then rename), one run at a
+ * time (flag + exclusive lock file), and no secret in arguments (`ps` shows them): PG* env vars only.
  */
 
 export const KEEP = 3;
-/** Every day at 03:30 UTC, the quietest hour of the site's traffic. */
+/** The quietest hour of the site's traffic. */
 export const SCHEDULE = "30 3 * * *";
 export const TIMEZONE = "Etc/UTC";
 const DUMP_TIMEOUT_MS = 10 * 60_000;
-/** A backup older than this at startup (or none at all): one is made now. */
 const CATCH_UP_AFTER_MS = 26 * 3600_000;
-/** After startup: the migrations and the first requests go first. */
+/** The migrations and the first requests go first. */
 const CATCH_UP_DELAY_MS = 2 * 60_000;
 
 const NAME = /^mlbbdex-(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})\.dump$/;
@@ -39,7 +23,7 @@ const STATUS = "status.json";
 
 export const backupDir = () => process.env.BACKUP_DIR?.trim() || "backups";
 
-/** `mlbbdex-20261114-033000.dump`: UTC, sorts by name as by date. */
+/** UTC, so names sort by date. */
 export function backupName(date: Date): string {
   const p = (n: number) => String(n).padStart(2, "0");
   return (
@@ -48,7 +32,6 @@ export function backupName(date: Date): string {
   );
 }
 
-/** The date in a backup's name, or null for any other file. */
 export function backupDate(name: string): Date | null {
   const m = NAME.exec(name);
   if (!m) return null;
@@ -56,10 +39,7 @@ export function backupDate(name: string): Date | null {
   return new Date(Date.UTC(y, mo - 1, d, h, mi, s));
 }
 
-/**
- * The connection of a `postgresql://` URL as libpq variables. Prisma's own
- * parameters (`schema`, `connection_limit`…) are not pg_dump's: dropped.
- */
+/** Prisma's own parameters (`schema`, `connection_limit`…) are not pg_dump's: dropped. */
 export function pgEnv(databaseUrl: string): Record<string, string> {
   const url = new URL(databaseUrl);
   if (url.protocol !== "postgresql:" && url.protocol !== "postgres:") throw new Error("DATABASE_URL is not a postgresql:// URL");
@@ -81,7 +61,6 @@ export interface BackupFile {
   createdAt: string;
 }
 
-/** The backups in the folder, newest first; a missing folder is none. */
 export async function listBackups(dir = backupDir()): Promise<BackupFile[]> {
   const names = await readdir(/*turbopackIgnore: true*/ dir).catch(() => [] as string[]);
   const files = await Promise.all(
@@ -95,7 +74,6 @@ export async function listBackups(dir = backupDir()): Promise<BackupFile[]> {
   return files.filter((f): f is BackupFile => f !== null).sort((a, b) => b.name.localeCompare(a.name));
 }
 
-/** Deletes all but the `keep` newest backups, and partial dumps left by a crash. Returns what was deleted. */
 export async function rotate(dir = backupDir(), keep = KEEP, inProgress?: string): Promise<string[]> {
   const removed: string[] = [];
   for (const old of (await listBackups(dir)).slice(keep)) {
@@ -133,7 +111,6 @@ async function writeAtomic(path: string, content: string): Promise<void> {
   await rename(tmp, path);
 }
 
-/** Writes a dump of the database to `file`; rejects with a short reason. */
 export type Dumper = (file: string, env: Record<string, string>) => Promise<void>;
 
 export const pgDump: Dumper = (file, pg) =>
@@ -158,14 +135,13 @@ export const pgDump: Dumper = (file, pg) =>
     child.on("close", (code, signal) => {
       if (code === 0) return resolve();
       const reason = signal ? `pg_dump stopped (${signal})` : `pg_dump exited with ${code}`;
-      // pg_dump's messages name the server and the database, never the password.
+      // pg_dump's messages never contain the password.
       reject(new Error(`${reason}: ${stderr.trim().split("\n").slice(-2).join(" ").slice(0, 240)}`));
     });
   });
 
 let running = false;
 
-/** Takes the folder's lock, or says another process holds it. */
 async function lock(dir: string, now: Date): Promise<boolean> {
   const path = join(/*turbopackIgnore: true*/ dir, LOCK);
   for (let attempt = 0; attempt < 2; attempt += 1) {
@@ -177,7 +153,7 @@ async function lock(dir: string, now: Date): Promise<boolean> {
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
       const info = await stat(path).catch(() => null);
-      // A run that crashed left its lock: past the dump's own timeout, nobody holds it.
+      // A lock past the dump's own timeout was left by a crashed run.
       if (info && now.getTime() - info.mtimeMs > DUMP_TIMEOUT_MS + 60_000) await rm(path, { force: true });
       else return false;
     }
@@ -237,17 +213,12 @@ export async function runBackup({
   }
 }
 
-/** Is a backup due at startup: none yet, or the newest is from before yesterday's run. */
 export function needsCatchUp(latest: BackupFile | undefined, now: Date): boolean {
   return !latest || now.getTime() - Date.parse(latest.createdAt) > CATCH_UP_AFTER_MS;
 }
 
 type Schedule = (expression: string, task: () => Promise<unknown>, options: { timezone: string; name: string; noOverlap: boolean }) => unknown;
 
-/**
- * Registers the daily backup and, when the last one is too old, makes one a
- * couple of minutes after startup. Called once per process (instrumentation).
- */
 export async function startBackups({
   schedule,
   dir = backupDir(),

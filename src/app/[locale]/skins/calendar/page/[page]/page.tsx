@@ -5,7 +5,6 @@ import { readPage } from "@/lib/pager";
 import { metaCalendar, pagesCalendar, SkinsCalendar } from "../../content";
 import { NotFoundPage } from "@/components/not-found-page";
 
-/** Second page of the series list, rendered on first request then cached. */
 type Params = { params: Promise<{ locale: Locale; page: string }> };
 
 export function generateStaticParams() {

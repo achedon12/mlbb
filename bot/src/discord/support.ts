@@ -37,15 +37,9 @@ import type { SiteClient } from "../site/internal-api.js";
 import { MemberRateLimit } from "./role-menus.js";
 
 /**
- * Support tickets, wired to a shard, in every server it holds: on whenever
- * the site is configured; a server sets them up with `/staff tickets` or
- * the dashboard.
- *
- * Permissions the bot needs in a server: Manage Channels and Manage Roles on the
- * tickets' category (to create the private channels and set who sees
- * them), View Channel / Send Messages / Embed Links / Attach Files / Read
- * Message History in it and in the log channel. A missing one costs a log
- * line and that action, never a crash.
+ * Support tickets, wired to a shard, in every server it holds: on whenever the
+ * site is configured; a server sets them up with `/staff tickets` or the
+ * dashboard.
  */
 
 export interface Support {

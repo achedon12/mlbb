@@ -1,22 +1,6 @@
 /**
- * Web app icons, drawn from the brand files in `public/brand/` (see
- * `docs/logo-brief.md`): the emblem without its wings (the crystal in its
- * crest, `emblem-small.svg`) on the night tile whose two bevelled corners
- * are the two bases.
- *
- *   node scripts/app-icons.mjs
- *
- * Writes:
- * - `src/app/icon.svg` and `src/app/apple-icon.png`: the favicon and the iOS icon;
- * - `public/icons/icon-{192,512}.png`: purpose "any", the tile;
- * - `public/icons/maskable-{192,512}.png`: full-bleed night ground, the mark
- *   inside the central 80% that every launcher mask keeps;
- * - `public/icons/monochrome-512.png`: the mark alone, white on transparent,
- *   for Android 13+ themed icons (only the alpha is used);
- * - `public/icons/shortcuts/<name>-{96,192}.png`: the manifest shortcuts
- *   (tier list, heroes, MLBBdle, builds), a gold lucide glyph on the night tile.
- *
- * The PNGs are committed, so this only runs again when the brand changes.
+ * Web app icons (favicon, PWA, maskable, monochrome, shortcuts) drawn from `public/brand/`.
+ * The PNGs are committed: rerun only when the brand changes.
  */
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
@@ -30,7 +14,6 @@ const tile = await readFile("public/brand/icon.svg", "utf8");
 const mark = inner(await readFile("public/brand/emblem-small.svg", "utf8"));
 const MARK_BOX = "44 0 112 200";
 
-/** The favicon tile. */
 const anyIcon = tile;
 
 /** Full bleed: launchers crop to a circle, a squircle or a rounded square. */

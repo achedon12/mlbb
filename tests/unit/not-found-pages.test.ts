@@ -4,13 +4,8 @@ import { describe, expect, it } from "vitest";
 import { notFoundMetadata } from "@/i18n/seo";
 
 /**
- * A bare `notFound()` in a prerendered page gives a 404 whose server HTML is
- * Next's empty error shell: such pages return `<NotFoundPage />` instead (see
- * `src/components/not-found-page.tsx`), and their metadata the 404's.
- *
- * Dynamic pages keep the bare call: a dynamic render answers 200 once its
- * shell is out, and their 404 status matters more than the body. Any new
- * page calling `notFound()` lands here.
+ * A bare `notFound()` in a prerendered page serves Next's empty error shell: such pages return
+ * `<NotFoundPage />` instead. Dynamic pages keep the bare call, for the 404 status.
  */
 const ROOT = join(process.cwd(), "src/app/[locale]");
 

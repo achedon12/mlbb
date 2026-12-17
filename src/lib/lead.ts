@@ -1,15 +1,6 @@
 /**
- * Splitting a page's opening paragraph.
- *
- * Every page used to open on its full lead: four or five lines before the
- * first hero card, the first tier row or the first field of a tool. The first
- * sentence says what the page is; the rest details how it is built, and can
- * wait for the reader who asks for it.
- *
- * The split happens at render time, on the translated string: no catalogue
- * key is duplicated, and the five languages behave the same. A lead that has
- * no second sentence, or whose first sentence is too short to stand alone, is
- * left whole.
+ * Splitting a page's opening paragraph: the first sentence shows, the rest
+ * folds. Done at render time on the translated string, so no key is duplicated.
  */
 
 /** Below this, a lead already fits on two lines: nothing to fold. */

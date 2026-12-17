@@ -4,12 +4,6 @@ import type { Locale } from "@/i18n/config";
 import { createT } from "@/i18n/translations";
 import type { ComboHero } from "@/lib/data";
 
-/**
- * Combos recommended by the game: for each phase (laning, team fight), the
- * skill order as icons, then the accompanying tip. The icons match the skill
- * tiles just above; each one's name goes through the tooltip and the alt
- * text.
- */
 export function HeroCombos({ combos, locale }: { combos: ComboHero[]; locale: Locale }) {
   if (combos.length === 0) return null;
   const t = createT(locale);

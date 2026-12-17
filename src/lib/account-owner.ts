@@ -2,18 +2,8 @@ import { isBanned } from "./community/constants";
 import { discordAccountId, discordDisplayName, type DiscordLink, type GameLogin } from "./community/identity";
 
 /**
- * Whose progress a request reads and writes: the account the request itself
- * proves, never an id it sends. Pure, so the tests need neither cookies nor
- * a database; the request side is `currentOwner` in `community/server.ts`.
- *
- * - a game login wins (the community's account id for it);
- * - otherwise a Discord login linked to a game account is that game account,
- *   so both logins reach the same progress;
- * - otherwise the Discord account on its own (the community's Discord id). A
- *   Discord account of any age may keep its own progress: unlike the forum,
- *   nothing here is shown to anyone unless its owner turns the page on;
- * - a Discord login whose own community row is banned is refused, as on the
- *   forum.
+ * The account the request proves, never an id it sends. Any Discord account age is fine: nothing here is public
+ * unless turned on.
  */
 export type DiscordLoginWithAvatar = { id: string; name: string; avatar: string | null } | null;
 

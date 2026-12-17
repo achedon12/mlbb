@@ -26,10 +26,8 @@ const imageOf = (items: DataTransferItemList | null | undefined, files: FileList
 };
 
 /**
- * Fills the fields from a screenshot of one of the Showcase's three panels
- * (skins, in-match items, out-of-match items): chosen from the gallery,
- * dropped on the section or pasted. The OCR runs in the browser
- * and its result only pre-fills the fields, marked for the player to check.
+ * OCR runs in the browser; its result only pre-fills the fields, marked for the
+ * player to check.
  */
 export function ShowcaseScan({
   catalog,

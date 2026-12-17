@@ -3,11 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { LOCALE_INTL, type Locale } from "@/i18n/config";
 
-/**
- * Match times in the visitor's own time zone. The server does not know it:
- * it writes the UTC time (labelled UTC), and the browser rewrites it once
- * the page is hydrated — the same snapshot trick as the server clock.
- */
+/** The server writes UTC; the browser rewrites in the visitor's zone after hydration. */
 
 const subscribeToNothing = () => () => {};
 const readTimezone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || null;
@@ -41,10 +37,6 @@ export function MatchTime({ iso, locale, weekday = false, className }: { iso: st
     </time>
   );
 }
-
-// ─────────────────────────────────────────────────────────────
-// Countdown to the next match
-// ─────────────────────────────────────────────────────────────
 
 let minute = 0;
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -80,11 +72,7 @@ export function durationText(locale: Locale, ms: number): string {
   return unit(minutes, "minute");
 }
 
-/**
- * Time left before a match: "in 3 h 12 min", then "started" once the hour
- * has passed (the result comes with the next sync). Nothing on the server:
- * the time left depends on when the page is read.
- */
+/** Nothing on the server: the time left depends on when the page is read. */
 export function Countdown({ iso, locale, labels }: { iso: string; locale: Locale; labels: { in: string; started: string } }) {
   const now = useSyncExternalStore(subscribeToMinutes, readMinute, () => null);
   if (now === null) return null;

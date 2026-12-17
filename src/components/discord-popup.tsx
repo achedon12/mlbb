@@ -19,18 +19,9 @@ import {
 } from "@/lib/discord-popup";
 
 /**
- * Invitation to the community Discord server: a small card in a corner,
- * never a modal.
- *
- * This part only counts the session's pages and keeps the timer; the card
- * itself is fetched once it is due (`shouldShowDiscordPopup`), when the
- * browser is idle, so it weighs nothing on the pages where it never shows.
- * Being fixed, it cannot shift the layout either.
- *
- * The site's other bottom bars come first: the offline banner, a tool's
- * action bar or toast, an open drawer or menu mark themselves with
- * `data-bottom-ui`, and the card steps aside while one of them is on
- * screen (and on the 404 page), rather than stacking over it.
+ * This part only counts pages and keeps the timer; the card is fetched when due
+ * and the browser is idle. It steps aside while any `data-bottom-ui` element is
+ * on screen, and on the 404 page.
  */
 const DiscordPopupCard = dynamic(() => import("./discord-popup-card").then((m) => m.DiscordPopupCard), {
   ssr: false,

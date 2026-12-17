@@ -10,24 +10,13 @@ import type { Locale } from "@/i18n/config";
 import type { T } from "@/i18n/translations";
 import { cn } from "@/lib/utils";
 
-/**
- * The blocks around the ranking of a tier list page, rendered by the server:
- * the short answer under the poster, what moved since last week above the
- * tiers, and where to go next under them. Their links carry `data-track`,
- * counted by `TierTrack`.
- */
-
 const iconOf = (slug: string) => {
   const h = heroesBySlug.get(slug);
   return h?.images.icon ?? h?.images.portrait ?? usualIcon(slug);
 };
 const nameOf = (slug: string) => heroesBySlug.get(slug)?.name ?? slug;
 
-/**
- * The question the page is searched for, and its answer in one plain
- * sentence, before any figure: what a search engine quotes and an assistant
- * repeats ("Best jungle heroes right now: Ling, Fanny and Nolan").
- */
+/** The searched question answered in one plain sentence, before any figure: what engines quote. */
 export function ShortAnswer({ question, answer, detail }: { question: string; answer: string; detail: string }) {
   return (
     <section aria-labelledby="tier-answer" className="mb-8 max-w-3xl">
@@ -41,11 +30,6 @@ export function ShortAnswer({ question, answer, detail }: { question: string; an
   );
 }
 
-/**
- * What changed: the week's biggest win rate rises and drops among the
- * page's heroes, then the ones the live patch touched, with the way to its
- * notes. Nothing when nothing moved and the patch spared them all.
- */
 export function PatchChanges({
   t,
   locale,
@@ -169,9 +153,7 @@ export function PatchChanges({
 
 export interface PickNext {
   slug: string;
-  /** Heroes it loses to the most. */
   counters: string[];
-  /** Its core items, resolved: name, picture, page. */
   items: { slug: string; name: string; image: string | null }[];
 }
 
@@ -179,15 +161,9 @@ export interface ListNext {
   href: string;
   name: string;
   emblem?: string;
-  /** The list's n°1, whose face the card shows. */
   top?: string;
 }
 
-/**
- * "You play jungle? Also see": the next step for whoever read the ranking.
- * Who beats the top picks, what they build, the tools to put them to use,
- * and the other lists — pictures to tap, not a column of links.
- */
 export function AlsoSee({
   t,
   title,
@@ -199,7 +175,6 @@ export function AlsoSee({
   title: string;
   picks: PickNext[];
   lists: ListNext[];
-  /** The lane's guide, when the page is a lane's. */
   guide?: { href: string; title: string };
 }) {
   const withCounters = picks.filter((p) => p.counters.length > 0);

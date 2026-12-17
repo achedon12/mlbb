@@ -7,14 +7,7 @@ import { dateMeasure } from "@/lib/freshness";
 import { leaderOf, rankingFull } from "@/lib/tier-list";
 import { daysBetween } from "@/lib/trends";
 
-/**
- * « Pourquoi MLBBDex », in one sentence set large, its figures read from the
- * data at render time so none goes stale: the days of history the site
- * keeps, the heroes it measures every day, the languages it is written in,
- * and that it is free with no ads. Under it, the pages that prove each
- * figure and how they are made. Dark ink: it sits on the azure band of the
- * community section (`HomeCommunity`).
- */
+/** Figures are read from the data at render time so none goes stale. */
 export function HomeWhy({ locale, className }: { locale: Locale; className?: string }) {
   const t = createT(locale);
   const start = historyStart();

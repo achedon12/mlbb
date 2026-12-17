@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isMonth, parisMonth, tallyTierVotes, tierOf, type VoteRow } from "@/lib/community-events/tier-vote";
 
-/**
- * The official Discord server's monthly community tier list: votes turned
- * into scores (the share of a lane's voters who named the hero) and tiers.
- */
+/** Score: the share of a lane's voters who named the hero. */
 
 const NAMES: Record<string, string> = { layla: "Layla", miya: "Miya", moskov: "Moskov", bruno: "Bruno", granger: "Granger", tigreal: "Tigreal" };
 const nameOf = (slug: string) => NAMES[slug];

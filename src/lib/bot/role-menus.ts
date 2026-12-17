@@ -9,15 +9,9 @@ import {
 } from "./kinds";
 import { parseEmoji } from "./role-menu-emoji";
 
-/**
- * Self-assign role menus: what the dashboard saves, the checks against what
- * the bot reports for the server, who owns a menu after a save, and the
- * shapes served to the dashboard and to the bot. Pure module, no database.
- */
-
 const snowflake = z.string().regex(/^\d{17,20}$/);
 
-/** Control characters: none in a title or label; a text keeps its line breaks and tabs. */
+/** A text keeps its line breaks and tabs. */
 const CONTROL = /\p{Cc}/u;
 const noControl = (text: string) => !CONTROL.test(text);
 const noControlButLines = (text: string) => !CONTROL.test(text.replace(/[\n\t]/g, ""));
@@ -28,7 +22,7 @@ const line = (max: number) =>
     .transform((text) => text.trim())
     .pipe(z.string().min(1).max(max).refine(noControl, "control characters"));
 
-/** The menu's text under its title; blank: the bot's default sentence, in English. */
+/** Blank: the bot's default sentence, in English. */
 const description = z
   .string()
   .transform((text) => text.replace(/\r\n?/g, "\n").trim())
@@ -36,7 +30,7 @@ const description = z
   .transform((text) => text || null)
   .nullable();
 
-/** A unicode emoji, or `<:name:id>`; blank: none. Whether a custom one is the server's is checked apart. */
+/** Whether a custom one is the server's is checked apart. */
 const emoji = z
   .string()
   .max(80)
@@ -46,7 +40,6 @@ const emoji = z
 
 const optionInput = z.object({ roleId: snowflake, label: line(ROLE_MENU_LABEL_MAX), emoji }).strict();
 
-/** What the dashboard sends to create or update a menu. */
 export const roleMenuInput = z
   .object({
     channelId: snowflake,
@@ -65,7 +58,7 @@ export type RoleMenuOption = RoleMenuInput["options"][number];
 
 const storedOption = z.object({ roleId: snowflake, label: z.string().min(1).max(100), emoji: z.string().max(80).nullable().catch(null) });
 
-/** The options column read back: an unreadable entry is dropped, never shown or given. */
+/** An unreadable entry is dropped, never shown or given. */
 export function storedOptions(json: unknown): RoleMenuOption[] {
   if (!Array.isArray(json)) return [];
   return json.flatMap((o) => {
@@ -74,7 +67,6 @@ export function storedOptions(json: unknown): RoleMenuOption[] {
   });
 }
 
-/** A row, as Prisma returns it (only the fields read here). */
 export interface RoleMenuRow {
   id: number;
   guildId: string;
@@ -90,7 +82,6 @@ export interface RoleMenuRow {
   updatedAt: Date;
 }
 
-/** What the dashboard shows of a menu. */
 export interface RoleMenuView {
   id: number;
   channelId: string;
@@ -123,7 +114,6 @@ export function roleMenuView(row: RoleMenuRow): RoleMenuView {
   };
 }
 
-/** What `GET /api/bot/guilds/:id/role-menus` serves, and the publish call sends. */
 export function botRoleMenu(row: RoleMenuRow) {
   return {
     id: row.id,
@@ -138,13 +128,7 @@ export function botRoleMenu(row: RoleMenuRow) {
   };
 }
 
-/**
- * Checks a menu against what the bot reports for the server, on the
- * request: its channel must be one the bot can post in, every role one it
- * may give (below its own, not managed, no moderation or administration
- * permission) and every custom emoji one of the server's. A typed id,
- * another server's role or emoji, or a dangerous role is refused.
- */
+/** Channel, roles and custom emojis must be among what the bot reported for this server on this request. */
 export function checkRoleMenu(
   input: RoleMenuInput,
   guild: { channels: ReadonlySet<string>; assignable: ReadonlySet<string>; emojis: ReadonlySet<string> },
@@ -162,17 +146,8 @@ const sameRoles = (a: readonly string[], b: readonly string[]) => a.length === b
 export const roleIdsOf = (options: readonly { roleId: string }[]) => options.map((o) => o.roleId);
 
 /**
- * The confused-deputy guard, as for the auto-roles. Manage Server opens
- * the dashboard; it does not let anyone hand out roles. Whoever sets a
- * menu's roles must be able to give every one of them themselves
- * (`grantable`, from the bot, on this request: Manage Roles and below
- * their highest role, or owner), and becomes the one the bot checks
- * before every change.
- *
- * - a saver who can give them all becomes the owner of the menu;
- * - roles unchanged (another manager editing the title or the channel):
- *   the owner stays, the save goes through;
- * - roles changed (or a new menu) by someone who cannot give them: refused.
+ * Confused-deputy guard, as for the auto-roles: whoever changes a menu's roles must be able to give each of
+ * them and becomes its owner. A save leaving the roles unchanged keeps the owner.
  */
 export function roleMenuOwner(
   stored: { roleIds: readonly string[]; configuredBy: string } | null,
@@ -185,7 +160,7 @@ export function roleMenuOwner(
   return { ok: false };
 }
 
-/** The row's fields written by a save; the message stays until published again. */
+/** The message stays until published again. */
 export function roleMenuData(input: RoleMenuInput, configuredBy: string) {
   return {
     channelId: input.channelId,

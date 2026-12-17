@@ -1,22 +1,8 @@
 import { db } from "@/lib/db";
 
 /**
- * Super admin figures, aggregated by the database: counts per bucket, per
- * command, per status, distinct players and percentiles come back as a few
- * hundred rows at most, never as the rows they summarize (a month of
- * command logs is hundreds of thousands). Where Prisma's builder has no
- * form for it (buckets, percentiles, distinct counts, filtered counts),
- * tagged `$queryRaw` templates: every value is a bound parameter, no SQL is
- * built from strings. Every query reads an indexed time column
- * (`CommandLog.createdAt`, `Delivery.sentAt`, `DailyResult.day`,
- * `Guild.joinedAt`/`leftAt`, `Vote.createdAt`) or the small `Guild` table.
- *
- * A window is whole buckets ending now: the last 24 hours by hour, or the
- * last 7 or 30 UTC days by day, today included. Each figure also comes for
- * the window just before, of the same length, for the deltas.
- *
- * The pure helpers are tested on their own; `percentile` is the reference
- * `percentile_disc` is checked against (nearest rank).
+ * Aggregated by the database: a few hundred rows back, never the hundreds of thousands they summarize.
+ * Raw queries are tagged `$queryRaw` templates (bound parameters only) on indexed time columns.
  */
 
 export const WINDOWS = { "24h": 1, "7d": 7, "30d": 30 } as const;
@@ -24,11 +10,10 @@ export type StatsWindow = keyof typeof WINDOWS;
 /** Own keys only: `in` also accepts "constructor" or "toString", a function, which turned every date into NaN. */
 export const isWindow = (w: string | undefined): w is StatsWindow => !!w && Object.hasOwn(WINDOWS, w);
 
-/** Commands drawn as their own series in the per-bucket chart; the rest is "other". */
 export const STACKED_COMMANDS = 5;
 export const OTHER = "other";
 
-/** Nearest-rank percentile of durations; 0 for an empty list. */
+/** Nearest rank: the reference `percentile_disc` is checked against. */
 export function percentile(values: number[], p: number): number {
   if (!values.length) return 0;
   const sorted = [...values].sort((a, b) => a - b);
@@ -38,7 +23,6 @@ export function percentile(values: number[], p: number): number {
 const DAY_MS = 86_400_000;
 const HOUR_MS = 3_600_000;
 
-/** UTC days from `from` to `to` included, YYYY-MM-DD. */
 export function daysBetween(from: Date, to: Date): string[] {
   const out: string[] = [];
   const start = Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), from.getUTCDate());
@@ -46,7 +30,6 @@ export function daysBetween(from: Date, to: Date): string[] {
   return out;
 }
 
-/** Counts per UTC day, every day of the range present (zero when nothing happened). */
 export function fillDays(counts: { day: string; value: number }[], days: string[]): { day: string; value: number }[] {
   const byDay = new Map(counts.map((c) => [c.day, Number(c.value)]));
   return days.map((day) => ({ day, value: byDay.get(day) ?? 0 }));
@@ -56,13 +39,10 @@ export type Bucket = "hour" | "day";
 
 export interface Period {
   bucket: Bucket;
-  /** Start of the window (start of its first bucket). */
   since: Date;
-  /** Start of the window before, of the same length. */
   previousSince: Date;
-  /** One key per bucket, oldest first: `YYYY-MM-DDTHH` by hour, `YYYY-MM-DD` by day. */
+  /** `YYYY-MM-DDTHH` by hour, `YYYY-MM-DD` by day; `pattern` is the `to_char` giving the same keys. */
   keys: string[];
-  /** The Postgres `to_char` pattern giving the same keys. */
   pattern: string;
 }
 
@@ -85,16 +65,11 @@ export interface Change {
   previous: number;
 }
 
-/** Relative change, null when there is nothing to compare with. */
 export function relativeChange({ current, previous }: Change): number | null {
   if (!previous) return null;
   return (current - previous) / previous;
 }
 
-/**
- * Per-bucket counts by command folded into the `top` commands and "other",
- * every bucket present: the stacked chart's rows.
- */
 export function stackCommands(
   rows: { key: string; command: string; count: number; errors: number }[],
   keys: string[],
@@ -113,7 +88,6 @@ export function stackCommands(
   return [...byKey.values()];
 }
 
-/** Rows keyed by (key, name) into one row per key, every key present. */
 export function pivot(rows: { key: string; name: string; value: number }[], keys: string[]): { key: string; values: Record<string, number> }[] {
   const byKey = new Map(keys.map((key) => [key, {} as Record<string, number>]));
   for (const row of rows) {
@@ -123,11 +97,7 @@ export function pivot(rows: { key: string; name: string; value: number }[], keys
   return keys.map((key) => ({ key, values: byKey.get(key)! }));
 }
 
-/**
- * Runs the queries a few at a time: the site's pool has five connections,
- * which a request waits five seconds for. A panel firing twenty at once
- * would hold the pool from the bot's own calls.
- */
+/** The site's pool has five connections: a panel firing twenty queries at once would starve the bot's calls. */
 export async function limited<T extends readonly (() => Promise<unknown>)[]>(
   tasks: T,
   concurrency = 3,
@@ -167,7 +137,6 @@ type KindRow = { kind: "join" | "leave"; key: string; value: number };
 type CurrentRow<T> = T & { current: boolean };
 type CommandTotals = { total: number; errors: number; p95: number; guilds: number };
 
-/** Settings the bot could not act on since they were saved. */
 export const GUILD_FAILING = [
   "patchesFailing",
   "skinsFailing",
@@ -179,10 +148,7 @@ export const GUILD_FAILING = [
   "autoRoleFailing",
 ] as const;
 
-/**
- * The figures by subject, one function each, so that a section of the panel
- * runs its own queries only; the overview runs them all (`adminStats`).
- */
+/** One function per subject, so a panel section runs only its own queries. */
 export async function serverStats(window: StatsWindow, now = new Date()) {
   const { since, previousSince: before, pattern, keys } = periodOf(window, now);
   const [totals, flowRows, biggest, failing] = await limited([
@@ -351,8 +317,7 @@ export async function announcementStats(window: StatsWindow, now = new Date()) {
 
 export async function dailyStats(window: StatsWindow, now = new Date()) {
   const { since, previousSince: before } = periodOf(window, now);
-  // Daily games are per puzzle day: the window's days, and a week at least
-  // for the chart (two bars for "24 h" say nothing).
+  // A week at least for the chart: two bars for "24 h" say nothing.
   const days = daysBetween(since, now);
   const previousDays = daysBetween(before, new Date(since.getTime() - 1));
   const chartDays = days.length >= 7 ? days : daysBetween(new Date(now.getTime() - 6 * DAY_MS), now);
@@ -392,7 +357,7 @@ async function voteStats(window: StatsWindow, now = new Date()) {
   return { current: of(true), previous: of(false), byList: rows.filter((r) => r.current).map((r) => ({ list: r.list, count: r.count })) };
 }
 
-/** Every figure of the overview. One subject after the other: at most three queries at a time, as ever. */
+/** At most three queries at a time. */
 export async function adminStats(window: StatsWindow, now = new Date()) {
   const p = periodOf(window, now);
   const servers = await serverStats(window, now);
@@ -423,7 +388,6 @@ export async function adminStats(window: StatsWindow, now = new Date()) {
 
 export type AdminStats = Awaited<ReturnType<typeof adminStats>>;
 
-/** Last deliveries of one server and its failing settings, for its dashboard. */
 export async function deliveryHealth(guildId: string) {
   const rows = await db().delivery.findMany({
     where: { guildId },

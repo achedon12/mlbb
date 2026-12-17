@@ -9,9 +9,8 @@ import { longDate } from "@/lib/freshness";
 import { cn } from "@/lib/utils";
 
 /**
- * « Qui fait MLBBDex », on `/about`: the author's own profile, from
- * `content/fr/editorial/auteur.md`. Nothing is shown until the author has
- * filled and published it: no placeholder name, no invented biography.
+ * Shown only once the author has published `content/fr/editorial/auteur.md`: no
+ * placeholder.
  */
 export function AuthorProfile({ locale, className }: { locale: Locale; className?: string }) {
   const profile = readAuthor();

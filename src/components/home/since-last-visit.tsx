@@ -9,10 +9,8 @@ import { trackEvent } from "@/lib/analytics";
 import { MAX_AWAY_DAYS, isEmpty, sinceVisit, touchVisit, type SinceDigest, type SinceItems } from "@/lib/since-visit";
 
 /**
- * "Since your last visit", on the home page: a returning visitor sees, in one
- * strip, the patch, skins, tier changes and event months that came out since
- * they last came. The date lives in the browser only; a first visit, a
- * visit too long ago, nothing new, or no storage: nothing is shown.
+ * The date lives in the browser only; nothing is shown on a first visit, after
+ * too long, with nothing new, or without storage.
  */
 
 const DAY = 86_400_000;

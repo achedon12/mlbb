@@ -11,12 +11,6 @@ import {
   themeColorFor,
 } from "@/lib/theme";
 
-/**
- * The theme preference (Auto / Light / Dark): the stored value read back,
- * what it writes on the page, the script that applies it before the first
- * paint, and the CSS that both themes rest on (globals.css).
- */
-
 describe("parseTheme", () => {
   it("reads a forced theme", () => {
     expect(parseTheme("light")).toBe("light");

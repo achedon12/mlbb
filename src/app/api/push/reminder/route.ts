@@ -6,22 +6,10 @@ import { addressOf, configPush, limitByMinute } from "@/lib/push-server";
 import { deleteReminder, saveReminder } from "@/lib/reminder-server";
 import { isRemindable } from "@/lib/reminders";
 
-/**
- * A month reminder by push notification.
- *
- * - POST `{ abonnement, langue, mois }`: this browser is told when the month opens;
- * - DELETE `{ abonnement, mois }`: the reminder is cancelled.
- *
- * Same guards as the patch subscription route: capped body, JSON only (no
- * cross-site form), endpoint limited to known push services, twenty requests
- * per minute per address. On top: five creations a minute per address, and
- * the storage caps of `admitReminder` (per endpoint, per address, per month).
- * Cancelling needs the subscription's `auth` secret.
- */
+/** Month reminders by push: same guards as the patch subscription, plus `admitReminder`'s storage caps. */
 export const dynamic = "force-dynamic";
 
 const allowed = limitByMinute(20);
-/** Creations on their own: a handful a minute is plenty for one person setting reminders. */
 const creations = limitByMinute(5);
 const WITHOUT_CACHE = { "Cache-Control": "no-store" };
 const refusal = (status: number, error: string) => NextResponse.json({ error }, { status, headers: WITHOUT_CACHE });

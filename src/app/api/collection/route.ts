@@ -5,17 +5,7 @@ import { answer, guardPlayer, refused, storageFailed } from "@/lib/community/ser
 import { databaseConfigured } from "@/lib/db";
 import { addressOf, limitByMinute } from "@/lib/push-server";
 
-/**
- * The collection tool's copy kept on the signed-in game account.
- * - GET: `{ available: false }` without a database; `{ available: true,
- *   connected: false }` for a visitor; signed in, `{ available: true,
- *   connected: true, account, collection }`, `collection` null until the
- *   first save. `account` is an opaque key, not the account id.
- * - PUT `{ heroes, skins, base }`: replaces the whole set, if the stored copy
- *   is still the one `base` names (null: none yet). 200 `{ collection }`;
- *   409 `{ error: "conflict", collection }` with the current copy, to merge
- *   and send again; 400 an id the catalogue does not know.
- */
+/** The collection kept on the account. PUT replaces it only if `base` still names the stored copy; 409 returns it. */
 export const dynamic = "force-dynamic";
 
 const reads = limitByMinute(60);

@@ -10,14 +10,9 @@ import { serializeJsonLd } from "@/lib/html";
 import { ATTEMPTS, ORDER_CHALLENGE, PAIRS_DUEL, type DuelLink } from "@/lib/quiz";
 import { rosterQuiz } from "@/lib/quiz-data";
 
-/**
- * The quiz page, shared by `/quiz` and the "challenge a friend" links
- * (`/quiz/vs/<code>`): the same game, the link only adds the score to beat.
- */
 export function QuizContent({ locale, duel }: { locale: Locale; duel?: DuelLink }) {
   const t = createT(locale);
   const { heroes, items } = rosterQuiz(locale);
-  // A game playable in the browser: both a web application and a game.
   const structuredData = {
     ...dataTool(locale, {
       name: t("pages.quiz.title"),
@@ -44,7 +39,6 @@ export function QuizContent({ locale, duel }: { locale: Locale; duel?: DuelLink 
         <ExtendMessages messages={messagesPage(locale, ["pages.quizUI", "draftUI"])}>
           <QuizMlbb heroes={heroes} items={items} duel={duel} />
         </ExtendMessages>
-        {/* Another daily game, right where this one ends. */}
         <DailyDle place="quiz" />
 
         <section>

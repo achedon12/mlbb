@@ -9,8 +9,8 @@ import { DiscordJoinLink } from "./discord-join-link";
 import { DiscordRolesLink } from "./discord-roles-link";
 
 /**
- * The invitation band above the footer of the strategic pages, worded for the
- * page (`bandContext`). Pages with an invitation of their own get none.
+ * Shown above the footer of strategic pages; pages with their own invitation
+ * get none.
  */
 export function DiscordBand() {
   const t = useT();

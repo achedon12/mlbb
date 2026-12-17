@@ -1,11 +1,6 @@
 /**
- * Fetching patch note content.
- *
- * The wiki renders its own wikitext to HTML: we ask it for the rendering
- * rather than write a wikitext parser, then clean up what only makes sense
- * on the wiki — edit links, infoboxes, navigation, internal anchors.
- *
- * The result is plain HTML: headings, paragraphs, lists, tables.
+ * Patch note content: the wiki's own HTML rendering, cleaned of wiki-only parts (edit links, infoboxes,
+ * navigation, anchors).
  */
 import { parse } from "node-html-parser";
 
@@ -90,13 +85,7 @@ export function cleanRender(html, origin) {
   return { html: text, origin };
 }
 
-/**
- * Splits the cleaned HTML into top-level sections.
- *
- * Each h2 heading opens a section that runs until the next h2, keeping its
- * h3 subheadings. The split lets the page compose: render some sections as
- * is, replace others with a rich component.
- */
+/** One section per h2 (h3s included), so the page can swap some sections for rich components. */
 export function splitSections(html) {
   const root = parse(html);
   const sections = [];
@@ -128,12 +117,8 @@ export function splitSections(html) {
 }
 
 /**
- * Extracts the structured presentation of new heroes from a section.
- *
- * The wiki follows a regular grammar: a subheading names the hero, a
- * paragraph tells its story and its "Hero feature", then each skill is a
- * bold paragraph — role and name — followed by a list of descriptions. We
- * turn it into data for a polished display.
+ * New heroes from a section: subheading = hero, paragraph = story, then a bold "role name" paragraph and
+ * a description list per skill.
  */
 export function newHeroes(sectionHtml) {
   const root = parse(sectionHtml);
@@ -214,12 +199,7 @@ export function toAnchor(text) {
     .slice(0, 60);
 }
 
-/**
- * Page table of contents, two levels.
- *
- * It is built after cleanup, so on the anchors actually present in the
- * document: a table of contents pointing at nothing would be worse than none.
- */
+/** Two-level table of contents, built after cleanup so it only points at anchors that exist. */
 export function toc(html) {
   return parse(html)
     .querySelectorAll("h2, h3")

@@ -6,15 +6,8 @@ import { MAX_ROLE_MENUS, ROLE_MENU_NOT_GRANTABLE } from "./kinds";
 import { parseEmoji } from "./role-menu-emoji";
 import { checkRoleMenu, roleIdsOf, roleMenuData, roleMenuInput, roleMenuOwner, roleMenuView, storedOptions } from "./role-menus";
 
-/**
- * The dashboard's role menu writes, shared by the create and update
- * routes. Like the settings save: the server id comes from the path only,
- * the bot is asked on this request whether the user manages it, which
- * channels and roles it reports, which roles it may give, which emojis
- * the server has, and which roles this user could give themselves.
- */
+/** The server id comes from the path only; the bot is asked on this request what the user may manage and give. */
 
-/** A menu id from the path: digits only, or no menu. */
 export function menuIdOf(value: string): number | null {
   if (!/^\d{1,9}$/.test(value)) return null;
   const id = Number(value);
@@ -23,7 +16,6 @@ export function menuIdOf(value: string): number | null {
 
 const sameRoles = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((id) => b.includes(id));
 
-/** `menuId` null: a new menu. */
 export async function saveRoleMenu(request: Request, guildId: string, menuId: number | null): Promise<Response> {
   const gate = await guardDashboard(request, roleMenuInput);
   if (gate instanceof Response) return gate;
@@ -40,9 +32,7 @@ export async function saveRoleMenu(request: Request, guildId: string, menuId: nu
 
     const storedRoles = stored ? roleIdsOf(storedOptions(stored.options)) : [];
     const roleIds = roleIdsOf(gate.body.options);
-    // Only roles the bot reported as assignable, on this request. Roles left
-    // as they were are not checked again (the bot checks them before every
-    // change): another manager can still fix a title or move the channel.
+    // Unchanged roles are not checked again (the bot checks before every change), so another manager can still edit.
     const assignable = new Set(lists.roles.filter((r) => r.assignable).map((r) => r.id));
     if (stored && sameRoles(storedRoles, roleIds)) for (const id of storedRoles) assignable.add(id);
     const custom = gate.body.options.some((o) => o.emoji && parseEmoji(o.emoji)?.kind === "custom");

@@ -29,17 +29,9 @@ const SORTS: { key: Sort; keyI18n: string }[] = [
 const RANK_TIER: Record<string, number> = { "S+": 0, S: 1, A: 2, B: 3, C: 4 };
 
 /**
- * Filterable, paged catalogue.
- *
- * Filtering happens on the client from the data already in
- * the page: no network round trip on each click, for a volume that stays
- * small once unused fields are dropped.
- *
- * A hundred and thirty-four cards ran twenty screens on a phone. Only one
- * page of them is rendered — the one the address names, `/heroes/page/4`,
- * which the server prerenders and opens without a line of JavaScript — and a
- * change of filter starts again at the first page, since the fourth page of
- * eleven results holds nothing.
+ * Filtered on the client from data already in the page. Only the page the
+ * address names is rendered (`/heroes/page/4`, prerendered); a filter change
+ * goes back to page one.
  */
 export function HeroList({
   heroes,
@@ -58,12 +50,9 @@ export function HeroList({
   const [sort, setSort] = useState<Sort>("name");
   const [page, setPage] = useState(pageServer);
 
-  // Search, role and lane go through the URL on the client, which keeps the
-  // page static and makes a filter shareable, reachable from the home page,
-  // a hero page's breadcrumb or the search engine's search action. Server and
-  // first hydration start empty (identical, so no mismatch);
-  // only after mount do we adopt ?q=, ?role= and ?lane=, then every
-  // change is written back to the URL.
+  // Filters live in the URL so the page stays static and filters are shareable.
+  // Server and first hydration start empty (no mismatch); ?q=, ?role= and
+  // ?lane= are adopted after mount.
   const rise = useRef(false);
   useEffect(() => {
     if (!rise.current) {
@@ -257,13 +246,7 @@ function Filters<T extends string>({
   );
 }
 
-/**
- * The role filter as illustrated chips: each role is a small bevelled
- * panel with the portrait of its strongest hero and the game's emblem; the
- * active one turns gold with the éclat under it. Same buttons as the other
- * chips (`aria-pressed`, the role's name as their only text), so the filter
- * reads and behaves exactly like them.
- */
+/** Same buttons as the other chips (`aria-pressed`, the role's name as only text). */
 function RoleFilters({
   legend,
   active,

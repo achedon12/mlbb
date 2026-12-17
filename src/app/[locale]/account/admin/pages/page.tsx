@@ -12,7 +12,6 @@ import { adminFormat, type AdminFormat } from "@/lib/admin/format";
 import { pagesReport, type PagesReport } from "@/lib/admin/matomo";
 import { sitePeriod, type SitePeriod } from "@/lib/admin/period";
 
-/** Site admin panel: the pages read, the ones visits start on, what the search is asked and does not find. */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<Record<string, string | string[] | undefined>> };

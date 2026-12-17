@@ -3,11 +3,8 @@ import { ANNOUNCED_SERIES, liveMatches, type LiveMatch } from "@/lib/esports-liv
 
 /**
  * Esports predictions in the bot's main server, as pure decisions: which
- * matches to open, when a prediction is locked, the points, the leaderboard
- * and when to post a match day's leaderboard. No database and no network
- * here (see `store.ts`): everything is tested with plain values.
- *
- * Points only, for fun: nothing is staked, nothing is won but a role.
+ * matches to open, when a prediction is locked, the points, the leaderboard and
+ * when to post a match day's leaderboard.
  */
 
 const MINUTE = 60_000;
@@ -43,9 +40,7 @@ export interface Result {
   scoreB: number | null;
 }
 
-// ─────────────────────────────────────────────────────────────
-// Matches to open
-// ─────────────────────────────────────────────────────────────
+// ─── Matches to open ───
 
 export interface Candidate {
   key: string;
@@ -116,9 +111,7 @@ export function resultOf(stored: { key: string; teamA: string; teamB: string }, 
   return { winner, scoreA: score?.[0] ?? null, scoreB: score?.[1] ?? null };
 }
 
-// ─────────────────────────────────────────────────────────────
-// Predictions
-// ─────────────────────────────────────────────────────────────
+// ─── Predictions ───
 
 /** Locked from the match's start, or once its post was closed or its result known. */
 export function isLocked(match: { startsAt: Date; lockedAt: Date | null; winner: number | null; void: boolean }, now: Date): boolean {
@@ -159,9 +152,7 @@ export function shares(picks: Side[]): { total: number; a: number; b: number; pe
   return { total: picks.length, a, b, percentA, percentB: picks.length ? 100 - percentA : 0 };
 }
 
-// ─────────────────────────────────────────────────────────────
-// Leaderboard
-// ─────────────────────────────────────────────────────────────
+// ─── Leaderboard ───
 
 export interface ScoredPrediction extends Choice {
   discordUserId: string;
@@ -231,9 +222,7 @@ export function oracles(standings: Standing[]): Standing[] {
   return standings.filter((s) => s.rank === 1 && s.points > 0);
 }
 
-// ─────────────────────────────────────────────────────────────
-// Match days
-// ─────────────────────────────────────────────────────────────
+// ─── Match days ───
 
 const dayFormat = new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit" });
 
@@ -250,11 +239,8 @@ export interface StoredMatch {
 
 /**
  * The match days whose leaderboard is due: days with a posted match, every
- * posted match of that day settled, and no match of that day left
- * unfinished in the tracker (a later series whose teams are not known yet
- * still counts). Not a day already done, nor one older than two days, nor
- * the tournament's last day once it has its champion: the Oracle post shows
- * that leaderboard.
+ * posted match of that day settled, and no match of that day left unfinished in
+ * the tracker (a later series whose teams are not known yet still counts).
  */
 export function dueDays(stored: StoredMatch[], tracker: LiveMatch[], champion: boolean, done: Set<string>, now: Date): string[] {
   const posted = stored.filter((m) => m.posted);

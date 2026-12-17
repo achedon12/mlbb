@@ -15,7 +15,6 @@ import { pageCount, SIZE_CARDS } from "@/lib/pager";
 
 const PATH_ITEMS = "/items";
 
-/** How many pages the catalogue holds, for the routes to prerender them. */
 export const pagesItems = () => pageCount(countItems, SIZE_CARDS);
 
 export function metaItems(locale: Locale, page = 1): Metadata {
@@ -40,22 +39,11 @@ export function metaItems(locale: Locale, page = 1): Metadata {
 
 const images = visuals.items as Record<string, string>;
 
-/**
- * Item catalogue, shared by `/items` and `/items/page/n`.
- *
- * A hundred and thirteen thumbnails ran five screens on a phone below the
- * filters: the grid is cut into pages of twenty-four, each at an address the
- * server prerenders, and every item stays reachable from the sitemap and
- * from its own page.
- */
 export async function Items({ locale, page = 1 }: { locale: Locale; page?: number }) {
   const t = createT(locale);
-  // Items taken out of the game keep their page but leave the catalogue.
   const previews = currentItemsFor(locale).map((o) => ({ ...o, image: images[o.slug] ?? null }));
 
-  // Heroes that take each item in their most played builds, all
-  // ranks combined, most played first. The browser only receives
-  // ids, and a single table of the heroes cited.
+  // The browser only receives ids and one table of the heroes cited.
   const usage = new Map<string, Map<string, number>>();
   for (const [slug, byLane] of Object.entries(buildsPlayed)) {
     for (const byRank of Object.values(byLane)) {

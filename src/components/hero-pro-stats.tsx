@@ -7,12 +7,7 @@ import { heroInPro, META_WINDOW_DAYS, rankedPresence } from "@/lib/esports";
 import { listNames, percentage } from "@/lib/freshness";
 import { rankingFull } from "@/lib/tier-list";
 
-/**
- * A hero in pro play, for its hero page: presence, picks, bans and win rate
- * over the recent tournaments, next to its ranked figures. Renders nothing
- * when the hero was never picked nor banned in the covered games — an empty
- * block would teach the reader nothing.
- */
+/** Renders nothing when the hero was never picked or banned in the covered games. */
 export function HeroProStats({ slug, locale }: { slug: string; locale: Locale }) {
   const pro = heroInPro(slug);
   const hero = heroesBySlug.get(slug);

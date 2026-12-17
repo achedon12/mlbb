@@ -9,10 +9,6 @@ interface Neighbour {
   art: string | null;
 }
 
-/**
- * Previous and next month as two slim posters, their StarLight artwork
- * behind the month's name, and the way back to every month between them.
- */
 export function MonthNav({
   label,
   all,

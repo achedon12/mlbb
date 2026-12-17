@@ -33,7 +33,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 const exists = (slug: string) => heroesBySlug.has(slug);
 
-/** The roster, reduced to what the picker shows: names and icons, no rate. */
 const roster = allHeroes.map((h) => ({
   slug: h.slug,
   name: h.name,
@@ -42,12 +41,7 @@ const roster = allHeroes.map((h) => ({
   icon: h.images.icon ?? h.images.portrait,
 }));
 
-/**
- * Example lineups, measured at all ranks: the best-ranked hero against its
- * most one-sided opponents, then the hero with the most measured duels
- * against those same opponents. The first visit shows a filled matrix
- * rather than an empty grid.
- */
+/** Example lineups, so the first visit shows a filled matrix. */
 function exampleLineups(): { rows: string[]; columns: string[] } {
   const gaps = measuredGaps(counters, "all", exists);
   const first = leaderOf(rankingFull)?.hero.slug;
@@ -78,7 +72,6 @@ export default async function MatchupsPage({ params }: Params) {
     category: "GameApplication",
   });
 
-  // Share of the possible duels measured, lowest and highest over the ranks.
   const shares = RANKS_CLASSES.map((r) => coverage(measuredGaps(counters, r, exists), allHeroes.length));
   const possible = shares[0]?.possible ?? 0;
   const measured = shares.map((s) => s.measured);

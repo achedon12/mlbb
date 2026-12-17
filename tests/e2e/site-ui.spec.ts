@@ -2,14 +2,6 @@ import type { Page } from "@playwright/test";
 import { readAuthor, readNote } from "../../src/lib/editorial";
 import { expect, test } from "./visitor";
 
-/**
- * The site's frame, ahead of a redesign: the header's sections and panels,
- * the breadcrumb's sibling pages, the filter sheet on a phone, the offline
- * banner, the Discord invitations, the footer, and the machine-readable
- * outputs (feeds, llms.txt, JSON-LD). Roles, labels and accessible names
- * only.
- */
-
 const PHONE = { width: 390, height: 844 };
 const DESKTOP = { width: 1440, height: 900 };
 
@@ -51,7 +43,6 @@ test.describe("header", () => {
     }).toPass();
     const panel = page.locator(`[id="${await guides.getAttribute("aria-controls")}"]`);
     await expect(panel.getByRole("link").first()).toBeVisible();
-    // Moving to another section switches panels.
     await nav.getByRole("button", { name: /^outils$/i }).hover();
     await expect(nav.getByRole("button", { name: /^outils$/i })).toHaveAttribute("aria-expanded", "true");
     await expect(guides).toHaveAttribute("aria-expanded", "false");
@@ -250,7 +241,6 @@ test.describe("theme", () => {
     await expect(page.getByRole("radio", { name: "Sombre" })).toBeChecked();
     await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute("content", "#06080f");
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(6, 8, 15)");
-    // Back to the system's.
     await page.getByRole("contentinfo").getByText("Auto", { exact: true }).click();
     await expect(page.locator("html")).not.toHaveAttribute("data-theme", /.+/);
   });
@@ -352,7 +342,6 @@ test.describe("machine-readable outputs", () => {
     expect(feed).not.toBeNull();
     expect(feed!.root).toBe("rss");
     expect(feed!.title).toMatch(/Masha/);
-    // The stats tab links to it.
     await page.goto("/fr/heroes/masha#stats");
     await expect(page.getByRole("link", { name: /suivre en rss/i })).toHaveAttribute("href", /\/fr\/heroes\/masha\/feed\.xml$/);
   });

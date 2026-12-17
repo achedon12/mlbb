@@ -50,7 +50,6 @@ export default async function WatchPage({ params }: { params: Promise<{ locale: 
 
       <div className={`page-wrap pb-10 pt-8 sm:py-14 ${ENTRANCE}`}>
         {news.length === 0 ? (
-          // Nothing collected: Dex says so, and why, rather than a blank page.
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:gap-6">
             <Dex pose="dodo" height={190} />
             <div className="dex-bubble max-w-xl sm:mb-8">
@@ -70,7 +69,6 @@ export default async function WatchPage({ params }: { params: Promise<{ locale: 
                   target="_blank"
                   className="group card-link flex h-full gap-4 p-4 sm:p-6"
                 >
-                  {/* The source as a crest: the publisher is what tells two entries apart. */}
                   <span
                     aria-hidden
                     className={cn(
@@ -97,11 +95,6 @@ export default async function WatchPage({ params }: { params: Promise<{ locale: 
                     >
                       {a.title}
                     </h2>
-                    {/*
-                      The excerpt is a taste of the post, not the post: two
-                      lines on a phone, where twenty of them stacked ran seven
-                      screens. The text itself is untouched.
-                    */}
                     {a.excerpt && (
                       <p className="mt-2 line-clamp-2 text-sm leading-snug text-chalk-400 sm:line-clamp-3 sm:leading-relaxed">
                         {a.excerpt}

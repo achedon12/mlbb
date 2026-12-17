@@ -5,11 +5,8 @@ import { PAYLOADS, type PostType } from "../site/schemas.js";
 import { baseEmbed, clip, COLORS, openRow, plain, withDex, type View, makeView } from "./common.js";
 
 /**
- * Announcement messages, posted by the manager over REST (no gateway needed).
- *
- * Mentions are locked down here, once: `allowed_mentions` parses nothing and
- * lists only the role the server configured, so a payload can never ping
- * @everyone, @here or anyone else, whatever text it carries.
+ * Announcement messages, posted by the manager over REST. `allowed_mentions`
+ * lists only the configured role: a payload can never ping @everyone.
  */
 
 const COLOR_BY_TYPE: Record<PostType, number> = {

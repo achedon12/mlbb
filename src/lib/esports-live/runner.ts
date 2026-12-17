@@ -9,20 +9,8 @@ import { readTournament, sourceAtOf, type LiquipediaClient } from "./refresh";
 import { acquire, liveRowsFromDb, loadState, recordLive, release, saveRead, saveSchedule } from "./store";
 
 /**
- * The live esports refresh, in the site process (started by
- * `src/instrumentation.ts`).
- *
- * Every five minutes, without any request: is a tournament running (its
- * dates, see `isRunning`)? Outside a tournament, that is all it does. For a
- * running one, when its next read is due, one read from Liquipedia
- * (`refresh.ts`): every half hour while a match is close, every six hours
- * between match days, longer after failures (half an hour, doubled each
- * time, six hours at most). Then the Discord posts the read brings (a
- * reminder, results, the champion), recorded once.
- *
- * Off with `ESPORTS_LIVE=off` (`switch.ts`). Never throws: a failure costs a
- * log line and a later try; the pages keep the last good read, or the data
- * the site was built with.
+ * Ticks every five minutes; only running tournaments are read. Off with `ESPORTS_LIVE=off`. Never throws: pages
+ * keep the last good read.
  */
 
 const TICK_MS = 5 * 60_000;
@@ -70,7 +58,7 @@ async function tournamentTick(base: Tournament, merged: Tournament, now: Date): 
   }
 }
 
-/** One round: every running tournament, one after the other (one Liquipedia request at a time). */
+/** One Liquipedia request at a time. */
 export async function tick(now = new Date()): Promise<void> {
   if (running || !liveEnabled()) return;
   running = true;

@@ -1,12 +1,7 @@
 import { profile, seasonHeroes, seasons, statistics, type Result } from "@/lib/mlbb-auth";
 import { buildSnapshot, keepFigures, type ProfileSnapshot } from "./snapshot";
 
-/**
- * Reads the signed-in player's card figures from the game's services, with
- * the token of this request: the profile (always online), then the latest
- * season's heroes and the all-seasons statistics (often down: the card then
- * keeps what was readable, and the figures of `previous` when none was).
- */
+/** Statistics are often down: the card keeps what was readable, and `previous` figures when none was. */
 export async function readCardFigures(token: string, previous: ProfileSnapshot | null = null): Promise<Result<ProfileSnapshot>> {
   const [me, list, stats] = await Promise.all([profile(token), seasons(token), statistics(token)]);
   if (me.status !== "ok") return me;
@@ -24,7 +19,6 @@ export async function readCardFigures(token: string, previous: ProfileSnapshot |
     stats: stats.status === "ok" ? stats.data : null,
   });
   if (!snapshot) return { status: "unavailable" };
-  // Statistics often down: the figures last read stand, rather than zeros.
   const figuresRead = heroes?.status === "ok" || stats.status === "ok";
   // Only the same account's: `previous` is never trusted to be the player's own.
   const same = previous !== null && previous.roleId === snapshot.roleId && previous.zoneId === snapshot.zoneId;

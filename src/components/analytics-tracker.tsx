@@ -5,19 +5,9 @@ import { usePathname } from "next/navigation";
 import { notFoundTitle, trackEvent, trackPageView, untracked } from "@/lib/analytics";
 
 /**
- * Counts every page, not only the first one. The App Router changes page
- * without reloading, and Matomo, left to itself, only saw the landing page:
- * the reports showed one page per visit and a bounce rate to match.
- *
- * The view waits for the page's title: on a client navigation, Next writes
- * the new `<title>` after the address changes — sometimes well after, when
- * the metadata streams in. Past `TITLE_WAIT_MS`, the view leaves with the
- * title it has (two pages can share one). A page marked `data-not-found`
- * (the 404 page) is filed under Matomo's 404 convention, with its origin;
- * one marked `data-untracked` is not counted at all.
- *
- * Also notes whether the site runs as an installed app — the PWA is only
- * worth its upkeep if people use it.
+ * Counts every page view, including client-side navigations Matomo would
+ * otherwise miss. The view waits up to `TITLE_WAIT_MS` for Next to write the
+ * new `<title>`, which can stream in after the URL changes.
  */
 const TITLE_WAIT_MS = 2000;
 

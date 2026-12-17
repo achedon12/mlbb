@@ -2,11 +2,7 @@ import { databaseConfigured } from "@/lib/db";
 import { log } from "@/lib/log";
 import type { TierResults } from "./tier-vote";
 
-/**
- * The latest community tier list, as the page shows it. Kept a few minutes
- * in the process; a database that does not answer within two seconds, or
- * at all, shows the page without results: it never fails nor waits for this.
- */
+/** Kept a few minutes; a slow or absent database shows the page without results, never fails nor waits. */
 
 const KEEP_MS = 5 * 60_000;
 const TIMEOUT_MS = 2_000;

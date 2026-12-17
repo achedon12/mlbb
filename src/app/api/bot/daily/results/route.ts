@@ -4,12 +4,7 @@ import { dailyDayAllowed } from "@/lib/bot/daily";
 import { ok, readSigned, withDatabase } from "@/lib/bot/internal";
 import { DAILY_GAMES, snowflake } from "@/lib/bot/settings";
 
-/**
- * Daily game results in a server, for its leaderboards: one result or a
- * batch. `guesses` for MLBBdle, `points` for the quiz. The first result of a
- * player for a (server, day, game) is the one kept: playing again changes
- * nothing, as on the site.
- */
+/** The first result per (server, day, game) is kept: playing again changes nothing, as on the site. */
 export const dynamic = "force-dynamic";
 
 const result = z

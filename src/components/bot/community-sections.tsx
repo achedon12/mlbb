@@ -9,10 +9,8 @@ import { EVENT_FIELDS, type EventField, type SettingsInput } from "@/lib/bot/set
 import { cn } from "@/lib/utils";
 
 /**
- * The community parts of a server's settings form: tickets, `/lfg`, the
- * welcome role pickers, patch threads, the community events, levels and
- * the weekly recap. Saved with the rest of the form; the "post the panel"
- * buttons go through `/api/discord/guilds/<id>/panel`.
+ * Saved with the rest of the form; "post the panel" goes through
+ * `/api/discord/guilds/<id>/panel`.
  */
 
 export type CommunityValue = Required<Pick<SettingsInput, "tickets" | "lfg" | "onboarding" | "patchThreads" | "communityEvents" | "levels">> & {

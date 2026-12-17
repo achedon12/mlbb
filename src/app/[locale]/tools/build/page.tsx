@@ -32,7 +32,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 const sectionTitle = "font-heading text-2xl font-bold text-chalk-100";
 
-/** "https://.../wiki/Cooldown_reduction" to "Cooldown reduction": the wiki page's own title. */
 const wikiPage = (url: string) => decodeURIComponent(url.split("/wiki/")[1] ?? url).replace(/_/g, " ");
 
 export default async function BuildSimulatorPage({ params }: Params) {
@@ -71,7 +70,6 @@ export default async function BuildSimulatorPage({ params }: Params) {
           </Link>
         </section>
 
-        {/* -- How the figures are obtained, and where they come from --- */}
         <Foldable label={t("pages.buildSimulator.methodAndSources")}>
           <div className="max-w-3xl space-y-6">
             <section aria-labelledby="method-title">

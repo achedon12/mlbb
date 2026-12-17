@@ -2,11 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createBreaker, isOutage, retryAfterMs } from "@/lib/circuit-breaker";
 import { connect, friends, profile, resetBreakers, sendCode } from "@/lib/mlbb-auth";
 
-/**
- * The breaker in front of arena.rone.dev: a 429 or a 5xx pauses every call
- * (Retry-After, else a minute, doubling, capped at ten minutes), the first
- * real answer closes it again.
- */
+/** A 429 or 5xx pauses every call (Retry-After, else a minute, doubling, capped at ten); a real answer closes it. */
 
 describe("circuit breaker", () => {
   it("only counts overload and server errors as outages", () => {

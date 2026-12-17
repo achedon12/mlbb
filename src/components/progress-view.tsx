@@ -8,13 +8,9 @@ import { heroesBySlug } from "@/lib/data-client";
 import { cn } from "@/lib/utils";
 
 /**
- * A player's progress, as figures and badges: the same view on the player's
- * own account page (from this browser's copy) and on their public page (only
- * the parts its owner chose: a part left out is not passed).
- *
- * Everything a server page hands these components is plain data — icons go
- * by name — so the public page renders on the server without passing a
- * function to the client.
+ * Shared by the own account page and the public page (which only gets the parts
+ * the owner chose). Plain-data props, icons by name, so the public page renders
+ * on the server.
  */
 
 const BADGE_ICON: Record<Badge, LucideIcon> = {
@@ -143,10 +139,6 @@ export function FavouriteList({ favourites }: { favourites: readonly string[] })
   );
 }
 
-/**
- * A panel of the progress: a bevelled night card with a gold edge, its icon
- * in a crest, its title, and an optional link (play today's quiz…).
- */
 export function ProgressCard({
   id,
   title,

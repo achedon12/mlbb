@@ -16,10 +16,8 @@ import { measure, rankingFull } from "@/lib/tier-list";
 import { cn } from "@/lib/utils";
 
 /**
- * Featured hero: the head of the tier list, the first reliably measured hero
- * (enough games for stable rates) that has an official artwork the site may
- * show (`illustrations` keeps only those, `listed.ts`). It changes when the
- * meta does, not with the calendar: the poster shows who rules the patch.
+ * The first reliably measured tier list leader with a showable artwork
+ * (`listed.ts`): it changes with the meta, not the calendar.
  */
 export function topOfMeta() {
   const entry = rankingFull.find((e) => !e.lowSample && illustrations[e.hero.slug] && Object.keys(illustrations[e.hero.slug]).length);
@@ -35,9 +33,7 @@ export function splitTitle(title: string): [string, string] {
 }
 
 /**
- * A few sparks over the art: a dozen gold points that brighten and fade in
- * place, at fixed positions (the server and the browser draw the same).
- * CSS only, opacity and transform (globals.css, "Home poster"); gone under
+ * Fixed positions so server and browser draw the same. CSS only; gone under
  * reduced motion.
  */
 const SPARKS = Array.from({ length: 12 }, (_, i) => {
@@ -61,22 +57,8 @@ function Sparks() {
 }
 
 /**
- * First screen of the home page: a game poster. The official artwork of the
- * meta's number one fills the screen edge to edge at every width, the night
- * closing in only where the words sit (the left of the screen, the foot);
- * the art settles once on arrival and a few sparks glint over it.
- *
- * Over it, the page's one H1 set huge (its "Mobile Legends:" opening as a
- * smaller line above), one line of fact, the hero search — the screen's
- * first action, a plain GET form that works without JavaScript — and two
- * ways in. A caption names the hero and the skin on the art.
- *
- * Under the poster, the day's state of the game in one thin line of text:
- * the live patch, the next tournament, the month's StarLight skin and the
- * server clock, each a link to its page.
- *
- * The artwork is the page's largest image, loaded first in a frame sized
- * before it arrives; its arrival and the sparks rest under reduced motion.
+ * The page's one H1. The artwork is the largest image, loaded first in a
+ * pre-sized frame; motion rests under reduced motion.
  */
 export function HomeHero({ locale }: { locale: Locale }) {
   const t = createT(locale);
@@ -161,11 +143,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
               {t("home.fact", { version: patchCurrent.version, n: rankingFull.length, date: shortDate(locale, measure) })}
             </p>
 
-            {/*
-              A plain GET form: the hero list reads `?q=`, so the search works
-              before hydration and without JavaScript at all. The largest
-              control of the screen, outlined in gold when it has the focus.
-            */}
+            {/* A plain GET form: the hero list reads `?q=`, so search works without JavaScript. */}
             <form
               role="search"
               action={prefix("/heroes", locale)}

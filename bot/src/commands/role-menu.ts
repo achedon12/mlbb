@@ -10,13 +10,9 @@ import type { SiteClient } from "../site/internal-api.js";
 /**
  * Clicks on a role menu's message (`rolemenu:<menu>` select, and
  * `rolemenu:<menu>:clear` button). The decision is `RoleMenus`'; this
- * acknowledges the click at once and tells the member, privately.
- *
- * A pick in the select is acknowledged by re-sending the message's own
- * components, which resets the menu on the member's screen: picking the
- * same role again later still reaches the bot. That acknowledgement edits
- * the public message, so nothing past it may throw back to the dispatcher,
- * whose error path edits the original reply: here, the server's menu.
+ * acknowledges the click at once and tells the member, privately. The
+ * acknowledgement edits the public message, so nothing past it may throw
+ * back to the dispatcher (whose error path would edit the menu).
  */
 
 let service: RoleMenus | null = null;

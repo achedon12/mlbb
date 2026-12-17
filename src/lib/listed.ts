@@ -6,11 +6,8 @@ import type { GeneratedHero, Skin } from "./types";
 import { normalizeNameSkin } from "./utils";
 
 /**
- * What the site lists out of the synced catalogue: released heroes and
- * skins only. The sync already leaves the rest out (`scripts/release.mjs`);
- * these filters apply the same rules to a catalogue an older sync wrote, so
- * an announced hero (Dori, "TBA") or a skin marked "Upcoming" never reaches
- * a list, a page, the sitemap, the draft, the quizzes or the bot.
+ * What the site lists out of the synced catalogue: released heroes and skins
+ * only.
  */
 
 export function listedHeroes<H extends GeneratedHero>(heroes: H[], now = Date.now()): H[] {
@@ -23,9 +20,8 @@ export function listedSkins(skins: Skin[], now = Date.now()): Skin[] {
 
 /**
  * What the download manifest (`visual-sources.json`) says of a local visual:
- * the wiki file it was made from, when that version was uploaded and, once
- * the sync records it, the size of the wiki's original. A bare string is the
- * wiki file alone.
+ * the wiki file it was made from, when that version was uploaded and, once the
+ * sync records it, the size of the wiki's original.
  */
 export interface VisualSource {
   file?: string;
@@ -42,9 +38,7 @@ const asSource = (s: VisualSource | string | undefined): VisualSource | undefine
  * show: the artwork of a skin that is not out (it would reappear as a lone
  * artwork), the artwork of a collaboration skin, shown as its shop portrait
  * only (see `collaborations.ts`), and an artwork that is not the one Moonton
- * published (`isPublishedArtwork`). The sync applies the same rules with the
- * file's description at hand (`candidateRows`); these keep a catalogue an
- * older sync wrote in line.
+ * published (`isPublishedArtwork`).
  */
 export function shownIllustrations(
   byName: Record<string, string> | undefined,
@@ -63,12 +57,11 @@ export function shownIllustrations(
 }
 
 /**
- * Whether the artwork at `path` (`/visuels/heros/<hero>/illustrations/…`)
- * may be shown, from what the manifest knows of it: not a provisional or
- * altered copy by its wiki file's name, not on the hand-checked list
- * (`WITHHELD_ARTWORKS`), and, when the manifest records the original's size,
- * of an official artwork's size and shape (`shapeIssue`). An artwork whose
- * source is unknown is given the benefit of the doubt.
+ * Whether the artwork at `path` (`/visuels/heros/<hero>/illustrations/…`) may
+ * be shown, from what the manifest knows of it: not a provisional or altered
+ * copy by its wiki file's name, not on the hand-checked list
+ * (`WITHHELD_ARTWORKS`), and, when the manifest records the original's size, of
+ * an official artwork's size and shape (`shapeIssue`).
  */
 export function isPublishedArtwork(path: string, source: VisualSource | string | undefined): boolean {
   const s = asSource(source);

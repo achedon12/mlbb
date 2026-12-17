@@ -1,13 +1,6 @@
 import { trackEvent } from "@/lib/analytics";
 
-/**
- * Favourites.
- *
- * They live in the browser: the list works signed out, on any page. Signed
- * in, the account sync (`account-sync-client.ts`) also keeps it on the
- * account, listening to the "mlbb:favoris" event, and writes back here what
- * another device added or removed (`writeFavourites`).
- */
+/** Favourites. They live in the browser: the list works signed out, on any page. */
 const KEY = "mlbb_favoris";
 
 export function readFavourites(): string[] {
@@ -52,12 +45,9 @@ export function toggleFavourite(slug: string): boolean {
 }
 
 /**
- * Subscription to the favourites store for React.
- *
- * `useSyncExternalStore` is made for this: reading a source outside React —
- * here the browser storage — and resubscribing to its changes without
- * triggering cascading renders. The "mlbb:favoris" event links the components
- * of a single page; "storage" links the tabs.
+ * Subscription to the favourites store for React. `useSyncExternalStore` is
+ * made for this: reading a source outside React — here the browser storage —
+ * and resubscribing to its changes without triggering cascading renders.
  */
 export function subscribeToFavourites(reminder: () => void): () => void {
   window.addEventListener("mlbb:favoris", reminder);
@@ -69,11 +59,9 @@ export function subscribeToFavourites(reminder: () => void): () => void {
 }
 
 /**
- * Shared empty array.
- *
- * `useSyncExternalStore` compares snapshots by reference: returning a fresh
- * `[]` on every call — server side as in the fallback — triggers a render
- * loop. A single frozen reference avoids it.
+ * Shared empty array. `useSyncExternalStore` compares snapshots by reference:
+ * returning a fresh `[]` on every call — server side as in the fallback —
+ * triggers a render loop. A single frozen reference avoids it.
  */
 const EMPTY: readonly string[] = Object.freeze([]);
 

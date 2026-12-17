@@ -13,14 +13,9 @@ import { SiteNav } from "./site-nav";
 import { ThemeButton } from "./theme-button";
 
 /**
- * Site header: the logo, six sections, then search, Discord, theme,
- * language and account. Below `sm` the bar has no room left beside the
- * logo: the theme button moves into the menu sheet, as a full row.
- *
- * No server-side session read: the sign-in state is loaded by
- * `AccountButton` after render, which keeps every content page generated
- * at build time. The sections and their panels come from `SiteNav`, which
- * builds a panel in the browser when it opens.
+ * No server-side session read: `AccountButton` loads the sign-in state after
+ * render, which keeps content pages static. Below `sm` the theme button moves
+ * into the menu sheet.
  */
 export function Header({ locale }: { locale: Locale }) {
   const t = createT(locale);

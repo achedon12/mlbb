@@ -3,12 +3,7 @@ import { ok, readSigned, refusal, withDatabase } from "@/lib/bot/internal";
 import { isSnowflake } from "@/lib/bot/public";
 import { MAX_TEMP_VOICE_CHANNELS, tempVoiceChannelInput } from "@/lib/bot/temp-voice";
 
-/**
- * The bot created a temporary voice channel from one of this server's
- * hubs: kept, so that after a restart the bot deletes it once empty. Only
- * what the bot lists here is ever deleted by it. A server unknown or left
- * keeps nothing.
- */
+/** Kept so that after a restart the bot deletes it once empty: only channels listed here are ever deleted. */
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {

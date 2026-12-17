@@ -28,13 +28,8 @@ import { readCount } from "@/lib/win-rate";
 import { cn } from "@/lib/utils";
 
 /**
- * Damage calculator: an attacker, a defender, and what one hit does.
- *
- * Each side is either a hero (level, six items, emblem set), whose stats come
- * from the build simulator, or figures typed by hand - the stats a player
- * reads in a match, with whatever the calculator cannot know (talents, skill
- * buffs) already in them. Everything is computed in the browser on every
- * change; nothing is sent.
+ * Each side is a hero build or hand-typed figures (which already include
+ * talents and buffs). Computed in the browser; nothing is sent.
  */
 
 type Role = "attacker" | "defender";

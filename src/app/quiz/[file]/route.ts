@@ -2,14 +2,7 @@ import { NextResponse } from "next/server";
 import { isLocale, LOCALES } from "@/i18n/config";
 import { poolQuiz } from "@/lib/quiz-data";
 
-/**
- * Quiz practice pool, one static file per language
- * (`/quiz/fr.json`). The browser only requests it when switching to
- * practice, and keeps it to replay offline.
- *
- * The address carries an extension: the proxy lets dotted paths through
- * without a language prefix (see `src/proxy.ts`).
- */
+/** Practice pool, fetched on switching to practice; the dotted path skips the language prefix. */
 export const dynamic = "force-static";
 export const dynamicParams = false;
 

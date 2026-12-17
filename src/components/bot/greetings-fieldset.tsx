@@ -9,14 +9,9 @@ import { FIELD, HELP, LABEL, Notice, StatusBadge, Toggle } from "@/components/bo
 import { cn } from "@/lib/utils";
 
 /**
- * "Welcome & goodbye" part of a server's settings form: for each message,
- * on/off, its channel, an optional text of the owner's with a live preview,
- * and a test post of the text as it stands (saved or not).
- *
- * The preview fills the placeholders the way the bot does
- * (`bot/src/embeds/greetings.ts`), with the signed-in user as the member.
- * The default text and the member count are in English, the bot's only
- * language: what is shown is what the bot will post.
+ * The preview fills placeholders like the bot does
+ * (`bot/src/embeds/greetings.ts`). Defaults are in English, the bot's only
+ * language.
  */
 
 export type GreetingValue = { channelId: string | null; message: string | null };

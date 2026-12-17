@@ -1,17 +1,7 @@
 /**
- * Retribution trainer engine.
- *
- * Pure module: hit generation, strike verdict, points, run
- * summary and records. The client component only adds the clock and the screen;
- * tests replay everything with a seeded generator.
- *
- * Two kinds of values, not to be confused:
- *
- * - **sourced** — Retribution damage and monster HP, taken from the Fandom wiki
- *   (accessed on September 11, 2026);
- * - **training** — hit pace, team damage, enemy jungler
- *   reaction, recommended levels: tuned so the exercise feels like
- *   a real fight, without claiming to reproduce the game.
+ * Retribution trainer engine. Pure module: hit generation, strike verdict,
+ * points, run summary and records. The client component only adds the clock and
+ * the screen; tests replay everything with a seeded generator.
  */
 
 /**
@@ -225,11 +215,9 @@ export interface Hit {
 }
 
 /**
- * Next hit. Damage follows the team's average pace, with noise,
- * ally skills and enemy bursts. Two safeguards: a hit
- * never takes the monster from above the threshold to zero, and the one that
- * crosses the threshold leaves at least 30% of the threshold — there is always a
- * strike window.
+ * Next hit. Two safeguards: a hit never takes the monster from above the
+ * threshold to zero, and the one that crosses the threshold leaves at least 30%
+ * of the threshold — there is always a strike window.
  */
 export function hitNext(hp: number, round: Round, difficulty: Difficulty, random: () => number): Hit {
   const r = SETTINGS[difficulty];

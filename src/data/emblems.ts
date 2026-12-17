@@ -1,20 +1,9 @@
 import type { Role } from "@/lib/types";
 
-/**
- * Emblems, talents and battle spells.
- *
- * The wiki exposes no data module for them: this list is written by hand.
- * Names are the game's English ones, which is not an aesthetic choice — they
- * are the key linking each entry to its visual, resolved by the sync
- * (`src/data/game/visuals.json`).
- *
- * The `bestFor` field is analysis: it says who the option is really for,
- * which an effect description never does.
- */
+/** Written by hand (no wiki module). The English names are the keys to the visuals in `src/data/game/visuals.json`. */
 export interface Emblem {
   /** Visual key, and exact in-game name. */
   key: string;
-  /** Role this emblem fits. */
   role: Role;
   name: string;
   bonus: string;
@@ -30,15 +19,12 @@ export const emblems: Emblem[] = [
   { key: "support-emblem", role: "Support", name: "Emblème de soutien", bonus: "Réduction de recharge et vitesse de déplacement", bestFor: "Soutiens et roamers non tanks." },
 ];
 
-/** "tank-emblem" becomes "tank": the /emblems/tank address does not repeat the word. */
 export const slugEmblem = (e: Emblem) => e.key.replace(/-emblem$/, "");
 
 export interface Talent {
   key: string;
   name: string;
-  /** Roles for which this talent is a sound choice. */
   roles: Role[];
-  /** Decisive talents are those of the last tier. */
   decisive: boolean;
   description: string;
   bestFor: string;
@@ -75,7 +61,6 @@ export const talents: Talent[] = [
 export interface BattleSpell {
   key: string;
   name: string;
-  /** Roles for which this spell is a sound choice. */
   roles: Role[];
   cooldown: number;
   description: string;

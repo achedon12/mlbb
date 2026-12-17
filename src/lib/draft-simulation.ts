@@ -4,30 +4,17 @@ import type { MeasuredRank } from "./measured-ranks";
 import type { Lane, HeroRatings, Tier } from "./types";
 
 /**
- * Draft simulation: bans then picks, in the ranked format or the tournament
- * one.
- *
- * Everything starts from a table of steps (side, ban or pick, count) taken
- * from the sources cited below. The table unfolds into turns of one hero
- * each, and the draft state is nothing but the list of choices made, turn
- * after turn. Nothing else is stored: undo drops choices, sharing writes the
- * list into the address, and the state is recomputed. Pure module, no data
- * import: it runs in the browser and is tested without the game catalog.
+ * Draft simulation. The state is only the list of choices made: undo drops them, sharing writes
+ * them into the address. Pure module with no data import, so it runs in the browser.
  */
-
-// -- Sources ------------------------------------------------------------
 
 export interface RuleSource {
   site: "Fandom" | "Liquipedia";
-  /** Page title, as the wiki writes it. */
   page: string;
   url: string;
 }
 
-/**
- * Pages behind each rule of the simulator. The rules section cites every one
- * of them; a rule without a source does not enter the table.
- */
+/** A rule without a source does not enter the table. */
 export const SOURCES = {
   /** Draft from Epic; 3, 4 or 5 bans per team in Epic, Legend, Mythic. */
   ranked: { site: "Fandom", page: "Ranked", url: "https://mobilelegends.fandom.com/wiki/Ranked" },
@@ -55,8 +42,6 @@ export const SOURCES = {
 
 export type SourceKey = keyof typeof SOURCES;
 
-// -- Formats ------------------------------------------------------------
-
 export type Side = "blue" | "red";
 export const SIDES: readonly Side[] = ["blue", "red"];
 export const opponentOf = (side: Side): Side => (side === "blue" ? "red" : "blue");
@@ -72,22 +57,15 @@ export const CONTROLS: readonly Control[] = ["blue", "red", "both"];
 export type TimerSetting = "off" | "30" | "game";
 export const TIMER_SETTINGS: readonly TimerSetting[] = ["off", "30", "game"];
 
-/** Ranks where Draft Pick exists: it opens at Epic. */
 export const DRAFT_RANKS = ["epic", "legend", "mythic", "honor", "glory"] as const;
 export type DraftRank = (typeof DRAFT_RANKS)[number];
 export const isDraftRank = (rank: string): rank is DraftRank => (DRAFT_RANKS as readonly string[]).includes(rank);
 
-/**
- * Bans per team in ranked, set by the highest rank in the match: 3 in Epic,
- * 4 in Legend, 5 in Mythic and above (Ranked; Patch 1.8.66 counts 6, 8 and
- * 10 bans for both teams together). Mythical Honor and Glory are Mythic tiers.
- */
+/** Patch 1.8.66 counts 6, 8 and 10 bans for both teams together; Honor and Glory are Mythic tiers. */
 export const RANKED_BANS: Record<DraftRank, number> = { epic: 3, legend: 4, mythic: 5, honor: 5, glory: 5 };
 
-/** Bans per team in tournaments: ten in all (Draft Pick, Form:Draft Generator). */
 export const TOURNAMENT_BANS = 5;
 
-/** Time per player, in seconds (Patch Notes 1.5.52). */
 export const GAME_TIMERS: Record<DraftAction, number> = { ban: 25, pick: 30 };
 export const FIXED_TIMER = 30;
 
@@ -96,7 +74,6 @@ export function turnTimer(setting: TimerSetting, action: DraftAction): number | 
   return setting === "30" ? FIXED_TIMER : GAME_TIMERS[action];
 }
 
-/** One row of the table: a side (or both at once) bans or picks that many heroes. */
 export interface Step {
   side: Side | "both";
   action: DraftAction;
@@ -113,7 +90,6 @@ const PICK_ORDER: Step[] = [
   { side: "red", action: "pick", count: 1 },
 ];
 
-/** Rank kept for a format: ranked only has a draft from Epic up. */
 export function rankForFormat(format: DraftFormat, rank: MeasuredRank): MeasuredRank {
   return format === "ranked" && !isDraftRank(rank) ? "mythic" : rank;
 }
@@ -124,14 +100,8 @@ export function bansPerSide(format: DraftFormat, rank: MeasuredRank): number {
 }
 
 /**
- * Table of a format.
- *
- * Ranked: both teams ban at the same time (Patch 1.8.66). The game runs this
- * phase in two rounds, but the sources do not say how many bans fall in each:
- * the table groups them into one simultaneous step rather than invent a split.
- *
- * Tournament: ten bans taken in turns, blue (left) first, as the notes on the
- * custom draft, the mode tournaments are played in, describe.
+ * Ranked bans are simultaneous: the game runs two rounds, but the sources do not say how many
+ * bans fall in each, so they are grouped in one step rather than invent a split.
  */
 export function sequence(format: DraftFormat, rank: MeasuredRank): Step[] {
   const n = bansPerSide(format, rank);
@@ -142,22 +112,17 @@ export function sequence(format: DraftFormat, rank: MeasuredRank): Step[] {
   return [...bans, ...PICK_ORDER];
 }
 
-// -- Turns --------------------------------------------------------------
-
-/** One hero to ban or to pick. */
 export interface Turn {
   index: number;
-  /** Table step the turn comes from. */
   step: number;
   side: Side;
   action: DraftAction;
   /** Ban of a step where both sides ban without seeing each other. */
   simultaneous: boolean;
-  /** Position of the turn among its side's bans (or picks), from 1. */
   number: number;
 }
 
-/** Unfolds the table. A simultaneous step gives the blue bans then the red ones: each ignores the other. */
+/** A simultaneous step gives the blue bans then the red ones: each ignores the other. */
 export function expandTurns(steps: Step[]): Turn[] {
   const out: Turn[] = [];
   const count: Record<Side, Record<DraftAction, number>> = { blue: { ban: 0, pick: 0 }, red: { ban: 0, pick: 0 } };
@@ -180,11 +145,9 @@ export function expandTurns(steps: Step[]): Turn[] {
   return out;
 }
 
-/** Hero chosen at a turn; null for a ban left empty when time ran out. */
 export type Choice = string | null;
 
 export interface DraftState {
-  /** Turn to play; null once the draft is over. */
   current: Turn | null;
   bans: Record<Side, Choice[]>;
   picks: Record<Side, string[]>;
@@ -202,11 +165,7 @@ export function draftState(turns: Turn[], choices: Choice[]): DraftState {
   return { current: turns[choices.length] ?? null, bans, picks };
 }
 
-/**
- * Heroes a turn cannot take: everything already picked or banned. During
- * simultaneous bans a side does not see the other's: it may ban the same hero
- * (Patch 1.8.66).
- */
+/** During simultaneous bans a side may ban the same hero as the other (Patch 1.8.66). */
 export function unavailableHeroes(turns: Turn[], choices: Choice[], turn: Turn): Set<string> {
   const out = new Set<string>();
   for (let i = 0; i < Math.min(turn.index, choices.length); i++) {
@@ -219,10 +178,6 @@ export function unavailableHeroes(turns: Turn[], choices: Choice[], turn: Turn):
   return out;
 }
 
-/**
- * Plays the current turn. Null when the move is not allowed: draft over,
- * unknown or unavailable hero, empty pick (only a ban may stay empty).
- */
 export function play(turns: Turn[], choices: Choice[], slug: Choice, known: Set<string>): Choice[] | null {
   const turn = turns[choices.length];
   if (!turn) return null;
@@ -231,7 +186,6 @@ export function play(turns: Turn[], choices: Choice[], slug: Choice, known: Set<
   return [...choices, slug];
 }
 
-/** Replays a list read from the address, up to the first illegal move. */
 export function replay(turns: Turn[], entries: Choice[], known: Set<string>): Choice[] {
   let choices: Choice[] = [];
   for (const e of entries) {
@@ -242,26 +196,19 @@ export function replay(turns: Turn[], entries: Choice[], known: Set<string>): Ch
   return choices;
 }
 
-/** Who plays a turn: the player, or the bot when it is on and the side is not the player's. */
 export function playedBy(settings: Pick<Settings, "bot" | "control">, turn: Turn): "player" | "bot" {
   if (!settings.bot || settings.control === "both") return "player";
   return turn.side === settings.control ? "player" : "bot";
 }
 
-/**
- * Drops the player's last move and the bot moves that followed it: undo goes
- * back to the player's decision, not to the bot's, which would replay at once.
- */
+/** Also drops the bot moves that followed, or the bot would replay at once. */
 export function undo(turns: Turn[], choices: Choice[], isHuman: (turn: Turn) => boolean): Choice[] {
   for (let i = choices.length - 1; i >= 0; i--) if (isHuman(turns[i])) return choices.slice(0, i);
   return choices;
 }
 
-// -- Shareable address --------------------------------------------------
-
 export interface Settings {
   format: DraftFormat;
-  /** Rank of the measurements; in ranked it also sets the number of bans. */
   rank: MeasuredRank;
   control: Control;
   bot: boolean;
@@ -279,13 +226,11 @@ export const DEFAULT_SETTINGS: Settings = {
   seed: 1,
 };
 
-/** Value of `?mode=` that opens the simulator; without it the page opens on the draft assistant. */
 export const SIMULATOR_MODE = "simulator";
 
-/** Address parameters owned by the simulator. */
 export const SIMULATOR_PARAMS = ["mode", "format", "rank", "side", "bot", "timer", "seed", "draft"] as const;
 
-/** Empty ban in `?draft=`; slugs only hold letters, digits and hyphens. */
+/** Slugs only hold letters, digits and hyphens. */
 const EMPTY_BAN = "_";
 const MAX_SEED = 2 ** 31;
 
@@ -317,10 +262,7 @@ export function readSimulation(
   return { settings, choices: replay(expandTurns(sequence(format, rank)), entries, known) };
 }
 
-/**
- * Address parameters for a draft, other parameters kept. Defaults are left
- * out; the choice list keeps its commas readable instead of %2C.
- */
+/** Defaults are left out; commas stay readable instead of %2C. */
 export function writeSimulation(search: string, settings: Settings, choices: Choice[]): string {
   const p = new URLSearchParams(search);
   for (const key of SIMULATOR_PARAMS) p.delete(key);
@@ -335,16 +277,13 @@ export function writeSimulation(search: string, settings: Settings, choices: Cho
   return [p.toString(), draft ? `draft=${draft}` : ""].filter(Boolean).join("&");
 }
 
-/** Parameters of the draft assistant: the simulator's removed, the others kept. */
 export function writeAssistant(search: string): string {
   const p = new URLSearchParams(search);
   for (const key of SIMULATOR_PARAMS) p.delete(key);
   return p.toString();
 }
 
-// -- Reproducible randomness --------------------------------------------
-
-/** Pseudo-random generator (mulberry32): a seed always gives the same sequence. */
+/** mulberry32. */
 export function seededRandom(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
@@ -356,18 +295,14 @@ export function seededRandom(seed: number): () => number {
   };
 }
 
-/** Sequence of one turn: replaying the same turn after an undo gives the same choice. */
+/** Per-turn sequence: replaying a turn after an undo gives the same choice. */
 const turnRandom = (seed: number, index: number) => seededRandom(seed ^ Math.imul(index + 1, 0x9e3779b1));
 
-// -- Bot ----------------------------------------------------------------
-
-/** Simulator hero: the draft record plus what the team analyzer reads. */
 export interface SimulationHero extends DraftHero {
   damage: TypeDamage | null;
   notes: HeroRatings;
 }
 
-/** Hero near the top of a rank's tier list: tier, ban rate and win rate (in %). */
 export interface MetaEntry {
   slug: string;
   tier: Tier;
@@ -377,24 +312,18 @@ export interface MetaEntry {
 
 export interface BotContext {
   catalog: DraftHero[];
-  /** Measurements of the chosen rank; null while they load. */
   measures: MeasuresRank | null;
-  /** Tier list of the rank, strongest first. */
   meta: MetaEntry[];
   seed: number;
 }
 
-/** Why a hero is chosen; the sentence is built in the page language. */
 export type BotReason =
   | { type: "meta"; tier: Tier; banRate: number }
   | { type: "strength"; winRate: number }
-  /** Enemy picks the hero troubles; points measured at the rank, null for a wiki relation alone. */
   | { type: "counter"; targets: string[]; points: number | null }
-  /** Own picks it wins more with; same conventions. */
   | { type: "duo"; partners: string[]; points: number | null }
   | { type: "lane" }
   | { type: "fallback" }
-  /** Ban left empty, or random pick, when time ran out. */
   | { type: "skipped" }
   | { type: "random" };
 
@@ -402,24 +331,18 @@ export interface Candidate {
   slug: string;
   score: number;
   reason: BotReason;
-  /** Lane the hero would take in its team; null for a ban. */
   lane: Lane | null;
 }
 
 /**
- * Weights of a pick. Counters and duos come in measured win-rate points
- * (often 1 to 4) and count as they are; the hero's win rate at the rank counts
- * for half its gap to 50%: it breaks ties more than it decides. A wiki
- * relation without measurement is worth one point, a known synergy half a
- * point. The noise, capped at 0.3 point, varies drafts without overturning a
- * clear choice.
+ * Counters and duos count in measured win-rate points; the hero's own win rate only breaks ties.
+ * Capped noise varies drafts without overturning a clear choice.
  */
 const BOT_WEIGHTS = { strength: 0.5, relation: 1, synergy: 0.5, noise: 0.3 };
 
 const round1 = (v: number) => Math.round(v * 10) / 10;
 const gapFor = (list: Gap[] | undefined, slug: string) => list?.find(([s]) => s === slug)?.[1] ?? null;
 
-/** Suggested bans: top of the rank's tier list, else the best win rates. */
 export function rankBans(turns: Turn[], choices: Choice[], turn: Turn, ctx: BotContext, limit = 3): Candidate[] {
   const excluded = unavailableHeroes(turns, choices, turn);
   const known = new Set(ctx.catalog.map((h) => h.slug));
@@ -437,12 +360,7 @@ export function rankBans(turns: Turn[], choices: Choice[], turn: Turn, ctx: BotC
     .map((h) => ({ slug: h.slug, score: rate(h)!, reason: { type: "strength", winRate: rate(h)! }, lane: null }));
 }
 
-/**
- * Suggested picks for a side. Only heroes that add a lane to the team are
- * kept (as long as some do); they are ranked on counters to the enemy picks,
- * duos with the side's own picks and win rate at the rank. The rank's
- * measurements come first; wiki relations fill in where nothing is measured.
- */
+/** Only heroes adding a lane are kept; measurements first, wiki relations fill the gaps. */
 export function rankPicks(
   turns: Turn[],
   choices: Choice[],
@@ -472,8 +390,7 @@ export function rankPicks(
       const targets: string[] = [];
       for (const e of enemies) {
         const enemy = bySlug.get(e);
-        // Two readings of one matchup: e loses to h (negative gap of e), h
-        // loses to e (negative gap of h). Whatever is measured is averaged.
+        // Two readings of one matchup; whatever is measured is averaged.
         const enemyLoses = m ? gapFor(m.weak[e], h.slug) : null;
         const heroLoses = m ? gapFor(m.weak[h.slug], e) : null;
         const reads = [enemyLoses === null ? null : -enemyLoses, heroLoses].filter((v): v is number => v !== null);
@@ -536,12 +453,7 @@ export interface BotMove {
   lane: Lane | null;
 }
 
-/**
- * The bot's move at the current turn. A ban is drawn among the top three of
- * the tier list (six times out of ten the first): a bot that always banned
- * the same heroes would teach the player nothing. A pick takes the best
- * ranked hero, give or take a breath of noise. Same seed, same moves.
- */
+/** Bans are drawn among the top three: a bot always banning the same heroes teaches nothing. */
 export function botMove(turns: Turn[], choices: Choice[], ctx: BotContext): BotMove | null {
   const turn = turns[choices.length];
   if (!turn) return null;
@@ -557,12 +469,7 @@ export function botMove(turns: Turn[], choices: Choice[], ctx: BotContext): BotM
   return best ? { slug: best.slug, reason: best.reason, lane: best.lane } : null;
 }
 
-/**
- * What happens when time runs out (Draft Pick): a ban stays empty, a pick is
- * drawn at random. The game favours the player's most played heroes; the
- * simulator, which does not know them, draws among heroes that add a lane to
- * the team.
- */
+/** On timeout a ban stays empty and a pick is random (the game favours the player's mains, unknown here). */
 export function timeoutMove(turns: Turn[], choices: Choice[], catalog: DraftHero[], seed: number): BotMove | null {
   const turn = turns[choices.length];
   if (!turn) return null;
@@ -580,24 +487,19 @@ export function timeoutMove(turns: Turn[], choices: Choice[], catalog: DraftHero
   return { slug: h.slug, reason: { type: "random" }, lane };
 }
 
-// -- Summary ------------------------------------------------------------
-
-/** Lane of each pick of a team, as the team analyzer assigns them. */
 export function pickLanes(slugs: string[], catalog: Pick<DraftHero, "slug" | "lanes">[]): Map<string, Lane> {
   const bySlug = new Map(catalog.map((h) => [h.slug, h]));
   const { lanes } = assignLanes(slugs.flatMap((s) => (bySlug.has(s) ? [bySlug.get(s)!] : [])));
   return new Map(LANES.flatMap((l) => (lanes[l] ? [[lanes[l]!, l] as const] : [])));
 }
 
-/** Measured matchup between a blue hero and a red hero. */
 export interface Matchup {
   blue: string;
   red: string;
-  /** Edge of the blue hero, in points: mean of both measured directions. Negative, red has the edge. */
+  /** Edge of the blue hero, in points; negative when red has it. */
   points: number;
 }
 
-/** Matchups measured at the rank between the two teams, most lopsided first. */
 export function matchupsBetween(blue: string[], red: string[], measures: MeasuresRank): Matchup[] {
   const out: Matchup[] = [];
   for (const b of blue) {

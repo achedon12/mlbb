@@ -1,10 +1,6 @@
 /**
- * Progress of a player in today's games, kept in the shard's memory.
- *
- * The site stores results, not progress: a restart loses half-played games,
- * which costs a player a few guesses at worst, and spares a database on the
- * bot. Only today's entries are kept (a new day empties the store), and the
- * count is capped so a raid of players cannot exhaust the process.
+ * Progress of a player in today's games, kept in the shard's memory (a
+ * restart loses it), capped so a raid cannot exhaust the process.
  */
 export class DayStore<T> {
   private day = "";

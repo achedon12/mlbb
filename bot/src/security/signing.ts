@@ -1,15 +1,8 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 /**
- * Request signing between the bot and the site, the same scheme both ways:
- *
- *   X-MLBBDex-Timestamp: unix seconds
- *   X-MLBBDex-Signature: hex HMAC-SHA256(secret, `${ts}.${METHOD}.${path}.${body}`)
- *
- * `path` is the pathname plus the query string exactly as sent, `body` the raw
- * body ("" for a GET). Signing the method and the path stops a captured
- * signature from being replayed on another route; the timestamp bounds how
- * long a captured request stays usable.
+ * HMAC-SHA256 over `${ts}.${METHOD}.${path}.${body}`, both ways. Signing the
+ * method and path stops replay on another route; the timestamp bounds replay.
  */
 
 export const TIMESTAMP_HEADER = "x-mlbbdex-timestamp";
@@ -63,11 +56,8 @@ export function verify(input: VerifyInput): { ok: true } | { ok: false; reason: 
 }
 
 /**
- * Remembers the signatures of recent mutating requests, so one captured on
- * the network cannot be sent again within the skew window. Only POSTs go
- * through it: two identical reads in the same second are legitimate (the
- * dashboard checks access on every read) and replaying a read changes nothing.
- * Entries expire with the window, so memory stays bounded by the request rate.
+ * Remembers the signatures of recent mutating requests, so one captured on the
+ * network cannot be sent again within the skew window.
  */
 export class ReplayGuard {
   private readonly seen = new Map<string, number>();

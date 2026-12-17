@@ -17,11 +17,6 @@ import {
 import { heroIcon } from "@/lib/statistics-table";
 import { cn } from "@/lib/utils";
 
-/**
- * Pieces of the player and team pages: links that only exist when the target
- * page does, the role label, and a game's draft with the player of each hero.
- */
-
 export function percentText(locale: Locale, value: number | null): string {
   if (value === null) return "—";
   return new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(value / 100);
@@ -77,9 +72,8 @@ export function HeroIcon({ slug, size = 28, ban = false }: { slug: string; size?
 }
 
 /**
- * One game: for each team, the five heroes above the players who played them
- * (lane order), then the bans. Without a full draft, the heroes cannot be
- * credited: the picks are shown alone.
+ * Without a full draft, heroes cannot be credited to players: the picks are
+ * shown alone.
  */
 export function ProGameDraft({ match: m, game: g, index, t }: { match: ProMatch; game: ProGame; index: number; t: T }) {
   const lineups = gameLineups(m, g);

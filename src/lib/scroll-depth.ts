@@ -1,9 +1,6 @@
 /**
- * How far down a page the visitor has read, in quarters.
- *
- * Each threshold is reported once per page view. The bottom counts as
- * reached a few pixels early: the last pixel row is rarely scrolled to
- * exactly, depending on zoom and rounding.
+ * How far down a page the visitor has read, in quarters. Each threshold is
+ * reported once per page view.
  */
 export const SCROLL_THRESHOLDS = [25, 50, 75, 100] as const;
 export type ScrollThreshold = (typeof SCROLL_THRESHOLDS)[number];

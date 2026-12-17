@@ -7,16 +7,10 @@ import { classifyError, errorLabel } from "./poster.js";
 /**
  * Patch day, in the servers that turned it on (`/staff patch` or the
  * dashboard): when the bot's patch announcement is posted there, a
- * discussion thread opens on that message (or in the
- * channel the staff picked), titled "Patch X.Y.Z: buffed or nerfed?", with
- * a native poll on the patch's buffed heroes, open 48 hours.
- *
- * Once per patch: the version is written on the server's settings
- * (`patchThreadVersion`) before the thread is made, so neither a restart
- * nor a second delivery opens another; a thread on the message is unique
- * anyway (Discord refuses a second one). A creation that fails gives the
- * version back, so the next announcement of that patch may try again.
- * Runs in the manager process, over REST, like the delivery it follows.
+ * discussion thread opens on that message (or in the channel the staff
+ * picked), titled "Patch X.Y.Z: buffed or nerfed?", with a native poll on
+ * the patch's buffed heroes, open 48 hours. The version is saved before the
+ * thread is made, so a restart never opens a second one.
  */
 
 /** Discord's limits: 10 answers of 55 characters, a 300-character question, a 100-character thread name. */

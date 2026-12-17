@@ -24,20 +24,11 @@ import { NotFoundPage } from "@/components/not-found-page";
 
 type Params = { params: Promise<{ locale: Locale; role: string }> };
 
-/**
- * A role's page: its heroes, from strongest to weakest, with tier, win
- * rate and lanes. It replaces `/heroes?role=…` as the breadcrumb target
- * of hero pages: that address canonicalizes to the whole catalog,
- * whereas a role page can be indexed on its own.
- */
+/** Role pages replace `/heroes?role=…`, which canonicalizes to the whole catalog. */
 export function generateStaticParams() {
   return Object.values(SLUGS_ROLE).map((role) => ({ role }));
 }
 
-/**
- * Heroes of the role, main or secondary, in tier list order (all
- * ranks); those the game does not measure yet close the list, by name.
- */
 function roleHeroes(role: Role) {
   const classes = rankingFull.filter((e) => e.hero.roles.includes(role));
   const measures = new Set(classes.map((e) => e.hero.slug));
@@ -56,7 +47,6 @@ const markers = (t: T, role: Role, n: number) => ({
   n,
 });
 
-/** Description built from data: roster size, top three, measurement date and patch. */
 function description(locale: Locale, role: Role): string {
   const t = createT(locale);
   const list = roleHeroes(role);
@@ -91,7 +81,6 @@ export default async function RolePage({ params }: Params) {
   const title = t("pages.heroesRole.title", r);
   const percent = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const emblem = imageRole(role);
-  // Only measured heroes stand on the podium.
   const podium = list.filter((e) => e.tier).slice(0, 3);
   const rest = list.slice(podium.length);
 
@@ -129,7 +118,6 @@ export default async function RolePage({ params }: Params) {
         }
         aside={
           emblem && (
-            // The role's insignia, as large as a crest: the one mark beside the title.
             <Image
               src={emblem}
               alt=""
@@ -167,7 +155,6 @@ export default async function RolePage({ params }: Params) {
         </nav>
 
         <h2 className="sr-only">{t("pages.heroesList.list")}</h2>
-        {/* The podium: the role's three strongest heroes, on their artwork. */}
         {podium.length > 0 && (
           <ol className={cn("mt-8 grid gap-3 sm:grid-cols-3 sm:gap-4", ENTRANCE)}>
             {podium.map((e, i) => (
@@ -218,7 +205,6 @@ export default async function RolePage({ params }: Params) {
           </ol>
         )}
 
-        {/* Then the rest of the role, as the catalogue's tiles, in tier list order. */}
         {rest.length > 0 && (
           <ul className="mt-4 grid grid-cols-2 gap-2.5 min-[560px]:grid-cols-3 sm:mt-5 sm:gap-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-8">
             {rest.map((e) => (

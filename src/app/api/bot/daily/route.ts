@@ -3,12 +3,7 @@ import { dailyDayAllowed, dailyPayload } from "@/lib/bot/daily";
 import { ok, readSigned, refusal } from "@/lib/bot/internal";
 import { dayUtc } from "@/lib/quiz";
 
-/**
- * Today's games for Discord (`?day=YYYY-MM-DD&locale=fr`): the site's own
- * MLBBdle secrets and quiz rounds for that UTC day, with the rosters the bot
- * needs to check and offer answers. Same day range as the site's day files.
- * Only the bot may ask: it holds the answers.
- */
+/** Only the bot may ask: the answer holds the day's solutions. */
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {

@@ -1,22 +1,8 @@
 /**
- * Esports sync: World Championships (M-series), MSC and the current MPL
- * seasons, read from Liquipedia.
- *
- *     node scripts/esports.mjs            only re-reads pages that changed
- *     node scripts/esports.mjs --force    ignores the cache
- *
- * Writes `src/data/game/esports.json` (tournaments, standings, hero counts)
- * and `src/data/game/esports-players.json` (rosters, lineups and drafts of
- * every played match, read by the player and team pages). Liquipedia content
- * is licensed under CC BY-SA 3.0: every page showing it credits it, with links
- * to the source pages. Teams and players stay plain text: no logo, no photo.
- *
- * The API terms are followed to the letter: descriptive User-Agent with a
- * contact, gzip, one request at a time, two seconds between requests and
- * thirty seconds between renders (`expandtemplates` is treated like
- * `action=parse`, even though only the latter is named). The cache keeps, per
- * page, the revision read and its analysis: a re-run only downloads what
- * changed.
+ * Esports sync (M-series, MSC, current MPL seasons) from Liquipedia. `--force` ignores the cache.
+ * Content is CC BY-SA 3.0 and credited on every page; teams and players stay plain text (no logo, photo).
+ * Follows the API terms: descriptive UA, gzip, one request at a time, 2 s between requests and 30 s
+ * between renders (`expandtemplates` treated like `action=parse`). Only changed revisions are re-read.
  */
 import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
@@ -47,11 +33,7 @@ const FORCE = process.argv.includes("--force");
 
 const { contents, requestCount, revisions, WIKI } = liquipedia;
 
-/**
- * Player pages, after redirects: a renamed player keeps one id whatever name
- * a tournament page writes ("Lutpii", "Lutpiii"). Each title is queried once
- * and kept in the cache; a title without a page stays as written.
- */
+/** Player pages after redirects, so a renamed player keeps one id ("Lutpii", "Lutpiii"). Cached. */
 async function resolvePlayers(titles, cache) {
   const unknown = [...new Set(titles)].filter((t) => t && !(t in cache.players));
   if (!unknown.length) return;
@@ -69,10 +51,7 @@ async function readJson(path, fallback) {
 
 const emptyCache = () => ({ version: ANALYSIS_VERSION, pages: {}, subpages: {}, teams: {}, players: {}, heroNames: null });
 
-/**
- * Analysis of each title, re-read only when its revision changed. Returns,
- * per requested title, `{ title, timestamp, analysis }` or `null` (missing).
- */
+/** Re-reads a title only when its revision changed; `null` for a missing page. */
 async function analyses(titles, cache) {
   const revs = await revisions(titles);
   const toRead = [];
@@ -97,9 +76,8 @@ const started = (start, day) => Boolean(start) && start <= day.slice(0, start.le
 const ended = (end, day) => Boolean(end) && end.length >= 7 && end < day.slice(0, end.length);
 
 /**
- * Editions kept per series: the latest started one ("current", counted in
- * the meta), and the next one if its page already exists (upcoming).
- * Tournaments already published stay, so their address does not die.
+ * Latest started edition per series plus the next one if its page exists. Published tournaments stay
+ * so their URL does not die.
  */
 async function editions(cache, published) {
   const mains = new Map();
@@ -169,7 +147,6 @@ async function main() {
     for (const e of kept) stagesByEdition.set(e.page.title, await stagesOf(e, cache));
     const read = await analyses([...stagesByEdition.values()].flat().map((s) => s.page), cache);
 
-    // Teams: every name met, resolved in a single render.
     const pages = [...kept.map((e) => e.page), ...read.values()].filter(Boolean);
     const keys = teamKeys(pages.map((p) => p.analysis));
     const unknownTeams = [...keys].filter((k) => !(k in cache.teams)).length;

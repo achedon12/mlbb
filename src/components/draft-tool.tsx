@@ -12,13 +12,8 @@ import type { Lane } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 /**
- * Draft helper, as a guided sequence.
- *
- * Step 1 asks the only thing the tool cannot guess: who you are facing. Each
- * enemy lane is followed, straight away, by what to take against it — the
- * answer sits under the question rather than at the bottom of the page. Step 2
- * is a refinement: your own picks open synergies and remove a lane from the
- * answers still to find.
+ * Guided sequence: who you face first, with counters under each enemy lane;
+ * your own picks then refine the answers.
  */
 type Camp = "enemies" | "allies";
 
@@ -30,10 +25,7 @@ const EMPTY: Record<Lane, string | null> = {
   Roam: null,
 };
 
-/**
- * Candidates asked of the ranking. Three are shown; the rest feeds "show
- * more", so widening the list never means a second computation.
- */
+/** Three are shown; the rest feeds "show more" without a second computation. */
 const CANDIDATES = 12;
 /** Suggestions shown before "show more". */
 const SHOWN = 3;
@@ -81,7 +73,6 @@ export function DraftTool({ heroes }: { heroes: DraftHero[] }) {
 
   return (
     <div className="space-y-8 xl:grid xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:items-start xl:gap-x-12 xl:gap-y-8 xl:space-y-0">
-      {/* ── Step 1: the opposing line-up, each lane with its answers ───── */}
       <StepSection n={1} title={t("draftUI.stepEnemyTitle")} help={t("draftUI.waitingEnemy")}>
         <ul className="space-y-3">
           {LANES.map((lane) => {
@@ -113,7 +104,6 @@ export function DraftTool({ heroes }: { heroes: DraftHero[] }) {
         {!known && <p className="mt-4 max-w-2xl text-sm leading-relaxed text-chalk-500">{t("draftUI.intro")}</p>}
       </StepSection>
 
-      {/* ── Step 2: your own picks, an optional refinement ─────────────── */}
       <StepSection n={2} title={t("draftUI.stepYoursTitle")} help={t("draftUI.yoursDesc")} optional={t("draftUI.optional")}>
         <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
           {LANES.map((lane) => (

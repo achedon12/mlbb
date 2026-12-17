@@ -24,20 +24,7 @@ import { cn } from "@/lib/utils";
 import type { Locale } from "@/i18n/config";
 import { createT, type T } from "@/i18n/translations";
 
-/**
- * Guide pages: the hub card, the reading layout, and the two live blocks of a
- * role guide (the lane's heroes and what the lane builds).
- *
- * A guide is an illustrated article: it opens on the artwork of a hero who
- * plays what it teaches, Dex — the site's mascot, reading his map — tells
- * the point of it in a bubble, and the live blocks pull their figures out
- * large (the lane's best win rate, the share of the most built pieces).
- */
-
-/**
- * The hero whose artwork opens a strategy guide: one who plays what the
- * guide teaches. A role guide takes the lane's best ranked hero of the day.
- */
+/** A role guide takes the lane's best ranked hero of the day. */
 const ART_HEROES: Record<string, string> = {
   "climbing-ranked": "alucard",
   "drafting-basics": "valentina",
@@ -60,12 +47,7 @@ export function guideArt(g: Guide): string | null {
   return artOf(guideHero(g));
 }
 
-/**
- * Card of the hub and of the "related guides" list: the guide's artwork,
- * its title in the display face over the foot of it, then its summary. On
- * the hub the section title already names the kind: the card only repeats
- * it among related guides. `large` is the hub's lead card.
- */
+/** `large` is the hub's lead card. The kind label only shows among related guides. */
 export function GuideCard({
   guide,
   minutes,
@@ -145,11 +127,7 @@ export function GuideCard({
   );
 }
 
-/**
- * Link from another page to a guide, by its short name: "Guide: Drafting
- * basics →". Nothing when the guide does not exist, so a page never shows a
- * dead link.
- */
+/** Nothing when the guide does not exist, so a page never shows a dead link. */
 export function GuideLink({ guide: g, locale, className }: { guide: Guide | undefined; locale: Locale; className?: string }) {
   if (!g) return null;
   const t = createT(locale);
@@ -163,12 +141,6 @@ export function GuideLink({ guide: g, locale, className }: { guide: Guide | unde
   );
 }
 
-/**
- * Reading layout of a guide (`ReadingLayout`): the table of contents on the
- * left, the text held to about seventy characters, and the `aside` — related
- * guides and the tools the guide leads to — on the right on a wide screen.
- * Dex opens the text: the guide's point, in his bubble.
- */
 export function GuideBody({
   guide,
   parts,
@@ -243,8 +215,6 @@ export function GuideTools({ tools, locale }: { tools: string[]; locale: Locale 
   );
 }
 
-// -- Live blocks ----------------------------------------------------------------
-
 /** Heroes shown for a lane: the top of its tier list, enough to choose from. */
 const HEROES_SHOWN = 8;
 
@@ -255,11 +225,6 @@ export function laneHeroes(lane: Lane) {
     .slice(0, HEROES_SHOWN);
 }
 
-/**
- * The lane's heroes of the moment: the leader pulled out large — artwork,
- * tier crest and win rate as the block's one big figure — then the others
- * as a row of portraits with their rate in gold.
- */
 function LaneHeroes({ lane, locale }: { lane: Lane; locale: Locale }) {
   const t = createT(locale);
   const name = t(`pages.tierList.laneSeo.${lane}`);
@@ -360,11 +325,6 @@ const KIT_PARTS: KitPart[] = ["items", "spells", "emblems", "talents"];
 /** A hero's builds weigh by its popularity: its pick rate, all ranks. */
 const WEIGHTS = Object.fromEntries(rankingFull.map((e) => [e.hero.slug, e.pickRate]));
 
-/**
- * What the lane builds: one panel per part (items, spells, emblems,
- * talents), the most built choice pulled out with its icon large and its
- * share as the panel's figure, the others listed under it.
- */
 function LaneKitBlock({ lane, locale }: { lane: Lane; locale: Locale }) {
   const t = createT(locale);
   const kit = shownKit(laneKit(buildsPlayed, WEIGHTS, lane));

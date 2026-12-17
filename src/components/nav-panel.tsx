@@ -5,15 +5,8 @@ import type { Column, Entry, Section } from "@/lib/sections";
 import { SupportNavEntry } from "./support-links";
 
 /**
- * Content of a header section: its columns of pages, the rows of short links
- * (tier list by rank, by lane…) and the link to the section's hub. Rendered
- * by `SiteNav`, in the browser, when the section opens.
- *
- * Wide screens get the section's name and lead on the left, the columns
- * beside it; the mobile sheet shows the columns alone, one under the other,
- * and the hub link last.
- *
- * `current` is the page's path without its locale: its link is marked.
+ * Built in the browser by `SiteNav` when a section opens. `current` is the path
+ * without its locale.
  */
 export function NavPanel({ section, current }: { section: Section; current: string }) {
   const t = useT();
@@ -43,11 +36,8 @@ export function NavPanel({ section, current }: { section: Section; current: stri
 }
 
 /**
- * The same links as `NavPanel`, as a bare list: what a closed section puts in
- * the page's HTML. Crawlers and the browser without JavaScript still find
- * every address of the menu, at a fraction of the full panel's weight (no
- * icon, no description, no layout), and the full panel is only built when
- * the section opens.
+ * What a closed section puts in the HTML: crawlers and no-JS browsers still
+ * find every menu address, at a fraction of the full panel's weight.
  */
 export function NavLinks({ section }: { section: Section }) {
   const t = useT();

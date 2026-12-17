@@ -9,12 +9,7 @@ import { log } from "../log.js";
 import { resolveByName, searchByName, toChoices } from "../search.js";
 import type { Daily, MlbbdleHero } from "../site/schemas.js";
 
-/**
- * MLBBdle in Discord: the site's daily hero, guessed with `/mlbbdle guess:`.
- * Feedback is ephemeral (it would spoil the answer for the others); the
- * solve is announced publicly with the squares only, and sent to the site
- * for the server's leaderboard.
- */
+/** MLBBdle in Discord: the site's daily hero, guessed with `/mlbbdle guess:`. */
 
 export interface MlbbdleProgress {
   guesses: string[];

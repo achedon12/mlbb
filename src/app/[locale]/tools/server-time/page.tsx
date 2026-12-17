@@ -28,19 +28,10 @@ type Params = { params: Promise<{ locale: Locale }> };
 
 const PATH = "/tools/server-time";
 
-/**
- * Ranked seasons: the editorial calendar, completed by the announcements of
- * the synced patch notes for the seasons after it. The patch pages' own dates
- * are unreliable, so they never date a season by themselves.
- */
+/** The patch pages' own dates are unreliable: they never date a season by themselves. */
 const SEASONS = seasonCalendar(seasonsEditorial(seasonsData.seasons), seasonAnnouncements(Object.values(patchDetails)));
-/** Seasons in the schedule table: the last few are enough to read the rhythm. */
 const SCHEDULE_ROWS = 4;
 
-/**
- * Reference country of the FAQ examples, per language: their local reset
- * time, summer and winter alike, is computed from the server's time zone.
- */
 const TIMEZONE_EXAMPLE: Record<Locale, string> = {
   fr: "Europe/Paris",
   en: "Europe/London",
@@ -54,7 +45,6 @@ const TIMEZONE_EXAMPLE: Record<Locale, string> = {
   ru: "Europe/Moscow",
 };
 
-/** The server's "wall clock" time converted into a time zone, at a given date. */
 function serverTimeIn(locale: Locale, time: number, timezone: string, month = 0) {
   const instant = Date.UTC(2026, month, 5, time) - SERVER_OFFSET_MIN * 60_000;
   return new Intl.DateTimeFormat(LOCALE_INTL[locale], { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: timezone }).format(

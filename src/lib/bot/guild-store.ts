@@ -4,15 +4,10 @@ import { Prisma } from "@/generated/prisma/client";
 import { DAILY_CHANNEL_FIELDS } from "./kinds";
 import { snowflake } from "./settings";
 
-/**
- * Servers the bot is in, as it reports them: full sync when it connects,
- * join and leave as they happen. A server the bot left keeps its rows for
- * 30 days (a re-invite finds its settings again), then everything about it
- * is deleted.
- */
+/** A server the bot left keeps its rows for 30 days, so a re-invite finds its settings again. */
 
 export const RETENTION_DAYS = 30;
-/** Command logs older than this are dropped: the admin panel reads 30 days at most. */
+/** The admin panel reads 30 days at most. */
 export const COMMAND_LOG_DAYS = 90;
 
 export const guildInfo = z.object({
@@ -24,7 +19,6 @@ export const guildInfo = z.object({
 export const guildEntry = guildInfo.extend({ id: snowflake });
 export type GuildEntry = z.infer<typeof guildEntry>;
 
-/** A rejoin within the retention clears `leftAt` and keeps the settings. */
 export async function upsertGuild(id: string, info: z.infer<typeof guildInfo>): Promise<void> {
   await db().guild.upsert({
     where: { id },
@@ -33,7 +27,7 @@ export async function upsertGuild(id: string, info: z.infer<typeof guildInfo>): 
   });
 }
 
-/** Rows per statement: 4 parameters each, far below Postgres' 65,535. */
+/** 4 parameters each, far below Postgres' 65,535. */
 export const SYNC_CHUNK = 1_000;
 
 export function chunks<T>(list: T[], size: number): T[][] {
@@ -42,16 +36,7 @@ export function chunks<T>(list: T[], size: number): T[][] {
   return out;
 }
 
-/**
- * The bot's list, in a few statements whatever its size: one
- * `INSERT … ON CONFLICT DO UPDATE` per thousand servers (a server listed
- * twice keeps its last entry: one statement may not touch a row twice),
- * and, for a full sync, one update marking every other server as left.
- * A row whose values did not change is not rewritten.
- *
- * Same rules as `upsertGuild`: a rejoin within the retention keeps its
- * settings and its first join date. Every value is a bound parameter.
- */
+/** One upsert per chunk (a server listed twice keeps its last entry: a statement may not touch a row twice). */
 export async function syncGuilds(full: boolean, guilds: GuildEntry[]): Promise<{ synced: number; left: number }> {
   const unique = [...new Map(guilds.map((g) => [g.id, g])).values()];
   const statements = chunks(unique, SYNC_CHUNK).map(
@@ -70,7 +55,6 @@ export async function syncGuilds(full: boolean, guilds: GuildEntry[]): Promise<{
          OR "Guild"."leftAt" IS NOT NULL`,
   );
   const ids = unique.map((g) => g.id);
-  // One array parameter rather than one parameter per server.
   const leaving = full
     ? [db().$executeRaw`UPDATE "Guild" SET "leftAt" = now(), "updatedAt" = now() WHERE "leftAt" IS NULL AND NOT ("id" = ANY(${ids}::text[]))`]
     : [];
@@ -82,7 +66,7 @@ export async function leaveGuild(id: string): Promise<void> {
   await db().guild.updateMany({ where: { id, leftAt: null }, data: { leftAt: new Date() } });
 }
 
-/** Retention: servers gone for 30 days (cascades to settings and deliveries), old command logs. */
+/** Cascades to settings and deliveries. */
 export async function purgeExpired(now = new Date()): Promise<{ guilds: number; logs: number }> {
   const gone = await db().guild.findMany({
     where: { leftAt: { lt: new Date(now.getTime() - RETENTION_DAYS * 86_400_000) } },
@@ -90,8 +74,7 @@ export async function purgeExpired(now = new Date()): Promise<{ guilds: number; 
     take: 1_000,
   });
   const ids = gone.map((g) => g.id);
-  // Daily results have no foreign key to the server (a result may arrive
-  // before the server's first sync): removed with it, explicitly.
+  // Daily results have no foreign key to the server (one may arrive before its first sync): removed explicitly.
   const [, guilds, logs] = await db().$transaction([
     db().dailyResult.deleteMany({ where: { guildId: { in: ids } } }),
     db().guild.deleteMany({ where: { id: { in: ids } } }),
@@ -100,15 +83,9 @@ export async function purgeExpired(now = new Date()): Promise<{ guilds: number; 
   return { guilds: guilds.count, logs: logs.count };
 }
 
-/** Servers per page of the daily-post list. */
 export const DAILY_PAGE = 1_000;
 
-/**
- * Servers whose daily games post goes out at `hour` (UTC): present, with at
- * least one daily channel set. Ordered by id and paged with `after` (the
- * last id of the previous page), so the bot reads one hour's servers in a
- * few calls instead of every server's settings every hour.
- */
+/** Paged by id with `after`, so the bot reads one hour's servers in a few calls. */
 export async function dailyGuilds(hour: number, after: string | null) {
   const rows = await db().guildSettings.findMany({
     where: {

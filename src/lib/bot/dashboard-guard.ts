@@ -11,14 +11,8 @@ import { isSnowflake } from "./public";
 import { openSession, SESSION_COOKIE, type DiscordSession } from "./session";
 
 /**
- * Gate of the dashboard's mutating routes (`/api/discord/*`), called from the
- * site's own pages with the session cookie.
- *
- * SameSite=Lax already keeps the cookie off cross-site POSTs; the Origin
- * check makes it explicit: a mutating request must come from the site's
- * public origin (or, in development, from the address it was sent to). A
- * browser that sends `Sec-Fetch-Site` must also call it `same-origin`: a
- * sibling subdomain (same site, other origin) is refused too.
+ * SameSite=Lax plus an explicit Origin check; `Sec-Fetch-Site` must be `same-origin`, so a sibling subdomain is
+ * refused too.
  */
 
 const NO_STORE = { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" };
@@ -26,35 +20,29 @@ export const refused = (status: number, error: string) => NextResponse.json({ er
 export const answer = (data: unknown, status = 200) => NextResponse.json(data, { status, headers: NO_STORE });
 
 const MAX_BODY = 16 * 1024;
-/** Per address: a settings save, a test post, a flush are a few a minute at most. */
 const allowed = limitByMinute(30);
 
 /**
- * Dashboard page views that ask the bot. Listing a user's servers costs the
- * bot one Discord member lookup per server it is in (a REST call each, under
- * the bot token's global rate limit), and the bot accepts a fixed number of
- * calls from the site: unthrottled, one signed-in account refreshing the
- * page in a loop would starve the dashboard, test posts and the bot's own
- * REST traffic for everyone. A person browsing never gets near these.
+ * Listing a user's servers costs the bot one Discord REST call per server: unthrottled, one looping account
+ * would starve everyone.
  */
 export const DASHBOARD_READS_PER_USER = 20;
 export const DASHBOARD_READS_PER_ADDRESS = 60;
 const readsByUser = limitByMinute(DASHBOARD_READS_PER_USER);
 const readsByAddress = limitByMinute(DASHBOARD_READS_PER_ADDRESS);
 
-/** May this view call the bot? Both windows count the view, whatever the other says. */
+/** Both windows count the view, whatever the other says. */
 export function dashboardReadAllowed(userId: string, address: string): boolean {
   const user = readsByUser(userId);
   const fromAddress = readsByAddress(address);
   return user && fromAddress;
 }
 
-/** Same, for a page: the address nginx saw, from the request's headers. */
 export async function dashboardPageAllowed(userId: string): Promise<boolean> {
   return dashboardReadAllowed(userId, clientAddress(await headers()) ?? "unknown");
 }
 
-/** Pure: is this Origin the site's own? A missing Origin is refused on a mutation. */
+/** A missing Origin is refused on a mutation. */
 export function originAllowed(origin: string | null, siteUrl: string, requestUrl: string, production: boolean): boolean {
   if (!origin) return false;
   let given: string;
@@ -67,11 +55,7 @@ export function originAllowed(origin: string | null, siteUrl: string, requestUrl
   return !production && given === new URL(requestUrl).origin;
 }
 
-/**
- * Pure: may this state-changing request act on the session? Origin first
- * (required), then Sec-Fetch-Site when the browser sends it ("none" is a
- * typed address or a bookmark: never a mutation).
- */
+/** "none" in Sec-Fetch-Site is a typed address or a bookmark: never a mutation. */
 export function sameOriginRequest(headers: Headers, siteUrl: string, requestUrl: string, production: boolean): boolean {
   if (!originAllowed(headers.get("origin"), siteUrl, requestUrl, production)) return false;
   const fetchSite = headers.get("sec-fetch-site");
@@ -106,27 +90,14 @@ export async function guardDashboard<S extends z.ZodType>(request: Request, sche
   return { config, user, body: parsed.data };
 }
 
-/**
- * Origin the site's own redirects point to: the public address in
- * production (the container sees itself as http://0.0.0.0:3001), the
- * address in use in development. Never a value from the query string.
- */
+/** The container sees itself as http://0.0.0.0:3001. Never a value from the query string. */
 export function siteOrigin(request: Request): string {
   return process.env.NODE_ENV === "production" ? new URL(site.url).origin : new URL(request.url).origin;
 }
 
 export const redirectUri = (request: Request) => `${siteOrigin(request)}/api/discord/callback`;
 
-/**
- * Authorization of one server's dashboard write, asked live to the bot on
- * this request: the id comes from the route's path and is the only id the
- * route then reads, checks and writes, so a body can never name another
- * server. A malformed id is refused before any call; a user without Manage
- * Server there gets 403; otherwise the channels and roles the bot reports
- * for that same server, to check the body's ids against.
- *
- * `BotUnavailable` propagates: the routes answer 503.
- */
+/** The id comes from the route path and is the only one read and written, so a body can never name another server. */
 export async function authorizeGuild(
   config: BotConfig,
   guildId: string,

@@ -1,8 +1,6 @@
 // Discord bot data (see docs/discord-bot.md). Only the site reads and
-// writes it: the bot goes through the signed internal API.
-//
-// Every Discord id is a snowflake kept as text (up to 20 digits): a 64-bit
-// integer would not survive JSON on the way to the bot.
+// writes it: the bot goes through the signed internal API. Discord ids are
+// kept as text: a 64-bit integer would not survive JSON on the way to the bot.
 
 generator client {
   provider     = "prisma-client"
@@ -40,10 +38,7 @@ model Guild {
 
 /// Per-server settings. A null channel turns the announcement type off;
 /// `<type>Failing` is set when the bot could not post there (permissions
-/// lost) and cleared when the settings are saved again. The welcome and
-/// goodbye messages work the same way: a null channel turns them off, a
-/// null message posts the default text in the server's language. Auto-roles
-/// too: an empty list turns them off, and saving clears their failing flag.
+/// lost) and cleared when the settings are saved again.
 model GuildSettings {
   guildId String @id @db.VarChar(20)
   guild   Guild  @relation(fields: [guildId], references: [id], onDelete: Cascade)
@@ -85,8 +80,7 @@ model GuildSettings {
 
   /// Roles given to a person who joins (`guildMemberAdd`, or once they pass
   /// the server's membership screening), at most 3; empty, the default,
-  /// turns auto-roles off. Each was checked against what the bot may give
-  /// when saved, and is checked again by the bot before every assignment.
+  /// turns auto-roles off.
   autoRoleIds           String[] @default([]) @db.VarChar(20)
   /// Same, for the bots added to the server (never the people's roles).
   botAutoRoleIds        String[] @default([]) @db.VarChar(20)
@@ -107,27 +101,16 @@ model GuildSettings {
   botUpdatesOff       Boolean @default(false)
   botUpdatesChannelId String? @db.VarChar(20)
 
-  /// Any server, set with `/community` or the dashboard. `/lfg` posts in `lfgChannelId` (null: where the
-  /// command was used); the group's voice channels are created in
-  /// `lfgVoiceCategoryId` (null: no voice button). Newcomers are greeted in
-  /// `onboardingChannelId`, or by direct message when `onboardingDm` is on
-  /// and no channel is set. `onboardingRoles`: `{ key: roleId }` of the
-  /// self-assignable roles the bot created or adopted, kept by id so a role
-  /// renamed by an admin is never created twice.
+  /// Any server, set with `/community` or the dashboard. `/lfg` posts in
+  /// `lfgChannelId` (null: where the command was used). `onboardingRoles` and
+  /// `levelRoles` are kept by id so a renamed role is never created twice.
   lfgChannelId        String? @db.VarChar(20)
   lfgVoiceCategoryId  String? @db.VarChar(20)
   onboardingChannelId String? @db.VarChar(20)
   onboardingDm        Boolean @default(false)
   onboardingRoles     Json?
 
-  /// Any server, set with `/staff` or the dashboard. Support tickets
-  /// open as private channels in `ticketCategoryId`, seen by the member and
-  /// `ticketStaffRoleId`; transcripts go to `ticketLogChannelId`, and to the
-  /// member by direct message when `ticketDmTranscript` is on. A patch
-  /// announcement there gets a discussion thread with a poll (on the
-  /// message, or in `patchThreadChannelId`), unless `patchThreadsOff` (the default);
-  /// `patchThreadVersion` is the last patch that got one, so a restart
-  /// never opens a second.
+  /// Any server, set with `/staff` or the dashboard.
   ticketCategoryId     String? @db.VarChar(20)
   ticketStaffRoleId    String? @db.VarChar(20)
   ticketLogChannelId   String? @db.VarChar(20)
@@ -143,9 +126,6 @@ model GuildSettings {
   /// Activity levels (any server, off by default): XP from the daily games,
   /// predictions, `/lfg` and the weekly challenge, never from chat. Level-ups
   /// at milestones are posted in `levelUpChannelId` (null: roles only).
-  /// `levelRoles`: `{ milestone: roleId }` the bot created or adopted, kept
-  /// by id so a renamed role is never created twice. `streakRemindersOn`:
-  /// members with a streak get one DM in the evening before it ends.
   levelsOn          Boolean @default(false)
   levelUpChannelId  String? @db.VarChar(20)
   levelRoles        Json?
@@ -165,8 +145,7 @@ model GuildSettings {
 
 /// A self-assign role menu: a message the bot posts in `channelId` (an
 /// embed, a select menu of the roles, a "remove my roles" button) for the
-/// members to pick their roles themselves. `mode`: "single" (picking one
-/// removes the menu's others: ranks) or "multiple". At most 10 per server.
+/// members to pick their roles themselves.
 model RoleMenu {
   id               Int       @id @default(autoincrement())
   guildId          String    @db.VarChar(20)
@@ -176,9 +155,7 @@ model RoleMenu {
   description      String?   @db.VarChar(1000)
   mode             String    @default("single") @db.VarChar(8)
   /// `[{ roleId, label, emoji }]`, 1 to 25, in the menu's order; `emoji` a
-  /// unicode emoji or `<:name:id>` of the server, or null. Each role was
-  /// checked against what the bot and the saver may give when saved, and
-  /// is checked again by the bot before every change.
+  /// unicode emoji or `<:name:id>` of the server, or null.
   options          Json
   /// Discord id of the manager who chose the roles. The bot gives only what
   /// that person could give themselves (Manage Roles, roles below theirs, or
@@ -195,11 +172,8 @@ model RoleMenu {
 }
 
 /// A "join to create" voice channel: a member who joins `channelId` gets a
-/// voice channel of their own, created by the bot next to it (same
-/// category), which they may rename, cap and moderate, deleted once empty.
-/// The hub itself stays. `userLimit`: the new channel's cap, 0 for none.
-/// `nameTemplate`: its name, `{user}` replaced by the member's display
-/// name; null, the default name in the server's language. At most 5 per server.
+/// voice channel of their own, created by the bot next to it (same category),
+/// which they may rename, cap and moderate, deleted once empty.
 model TempVoiceHub {
   id           Int      @id @default(autoincrement())
   guildId      String   @db.VarChar(20)
@@ -216,8 +190,7 @@ model TempVoiceHub {
 /// A voice channel the bot created from a hub, kept until it is deleted:
 /// after a restart the bot deletes the ones left empty, forgets the ones
 /// that no longer exist, and never deletes a channel that is not listed
-/// here. `ownerId`: the member it was created for (sent back to it rather
-/// than given a second one).
+/// here.
 model TempVoiceChannel {
   channelId    String   @id @db.VarChar(20)
   guildId      String   @db.VarChar(20)
@@ -229,11 +202,9 @@ model TempVoiceChannel {
   @@index([guildId])
 }
 
-/// An open `/lfg` post of the official server, keyed by its message: kept
-/// so that the bot, after a restart, goes on with the open groups and closes
-/// the expired ones. Deleted when the group closes (full, expired, closed by
-/// its author or a moderator). `members`: `[{ id, badge }]`, the author
-/// first; `badge` a role id shown next to the member, or null.
+/// An open `/lfg` post of the official server, keyed by its message: kept so
+/// that the bot, after a restart, goes on with the open groups and closes
+/// the expired ones.
 model LfgPost {
   messageId      String   @id @db.VarChar(20)
   guildId        String   @db.VarChar(20)
@@ -254,10 +225,7 @@ model LfgPost {
 }
 
 /// A support ticket of the official server: a private channel under the
-/// configured category, keyed by that channel. Kept after it closes (the
-/// channel is deleted a few minutes later) as a record; `status`: `open`,
-/// `claimed`, `closed` or `deleted`. The bot allows one ticket per member
-/// and category that is not `deleted`.
+/// configured category, keyed by that channel.
 model SupportTicket {
   channelId String    @id @db.VarChar(20)
   guildId   String    @db.VarChar(20)
@@ -367,9 +335,7 @@ model Vote {
 // ids themselves. Moderators are Discord ids listed in BOT_SUPER_ADMIN_IDS.
 
 /// A game account that wrote, voted or reported in the community. Created on
-/// its first action: `firstSeenAt` drives the new-account limits. `bannedAt`
-/// set: the account may no longer post, vote, report or list a card (until
-/// `banUntil`, or for good when it is null).
+/// its first action: `firstSeenAt` drives the new-account limits.
 model CommunityMember {
   accountId    String    @id @db.VarChar(24)
   name         String    @db.VarChar(40)
@@ -397,9 +363,7 @@ model CommunityMember {
 
 /// A forum thread. Its opening post is the thread itself (`body`, Markdown,
 /// rendered through the sanitizer). `heroes`: up to 5 hero slugs, shown as
-/// tags linking to the hero pages. `hiddenAt`: hidden by a moderator or by
-/// reports, pending review. `deletedAt`: deleted by its author or a
-/// moderator, its text erased. `lastPostAt` orders the "latest" view.
+/// tags linking to the hero pages.
 model ForumThread {
   id         Int       @id @default(autoincrement())
   category   String    @db.VarChar(24)
@@ -459,8 +423,7 @@ model ForumVote {
 
 /// A report on a thread, a reply or a teammate card (`kind`: thread, post,
 /// card), one per account and target. Open while `resolvedAt` is null: that
-/// is the moderation queue. Enough open reports hide the target until a
-/// moderator looks at it.
+/// is the moderation queue.
 model CommunityReport {
   id         Int       @id @default(autoincrement())
   kind       String    @db.VarChar(8)
@@ -531,9 +494,7 @@ model TeammateCard {
 
 /// The heroes and skins a signed-in player ticked in the collection tool, so
 /// the list follows them across devices; the browser keeps its own copy and
-/// works without it. `accountId` is the community's hash, never the in-game
-/// id. The lists hold catalogue ids only (hero slugs, wiki skin ids), capped
-/// in size. `updatedAt` is the version the next write must be based on.
+/// works without it.
 model SkinCollection {
   accountId String   @id @db.VarChar(24)
   heroes    String[] @default([]) @db.VarChar(40)
@@ -546,11 +507,7 @@ model SkinCollection {
 
 /// What a signed-in player's browsers sync: favourite heroes, the daily quiz
 /// and MLBBdle stats and streaks, the practice records and the months they
-/// asked to be reminded of. The browser keeps its own copy and works without
-/// it. `accountId` is the community's hash (game account, or the Discord
-/// account when not linked), never an in-game or Discord id. `data` is checked
-/// by a schema and capped before it is written (`syncInput`). `updatedAt` is
-/// the version the next write must be based on.
+/// asked to be reminded of.
 model PlayerSync {
   accountId String   @id @db.VarChar(24)
   data      Json
@@ -560,10 +517,7 @@ model PlayerSync {
 
 /// The player's public progress page: opt-in, off by default. `slug` is
 /// random, never derived from an id, and kept when the page is turned off so
-/// the same link comes back. `fields` lists what the owner chose to show
-/// (`PUBLIC_FIELDS`). `displayName` and `avatar` are the name and picture of
-/// the login the player already shows on the site, copied when the page is
-/// turned on and cleared when it is turned off.
+/// the same link comes back.
 model PlayerProfile {
   accountId   String   @id @db.VarChar(24)
   slug        String   @unique @db.VarChar(16)
@@ -578,15 +532,8 @@ model PlayerProfile {
 
 /// A Discord account linked to a game account, so the bot's /profile posts
 /// that player's card. Created on the site by someone signed in with both at
-/// once, which proves they own both. `discordKey` is a hash of the Discord id
-/// and `accountId` the community's hash of the in-game id and server: neither
-/// id is stored in plain text here. `snapshot` holds the figures read from
-/// the game's services at the last refresh; it is deleted 30 days after
-/// `snapshotAt`. `token` is the player's game token, sealed (AES-256-GCM),
-/// kept until it expires (7 days at most) so /profile reads fresh figures;
-/// null once expired.
-/// `public`: other members may post the card with /profile user:@them.
-/// `showId`: the card shows the in-game id and server.
+/// once, which proves they own both. Neither id is stored in plain text;
+/// `token` is sealed (AES-256-GCM) and `snapshot` deleted after 30 days.
 model ProfileCard {
   discordKey String   @id @db.VarChar(24)
   accountId  String   @unique @db.VarChar(24)
@@ -603,10 +550,7 @@ model ProfileCard {
 /// A Discord account's linked role grant (Discord "Linked Roles"): the OAuth
 /// grant with `role_connections.write`, sealed (AES-256-GCM, key from
 /// BOT_SESSION_SECRET), so the values Discord shows follow the card when its
-/// figures change (src/lib/linked-roles/). Keyed like `ProfileCard`, by the
-/// hash of the Discord id. Deleted with the card, when Discord revokes it,
-/// or by the chores a week after it was left without a card, each time once
-/// the bot has taken the member's roles away.
+/// figures change (src/lib/linked-roles/).
 model RoleConnection {
   discordKey String   @id @db.VarChar(24)
   /// The Discord user id: the bot takes the roles away by it even when the
@@ -629,8 +573,7 @@ model LinkedRoleSlot {
 
 /// A visitor's report of wrong data on a hero, item, emblem, spell or patch
 /// notes page. Anonymous: no account, no address, nothing but what was
-/// typed and where. Open while `resolvedAt` is null; the moderation page
-/// lists the open ones.
+/// typed and where.
 model DataReport {
   id         Int       @id @default(autoincrement())
   /// Page path without the locale (`/heroes/layla`).
@@ -650,15 +593,10 @@ model DataReport {
   @@index([resolvedAt, createdAt])
 }
 
-/// A running tournament, read again from Liquipedia by the site itself
-/// between two data syncs (src/lib/esports-live/). The pages show `tournament`
-/// over the entry of esports.json when its sources are newer.
-/// `cache`: per page its revision and analysis, the stage subpages, the team
-/// names and the hero alias table, so a read only downloads what changed.
-/// `announced`: what the bot was already given (reminders, results), so a
-/// restart never posts twice.
-/// `leaseUntil`: the process reading it holds it until then (both site slots
-/// run during a deployment; only one reads).
+/// A running tournament, read again from Liquipedia by the site itself between
+/// two data syncs (src/lib/esports-live/). The pages show `tournament` over
+/// the entry of esports.json when its sources are newer. `leaseUntil`: both
+/// site slots run during a deployment, only the lease holder reads.
 model EsportsLive {
   slug        String    @id @db.VarChar(120)
   tournament  Json?
@@ -676,13 +614,9 @@ model EsportsLive {
 
 // ── Esports predictions and weekly champions (src/lib/predictions, src/lib/bot/weekly.ts) ──
 
-/// An esports match the servers predict. Created from the live
-/// tracker (`EsportsLive`) when the match gets close; `key` is the tracker's
-/// match key. `teamA` and `teamB` keep the tracker's order; `winner` (1 or 2)
-/// and the score are copied from it once the series is over. The posts are
-/// `PredictionPost`, one per server (`channelId`, `messageId` and the dates
-/// here are from before, the official server's only).
-/// `void`: never played (or no longer tracked): no points.
+/// An esports match the servers predict. Created from the live tracker
+/// (`EsportsLive`) when the match gets close; `key` is the tracker's match
+/// key.
 model PredictionMatch {
   id          Int              @id @default(autoincrement())
   slug        String           @db.VarChar(120)
@@ -750,8 +684,7 @@ model PredictionPost {
 
 /// What the bot did once in its main server (a match day's leaderboard, the
 /// tournament's Oracle, a week's champions) and the roles it created there,
-/// by key. `pending` while the bot works on it, `done` after: a restart
-/// never posts or gives twice. `data`: role ids, last holders.
+/// by key.
 model CommunityRecord {
   key       String   @id @db.VarChar(200)
   status    String   @db.VarChar(16)
@@ -762,10 +695,7 @@ model CommunityRecord {
 // ── The tier list vote and weekly challenge (src/lib/community-events) ──
 
 /// A month of the community tier list vote, in every server that has it
-/// (`month`: YYYY-MM, Paris). `results`: the tier list computed at the end
-/// of the month (`tallyTierVotes`), once for every server; `closedAt`: since
-/// then. The posts are `CommunityTierPost` (the post columns here are from
-/// before, the official server's only).
+/// (`month`: YYYY-MM, Paris).
 model CommunityTierMonth {
   month            String    @id @db.VarChar(7)
   channelId        String?   @db.VarChar(20)
@@ -810,11 +740,6 @@ model CommunityTierVote {
 }
 
 /// A week of a server's challenge (`week`: its Monday, Paris).
-/// `challengeId`: from the bot's list (`bot/src/community/challenges.ts`);
-/// `threadId`: where members post their screenshot; `lastMessageId`: how far
-/// the bot has read it. At the end, the winner and the "weekly challenge"
-/// role: `roleId` (remembered by id) and `holderId`, who holds it until the
-/// next announcement. `claimUntil`: as for the vote.
 model WeeklyChallenge {
   /// Rows from before every server had its own challenge are the official server's.
   guildId         String    @default("1571086017287561237") @db.VarChar(20)
@@ -856,8 +781,7 @@ model WeeklyChallengeEntry {
 
 /// A member's level milestone in a server with levels on: `milestone` is
 /// the last one whose role (and post) the bot handled there. XP itself is
-/// global, computed from the activity. `claimUntil`: the bot works on a
-/// level-up until then, so a restart never posts twice.
+/// global, computed from the activity.
 model CommunityLevel {
   guildId       String    @db.VarChar(20)
   discordUserId String    @db.VarChar(20)

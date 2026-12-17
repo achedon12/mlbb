@@ -4,15 +4,10 @@ import { site } from "@/lib/site";
 
 export const alt = site.title;
 export const size = { width: 1200, height: 630 };
-// Re-encoded from the engine's PNG: a fraction of its weight (`asJpeg`).
+// JPEG: a fraction of the PNG's weight (`asJpeg`).
 export const contentType = "image/jpeg";
 
-/**
- * Default share image, outside any language: in English, the site's
- * default language. Pages point to their own card, or to their language's
- * home card (`/<locale>/opengraph-image`); this one stays for the addresses
- * that have no language (feeds, the manifest, older shared links).
- */
+/** For addresses without a language (feeds, manifest, old links); pages use their own or their language's card. */
 export default async function Image() {
   return asJpeg(await homeCard("en"));
 }

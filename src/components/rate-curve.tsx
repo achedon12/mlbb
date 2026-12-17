@@ -42,14 +42,8 @@ const BOTTOM = 26;
 const DASHES = "6 4";
 
 /**
- * Curve of a rate over the days, drawn in SVG: no charting library for one
- * line and three ticks. A day without a measure breaks the line rather than
- * joining two unrelated points. Hovering (mouse or finger) shows the day's
- * value.
- *
- * Several series overlay on a shared scale: legend under the drawing, each
- * series name at the end of its line, and a tooltip giving each one's value
- * on hover.
+ * Plain SVG: no charting library for one line. A day without data breaks the
+ * line rather than joining unrelated points.
  */
 export function RateCurve({
   markers = [],

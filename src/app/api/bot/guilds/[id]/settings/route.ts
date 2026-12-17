@@ -4,10 +4,6 @@ import { isSnowflake } from "@/lib/bot/public";
 import { settingsView } from "@/lib/bot/settings";
 import { tempVoiceHubView } from "@/lib/bot/temp-voice";
 
-/**
- * A server's settings, the defaults when it never saved any, with its
- * temporary voice hubs. Unknown server: 404.
- */
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {

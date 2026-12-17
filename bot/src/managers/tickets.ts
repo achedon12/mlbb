@@ -3,20 +3,9 @@ import { log } from "../log.js";
 import { TICKET_CATEGORIES, TICKET_SUBJECT_MAX, type Ticket, type TicketCategory, type TicketStatus } from "../site/support.js";
 
 /**
- * Support tickets of a server: the rules, kept apart from
- * Discord. A ticket is a private channel under the configured category,
- * seen by the member who opened it, the staff role and the bot only.
- *
- *   open ──claim──▶ claimed
- *     │               │
- *     └────close──────┴──▶ closed ──reopen──▶ open / claimed
- *                            │
- *                            └──delete (or the delay)──▶ deleted
- *
- * The member may close their own ticket; claiming, reopening and deleting
- * are the staff's. One ticket per member and category until it is deleted.
- * Every change is saved on the site (`SupportTicket`), so a restart goes on
- * with the open tickets and deletes the closed ones once due.
+ * Support tickets of a server: the rules, kept apart from Discord. A ticket
+ * is a private channel under the configured category, seen by the member
+ * who opened it, the staff role and the bot only.
  */
 
 export { TICKET_CATEGORIES, TICKET_SUBJECT_MAX };
@@ -109,13 +98,8 @@ export interface OverwriteSubjects {
 }
 
 /**
- * The channel's permission overwrites. Nobody else sees it (@everyone loses
- * View Channel, whatever the category gives); the member and the staff read
- * and write; once closed, the member still reads it, until it is deleted,
- * but no longer writes. The bot keeps what it needs to post, read the
- * transcript and manage the channel. Only permissions the bot is checked
- * to hold on the category (`TICKET_BOT_PERMISSIONS`) are set: Discord
- * refuses an overwrite granting or denying one it lacks.
+ * The channel's permission overwrites. Only permissions the bot holds on the
+ * category are set: Discord refuses an overwrite for one it lacks.
  */
 export function ticketOverwrites(subjects: OverwriteSubjects, status: TicketStatus): TicketOverwrite[] {
   const closed = status === "closed" || status === "deleted";
@@ -142,10 +126,9 @@ const invisible = (cp: number) =>
   (cp < 0x20 && cp !== 0x0a) || (cp >= 0x7f && cp <= 0x9f) || (cp >= 0x200b && cp <= 0x200f) || (cp >= 0x202a && cp <= 0x202e) || (cp >= 0x2060 && cp <= 0x2064) || cp === 0xfeff;
 
 /**
- * Text a member typed, made safe to store and show: control characters
- * and zero-width ones out, runs of spaces and of blank lines folded, cut to
- * `max` characters (whole code points). `oneLine` folds newlines too. The
- * embeds still escape markdown (`plain`) and every send turns mentions off.
+ * Text a member typed, made safe to store and show: control characters and
+ * zero-width ones out, runs of spaces and of blank lines folded, cut to
+ * `max` characters (whole code points). `oneLine` folds newlines too.
  */
 export function cleanTicketText(text: string, max: number, oneLine = false): string {
   let out = [...text.replace(/\r\n?/g, "\n").replace(/\t/g, " ")].filter((c) => !invisible(c.codePointAt(0)!)).join("").replace(/ {2,}/g, " ");
@@ -199,8 +182,7 @@ const line = (text: string) => cleanTicketText(text, 4000).replace(/\n/g, "\n   
 /**
  * The plain-text transcript of a ticket, oldest message first: a header
  * (who, what, when), then one entry per message with its attachments as
- * links and its embeds' titles. Nothing is interpreted (no markdown, no
- * mentions resolved): it is a file, read as text.
+ * links and its embeds' titles.
  */
 export function formatTranscript(meta: TranscriptMeta, messages: TranscriptMessage[]): string {
   const head = [
@@ -381,8 +363,6 @@ export class TicketManager {
   /**
    * After a restart: the tickets read back, those whose channel is gone
    * marked deleted, the closed ones deleted when due (or scheduled).
-   * Throws when the site cannot be read, for the caller to try again
-   * (`retryStartup`); a second run picks up where the first stopped.
    */
   async restore(guildId: string): Promise<void> {
     const list = await this.deps.store.list(guildId);

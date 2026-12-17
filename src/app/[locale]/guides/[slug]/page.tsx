@@ -35,7 +35,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   });
 }
 
-/** Guides offered at the end: the ones the guide names, else others of its kind. */
 function relatedOf(g: Guide, locale: Locale): Guide[] {
   const all = guides(locale).filter((x) => x.slug !== g.slug);
   const named = g.related.flatMap((slug) => all.filter((x) => x.slug === slug));
@@ -64,12 +63,7 @@ export default async function GuidePage({ params }: Params) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
-      {/*
-        The guide opens as an article's lead picture: the artwork of a hero
-        who plays what it teaches, across the page, night closing in from the
-        foot where the title sits. The frame has its height before the image
-        arrives: nothing moves.
-      */}
+      {/* The frame has its height before the image arrives: nothing shifts. */}
       <section aria-labelledby="guide-title" className="scheme-dark relative isolate overflow-hidden bg-night-950">
         <div aria-hidden className="relative h-[19rem] sm:h-[26rem] lg:h-[32rem]">
           {art && (

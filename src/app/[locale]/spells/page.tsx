@@ -10,11 +10,6 @@ import motion from "@/components/catalogue-motion.module.css";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 
-/**
- * Battle spells index: each one leads to its page (heroes that take it,
- * associated emblems). The page was missing from the menu and from the "mlbb
- * battle spells" search.
- */
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = createT(locale);
@@ -29,7 +24,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 export default async function SpellsPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const t = createT(locale);
-  // The spells most taken first: the eye meets Flicker and Retribution before Arrival.
   const list = spellSheets
     .map((s) => ({ s, heroes: usage("spell", s.slug) }))
     .sort((a, b) => b.heroes.length - a.heroes.length);
@@ -50,7 +44,6 @@ export default async function SpellsPage({ params }: { params: Promise<{ locale:
                   href={`/spells/${s.slug}`}
                   className={cn("bevel-lg group relative isolate flex aspect-[4/5] h-full flex-col overflow-hidden bg-night-900 p-4 sm:p-5", art && "scheme-dark", motion.lift, i === 0 && "max-sm:aspect-[5/4]")}
                 >
-                  {/* The hero who takes the spell the most, in the background. */}
                   {art && (
                     <span aria-hidden className={cn("absolute inset-0 -z-10", motion.art)}>
                       <Image src={art} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover object-[60%_20%] opacity-45" />

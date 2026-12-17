@@ -21,11 +21,9 @@ import { rankingFull, measure } from "./tier-list";
 import type { Hero } from "./types";
 
 /**
- * Quiz pool, prepared server-side in each language: skills,
- * story excerpts, skins, items and win rates, already reduced to what
- * the rounds display, hero names masked. The full catalogue weighs
- * several megabytes; the pool, about a hundred KB, and the daily challenge
- * a few KB.
+ * Quiz pool, prepared server-side in each language: skills, story excerpts,
+ * skins, items and win rates, already reduced to what the rounds display, hero
+ * names masked.
  */
 
 const ICONS_ITEMS = (generatedVisuals as unknown as { items: Record<string, string> }).items;

@@ -9,8 +9,8 @@ import { monthHeadline } from "@/lib/reminder-text";
 import { cn } from "@/lib/utils";
 
 /**
- * Months a reminder can be set for: the next one (StarLight resets every
- * month, announced or not) and any later month the wiki lists already announce.
+ * The next month (StarLight resets monthly, announced or not) and any later
+ * month the wiki already announces.
  */
 export function reminderMonths(): string[] {
   const current = referenceDate.slice(0, 7);
@@ -20,10 +20,6 @@ export function reminderMonths(): string[] {
   return [...new Set([shiftMonth(current, 1), ...announced])].sort();
 }
 
-/**
- * The next month to come, as a compact band with its "Remind me" button:
- * on the skins and events pages, where people look for what is coming.
- */
 export function UpcomingReminder({ locale, month, className }: { locale: Locale; month?: string; className?: string }) {
   const t = createT(locale);
   const target = month ?? reminderMonths()[0];

@@ -11,16 +11,6 @@ import { botPublished, communityInvite } from "@/lib/bot/public";
 
 type Params = { params: Promise<{ locale: Locale }> };
 
-/**
- * Dex's own page: who he is, where he comes from in the Land of Dawn, what he
- * does on the site and on Discord (where the bot, Dex MLBB, wears his face),
- * his twelve poses as a living gallery, and the way to the community server.
- *
- * A page of its own rather than a section of `/about`: Dex is one character
- * across the site, the bot and the server, and that needs an address the bot
- * and the server can point to. `/about` tells the project's story and links
- * here; the brand kit (`/brand`) holds the files.
- */
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const t = createT(locale);
@@ -98,7 +88,6 @@ export default async function DexPage({ params }: Params) {
             {t("pages.dexPage.doesTitle")}
           </h2>
           <div aria-hidden className="eclat mt-3 h-[3px] w-24" />
-          {/* Two blocks of different weights: the site, wide; Discord, set apart on the night relief. */}
           <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-10">
             <div>
               <h3 className="display-caps text-[2rem] text-chalk-100 sm:text-[2.5rem]">{t("pages.dexPage.siteTitle")}</h3>

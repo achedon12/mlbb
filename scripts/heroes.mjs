@@ -1,11 +1,4 @@
-/**
- * Hero catalogue normalization.
- *
- * Turns the `Module:Hero/data` table read from the wiki into the list written
- * to `src/data/game/heroes.json`. Kept apart from `sync.mjs`, which runs the
- * whole synchronization as soon as it is imported, so the rules deciding
- * which heroes make it into the catalogue can be tested on saved fixtures.
- */
+/** Hero catalogue normalization, apart from `sync.mjs` (which runs on import) so it can be tested. */
 
 import { plainValue } from "./wikitext.mjs";
 
@@ -19,17 +12,12 @@ const LANES = {
 };
 
 /**
- * Lane ids of Moonton's hero sheets (`roadsort[].data.road_sort_id`, relayed
- * by arena.rone.dev), mapped to the site's lane tokens. The titles stand in
- * when an id is missing.
+ * Lane ids of Moonton's hero sheets mapped to the site's lane tokens; titles stand in when an id is missing.
  */
 const OFFICIAL_LANE_IDS = { 1: "Exp", 2: "Mid", 3: "Roam", 4: "Jungle", 5: "Gold" };
 const OFFICIAL_LANE_TITLES = { "exp lane": "Exp", "mid lane": "Mid", roam: "Roam", roaming: "Roam", jungle: "Jungle", jungling: "Jungle", "gold lane": "Gold" };
 
-/**
- * Lanes of an official hero sheet, in the game's order (the first one is the
- * lane the game puts first); null when the sheet gives none.
- */
+/** Lanes in the game's order (the first is the main lane); null when the sheet gives none. */
 export function officialLanes(sheet) {
   const lanes = [];
   for (const r of Array.isArray(sheet?.roadsort) ? sheet.roadsort : []) {
@@ -41,12 +29,8 @@ export function officialLanes(sheet) {
 }
 
 /**
- * Sets each hero's lanes from the official sheets, in place. The wiki module
- * only stands in for a hero the API did not answer for: its `lane1`/`lane2`
- * are typed by hand, while the sheets are the game's own lane list and order,
- * which the site reads as the main lane (tier list by lane, draft lane
- * assignment, builds and match durations of the main lane). Returns the
- * heroes whose wiki lanes differed, for the sync log.
+ * Sets lanes from the official sheets in place; the hand-typed wiki lanes only stand in when the API did
+ * not answer. Returns the heroes whose wiki lanes differed, for the sync log.
  */
 export function withOfficialLanes(heroes, official) {
   const changed = [];
@@ -103,10 +87,7 @@ function normalizeStats(stats) {
 }
 
 /**
- * The resource a hero's skills use. Heroes without mana or energy carry a
- * link to the Rage section of the wiki's Resource page,
- * `Resource#Rage/Indicator|None`: its label, "None", hides what the section
- * names, so the section wins.
+ * Rage heroes link `Resource#Rage/Indicator|None`: the label "None" hides the section name, so the section wins.
  */
 export function resourceOf(value) {
   const raw = clean(value);
@@ -143,16 +124,9 @@ function normalizeHero(h) {
 }
 
 /**
- * The hero list, from the module table.
- *
- * The module is edited by hand, and a single edit can blank a hero's entry
- * (the game id stays, every other field is emptied) or delete it: Argus's
- * entry stayed blank for a week in September 2026, and every sync in that
- * window silently dropped him, with his pages, counters and sitemap entries.
- * A hero, once released, does not leave the game. So `previous`, the
- * catalogue written by the last sync, stands in for such an entry, matched
- * by game id, and `warn` reports it. A blank entry with no previous record
- * (a template row, an announced hero not filled in yet) is still left out.
+ * A hand edit can blank or delete a hero's module entry (Argus vanished for a week, with his pages).
+ * Released heroes never leave the game, so `previous` stands in for such entries by game id and `warn`
+ * reports it. Blank entries without a previous record are still left out.
  */
 export function normalizeHeroes(raw, previous = [], warn = console.warn) {
   const before = new Map((Array.isArray(previous) ? previous : []).map((h) => [h.id, h]));

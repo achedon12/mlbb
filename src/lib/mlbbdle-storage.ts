@@ -4,13 +4,8 @@ import { signalProgress } from "./progress-signal";
 import { STATS_EMPTY, type StatsQuiz } from "./quiz";
 
 /**
- * MLBBdle memory in the browser: stats per mode, today's guesses, the
- * practice record and the last puzzle received. Signed out, nothing leaves
- * the device; signed in, the stats and the practice record are also kept on
- * the account (`account-sync-client.ts`), which `signalProgress` tells.
- *
- * Storage may be missing (private browsing, quota): every access fails
- * silently and the game then lasts for the visit.
+ * MLBBdle memory in the browser: stats per mode, today's guesses, the practice
+ * record and the last puzzle received.
  */
 export type DailyMode = "classic" | "skill";
 

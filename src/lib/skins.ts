@@ -23,10 +23,9 @@ export const CURRENCIES: Record<string, string> = {
 };
 
 /**
- * File name of a skin, following the sync rule: "Night's
- * Edge" gives `night-s-edge`. Also used as an anchor in the gallery;
- * parentheses are kept, unlike `normalizeNameSkin`: "Ken (Outfit
- * 2)" must not be confused with "Ken".
+ * File name of a skin, following the sync rule: "Night's Edge" gives
+ * `night-s-edge`. Also used as an anchor in the gallery; parentheses are kept,
+ * unlike `normalizeNameSkin`: "Ken (Outfit 2)" must not be confused with "Ken".
  */
 export function fileSkin(name: string): string {
   return keySearch(name)
@@ -68,10 +67,8 @@ export function formatRelease(release: string, locale: string): string {
 // ── Catalogue thumbnails ─────────────────────────────────────────
 
 /**
- * Catalogue thumbnail, as a tuple: about a thousand skins are sent to the
- * browser, and repeated field names weighed more than the values.
- * The image is encoded as short as possible by `encodeImage`; the rarity is its rank
- * (0 to 6, see `RARITIES`).
+ * Catalogue thumbnail, as a tuple: about a thousand skins are sent to the browser,
+ * and repeated field names weighed more than the values.
  */
 export type SkinThumb = [name: string, image: string | null, rarity: number];
 

@@ -1,28 +1,16 @@
 /**
- * Proper names hidden from the translation service.
- *
- * The service translates a proper name like any word: Chip came back as
- * "Puce", Joy as "Joie", and the game itself as "Légendes mobiles : Bang
- * Bang". No rule on its answer can reliably undo that in a Latin alphabet, so
- * the names are sent behind numbered markers and come back as the game
- * writes them. Kept apart from `translate-data.mjs`, which translates as soon
- * as it is loaded, so that it can be tested.
+ * Proper names hidden from the translation service behind numbered markers (Chip came back as "Puce").
+ * Apart from `translate-data.mjs` (which runs on load) for tests.
  */
 
 export const MARK = String.fromCharCode(0xe000);
 
-/**
- * The game's own name, in every spelling the sources use. "Bang Bang" is only
- * protected as part of the name: on its own it is an ordinary sound.
- */
+/** "Bang Bang" alone is an ordinary sound: only protected as part of the name. */
 export const GAME_NAME = String.raw`Mobile Legends(?:\s*:\s*Bang Bang|\s+Bang Bang)?|MLBB`;
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-/**
- * One pattern for a list of names (whole words, as written, longest first)
- * and, optionally, the game's name.
- */
+/** Whole words, longest first, optionally with the game's name. */
 export function namesPattern(names, { game = true } = {}) {
   const literal = [...new Set(names)]
     .filter(Boolean)
@@ -32,11 +20,7 @@ export function namesPattern(names, { game = true } = {}) {
   return new RegExp(`(?<![\\p{L}\\p{N}])(?:${parts.join("|")})(?![\\p{L}\\p{N}])`, "gu");
 }
 
-/**
- * A shield for `prepare`: the text with its names replaced by markers, and
- * `restore`, which puts them back in the service's answer, or returns null
- * when a marker did not come back (the text is then sent again as is).
- */
+/** `restore` returns null when a marker did not come back (the text is then resent as is). */
 export function shieldWith(pattern) {
   const marker = () => new RegExp(`${MARK}\\s*(\\d+)\\s*${MARK}`, "g");
   return (text) => {
@@ -61,12 +45,7 @@ export function shieldWith(pattern) {
   };
 }
 
-/**
- * Drops from `cache` the translations that lost a protected name of their
- * source (made before the name was shielded, or by a service that rendered
- * it): the next `prepare` translates them again, names shielded. Returns the
- * keys dropped.
- */
+/** Drops cached translations that lost a protected name so they are redone shielded; returns the keys. */
 export function forgetLost(cache, texts, sl, tl, pattern) {
   const dropped = [];
   for (const text of new Set(texts.map((x) => String(x).trim()))) {
@@ -85,14 +64,8 @@ export function forgetLost(cache, texts, sl, tl, pattern) {
 // ── List labels ────────────────────────────────────────────────────
 
 /**
- * Patch notes number their headings and lists with a letter or a Roman
- * numeral: "a. Rare Skins", "E. New Skin", "VII. Bug Fixes". The service reads
- * the letter as a word: "a." came back as "un." in French, "um." in
- * Portuguese, "UN." in Italian, "gramo." (g) in Spanish, "Ako." (I) in
- * Filipino, Cyrillic "Дж." (J) in Russian, and "H. Bush Vision" as "Optimisations
- * de la vision H. Bush". A label is one letter or up to four Roman numerals
- * and a full stop, at the start of a text: only the tags of its HTML block
- * (markers) and spaces may come before it.
+ * List labels ("a. Rare Skins", "VII. Bug Fixes") the service read as words ("un.", "gramo.", "Дж.").
+ * One letter or up to four Roman numerals and a full stop, after only markers or spaces.
  */
 const LEAD = `(?:${MARK}\\d+${MARK}|\\s)*`;
 const LABEL = String.raw`(?:[A-Za-z]|[IVX]{2,4})\.(?=\s)`;
@@ -108,10 +81,7 @@ const startsWithLabel = (output, label) => new RegExp(`^${LEAD}${label.replace("
 /** A shield for the list label: hidden behind a marker, it comes back as written. */
 export const shieldLabels = shieldWith(new RegExp(LABEL_RE.source, "gu"));
 
-/**
- * Several shields, applied in turn: each numbers its markers after those of
- * the previous ones, and the last applied is undone first.
- */
+/** Each shield numbers its markers after the previous ones; the last applied is undone first. */
 export function combineShields(...shields) {
   return (text) => {
     const steps = [];
@@ -135,12 +105,7 @@ export function combineShields(...shields) {
   };
 }
 
-/**
- * Output correction, applied after the cache: a translation that starts
- * with a word in place of its source's label ("un. Peaux rares" for "a. Rare
- * Skins") gets the label back. A translation that lost the label elsewhere
- * is left to `forgetLostLabels`.
- */
+/** Puts the label back when the translation starts with a word in its place ("un. Peaux rares"). */
 export function restoreListLabel(output, source) {
   if (typeof output !== "string") return output;
   const label = listLabel(source);
@@ -149,11 +114,8 @@ export function restoreListLabel(output, source) {
 }
 
 /**
- * Drops from `cache` the translations that lost their source's list label
- * beyond what `restoreListLabel` puts back ("Optimisations de la vision H.
- * Bush", "Uma briga" for "A. Brawl"): translated again with the label
- * shielded, they keep it. One that only turned the label into a word stays,
- * corrected on output, with no new request. Returns the keys dropped.
+ * Drops translations that lost the label beyond what `restoreListLabel` fixes, so they are redone
+ * shielded. Returns the keys dropped.
  */
 export function forgetLostLabels(cache, texts, sl, tl) {
   const dropped = [];

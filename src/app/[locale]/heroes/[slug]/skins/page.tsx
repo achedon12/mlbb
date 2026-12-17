@@ -27,20 +27,9 @@ import { monthYear } from "@/lib/freshness";
 import { normalizeNameSkin } from "@/lib/utils";
 import { inkStyle } from "@/lib/theme";
 
-/**
- * A hero's skin gallery: each skin with its illustration, its
- * shop portrait, its rarity, its release, its availability and its price,
- * all rendered by the server. The hero page showcase shows one skin at a time;
- * here, everything is read — and indexed — at once.
- */
-
 type Params = { params: Promise<{ locale: Locale; slug: string }> };
 
-/**
- * One gallery per hero that has at least one skin or illustration, rendered on
- * its first request then cached until the next deploy, like the counters page.
- * An unknown slug, or a hero without any skin, still falls on the 404.
- */
+/** Rendered on first request, then cached until the next deploy; a hero without skins is a 404. */
 export const dynamicParams = true;
 
 export function generateStaticParams() {
@@ -50,7 +39,6 @@ export function generateStaticParams() {
 /** Machine-readable date: day, month or year ("201X" is not one). */
 const DATE_ISO = /^\d{4}(-\d{2}){0,2}$/;
 
-/** Most recent catalog skin among those whose date can be read. */
 function newest(g: HeroGallery): SkinFull | null {
   return g.skins.filter((s) => DATE_ISO.test(s.release ?? "")).sort((a, b) => b.release!.localeCompare(a.release!))[0] ?? null;
 }
@@ -86,7 +74,6 @@ export default async function HeroSkinsPage({ params }: Params) {
   if (g.total === 0) return <NotFoundPage />;
 
   const t = createT(locale);
-  // Rarity, availability and tag unknown to the catalog keep their original label.
   const tr = (ns: string, v: string) => {
     const key = `${ns}.${v}`;
     const translated = t(key);
@@ -102,20 +89,17 @@ export default async function HeroSkinsPage({ params }: Params) {
   const price = (s: SkinFull) =>
     Object.entries(s.price)
       .map(([m, v]) => {
-        // "other" carries a text ("Twilight Pass"), not an amount.
         if (m === "other") return v;
         const amount = /^\d+$/.test(v) ? count.format(Number(v)) : v;
         return `${amount} ${CURRENCIES[m] ? t(`skinsUI.${CURRENCIES[m]}`) : m}`;
       })
       .join(" / ");
 
-  // The poster: the most recent artwork, otherwise the hero's own. Never a
-  // lone artwork: no catalogue skin vouches for it.
+  // Never a lone artwork: no catalogue skin vouches for it.
   const poster = (recent && g.skins.find((s) => s === recent)?.illustration) || heroArt(h.slug) || null;
   const byAvailability = new Map<string, number>();
   for (const s of g.skins) if (s.availability) byAvailability.set(s.availability, (byAvailability.get(s.availability) ?? 0) + 1);
 
-  // Skins of this hero the wiki lists announce for a month still to come: they get a "Remind me".
   const upcoming = new Map<string, string>();
   for (const month of reminderMonths()) {
     const em = monthByKey(month);
@@ -129,7 +113,6 @@ export default async function HeroSkinsPage({ params }: Params) {
   const previous = neighbours[(position - 1 + neighbours.length) % neighbours.length];
   const next = neighbours[(position + 1) % neighbours.length];
 
-  // The most played heroes of the same role: the galleries a visitor of this one opens next.
   const popular = rankingFull
     .filter((e) => e.hero.slug !== h.slug && e.hero.roles.some((r) => h.roles.includes(r)))
     .filter((e) => heroGallery(e.hero).total > 0 && heroArt(e.hero.slug))
@@ -356,11 +339,6 @@ export default async function HeroSkinsPage({ params }: Params) {
   );
 }
 
-/**
- * A skin's card: the illustration in 16/9 with the name on it, the shop
- * portrait as a medallion, a blade in the rarity's colour along the foot.
- * Without an illustration, the portrait fills the frame.
- */
 function SkinCard({
   name,
   illustration,
@@ -379,7 +357,6 @@ function SkinCard({
   first: boolean;
   altIllustration: string;
   altPortrait: string;
-  /** Set on the artwork's corner: a provisional visual says so on itself. */
   badge?: React.ReactNode;
   children: React.ReactNode;
 }) {
@@ -415,7 +392,6 @@ function SkinCard({
           </span>
         )}
         {badge}
-        {/* The name on the art, never under it. */}
         <h2 className="display-caps absolute inset-x-0 bottom-0 px-4 pb-3.5 text-[clamp(1.9rem,1.3rem+1.8vw,2.9rem)] text-chalk-100 sm:px-5">
           {name}
         </h2>

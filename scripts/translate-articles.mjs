@@ -1,11 +1,6 @@
 /**
- * Translates the Markdown articles from French to the other site languages.
- *
- * Source: `content/fr/<section>/*.md`. Outputs: `content/<locale>/…`. The
- * title and summary of the YAML front matter are translated, and the body paragraph by
- * paragraph (`##` headings, lists and emphasis are preserved). The cache is
- * shared with the other data. Only runs by hand or in CI. A target file whose
- * front matter has `handwritten: true` is never overwritten.
+ * Translates the French Markdown articles into the other languages (front matter title/summary and body,
+ * paragraph by paragraph). Files with `handwritten: true` are never overwritten.
  */
 import { readFile, writeFile, readdir, mkdir } from "node:fs/promises";
 import { pause, translateBatch } from "./translation-google.mjs";
@@ -22,10 +17,8 @@ const cache = await loadCache();
 const PROTECTED = String.fromCharCode(0xe000);
 
 /**
- * Shields what the service must not touch: a link's address `](/heroes/ling)`
- * and inline code. The link's label is still translated. Guides link to the
- * site's pages on almost every line; a translated or respaced address would
- * be a dead link.
+ * Shields link addresses and inline code from the service (a translated address is a dead link);
+ * link labels are still translated.
  */
 function protect(text) {
   const parts = [];
@@ -52,10 +45,7 @@ function restore(text, parts) {
   return seen.size === parts.length && !left && parts.every((p) => output.includes(p)) ? output : null;
 }
 
-/**
- * The service may also close a link after its address, `[label](/x)]`: one
- * bracket too many, shown as is. Applied on output, cached lines included.
- */
+/** The service sometimes adds a bracket after a link (`[label](/x)]`). Applied on output, cache included. */
 function dropStrayBrackets(text) {
   const opened = (text.match(/\[/g) ?? []).length;
   const closed = (text.match(/\]/g) ?? []).length;
@@ -86,10 +76,6 @@ async function translate(text, tl) {
   return t.replace(t.trim(), () => output);
 }
 
-/**
- * Hero names as the service writes them alone, from the cache the data
- * translation filled (`translate-data.mjs`), translated here when missing.
- */
 const HERO_NAMES = JSON.parse(await readFile("src/data/game/heroes.json", "utf8")).map((h) => h.name);
 const heroNames = new Map();
 async function heroNameRules(tl) {

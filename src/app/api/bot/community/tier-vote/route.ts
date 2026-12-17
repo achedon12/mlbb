@@ -5,13 +5,7 @@ import { snowflake } from "@/lib/bot/settings";
 import { LANES_VOTE, MAX_PICKS } from "@/lib/community-events/tier-vote";
 import { claimMonth, computeResults, markClosed, markOpened, monthState, picksOf, releaseMonth, saveVote } from "@/lib/community-events/store";
 
-/**
- * The monthly community tier list vote, for the bot: a member's picks for a
- * lane (read, saved; one set per member, whatever server they vote from),
- * and a server's posts for the month (state, claim before posting, opened,
- * results, closed, release on failure). No `guildId`: a bot from before,
- * speaking for the official server.
- */
+/** No `guildId`: an older bot, speaking for the official server. */
 export const dynamic = "force-dynamic";
 
 const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);

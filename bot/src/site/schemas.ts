@@ -289,8 +289,7 @@ export const pendingAnnouncements = unwrap(
 
 // ─── Announcement payloads, per type ───────────────────────────────────
 
-// A site path, optionally with a page anchor: skin announcements point to
-// "/heroes/<hero>/skins#<anchor>", and refusing the "#" dropped every one.
+// A site path, optionally with a page anchor ("/heroes/<hero>/skins#<anchor>").
 const path = z.string().regex(/^\/[A-Za-z0-9/_.\-~%]*(?:#[A-Za-z0-9_-]{1,100})?$/).max(300);
 const text = (max: number) => z.string().min(1).max(max);
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -313,9 +312,8 @@ export const PAYLOADS = {
     url: path,
   }),
   /**
-   * The events starting on `day`, one post (`src/lib/bot/event-posts.ts` on
-   * the site). A payload without `events` is the monthly calendar post of
-   * before: still shown as such.
+   * The events starting on `day`, one post. A payload without `events` is
+   * the older monthly calendar post, still shown as such.
    */
   events: z.object({
     month: text(20),
@@ -431,7 +429,6 @@ export const daily = unwrap(
     day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     number: z.number().int(),
     mlbbdle: z.object({
-      // A slug, or an object carrying it: both forms have been discussed.
       classic: z.preprocess((v) => (v && typeof v === "object" ? (v as { slug?: unknown }).slug : v), z.string()),
       skill: skillPuzzle.nullable().catch(null),
       roster: z.array(mlbbdleHero),

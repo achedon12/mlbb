@@ -9,10 +9,8 @@ import { cn } from "@/lib/utils";
 import { send } from "./request";
 
 /**
- * A moderator's buttons on one target (the queue, a thread page): hide or
- * show, delete, lock, pin, ban the author, dismiss the reports. Each one
- * goes to `/api/community/moderation`, which checks the moderator again and
- * logs the decision; the page is then read again.
+ * Each goes to `/api/community/moderation`, which re-checks the moderator and
+ * logs the decision.
  */
 
 type Action = "hide" | "unhide" | "delete" | "lock" | "unlock" | "pin" | "unpin" | "ban" | "unban" | "dismiss";

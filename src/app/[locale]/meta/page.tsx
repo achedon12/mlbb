@@ -35,21 +35,10 @@ import { cn } from "@/lib/utils";
 
 type Params = { params: Promise<{ locale: Locale }> };
 
-/**
- * Weekly meta report.
- *
- * Page generated at build time from the synced data, and therefore rebuilt at
- * each daily sync: win rate risers and fallers,
- * tier changes, most banned and most played heroes, latest
- * patch, best heroes per lane. No invented prose: each sentence is
- * a template filled with the measurement's figures, and a section without data
- * says so rather than embellishing.
- */
+/** Weekly meta report, rebuilt at each daily sync. Every sentence is a template filled with figures. */
 const PATH = "/meta";
-/** Rows per list: enough to see the movement, without redoing the tier list. */
 const COUNT = 5;
 const COUNT_TIERS = 8;
-/** Ban and pick movers per direction: the win rate keeps the longer lists. */
 const COUNT_MOVERS = 3;
 
 const READING = (() => {
@@ -124,7 +113,6 @@ export default async function MetaReportPage({ params }: Params) {
   const drop = week.drops[0];
   const changes = tiers.climbs.length + tiers.drops.length;
 
-  // The summary: template sentences filled with figures, nothing else.
   const summary = [
     first &&
       t("pages.meta.summary.top", {
@@ -152,7 +140,6 @@ export default async function MetaReportPage({ params }: Params) {
     banned[0] && t("pages.meta.summary.banned", { name: banned[0].hero.name, ban: percentage(locale, banned[0].banRate) }),
   ].filter((p): p is string => typeof p === "string");
 
-  // Article dated by the measurement: it is what changes the content, every day.
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -168,8 +155,6 @@ export default async function MetaReportPage({ params }: Params) {
     about: { "@type": "VideoGame", name: "Mobile Legends: Bang Bang", publisher: "Moonton" },
   };
 
-  // The poster: the week's biggest riser, its gain as the one big figure; the
-  // head of the tier list when nobody moved.
   const riser = rise ? heroesBySlug.get(rise.slug) : undefined;
   const ranked = (slug: string) => rankingFull.find((e) => e.hero.slug === slug);
   const posterHero = riser ?? first?.hero;
@@ -226,7 +211,6 @@ export default async function MetaReportPage({ params }: Params) {
       </MetaPoster>
 
       <div className="page-wrap space-y-14 pb-10 pt-10 sm:space-y-20 sm:pt-14">
-        {/* ── Risers and fallers ─────────────────────────────────────────── */}
         <section>
           <SectionTitle lead={t("home.trends.lead", { threshold: threshold })}>{t("home.trends.title")}</SectionTitle>
           <div className="grid gap-x-10 gap-y-8 lg:grid-cols-2">
@@ -249,7 +233,6 @@ export default async function MetaReportPage({ params }: Params) {
           </div>
         </section>
 
-        {/* ── Ban and pick movers ────────────────────────────────────────── */}
         <section id="movers" aria-labelledby="movers-title" className="scroll-mt-24">
           <SectionTitle id="movers-title" lead={t("pages.meta.movers.lead", { threshold })}>
             {t("pages.meta.movers.title")}
@@ -281,7 +264,6 @@ export default async function MetaReportPage({ params }: Params) {
           </div>
         </section>
 
-        {/* ── Tier changes ───────────────────────────────────────────────── */}
         <section>
           <SectionTitle lead={t("pages.meta.tiers.lead")}>{t("pages.meta.tiers.title")}</SectionTitle>
           <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
@@ -302,7 +284,6 @@ export default async function MetaReportPage({ params }: Params) {
           </div>
         </section>
 
-        {/* ── Bans and picks: the bans as portraits, the picks as lines ─── */}
         <section>
           <SectionTitle lead={t("pages.meta.bansPicks.lead", { date })}>
             {t("pages.meta.bansPicks.title")}
@@ -335,7 +316,6 @@ export default async function MetaReportPage({ params }: Params) {
           </div>
         </section>
 
-        {/* ── Latest patch ───────────────────────────────────────────────── */}
         {patchCurrent && patch && (
           <section>
             <SectionTitle
@@ -371,7 +351,6 @@ export default async function MetaReportPage({ params }: Params) {
           </section>
         )}
 
-        {/* ── Best heroes per lane: the first as a portrait, the next two as lines ── */}
         <section>
           <SectionTitle lead={t("pages.meta.lanes.lead")}>{t("pages.meta.lanes.title")}</SectionTitle>
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-5">
@@ -380,7 +359,6 @@ export default async function MetaReportPage({ params }: Params) {
               return (
                 <div key={lane} className="flex min-w-0 flex-col">
                   <h3 className="flex items-center gap-2 font-heading text-lg font-bold uppercase text-gold-400">
-                    {/* The lane is named beside it: the icon is decorative. */}
                     {imageLane(lane) && (
                       <Image src={imageLane(lane)!} alt="" width={22} height={22} className="size-5 shrink-0 object-contain" />
                     )}
@@ -440,7 +418,6 @@ export default async function MetaReportPage({ params }: Params) {
   );
 }
 
-/** A hero row: portrait, name, a detail under the name, a value on the right. */
 function HeroRow({ slug, detail, children }: { slug: string; detail?: string; children?: React.ReactNode }) {
   const h = heroesBySlug.get(slug);
   if (!h) return null;
@@ -461,7 +438,6 @@ function HeroRow({ slug, detail, children }: { slug: string; detail?: string; ch
   );
 }
 
-/** The week's win rate risers or fallers, as portraits: the gap in points is the figure. */
 function MoveTiles({
   title,
   empty,
@@ -512,7 +488,6 @@ function MoveTiles({
   );
 }
 
-/** Ban or pick risers or fallers: rate seven days ago and today, gap in points. */
 function Moves({
   title,
   empty,
@@ -526,7 +501,6 @@ function Moves({
   empty: string;
   moves: Motion[];
   rise: boolean;
-  /** Unit after a row's two rates: "% ban rate". */
   unit: string;
   locale: Locale;
   t: T;
@@ -564,7 +538,6 @@ function Moves({
   );
 }
 
-/** Tier promotions or demotions: old and new tier. */
 function Tiers({
   title,
   empty,
@@ -609,7 +582,6 @@ function Tiers({
   );
 }
 
-/** The top ones by a rate (pick), with the value. */
 function Ranking({
   title,
   entries,
@@ -640,7 +612,6 @@ function Ranking({
   );
 }
 
-/** A patch's heroes, as chips: link to the hero page when it exists. */
 function HeroGroup({
   title,
   list,

@@ -6,15 +6,7 @@ import { databaseConfigured } from "@/lib/db";
 import { addressOf, limitByMinute } from "@/lib/push-server";
 import { profileCurrent } from "@/lib/session";
 
-/**
- * The signed-in player's public progress page settings: off by default.
- * - GET: `{ public, fields, slug }` (slug null until first turned on).
- * - PUT `{ public, fields }`: turns the page on or off and picks what it
- *   shows (`PUBLIC_FIELDS`). Turned on, it shows the name of the login the
- *   player is using (game nickname, or Discord display name), and its
- *   picture when chosen, read here from the session, never from the body.
- * Keyed on the account the request proves; no id is ever read from the request.
- */
+/** Public progress page settings, off by default. Name and picture come from the session, never the body. */
 export const dynamic = "force-dynamic";
 
 const reads = limitByMinute(30);

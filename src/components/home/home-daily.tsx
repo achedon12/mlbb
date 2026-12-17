@@ -4,13 +4,7 @@ import { Dex } from "@/components/mascot";
 import type { Locale } from "@/i18n/config";
 import { createT } from "@/i18n/translations";
 
-/**
- * The day's games as the page's bright moment: a full band of gold, dark
- * ink on it in both themes, Dex standing large at the left and, beside him,
- * the title, the countdown before the next puzzles in large figures and the
- * two buttons (MLBBdle, the quiz). The countdown and the state of today's
- * MLBBdle are read in the browser (`DailyGames`).
- */
+/** Countdown and today's MLBBdle state are read in the browser (`DailyGames`). */
 export function HomeDaily({ locale, className }: { locale: Locale; className?: string }) {
   const t = createT(locale);
   return (

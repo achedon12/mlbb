@@ -12,24 +12,12 @@ import type { Locale } from "@/i18n/config";
 import { createT } from "@/i18n/translations";
 import { cn } from "@/lib/utils";
 
-/** Number of distinct heroes affected by a patch. */
 export function changedHeroCount(patch: Pick<DetailedPatch, "adjustments">): number {
   const groups = groupAdjustments(patch.adjustments);
   return ADJUSTMENT_DIRECTIONS.reduce((n, direction) => n + groups[direction].length, 0);
 }
 
-/**
- * All of a patch's hero changes, in three groups: buffed, nerfed, adjusted.
- * Rendered by the server, with a link to each hero page: the detailed list
- * further down only shows its own once expanded.
- *
- * Buffs and nerfs are rows of portraits. When the rate history covers the
- * patch, each carries the gap between its average win rate over the seven
- * days before and after, in ally blue when it rose, enemy red when it fell,
- * grey within the noise; otherwise the direction's arrow, in its colour.
- * The plain adjustments, which neither help nor hurt, follow as a line of
- * names.
- */
+/** Gaps are the 7-day average win rate before vs after the patch, when the history covers it. */
 export function HeroChanges({
   patch,
   locale,
@@ -37,7 +25,6 @@ export function HeroChanges({
 }: {
   patch: DetailedPatch;
   locale: Locale;
-  /** Anchor of the detailed adjustments section, when the patch has one. */
   anchorDetail: string | null;
 }) {
   const t = createT(locale);

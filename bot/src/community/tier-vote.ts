@@ -8,9 +8,7 @@ import { monthLabel } from "../i18n/index.js";
  * The official server's monthly community tier list vote, pure: the custom
  * ids, the lane menus (Discord shows 25 options per menu, the biggest lane
  * has about forty heroes: two menus at most), the merge of a menu's picks
- * into a member's lane, and the messages. Each member names up to
- * `MAX_PICKS` "strongest" heroes per lane; the site turns the month's
- * votes into tiers (`src/lib/community-events/tier-vote.ts`).
+ * into a member's lane, and the messages.
  */
 
 export const TIER_VOTE_PREFIX = "ctv";

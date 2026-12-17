@@ -47,14 +47,7 @@ import { cn } from "@/lib/utils";
 import { visualItem } from "@/lib/build-visuals";
 import { NotFoundPage } from "@/components/not-found-page";
 
-/**
- * A hero's "counters" page: who to pick against it, rank by rank.
- *
- * The "{hero} counter" query is the most searched after the build, and
- * no page answered it: counters lived in a tab of the hero
- * page. Everything is rendered on the server — each rank in its `<details>`,
- * open or not —, so the page carries every measurement without a script.
- */
+/** A hero's counters page, fully server-rendered (each rank in its `<details>`). */
 
 type Params = { params: Promise<{ locale: Locale; slug: string }> };
 
@@ -66,13 +59,7 @@ interface Relation {
 const relations = statistics.relations as unknown as Record<string, Relation>;
 const iconsItems = (visuals as unknown as { items: Record<string, string> }).items;
 
-/**
- * One page per hero, rendered on its first request rather than at build time:
- * three sub-pages per hero in every language would weigh more than a gigabyte
- * of build output. The page is then served from the cache until the next
- * deploy (data only changes through one); an unknown slug still falls on the
- * 404 (`notFound` below).
- */
+/** Rendered on first request, not at build: three sub-pages per hero in every language would exceed a gigabyte. */
 export const dynamicParams = true;
 
 export function generateStaticParams() {
@@ -84,11 +71,9 @@ const portraitOf = (slug: string) => {
   const x = heroesBySlug.get(slug);
   return x?.images.icon ?? x?.images.portrait ?? null;
 };
-/** Drops an opponent the catalog does not know (partial sync). */
 const known = <E extends { slug: string }>(list: E[] = []) => list.filter((e) => heroesBySlug.has(e.slug));
 const names = (name: string) => ({ name, ofName: frenchOf(name) });
 
-/** Summary sentence, shared by the description and the page standfirst. */
 function summary(locale: Locale, h: Hero) {
   const t = createT(locale);
   const byRank = counters[h.slug] ?? {};
@@ -108,10 +93,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!h) return notFoundMetadata(locale);
   const t = createT(locale);
   const { rank, sentence } = summary(locale, h);
-  // Patch in the title: the results that rank for "counter" all
-  // carry a date or a version, and this one follows the syncs. A long name
-  // ("Yi Sun-shin") would push the patch past the results' cut-off:
-  // the short title keeps it visible.
+  // A long name would push the patch past the results' cut-off: the short title keeps it visible.
   const variables = { ...names(h.name), v: patchCurrent?.version ?? "" };
   const full = t(patchCurrent ? "pages.heroCounters.metaTitle" : "pages.heroCounters.metaTitleNoPatch", variables);
   const title = patchCurrent && full.length > TITLE_MAX ? t("pages.heroCounters.metaTitleShort", variables) : full;
@@ -123,8 +105,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       type: "article",
       image: `/${locale}/heroes/${slug}/opengraph-image`,
     }),
-    // Without any measurement (hero just released), the page has nothing to say:
-    // it stays reachable but out of the index, like a thin page.
     ...(rank ? {} : { robots: { index: false, follow: true } }),
   };
 }
@@ -146,15 +126,13 @@ export default async function CountersPage({ params }: Params) {
   const { rank: rankMain, sentence } = summary(locale, h);
   const stats = statsByRank(slug);
   const ranks = MEASURED_RANKS.filter((r) => byRank[r] || teammates[slug]?.[r]?.length);
-  // Slices read for the aggregate: `all` only counts when no slice exists.
   const bucketsMeasured = MEASURED_RANKS.filter((r) => r !== "all" && byRank[r]).length || (byRank.all ? 1 : 0);
   const aggregatedCounters = known(aggregateCounters(byRank, "weak"));
   const victims = known(aggregateCounters(byRank, "strong")).slice(0, 8);
   const best = aggregatedCounters.slice(0, 8);
   const first = best[0]?.slug;
 
-  // Items by rule: hero record, and lifesteal read from its most played
-  // build (bonuses of the English catalog, where "Lifesteal" is always spelled the same).
+  // Lifesteal is read from the English catalog, where it is always spelled the same.
   const catalog = new Map(itemsFor(locale).map((o) => [o.slug, o]));
   const englishBonus = new Map(itemsFor("en").map((o) => [o.slug, o.bonus]));
   const byLane = buildsPlayed[slug] ?? {};
@@ -170,7 +148,6 @@ export default async function CountersPage({ params }: Params) {
     items: tips.filter((c) => c.reason === reason).map((c) => catalog.get(c.slug)!),
   }));
 
-  // Game length, at the summary's rank when it is measured.
   const durations = durationOf(slug);
   const rankDuration = rankMain && durations[rankMain] ? rankMain : durations.all ? "all" : null;
   const buckets = rankDuration ? durations[rankDuration] : undefined;
@@ -191,7 +168,6 @@ export default async function CountersPage({ params }: Params) {
     : [];
   const hasWiki = wiki.some((w) => w.slugs.length > 0);
 
-  // Counters pages of heroes on the same lane, best ranked first.
   const laneMain = h.lanes[0];
   const neighbours = laneMain
     ? rankingFull
@@ -265,8 +241,7 @@ export default async function CountersPage({ params }: Params) {
         crumbs={[
           { name: t("nav.heroes.label"), href: "/heroes" },
           { name: h.name, href: `/heroes/${slug}` },
-          // No `siblings` here: 133 more links in each page's RSC payload,
-          // when the "other pages" section already leads to the neighbors.
+          // No `siblings`: 133 more links in each page's RSC payload.
           { name: t("pages.heroDetail.tab.counters") },
         ]}
       >
@@ -286,7 +261,6 @@ export default async function CountersPage({ params }: Params) {
       </PosterHeader>
 
       <HeroSubLayout slug={slug} locale={locale} current={`/heroes/${slug}/counters`} className="space-y-6 pb-8 pt-5 sm:space-y-14">
-        {/* ── Summary, all ranks combined: portraits first, the table beside ── */}
         {!(best.length === 0 && victims.length === 0) && (
           <div className={cn("space-y-12 sm:space-y-16", ENTRANCE)}>
             {best.length > 0 && (
@@ -323,11 +297,9 @@ export default async function CountersPage({ params }: Params) {
           </DexSays>
         )}
 
-        {/* Opens the rank targeted by an anchor ("#rank-mythic"): Chromium does not do it on its own.
-            "#rang-…" is the anchor's former name, still found in shared links. */}
+        {/* Chromium does not open the anchored <details> itself; "#rang-…" is the anchor's former name. */}
         <OpenAnchor aliases={{ "rang-": "rank-" }} />
 
-        {/* ── Rank by rank ─────────────────────────────────────────── */}
         {ranks.length > 0 && (
           <section aria-labelledby="by-rank">
             <h2 id="by-rank" className="type-section text-chalk-100">
@@ -416,7 +388,6 @@ export default async function CountersPage({ params }: Params) {
           </section>
         )}
 
-        {/* ── How to counter it ────────────────────────────────────── */}
         <section aria-labelledby="how-to-counter">
           <h2 id="how-to-counter" className="type-section text-chalk-100">
             {t("pages.heroCounters.howToCounter", n)}
@@ -507,7 +478,6 @@ export default async function CountersPage({ params }: Params) {
                   {lanesCounters.map((g) => (
                     <div key={g.lane}>
                       <dt className="flex flex-wrap items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-chalk-400">
-                        {/* The lane is named beside it: the icon is decorative. */}
                         {imageLane(g.lane) && (
                           <LightImage
                             src={imageLane(g.lane)!}
@@ -549,14 +519,12 @@ export default async function CountersPage({ params }: Params) {
           </div>
         </section>
 
-        {/* ── Wiki relations ───────────────────────────────────────── */}
         {hasWiki && (
           <section aria-labelledby="wiki">
             <h2 id="wiki" className="type-section text-chalk-100">
               {t("pages.heroCounters.wiki.title")}
             </h2>
             <p className="mt-1.5 text-sm text-chalk-500">{t("pages.heroCounters.wiki.intro")}</p>
-            {/* Hand-written relations, next to measured ones: the check, not the answer. */}
             <Foldable label={t("pages.heroCounters.wiki.open")} className="mt-3">
             <div className="grid gap-4 md:grid-cols-3">
               {wiki
@@ -588,7 +556,6 @@ export default async function CountersPage({ params }: Params) {
           </section>
         )}
 
-        {/* ── Other counters pages, same lane ──────────────────────── */}
         {neighbours.length > 0 && laneMain && (
           <section aria-labelledby="others">
             <h2 id="others" className="type-subtitle text-chalk-100">
@@ -613,11 +580,6 @@ export default async function CountersPage({ params }: Params) {
   );
 }
 
-/**
- * Counters across all ranks: average gap, number of ranks where the opponent
- * appears, and the two natural next steps — the head-to-head in the comparator
- * and its own counters page.
- */
 function AggregatedTable({
   t,
   rows,
@@ -634,10 +596,6 @@ function AggregatedTable({
   gap: (v: number) => string;
 }) {
   return (
-    // The name is its row's header: "Compare" and "Counters" take their
-    // context from it, without an aria-label repeated on each link. The
-    // ranks column says nothing a phone has room for and is dropped there;
-    // the rest fits as a table, without the sideways scroller it had.
     <div className="bevel bg-night-900 p-3">
       <CardsTable
         t={t}
@@ -677,7 +635,6 @@ function AggregatedTable({
           {
             key: "links",
             label: t("pages.heroCounters.colLinks"),
-            // Two links side by side do not fit a 390 px screen: they stack.
             className: "text-xs [&_a]:text-gold-400 [&_a:hover]:text-gold-500",
             cell: (c) => (
               <span className="flex flex-col items-end leading-tight sm:block sm:leading-normal">
@@ -693,11 +650,7 @@ function AggregatedTable({
   );
 }
 
-/**
- * Style of the rank lists, set once on their container: a hundred rows per
- * page, and not one class on the cells. The table's color gives that
- * of the gap; names and links keep their own.
- */
+/** Styled once on the container: a hundred rows per page, no class on the cells. */
 const STYLE_TABLES_RANK = cn(
   "[&_table]:mt-2 [&_table]:w-full [&_table]:text-sm [&_tbody_th]:py-1 [&_tbody_th]:text-left [&_tbody_th]:font-normal",
   "[&_td]:py-1 [&_td]:pl-2 [&_td]:text-right [&_td]:whitespace-nowrap [&_td:nth-of-type(1)]:font-semibold",
@@ -705,12 +658,7 @@ const STYLE_TABLES_RANK = cn(
   "[&_td:nth-of-type(2)_a]:text-gold-400 [&_a:hover]:text-gold-400",
 );
 
-/**
- * One rank's list: opponents or teammates, gap in points. No
- * portrait: six ranks of eighteen rows would carry over a hundred of them,
- * half the page weight. Portraits stay on the summary tables,
- * at the top.
- */
+/** No portraits here: six ranks of eighteen rows would double the page weight. */
 function TableRank({
   t,
   title,
@@ -726,7 +674,6 @@ function TableRank({
   tone: "good" | "bad";
   rows: CounterFigure[];
   gap: (v: number) => string;
-  /** Link to each hero's counters page; not applicable to teammates. */
   pageCounters?: boolean;
 }) {
   if (rows.length === 0) return null;
@@ -749,7 +696,6 @@ function TableRank({
           {rows.map((e) => {
             const name = nameOf(e.slug);
             return (
-              // Name as row header: the "Counters" link takes its context from it.
               <tr key={e.slug}>
                 <th scope="row">
                   <Link href={`/heroes/${e.slug}`}>{name}</Link>
@@ -769,7 +715,6 @@ function TableRank({
   );
 }
 
-/** Win rate by game length, as bars: the weakest slice in red, the strongest in green. */
 function DurationBars({
   buckets,
   moments,
@@ -781,8 +726,7 @@ function DurationBars({
   nameBucket: (x: BucketDuration) => string;
   locale: Locale;
 }) {
-  // Scale narrowed to the measured range: a few points of gap stay
-  // visible, which a 0 to 100 % scale would flatten.
+  // Scale narrowed to the measured range, so a few points of gap stay visible.
   const bottom = moments.weak.winRate - 0.5;
   const extent = moments.strong.winRate - bottom || 1;
   return (

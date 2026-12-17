@@ -1,11 +1,7 @@
 import { tournamentStatus, type Tournament } from "@/lib/esports";
 import { liveMatches, type LiveMatch } from "./plan";
 
-/**
- * What the home page's tournament strip says: the tournament being played,
- * and its match under way, else its next match, else its latest result.
- * Nothing outside a tournament's dates.
- */
+/** Nothing outside a tournament's dates. */
 
 export interface Strip {
   tournament: Tournament;
@@ -13,7 +9,6 @@ export interface Strip {
   match: LiveMatch & { teams: [string, string] };
 }
 
-/** A match started this long ago without a winner still counts as being played. */
 const PLAYING_MS = 4 * 3_600_000;
 /** International events first, then the leagues. */
 const SERIES_ORDER: Tournament["series"][] = ["m", "msc", "mpl"];
@@ -21,7 +16,7 @@ const SERIES_ORDER: Tournament["series"][] = ["m", "msc", "mpl"];
 const startOf = (date: string) => Date.parse(date.length === 10 ? `${date}T00:00:00Z` : date);
 const named = (m: LiveMatch): m is LiveMatch & { teams: [string, string] } => Boolean(m.teams[0] && m.teams[1]);
 
-/** Between its first and its last day (UTC; a whole month for a date given as a month). */
+/** UTC; a whole month for a date given as a month. */
 function withinDates(t: Tournament, now: Date): boolean {
   const day = now.toISOString().slice(0, 10);
   if (!t.startDate || t.startDate.length !== 10 || t.startDate > day) return false;

@@ -1,19 +1,7 @@
 /**
- * Paging of the long lists, as pure computations.
- *
- * The catalogue runs 134 cards, the statistics 133 rows, the skin gallery a
- * thousand thumbnails: read on a phone that is twenty screens of scrolling
- * before the page ends. Pages are cut into slices, each at an address of its
- * own: `/heroes` then `/heroes/page/2`.
- *
- * A path and not a `?page=` parameter: a page that reads its query string is
- * rendered on every request, where a path segment is one more route Next
- * prerenders and serves from the full-route cache — which is what these
- * pages, the most visited of the site, are served from today.
- *
- * Nothing here touches React or the DOM — the component (`Pager`) and the
- * pages that use it share these functions, and the whole of the logic is
- * testable on its own.
+ * Paging of the long lists, as pure computations. The catalogue runs 134 cards,
+ * the statistics 133 rows, the skin gallery a thousand thumbnails: read on a
+ * phone that is twenty screens of scrolling before the page ends.
  */
 
 /** Path segment introducing a page number: `/heroes/page/2`. */
@@ -34,9 +22,7 @@ export const SIZE_ROWS = 50;
 
 /**
  * Rows per page for a wide table, the kind `CardsTable` turns into cards on a
- * phone. A card — hero, tier, three rates and a change — measures about
- * 105 px, so eight fit on a screen: twenty keep the table itself under two
- * and a half screens, and the page it sits on under six.
+ * phone.
  */
 export const SIZE_ROWS_CARDS = 20;
 
@@ -49,9 +35,7 @@ export function pageCount(total: number, size: number): number {
 /**
  * Page number read from a `/page/n` segment, or `null` when the segment names
  * no page of this list: a word, a decimal, a leading zero, a number past the
- * last page, or `1` — the first page is the bare path and nothing else. The
- * route turns that `null` into a 404 rather than serving the same slice under
- * two addresses.
+ * last page, or `1` — the first page is the bare path and nothing else.
  */
 export function readPage(value: string | string[] | null | undefined, pages: number): number | null {
   const raw = Array.isArray(value) ? value[0] : value;
@@ -92,13 +76,9 @@ export function slicePage<T>(items: readonly T[], page: number, size: number): T
 }
 
 /**
- * Address of a page.
- *
- * Page one keeps the bare path — the one the canonical points at, the one
- * that is prerendered — and the others hang a `/page/n` segment off it, so
- * two addresses never hold the same slice. Whatever query the caller passes
- * travels along: on the catalogue the filters live in the address and paging
- * must not drop the view being read.
+ * Address of a page. Page one keeps the bare path — the one the canonical
+ * points at, the one that is prerendered — and the others hang a `/page/n`
+ * segment off it, so two addresses never hold the same slice.
  */
 export function pageHref(
   path: string,

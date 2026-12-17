@@ -1,11 +1,6 @@
 import type { MlbbdleHero } from "../site/schemas.js";
 
-/**
- * MLBBdle in Discord. The secret of the day comes from the site
- * (`/api/bot/daily`), so a server plays the very puzzle of mlbbdex.com; only
- * the comparison runs here, ported from the site's `src/lib/mlbbdle.ts`
- * (same columns, same verdicts, same squares).
- */
+/** MLBBdle in Discord, ported from the site's `src/lib/mlbbdle.ts` (same verdicts, same squares). */
 
 export type Mode = "classic" | "skill";
 export const MODES: Mode[] = ["classic", "skill"];

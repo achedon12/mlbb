@@ -22,15 +22,9 @@ import type { RoleMenuView } from "@/lib/bot/role-menus";
 import { cn } from "@/lib/utils";
 
 /**
- * "Role menus" part of a server's dashboard: messages with a select menu
- * where the members pick their roles themselves (a rank, the games they
- * play). Each menu is saved on its own (`/api/discord/guilds/<id>/role-menus`),
- * then published: the bot posts the message, or edits the one it posted.
- *
- * The roles offered are those the bot may give and the signed-in manager
- * could give themselves; the server's custom emojis come from the bot,
- * and a role named like one of them gets it at once. The save checks it
- * all again with the bot, whatever this page sends.
+ * Each menu is saved on its own (`/api/discord/guilds/<id>/role-menus`), then
+ * published. Only roles both the bot and the manager could give are offered;
+ * the save re-checks with the bot.
  */
 
 type Channel = { id: string; name: string };

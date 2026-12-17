@@ -3,14 +3,9 @@
 import { useEffect } from "react";
 
 /**
- * Reports to the server log the errors no React boundary catches: an
- * exception in an event handler, a rejected promise, a third-party script.
- * Without it, an error like the `startTime` one only left a trace in the
- * visitor's console.
- *
- * Safeguards: errors from browser extensions are ignored (not our code), a
- * given error is sent only once, and a page never sends more than five — an
- * error loop must not flood the log.
+ * Reports to the server log the errors no React boundary catches (handlers,
+ * rejections, third-party scripts). Ignores extensions, sends each error once
+ * and at most five per page.
  */
 const MAX_BY_PAGE = 5;
 const EXTENSION = /(chrome|moz|safari|safari-web)-extension:\/\//;

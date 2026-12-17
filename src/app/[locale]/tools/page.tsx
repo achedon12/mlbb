@@ -21,17 +21,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   });
 }
 
-/** The marquee of the menu: the draft, then the two games of the day. */
 const MARQUEE = "/draft";
 const DAILY = ["/mlbbdle", "/quiz"];
 
-/**
- * Tools hub, built as an arcade menu: every tool is a big card with its
- * hero's artwork, its name in the display face and what it does in one
- * line. The draft and the two daily games open the menu; the rest follows by
- * what it is for — the same groups as the header's Tools panel, from
- * `TOOL_GROUPS`, so a tool added there appears here with no other change.
- */
+/** Groups come from `TOOL_GROUPS`, so a tool added to the header panel appears here too. */
 export default async function ToolsPage({ params }: Params) {
   const { locale } = await params;
   const t = createT(locale);

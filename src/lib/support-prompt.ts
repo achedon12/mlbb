@@ -1,15 +1,7 @@
 /**
- * When the support cards (`components/support-links.tsx`) may show: the
- * footer link and the About block always do; the cards follow two rules,
- * remembered in the browser only.
- *
- * - "Later" hides every card for 14 days.
- * - The cards of the daily games (quiz, MLBBdle) wait for the second
- *   completion: a first-time player gets the result, not a request.
- *
- * Storage refused (private mode, blocked site data): no win is counted, so
- * the game cards stay hidden; the other cards still show, without "Later"
- * being remembered.
+ * When the support cards (`components/support-links.tsx`) may show: the footer
+ * link and the About block always do; the cards follow two rules, remembered in
+ * the browser only.
  */
 export const SUPPORT_DISMISS_MS = 14 * 24 * 60 * 60 * 1000;
 export const SUPPORT_WINS_BEFORE_CARD = 2;

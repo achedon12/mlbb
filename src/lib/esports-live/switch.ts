@@ -1,9 +1,4 @@
-/**
- * The live esports refresh's switch. On wherever the database is configured;
- * `ESPORTS_LIVE=off` (or `0`, `false`, `no`) turns off both the reads from
- * Liquipedia and their use by the pages, which then show the data the site
- * was built with, as before.
- */
+/** `ESPORTS_LIVE=off` (or `0`, `false`, `no`) turns off both the reads and their use by the pages. */
 export function liveEnabled(env: Record<string, string | undefined> = process.env): boolean {
   if (!env.DATABASE_URL?.trim()) return false;
   // Pages are generated during the build without a database worth asking.

@@ -1,11 +1,7 @@
 import type { ReactElement } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-/**
- * Who opens the admin panels: every page called as Next calls it, with no
- * login, an ordinary Discord user, a game account, a forged session, and the
- * admin. Nothing is read for anyone but the admin.
- */
+/** Nothing is read for anyone but the admin. */
 const SESSION_SECRET = "b".repeat(64);
 const ADMIN = "555555555555555555";
 const PLAYER = "222222222222222222";

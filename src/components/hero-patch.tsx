@@ -14,15 +14,6 @@ export interface EnrichedAdjustment extends HeroAdjustment {
 }
 import { cn } from "@/lib/utils";
 
-/**
- * Hero adjustments of a patch.
- *
- * The notes' wikitext follows a regular grammar: each hero has a type
- * — buff, nerf, adjustment — and, when the wiki details them, « before →
- * after » changes. We show them as a list: portrait, type badge, and the
- * detail expanded on demand. A wall of text becomes a list where you find
- * your hero at a glance.
- */
 const STYLE: Record<
   AdjustmentType,
   { color: string; background: string; icon: React.ReactNode }
@@ -91,10 +82,6 @@ export function HeroPatch({
   );
 }
 
-/**
- * A hero's adjustments across patches, newest to oldest: the same row as in
- * the patch notes, titled by the version.
- */
 export function HeroAdjustments({
   entries,
   portrait,

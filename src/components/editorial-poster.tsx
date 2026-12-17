@@ -4,16 +4,8 @@ import { illustrations } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 /**
- * The poster of the editorial pages (news, patch notes, esports): an
- * official artwork across the top of the page, night closing in from the
- * foot and, from `lg`, from the left, where the title sits. The same shape as
- * the home page and the hero page, for pages that are not about one hero:
- * the art is chosen by the page (the hero an article talks about first, the
- * new hero of a patch, the most drafted hero of a tournament).
- *
- * The art is the page's largest image: loaded first, in a frame whose size
- * does not depend on it, so nothing moves when it arrives. Its one motion is
- * the poster's arrival (`affiche-art`), which stops under reduced motion.
+ * The art is the page's largest image: loaded first in a fixed-size frame so
+ * nothing moves on arrival.
  */
 export function EditorialPoster({
   art,
@@ -85,8 +77,4 @@ export function firstWithArt(slugs: Iterable<string>): { slug: string; art: stri
   return null;
 }
 
-/**
- * The short entrance of a page's main block: it rises a few pixels as the
- * page opens (`rise-in`, globals.css). Nothing under reduced motion.
- */
 export const ENTRANCE = "motion-safe:animate-[rise-in_0.45s_0.08s_ease-out_both]";

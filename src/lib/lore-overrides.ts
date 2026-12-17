@@ -4,12 +4,8 @@ import type { HeroStory, StoryProfile } from "./types";
 
 /**
  * Hand-written stories, laid over the machine translation.
- *
  * `content/<locale>/lore/<slug>.json` holds a hero's story with the same keys
- * as its entry in `src/data/game/stories/<locale>.json`. A key present in the
- * file replaces the generated one, a missing key keeps it; `profile` is merged
- * field by field. The generated files are rewritten by every sync, these are
- * not: a proofread story survives the next run of the translation script.
+ * as its entry in `src/data/game/stories/<locale>.json`.
  */
 export type StoryOverride = Partial<Omit<HeroStory, "profile">> & { profile?: Partial<StoryProfile> | null };
 

@@ -23,12 +23,8 @@ export interface VersusSide {
 }
 
 /**
- * The versus spread: the heroes' official artworks facing each other,
- * slanted panels split by a blade, the last one mirrored so the figures
- * turn towards each other. Each name is the panel's one link, in giant
- * slanted capitals, with the tier crest and the win rate as the gold
- * figure. Two or three heroes; the frame has its height before the images
- * arrive, so nothing moves when they do.
+ * The last panel is mirrored so the figures face each other. The frame is sized
+ * before the images arrive.
  */
 export function VersusPoster({
   sides,

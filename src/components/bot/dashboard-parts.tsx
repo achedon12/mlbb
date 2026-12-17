@@ -7,11 +7,7 @@ import { discordImage } from "@/lib/bot/public";
 import type { DiscordSession } from "@/lib/bot/session";
 import { cn } from "@/lib/utils";
 
-/**
- * Server-rendered pieces shared by the dashboard and the admin panel: the
- * login call to action, the signed-in bar with its logout form, and server
- * icons. No JavaScript: login and logout are a link and a form.
- */
+/** No JavaScript: login and logout are a link and a form. */
 
 export const BUTTON = "bevel-sm inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold transition-colors";
 

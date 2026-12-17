@@ -1,9 +1,6 @@
 /*
- * The Meta section's own pieces: tier list cards, the lines of a folded
- * tier, the statistics table's charter typesetting. Same rule as the tier
- * rows in globals.css: a hundred and thirty rows must not repeat their
- * utilities in the HTML, so the styles are named once here. Plain CSS on the
- * theme's tokens, in the components layer, so one-off utilities still win.
+ * Named once here rather than repeating utilities over 130 rows. In the
+ * components layer so one-off utilities still win.
  */
 @layer components {
   /* ── Tier list: a hero card, portrait first ───────────────────────────── */

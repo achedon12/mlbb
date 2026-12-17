@@ -20,12 +20,7 @@ import { getBuild } from "@/lib/community-builds-store";
 import { heroesBySlug } from "@/lib/data";
 import { longDate } from "@/lib/freshness";
 
-/**
- * One community build: its choices, the author's notes, the full computed
- * stats, votes. Rendered on each request. Indexable only from
- * `INDEX_THRESHOLD` votes: below that, a page per build would flood search
- * engines with untested variations.
- */
+/** Indexable only from `INDEX_THRESHOLD` votes, so untested variations do not flood search engines. */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale; hero: string; id: string }> };

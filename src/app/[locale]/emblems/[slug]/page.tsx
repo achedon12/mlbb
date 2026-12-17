@@ -28,11 +28,7 @@ import { ReportError } from "@/components/report-error";
 
 type Params = { params: Promise<{ locale: Locale; slug: string }> };
 
-/** One page per emblem, generated at build time in `PRERENDERED_LOCALES`; any other emblem is a 404. */
-// Rendered on demand outside the prerendered values: frozen parameters send an
-// unknown one down Next's internal no-fallback path, which answers 404 but logs
-// `NoFallbackError` every time a crawler tries an address that does not exist.
-// The page checks the value itself and renders the 404 page: the same 404, quietly.
+// Not frozen: an unknown value would log `NoFallbackError` on every hit; the page renders the 404 itself.
 export const dynamicParams = true;
 export function generateStaticParams() {
   return emblemsSheets.map((e) => ({ slug: e.slug }));
@@ -42,10 +38,6 @@ const heroName = (slug: string) => heroesBySlug.get(slug)?.name ?? slug;
 const nameEmblem = (t: T, f: (typeof emblemsSheets)[number]) =>
   textChoice(t, f.emblem.key, "name", f.emblem.name)!;
 
-/**
- * What the page and its metadata say about an emblem: its bonuses, the heroes
- * that take it in their most played builds, and the talents chosen with it.
- */
 function sheet(locale: Locale, slug: string) {
   const f = emblemsSheets.find((e) => e.slug === slug);
   if (!f) return null;

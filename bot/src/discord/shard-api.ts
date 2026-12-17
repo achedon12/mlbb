@@ -15,8 +15,7 @@ import type { GuildSummary } from "../site/internal-api.js";
 /**
  * What the manager process asks each shard through `broadcastEval`. The
  * functions run inside the shard, against its cache; only plain JSON comes
- * back. Attached to the client as `client.mlbbdex`, because a broadcast
- * function is serialized and cannot import anything.
+ * back.
  */
 
 export interface ChannelChoice {
@@ -184,8 +183,7 @@ export function createShardApi(client: Client, hooks: ShardHooks = {}): ShardApi
         .map((c) => ({ id: c.id, name: c.name, type: c.type === ChannelType.GuildAnnouncement ? ("announcement" as const) : ("text" as const) }));
       // @everyone is never offered. Managed roles (bots, boosts) are listed
       // for the auto-role picker, refused there; the site never offers them
-      // as a mention. `assignable` follows the very rules applied before
-      // every assignment (discord/auto-roles.ts).
+      // as a mention.
       const roles = guild.roles.cache
         .filter((r) => r.id !== guild.id)
         .sort((a, b) => b.position - a.position)

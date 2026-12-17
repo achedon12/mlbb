@@ -1,19 +1,7 @@
 /**
- * Translates the content data into the other languages.
- *
- * Each dataset has a source language: English for everything taken from the
- * wiki and the game (stories, skills, modes, items, patches, combos), French
- * for what the site writes itself (tier notes, hero analyses). The other site
- * languages are derived from it, never from one another. Everything is cached
- * (`scripts/translations-data/<target>.json`, key source+target+text): a sentence
- * already translated never goes back over the network, and a sentence the
- * sync rewrote (a cleanup fix, a wiki edit) is a new key, so it is translated
- * again. This script only runs by hand or in CI; the application translates
- * nothing.
- *
- * `node scripts/translate-data.mjs patches combos` only processes the named
- * datasets; with no argument, all of them. `--locale id` narrows the run to the
- * named target languages (default: every site language but the source).
+ * Translates content data into the other languages, always from the dataset's source language (English
+ * for wiki/game data, French for the site's own). Cached by source+target+text so only new or changed
+ * sentences hit the network. Args: dataset names; `--locale id` narrows targets.
  */
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { pause, translateBatch } from "./translation-google.mjs";
@@ -44,10 +32,7 @@ import {
 const cache = await loadCache();
 const save = () => saveCache(cache);
 
-/**
- * Batches of at most ten texts, also capped in length: everything goes in the URL,
- * and an encoded patch paragraph (markers included) can weigh several KB.
- */
+/** Everything goes in the URL, so batches are capped in count and length. */
 function batches(texts) {
   const groups = [];
   let current = [];
@@ -72,15 +57,9 @@ function lostNames(text, out, pattern) {
 }
 
 /**
- * Translates the texts not in the cache yet. `shield` (optional) hides parts
- * of a text from the service and puts them back in its answer; the cache key
- * stays the original text. A text whose hidden parts did not come back is
- * sent again as is, rather than cached with a part missing. `keep` (the
- * pattern of the names `forgetLostNames` checks): when that second answer
- * loses one of them too, the text is cached in its source language. Cached
- * with a name missing, it was dropped and sent again on every run (long lists
- * of heroes, where the service merges or skips names), for the same broken
- * answer each time.
+ * `shield` hides parts from the service; a text whose hidden parts did not come back is resent as is. If
+ * that loses a `keep` name too, the source text is cached, rather than retranslating the same broken
+ * answer every run.
  */
 async function prepare(texts, sl, tl, { shield, keep, fallback = false } = {}) {
   const unique = [...new Set(texts.map((t) => String(t).trim()).filter(Boolean))];
@@ -111,11 +90,7 @@ async function prepare(texts, sl, tl, { shield, keep, fallback = false } = {}) {
   if (lost.length) await prepare(lost, sl, tl, { keep, fallback: true });
 }
 
-/**
- * Short values the service gets wrong out of context: a story sheet's
- * "Female" came back as "Femelle", an animal's sex. They are set here per
- * language, ahead of the cache.
- */
+/** Short values the service mistranslates out of context ("Female" → "Femelle"), set ahead of the cache. */
 const FIXED = {
   fr: { Male: "Homme", Female: "Femme" },
   it: { Male: "Uomo", Female: "Donna" },
@@ -133,30 +108,18 @@ const tr = (sl, tl) => (t) => {
   return (sl === "en" ? FIXED[tl]?.[key] : undefined) ?? cache[`${sl}|${tl}|${key}`] ?? t;
 };
 
-/**
- * Hero names as the service writes them in each language, to put the game's
- * own back (`restoreNames`). Translated once, cached like the rest.
- */
 const HERO_NAMES = JSON.parse(await readFile("src/data/game/heroes.json", "utf8")).map((h) => h.name);
 const heroNames = new Map();
 const HERO_SET = new Set(HERO_NAMES);
 
 /**
- * Hero names and the game's own name, hidden from the service in narrative
- * text (`translation-shield.mjs`). In a sentence it translates them like
- * words ("Novaria (teacher)" came back as "Novarie (enseignant)", the game as
- * "Légendes mobiles"), which no rule on its answer can reliably undo in a
- * Latin alphabet. Behind numbered markers, the name comes back as the game
- * writes it.
+ * Names hidden behind numbered markers: in a sentence the service translates them ("Novarie",
+ * "Légendes mobiles") in ways no rule can reliably undo.
  */
 const NAMES_RE = namesPattern(HERO_NAMES);
 const shieldNames = shieldWith(NAMES_RE);
 
-/**
- * Drops the cached translations that lost a protected name of their source
- * (a translation made before the name was shielded): the next `prepare`
- * translates them again, names shielded.
- */
+/** Drops cached translations made before the name was shielded, so they are redone. */
 function forgetLostNames(texts, sl, tl, pattern) {
   const dropped = forgetLost(cache, texts, sl, tl, pattern).length;
   if (dropped) console.log(`    ${tl}: ${dropped} translations had lost a protected name, translated again`);
@@ -181,17 +144,14 @@ const trNames = (sl, tl, names) => {
 };
 
 /**
- * Same, corrected after the cache: the source's list label put back ("un."
- * for "a."), then the target language's game vocabulary
- * (`translation-glossary.mjs`) applied. A translation cached before a rule
- * existed comes out corrected, with no new request.
+ * Corrected after the cache (list label, `translation-glossary.mjs`), so old entries are fixed without
+ * new requests.
  */
 const trGame = (sl, tl, names) => {
   const t = trNames(sl, tl, names);
   return (x) => (x ? applyGlossary(restoreListLabel(t(x), x), tl, "data") : x);
 };
 
-/** Texts to translate for a dataset: those its rebuild asks for, in order. */
 const collect = (rebuild) => (d) => {
   const out = [];
   rebuild(d, (x) => {
@@ -266,12 +226,7 @@ function modesTexts(d) {
   }
   return out;
 }
-/**
- * A section named after a sub-mode (Arcade's "Ravage", "Chess TD") or a game
- * name ("Draft Pick") keeps its title as the game writes it
- * (`translation-official-names.mjs`): the service had written "Ravager" and
- * "Échecs TD".
- */
+/** Sub-mode and game-name sections keep the game's title (the service wrote "Ravager", "Échecs TD"). */
 const sectionTitle = (m, s, t) => (MODES_NAMED_SECTIONS.has(m.slug) || MODE_SECTION_NAMES.has(s.title) ? s.title : t(s.title));
 const modesRebuild = (d, t) =>
   d.map((m) => ({
@@ -302,13 +257,6 @@ const itemsRebuild = (d, t) =>
 const tierNotesTexts = (d) => Object.values(d);
 const tierNotesRebuild = (d, t) => Object.fromEntries(Object.entries(d).map(([s, v]) => [s, t(v)]));
 
-/**
- * Hand-written hero analyses (`src/data/heroes/`), written in French.
- *
- * Only the prose is translated; slugs, items, spells, cooldowns and the
- * order of the skills stay with the source, which the application merges back
- * (`analysisFor` in `src/lib/data.ts`). The output is keyed by slug.
- */
 /** A data file written in TypeScript: it only imports types, so once transpiled it is plain data. */
 async function importTs(file) {
   const { default: ts } = await import("typescript");
@@ -318,6 +266,7 @@ async function importTs(file) {
   return import(`data:text/javascript;base64,${Buffer.from(js).toString("base64")}`);
 }
 
+/** Hand-written French hero analyses; only the prose is translated, the app merges the rest back. */
 async function loadAnalyses() {
   const dir = "src/data/heroes";
   const out = [];
@@ -327,12 +276,7 @@ async function loadAnalyses() {
   return out;
 }
 
-/**
- * Item, talent and battle spell names, which the site writes in English
- * (the style rule), and the game's name: sent behind markers so the service
- * leaves them alone, instead of turning "sans Flicker" into "without
- * flickering" or "Mobile Legends" into "Légendes mobiles".
- */
+/** Item, talent and spell names (written in English on the site) and the game's name go behind markers. */
 const PRIVATE = String.fromCharCode(0xe000);
 const { talents, battleSpells } = await importTs("src/data/emblems.ts");
 const GAME_TERMS = [
@@ -354,17 +298,13 @@ const GAME_TERMS = [
   .sort((a, b) => b.length - a.length);
 const TERMS_RE = namesPattern(GAME_TERMS);
 /**
- * Game data from the wiki (patches, skills, items, modes, combos): hero names,
- * the game's name and the item, talent and battle spell names all stay as the
- * game writes them. "[Book of Sages]" had come back as "[Livre des Sages]".
+ * Game names, item, talent and spell names stay as the game writes them ("[Book of Sages]" came back
+ * translated).
  */
 const GAME_RE = namesPattern([...HERO_NAMES, ...GAME_TERMS]);
 const shieldGame = shieldWith(GAME_RE);
 /**
- * The items' effect names, where the patch notes name them ("[Unique Passive
- * - Deter]"): the service had written "Passif unique - Dissuasion" next to
- * "Passif unique - Lifebane". Roaming enchantments are named the same way
- * ("Passive - Encourage").
+ * Item effect names in the notes ("[Unique Passive - Deter]"), which the service translated inconsistently.
  */
 const EFFECT_NAMES = [
   ...JSON.parse(await readFile("src/data/game/items/en.json", "utf8")).flatMap((o) =>
@@ -376,18 +316,11 @@ const EFFECT_NAMES = [
   "Conceal",
 ];
 const PATCH_RE = new RegExp(`${GAME_RE.source}|${effectNamesPattern(EFFECT_NAMES).source}`, "gu");
-/**
- * Patch notes also number their headings and lists ("a. Rare Skins"), a
- * letter the service read as a word ("un. Peaux rares"): the label travels
- * behind a marker too.
- */
+/** List labels ("a. Rare Skins") travel behind a marker too: the service read "a." as a word. */
 const shieldPatches = combineShields(shieldWith(PATCH_RE), shieldLabels);
 /**
- * Skill names stay in English on the site, as on the skill sheets: in French
- * the service translated them in the descriptions ("Spear of Glory" came back
- * as "Lance de gloire" under a sheet titled "Spear of Glory"). Names of two
- * words or more only: a one-word name ("Rampage") is too often a plain word.
- * French only, for the skills and combos (`french` in `GAMES`).
+ * Skill names stay in English, as on the skill sheets. Two words or more only: one-word names are often
+ * plain words. French skills and combos only.
  */
 const SKILL_NAMES = Object.values(JSON.parse(await readFile("src/data/game/skills/en.json", "utf8")))
   .flat()
@@ -395,17 +328,14 @@ const SKILL_NAMES = Object.values(JSON.parse(await readFile("src/data/game/skill
   .filter((n) => n && n.split(/\s+/).length >= 2);
 const SKILLS_RE = namesPattern([...HERO_NAMES, ...GAME_TERMS, ...SKILL_NAMES]);
 /**
- * French: skill names shielded, and the proofreading pass of
- * `translation-fr-polish.mjs` on output (stats, labels, ranks, ordinals),
- * with the cached translations that left an English sentence sent again.
+ * French: skill names shielded, `translation-fr-polish.mjs` applied on output, and cached translations
+ * that kept an English sentence resent.
  */
 const FRENCH_SKILLS = { shield: shieldWith(SKILLS_RE), forget: SKILLS_RE, polish: true };
 const FRENCH = { polish: true };
 /**
- * Names whose loss sends a cached game text back to the service. A Latin
- * alphabet that lost a hero name translated it ("Joie" for Joy); Russian and
- * Thai write the names in their own alphabet, which `restoreNames` undoes, so
- * there only the other protected names count.
+ * Latin alphabets lose names by translating them ("Joie"); Russian and Thai transliterate, which
+ * `restoreNames` undoes, so there only the other protected names count.
  */
 const forgetGame = (tl) => (tl === "ru" || tl === "th" ? TERMS_RE : GAME_RE);
 function shieldTerms(text) {
@@ -423,10 +353,8 @@ function unshieldTerms(output, terms, fallback) {
   return found.size === terms.length ? text : fallback;
 }
 /**
- * French MOBA jargon the service reads as everyday French, reworded before
- * it is sent: "un tank d'engagement" came back as a betrothal tank in
- * Russian, Thai and Indonesian, "la file classée" as a classified line. Only
- * the nouns: the verb "engager" also means "to involve" in the analyses.
+ * French MOBA jargon reworded before sending ("tank d'engagement" became a betrothal tank). Nouns only:
+ * the verb "engager" also means "to involve".
  */
 const JARGON = [
   [/\b(Tank|Roam) d'engagement\b/g, "$1 initiateur"],
@@ -475,24 +403,13 @@ function descriptionsRebuild(d, t) {
 }
 
 /**
- * `file`: source outside the dataset folder (a sync file that is not
- * split per language); `extract` keeps the part to translate.
- * `optional`: the dataset is skipped as long as its source does not exist.
+ * `file`: source outside the dataset folder; `extract` keeps the part to translate. `optional`: skipped
+ * while the source does not exist.
  */
 const GAMES = {
   // `narrative`: prose where game words are ordinary words, no glossary.
-  // Stories, skills and modes: English source, which the sync writes to
-  // `stories/en.json`, `skills/en.json` (official skill texts) and
-  // `modes/en.json`. Every other language, French included, is translated
-  // from it, never from another translation: English rebuilt from the French
-  // turned "The aloof Duke of Castle Aberleen" into "The distant Duke of
-  // Aberleen Castle".
-  //
-  // `shield`: the names hidden from the service (`translation-shield.mjs`).
-  // `forget`: the names whose loss sends a cached translation back to the
-  // service, shielded this time (a pattern, or one per target language).
-  // Stories only drop a translation that lost the game's name; the game data
-  // one that lost a protected name (`forgetGame`).
+  // English-sourced datasets are translated from English only, never from another translation.
+  // `shield`: names hidden from the service. `forget`: names whose loss sends a cached translation back.
   stories: { source: "en", narrative: true, shield: shieldNames, forget: namesPattern([]), texts: storiesTexts, rebuild: storiesRebuild },
   skills: { source: "en", shield: shieldGame, forget: forgetGame, french: FRENCH_SKILLS, texts: skillsTexts, rebuild: skillsRebuild },
   modes: { source: "en", shield: shieldGame, forget: forgetGame, french: FRENCH, texts: modesTexts, rebuild: modesRebuild },

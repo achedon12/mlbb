@@ -14,9 +14,8 @@ import { LIMITS, NOTES_MAX, TITLE_MAX, TITLE_MIN } from "@/lib/community-builds"
 import { cn } from "@/lib/utils";
 
 /**
- * Community build actions in the browser: vote, delete one's own build,
- * publish the simulator's build. Every refusal of the API (`/api/builds`)
- * turns into a sentence; nothing is retried behind the visitor's back.
+ * Every refusal of `/api/builds` becomes a sentence; nothing is retried behind
+ * the visitor's back.
  */
 
 export function VoteButton({

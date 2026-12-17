@@ -2,10 +2,7 @@ import { describe, expect, it } from "vitest";
 import { SCALE, RULES_FAMILY, tierAppearance } from "@/lib/rank-scale";
 import { readableRank } from "@/lib/ranks";
 
-/**
- * The ranks page scale and the profile translation (`ranks.ts`) rely on the
- * same official table: these tests keep them from drifting apart.
- */
+/** Keeps the ranks page scale and the profile translation from drifting apart. */
 describe("rank scale", () => {
   it("covers rank_level values with no gap or overlap", () => {
     expect(SCALE[0].rankLevel.start).toBe(1);

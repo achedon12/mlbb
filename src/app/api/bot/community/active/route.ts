@@ -1,10 +1,6 @@
 import { db } from "@/lib/db";
 import { ok, readSigned, withDatabase } from "@/lib/bot/internal";
 
-/**
- * The servers with open `/lfg` posts or tickets not deleted, for the bot
- * after a restart: each shard then reads back those of its own servers.
- */
 export const dynamic = "force-dynamic";
 
 const MAX_GUILDS = 5_000;

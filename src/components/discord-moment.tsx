@@ -11,10 +11,8 @@ import { DiscordMark } from "./bot/discord-mark";
 import { DiscordJoinLink } from "./discord-join-link";
 
 /**
- * The invitation of a moment: a slim card along the bottom, not a dialog (it
- * never takes the focus), marked as a bottom bar so other bars step aside.
- * Measured apart in Matomo: "Moment shown", "Moment join", "Moment dismiss",
- * named after the moment.
+ * A slim bottom card, not a dialog: it never takes the focus. Marked as a
+ * bottom bar so other bars step aside.
  */
 export function DiscordMomentCard({ moment, onClose }: { moment: DiscordMoment; onClose: () => void }) {
   const t = useT();
@@ -65,10 +63,9 @@ export function DiscordMomentCard({ moment, onClose }: { moment: DiscordMoment; 
 }
 
 /**
- * `offer(moment, delayMs)` asks for the moment's invitation (it shows only if
- * the session's invitation is still free, after the delay, so it never covers
- * the page's own confirmation) and returns whether it will; `card` is what to
- * render.
+ * `offer(moment, delayMs)` shows only if the session's invitation is still
+ * free, after a delay so it never covers the page's own confirmation. Returns
+ * whether it will show.
  */
 export function useDiscordMoment() {
   const [moment, setMoment] = useState<DiscordMoment | null>(null);

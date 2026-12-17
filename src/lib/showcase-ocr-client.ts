@@ -17,10 +17,7 @@ import {
 /**
  * Reading a Showcase screenshot in the browser. The image is decoded on a
  * canvas, enlarged, turned black on white, and read by Tesseract compiled to
- * WebAssembly, in a worker: nothing leaves the device. The OCR library, its
- * core and the English model are self-hosted under `/ocr/` (copied from
- * `node_modules` by `scripts/copy-ocr-assets.mjs`) and loaded only when a
- * player picks an image.
+ * WebAssembly, in a worker: nothing leaves the device.
  */
 
 export type ScanStep = "loading" | "reading";

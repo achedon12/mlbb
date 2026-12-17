@@ -4,13 +4,9 @@ import type { Tournament } from "@/lib/esports";
 import type { Announced, LiveCandidate, LiveRow } from "./plan";
 import type { LiveCache } from "./refresh";
 
-/**
- * The live esports rows (`EsportsLive`), one per running tournament. Both
- * site slots run during a deployment: a short lease on the row makes only
- * one of them read Liquipedia and announce.
- */
+/** Both site slots run during a deployment: a short lease makes only one read and announce. */
 
-/** A read that hangs (Liquipedia's own back-off waits minutes) keeps its lease this long at most. */
+/** Liquipedia's own back-off can wait minutes. */
 export const LEASE_MS = 15 * 60_000;
 
 export async function liveRowsFromDb(): Promise<LiveRow[]> {
@@ -18,7 +14,7 @@ export async function liveRowsFromDb(): Promise<LiveRow[]> {
   return rows.map((r) => ({ slug: r.slug, tournament: (r.tournament ?? null) as unknown as Tournament | null, sourceAt: r.sourceAt }));
 }
 
-/** Takes the row for this process, creating it the first time; false when the other slot holds it. */
+/** False when the other slot holds it. */
 export async function acquire(slug: string, now: Date): Promise<boolean> {
   await db().esportsLive.createMany({ data: [{ slug }], skipDuplicates: true });
   const { count } = await db().esportsLive.updateMany({
@@ -75,12 +71,7 @@ export async function saveSchedule(slug: string, data: { failures?: number; next
   await db().esportsLive.update({ where: { slug }, data });
 }
 
-/**
- * Records the posts a read brings, and what is now known to be announced, in
- * one transaction: a crash between the two never posts twice nor forgets.
- * The (type, key) pair is unique, a second insert of the same post is
- * skipped. Returns how many posts were created.
- */
+/** One transaction, so a crash between the two never posts twice nor forgets. */
 export async function recordLive(slug: string, candidates: LiveCandidate[], announced: Announced): Promise<number> {
   const [created] = await db().$transaction([
     db().announcement.createMany({

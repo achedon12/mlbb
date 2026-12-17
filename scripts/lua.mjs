@@ -1,13 +1,6 @@
 /**
- * Reading the wiki's Lua tables.
- *
- * The wiki's data lives in Scribunto modules that end with
- * `return { ... }`. They are not JSON files, but their shape is
- * regular: bracketed keys, literal values, nested tables.
- *
- * So the table is read by hand rather than by embedding a Lua interpreter.
- * The parsing is deliberately lenient: the wiki is edited by humans
- * and contains trailing commas, comments and empty fields.
+ * Reads the `return { ... }` tables of the wiki's Scribunto modules without a Lua interpreter.
+ * Deliberately lenient: hand edits leave trailing commas, comments and empty fields.
  */
 
 export function analyzeTableLua(source) {

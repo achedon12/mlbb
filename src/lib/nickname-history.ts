@@ -2,12 +2,8 @@ import { STYLES, type Style } from "@/lib/nicknames";
 
 /**
  * The nicknames a visitor copied lately, kept in the browser so that coming
- * back to the page (to rename later, on another account, after a refusal)
- * finds them again without an account. Nothing leaves the device; the
- * privacy page lists the key.
- *
- * The list logic is pure and tested as is; the storage access is guarded:
- * with storage blocked or full, the page works for the visit and forgets.
+ * back to the page (to rename later, on another account, after a refusal) finds
+ * them again without an account.
  */
 export const HISTORY_KEY = "mlbb_pseudos";
 /** Kept short: a handful of rows above the styles, not an archive. */

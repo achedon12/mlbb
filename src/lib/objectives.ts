@@ -1,14 +1,7 @@
 /**
- * Objective timer: in-game schedule and pure timing functions.
- *
- * Every duration comes from a Fandom wiki page listed in `SOURCES`, checked on
- * 11 September 2026 (`CHECKED_ON`): the "Jungle Infobox" first, then the page
- * text. Nothing is estimated. A value the wiki does not give is left out; when
- * a page contradicts itself, both values stay visible (an `at` / `until`
- * window) instead of silently picking one.
- *
- * The module reads neither the clock nor storage: the component passes the
- * current instant, and the tests replay a match second by second.
+ * Objective timer: in-game schedule and pure timing functions. Every duration
+ * comes from a Fandom wiki page listed in `SOURCES`, checked on 11 September
+ * 2026 (`CHECKED_ON`): the "Jungle Infobox" first, then the page text.
  */
 import { OBJECTIVES } from "@/lib/retribution";
 
@@ -167,9 +160,7 @@ export const HP: Record<CampKey, { start: number; at12: number | null }> = {
   golem: { start: 3000, at12: 3897 },
 };
 
-// ---------------------------------------------------------------------------
-// Match: clock and recorded kills
-// ---------------------------------------------------------------------------
+// ─── Match: clock and recorded kills ───
 
 export type Side = "ours" | "theirs";
 export type KillableKey = "turtle" | "lord" | "purple-buff" | "orange-buff";
@@ -241,9 +232,7 @@ export function undoLastKill(m: Match): Match {
   return { ...m, kills: m.kills.slice(0, -1) };
 }
 
-// ---------------------------------------------------------------------------
-// Schedule
-// ---------------------------------------------------------------------------
+// ─── Schedule ───
 
 export type EventKey = KillableKey | "lithowanderer" | "cyclone" | "little-crab" | "crab" | "last-turtle" | "lord-18";
 
@@ -381,9 +370,7 @@ export function objectiveState(events: readonly GameEvent[], key: KillableKey, s
   return time < e.at ? { state: "waiting", at: e.at, until: e.until } : { state: "up", since: e.at };
 }
 
-// ---------------------------------------------------------------------------
-// Alerts
-// ---------------------------------------------------------------------------
+// ─── Alerts ───
 
 export const ALERT_THRESHOLDS = [30, 10] as const;
 /** Beyond this, a missed alert (sleeping tab, clock resync) is dropped: it would mislead. */
@@ -419,9 +406,7 @@ export function crossedAlerts(events: readonly GameEvent[], before: number, afte
   return alerts;
 }
 
-// ---------------------------------------------------------------------------
-// Time display and input
-// ---------------------------------------------------------------------------
+// ─── Time display and input ───
 
 /** "m:ss", like the in-game clock. */
 export function formatTime(seconds: number): string {
@@ -447,9 +432,7 @@ export function parseTime(text: string): number | null {
   return seconds < 60 ? minutes * 60 + seconds : null;
 }
 
-// ---------------------------------------------------------------------------
-// Storage
-// ---------------------------------------------------------------------------
+// ─── Storage ───
 
 const isNumber = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
 const KILLABLE_KEYS = new Set<string>(KILLABLES.map((k) => k.key));

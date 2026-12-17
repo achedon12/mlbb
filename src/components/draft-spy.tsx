@@ -10,11 +10,6 @@ import { SPY_ATTEMPTS, spyRight, spyRows, type DraftSpyPuzzle, type SpyClue } fr
 import type { MlbbdleHero } from "@/lib/mlbbdle";
 import { cn } from "@/lib/utils";
 
-/**
- * Draft Spy: three suspects per lane and a few clues; a single team fits
- * them all. A tap picks the suspect of a lane, whose traits are shown under
- * the portrait: nothing has to be known by heart.
- */
 export interface DraftSpyProps {
   heroes: MlbbdleHero[];
   labels: Record<string, string>;

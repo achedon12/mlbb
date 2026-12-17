@@ -9,9 +9,8 @@ import { useLocale, useT } from "@/i18n/provider";
 import { plural } from "@/lib/player-format";
 
 /**
- * The actions of the bot's admin panel: the only scripts of these pages.
- * Each posts to its route, which checks everything again (origin, session,
- * admin list), then reloads the server-rendered figures.
+ * Each posts to its route, which re-checks origin, session and admin list, then
+ * reloads the server figures.
  */
 
 type Status = { kind: "idle" | "busy" | "ok" | "error"; text?: string };
@@ -46,7 +45,6 @@ function useAction(task: () => Promise<Status>, waiting: string) {
   return { run, status, busy: status.kind === "busy" || refreshing };
 }
 
-/** "Back up now". */
 export function BackupButton() {
   const t = useT();
   const action = useAction(async () => {

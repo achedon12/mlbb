@@ -1,21 +1,10 @@
 import type { Locale } from "@/i18n/config";
 
 /**
- * Other names the global search answers to: community nicknames and
- * shorthands ("dyr", "yss", "panda"), the spellings players type for a name
- * they half remember, and a hero's name where a language writes it
- * differently ("Cyclope", "Лейла").
- *
- * Maintained by hand, here and nowhere else: `src/data/game/` is generated
- * and never edited. Keys are slugs; a slug that no longer exists is caught by
- * the unit tests. `all` applies to every language of the site, a language
- * key only to that language's index — the Cyrillic names stay off the other
- * indexes, where nobody types them.
- *
- * A shorthand shared by several heroes is fine: the search lists every match.
- * Plain prefixes need no alias ("ba" already finds Badang, Balmond, Bane…):
- * an alias is for what a prefix does not reach, or to put the hero players
- * mean first ("fre" is Freya before Fredrinn).
+ * Other names the global search answers to: community nicknames and shorthands
+ * ("dyr", "yss", "panda"), the spellings players type for a name they half
+ * remember, and a hero's name where a language writes it differently
+ * ("Cyclope", "Лейла").
  */
 export type Aliases = { all?: string[] } & Partial<Record<Locale, string[]>>;
 

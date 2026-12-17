@@ -1,19 +1,7 @@
-/**
- * Converts wikitext into readable text.
- *
- * Skill descriptions mix internal links, formatting templates and scaling
- * annotations (`{{scale|...}}`) that only make sense on the wiki. We keep the
- * sentence and drop the display machinery.
- */
+/** Wikitext to readable text: keeps the sentence, drops the wiki's display machinery. */
 import { renderScale } from "./scale.mjs";
 
-/**
- * Strips every HTML tag, until stable.
- *
- * A single pass would let nested tags through — stripping `<a<b>c>` can
- * recreate a valid tag. So we repeat while the string changes, so that no
- * `<...>` remains.
- */
+/** Repeated until stable: one pass can recreate a tag (`<a<b>c>`). */
 export function withoutTags(text) {
   let output = String(text);
   let before;
@@ -70,10 +58,8 @@ function safeCodePoint(n) {
 }
 
 /**
- * Internal links become their label, innermost first: `[[Target|Label]]`
- * gives "Label", `[[Target#Section]]` gives "Target". Category, file and
- * interlanguage links display nothing in the text, so they are dropped. A
- * bracket pair left unmatched by a broken edit on the wiki goes too.
+ * `[[Target|Label]]` → "Label", innermost first. Category, file and interlanguage links and unmatched
+ * brackets are dropped.
  */
 export function plainLinks(text) {
   let output = String(text);
@@ -103,18 +89,8 @@ const SILENT_TEMPLATES = new Set([
 ]);
 
 /**
- * The text a template shows in place, by convention.
- *
- * - `{{b|Locked On|mark}}`, `{{hi|Alpha|Alpha}}`: the first unnamed argument.
- * - `{{ai|name=Basic Attack|Basic Attacks}}`: an unnamed argument wins over
- *   the `name=` one, which only picks the icon.
- * - `{{Hi|name=Lunox|image=Lunox}}`: no unnamed argument, so the `name`
- *   (or `text`, `label`) parameter. Other parameters (`image=`, `size=`)
- *   never reach the text.
- * - `{{icon|a|Contract Soul Steal|Soul Steal}}`: icon templates put the label
- *   last.
- * - A template laid out on several lines (`{{Infobox character\n| name = …`)
- *   is a data block, not a word: it shows nothing.
+ * The text a template shows: the first unnamed argument, else `name`/`text`/`label`; icon templates put the
+ * label last. A multi-line template is a data block and shows nothing.
  */
 function renderTemplate(body) {
   if (/\n\s*\|/.test(body)) return "";
@@ -148,11 +124,7 @@ export function expandTemplates(text) {
   return output.replace(/\{\{|\}\}/g, "");
 }
 
-/**
- * A short field taken from a wiki module (a release date, a resource, a skin's
- * acquisition note), as plain text: `[[Patch Notes/1.6.66|22 March 2022]]`
- * gives "22 March 2022".
- */
+/** `[[Patch Notes/1.6.66|22 March 2022]]` → "22 March 2022". */
 export function plainValue(value) {
   if (value === null || value === undefined) return null;
   const text = cleanDescription(String(value));
@@ -170,11 +142,7 @@ const MONTH = [
   "July", "August", "September", "October", "November", "December",
 ];
 
-/**
- * Strips what only makes sense on the wiki: references (often long blocks
- * with galleries), annotation templates and layout markers. The rest of the
- * cleanup is left to the caller.
- */
+/** Strips references, annotation templates and layout markers; the rest is left to the caller. */
 function withoutCruft(raw) {
   return removeLinksFile(String(raw))
     .replace(/<ref[^>]*\/>/gi, "")
@@ -190,13 +158,7 @@ function withoutCruft(raw) {
 
 const EXTENSIONS_IMAGE = /\.(?:png|jpe?g|gif|svg|webp)$/i;
 
-/**
- * Strips image links by counting brackets: their caption may contain nested
- * links that a simple regular expression would cut in the wrong place. The
- * wiki writes them two ways — prefixed (`[[File:...]]`, `[[Image:...]]`) or
- * as a bare file name (`[[Layla lore.png|center|512px]]`) — recognised here
- * by their extension.
- */
+/** Brackets are counted: captions nest links. Both `[[File:...]]` and bare file names (by extension). */
 function removeLinksFile(text) {
   const re = /\[\[/g;
   let output = text;
@@ -225,11 +187,8 @@ function removeLinksFile(text) {
 }
 
 /**
- * Removes every template laid out on several lines, one `| field = value`
- * per line (`{{Infobox hero story`, `{{Infobox character`): a data block, not
- * prose. Braces are counted, so nested templates go with their parent. It runs
- * before the text is cut into lines, which would split such a block apart and
- * leave its fields (`| name = Detona`) as sentences.
+ * Multi-line templates are data blocks, removed (braces counted) before the text is cut into lines, which
+ * would leave their fields as sentences.
  */
 function removeBlockTemplates(text) {
   let output = String(text);
@@ -256,14 +215,7 @@ function removeBlockTemplates(text) {
 /** A heading line, `=== Duke of Shards ===`, with or without spaces. */
 const HEADING = /^\s*={2,6}\s*(.*?)\s*=+\s*$/;
 
-/**
- * A hero's lore as a sequence of blocks: paragraphs (`p`) and the headings
- * (`h`) the wiki puts between chapters ("Duke of Shards", "Fate Deniers").
- *
- * The text is read line by line. A blank line ends a paragraph; a heading line
- * ends it too and becomes a block of its own, so its `===` markers never end
- * up in the middle of a sentence. Every block is cleaned like a description.
- */
+/** Lore as paragraph (`p`) and heading (`h`) blocks, read line by line so `===` never lands in a sentence. */
 export function loreBlocks(raw) {
   const blocks = [];
   let paragraph = [];
@@ -292,20 +244,12 @@ export function loreBlocks(raw) {
   return blocks.filter((b, i) => b.type === "p" || blocks[i + 1]?.type === "p");
 }
 
-/**
- * A hero's lore, rendered as readable paragraphs (headings left out).
- *
- * Paragraph breaks survive the process, where `cleanDescription` alone would
- * flatten everything onto one line.
- */
+/** Paragraphs kept, which `cleanDescription` alone would flatten; headings left out. */
 export function cleanLore(raw) {
   return loreBlocks(raw).filter((b) => b.type === "p").map((b) => b.text);
 }
 
-/**
- * Extracts the body of a `{{Name ...}}` template by counting braces, the only
- * reliable way when the template nests others.
- */
+/** Braces counted: the template nests others. */
 function bodyTemplate(wikitext, name) {
   const re = new RegExp(`\\{\\{${name}\\b`, "i");
   const m = re.exec(wikitext);
@@ -326,11 +270,7 @@ function bodyTemplate(wikitext, name) {
   return null;
 }
 
-/**
- * Splits a template body into `name = value` fields. The split happens on
- * top-level pipes: a pipe inside a nested template or a link belongs to the
- * value, not to the structure.
- */
+/** Splits on top-level pipes only. */
 function fieldsTemplate(body) {
   const fields = {};
   let depth = 0;
@@ -398,11 +338,7 @@ function textField(value) {
   return light || null;
 }
 
-/**
- * Rebuilds a hero's story sheet from its `{{Infobox hero story}}` template.
- * Every field is optional: the wiki fills them unevenly from one hero to
- * another.
- */
+/** Every field is optional: the wiki fills them unevenly. */
 export function sheetStory(wikitext) {
   const body = bodyTemplate(wikitext, "Infobox hero story");
   if (!body) return null;
@@ -431,11 +367,7 @@ export function sheetStory(wikitext) {
   return useful ? sheet : null;
 }
 
-/**
- * Returns the content of a top-level section, bounded by the next heading of
- * the same or a higher level. `titles` lists the accepted headings, tried in
- * order.
- */
+/** Bounded by the next heading of the same or higher level; `titles` tried in order. */
 export function sectionWiki(wikitext, titles) {
   const headers = [
     ...wikitext.matchAll(/^(=+)\s*(.+?)\s*=+\s*$/gm),
@@ -451,10 +383,7 @@ export function sectionWiki(wikitext, titles) {
   return null;
 }
 
-/**
- * Assembles a hero's story: the lore as paragraphs, the story sheet and the
- * trivia. Returns `null` if the page offers nothing usable.
- */
+/** Lore, story sheet and trivia; `null` if nothing usable. */
 export function extractStory(wikitext) {
   // The prose lives in the "Lore" subsection. Failing that, some heroes put
   // it directly under "Story", mixed with the sheet template, which
@@ -484,10 +413,7 @@ export function extractStory(wikitext) {
 // Page sections (game modes)
 // ─────────────────────────────────────────────────────────────
 
-/**
- * Strips wiki tables `{| … |}`, nested ones included. A table the page never
- * closes (the Brawl page's hero table) runs to the end of the text.
- */
+/** Nested tables included; an unclosed table runs to the end of the text. */
 function withoutTables(text) {
   let output = String(text);
   let before;
@@ -498,11 +424,7 @@ function withoutTables(text) {
   return output.replace(/\{\|[\s\S]*$/, "");
 }
 
-/**
- * Turns a section body into a sequence of blocks: each block is a paragraph
- * (`p`) or a list item (`li`), already cleaned. Tables, galleries, images and
- * references are dropped.
- */
+/** Cleaned paragraph (`p`) and list item (`li`) blocks; tables, galleries, images and references dropped. */
 export function blocksSection(body) {
   const clean = withoutTables(withoutCruft(body));
   const blocks = [];
@@ -538,10 +460,7 @@ export function blocksSection(body) {
   return blocks;
 }
 
-/**
- * Splits a page into top-level sections (`==`), each rendered as blocks.
- * Headings listed in `ignore` (lowercase) are skipped.
- */
+/** Headings in `ignore` (lowercase) are skipped. */
 export function sectionsPage(wikitext, ignore = []) {
   const toSkip = new Set(ignore.map((s) => s.toLowerCase()));
   const headers = [

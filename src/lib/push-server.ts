@@ -18,17 +18,7 @@ import {
   type AdjustedPatch,
 } from "@/lib/push";
 
-/**
- * Patch notifications: subscription storage and sending.
- *
- * The site has no database: subscriptions live in a JSON file in the
- * `DATA_DIR` folder, fully rewritten on every change — temporary file then
- * rename, so that a hard stop never leaves a half-written file. Writes go
- * one after another through a queue, the server being a single process.
- *
- * The last notified patch is kept alongside: a restart never resends the
- * notifications of an already announced patch.
- */
+/** Patch notifications: subscription storage and sending. */
 
 // ── Configuration ──────────────────────────────────────────────────
 
@@ -374,15 +364,7 @@ export type StartupOutcome =
   | { action: "older"; version: string; lastNotified: string }
   | { action: "sent"; summary: BroadcastSummary };
 
-/**
- * Called on every startup with the latest patch known to the data.
- *
- * - First run (no state): the patch is recorded without sending anything —
- *   subscribers need not be told about an already old patch.
- * - Patch already notified, or older than the last notified one: nothing.
- * - Newer patch: the state is written BEFORE sending. A stop mid-send loses
- *   a few notifications, never duplicates them.
- */
+/** Called on every startup with the latest patch known to the data. */
 export function notifyNewPatch(patch: AdjustedPatch, sender?: Sender): Promise<StartupOutcome> {
   return serialState(async () => {
     const state = await readState();

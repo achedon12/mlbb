@@ -5,16 +5,8 @@ import type { Announcement } from "../site/schemas.js";
 import { classifyError, errorLabel, type Poster } from "./poster.js";
 
 /**
- * Announcement delivery.
- *
- * The site decides what is pending (it holds the `Delivery` table); the bot
- * posts and reports. Two rules make it safe to run again at any time:
- *
- * - a post that succeeded is remembered until its report reached the site,
- *   so a site that is down at report time never causes a second post;
- * - a transient failure is retried on later rounds with exponential backoff
- *   (2 min, 4, 8... capped at 6 h), and reported as failed after a few tries;
- *   a lost permission is reported at once as `forbidden`, never retried.
+ * Announcement delivery. A post that succeeded is remembered until the site
+ * got its report, so a site down at report time never causes a second post.
  */
 
 export const POLL_INTERVAL_MS = 2 * 60 * 1000;

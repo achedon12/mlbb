@@ -1,23 +1,9 @@
 import { limitByMinute } from "@/lib/push-server";
 
 /**
- * Limits on the game-account login.
- *
- * The code is four digits: without limits, a script could send codes to any
- * player's mailbox in a loop, or try the ten thousand codes in a few
- * minutes. Layers, all in server memory:
- *
- * - per address: 5 code requests and 10 code checks a minute;
- * - per account and address: 3 codes every 10 minutes, so that a stranger
- *   using up their budget does not lock the player out of their own login;
- * - per account: 10 codes every 10 minutes whoever asks, against mailbox spam;
- * - per code: 5 attempts, whoever makes them, after which a new code must be
- *   requested;
- * - per account, across codes: 15 attempts every 10 minutes and 40 a day,
- *   which a new code does not reset.
- *
- * An attempt is reserved before the code goes to the service,
- *   so parallel requests cannot slip past the limit while one is in flight.
+ * Limits on the game-account login. The code is four digits: without limits, a
+ * script could send codes to any player's mailbox in a loop, or try the ten
+ * thousand codes in a few minutes.
  */
 
 export const allowCodeRequest = limitByMinute(5);
@@ -64,9 +50,8 @@ function push(key: string, times: number[], now: number) {
 
 /**
  * Counts a code request for the account from this address; false when this
- * address already had its three codes for the account in the last ten
- * minutes, or the account its ten. A new code starts a fresh count of
- * attempts.
+ * address already had its three codes for the account in the last ten minutes,
+ * or the account its ten. A new code starts a fresh count of attempts.
  */
 export function allowAccountCode(roleId: number, zoneId: number, address: string, now = Date.now()): boolean {
   const account = accountKey(roleId, zoneId);
@@ -94,9 +79,8 @@ const accountAttempts = new Map<string, number[]>();
 
 /**
  * Reserves one attempt on the account's current code before it is checked;
- * false once five have been used on this code, fifteen on the account in
- * the last ten minutes or forty in the last day. Synchronous, so two
- * requests cannot both read the same count.
+ * false once five have been used on this code, fifteen on the account in the
+ * last ten minutes or forty in the last day.
  */
 export function reserveAttempt(roleId: number, zoneId: number, now = Date.now()): boolean {
   const key = accountKey(roleId, zoneId);

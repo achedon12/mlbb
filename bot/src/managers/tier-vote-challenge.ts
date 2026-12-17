@@ -13,22 +13,9 @@ import { classifyError, errorLabel } from "./poster.js";
 
 /**
  * The monthly tier list vote and the weekly challenge, from the manager
- * process over REST, in every server that set their channel
- * (`/community events` or the dashboard).
- *
- * Every minute, one server after the other:
- * - tier list vote: on the 1st (Paris) the past month's results (the same
- *   for every server: the votes are counted together) are posted and the
- *   vote post loses its buttons, then the new month's vote is posted;
- * - weekly challenge: on Monday the week's challenge is posted with a thread;
- *   every two minutes the thread's new image posts become entries (the bot
- *   adds its vote emoji under each); on Sunday evening the votes are counted,
- *   the server's winner announced and its role moved to them.
- *
- * Each post is claimed on the site first (a lease per server), and looked
- * for among the channel's recent messages before it is sent: a restart
- * never posts twice. A server whose channel the bot cannot use waits an
- * hour; nothing here throws out of a round.
+ * process over REST, in every server that set their channel (`/community
+ * events` or the dashboard). Each post is claimed on the site first: a
+ * restart never posts twice.
  */
 
 const TICK_MS = 60_000;

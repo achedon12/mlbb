@@ -47,11 +47,9 @@ export function ratioKda(eliminations: number, deaths: number, assists: number):
 export const GAME_LANE: Record<number, Lane> = { 1: "Exp", 2: "Mid", 3: "Roam", 4: "Jungle", 5: "Gold" };
 
 /**
- * Date of a match.
- *
- * The server does not know the reader's time zone: it renders the day alone,
- * in UTC, and the browser adds the local time once the page is hydrated
- * (`locale`). The year only appears for a season from another year.
+ * Date of a match. The server does not know the reader's time zone: it renders
+ * the day alone, in UTC, and the browser adds the local time once the page is
+ * hydrated (`locale`). The year only appears for a season from another year.
  */
 export function formatDateMatch(seconds: number, siteLocale: Locale, locale: boolean): string {
   const date = new Date(seconds * 1000);

@@ -4,17 +4,13 @@ import { isSuperAdmin } from "@/lib/bot/config";
 import { answer, guardDashboard, refused } from "@/lib/bot/dashboard-guard";
 import { log, logError } from "@/lib/log";
 
-/**
- * Super admin "flush announcements": detect again, then ask the bot to post
- * whatever is pending now. The admin list is checked on this request, not
- * remembered from the page that showed the button.
- */
+/** The admin list is checked on this request, not remembered from the page that showed the button. */
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   const gate = await guardDashboard(request, null);
   if (gate instanceof Response) return gate;
-  // Same answer as for a missing route: the panel's existence is not advertised.
+  // Same answer as a missing route: the panel's existence is not advertised.
   if (!isSuperAdmin(gate.config, gate.user.id)) return refused(404, "not found");
   try {
     const created = await recordAnnouncements();

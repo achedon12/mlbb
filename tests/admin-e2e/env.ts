@@ -1,8 +1,4 @@
-/**
- * Environment of the admin panels' browser tests: throwaway values, made up
- * for the test server alone. The site checks them exactly as in production;
- * the tests sign their own session with this secret, nothing is bypassed.
- */
+/** Throwaway values for the test server: the site checks them exactly as in production. */
 export const PORT = 3201;
 export const BOT_PORT = 3202;
 export const MATOMO_PORT = 3203;

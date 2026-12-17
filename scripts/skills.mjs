@@ -1,35 +1,15 @@
 /**
- * Hero skills: official text first, wiki second.
- *
- * Two sources describe each skill:
- *
- * - **the official hero sheet** published by Moonton, read through the
- *   community API arena.rone.dev (`/api/heroes/<name>`, `heroskilllist`): the
- *   in-game name, the in-game description with every number in it, and the
- *   cooldown and cost (`skillcd&cost`, "CD: 3.5   Energy Cost: 12");
- * - **the Fandom wiki** (`{{Ability}}` on the hero page): the same skills,
- *   written by its editors, with cooldown and cost per skill level. It lags
- *   behind the game: in November 2026 a third of its numbers no longer matched
- *   the official text, and revamped kits (Kagura, Masha) still had their old
- *   descriptions.
- *
- * So for each slot (passive, skill 1, skill 2, ultimate) the official skill
- * wins — name, description, cooldown, cost — and the wiki fills what the
- * sheet does not give. The official skill is found by name, else by position
- * when the sheet has exactly the four skills of the slots (a revamp renames
- * skills: Masha's "Life Recovery" no longer exists). A hero with a fifth
- * official skill (Yu Zhong, Zhask…) and no name in common keeps the wiki's.
+ * Hero skills: the official sheet (via arena.rone.dev) wins per slot for name, description, cooldown and
+ * cost; the Fandom wiki, which lags behind the game, fills the rest. Official skills match by name, else by
+ * position when the sheet has exactly four; heroes with a fifth skill and no common name keep the wiki's.
  */
 import { withoutTags } from "./wikitext.mjs";
 
 const key = (name) => String(name ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
 /**
- * Attribute placeholders the official texts leave unexpanded ("8% of the
- * target's <1005>"), read from their contexts: "Current <1005>", "for every
- * 100 <1030>" (freeze per Magic Power), "ignores 30% of the target's <1060>",
- * Carmilla "steals 6-13 <1999>". `<1998>` is left out: its contexts (Aamon's
- * lost HP, Belerick's max HP) do not settle it.
+ * Attribute placeholders left unexpanded in official texts ("<1005>"), read from their contexts.
+ * `<1998>` is left out: its contexts do not settle it.
  */
 const ATTRIBUTE_CODES = {
   1005: "HP",
@@ -42,10 +22,8 @@ const ATTRIBUTE_CODES = {
 };
 
 /**
- * True when an official text cannot be shown as it is: an attribute
- * placeholder no one could read, or a damage with its base value missing
- * ("dealing (+100% Total Physical Attack)", Tigreal's Sacred Hammer). The
- * wiki's text is then preferred.
+ * Unreadable placeholder or damage missing its base value ("dealing (+100% Total Physical Attack)"):
+ * the wiki's text is then preferred.
  */
 export function officialTextDefective(raw) {
   const text = String(raw ?? "");
@@ -76,10 +54,7 @@ const numbers = (text) =>
     .map((v) => Number(v.trim()))
     .filter((n, _, all) => all.length > 0 && Number.isFinite(n));
 
-/**
- * "CD: 3.5   Energy Cost: 12" → { cooldown: [3.5], cost: [12] }. The sheet gives
- * one value, the first level's; a field it does not give is left out.
- */
+/** "CD: 3.5   Energy Cost: 12" → { cooldown: [3.5], cost: [12] } (first level only). */
 export function parseCooldownCost(text) {
   const out = {};
   const cd = /CD\s*:\s*(\d+(?:\.\d+)?)/i.exec(String(text ?? ""));
@@ -89,10 +64,7 @@ export function parseCooldownCost(text) {
   return out;
 }
 
-/**
- * Per-level values of a wiki field ("9.0 / 8.5 / 8.0"), or null when the
- * field holds anything but numbers.
- */
+/** "9.0 / 8.5 / 8.0" → numbers, or null if anything else. */
 export function levelValues(text) {
   const raw = String(text ?? "").trim();
   if (!raw || !/^\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)*$/.test(raw)) return null;
@@ -100,11 +72,7 @@ export function levelValues(text) {
   return list.length ? list : null;
 }
 
-/**
- * Skills of an official sheet (`hero.data` of the API), every form included,
- * in order. `group` is the form: 0 for the base kit, then the transformed
- * ones (Lunox's Order and Chaos, Beatrix's guns…).
- */
+/** Every form included; `group` 0 is the base kit, then transformed forms (Lunox, Beatrix…). */
 export function officialSkills(sheet) {
   return (sheet?.heroskilllist ?? []).flatMap((g, group) =>
     (g?.skilllist ?? []).map((s) => ({
@@ -122,11 +90,6 @@ export function officialSkills(sheet) {
 
 const SLOTS = 4;
 
-/**
- * The official skill of each slot, or null. `wiki` is the list of the
- * hero page (one entry per slot, null for an empty one), `official` that of
- * `officialSkills`.
- */
 export function matchOfficial(wiki, official) {
   const base = (official ?? []).filter((s) => s.group === 0 && s.name);
   const byName = new Map(base.map((s) => [key(s.name), s]));
@@ -142,11 +105,7 @@ export function matchOfficial(wiki, official) {
   return out;
 }
 
-/**
- * Final skills of a hero: one entry per slot, `{ name, description,
- * cooldown?, cost? }`, or null for a slot no source fills. `previous` is the
- * list of the last sync, the last resort when both sources fail.
- */
+/** One entry per slot, null when no source fills it; `previous` (last sync) is the last resort. */
 export function mergeSkills({ wiki = [], official = [], previous = [] } = {}) {
   const matched = matchOfficial(wiki, official);
   const list = [];

@@ -15,12 +15,8 @@ import { GET as spellsGET } from "@/app/api/v1/spells/route";
 import { counters, patches } from "@/lib/data";
 
 /**
- * The Discord bot reads the public API with its own schemas
- * (`bot/src/site/game-data.ts`). Here the bot's real client talks to the
- * site's real route handlers, through a fetch that dispatches by path: an
- * endpoint the bot asks for and the site does not serve, or a shape that
- * drifted, fails here instead of in production (four lists once answered
- * 404 and the commands silently fell back to links).
+ * The bot's real client against the site's real route handlers: a missing endpoint or a drifted
+ * shape fails here instead of in production (four lists once answered 404 silently).
  */
 
 /** A route handler, given the request and the path's captured parameter, if any. */

@@ -14,10 +14,7 @@ import { HeroTagsInput, type HeroOption } from "./hero-tags-input";
 import { QUIET } from "./post-actions";
 import { refusal, send } from "./request";
 
-/**
- * The player's own "looking for teammates" card: one per account, listed
- * for 7 days from each save. Folded behind a button until asked for.
- */
+/** One per account, listed for 7 days from each save. */
 
 export interface OwnCard {
   region: string;

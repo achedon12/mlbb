@@ -2,12 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { StateSession } from "@/lib/session";
 import type { Profile } from "@/lib/mlbb-auth";
 
-/**
- * What the header learns from `/api/session`: a game session, even one whose
- * profile the login service cannot give right now, is `connected` (so the
- * header leads to the account page); a Discord login alone gives its name.
- * A known game profile also gives its rank and level (the home's member block).
- */
+/** A game session is `connected` even when the login service cannot give its profile right now. */
 
 const state = {
   session: { state: "missing" } as StateSession,

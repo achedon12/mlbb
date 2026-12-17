@@ -27,17 +27,9 @@ import { useLocale, useT } from "@/i18n/provider";
 import { keySearch, cn } from "@/lib/utils";
 
 /**
- * Item catalogue.
- *
- * A dense grid of icons rather than stacked cards: we compare
- * items, and comparing means seeing them together. The full detail opens
- * in a side panel, which avoids repeating ten lines of statistics
- * on every thumbnail. Each item also has its own page, rendered on the server.
- *
- * A hundred and thirteen thumbnails is five screens of a phone: only the
- * slice the address names is shown (`/items/page/3`, prerendered by the
- * server), three to a row below `sm`, and a change of filter goes back to the
- * first page — the third page of eight results holds nothing.
+ * Dense icon grid for comparison; detail opens in a side panel. Only the page
+ * the address names is shown (`/items/page/3`); a filter change goes back to
+ * page one.
  */
 export type { PreviewItem };
 
@@ -50,21 +42,12 @@ export interface HeroThumb {
   icon: string | null;
 }
 
-/**
- * The catalogue seen from recipes and builds: each item by name,
- * what it is used to craft, and the heroes who pick it.
- */
 interface Catalog extends CatalogRecipes {
   usedBy: Record<string, string[]>;
   heroes: Record<string, HeroThumb>;
 }
 
-/**
- * Changes the open item.
- *
- * `replaceState` does not fire `hashchange`: so we dispatch it ourselves,
- * otherwise the display would not follow the address change.
- */
+/** `replaceState` does not fire `hashchange`, so it is dispatched by hand. */
 function select(slug: string | null) {
   history.replaceState(null, "", slug ? `#${slug}` : window.location.pathname);
   window.dispatchEvent(new HashChangeEvent("hashchange"));
@@ -105,12 +88,8 @@ export function ItemList({
   const slugsKnown = useMemo(() => new Set(items.map((o) => o.slug)), [items]);
 
   /**
-   * The open item is designated by the address, not by local state.
-   *
-   * Hero page builds link here with an anchor, for example
-   * `/items#bloodlust-axe`. Making the address the single source avoids having
-   * to sync two truths: the incoming link, the selection and the shareable
-   * link all describe the same thing.
+   * The address is the single source of the open item: hero page builds link
+   * here with an anchor (`/items#bloodlust-axe`).
    */
   const anchor = useSyncExternalStore(
     (refresh) => {
@@ -298,9 +277,8 @@ export function ItemList({
                       {o.name}
                     </span>
                     {o.price !== null && (
-                      // The unit is spelled out: a bare number under
-                      // an item icon reads as a level or a quantity,
-                      // not as a price.
+                      // Unit spelled out: a bare number under an icon reads as
+                      // a level or quantity.
                       <span className="mt-auto text-xs tabular-nums text-gold-400">
                         {o.price.toLocaleString(LOCALE_INTL[locale])} {t("pages.itemsList.gold")}
                       </span>
@@ -331,10 +309,6 @@ export function ItemList({
         </aside>
       </div>
 
-      {/*
-        On mobile, the card slides up as a drawer from the bottom: no need to
-        scroll down past a grid of a hundred items to read it.
-      */}
       {item && (
         <Drawer title={item.name} onClose={closeItem} labelClose={t("pages.itemsList.close")}>
           <ItemSheet item={item} catalog={catalog} withoutFrame />
@@ -344,11 +318,6 @@ export function ItemList({
   );
 }
 
-/**
- * Detailed item card, shared by the side column and the drawer: the item
- * large on its panel, the éclat crossing it as it is chosen, then its stats,
- * the heroes who carry it and its recipe.
- */
 function ItemSheet({
   item,
   catalog,

@@ -4,13 +4,9 @@ import type { ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
 
 /**
- * Counts the clicks of a block in one listener: a link carrying `data-track`
- * (the action, "Hero opened", "Also see"…) and `data-track-name` (its
- * subject, a hero slug, a tool) files an event in `category`. The blocks
- * inside stay server components: only two attributes travel per link, not a
- * client component each.
- *
- * `display: contents`: the wrapper adds no box to the layout.
+ * One delegated listener for a block: links carry `data-track` and
+ * `data-track-name`, so inner blocks stay server components. `display:
+ * contents` adds no box.
  */
 export function ClickTrack({ category, children }: { category: string; children: ReactNode }) {
   return (

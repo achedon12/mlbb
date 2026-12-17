@@ -7,20 +7,11 @@ import {
   type SkinCatalog,
 } from "./skin-catalog";
 
-/**
- * Value of a collection: what the heroes and skins a player has ticked cost,
- * at the in-game shop price. Nothing else: the rough account estimate, with
- * its resale range and its warning about Moonton's terms, is a separate tool
- * (`account-value.ts`). Data-free module, importable by a client component.
- *
- * A hero's price is that of their original skin, which comes with them.
- * Many are bought with diamonds or battle points: the diamond total only
- * counts diamond prices, battle points are summed separately.
- */
+/** Shop prices only; battle points are summed apart from diamonds. Data-free, so a client component can import it. */
 
 export interface Ownership {
   heros: ReadonlySet<string>;
-  /** Skin IDs, excluding original skins (carried by `heros`). */
+  /** Original skins are carried by `heros`. */
   skins: ReadonlySet<string>;
 }
 
@@ -33,37 +24,28 @@ export interface RowSummary {
 export interface Summary {
   heroes: RowSummary & {
     battlePoints: number;
-    /** Owned heroes with no diamond price (battle points, fragments…). */
     withoutDiamond: number;
   };
   skins: RowSummary & {
-    /** Owned skins with no diamond price: event, draw, StarLight, pass. */
     withoutDiamond: number;
-    /** Other currencies of owned skins (magic cores, gems…), excluding diamonds. */
     others: Partial<Record<Currency, number>>;
   };
-  /** Heroes and skins, in diamonds. */
   diamonds: number;
   byRarity: (RowSummary & { rank: number })[];
   bySeries: (RowSummary & { series: string })[];
   plusRare: SkinCatalog[];
 }
 
-/** Skins that can be ticked: released or already in the shop, excluding original and announced skins. */
 export const skinsCollectible = (c: Catalog) => c.skins.filter((s) => !isOrigin(s) && s.availability !== "Upcoming");
 
-/** Original skin of each hero: it carries the hero's price. */
+/** It carries the hero's price. */
 export function originsByHero(c: Catalog): Map<string, SkinCatalog> {
   const m = new Map<string, SkinCatalog>();
   for (const s of c.skins) if (isOrigin(s) && !m.has(s.hero)) m.set(s.hero, s);
   return m;
 }
 
-/**
- * From rarest to most common: rarity, then limited edition, then smallest
- * series, then oldest. The first in the list is the collection's
- * centerpiece.
- */
+/** The first in the list is the collection's centerpiece. */
 export function compareRarity(runLength: ReadonlyMap<string, number>) {
   const size = (s: SkinCatalog) => (s.series ? (runLength.get(s.series) ?? Infinity) : Infinity);
   const keyDate = (s: SkinCatalog) => (readRelease(s.release) ? s.release! : "9999");
@@ -124,7 +106,6 @@ export function summaryCollection(c: Catalog, p: Ownership, rareCount = 6): Summ
     skins,
     diamonds: heroes.diamonds + skins.diamonds,
     byRarity: [...byRarity.values()].sort((a, b) => b.rank - a.rank),
-    // Started series first, by completion rate; then the largest.
     bySeries: [...bySeries.values()].sort(
       (a, b) =>
         Number(b.owned > 0) - Number(a.owned > 0) ||
@@ -136,10 +117,7 @@ export function summaryCollection(c: Catalog, p: Ownership, rareCount = 6): Summ
   };
 }
 
-/**
- * Price coverage of the catalogue, to state honestly what the total counts:
- * heroes and skins priced in diamonds, and the rest.
- */
+/** So the page can state honestly what the total counts. */
 export function coveragePrice(c: Catalog) {
   const origins = originsByHero(c);
   const skins = skinsCollectible(c);
@@ -152,8 +130,6 @@ export function coveragePrice(c: Catalog) {
   };
 }
 
-// ── Local save ─────────────────────────────────────────────────────
-
 export const KEY_COLLECTION = "mlbbdex:collection";
 
 export interface StoredOwnership {
@@ -161,7 +137,7 @@ export interface StoredOwnership {
   skins: string[];
 }
 
-/** Reads the save back; a corrupted or differently shaped value yields an empty collection. */
+/** A corrupted or differently shaped value yields an empty collection. */
 export function readOwnership(raw: string | null): StoredOwnership {
   const empty = { heros: [], skins: [] };
   if (!raw) return empty;

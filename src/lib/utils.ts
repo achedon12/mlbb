@@ -6,16 +6,7 @@ export function cn(...entries: ClassValue[]): string {
   return twMerge(clsx(entries));
 }
 
-/**
- * Rebuilds a per-key record by transforming each value, keeping the keys.
- *
- * Preferred over `Object.fromEntries(Object.entries(x).map(([k, v]) => [k, f(v)]))`:
- * that expression is typed `any` (the callback returns an array, not a tuple),
- * so a value built with the wrong shape reaches a typed prop without a single
- * error — the per-rank rates of the hero page were rendered as `NaN %` that
- * way. Here the result keeps the source keys, and the shape is checked where
- * it is consumed.
- */
+/** Rebuilds a per-key record by transforming each value, keeping the keys. */
 export function mapValues<K extends PropertyKey, V, W>(
   source: Partial<Record<K, V>>,
   transform: (value: V, key: K) => W,
@@ -42,9 +33,8 @@ export function formatShortDate(iso: string, locale = "fr-FR"): string {
 
 /**
  * Comparison key of a skin name. The wiki legend and the data module do not
- * always agree on casing or punctuation: "Vessel Of
- * Deceit" and "Vessel of Deceit" refer to the same skin. Same rule as
- * `scripts/gallery.mjs`.
+ * always agree on casing or punctuation: "Vessel Of Deceit" and "Vessel of
+ * Deceit" refer to the same skin. Same rule as `scripts/gallery.mjs`.
  */
 export function normalizeNameSkin(name: string): string {
   return keySearch(name.replace(/\(.*?\)/g, ""))

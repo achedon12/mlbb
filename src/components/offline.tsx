@@ -6,15 +6,9 @@ import { useLocale, useT } from "@/i18n/provider";
 import { afterLoad } from "@/lib/idle";
 
 /**
- * Offline browsing.
- *
- * Registers the service worker (`public/sw.js`) and hands it the main
- * sections of the current locale, so they stay readable offline from the
- * first visit. Detail pages are only kept once viewed: all 133 up front
- * would weigh tens of megabytes.
- *
- * Without a network, a banner says so. In development nothing is
- * registered: a page cache got in the way of hot reload.
+ * Registers `public/sw.js` and hands it the main sections, readable offline
+ * from the first visit. Detail pages are kept only once viewed. Nothing is
+ * registered in development: the cache broke hot reload.
  */
 const SECTIONS = ["", "/heroes", "/tier-list", "/items", "/emblems", "/draft", "/compare", "/game-modes", "/patch-notes", "/news"];
 
@@ -32,9 +26,8 @@ export function Offline() {
   const locale = useLocale();
   const online = useSyncExternalStore(subscribe, () => navigator.onLine, () => true);
 
-  // Not before the page has loaded: on a first visit the worker's install
-  // fetches the offline pages and the prewarm ten sections, which would share
-  // a phone's bandwidth with the page's own art and scripts.
+  // Waits for load: the worker's install would otherwise share a phone's
+  // bandwidth with the page's art and scripts.
   useEffect(() => {
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
     return afterLoad(() => {

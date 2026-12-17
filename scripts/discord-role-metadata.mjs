@@ -1,20 +1,7 @@
 /**
- * Registers the Discord Linked Roles fields of the MLBBDex app: what a
- * server admin can put a condition on when creating a linked role.
- *
- *     npm run discord:role-metadata              register (replaces the app's fields)
- *     npm run discord:role-metadata -- --check   print the fields Discord has, change nothing
- *     npm run discord:role-metadata -- --dry-run print what would be sent, no call
- *
- * Reads DISCORD_TOKEN (the bot token) and DISCORD_CLIENT_ID from the
- * environment, or from `.env` through the npm script. The token is only
- * ever sent to Discord, in the Authorization header: never printed, not even
- * in an error. Once, and again after any change to
- * `src/lib/linked-roles/schema.json` (the site reads the same file to build
- * the values it pushes for each player).
- *
- * `PUT /applications/{id}/role-connections/metadata` replaces the whole
- * list: a field left out is deleted, with the conditions on it.
+ * Registers the Discord Linked Roles fields of the app (flags: --check, --dry-run).
+ * The token is only ever sent to Discord, never printed. The PUT replaces the whole list: a field left
+ * out is deleted along with the conditions on it.
  */
 import { readFile } from "node:fs/promises";
 

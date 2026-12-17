@@ -2,11 +2,7 @@ import { LightImage } from "@/components/light-image";
 import Link from "@/components/link";
 import { cn } from "@/lib/utils";
 
-/**
- * Chip styling, reused by links that play the same role. A finger-sized
- * target: 40 px high (36 px for the dense ones) with a pointer, 44 px on a
- * phone, the label centred whatever the height.
- */
+/** Finger-sized target: 40 px (36 px dense), 44 px on a phone. */
 export function classesChip(active: boolean, dense = false) {
   return cn(
     "bevel-sm inline-flex items-center justify-center font-medium transition-[background-color,color,transform] active:translate-y-px max-sm:min-h-11",
@@ -18,9 +14,8 @@ export function classesChip(active: boolean, dense = false) {
 }
 
 /**
- * Emblem shown inside a chip. Purely decorative: the chip's own text names
- * the rank or the role, and a second reading of the same word helps no one.
- * Fixed size, so a chip keeps its height while the image loads.
+ * Decorative: the chip's text already names it. Fixed size so the chip keeps
+ * its height while loading.
  */
 export function ChipEmblem({ src, dense = false }: { src: string; dense?: boolean }) {
   const size = dense ? 16 : 20;
@@ -29,12 +24,6 @@ export function ChipEmblem({ src, dense = false }: { src: string; dense?: boolea
   );
 }
 
-/**
- * Filter button: gold when active, outlined otherwise. The same everywhere —
- * rank, lane, role, category, sort — so a filter is recognisable from one
- * page to the next. A rank or a role carries its emblem, recognised before
- * its name is read.
- */
 export function Chip({
   active,
   onClick,
@@ -62,10 +51,7 @@ export function Chip({
   );
 }
 
-/**
- * Chip that is a link: the tier list of a rank, the statistics of a rank —
- * filters that have an address of their own, which crawlers must follow.
- */
+/** A filter with its own address, which crawlers must follow. */
 export function LinkChip({
   href,
   label,

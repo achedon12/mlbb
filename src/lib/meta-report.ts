@@ -2,11 +2,9 @@ import { variationWeek, type WinStreak } from "./trends";
 import type { HeroAdjustment, Tier, AdjustmentType } from "./types";
 
 /**
- * Computations for the weekly meta report and the patch summary.
- *
- * Pure functions: the tier list rule (score, tier) is supplied by the caller,
- * just as the history is to `impactsOfPatch`. Tests pass a simplified version,
- * without reading game data.
+ * Computations for the weekly meta report and the patch summary. Pure
+ * functions: the tier list rule (score, tier) is supplied by the caller, just
+ * as the history is to `impactsOfPatch`.
  */
 
 const ORDER: Tier[] = ["S+", "S", "A", "B", "C"];
@@ -31,14 +29,9 @@ export interface ChangeTier {
 }
 
 /**
- * Heroes that changed tier within a week. Today's score and the D-7 score
- * are recomputed from the daily series, using the tier list rule, with the
+ * Heroes that changed tier within a week. Today's score and the D-7 score are
+ * recomputed from the daily series, using the tier list rule, with the
  * tolerance of `variationWeek` for missing days.
- *
- * Series are rounded to one decimal, the ranking is not: a hero sitting on a
- * boundary could change tier from one source to the other without anything
- * having moved. A change is therefore kept only if today's recomputed tier
- * matches the one in the displayed tier list.
  */
 export function changesOfTier(
   entries: { slug: string; series?: SeriesTier | null; tierCurrent?: Tier | null }[],

@@ -12,7 +12,6 @@ import { liveReport, sourcesReport, trafficReport, type Row } from "@/lib/admin/
 import { sitePeriod, type SitePeriod } from "@/lib/admin/period";
 import { relativeChange } from "@/lib/bot/stats";
 
-/** Site admin panel: how many come, whether they come back, from where and on what. */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -51,7 +50,6 @@ export default async function SiteAudiencePage({ params, searchParams }: Params)
 
 type Common = { t: T; f: AdminFormat; locale: Locale; period: SitePeriod };
 
-/** Left out when it cannot be read: the traffic below says why. */
 async function Live({ t, f, locale }: Omit<Common, "period">) {
   const live = await liveReport();
   if (!live.ok) return null;
@@ -119,7 +117,6 @@ const CHANNELS = ["direct", "search", "website", "campaign", "social"];
 
 async function Sources({ t, f, locale, period }: Common) {
   const report = await sourcesReport(period);
-  // Same source as the traffic above, which has already said what is wrong.
   if (!report.ok) return null;
   const { channels, referrers, countries, devices, browsers } = report.data;
   const shares = (title: string, rows: Row[] | null, label: (id: string) => string) => (

@@ -4,13 +4,7 @@ import visuals from "@/data/game/visuals.json";
 import { itemsFor } from "@/lib/data";
 import { itemFinder } from "@/lib/item-names";
 
-/**
- * Item in a build's purchase order.
- *
- * The image matters more than the name: in game, players recognise their items by
- * their icon. The name stays shown below for those who do not know them yet,
- * and the whole thing links to the item page.
- */
+/** Players recognise items by their icon, so the image comes first. */
 const IMAGES = visuals.items as Record<string, string>;
 const findItem = itemFinder(itemsFor("en"));
 

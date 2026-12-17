@@ -5,23 +5,13 @@ import { ADJUSTMENT_DIRECTIONS, groupAdjustments, type AdjustmentDirection } fro
 import type { DetailedPatch } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-/**
- * Visual pieces of the patch pages (hub, version, Advance server): the art a
- * patch is shown with, and its balance as big counters in the colours of the
- * direction — ally blue for buffs, enemy red for nerfs, chalk for the plain
- * adjustments.
- */
-
 export const DIRECTION_TONE: Record<AdjustmentDirection, { text: string; bar: string; Icon: typeof TrendingUp }> = {
   buff: { text: "text-azure-400", bar: "bg-azure-400", Icon: TrendingUp },
   nerf: { text: "text-blood-400", bar: "bg-blood-400", Icon: TrendingDown },
   adjust: { text: "text-chalk-300", bar: "bg-chalk-400", Icon: Minus },
 };
 
-/**
- * The artwork a patch is shown with: its new hero when it has one, then its
- * first buffed hero, then any hero it changes.
- */
+/** Its new hero, else its first buffed hero, else any hero it changes. */
 export function patchArt(
   patch: Pick<DetailedPatch, "newHeroes" | "adjustments">,
   /** Heroes already shown nearby (a list of patches): skipped when another one fits. */
@@ -39,10 +29,6 @@ export function patchArt(
   return found;
 }
 
-/**
- * Heroes per direction as figures: "6 buffed · 3 nerfed · 4 adjusted", the
- * figure in the display face, coloured by direction.
- */
 export function BalanceFigures({
   balance,
   t,

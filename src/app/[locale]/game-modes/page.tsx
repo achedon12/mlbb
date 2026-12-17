@@ -54,11 +54,6 @@ export default async function GameModesPage({ params }: { params: Promise<{ loca
       />
 
       <div className="page-wrap py-10 sm:py-14">
-        {/*
-          Each mode as a poster: its own artwork shown whole on the right,
-          its name in the display face. The first, Classic — the rules every
-          other mode starts from — takes the full width.
-        */}
         <ul className={cn("grid gap-3 sm:gap-4 lg:grid-cols-2", motion.rise)}>
           {list.map((mode, i) => {
             const lead = i === 0;

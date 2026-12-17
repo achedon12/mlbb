@@ -7,11 +7,6 @@ import type { Entry } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 import "./tools.css";
 
-/**
- * One tool of the menu: its hero's artwork as the cover, the name over it in
- * the display face, the promise in a line and the way in. The marquee card is
- * taller; a game's card has Dex in its corner, in the game's pose.
- */
 export function ArcadeCard({
   entry: { href, icon: Icon },
   label,

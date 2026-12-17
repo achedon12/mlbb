@@ -15,12 +15,8 @@ import { readableRank } from "@/lib/ranks";
 import { readSession, signedIn, type Session } from "@/lib/session-client";
 
 /**
- * "Your day", at the top of the home page for a signed-in member: the name,
- * rank and level of the game account, the daily games streak and the games
- * not finished today, each one tap away. All read in the browser (the
- * session the header already asks for, the games' own memory): the page
- * itself stays the same static page for everyone, and an anonymous visitor
- * gets nothing here. A tap is filed as "Member day open" in "Return".
+ * All read in the browser, so the page stays static for everyone; anonymous
+ * visitors get nothing.
  */
 export function MemberDay() {
   const t = useT();

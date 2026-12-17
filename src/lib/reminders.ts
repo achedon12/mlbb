@@ -3,12 +3,7 @@ import { SERVER_OFFSET_MIN } from "./server-time";
 
 /**
  * Reminders for upcoming months of skins and events: the side-effect-free part.
- *
- * A reminder targets a month ("2026-12"). Each month opens on the 1st at
- * 00:00 server time: the StarLight skin of the month arrives then, and the
- * month's events follow. That instant is what the calendar file and the push
- * notification point at. Pure module: the browser button, the calendar route
- * and the push storage all read it.
+ * A reminder targets a month ("2026-12").
  */
 
 const MINUTE = 60_000;

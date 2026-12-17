@@ -5,12 +5,7 @@ import heroes from "@/data/game/heroes.json";
 import storiesEn from "@/data/game/stories/en.json";
 import storiesFr from "@/data/game/stories/fr.json";
 
-/**
- * Hand-written French stories for heroes g to m (content/fr/lore/<slug>.json):
- * each file parses, names a real hero, only uses the generated entry's keys
- * and keeps the English structure (paragraph count, heading positions, list
- * lengths), which the site relies on to line lists up with the English ones.
- */
+/** Files must keep the English structure (paragraphs, headings, list lengths): the site lines lists up with it. */
 
 type Entry = Record<string, unknown> & {
   lore?: string[];

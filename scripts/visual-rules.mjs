@@ -1,18 +1,10 @@
 /**
- * Rules telling a final, official visual from one the site must not show
- * as such: a pre-release or altered file, a picture of the wrong size or
- * shape, a duplicate. Shared by the audit (`visual-audit.mjs`), the site
- * (`src/lib/listed.ts`) and the tests; the sync keeps its own checks on the
- * wiki's file pages (`gallery.mjs`), which see more than a file name.
+ * Rules telling a final official visual from a pre-release, altered, misshapen or duplicate one. Shared by
+ * the audit, the site (`src/lib/listed.ts`) and the tests.
  */
 import { ARTWORK_MIN_WIDTH, alteredArtwork, isProvisionalFile, isWithheldArtwork } from "./gallery.mjs";
 
-/**
- * Expected shape of each kind of visual, width over height, and the smallest
- * width an official file of that kind has. Full-size artworks are 16:9 (see
- * `ARTWORK_RATIO` in `gallery.mjs`); shop portraits are drawn 240 x 390 or a
- * multiple of it (0.62); icons are square.
- */
+/** Width/height ratio and minimum width per kind: artworks 16:9, portraits 240 x 390 (0.62), icons square. */
 export const VISUAL_SHAPES = {
   artwork: { ratio: [1.5, 2.1], minWidth: ARTWORK_MIN_WIDTH },
   portrait: { ratio: [0.5, 0.75], minWidth: 180 },
@@ -31,12 +23,7 @@ export function visualKind(path) {
 /** Hero slug of a hero visual's path ("/visuels/heros/<slug>/…"), or "". */
 export const heroOfPath = (path) => String(path).match(/\/heros\/([^/]+)\//)?.[1] ?? "";
 
-/**
- * Why a picture of `kind` is not the official file, from its size: "low-resolution"
- * (narrower than any official file of that kind), "ratio" (another shape: a
- * crop, a stretched or a resized copy), or null. Unknown sizes are not held
- * against it.
- */
+/** "low-resolution", "ratio" or null; unknown sizes are not held against it. */
 export function shapeIssue(kind, width, height) {
   const shape = VISUAL_SHAPES[kind];
   if (!shape || !width || !height) return null;
@@ -47,17 +34,8 @@ export function shapeIssue(kind, width, height) {
 }
 
 /**
- * The categories a hero visual falls into, most serious first. `source` is
- * the manifest entry (`visual-sources.json`: wiki file, SHA-1, upload date),
- * `width` and `height` those of the local file. Each category is one of:
- *
- * - `pre-release`: the wiki file is marked as unreleased, leaked, from the
- *   advanced or test server, a concept, a draft, a teaser (`isProvisionalFile`);
- * - `altered`: an edit, a crop, an upscale, a screenshot, a watermarked or fan
- *   copy, an older version (`alteredArtwork`, full-size artwork only);
- * - `withheld`: on the hand-checked list (`WITHHELD_ARTWORKS`);
- * - `ratio`, `low-resolution`: see `shapeIssue`;
- * - `unknown-source`: no manifest entry, the file's origin cannot be checked.
+ * Issue categories, most serious first: `pre-release`, `altered`, `withheld`, `ratio`, `low-resolution`,
+ * `unknown-source` (no manifest entry).
  */
 export function visualIssues({ path, source, width, height }) {
   const kind = visualKind(path);
@@ -73,29 +51,18 @@ export function visualIssues({ path, source, width, height }) {
 }
 
 /**
- * Days after its upload during which an artwork no catalogue skin claims is
- * held as provisional: the wiki puts a skin's artwork up ahead of its
- * release (advanced server, announcement), and often replaces it with the
- * final file within weeks (Bruno's "The Protector", September 2026). Past
- * that, a lone artwork is an older skin the catalogue lacks or spells
- * otherwise ("Stellar Briliance").
+ * An unclaimed artwork is provisional this long after upload: the wiki often replaces pre-release
+ * artworks within weeks; older ones are skins the catalogue lacks or misspells.
  */
 export const PROVISIONAL_DAYS = 60;
 
-/**
- * Whether a lone artwork, uploaded at `timestamp` (ISO, from the manifest),
- * is provisional at `now`: recent, or of unknown upload date.
- */
+/** Recent, or of unknown upload date. */
 export function isProvisionalUpload(timestamp, now = Date.now()) {
   const uploaded = Date.parse(timestamp ?? "");
   return Number.isNaN(uploaded) || now - uploaded < PROVISIONAL_DAYS * 86_400_000;
 }
 
-/**
- * Sets of paths that show the same picture: same SHA-1 on the wiki, or same
- * bytes on disk (`hash`). `entries` holds `{ path, sha1, hash }`; returns the
- * groups of two paths or more.
- */
+/** Groups of 2+ paths with the same wiki SHA-1 or the same bytes on disk. */
 export function duplicateGroups(entries) {
   const groups = new Map();
   for (const e of entries) {

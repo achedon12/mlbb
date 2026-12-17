@@ -9,11 +9,8 @@ import type { TempVoiceHubView } from "@/lib/bot/temp-voice";
 import { cn } from "@/lib/utils";
 
 /**
- * "Temporary voice channels" part of a server's dashboard ("join to
- * create"): the voice channels that act as hubs, each with the user limit
- * and the name of the channels it creates. Saved on its own, every hub at
- * once (`/api/discord/guilds/<id>/temp-voice`); the save checks again with
- * the bot that each hub is one of the server's voice channels.
+ * Saved on its own (`/api/discord/guilds/<id>/temp-voice`); the save checks
+ * with the bot that each hub is a voice channel of the server.
  */
 
 type VoiceChannel = { id: string; name: string; category: string | null };

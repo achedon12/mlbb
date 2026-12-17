@@ -1,14 +1,7 @@
 import type { APIRequestContext, Page } from "@playwright/test";
 import { expect, test } from "./visitor";
 
-/**
- * Account and community, signed out, ahead of a redesign. The game's login
- * cannot run in a test (the code is sent by Moonton), so only the first
- * step's checks are covered. The forum and the teammate finder need the
- * bot's database: without one (continuous integration), the pages must say
- * so; with one holding at least a thread and a card, the signed-out views
- * are covered too. Roles, labels and accessible names only.
- */
+/** The game's login cannot run in a test; the forum and teammate finder need the bot's database (absent in CI). */
 
 /** Whether this server has a database: the error reports open with it. */
 async function hasDatabase(request: APIRequestContext): Promise<boolean> {

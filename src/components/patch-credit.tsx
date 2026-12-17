@@ -6,12 +6,7 @@ import { esportsSource } from "@/lib/esports";
 import type { DetailedPatch } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-/**
- * Credit of the patch notes, as their license requires (CC BY-SA): the Fandom
- * wiki for the notes taken from it, Liquipedia (CC BY-SA 3.0, with a link to
- * the page and to the license, as on the esports pages) for the notes, or the
- * hero changes, taken from it.
- */
+/** Credit required by CC BY-SA for notes from the Fandom wiki or Liquipedia. */
 
 type Credited = Pick<DetailedPatch, "version" | "link" | "source" | "liquipedia" | "adjustmentsSource">;
 
@@ -74,11 +69,7 @@ export function PatchCredit({
   );
 }
 
-/**
- * One line for a block that shows patch content away from the notes (the
- * home page, a hero's adjustment history): renders nothing when none of the
- * patches comes from Liquipedia.
- */
+/** Renders nothing when none of the patches comes from Liquipedia. */
 export function LiquipediaPatchNote({ t, patches, className }: { t: T; patches: Credited[]; className?: string }) {
   const credited = patches.filter((p, i) => fromLiquipedia(p) && patches.findIndex((x) => x.version === p.version) === i);
   if (credited.length === 0) return null;

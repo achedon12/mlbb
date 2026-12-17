@@ -46,7 +46,6 @@ export default async function DrawCalculatorPage({ params }: Params) {
     category: "UtilitiesApplication",
   });
   const example = { draws: integer.format(EXAMPLE_DRAWS), p: percent.format(EXAMPLE.chance / 100) };
-  // One entry per wiki page, even when two presets share it.
   const sources = [
     ...new Map(PRESETS.map((p) => [p.source, p.name])).entries(),
     [CRYSTAL_SOURCE, "Crystal of Aurora"] as const,

@@ -5,17 +5,7 @@ import { site, absoluteUrl } from "@/lib/site";
 import { adjustmentsOf } from "@/lib/patch-tracking";
 import type { HeroAdjustment } from "@/lib/types";
 
-/**
- * A hero's RSS feed: its adjustments, patch by patch. Subscribing means
- * being told when your hero changes, without watching the patch notes.
- * One static file per hero and per language; only the labels change
- * from one language to another, the change details coming from the wiki.
- *
- * Each feed is generated on its first request then cached until the next
- * deploy, rather than one file per hero and per language at build time. The
- * address carries a dot, so the proxy does not check the language: the
- * handler does, like the hero.
- */
+/** Rendered on first request then cached. The dotted address skips the proxy: the handler checks the language. */
 export const dynamic = "force-static";
 export const dynamicParams = true;
 
@@ -31,7 +21,6 @@ function escape(text: string): string {
     .replace(/"/g, "&quot;");
 }
 
-/** Detail of an adjustment, in plain HTML: introduction, then section by section. */
 function detail(a: HeroAdjustment): string {
   const intro = a.intro ? `<p>${escape(a.intro)}</p>` : "";
   const sections = a.sections
@@ -47,7 +36,6 @@ function detail(a: HeroAdjustment): string {
       return `<h4>${escape(title)}</h4><ul>${rows}</ul>`;
     })
     .join("");
-  // `]]>` would close the CDATA section.
   return (intro + sections).replaceAll("]]>", "]]&gt;");
 }
 

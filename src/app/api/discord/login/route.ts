@@ -7,13 +7,7 @@ import { seal } from "@/lib/bot/seal";
 import { cookieOptions, OAUTH_COOKIE, OAUTH_PATH, OAUTH_TTL_S, type OAuthPending } from "@/lib/bot/session";
 import { addressOf, limitByMinute } from "@/lib/push-server";
 
-/**
- * Starts the Discord login: a fresh state and PKCE verifier, sealed in a
- * short cookie scoped to `/api/discord`, then off to Discord's consent page.
- * `?locale=` and `?next=dashboard|admin|moderation|community|account|progress` only choose which of
- * the site's own pages the callback returns to; with `community`, `?back=` a
- * community page (checked against `COMMUNITY_RETURN`, dropped otherwise).
- */
+/** Fresh state and PKCE verifier sealed in a short cookie; `?next=`/`?back=` only pick one of the site's own pages. */
 export const dynamic = "force-dynamic";
 
 const allowed = limitByMinute(20);

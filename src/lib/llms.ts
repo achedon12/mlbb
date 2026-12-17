@@ -11,16 +11,9 @@ import { LOCALES, LOCALE_NAME } from "@/i18n/config";
 import { createT } from "@/i18n/translations";
 
 /**
- * `/llms.txt` and `/llms-full.txt`: the site described for language models,
- * in the recommended format (https://llmstxt.org) — an H1 title, a quoted
- * summary, then link sections. In English, the common language of bots; the
- * other languages are listed with their own addresses.
- *
- * The index points to every section; the full file adds the figures
- * themselves (every hero's tier, win rate, counters and most played build,
- * the leaders of each lane and role, the live patch's changes), so that an
- * assistant can answer, and cite, without crawling a hundred pages.
- * Everything is read from the synced data: both files follow the daily sync.
+ * `/llms.txt` and `/llms-full.txt`: the site described for language models, in
+ * the recommended format (https://llmstxt.org) — an H1 title, a quoted summary,
+ * then link sections.
  */
 
 const t = createT("en");

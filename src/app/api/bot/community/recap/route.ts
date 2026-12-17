@@ -7,13 +7,7 @@ import { trendsOf } from "@/lib/evolution";
 import type { Side } from "@/lib/predictions/logic";
 import { isValidDay, shiftDay } from "@/lib/quiz";
 
-/**
- * A server's week, for the bot's Sunday recap: `?guild=&week=YYYY-MM-DD`
- * (its Monday) `&from=&to=` (the week in Paris, epoch ms). Per server: the
- * daily games podium, `/lfg` posts, tickets closed, last week's member
- * count, its weekly challenge winner. For everyone: the best predictors,
- * the most picked hero in ranked.
- */
+/** `week` is the Monday; `from`/`to` bound the week in Paris time (epoch ms). */
 export const dynamic = "force-dynamic";
 
 const WEEK_MS = 8 * 86_400_000;

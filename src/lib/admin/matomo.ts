@@ -4,35 +4,25 @@ import { cachedReport, matomoBulk, MatomoError, type Query, type Report } from "
 import type { Point, SitePeriod } from "./period";
 
 /**
- * The Matomo reports the site's admin panel shows, read and checked: every
- * answer goes through a schema, and a report Matomo could not make (or made
- * in an unknown shape) is null, so that its block says so while the others
- * stand.
- *
- * Rates are computed here from the counts (bounces / visits…), not read: the
- * formatted percentages depend on the instance's settings, and cannot be
- * added up over days.
+ * Rates are computed from the counts: Matomo's formatted percentages depend on settings and cannot be summed
+ * over days.
  */
 
 const PERIOD_TTL = 10 * 60_000;
 const LIVE_TTL = 30_000;
 
-// ── Reading ──────────────────────────────────────────────────────────
-
-/** Matomo writes some numbers as text, and leaves out the zero ones. */
 const count = z
   .union([z.number(), z.string().regex(/^\d+(\.\d+)?$/).transform(Number)])
   .pipe(z.number().min(0))
   .default(0);
 const label = z.union([z.string(), z.number()]).transform((v) => String(v).slice(0, 300));
 
-/** Null when the part is missing or is not what is expected. */
 function read<S extends z.ZodType>(raw: unknown, schema: S): z.infer<S> | null {
   const parsed = schema.safeParse(raw);
   return parsed.success ? parsed.data : null;
 }
 
-/** A report per day: an object by date, whose empty days are `[]`. */
+/** Empty days are `[]`. */
 const perDay = <S extends z.ZodObject>(row: S) =>
   z.record(z.string().regex(/^\d{4}-\d{2}-\d{2}$/), z.union([row, z.array(z.unknown()).length(0).transform(() => null)]));
 
@@ -41,20 +31,17 @@ const returningRow = z.object({ nb_visits_returning: count });
 
 export interface Traffic {
   visits: number;
-  /** Visitors of an average day: Matomo does not tell the same visitor apart over a period of days. */
+  /** Matomo does not tell the same visitor apart over several days. */
   dailyVisitors: number;
   actions: number;
   actionsPerVisit: number;
   bounceRate: number;
-  /** Seconds. */
   averageTime: number;
-  /** Null when the frequency report could not be read. */
   returning: number | null;
 }
 
 type Day = z.infer<typeof summaryRow>;
 
-/** The days from `from` to `to`, summed. */
 export function sumTraffic(days: Record<string, Day | null>, returning: Record<string, { nb_visits_returning: number } | null> | null, from: string, to: string, length: number): Traffic {
   const inside = ([day]: [string, unknown]) => day >= from && day <= to;
   const total = { visits: 0, visitors: 0, actions: 0, bounces: 0, time: 0 };
@@ -86,7 +73,6 @@ const keyOf = (name: string, p: SitePeriod) => `${name}:${p.from}:${p.to}`;
 export interface TrafficReport {
   current: Traffic;
   previous: Traffic;
-  /** Visits a day, first-time and returning apart when known. */
   days: Point[];
 }
 
@@ -112,20 +98,15 @@ export function trafficReport(p: SitePeriod): Promise<Report<TrafficReport>> {
   });
 }
 
-// ── Where visits come from ───────────────────────────────────────────
-
 export interface Row {
-  /** Stable name: Matomo's label, or a code (country, channel, device). */
   id: string;
   visits: number;
-  /** Null when the period before could not be read. */
   previous: number | null;
 }
 
 const visitRows = z.array(z.object({ label, nb_visits: count, code: z.string().max(8).optional(), referrer_type: z.union([z.string(), z.number()]).optional() }));
 type VisitRow = z.infer<typeof visitRows>[number];
 
-/** Rows with their count of the period before, the most visited first. */
 export function compareRows(now: VisitRow[] | null, before: VisitRow[] | null, idOf: (row: VisitRow) => string): Row[] | null {
   if (!now) return null;
   const fold = (rows: VisitRow[]) => {
@@ -137,9 +118,7 @@ export function compareRows(now: VisitRow[] | null, before: VisitRow[] | null, i
   return [...fold(now)].map(([id, visits]) => ({ id, visits, previous: old ? (old.get(id) ?? 0) : null })).sort((a, b) => b.visits - a.visits);
 }
 
-/** Matomo's referrer type numbers. */
 const CHANNELS: Record<string, string> = { 1: "direct", 2: "search", 3: "website", 6: "campaign", 7: "social" };
-/** Matomo's device type names, folded into the ones worth telling apart. */
 const DEVICES: Record<string, string> = { smartphone: "phone", phablet: "phone", "feature phone": "phone", desktop: "desktop", tablet: "tablet" };
 
 export interface SourcesReport {
@@ -175,13 +154,10 @@ export function sourcesReport(p: SitePeriod): Promise<Report<SourcesReport>> {
   });
 }
 
-// ── Pages ────────────────────────────────────────────────────────────
-
 const pageRow = z.object({ label, url: z.string().max(2_000).optional(), nb_visits: count, nb_hits: count, exit_nb_visits: count, sum_time_spent: count });
 const entryRow = z.object({ label, url: z.string().max(2_000).optional(), entry_nb_visits: count, entry_bounce_count: count });
 const keywordRow = z.object({ label, nb_visits: count, nb_hits: count });
 
-/** The path of a page of this site; Matomo's own label for anything else. */
 export function pagePath(row: { label: string; url?: string }): string {
   try {
     const url = new URL(row.url ?? "");
@@ -230,12 +206,10 @@ export function pagesReport(p: SitePeriod): Promise<Report<PagesReport>> {
   });
 }
 
-// ── Events and goals ─────────────────────────────────────────────────
-
 const eventRow = z.object({ label, nb_events: count, subtable: z.array(z.object({ label, nb_events: count })).default([]) });
 const goalList = z.union([
   z.array(z.object({ idgoal: count, name: label })),
-  // Keyed by goal id, on older versions.
+  // Keyed by goal id on older versions.
   z.record(z.string(), z.object({ idgoal: count, name: label })).transform((goals) => Object.values(goals)),
 ]);
 const goalFigures = z.union([z.object({ nb_conversions: count }), z.array(z.unknown()).length(0).transform(() => ({ nb_conversions: 0 }))]);
@@ -245,7 +219,6 @@ export interface EventsReport {
   goals: { id: number; name: string; conversions: number | null; previous: number | null }[] | null;
 }
 
-/** Where the daily games and the quiz file their plays (`trackEvent` in their components). */
 export const GAME_CATEGORIES = ["Daily game", "MLBBdle", "Quiz"];
 
 export function eventsReport(p: SitePeriod): Promise<Report<EventsReport>> {
@@ -266,7 +239,6 @@ export function eventsReport(p: SitePeriod): Promise<Report<EventsReport>> {
             { method: "Goals.get", idGoal: g.idgoal, ...rangeOf(p) },
             { method: "Goals.get", idGoal: g.idgoal, ...previousRangeOf(p) },
           ]),
-          // The events stand without the goals' figures.
         ).catch((): unknown[] => [])
       : [];
     const conversions = (i: number) => read(figures[i], goalFigures)?.nb_conversions ?? null;
@@ -283,8 +255,6 @@ export function eventsReport(p: SitePeriod): Promise<Report<EventsReport>> {
   });
 }
 
-// ── Public API ───────────────────────────────────────────────────────
-
 const viewsRow = z.object({ nb_pageviews: count });
 
 export interface ApiReport {
@@ -294,11 +264,7 @@ export interface ApiReport {
   statuses: { id: string; calls: number }[] | null;
 }
 
-/**
- * Calls of the public API, from the Matomo site that counts them
- * (`api-tracking.ts`): each call is one page view, and one event whose
- * action is the endpoint and whose name is the status.
- */
+/** Each call is one page view plus one event (action: endpoint, name: status). */
 export function apiReport(p: SitePeriod): Promise<Report<ApiReport>> {
   return cachedReport(keyOf("api", p), PERIOD_TTL, async () => {
     const [rawDays, rawEvents] = await matomoBulk("api", [
@@ -326,19 +292,17 @@ export function apiReport(p: SitePeriod): Promise<Report<ApiReport>> {
   });
 }
 
-// ── Now ──────────────────────────────────────────────────────────────
-
 const counters = z.array(z.object({ visitors: count, actions: count })).length(1);
 const today = z.union([z.object({ nb_visits: count }), z.array(z.unknown()).length(0).transform(() => ({ nb_visits: 0 }))]);
 
 export interface LiveReport {
   visitors: number;
   actions: number;
-  /** Visits since midnight, in Matomo's time zone; null when not read. */
+  /** In Matomo's time zone. */
   visitsToday: number | null;
 }
 
-/** The last 30 minutes: counts only, never the visit log (which lists addresses). */
+/** Counts only, never the visit log (which lists addresses). */
 export function liveReport(): Promise<Report<LiveReport>> {
   return cachedReport("live", LIVE_TTL, async () => {
     const [rawNow, rawToday] = await matomoBulk("site", [

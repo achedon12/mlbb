@@ -6,12 +6,7 @@ import { useT } from "@/i18n/provider";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
-/**
- * The account page's sticky row of chips, under the header, as on the hero
- * pages: one chip per section, the one being read lit, the row scrolling
- * sideways on a phone to keep it in view. Plain anchors: without
- * JavaScript, a chip still jumps to its section.
- */
+/** Plain anchors: without JavaScript a chip still jumps to its section. */
 export function AccountHubNav({ sections }: { sections: { id: string; label: string }[] }) {
   const t = useT();
   const [reading, setReading] = useState(sections[0]?.id ?? "");

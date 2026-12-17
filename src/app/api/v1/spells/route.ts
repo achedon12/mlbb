@@ -3,11 +3,6 @@ import { spellSheets, textChoice } from "@/lib/usage-sheets";
 import { battleSpells } from "@/data/emblems";
 import { createT } from "@/i18n/translations";
 
-/**
- * Battle spells, as their pages name them (`/spells/{slug}`): effect,
- * cooldown in seconds and who the spell is for. `?locale=` picks the
- * language (English by default).
- */
 // Reads `?locale=`: a static response would ignore it.
 export const dynamic = "force-dynamic";
 

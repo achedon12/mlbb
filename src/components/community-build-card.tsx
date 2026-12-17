@@ -10,13 +10,8 @@ import type { PublicBuild } from "@/lib/community-builds";
 import { longDate } from "@/lib/freshness";
 
 /**
- * A community build in a list: choices, a stats summary computed on the
- * server, votes, and the way to the simulator. Server component: the only
- * script it brings is the vote button.
- *
- * Title, notes and author name are user text: rendered as React text nodes,
- * never as HTML. The card is a bevelled night surface, no frame; with the
- * hero shown, its portrait runs down the left side and zooms a little on hover.
+ * Server component: the only script is the vote button. Title, notes and author
+ * are user text, rendered as text nodes, never HTML.
  */
 
 const SUMMARY: StatKey[] = ["hp", "physicalAttack", "magicPower", "physicalDefense", "magicDefense", "cooldownReduction"];

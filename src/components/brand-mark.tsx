@@ -1,17 +1,9 @@
 import { cn } from "@/lib/utils";
 
 /**
- * The site's mark and wordmark, in one place: the logo drawn by hand lives
- * in `public/brand/` (the emblem: the base crystal, half blue, half red, in a
- * winged gold crest; see `docs/logo-brief.md`), and replacing its files
- * there changes it everywhere.
- *
- * The mark is a plain `<img>`: an SVG gains nothing from the image
- * optimiser, and its fixed size reserves its room before it loads. The
- * wordmark is text in the display face ("MLBB" in chalk, "DEX" in gold),
- * so it stays sharp and costs no request. The whole is decorative next to a
- * link that already says the site's name, hence `alt=""` on the mark and
- * the wordmark's text doubling as the link's name.
+ * Logo files live in `public/brand/`. Plain `<img>`: an SVG gains nothing from
+ * the image optimiser. Decorative (`alt=""`): the link already carries the
+ * site's name.
  */
 export function BrandMark({
   size = "md",

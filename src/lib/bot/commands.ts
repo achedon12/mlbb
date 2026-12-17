@@ -1,8 +1,6 @@
 /**
- * The bot's slash commands as the `/bot` page lists them: name and option
- * syntax (as Discord shows them, in English), grouped in the families of
- * the bot's own /help (`bot/src/commands/help.ts`), the description coming
- * from `pages.bot.commands.<name>`. The order is the page's.
+ * Families match the bot's own /help (`bot/src/commands/help.ts`); descriptions come from
+ * `pages.bot.commands.<name>`.
  */
 export const BOT_CATEGORIES = ["heroes", "meta", "news", "games", "tools", "setup"] as const;
 export type BotCategory = (typeof BOT_CATEGORIES)[number];
@@ -38,9 +36,5 @@ export const BOT_COMMANDS: { name: string; options?: string; category: BotCatego
   { name: "about", category: "setup" },
 ];
 
-/**
- * The bot's vote page. discordbotlist.com, where the bot is live: its top.gg
- * page stays a 404 until top.gg approves the listing (both lists send their
- * votes to `/api/bot/votes/*` either way). top.gg lists it by the application id.
- */
+/** The top.gg page stays a 404 until top.gg approves the listing; both lists send votes to `/api/bot/votes/*`. */
 export const voteUrl = () => "https://discordbotlist.com/bots/mlbbdex/upvote";

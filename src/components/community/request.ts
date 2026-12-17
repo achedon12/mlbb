@@ -1,10 +1,7 @@
 import type { T } from "@/i18n/t";
 import { MAX_LINKS, REPLY_BODY_MAX, REPLY_BODY_MIN, THREAD_BODY_MAX, THREAD_BODY_MIN, TITLE_MAX, TITLE_MIN } from "@/lib/community/constants";
 
-/**
- * Browser side of the community routes: one call, and the sentence each
- * refusal turns into. Nothing is retried behind the visitor's back.
- */
+/** Nothing is retried behind the visitor's back. */
 
 export type Answer = { status: number; data: Record<string, unknown> };
 

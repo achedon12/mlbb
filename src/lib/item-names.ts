@@ -2,16 +2,7 @@ import names from "@/data/item-names.json";
 
 /**
  * Item names as the other sources spell them, brought back to the catalogue.
- *
- * The site's item catalogue is the wiki's. The stats API, whose builds and
- * guides the site shows, names some items differently: an old name kept
- * after a renaming ("Athena's Shield", now "Valkyrie's Shield"), boots under
- * another word ("Magic Boots" for "Magic Shoes"), boots carrying a jungle
- * blessing ("Ice Hunter's Tough Boots") or a roaming enchantment ("Demon
- * Boots - Favor", sometimes "Rapid Boots- Conceal"). Every place that turns a
- * name into an item goes through here, so a renaming is written once, in
- * `src/data/item-names.json`. `scripts/items.mjs` mirrors these rules for
- * the sync, which cannot import TypeScript.
+ * The site's item catalogue is the wiki's.
  */
 
 const RENAMED = new Map(Object.entries(names.renamed).map(([from, to]) => [from.toLowerCase(), to]));

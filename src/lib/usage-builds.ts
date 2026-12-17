@@ -2,16 +2,9 @@ import type { BuildPlayed, BuildsHero } from "./data";
 import { MEASURED_RANKS, type MeasuredRank } from "./measured-ranks";
 
 /**
- * Usage of a build choice — item, emblem, spell — read from the builds
- * actually played.
- *
- * Each hero publishes, by lane and by rank, its three most played builds
- * with their share of games (`selection`) and their win rate.
- * Turning these tables around gives what no item page says: who takes
- * this item, in which lane, and with what result.
- *
- * Pure functions, without imported data: tests pass them hand-made
- * builds.
+ * Usage of a build choice — item, emblem, spell — read from the builds actually
+ * played. Each hero publishes, by lane and by rank, its three most played
+ * builds with their share of games (`selection`) and their win rate.
  */
 
 /** Keys of a build for the studied choice type (item slugs, emblem, spell). */
@@ -104,14 +97,8 @@ export interface BuilderRule {
 export type PickRates = Partial<Record<MeasuredRank, Record<string, { pickRate: number } | undefined>>>;
 
 /**
- * For each choice, the heroes that build it the most across several ranks,
- * the most committed first.
- *
- * A hero's selection is the share of its games, in one lane, played with a
- * build containing the choice, averaged over `rule.ranks` (a rank without
- * builds counts as 0). One row per hero, in the lane where that average is
- * highest. Heroes picked too rarely at these ranks (`minPickRate`) and
- * choices marginal for a hero (`minSelection`) are left out.
+ * For each choice, the heroes that build it the most across several ranks, the
+ * most committed first.
  */
 export function buildersByChoice(
   builds: Record<string, BuildsHero>,

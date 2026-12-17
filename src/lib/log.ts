@@ -2,15 +2,9 @@ import { appendFile, mkdir, readdir, unlink } from "node:fs/promises";
 import { join } from "node:path";
 
 /**
- * Server log.
- *
- * Errors always go to standard output — captured by the container — and, when
- * the folder is writable, to a per-day file under `logs/`. Errors are written
- * apart from ordinary events so they can be found at a glance. The log must
- * never interrupt a request: any write failure is swallowed.
- *
- * The day files are deleted once past their retention (`LOG_RETENTION_DAYS`,
- * `startLogRetention`).
+ * Server log. Errors always go to standard output — captured by the container —
+ * and, when the folder is writable, to a per-day file under `logs/`. The log
+ * must never interrupt a request: any write failure is swallowed.
  */
 const FOLDER = process.env.LOGS_DIR ?? "logs";
 
@@ -56,16 +50,8 @@ export function logError(
 const DAY_MS = 24 * 3600 * 1000;
 
 /**
- * How long a day file is kept, in days, counted from the end of its day.
- *
- * - `erreurs-*`: diagnostics (server errors, and the errors browsers report:
- *   message, page, site version, browser). A month is enough to see an
- *   incident through and compare with the weeks before.
- * - `evenements-*`: the security trail as much as the activity — refused
- *   internal calls and admin tokens, moderation and admin actions with the
- *   moderator's Discord id, reports. Six months, the low end of what the
- *   CNIL recommends for security logs (six months to a year): the community
- *   keeps its own moderation log in the database, so the low end is enough.
+ * How long a day file is kept, in days, from the end of its day. `evenements-*`
+ * is the security trail: six months, the low end of the CNIL recommendation.
  */
 export const LOG_RETENTION_DAYS = { erreurs: 30, evenements: 180 } as const;
 

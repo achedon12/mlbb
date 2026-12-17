@@ -3,14 +3,7 @@ import { GAMES_EPOCH, isDailyGame } from "@/lib/daily-games";
 import { dailyPuzzle } from "@/lib/daily-games-data";
 import { dayUtc, isValidDay, shiftDay } from "@/lib/quiz";
 
-/**
- * Puzzle of a daily game for one day (`/daily-games/pick-ban-2026-12-17.json`).
- * The page stays static; the browser asks for the puzzle of its UTC date after
- * mounting. Practice puzzles are served by number (`pick-ban-practice-7.json`).
- * The extension lets the proxy pass it without a language prefix.
- * Served up to tomorrow: a slightly fast clock hits no error, and the days
- * ahead stay secret.
- */
+/** A daily game's puzzle, fetched for the browser's UTC date; served up to tomorrow only, so the days ahead stay secret. */
 export const dynamic = "force-dynamic";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ file: string }> }) {
@@ -27,6 +20,5 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
   if (m[2] < GAMES_EPOCH || m[2] > shiftDay(today, 1)) return new NextResponse(null, { status: 404 });
   const puzzle = dailyPuzzle(m[1], m[2]);
   if (!puzzle) return new NextResponse(null, { status: 404 });
-  // Frozen once its day has come; tomorrow's may still be redrawn by a sync.
   return NextResponse.json(puzzle, { headers: { "Cache-Control": `public, max-age=${m[2] <= today ? 86400 : 600}` } });
 }

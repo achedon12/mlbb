@@ -1,10 +1,6 @@
 /*
- * Motion of the catalogue and guide pages (items, emblems, spells, guides,
- * map, game modes, ranks). Same rules as the rest of the site: one short
- * entrance on the page's main block, the éclat crossing the selected
- * element once, hover lifts. Transforms only for the entrance (the text is
- * painted from the first frame), nothing tied to the scroll, and nothing at
- * all under `prefers-reduced-motion`.
+ * Catalogue page motion: one short entrance, transforms only, nothing under
+ * `prefers-reduced-motion`.
  */
 
 @keyframes rise {

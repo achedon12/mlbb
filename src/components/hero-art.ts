@@ -1,8 +1,8 @@
 import { illustrations } from "@/lib/data";
 
 /**
- * Artwork lookups for the poster pages. Server side only: the artwork
- * catalogue stays out of the client bundles, which receive the paths.
+ * Server only: the artwork catalogue stays out of client bundles, which receive
+ * the paths.
  */
 
 /** A hero's main artwork (the first released one), or null. */

@@ -9,11 +9,7 @@ import { heroesBySlug } from "@/lib/data";
 import { tournamentStatus, type Tournament } from "@/lib/esports";
 import { cn } from "@/lib/utils";
 
-/**
- * The broadcast pieces of the esports pages: a team's crest (the site has no
- * team logos, so a bevelled shield with the team's initials, gold for a
- * champion), the hero a tournament is shown with and its card.
- */
+/** No team logos: a crest is a shield with the team's initials. */
 
 /** "Aurora Gaming PH" → "AG", "ONIC" → "ON": two letters for the crest. */
 export function teamInitials(name: string): string {
@@ -75,11 +71,6 @@ export function tournamentArt(turn: Pick<Tournament, "heroes">, avoid?: Set<stri
   return null;
 }
 
-/**
- * A tournament as a broadcast card: the art of its most present hero, its
- * short name set big, its status, dates and — when it is over — its
- * champion with a gold crest.
- */
 export function TournamentCard({
   turn,
   t,

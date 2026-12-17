@@ -1,9 +1,6 @@
 import type { T } from "@/i18n/translations";
 
-/**
- * Credit "taken and translated from the wiki", in the current locale. `messageKey`: another
- * credit sentence, with the same `{link}` in place of the wiki name.
- */
+/** `messageKey`: another credit sentence with the same `{link}` placeholder. */
 export function WikiCredit({
   t,
   href,

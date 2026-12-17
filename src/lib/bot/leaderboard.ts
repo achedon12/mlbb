@@ -1,18 +1,7 @@
 import { shiftDay } from "@/lib/quiz";
 import type { DailyGame } from "./settings";
 
-/**
- * Server leaderboards of the daily games. Pure: the rows come from the
- * database, the ranking is tested on its own.
- *
- * - MLBBdle (both modes): fewer guesses is better. Over several days, the
- *   most days solved first, then the lowest average; `score` is that
- *   average, rounded to a tenth.
- * - Quiz: points add up; `score` is the total.
- *
- * Ties share a rank (1, 2, 2, 4), and the name breaks no tie: the order of
- * equals is by Discord id, stable from one call to the next.
- */
+/** Ties share a rank (1, 2, 2, 4); equals are ordered by Discord id, stable from one call to the next. */
 
 export const PERIODS = ["day", "week", "all"] as const;
 export type Period = (typeof PERIODS)[number];
@@ -34,14 +23,13 @@ export interface Entry {
   plays: number;
 }
 
-/** First day counted by a period ending on `day`; null for all time. */
+/** Null for all time. */
 export function periodStart(period: Period, day: string): string | null {
   if (period === "day") return day;
   if (period === "week") return shiftDay(day, -6);
   return null;
 }
 
-/** One player's results over the period, summed: what the database aggregates. */
 export interface PlayerTotal {
   discordUserId: string;
   discordUserName: string;
@@ -55,7 +43,7 @@ export function rank(game: DailyGame, rows: ResultRow[], size = LEADERBOARD_SIZE
     const user = byUser.get(r.discordUserId) ?? { name: r.discordUserName, latest: r.day, plays: 0, total: 0 };
     user.plays += 1;
     user.total += r.score;
-    // The latest name wins: a renamed player shows under their current name.
+    // A renamed player shows under their current name.
     if (r.day >= user.latest) {
       user.latest = r.day;
       user.name = r.discordUserName;
@@ -69,7 +57,6 @@ export function rank(game: DailyGame, rows: ResultRow[], size = LEADERBOARD_SIZE
   );
 }
 
-/** Same ranking, from totals already summed per player. */
 export function rankTotals(game: DailyGame, totals: PlayerTotal[], size = LEADERBOARD_SIZE): Entry[] {
   const quiz = game === "quiz";
   const list = totals.map((u) => ({
@@ -91,10 +78,5 @@ export function rankTotals(game: DailyGame, totals: PlayerTotal[], size = LEADER
   return out;
 }
 
-/**
- * Candidates read from the database, in the database's order (same keys,
- * unrounded average), before the exact ranking above: more than the ten
- * shown, so a tie the rounding creates at the tenth place is still decided
- * by Discord id, as with every row in memory.
- */
+/** More than shown, so a tie created by rounding at the last place is still decided by Discord id. */
 export const LEADERBOARD_CANDIDATES = 5 * LEADERBOARD_SIZE;

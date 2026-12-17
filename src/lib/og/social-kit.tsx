@@ -17,11 +17,7 @@ import { portraitImage, type PortraitProps } from "./share-frame";
 
 /**
  * The social kit's visuals, one per template, in its three formats (square,
- * portrait, story), from a request `parseKitRequest` already checked. All
- * drawn in the share images' portrait frame (`share-frame.tsx`), sized per
- * format; the story keeps its words out of the bands the apps cover
- * (`STORY_SAFE`). Artwork only through `artOf` and the kit's skins (official
- * artworks the site shows). Null when the data a visual needs is gone.
+ * portrait, story), from a request `parseKitRequest` already checked.
  */
 
 /** Per format: the artwork band (taller for a hero or a skin, whose artwork is the subject), Dex's height, the title's largest size. */

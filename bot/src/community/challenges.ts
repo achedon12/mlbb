@@ -1,9 +1,6 @@
 /**
  * The weekly challenges of the official server, and which one a week gets.
- * Each must be provable with one end-of-game screenshot. Texts live in
- * `i18n/events/*.json` under `events.challenges.<id>`; a `hint` adds the
- * heroes that fit, read from the site's live statistics when the week's
- * post is made (left out when the statistics do not answer).
+ * Each must be provable with one end-of-game screenshot.
  */
 
 export type ChallengeHint = "lowWin" | "lowPick" | "highBan" | "topWin" | "newest";

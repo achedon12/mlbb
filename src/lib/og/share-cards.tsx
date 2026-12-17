@@ -21,10 +21,8 @@ import { C, Crest, Eclat, Figure, Portrait, bevel, ogImage, portraitRow } from "
 import { CellGrid, portraitImage } from "./share-frame";
 
 /**
- * The share images of "Partager en image", one per kind, in both formats,
- * from a request `parseShareRequest` already checked. Same readers as the
- * pages; the artwork only through `artOf` (official artworks the site shows,
- * `illustrations`). Null when the data the image needs is gone.
+ * The share images of "Partager en image", one per kind, in both formats, from
+ * a request `parseShareRequest` already checked.
  */
 
 const heroName = (slug: string) => heroesBySlug.get(slug)?.name ?? slug;

@@ -7,13 +7,8 @@ import type { Hero } from "./types";
 import { normalizeNameSkin } from "./utils";
 
 /**
- * A hero's skin gallery, server side: join of the catalogue (id, name,
- * rarity, price), the shop portraits (by id) and the wiki artwork (by name).
- *
- * The wiki often has an artwork ahead of the catalogue: a skin released since
- * the last update of the data module has neither rarity nor price yet, but
- * already has its artwork. These lone artworks are kept aside rather than
- * lost.
+ * A hero's skin gallery, server side: join of the catalogue (id, name, rarity,
+ * price), the shop portraits (by id) and the wiki artwork (by name).
  */
 
 /**

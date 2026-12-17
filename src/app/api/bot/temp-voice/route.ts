@@ -2,11 +2,7 @@ import { db } from "@/lib/db";
 import { ok, readSigned, refusal, withDatabase } from "@/lib/bot/internal";
 import { isSnowflake } from "@/lib/bot/public";
 
-/**
- * Every temporary voice channel the bot created and has not deleted yet,
- * `?after=<last channel id of the previous page>`, a thousand per page:
- * read by each shard after a restart, which keeps those of its servers.
- */
+/** Read by each shard after a restart, paged by `?after=`. */
 export const dynamic = "force-dynamic";
 
 const PAGE = 1_000;

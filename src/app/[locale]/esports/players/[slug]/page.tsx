@@ -21,16 +21,11 @@ import { NotFoundPage } from "@/components/not-found-page";
 
 type Params = { params: Promise<{ locale: Locale; slug: string }> };
 
-/**
- * One pro player: latest team and role, heroes played (wins and losses per
- * hero), tournament by tournament results and the latest matches.
- */
 export function generateStaticParams() {
   // Rendered on first request, then cached (src/lib/prerender.ts).
   return [];
 }
 
-/** Latest matches listed on the page. */
 const RECENT = 10;
 
 const liquipediaUrl = (page: string) => `${esportsSource.url}${encodeURI(page.replace(/ /g, "_"))}`;
@@ -87,7 +82,6 @@ export default async function PlayerPage({ params }: Params) {
   };
 
   const winRate = rate(p.wins, p.games);
-  // Team and role open the poster, the win rate is its figure: the scoreboard keeps the counts.
   const facts: [string, React.ReactNode][] = [
     [t("pages.esports.pro.player.facts.games"), String(p.games)],
     [t("pages.esports.pro.player.facts.record"), t("pages.esports.pro.record", { wins: p.wins, losses: p.games - p.wins })],

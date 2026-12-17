@@ -3,8 +3,6 @@
 import { FIELD, LABEL } from "@/components/bot/dashboard-ui";
 import { cn } from "@/lib/utils";
 
-/** Controls shared by the settings form's sections. */
-
 export type Choice = { id: string; name: string };
 export type Notify = (kind: "ok" | "error", text: string) => void;
 

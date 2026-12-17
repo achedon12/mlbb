@@ -29,7 +29,6 @@ export default async function MlbbdlePage({ params }: Params) {
   const { locale } = await params;
   const t = createT(locale);
   const { heroes, labels } = mlbbdleRoster(locale);
-  // A game playable in the browser: both a web application and a game.
   const structuredData = {
     ...dataTool(locale, {
       name: t("pages.mlbbdle.title"),

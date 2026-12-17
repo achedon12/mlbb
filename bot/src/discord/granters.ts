@@ -8,8 +8,7 @@ import { fetchGranter } from "./shard-api.js";
  * The managers who chose roles the bot hands out (auto-roles, role menus),
  * as Discord last reported them: one live member lookup per server and
  * manager every few minutes, not one per newcomer during a raid or per
- * click on a role menu. Their roles are compared with the role cache's
- * current positions on every use.
+ * click on a role menu.
  */
 export const GRANTER_TTL_MS = 5 * 60 * 1000;
 

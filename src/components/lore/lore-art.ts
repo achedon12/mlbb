@@ -3,9 +3,8 @@ import type { RegionLore } from "@/lib/lore";
 import type { Hero } from "@/lib/types";
 
 /**
- * The faces of a region: its heroes that have an artwork, the most dressed
- * first (the number of skins is a fair stand-in for how iconic a hero is),
- * then by name. The region tile shows the first; its poster, the first few.
+ * Heroes with artwork, most skins first (a fair proxy for how iconic a hero
+ * is), then by name.
  */
 export function regionFaces(region: RegionLore): { hero: Hero; art: string }[] {
   return region.heroes

@@ -11,10 +11,8 @@ export interface HeroOption {
 }
 
 /**
- * Hero picker of a post or a card: a text field with the roster as
- * suggestions (a native `datalist`, so the keyboard, the screen reader and
- * the phone's own picker all work), and the chosen heroes as removable
- * chips. A name typed in full, in any case and without accents, is taken.
+ * A native `datalist`, so keyboard, screen readers and phone pickers all work.
+ * A full name is matched case- and accent-insensitively.
  */
 export function HeroTagsInput({
   heroes,

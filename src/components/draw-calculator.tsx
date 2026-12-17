@@ -20,12 +20,6 @@ import {
 } from "@/lib/draw-odds";
 import { cn } from "@/lib/utils";
 
-/**
- * Draw odds calculator: chance of getting the prize for a budget or a number
- * of draws, average, milestones and chart. Everything is computed in the
- * browser, on every keystroke.
- */
-
 type Mode = "budget" | "draws";
 
 interface Inputs {
@@ -386,9 +380,8 @@ const BOTTOM = 28;
 const GRIDLINES = [0, 0.5, 0.9, 1];
 
 /**
- * Cumulative chance by number of draws, in SVG. The axis runs a little past
- * the 99 % milestone, and past the user's point while it stays readable; the
- * pity step is drawn as it is.
+ * The axis runs a little past the 99 % milestone and the user's point; the pity
+ * step is drawn as is.
  */
 function DrawChart({
   event,

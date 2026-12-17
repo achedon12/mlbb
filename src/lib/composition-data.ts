@@ -6,21 +6,17 @@ import { durationOf } from "./evolution";
 import type { MeasuredRank } from "./measured-ranks";
 import { rankingOfRank } from "./tier-list";
 
-/**
- * Team analysis data, prepared server-side: the catalogue, which ships with
- * the page, and the measurements of one rank, served separately
- * (`/composition/<rank>.json`).
- */
+/** The catalogue ships with the page; each rank's measurements are served separately. */
 
 const TYPES_DAMAGE: TypeDamage[] = ["physical", "magic", "mixed"];
 
-/** Wiki damage type mapped to its key; typos included ("Phyiscal"). */
+/** Typos included ("Phyiscal"). */
 function damageOf(value: string | null): TypeDamage | null {
   const key = value ? keyValue(value) : null;
   return TYPES_DAMAGE.find((t) => t === key) ?? null;
 }
 
-/** The roster, reduced to what the analysis reads. Rates and counter relations depend on the rank: they are not included. */
+/** Rates and counter relations depend on the rank: not included. */
 export function catalogTeam(): TeamHero[] {
   return draftHeroes().map((h) => {
     const sheet = heroesBySlug.get(h.slug);
@@ -45,9 +41,7 @@ export function measuresRank(rank: MeasuredRank): MeasuresRank {
     rankingOfRank(rank).map((e) => [e.hero.slug, [e.winRate, e.tier]]),
   );
 
-  // Duration buckets are the same for all heroes: they are written once.
-  // A hero bucketed differently (older file) is left out rather than
-  // skewing the average.
+  // A hero bucketed differently (older file) is left out rather than skewing the average.
   let buckets: Bucket[] = [];
   const duration: MeasuresRank["duration"] = {};
   for (const h of allHeroes) {

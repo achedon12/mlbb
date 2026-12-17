@@ -12,7 +12,6 @@ import { adminFormat, type AdminFormat } from "@/lib/admin/format";
 import { eventsReport, GAME_CATEGORIES, type EventsReport } from "@/lib/admin/matomo";
 import { sitePeriod, type SitePeriod } from "@/lib/admin/period";
 
-/** Site admin panel: the goals reached, the plays of the games, every other thing counted as an event. */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -50,7 +49,7 @@ async function Events({ t, f, period }: { t: T; f: AdminFormat; period: SitePeri
   const { categories, goals } = report.data;
   const games = categories?.filter((c) => GAME_CATEGORIES.includes(c.id)) ?? [];
   const others = categories?.filter((c) => !GAME_CATEGORIES.includes(c.id)) ?? [];
-  // Names as Matomo holds them: they are how its own reports and goals call them.
+  // Names as Matomo holds them, so they match its own reports and goals.
   const card = (c: Category, color: string) => (
     <Panel
       key={c.id}

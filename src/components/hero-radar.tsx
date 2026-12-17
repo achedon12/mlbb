@@ -1,11 +1,8 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Hero radar: one web per hero on shared axes, each value scaled between 0
- * and 1. Pure SVG, with no script or page measurement: it renders as is on the
- * server as in a client component, and the `viewBox` fits it to the frame's
- * width. The drawing is only a shape: exact values live in the table the page
- * places next to it, and the summary (`summary`) tells screen readers so.
+ * Pure SVG with no measurement, so it renders the same on server and client.
+ * Exact values live in the adjacent table; `summary` tells screen readers so.
  */
 
 export type PatternTrait = "solid" | "dashed" | "dotted";
@@ -32,10 +29,7 @@ export interface SeriesRadar {
 /** In-game ratings (out of 10), then win and ban rates: the comparator's six axes. */
 export const AXES_RADAR = ["offense", "durability", "abilityEffects", "difficulty", "win", "ban"] as const;
 
-/**
- * Value scaled between 0.1 and 1 over the rank's [min, max] range: the lowest
- * hero stays visible, near the centre, rather than merged with it.
- */
+/** Scaled to 0.1–1 so the lowest hero stays visible near the centre. */
 export function normalize(v: number | null, [min, max]: readonly [number, number]): number | null {
   if (v === null) return null;
   if (max <= min) return 0.55;

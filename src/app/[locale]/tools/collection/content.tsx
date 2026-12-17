@@ -16,7 +16,6 @@ import { serializeJsonLd } from "@/lib/html";
 export const PATH_COLLECTION = "/tools/collection";
 const PATH = PATH_COLLECTION;
 
-/** Heroes the tool lists, and so how many pages of them it holds. */
 export const pagesCollection = () => pageCount(catalogSkins().heroes.length, SIZE_CARDS);
 
 function description(locale: Locale): string {

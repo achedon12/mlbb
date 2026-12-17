@@ -3,18 +3,15 @@ import { LOCALES, LOCALE_HTML, type Locale } from "@/i18n/config";
 import "./globals.css";
 
 /**
- * 404 for addresses outside a language (/something.txt, /foo). The root does
- * not render <html> — the [locale] layout does —, so without this page
- * an unknown address ended up as a 500 error in production.
- * It therefore renders its own document, with hard-coded texts, like the
- * global error boundary: no language is known at this point.
+ * 404 outside a language: the root renders no `<html>`, so without this page an unknown address
+ * was a 500. Its own document, hard-coded texts.
  */
 export const metadata: Metadata = {
   title: "404 — MLBBDex",
   robots: { index: false },
 };
 
-/** One entry per language: a language added to LOCALES without its text fails the type check. */
+/** A language added to LOCALES without its text fails the type check. */
 const TEXTS: Record<Locale, string> = {
   fr: "Page introuvable",
   en: "Page not found",
@@ -31,7 +28,6 @@ export default function GlobalNotFoundPage() {
   return (
     <html lang="en">
       <body className="flex min-h-screen flex-col items-center justify-center bg-night-950 px-4 py-12 text-center text-chalk-100">
-        {/* A plain image: this document has none of the site's layout around it. */}
         {/* eslint-disable-next-line @next/next/no-img-element -- see above */}
         <img src="/mascot/dex-pointe.webp" alt="" width={227} height={250} className="dex-idle" />
         <p aria-hidden className="score score-outline mt-2 text-[7rem]">404</p>

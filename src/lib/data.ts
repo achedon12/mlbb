@@ -97,25 +97,17 @@ import type {
   HeroVisuals,
 } from "./types";
 
-/**
- * Single access point to the data.
- *
- * The files in `src/data/game/` are produced by `npm run sync`; the analyses
- * in `src/data/heroes/` are hand-written. They are merged here, once, so that
- * pages never need to know where anything comes from.
- */
+/** Single access point to the generated game data and the hand-written analyses. */
 
 const VISUALS_EMPTY: HeroVisuals = { portrait: null, icon: null, skins: {} };
 
 const visuals = generatedVisuals.heroes as unknown as Record<string, HeroVisuals>;
 const skinsByHero = generatedSkins as unknown as Record<string, Skin[]>;
-// Written builds name items as the game did when they were written: the
-// renamed ones take their current name (see item-names.ts).
+// Written builds take the current name of renamed items.
 const bySlugAnalysis = new Map(
   analyses.map((a) => [a.slug, { ...a, builds: a.builds.map((b) => ({ ...b, items: b.items.map(currentItemName) })) }]),
 );
 
-/** Released heroes and skins only: see `listed.ts`. */
 export const allHeroes: Hero[] = listedHeroes(generatedHeroes as unknown as GeneratedHero[]).map((h) => ({
   ...h,
   images: visuals[h.slug] ?? VISUALS_EMPTY,
@@ -125,21 +117,12 @@ export const allHeroes: Hero[] = listedHeroes(generatedHeroes as unknown as Gene
 
 export const heroesBySlug = new Map(allHeroes.map((h) => [h.slug, h]));
 
-/**
- * A hero's skills, in the requested language. Each language has its own
- * static file, generated upstream: nothing is translated at runtime.
- */
 // `satisfies`: a language added to LOCALES without its file fails the type check.
 const SKILLS = { en: skillsEn, fr: skillsFr, it: skillsIt, es: skillsEs, id: skillsId, fil: skillsFil, th: skillsTh, pt: skillsPt, ru: skillsRu } satisfies Record<Locale, unknown>;
 export function skills(locale: Locale): Record<string, (WikiSkill | null)[]> {
   return SKILLS[locale] as unknown as Record<string, (WikiSkill | null)[]>;
 }
 
-/**
- * Combos recommended by the game, per hero: the skill order and the tip that
- * goes with it. An unrecognised skill keeps its CDN icon; `basicAttack` marks
- * the basic attack, which has no name of its own.
- */
 export interface ComboSkill {
   name: string | null;
   icon: string | null;
@@ -150,31 +133,19 @@ export interface ComboHero {
   description: string;
   skills: ComboSkill[];
 }
-/**
- * Descriptions arrive in English: each language reads this file until its
- * translation exists, which will only need to replace its entry here.
- */
+/** Descriptions are English for now: a translation only has to replace its entry here. */
 const COMBOS = { en: combosEn, fr: combosFr, it: combosIt, es: combosEs, id: combosId, fil: combosFil, th: combosTh, pt: combosPt, ru: combosRu } satisfies Record<Locale, unknown>;
 export function combos(locale: Locale): Record<string, ComboHero[]> {
   return COMBOS[locale] as unknown as Record<string, ComboHero[]>;
 }
 
-/** Icon of each skill, keyed by its English name. */
 export const visualsSkills = generatedVisuals.skills as unknown as Record<
   string,
   Record<string, string>
 >;
 
-/**
- * Measured counters, taken from the game's win rates.
- *
- * For each hero and each rank: those against whom its rate rises the most
- * (`strong`) and those against whom it drops (`weak`), with the gap in points.
- * Covers all 133 heroes, where the written analysis is limited to a handful.
- */
 export interface CounterFigure {
   slug: string;
-  /** Win rate gap, in points (positive = advantage). */
   advantage: number;
 }
 export interface HeroCounters {
@@ -182,13 +153,8 @@ export interface HeroCounters {
   weak: CounterFigure[];
   winRate: number | null;
 }
-/** A missing rank was not measured for this hero. */
 export type CountersByRank = Partial<Record<MeasuredRank, HeroCounters>>;
-/**
- * Before the split by rank, a hero carried `strong` and `weak` at the root.
- * A file from that time — sync not yet rerun — is filed under `all` rather
- * than breaking the hero page.
- */
+/** A file from before the split by rank (sync not rerun) is filed under `all` instead of breaking the page. */
 function byRank(raw: CountersByRank | HeroCounters): CountersByRank {
   return "strong" in raw ? { all: raw } : raw;
 }
@@ -198,14 +164,8 @@ export const counters: Record<string, CountersByRank> = Object.fromEntries(
   ).map(([slug, c]) => [slug, byRank(c)]),
 );
 
-/**
- * Builds actually played, collected by the academy: three key items, the
- * emblem, its talents and the spell, with their rates. Per hero, then per
- * position (Gold, Jungle…), then per rank.
- */
 export interface BuildPlayed {
   items: string[];
-  /** Emblem role, as named by the API ("Marksman"). */
   emblem: string | null;
   talents: string[];
   spell: string | null;
@@ -214,11 +174,7 @@ export interface BuildPlayed {
 }
 export type BuildsHero = Record<string, Partial<Record<MeasuredRank, BuildPlayed[]>>>;
 
-/**
- * The stats API keeps old item names ("Athena's Shield", "Magic Boots"): they
- * are brought to the catalogue's here, once, for the pages, the public API and
- * the bot alike.
- */
+/** The stats API keeps old item names: they are mapped to the catalogue's once, here. */
 type ByHeroLaneRank = Record<string, Record<string, Record<string, unknown>>>;
 export function withCurrentItems<T>(byHero: T): T {
   const rename = (b: { items: string[] }) => ({ ...b, items: b.items.map(currentItemName) });
@@ -241,19 +197,9 @@ export const buildsPlayed = withCurrentItems(
   (generatedStatistics as unknown as { builds?: Record<string, BuildsHero> }).builds ?? {},
 );
 
-/**
- * Each hero's share of picks per measured rank (in %, all heroes of a rank
- * sum to about 100): how much a hero is played, hence how solid its build
- * shares are.
- */
 export const pickRatesByRank: PickRates =
   (generatedStatistics as unknown as { rankings?: { byRank?: PickRates } }).rankings?.byRank ?? {};
 
-/**
- * Full build proposed by a player on the academy: the best-rated guide among
- * authors of the rank or above. An opinion, with no measured rate.
- */
-/** Teammates who raise a hero's win rate the most, per rank (in win points). */
 export interface Teammate {
   slug: string;
   advantage: number;
@@ -267,7 +213,6 @@ export interface GuidePlayer {
   emblem: string | null;
   talents: string[];
   spell: string | null;
-  /** Highest rank_level reached by the author. */
   authorRank: number;
   votes: number;
   views: number;
@@ -277,16 +222,9 @@ export const guidesPlayers = withCurrentItems(
   (generatedStatistics as unknown as { guides?: Record<string, GuidesHero> }).guides ?? {},
 );
 
-/** Detailed content of recent patches, with structured hero adjustments. */
 export const patchDetails = generatedPatches.details as unknown as Record<string, DetailedPatch>;
 
-/**
- * Detailed patches in the requested language. English is the wiki source;
- * other languages are translated upstream (`npm run translate:data`). A patch
- * not yet translated — sync newer than the translation — keeps its English
- * text rather than disappearing: it is then the same object as in
- * `patchDetails`.
- */
+/** A patch not translated yet keeps its English text rather than disappearing. */
 const TRANSLATED_PATCHES = {
   fr: patchesFr,
   it: patchesIt,
@@ -312,7 +250,6 @@ export function detailedPatches(locale: Locale): Record<string, DetailedPatch> {
   return list;
 }
 
-/** Game modes, in the requested language. */
 const MODES = { en: modesEn, fr: modesFr, it: modesIt, es: modesEs, id: modesId, fil: modesFil, th: modesTh, pt: modesPt, ru: modesRu } satisfies Record<Locale, unknown>;
 export function modes(locale: Locale): GameMode[] {
   return MODES[locale] as unknown as GameMode[];
@@ -320,14 +257,9 @@ export function modes(locale: Locale): GameMode[] {
 export function modeBySlug(locale: Locale, slug: string): GameMode | undefined {
   return modes(locale).find((m) => m.slug === slug);
 }
-/** Mode slugs, language-independent — for the sitemap and params. */
 export const modesSlugs = (modesFr as unknown as GameMode[]).map((m) => m.slug);
 
-/**
- * A hero's story per language: hook, lore, narrative profile, trivia. The
- * hand-written stories of `content/<locale>/lore/` replace the machine
- * translation key by key (`lore-overrides.ts`), read once per language.
- */
+/** Hand-written stories replace the machine translation key by key (`lore-overrides.ts`). */
 const STORIES = { en: storiesEn, fr: storiesFr, it: storiesIt, es: storiesEs, id: storiesId, fil: storiesFil, th: storiesTh, pt: storiesPt, ru: storiesRu } satisfies Record<Locale, unknown>;
 const storiesByLocale = new Map<Locale, Record<string, HeroStory>>();
 export function stories(locale: Locale): Record<string, HeroStory> {
@@ -339,16 +271,9 @@ export function stories(locale: Locale): Record<string, HeroStory> {
   return list;
 }
 
-/**
- * Full-size artwork, per listed hero then per skin name: the official
- * artwork of each released catalogue skin, without that of collaboration
- * skins, nor an altered, mismatched or provisional copy of the published one
- * (`sortIllustrations`). Every poster, share card, quiz and API answer draws
- * from it.
- */
+/** Official artwork of each released catalogue skin, without collaboration skins nor altered copies. */
 const illustrationsSynced = generatedVisuals.illustrations as unknown as Record<string, Record<string, string>>;
 const visualFiles = visualSources as unknown as Record<string, VisualSource>;
-/** What the manifest knows of a local artwork: it keys paths under `public`. */
 const sourceOf = (path: string) => visualFiles[`public${path}`];
 const sortedIllustrations = allHeroes.map(
   (h) => [h.slug, sortIllustrations(illustrationsSynced[h.slug], skinsByHero[h.slug] ?? [], Date.now(), sourceOf)] as const,
@@ -356,10 +281,6 @@ const sortedIllustrations = allHeroes.map(
 export const illustrations: Record<string, Record<string, string>> = Object.fromEntries(
   sortedIllustrations.map(([slug, s]) => [slug, s.final] as const).filter(([, byName]) => Object.keys(byName).length > 0),
 );
-/**
- * Artworks no catalogue skin claims, per hero: shown on the hero's gallery
- * only, a recent one with a "provisional" badge (`LoneArtwork`).
- */
 export const loneIllustrations: Record<string, LoneArtwork[]> = Object.fromEntries(
   sortedIllustrations.map(([slug, s]) => [slug, s.lone] as const).filter(([, lone]) => lone.length > 0),
 );
@@ -368,17 +289,12 @@ const ITEMS = { en: itemsEn, fr: itemsFr, it: itemsIt, es: itemsEs, id: itemsId,
 export function itemsFor(locale: Locale): GeneratedItem[] {
   return ITEMS[locale] as unknown as GeneratedItem[];
 }
-/**
- * Items still in the game, in the requested language: what lists, pickers and
- * searches offer. A removed item keeps its page (`itemsFor`), marked as such.
- */
+/** A removed item keeps its page (`itemsFor`) but is no longer offered. */
 export function currentItemsFor(locale: Locale): GeneratedItem[] {
   return itemsFor(locale).filter((o) => !o.removed);
 }
-/** Number of items in the game (language-independent). */
 export const countItems = currentItemsFor("en").length;
 
-/** Editorial notes of the tier list, per language. */
 const TIER_NOTES = {
   en: tierNotesEn,
   fr: tierNotesFr,
@@ -394,7 +310,6 @@ export function tierNotes(locale: Locale): Record<string, string> {
   return TIER_NOTES[locale] as Record<string, string>;
 }
 
-/** Translatable part of an analysis, as `npm run translate` writes it. */
 interface AnalysisText {
   summary: string;
   analysis: string;
@@ -403,7 +318,6 @@ interface AnalysisText {
   weaknesses: string[];
   builds: { name: string; context: string }[];
 }
-/** French is the source itself: it has no file of its own. */
 const ANALYSES = {
   en: analysesEn,
   it: analysesIt,
@@ -415,13 +329,7 @@ const ANALYSES = {
   ru: analysesRu,
 } satisfies Record<Exclude<Locale, "fr">, unknown>;
 
-/**
- * A hero's analysis in the requested language. The analyses are written in
- * French; the other languages overlay their translated prose on the source,
- * which keeps the slugs, items, cooldowns and order. Whatever the last
- * translation run has not reached yet (an analysis just added, a list that
- * changed length since) stays in French rather than disappear or misalign.
- */
+/** Translations overlay the French source; what the last run has not reached stays in French rather than misalign. */
 export function analysisFor(analysis: HeroAnalysis | null, locale: Locale): HeroAnalysis | null {
   if (!analysis || locale === "fr") return analysis;
   const text = (ANALYSES[locale] as Record<string, Partial<AnalysisText>>)[analysis.slug];
@@ -448,13 +356,10 @@ export function analysisFor(analysis: HeroAnalysis | null, locale: Locale): Hero
 export const patches = generatedPatches.list as unknown as Patch[];
 export const sync = generatedSync as unknown as SyncInfo;
 
-/** Heroes with a written analysis, highlighted in lists. */
 export const heroAnalyses = allHeroes.filter((h) => h.analysis !== null);
 
-/** Total number of skins, shown on the home page. */
 export const countSkins = allHeroes.reduce((n, h) => n + h.skins.length, 0);
 
-/** Item categories present, in a stable and readable order. */
 const ORDER_CATEGORIES = [
   "Attack",
   "Magic",

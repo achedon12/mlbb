@@ -4,9 +4,6 @@ import en from "./en.json" with { type: "json" };
  * Every text of the bot, in English, in one file (`en.json`): command names
  * and descriptions, replies, embeds, buttons, modals and automatic posts.
  * The bot speaks English only: no per-server or per-member language.
- *
- * Keys are dotted paths in the file ("ui.common.error"); `{name}` in a text
- * is replaced by the matching variable.
  */
 
 export type Messages = Record<string, unknown>;

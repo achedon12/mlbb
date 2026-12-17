@@ -71,13 +71,9 @@ import { DailyNext } from "@/components/daily-next";
 import { recordSupportWin } from "@/lib/support-prompt";
 
 /**
- * MLBB quiz: the daily challenge, the same for everyone, and endless practice.
- *
- * The page is static: it only ships the roster (names, icons, compared
- * traits). The daily challenge arrives after mount, for the visitor's UTC
- * date (`/quiz/day/<locale>-<date>.json`, a few KB); the practice pool only
- * when practice is opened. Both stay on the device: once the page has been
- * visited, the quiz plays offline.
+ * The page only ships the roster; the daily challenge
+ * (`/quiz/day/<locale>-<date>.json`) loads after mount for the visitor's UTC
+ * date, the practice pool only when opened.
  */
 
 const ICONS: Record<TypeRound, LucideIcon> = {
@@ -145,9 +141,8 @@ function roundOpen(challenge: Challenge, attempts: string[][]): number {
 }
 
 /**
- * The daily challenge, or the one a friend's link names (`duel`): today's when
- * the link is from today, then it counts as the daily game; an older one is
- * played apart, outside the stats and the streak.
+ * A friend's link (`duel`) from today counts as the daily game; an older one is
+ * played outside the stats and streak.
  */
 function ChallengeOfDay({ catalog, duel, onPractice }: { catalog: CatalogQuiz; duel?: DuelLink; onPractice: () => void }) {
   const discord = useDiscordMoment();
@@ -593,11 +588,7 @@ function Summary({
   );
 }
 
-/**
- * "Challenge a friend": a link to these very questions with the score to
- * beat, sent through the share sheet on a phone, copied elsewhere. The name
- * is optional and stays on the device.
- */
+/** The name is optional and stays on the device. */
 function ChallengeFriend({ url, pitch, name, onName }: { url: string; pitch: string; name: string; onName: (n: string) => void }) {
   const t = useT();
   const [status, setStatus] = useState<"copied" | "shared" | "error" | null>(null);

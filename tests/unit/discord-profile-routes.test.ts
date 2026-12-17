@@ -1,11 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-/**
- * The routes of the Discord profile card, exercised as requests: the bot's
- * signed route (signature, who may see whose card, the PNG), and the account
- * page's route (both logins to link, the game login for the rest).
- */
-
 const SECRET = "a".repeat(64);
 const SESSION_SECRET = "b".repeat(64);
 const OWNER = "222222222222222222";

@@ -5,22 +5,10 @@ import { pageSteps, type Paging } from "@/lib/pager";
 import { cn } from "@/lib/utils";
 
 /**
- * Pagination of a long list.
- *
- * Real addresses, never buttons: every page is an `<a href="/heroes/page/2">`
- * the server prerenders, so the second page of the catalogue opens with
- * JavaScript switched off and a crawler reaches it like any other link. A
- * path and not a query, so these pages keep being served from the full-route
- * cache. `rel="prev"` and `rel="next"` name the reading order, the first page
- * keeps the bare address the canonical points at, and every parameter of the
- * current address — a filter, a sort, a search term — travels along in the
- * links (`pageHref`).
- *
- * Neither server nor client component: it holds no state and no hook, so
- * pages render it directly and filtered lists, which live in the browser,
- * render it too — passing `onNavigate` there, which turns a click into a
- * local change of page without reloading, the address staying what the link
- * says.
+ * Real addresses (`/heroes/page/2`), never buttons: prerendered, reachable
+ * without JavaScript and by crawlers, and served from the full-route cache. No
+ * hook, so server pages and client lists both use it; client lists pass
+ * `onNavigate`.
  */
 export function Pager({
   paging,
@@ -33,10 +21,7 @@ export function Pager({
   paging: Paging;
   /** Address of a page number, filters included (`pageHref`). */
   href: (page: number) => string;
-  /**
-   * Called instead of following the link, for a list already in the browser.
-   * Left out on a server-rendered list: the link is then followed as it is.
-   */
+  /** Called instead of following the link, for a list already in the browser. */
   onNavigate?: (page: number) => void;
   t: T;
   /** Identifier of the list's heading, when it has one. */

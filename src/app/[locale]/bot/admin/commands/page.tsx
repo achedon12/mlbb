@@ -10,7 +10,6 @@ import { createT, type T } from "@/i18n/translations";
 import { adminFormat, bucketLabels, type AdminFormat } from "@/lib/admin/format";
 import { commandStats, OTHER, periodOf, relativeChange, type StatsWindow } from "@/lib/bot/stats";
 
-/** Bot admin panel: what people run, how often it fails, how long it takes. */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<Record<string, string | string[] | undefined>> };

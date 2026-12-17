@@ -1,14 +1,7 @@
 /**
- * Skin rarities.
- *
- * The game frames each skin with a color that tells its rarity at a glance:
- * a Supreme skin is recognized by its outline before its name is read. We
- * reuse that code.
- *
- * The six tiers are the ones used by the game, from most common to rarest.
- * Colors are hard-coded rather than Tailwind classes: they
- * serve both a border and a drop shadow, and a class cannot
- * be composed dynamically without breaking Tailwind's purge.
+ * Skin rarities. The game frames each skin with a color that tells its rarity
+ * at a glance: a Supreme skin is recognized by its outline before its name is
+ * read. We reuse that code.
  */
 export interface Rarity {
   /**
