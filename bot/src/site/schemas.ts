@@ -140,6 +140,7 @@ export const guildSettings = unwrap(
       dailyDraftSpyChannelId: snowflake.nullable().catch(null),
       dailyExactGoldChannelId: snowflake.nullable().catch(null),
       dailyHourUtc: z.number().int().min(0).max(23).catch(12),
+      weeklyRecapChannelId: snowflake.nullable().catch(null),
       // Absent from an older site: off.
       welcome: greetingSetting.default({ channelId: null, message: null, failing: false }),
       goodbye: greetingSetting.default({ channelId: null, message: null, failing: false }),
@@ -160,6 +161,7 @@ export const DEFAULT_SETTINGS: GuildSettings = {
   dailyDraftSpyChannelId: null,
   dailyExactGoldChannelId: null,
   dailyHourUtc: 12,
+  weeklyRecapChannelId: null,
   welcome: { channelId: null, message: null, failing: false },
   goodbye: { channelId: null, message: null, failing: false },
   autoRoles: { roleIds: [], botRoleIds: [], failing: false, configuredBy: null },

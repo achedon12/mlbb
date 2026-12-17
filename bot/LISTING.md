@@ -92,6 +92,7 @@ plus a daily hero-guessing game for your community.
 | `/nickname`, `/servertime` | Stylish nickname, server time and resets |
 | `/profile` | Your Mobile Legends profile card: rank, win rate, top heroes |
 | `/setup` | This server's dashboard (Manage Server only) |
+| `/recap` | A weekly recap every Sunday evening in a channel (Manage Server only) |
 | `/help`, `/invite`, `/about` | Help by category, invite link, about |
 
 ![Counters](https://mlbbdex.com/bot/screenshot-counter.webp)
@@ -176,7 +177,7 @@ The free Mobile Legends: Bang Bang knowledge bot, companion of
 events, Advance Server and esports results
 **Games** — `/mlbbdle` (guess today's hero), `/quiz`, `/leaderboard`
 **Tools** — `/nickname` (21 fonts), `/servertime`, `/profile` (your rank and top heroes as an image)
-**Server setup** — `/setup` (dashboard on mlbbdex.com), `/help`, `/invite`, `/about`
+**Server setup** — `/setup` (dashboard on mlbbdex.com), `/recap` (weekly recap), `/help`, `/invite`, `/about`
 
 ![Hero sheet](https://mlbbdex.com/bot/screenshot-hero.webp)
 

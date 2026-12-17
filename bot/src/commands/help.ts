@@ -68,7 +68,7 @@ export const HELP_CATEGORIES: HelpCategory[] = [
   {
     key: "setup",
     emoji: "⚙️",
-    commands: [{ key: "setup" }, { key: "help" }, { key: "invite" }, { key: "about" }],
+    commands: [{ key: "setup" }, { key: "recap" }, { key: "help" }, { key: "invite" }, { key: "about" }],
   },
 ];
 

@@ -14,6 +14,8 @@ import { predictionsApi } from "./site/predictions.js";
 import { DeliveryService } from "./managers/delivery.js";
 import { TierVoteChallengeManager, restEventsDiscord } from "./managers/tier-vote-challenge.js";
 import { communityEventsApi } from "./site/community-events.js";
+import { WeeklyRecapManager, restRecapDiscord } from "./managers/weekly-recap.js";
+import { recapApi } from "./site/recap.js";
 import { Fleet } from "./managers/fleet.js";
 import { ListingPoster, postCommandsToDbl } from "./managers/listing.js";
 import { COMMANDS } from "./commands/index.js";
@@ -164,6 +166,18 @@ const tierVoteChallenge =
         challengeChannelId: config.WEEKLY_CHALLENGE_CHANNEL_ID,
       })
     : null;
+// The weekly recap, in every server that chose a channel with /recap.
+const weeklyRecap = site
+  ? new WeeklyRecapManager({
+      botId: clientId,
+      records: predictionsApi(site),
+      site: recapApi(site),
+      discord: restRecapDiscord(rest),
+      ownsChannel,
+      siteUrl: config.SITE_URL,
+      supportGuildId: config.SUPPORT_GUILD_ID,
+    })
+  : null;
 const listing = new ListingPoster(clientId, { topgg: config.TOPGG_TOKEN, dbl: config.DBL_TOKEN, dbotsgg: config.DBOTSGG_TOKEN }, async () => ({
   guilds: (await fleet.guilds()).length,
   shards: fleet.shardCount,
@@ -273,6 +287,7 @@ async function shutdown(signal: string): Promise<void> {
   communityEvents?.stop();
   listing.stop();
   tierVoteChallenge?.stop();
+  weeklyRecap?.stop();
   if (fullSyncTimer) clearInterval(fullSyncTimer);
   server.close();
   // Each shard flushes its command logs on SIGTERM before leaving.
@@ -302,6 +317,7 @@ daily?.start();
 communityEvents?.start();
 listing.start();
 tierVoteChallenge?.start();
+weeklyRecap?.start();
 // Once per start: discordbotlist.com lists the commands from what it was
 // last sent, so a deploy that changed them shows there too.
 if (config.DBL_TOKEN) void postCommandsToDbl(clientId, config.DBL_TOKEN, COMMANDS.map((c) => c.data()));

@@ -137,6 +137,10 @@ model GuildSettings {
   patchThreadsOff      Boolean @default(false)
   patchThreadVersion   String? @db.VarChar(40)
 
+  /// The weekly recap, posted here on Sunday evening (Paris); null: off.
+  /// Set with the bot's `/recap` command.
+  weeklyRecapChannelId String? @db.VarChar(20)
+
   /// The hourly daily-post round reads one hour's servers only.
   @@index([dailyHourUtc])
 }

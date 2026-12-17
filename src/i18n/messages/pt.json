@@ -4086,6 +4086,7 @@
         "leaderboard": "O ranking do servidor nos jogos do dia, por dia, semana ou desde o início.",
         "servertime": "O horário do servidor do jogo e as contagens regressivas dos resets.",
         "setup": "Link para o painel do servidor (requer a permissão Gerenciar servidor).",
+        "recap": "Um resumo semanal todo domingo à noite no canal escolhido (requer a permissão Gerenciar servidor).",
         "help": "Os comandos por categoria, com um exemplo para cada um.",
         "invite": "O link para adicionar o bot a outro servidor.",
         "about": "Versão, número de servidores, links para o site, o servidor de suporte e a votação.",
