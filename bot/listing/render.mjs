@@ -24,6 +24,9 @@ import { inviteUrl } from "../dist/links.js";
 
 const SITE = process.env.SITE_URL ?? "https://mlbbdex.com";
 const CLIENT_ID = "1571083624789581834";
+// The bot's Discord profile: its display name and avatar (Dex).
+const BOT_NAME = "Dex MLBB";
+const AVATAR = `https://cdn.discordapp.com/avatars/${CLIENT_ID}/718c1bf5ed15bb99ec041c0a95043c74.png?size=128`;
 const OUT = fileURLToPath(new URL(".", import.meta.url));
 const REPO = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -330,7 +333,7 @@ function buttons(rows, x, y) {
 
 // ── A whole message, with the "used /command" line above it ─────────────
 async function message({ command, user = "Shadow", embeds, components = [], ephemeral = false }) {
-  const avatar = await inline(`${SITE}/icons/icon-192.png`, 40, 40);
+  const avatar = await inline(AVATAR, 40, 40);
   let y = 16;
   let svg = "";
   // The reply header Discord draws above a slash command's answer.
@@ -339,8 +342,8 @@ async function message({ command, user = "Shadow", embeds, components = [], ephe
   svg += `<text x="94" y="${y + 13}" font-family="${FONT}" font-size="13" fill="${C.muted}"><tspan fill="${C.text}" font-weight="500">${esc(user)}</tspan> used <tspan fill="${C.link}">${esc(command)}</tspan></text>`;
   y += 22;
   svg += image(avatar.uri, 16, y, 40, 40, 20);
-  svg += `<text x="72" y="${y + 16}" font-family="${FONT}" font-size="16" font-weight="500" fill="${C.strong}">MLBBDex</text>`;
-  const nameW = textWidth("MLBBDex", 16, true);
+  svg += `<text x="72" y="${y + 16}" font-family="${FONT}" font-size="16" font-weight="500" fill="${C.strong}">${BOT_NAME}</text>`;
+  const nameW = textWidth(BOT_NAME, 16, true);
   svg += `<rect x="${78 + nameW}" y="${y + 3}" width="31" height="16" rx="3" fill="${C.blurple}"/><text x="${78 + nameW + 15.5}" y="${y + 15}" font-family="${FONT}" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">APP</text>`;
   svg += `<text x="${118 + nameW}" y="${y + 16}" font-family="${FONT}" font-size="12" fill="${C.muted}">Today at 18:04</text>`;
   y += 26;

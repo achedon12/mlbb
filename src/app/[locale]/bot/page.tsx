@@ -61,10 +61,10 @@ const PERMISSIONS = ["view", "send", "threads", "embed", "attach", "history", "e
 /** The replies shown, with their size (the files are 1440 px wide, drawn at 2x). */
 const SHOWCASE = [
   { key: "heroes", file: "screenshot-hero", width: 1440, height: 1631 },
-  { key: "builds", file: "screenshot-counter", width: 1440, height: 726 },
-  { key: "meta", file: "screenshot-tierlist", width: 1440, height: 991 },
-  { key: "news", file: "screenshot-patch", width: 1440, height: 832 },
-  { key: "daily", file: "screenshot-mlbbdle", width: 1440, height: 769 },
+  { key: "builds", file: "screenshot-counter", width: 1440, height: 812 },
+  { key: "meta", file: "screenshot-tierlist", width: 1440, height: 1068 },
+  { key: "news", file: "screenshot-patch", width: 1440, height: 1045 },
+  { key: "daily", file: "screenshot-mlbbdle", width: 1440, height: 802 },
 ] as const;
 
 const EXTRAS = [
