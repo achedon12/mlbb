@@ -111,6 +111,22 @@ export function homeCard(locale: Locale) {
   });
 }
 
+/** The Discord bot's page: Dex greets, as he does in the bot's replies. */
+export function botCard(locale: Locale) {
+  const t = createT(locale);
+  return card({
+    locale,
+    kicker: t("nav.bot.label"),
+    title: t("pages.bot.title"),
+    titleLines: 3,
+    titleMax: 104,
+    subtitle: t("nav.bot.desc"),
+    art: toolArt("/tools").art,
+    dex: ogPose("home"),
+    dexHeight: 340,
+  });
+}
+
 // ── Heroes ───────────────────────────────────────────────────────────
 
 /** A hero page: artwork, roles, tier and win rate. */
