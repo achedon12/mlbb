@@ -1,4 +1,5 @@
 import { compareVersions } from "@/lib/patch-version";
+import { eventCandidates, type GameEvent } from "./event-posts";
 import { ANNOUNCEMENT_TYPES, BOT_UPDATES, DAILY_CHANNEL_FIELDS, type PostType } from "./kinds";
 import type { BotUpdate } from "./updates";
 
@@ -25,8 +26,10 @@ export interface Sources {
   /** Newest live patch first. */
   patches: { version: string; title: string; date: string | null; balance: Record<string, number>; heroes: string[] }[];
   skins: { hero: string; heroName: string; id: string; name: string; release: string | null; image: string | null; anchor: string }[];
-  /** Skin calendar months, newest first. */
-  months: { month: string; total: number; starlight: string[] }[];
+  /** In-game events the data dates (`event-posts.ts`), less those already announced. */
+  events: GameEvent[];
+  /** Months that have a page on the site's events calendar. */
+  eventMonths: string[];
   /** Advance Server versions, newest first. */
   advance: { version: string; title: string; date: string | null }[];
   /** The bot's own updates, newest first. */
@@ -86,15 +89,9 @@ export function detect(sources: Sources, today: string): Candidate[] {
     });
   }
 
-  // The skin calendar month in progress, or announced ahead.
-  const currentMonth = today.slice(0, 7);
-  for (const m of sources.months.filter((m) => m.month >= currentMonth).slice(0, 2)) {
-    out.push({
-      type: "events",
-      key: m.month,
-      payload: { month: m.month, url: `/events/${m.month}`, count: m.total, starlight: m.starlight.slice(0, 5) },
-    });
-  }
+  // In-game events, on the day they start: the StarLight pass of the 1st
+  // also stands for the month's calendar post of before.
+  out.push(...eventCandidates(sources.events, today, new Set(sources.eventMonths)));
 
   // An Advance Server build ahead of the live patch: once live, it is a patch.
   const advance = sources.advance[0];
