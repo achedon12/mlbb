@@ -7,11 +7,6 @@ import { FilterGroup, Chip } from "@/components/chip";
 import { Card } from "@/components/ui";
 import { compute, readCount, matchesAuPace, type Situation } from "@/lib/win-rate";
 
-/**
- * Win rate calculator: how many wins in a row to reach a target, and how many
- * games at a given pace. Everything is computed in the browser, on every
- * keystroke; no request.
- */
 const OBJECTIVES = [50, 55, 60, 65, 70];
 
 function Field({

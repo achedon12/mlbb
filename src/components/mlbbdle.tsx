@@ -51,13 +51,9 @@ import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /**
- * MLBBdle: two puzzles a day (classic, skill), the same for everyone, and
- * endless practice.
- *
- * The page is static: it only brings the compared roster. The daily puzzle
- * arrives after mounting, for the visitor's UTC date
- * (`/mlbbdle/day/<language>-<date>.json`); skill-mode practice reuses the
- * quiz pool, fetched only when first opened.
+ * The page only ships the compared roster; the daily puzzle
+ * (`/mlbbdle/day/<language>-<date>.json`) loads after mount for the visitor's
+ * UTC date.
  */
 
 type Mode = DailyMode | "practice";
@@ -487,11 +483,6 @@ function WinPanel({
   );
 }
 
-/**
- * The hero found, in a tall bevelled portrait: the reward of the game. The
- * portrait sits beside the icon under the same name; the icon stays the
- * fallback.
- */
 function WinPortrait({ icon, name }: { icon: string | null; name: string }) {
   const portrait = icon?.replace(/icone\.webp$/, "portrait.webp");
   if (!portrait || portrait === icon) return <HeroPortrait source={icon} name={name} size="thumb" decorative />;
@@ -536,10 +527,6 @@ function NextPuzzle({ day, onNewDay }: { day: string; onNewDay: () => void }) {
     </p>
   );
 }
-
-// ─────────────────────────────────────────────────────────────
-// Practice
-// ─────────────────────────────────────────────────────────────
 
 type Round = { mode: "classic"; target: string } | { mode: "skill"; puzzle: SkillPuzzle };
 

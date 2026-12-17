@@ -1,11 +1,9 @@
 "use client";
 
 /**
- * Tells the service worker that the visitor is signing out, so it drops any
- * cached copy of a signed-in page (`forgetPrivate`, public/sw.js). The game
- * account signs out through a server action, which the worker cannot tell
- * apart from any other: the page has to say so. Without a worker, or before
- * it controls the page, there is nothing cached to forget.
+ * The game account signs out through a server action the worker cannot tell
+ * from any other, so the page tells it to drop cached signed-in pages
+ * (`forgetPrivate`, public/sw.js).
  */
 export function forgetSignedInPages() {
   try {

@@ -9,23 +9,9 @@ import { useT } from "@/i18n/provider";
 import { cn } from "@/lib/utils";
 
 /**
- * A hero's skills.
- *
- * Two sources meet here: the wiki provides the **official name** of each
- * skill — which is also the key of its icon — along with its original
- * description, and the written analysis provides a commentary when someone has
- * written one — in French only, whatever the page language: hand-written
- * analyses are not translated. Both lists follow the same order (passive,
- * skill 1, skill 2, ultimate), which is what lets them be paired.
- *
- * The displayed name is the wiki's, never a translation: the game is in
- * English, and a home-made translation would stop the reader from finding
- * the skill in a match.
- *
- * The view is compact: icon, type and name fit on one row of tiles. The
- * detail — description, cooldown, cost — opens when a tile is clicked and
- * closes on the second click: under the tiles on large screens, in a drawer
- * on mobile.
+ * The wiki gives the official skill names (also the icon keys); the written
+ * analysis, in French only, pairs by order (passive, 1, 2, ultimate). Names are
+ * never translated: the game is in English.
  */
 const TYPES = ["Passive", "Skill 1", "Skill 2", "Ultimate"] as const;
 

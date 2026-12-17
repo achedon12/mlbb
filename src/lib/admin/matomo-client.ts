@@ -1,24 +1,9 @@
 import { log } from "@/lib/log";
 
 /**
- * Reading side of Matomo (its Reporting API), for the site's admin panel.
- * The tracking side is `analytics.ts` (browser) and `api-tracking.ts`.
- *
- * The instance is shared with other sites: only the two site ids of the
- * environment are ever asked for, each a plain number (Matomo also accepts
- * "all" or "1,2", which would read the neighbours).
- *
- * The token (`MATOMO_API_TOKEN`, the one `api-tracking.ts` already uses) may
- * hold rights over every site of the instance, so this module is narrow by
- * construction: only the reports of `METHODS`, all read-only, with only the
- * parameters of `PARAMETERS`; the site and the address come from the server's
- * environment, set last, and nothing a caller passes can replace them. No
- * route exposes it.
- *
- * The token leaves in one place, the body of a POST to that instance: never
- * in an address (Matomo refuses it there, and access logs would keep it),
- * never in a log, never in what is returned. A redirect is an error, so it
- * cannot be carried elsewhere.
+ * Matomo Reporting API reader. The token may have rights over every site of the shared instance, so only
+ * `METHODS` with `PARAMETERS` can be sent, the site id is set last from the environment, and the token only
+ * ever travels in a POST body (never a URL, a log or a return value; redirects are errors).
  */
 
 export type MatomoSite = "site" | "api";
@@ -56,7 +41,7 @@ export function matomoConfig(which: MatomoSite, env: Record<string, string | und
   }
 }
 
-/** Named one by one: the NEXT_PUBLIC_ ones are replaced at build time, which a lookup on `process.env` as a whole would miss. */
+/** Named one by one: NEXT_PUBLIC_ variables are replaced at build time, a lookup on `process.env` would miss them. */
 const runtimeEnv = () => ({
   MATOMO_API_TOKEN: process.env.MATOMO_API_TOKEN,
   MATOMO_API_SITE_ID: process.env.MATOMO_API_SITE_ID,
@@ -64,10 +49,9 @@ const runtimeEnv = () => ({
   NEXT_PUBLIC_MATOMO_SITE_ID: process.env.NEXT_PUBLIC_MATOMO_SITE_ID,
 });
 
-/** A long period is computed by Matomo on its first request: 16 s measured for a week of the API site. */
+/** Matomo computes a long period on first request: 16 s measured for a week. */
 const TIMEOUT_MS = 40_000;
 
-/** Every report this site reads. All of them only read: nothing else of Matomo's API can be called from here. */
 export const METHODS = [
   "Actions.get",
   "Actions.getEntryPageUrls",
@@ -91,7 +75,7 @@ const PARAMETERS = ["period", "date", "filter_limit", "flat", "expanded", "secon
 
 export type Query = { method: (typeof METHODS)[number] } & Partial<Record<(typeof PARAMETERS)[number], string | number>>;
 
-/** One report's query string; throws, before anything is sent, on a method or a parameter outside the lists. */
+/** Throws before anything is sent on a method or parameter outside the lists. */
 function queryString({ method, ...rest }: Query, siteId: string): string {
   if (!METHODS.includes(method)) throw new Error("matomo: method not allowed");
   const params = new URLSearchParams({ method });
@@ -108,11 +92,7 @@ const isError = (x: unknown): x is { result: "error"; message?: unknown } =>
   typeof x === "object" && x !== null && (x as { result?: unknown }).result === "error";
 const isRefusal = (x: { message?: unknown }) => /token|authenticat|access|permission/i.test(String(x.message ?? ""));
 
-/**
- * Several reports in one request (`API.getBulkRequest`), in order. A report
- * Matomo could not make is null, the others stand; all of them failing is a
- * failure of the whole.
- */
+/** A report Matomo could not make is null; all of them failing is a failure. */
 export async function matomoBulk(which: MatomoSite, queries: Query[], fetcher: typeof fetch = fetch): Promise<unknown[]> {
   const config = matomoConfig(which);
   if (!config) throw new MatomoError("unconfigured");
@@ -150,24 +130,18 @@ function failure(reason: MatomoFailure, which: MatomoSite): MatomoError {
   return new MatomoError(reason);
 }
 
-// ── Cache ────────────────────────────────────────────────────────────
-
-/**
- * A report as the page shows it. `stale`: Matomo did not answer this time,
- * these are the figures read at `at`.
- */
+/** `stale`: Matomo did not answer this time, these are the figures read at `at`. */
 export type Report<T> = { ok: true; data: T; at: number; stale: boolean } | { ok: false; reason: MatomoFailure };
 
 interface Entry {
   at: number;
   data?: unknown;
-  /** Last failure: not asked again before `RETRY_MS`, so a dead Matomo does not cost every view its timeout. */
+  /** So a dead Matomo does not cost every view its timeout. */
   failed?: { at: number; reason: MatomoFailure };
   pending?: Promise<unknown>;
 }
 
 const RETRY_MS = 30_000;
-/** How long figures may be shown past their refresh when Matomo is down. */
 const STALE_MS = 6 * 3600_000;
 const MAX_ENTRIES = 100;
 const entries = new Map<string, Entry>();
@@ -175,13 +149,12 @@ const entries = new Map<string, Entry>();
 /** For tests. */
 export const clearMatomoCache = () => entries.clear();
 
-/** One report, kept in memory for `ttlMs`; views asking at the same time share one request. */
+/** Concurrent views share one request. */
 export async function cachedReport<T>(key: string, ttlMs: number, load: () => Promise<T>, now = Date.now()): Promise<Report<T>> {
   let entry = entries.get(key);
   if (!entry) {
     entry = { at: 0 };
     entries.set(key, entry);
-    // Keys carry the day: yesterday's go first.
     for (const old of entries.keys()) {
       if (entries.size <= MAX_ENTRIES) break;
       entries.delete(old);
@@ -203,7 +176,6 @@ export async function cachedReport<T>(key: string, ttlMs: number, load: () => Pr
     return { ok: true, data, at: now, stale: false };
   } catch (error) {
     const reason = error instanceof MatomoError ? error.reason : "unreadable";
-    // Not configured is known without asking: nothing to hold back.
     if (reason !== "unconfigured") held.failed = { at: now, reason };
     return fallback(reason);
   }

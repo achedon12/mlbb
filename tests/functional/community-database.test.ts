@@ -1,17 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { CardInput, Category } from "@/lib/community/rules";
 
-/**
- * The community (forum, votes, reports, moderation, teammate cards) against
- * a real Postgres: the guarded writes, the caps, the full-text search and
- * its GIN indexes, the moderation queue and log, and the routes' gates.
- *
- * Needs a migrated, disposable database, for instance:
- *   docker run -d --rm -p 127.0.0.1:55432:5432 -e POSTGRES_PASSWORD=t postgres:17-alpine
- *   DATABASE_URL=postgresql://postgres:t@127.0.0.1:55432/postgres npx prisma migrate deploy
- *   TEST_DATABASE_URL=postgresql://postgres:t@127.0.0.1:55432/postgres npx vitest run tests/functional/community-database.test.ts
- * Skipped without TEST_DATABASE_URL. Every community table is emptied first.
- */
+/** Needs a migrated, disposable database (see `bot-database.test.ts`); every community table is emptied first. */
 const url = process.env.TEST_DATABASE_URL?.trim();
 
 const MODERATOR = "123456789012345678";

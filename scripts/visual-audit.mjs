@@ -1,16 +1,6 @@
 /**
- * Audit of the hero visuals the site ships: which ones are not the final,
- * official file, by category, and where each one shows on the site.
- *
- *     node scripts/visual-audit.mjs            # report on stdout
- *     node scripts/visual-audit.mjs --json out.json
- *
- * Offline: reads the synced catalogue (`src/data/game/`), the download
- * manifest (`visual-sources.json`: the wiki file each visual comes from) and
- * the files under `public/visuels/heros/` (their size, with sharp, and their
- * bytes, for duplicates). It changes nothing: what it finds is fixed by the
- * rules of `visual-rules.mjs` and `gallery.mjs`, at display time and at the
- * next sync.
+ * Offline audit of shipped hero visuals that are not the final official file (`--json out.json`).
+ * Changes nothing: fixes come from `visual-rules.mjs` and `gallery.mjs`.
  */
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
@@ -179,11 +169,7 @@ const CATEGORIES = {
   orphan: "File on disk no catalogue entry references (not shown)",
 };
 
-/**
- * What the site does with a visual: `hidden` (left out at display time,
- * `sortIllustrations` in `src/lib/listed.ts`), `badge` (shown as
- * provisional), `gallery` (hero gallery only) or `shown`.
- */
+/** `hidden` (left out at display), `badge` (shown as provisional), `gallery` (gallery only) or `shown`. */
 const HIDDEN = new Set(["pre-release", "altered", "withheld", "unreleased", "orphan"]);
 for (const e of entries) {
   e.status = e.issues.some((i) => HIDDEN.has(i) && (i !== "altered" || e.kind === "artwork"))

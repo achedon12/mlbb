@@ -3,11 +3,7 @@ import { idParam, replyInput } from "@/lib/community/rules";
 import { answer, guardMember, refused, refusedFor, storageFailed } from "@/lib/community/server";
 import { deleteReply, editReply } from "@/lib/community/store";
 
-/**
- * One reply, by its author: PATCH `{ body }` within an hour, DELETE within
- * a day. Same answers as the thread's own route; 409 `locked` for an edit
- * in a locked thread.
- */
+/** A reply, by its author: edit within an hour, delete within a day. */
 export const dynamic = "force-dynamic";
 
 type Context = { params: Promise<{ id: string }> };

@@ -1,11 +1,5 @@
 import { z } from "zod";
 
-/**
- * A server's bot settings: the shape the bot reads, the shape the dashboard
- * saves, and the conversion from and to the database row. Pure module, no
- * database: the validation is tested on its own.
- */
-
 import { DAILY_CHANNEL_FIELDS,
   ANNOUNCEMENT_TYPES,
   GREETING_KINDS,
@@ -37,36 +31,33 @@ const optionalId = snowflake.nullable();
 export interface AnnouncementSetting {
   channelId: string | null;
   roleId: string | null;
-  /** The bot could not post there last time (permissions lost). */
+  /** Permissions lost: the bot could not post there last time. */
   failing: boolean;
 }
 
-/** Welcome or goodbye message: no channel, no message; no text, the default one. */
+/** No channel, no message; no text, the default one. */
 export interface GreetingSetting {
   channelId: string | null;
   message: string | null;
   failing: boolean;
 }
 
-/** Roles given to newcomers, people and bots apart: both empty, auto-roles are off. */
 export interface AutoRoleSetting {
   roleIds: string[];
   botRoleIds: string[];
   /** The bot could not give them last time; `failReason` says why. */
   failing: boolean;
   failReason: AutoRoleFailure | null;
-  /** The manager who chose them: the bot gives only what they could give. */
+  /** The bot gives only what this manager could give. */
   configuredBy: string | null;
 }
 
-/** Activity levels and streak reminders: off by default; `channelId` null posts no level-ups (roles only). */
 export interface LevelsSetting {
   on: boolean;
   channelId: string | null;
   streakReminders: boolean;
 }
 
-/** Support tickets: off while the staff role or the category is missing. */
 export interface TicketsSetting {
   staffRoleId: string | null;
   categoryId: string | null;
@@ -74,30 +65,25 @@ export interface TicketsSetting {
   dmTranscript: boolean;
 }
 
-/** `/lfg`: `channelId` null posts where the command is used; no category, no voice button. */
 export interface LfgSetting {
   channelId: string | null;
   voiceCategoryId: string | null;
 }
 
-/** The newcomers' welcome with the role pickers: in a channel, or by DM when no channel. */
 export interface OnboardingSetting {
   channelId: string | null;
   dm: boolean;
 }
 
-/** Patch discussion threads: off, on the announcement (`channelId` null) or in a text channel. */
 export interface PatchThreadsSetting {
   off: boolean;
   channelId: string | null;
 }
 
-/** The community events, each off while its channel is null. */
 export const EVENT_FIELDS = ["predictionsChannelId", "weeklyChampionsChannelId", "tierVoteChannelId", "weeklyChallengeChannelId"] as const;
 export type EventField = (typeof EVENT_FIELDS)[number];
 export type EventsSetting = Record<EventField, string | null>;
 
-/** What `GET /api/bot/guilds/:id/settings` answers. */
 export type GuildSettingsView = {
   guildId: string;
   dailyMlbbdleChannelId: string | null;
@@ -106,9 +92,7 @@ export type GuildSettingsView = {
   dailyDraftSpyChannelId: string | null;
   dailyExactGoldChannelId: string | null;
   dailyHourUtc: number;
-  /** What's new in the bot: `channelId` null for the server's default channel. */
   botUpdates: { off: boolean; channelId: string | null };
-  /** The Sunday recap's channel; null: off. */
   weeklyRecapChannelId: string | null;
   autoRoles: AutoRoleSetting;
   levels: LevelsSetting;
@@ -120,7 +104,6 @@ export type GuildSettingsView = {
 } & Record<AnnouncementType, AnnouncementSetting> &
   Record<GreetingKind, GreetingSetting>;
 
-/** Database row, as Prisma returns it (only the fields read here). */
 export type SettingsRow = {
   dailyMlbbdleChannelId: string | null;
   dailyQuizChannelId: string | null;
@@ -137,11 +120,9 @@ export type SettingsRow = {
   autoRoleFailing: boolean;
   autoRoleFailReason: string | null;
   autoRolesConfiguredBy: string | null;
-  // Optional: a save without `levels` leaves them as they are.
   levelsOn?: boolean;
   levelUpChannelId?: string | null;
   streakRemindersOn?: boolean;
-  // Optional, like the levels: a save without them leaves them as they are.
   ticketStaffRoleId?: string | null;
   ticketCategoryId?: string | null;
   ticketLogChannelId?: string | null;
@@ -158,7 +139,6 @@ export type SettingsRow = {
   [K in `${GreetingKind}Failing`]: boolean;
 };
 
-/** Settings of a server, defaults when it never saved any. */
 export function settingsView(guildId: string, row: SettingsRow | null): GuildSettingsView {
   const announcements = Object.fromEntries(
     ANNOUNCEMENT_TYPES.map((type) => [
@@ -213,12 +193,7 @@ export function settingsView(guildId: string, row: SettingsRow | null): GuildSet
   };
 }
 
-/**
- * An owner's welcome or goodbye text. Line endings are normalised and the
- * ends trimmed; a blank text means "the default message". It is stored as
- * typed: the bot neutralises mentions and caps it again when it posts, so
- * nothing written here can ping anyone.
- */
+/** Stored as typed: the bot neutralises mentions and caps it when it posts, so nothing here can ping anyone. */
 export const greetingText = z
   .string()
   .max(GREETING_MAX_LENGTH)
@@ -228,16 +203,14 @@ export const greetingText = z
 
 const greetingInput = z.object({ channelId: optionalId, message: greetingText }).strict();
 
-/** Up to 3 distinct roles; an empty list turns that half of auto-roles off. */
 export const autoRoleIds = z
   .array(snowflake)
   .max(MAX_AUTO_ROLES)
   .refine((ids) => new Set(ids).size === ids.length, "duplicate role");
 
-/** What the dashboard sends when saving. */
 export const settingsInput = z
   .object({
-    // Sent by a dashboard page opened while the bot still had a language per server: ignored.
+    // Sent by pages opened while the bot still had a language per server: ignored.
     locale: z.string().max(10).optional(),
     announcements: z.object(
       Object.fromEntries(
@@ -246,22 +219,18 @@ export const settingsInput = z
     ),
     dailyMlbbdleChannelId: optionalId,
     dailyQuizChannelId: optionalId,
-    // Absent from a dashboard page opened before these games: off.
+    // Absent from pages opened before these fields (deploy overlap): defaults below.
     dailyPickBanChannelId: optionalId.default(null),
     dailyDraftSpyChannelId: optionalId.default(null),
     dailyExactGoldChannelId: optionalId.default(null),
     dailyHourUtc: z.number().int().min(0).max(23),
-    // Absent from a dashboard page opened before this setting: the default.
     botUpdates: z.object({ off: z.boolean(), channelId: optionalId }).strict().default({ off: false, channelId: null }),
     // Absent: left as it is (also set by the bot's `/recap`).
     weeklyRecapChannelId: optionalId.optional(),
     welcome: greetingInput,
     goodbye: greetingInput,
-    /** `roleIds` for the people who join, `botRoleIds` for the bots added. */
     autoRoles: z.object({ roleIds: autoRoleIds, botRoleIds: autoRoleIds }).strict(),
-    // Absent from a dashboard page without the levels section: unchanged.
     levels: z.object({ on: z.boolean(), channelId: optionalId, streakReminders: z.boolean() }).strict().optional(),
-    // The community features: each absent from an older page, then unchanged.
     tickets: z.object({ staffRoleId: optionalId, categoryId: optionalId, logChannelId: optionalId, dmTranscript: z.boolean() }).strict().optional(),
     lfg: z.object({ channelId: optionalId, voiceCategoryId: optionalId }).strict().optional(),
     onboarding: z.object({ channelId: optionalId, dm: z.boolean() }).strict().optional(),
@@ -274,25 +243,15 @@ export const settingsInput = z
   .strict();
 export type SettingsInput = z.infer<typeof settingsInput>;
 
-/** The server's lists the checks need beyond its postable channels and mentionable roles. */
 export interface GuildChecks {
-  /** Category channels (tickets, `/lfg` voice channels). */
   categories?: ReadonlySet<string>;
-  /** Plain text channels (a patch thread needs one, not an announcement channel). */
+  /** A patch thread needs a plain text channel, not an announcement channel. */
   textChannels?: ReadonlySet<string>;
 }
 
 /**
- * Checks the input against what the bot reports for the server: a channel
- * or a role that is not among them is refused, so the dashboard can only
- * point the bot at places it can post in. A role without a channel is
- * meaningless and dropped. Tickets need both their staff role and their
- * category, or neither.
- *
- * An auto-role must be one the bot itself reported as assignable on this
- * request (below its highest role, not managed, no moderation or
- * administration permission): a role id typed into the request, another
- * server's role or a dangerous one is refused, whatever the page showed.
+ * Channels and roles must be among those the bot reported, so the dashboard can only point it at places
+ * it can post in. An auto-role must be one the bot reported assignable on this request, whatever the page showed.
  */
 export function checkAgainstGuild(
   input: SettingsInput,
@@ -349,7 +308,6 @@ export function checkAgainstGuild(
 const asFailure = (value: string | null | undefined): AutoRoleFailure =>
   (AUTO_ROLE_FAILURES as readonly string[]).includes(value ?? "") ? (value as AutoRoleFailure) : "bot";
 
-/** Who owns the auto-roles after a save, and whether they stay failing. */
 export interface AutoRoleWrite {
   configuredBy: string | null;
   failing: boolean;
@@ -360,26 +318,13 @@ const OFF: AutoRoleWrite = { configuredBy: null, failing: false, failReason: nul
 
 const sameRoles = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((id) => b.includes(id));
 
-/** Did the save change either list (order aside)? */
 export const autoRolesChanged = (stored: Pick<AutoRoleSetting, "roleIds" | "botRoleIds">, input: SettingsInput["autoRoles"]) =>
   !sameRoles(stored.roleIds, input.roleIds) || !sameRoles(stored.botRoleIds, input.botRoleIds);
 
 /**
- * The confused-deputy guard. Manage Server opens the dashboard; it does not
- * let anyone hand out roles. Whoever sets the auto-roles must be able to
- * give every one of them themselves (`grantable`, from the bot, on this
- * request: Manage Roles and below their highest role, or owner), and
- * becomes the one the bot checks before every assignment.
- *
- * - lists changed and not empty: the saver must be able to give them all,
- *   or the save is refused; they become the owner of the setting;
- * - lists unchanged: another manager saving an unrelated setting changes
- *   nothing. When the auto-roles are failing, a saver who can give them
- *   takes them over and clears the flag; one who cannot leaves them as
- *   they are, failing, without the rest of the save being refused;
- * - lists emptied: off, nobody owns them.
- *
- * `needsGrantable` says whether `grantable` must be asked to the bot.
+ * Confused-deputy guard: Manage Server opens the dashboard, not the right to hand out roles. Whoever
+ * changes the auto-roles must be able to give each of them and becomes the one the bot checks against.
+ * Unchanged lists: an unrelated save changes nothing (a capable saver takes over failing ones).
  */
 export function autoRoleNeedsGrantable(stored: AutoRoleSetting, input: SettingsInput["autoRoles"]): boolean {
   const empty = !input.roleIds.length && !input.botRoleIds.length;
@@ -406,7 +351,7 @@ export function autoRoleWrite(
   return { ok: true, write: keep };
 }
 
-/** Row to write; saving clears every "failing" flag, the bot tries again (auto-roles: see `autoRoleWrite`). */
+/** Saving clears every "failing" flag so the bot tries again (auto-roles: see `autoRoleWrite`). */
 export function settingsRow(input: SettingsInput, autoRoles: AutoRoleWrite = OFF): SettingsRow {
   const row = {
     dailyMlbbdleChannelId: input.dailyMlbbdleChannelId,
@@ -455,8 +400,7 @@ export function settingsRow(input: SettingsInput, autoRoles: AutoRoleWrite = OFF
   }
   for (const kind of GREETING_KINDS) {
     row[`${kind}ChannelId`] = input[kind].channelId;
-    // The text is kept when the message is turned off: switching it back on
-    // finds the owner's text again.
+    // Kept when the message is turned off, so switching it back on finds the text again.
     row[`${kind}Message`] = input[kind].message;
     row[`${kind}Failing`] = false;
   }

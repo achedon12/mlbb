@@ -21,11 +21,7 @@ import { GET as events } from "@/app/api/v1/events/route";
 import { GET as emblems } from "@/app/api/v1/emblems/route";
 import { GET as spells } from "@/app/api/v1/spells/route";
 
-/**
- * Server-side measurement of the public API: which calls reach Matomo, with
- * what, and above all that Matomo being slow or down never touches the
- * response.
- */
+/** Matomo being slow or down must never touch the response. */
 const CONFIG: ApiTrackingConfig = { endpoint: "https://stats.example.org/matomo.php", siteId: "14" };
 
 function call(path: string, headers: Record<string, string> = {}, extra: Partial<ApiCall> = {}): ApiCall {

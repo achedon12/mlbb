@@ -1,11 +1,6 @@
 /**
- * Patch version numbers, as the game numbers them: three numeric parts and,
- * for a hotfix, a letter ("2.2.16a", the second build of 2.2.16). Liquipedia
- * writes some hotfixes with a capital ("1.9.20B"): versions are kept in lower
- * case, so that one patch has one spelling, one URL and one sort position.
- *
- * Mirrors `src/lib/patch-version.ts`, which the site uses: the scripts cannot
- * import TypeScript.
+ * Game patch versions: three numbers plus an optional hotfix letter ("2.2.16a"), lowercased so one patch
+ * has one spelling and URL. Mirrors `src/lib/patch-version.ts`.
  */
 
 const VERSION = /(?<![\d.])(\d+)\.(\d+)\.(\d+)([a-z])?(?![\d.a-z])/i;
@@ -24,10 +19,7 @@ function parts(version) {
   return { numbers: m[1].split(".").map(Number), letter: m[2].toLowerCase() };
 }
 
-/**
- * Sorts 1.9.40 after 1.9.9 (which an alphabetical sort does not), and a
- * hotfix right after its base build: 2.2.16 < 2.2.16a < 2.2.16b < 2.2.23.
- */
+/** Numeric order, hotfixes right after their base: 2.2.16 < 2.2.16a < 2.2.16b < 2.2.23. */
 export function compareVersions(a, b) {
   const x = parts(a);
   const y = parts(b);

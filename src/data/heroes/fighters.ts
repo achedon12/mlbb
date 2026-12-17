@@ -1,6 +1,5 @@
 import type { HeroAnalysis } from "@/lib/types";
 
-/** Analyses of the fighters. Factual data: see the sync. */
 export const fighters: HeroAnalysis[] = [
   {
     slug: "chou",

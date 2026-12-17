@@ -2,95 +2,59 @@ import { LANES, ROLES, suggest, type DraftHero, type Suggestion } from "./draft"
 import type { MeasuredRank } from "./measured-ranks";
 import type { Lane, HeroRatings, Tier, Role } from "./types";
 
-/**
- * Team composition analysis.
- *
- * Up to five heroes picked with no set position: the module assigns their
- * lanes, counts roles and damage types, averages their ratings and their
- * rates by match duration, then looks in the game's measurements for what
- * binds them (teammates who win together) and what threatens them (opponents
- * who hinder several of them). No imported data: the module runs in the
- * browser on what the page passes it, and is tested without the catalogue.
- */
+/** Team composition analysis. No imported data: it runs in the browser on what the page passes. */
 
 export const SIZE_TEAM = 5;
 
-/** Damage type, under the catalogue key (`heroData.damage.*`). */
 export type TypeDamage = "physical" | "magic" | "mixed";
 
-/** What the analysis reads from a hero, for the whole roster. */
 export interface TeamHero {
   slug: string;
   name: string;
   lanes: Lane[];
   roles: Role[];
   icon: string | null;
-  /** Known synergies: wiki relations and best teammates across all ranks. */
   synergies: string[];
   damage: TypeDamage | null;
   notes: HeroRatings;
 }
 
-/** Hero named by a measurement, with the win-rate gap in points. */
 export type Gap = [slug: string, points: number];
 
-/** Match duration bucket, in minutes; `to` null for the last, open-ended one. */
 export interface Bucket {
   from: number;
   to: number | null;
 }
 
-/**
- * Version of the `MeasuresRank` shape, part of the file URL. The file is cached
- * for an hour by the browser and kept offline by the service worker: bumping
- * the version whenever a field is renamed keeps new code from reading an old
- * copy.
- */
+/** Part of the file URL: bump it when a field is renamed, or cached copies (browser, service worker) break new code. */
 const MEASURES_FORMAT = 2;
 
-/** Address of the measurements file of a rank. */
 export function measuresUrl(rank: MeasuredRank): string {
   return `/composition/${rank}.json?v=${MEASURES_FORMAT}`;
 }
 
-/**
- * Measurements of one rank for the whole roster. One static file per rank
- * (`/composition/<rank>.json`): the page embeds nothing that depends on the
- * rank, and the browser only loads the ranks viewed.
- */
+/** One static file per rank, so the browser only loads the ranks viewed. */
 export interface MeasuresRank {
   rank: MeasuredRank;
-  /** Win rate and tier of each hero ranked at this rank. */
   stats: Record<string, [win: number, tier: Tier]>;
-  /** Buckets shared by all heroes. */
   buckets: Bucket[];
-  /** Win rate of each hero per bucket, in the order of `buckets`. */
   duration: Record<string, number[]>;
-  /** Teammates who raise each hero's win rate the most. */
   teammates: Record<string, Gap[]>;
-  /** Opponents against whom each hero loses the most (negative gap). */
   weak: Record<string, Gap[]>;
 }
 
 const average = (l: number[]) => l.reduce((a, b) => a + b, 0) / l.length;
 const round = (v: number, d = 2) => Math.round(v * 10 ** d) / 10 ** d;
 
-// ── Lanes ──────────────────────────────────────────────────────────
-
 export interface Assignment {
-  /** Hero placed on each filled lane. */
   lanes: Partial<Record<Lane, string>>;
-  /** Heroes with no free lane: all their positions are taken by others. */
   extra: string[];
-  /** Lanes nobody holds. */
   missing: Lane[];
 }
 
 /**
- * Places each hero on one of their lanes, one lane per hero. It first tries
- * to fill as many lanes as possible, then to keep each hero as close as
- * possible to their main position (the first in their list). Five heroes,
- * five lanes: the exhaustive search stays instant.
+ * Fills as many lanes as possible, then keeps heroes near their main position. Exhaustive search: 5 heroes stay
+ * instant.
  */
 export function assignLanes(team: Pick<TeamHero, "slug" | "lanes">[]): Assignment {
   const best = { choice: [] as (Lane | null)[], filled: -1, cost: Infinity };
@@ -128,9 +92,6 @@ export function assignLanes(team: Pick<TeamHero, "slug" | "lanes">[]): Assignmen
   return { lanes, extra, missing: LANES.filter((l) => !lanes[l]) };
 }
 
-// ── Roles, damage, ratings ─────────────────────────────────────────
-
-/** Number of heroes per role; a hero with two roles counts in both. */
 export function countRoles(team: Pick<TeamHero, "roles">[]): Record<Role, number> {
   const count = Object.fromEntries(ROLES.map((r) => [r, 0])) as Record<Role, number>;
   for (const h of team) for (const r of h.roles) count[r] += 1;
@@ -138,7 +99,7 @@ export function countRoles(team: Pick<TeamHero, "roles">[]): Record<Role, number
 }
 
 export interface Damage extends Record<TypeDamage, number> {
-  /** Share of physical damage, a mixed hero counting as half; null when no hero has the data. */
+  /** A mixed hero counts as half; null when no hero has the data. */
   physicalShare: number | null;
 }
 
@@ -152,7 +113,6 @@ export function breakdownDamage(team: Pick<TeamHero, "damage">[]): Damage {
 export type Note = keyof HeroRatings;
 export const NOTES: Note[] = ["offense", "durability", "abilityEffects", "difficulty"];
 
-/** Average of each in-game rating (out of 10), over the heroes that have it. */
 export function profileNotes(team: Pick<TeamHero, "notes">[]): Record<Note, number | null> {
   return Object.fromEntries(
     NOTES.map((n) => {
@@ -162,15 +122,9 @@ export function profileNotes(team: Pick<TeamHero, "notes">[]): Record<Note, numb
   ) as Record<Note, number | null>;
 }
 
-// ── Match duration ─────────────────────────────────────────────────
-
 export type ProfileDuration = "early" | "late" | "stable";
 
-/**
- * Gap, in points, between the last two buckets and the first two beyond
- * which a team (or a hero) counts as early-game or late-game. The same rule
- * is used on the hero page.
- */
+/** Same rule as on the hero page. */
 export const THRESHOLD_PROFILE = 1;
 
 export function profileDuration(rate: number[]): ProfileDuration {
@@ -181,16 +135,12 @@ export function profileDuration(rate: number[]): ProfileDuration {
 
 export interface CurveTeam {
   buckets: Bucket[];
-  /** Average of the measured heroes, bucket by bucket. */
   win: number[];
   profile: ProfileDuration;
-  /** Index of the best bucket. */
   pic: number;
-  /** Profile of each measured hero, to tell who carries which phase. */
   byHero: { slug: string; profile: ProfileDuration }[];
 }
 
-/** Team strength by match duration: the average of its heroes' curves. */
 export function curveTeam(slugs: string[], measures: MeasuresRank): CurveTeam | null {
   const n = measures.buckets.length;
   const measures_ = slugs.flatMap((s) => (measures.duration[s]?.length === n ? [[s, measures.duration[s]] as const] : []));
@@ -205,21 +155,14 @@ export function curveTeam(slugs: string[], measures: MeasuresRank): CurveTeam | 
   };
 }
 
-// ── Synergies and threats ──────────────────────────────────────────
-
 export interface Pair {
   a: string;
   b: string;
-  /** Gain measured at the rank, in points; null for a known synergy with no measurement at this rank. */
+  /** Null for a known synergy with no measurement at this rank. */
   points: number | null;
 }
 
-/**
- * Team pairs that work well. A measurement is directed ("A wins more with
- * B") and only appears in the top list of one of the two: both directions
- * are read and the best gain is kept. Without a measurement, a known synergy
- * (wiki relation, all-ranks teammate) counts, without a figure.
- */
+/** A measurement is directed and only in one hero's top list: both directions are read, the best kept. */
 export function synergiesInternal(
   team: Pick<TeamHero, "slug" | "synergies">[],
   measures: MeasuresRank,
@@ -241,19 +184,12 @@ export function synergiesInternal(
 
 export interface Threat {
   slug: string;
-  /** Team heroes hindered, with the gap they suffer (negative). */
   targets: Gap[];
-  /** Sum of the gaps: the lower it is, the heavier the threat. */
   total: number;
 }
 
-/** Number of team heroes an opponent must hinder to count as a threat. */
 export const MIN_TARGETS = 2;
 
-/**
- * Opponents against whom several team heroes lose the most: the ban
- * candidates. Sorted by number of victims, then by cumulative gap.
- */
 export function threats(slugs: string[], measures: MeasuresRank, limit = 6): Threat[] {
   const byOpponent = new Map<string, Gap[]>();
   for (const s of slugs) {
@@ -273,31 +209,21 @@ export function threats(slugs: string[], measures: MeasuresRank, limit = 6): Thr
     .slice(0, limit);
 }
 
-// ── Warnings ───────────────────────────────────────────────────────
-
 export type Alert =
   | { type: "lanes"; lanes: Lane[]; extra: string[] }
   | { type: "tank" }
   | { type: "damage"; dominant: "physical" | "magic" }
   | { type: "control" | "fragile" | "hard"; value: number };
 
-/**
- * Alert thresholds, on the average ratings (out of 10). They sit around the
- * most extreme tenth of randomly drawn teams: an alert flags a real
- * imbalance, not a merely average composition.
- */
+/** Around the most extreme tenth of random teams: an alert flags a real imbalance. */
 export const THRESHOLDS = {
-  /** Below this, the team lacks crowd control. */
   control: 3.5,
-  /** Below this, it cannot take much damage. */
   resistance: 4,
-  /** From this point, it demands mastery. */
   difficulty: 6,
-  /** Share of a single damage type from which the opponent can cheaply protect against it. */
+  /** Share of one damage type the opponent can cheaply protect against. */
   damage: 0.8,
 };
 
-/** Number of heroes from which the team's balance is judged. */
 export const MIN_ALERTS = 3;
 
 export function alerts(team: TeamHero[], assignment: Assignment): Alert[] {
@@ -327,13 +253,6 @@ export function alerts(team: TeamHero[], assignment: Assignment): Alert[] {
   return output;
 }
 
-// ── Suggestions ────────────────────────────────────────────────────
-
-/**
- * Picks suggested for the free lanes: the draft suggestion, with no
- * opponent, based on synergies with the team and the win rate at the rank.
- * Teammates measured at the rank are added to the known synergies.
- */
 export function suggestionsTeam({
   catalog,
   slugs,
@@ -347,11 +266,9 @@ export function suggestionsTeam({
   lanes: Lane[];
   measures: MeasuresRank | null;
   limit?: number;
-  /** Intl locale the suggestions' win rates are written in. */
   locale?: string;
 }): { lane: Lane; picks: Suggestion[] }[] {
   if (lanes.length === 0) return [];
-  // With no opponent, counter relations do not enter the calculation.
   const candidates: DraftHero[] = catalog.map((h) => ({
     ...h,
     win: measures?.stats[h.slug]?.[0] ?? null,
@@ -361,8 +278,6 @@ export function suggestionsTeam({
   }));
   return lanes.map((lane) => ({ lane, picks: suggest({ candidates, lane, enemies: [], allies: slugs, limit, locale }) }));
 }
-
-// ── Overall ────────────────────────────────────────────────────────
 
 export interface Analysis {
   team: TeamHero[];
@@ -388,7 +303,6 @@ export function analyzeTeam({
   catalog: TeamHero[];
   slugs: string[];
   measures: MeasuresRank | null;
-  /** Intl locale the suggestions' win rates are written in. */
   locale?: string;
 }): Analysis {
   const bySlug = new Map(catalog.map((h) => [h.slug, h]));
@@ -415,9 +329,6 @@ export function analyzeTeam({
   };
 }
 
-// ── Shareable URL ──────────────────────────────────────────────────
-
-/** Reads `?h=slug1,slug2&rang=mythic`, discarding what the page does not know. */
 export function readSettings(
   search: string,
   known: Set<string>,
@@ -435,11 +346,7 @@ export function readSettings(
   return { slugs, rank: ranks.find((r) => r === params.get("rang")) ?? null };
 }
 
-/**
- * URL parameters for a team and a rank, others kept.
- * Slugs have no spaces or reserved characters: the comma stays readable
- * instead of being encoded as %2C. All ranks, the default, is omitted.
- */
+/** Slugs have no reserved characters, so the comma stays readable; the default rank is omitted. */
 export function writeSettings(search: string, slugs: string[], rank: MeasuredRank): string {
   const params = new URLSearchParams(search);
   params.delete("h");

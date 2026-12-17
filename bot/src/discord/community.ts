@@ -23,15 +23,7 @@ import { MemberRateLimit } from "./role-menus.js";
 
 /**
  * The community features (`/lfg`, the welcome onboarding, `/community`),
- * wired to a shard, in every server it holds. On whenever the site is
- * configured; each server turns its parts on with `/community` or the
- * dashboard.
- *
- * Permissions the bot needs in a server: Manage Roles (its role above the
- * onboarding roles) to create and give them, Manage Channels on the LFG
- * voice category, and View Channel / Send Messages / Embed Links in the
- * LFG and welcome channels. Missing ones cost a log line and that action,
- * never a crash.
+ * wired to a shard, in every server it holds.
  */
 
 export interface Community {

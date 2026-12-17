@@ -1,6 +1,5 @@
 import type { HeroAnalysis } from "@/lib/types";
 
-/** Analyses of the tanks. Factual data: see the sync. */
 export const tanks: HeroAnalysis[] = [
 
   {

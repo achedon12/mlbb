@@ -9,29 +9,20 @@ import { usualIcon } from "@/lib/tier-list-filters";
 import { cn } from "@/lib/utils";
 import "@/components/meta/meta.css";
 
-/** Matomo category of every tier list event. */
 export const CATEGORY = "Tier list";
 
-/**
- * A hero's preview in the tier list: who counters it and what it builds,
- * as slugs; the names and pictures come from the tier's `PeekDict`, once,
- * rather than repeated on every hero that shares a counter or an item.
- */
+/** Slugs only: names and pictures come once from the tier's `PeekDict`. */
 export interface PeekData {
-  /** Heroes it loses to the most. */
   c: string[];
-  /** Item slugs of its most played build. */
   i: string[];
 }
 
 export interface PeekDict {
-  /** Name of each counter, and its icon when it is not in the usual slot. */
   heroes: Record<string, { name: string; icon?: string | null }>;
   items: Record<string, { name: string; image: string | null }>;
 }
 
 export interface LabelsPeek {
-  /** "Preview of {name}": the button's accessible name. */
   open: string;
   close: string;
   counters: string;
@@ -45,20 +36,10 @@ export interface LabelsPeek {
 /** Same breakpoint as the stylesheet: below it, the preview is a bottom sheet. */
 const ANCHORED = "(min-width: 40rem)";
 const HOVER = "(hover: hover) and (pointer: fine)";
-/** Room the preview needs under its hero before it opens above instead. */
 const ROOM_BELOW = 300;
 const WIDTH = 320;
 
-/**
- * A hero of the tier list with its preview: the hero's link (its card or
- * its row, `children`) stays the main target — a tap opens the hero page —
- * and a button beside it opens the preview. On a desktop, resting the mouse
- * on the hero opens it too.
- *
- * The preview is a native popover: one open at a time, closed by Escape or
- * a tap outside, drawn above everything without a portal. On a phone it is a
- * bottom sheet; from `sm` up it is anchored under (or over) the hero.
- */
+/** A tier list hero with a native-popover preview; the hero link stays the main target. */
 export function PeekItem({
   slug,
   name,
@@ -82,7 +63,6 @@ export function PeekItem({
   const item = useRef<HTMLLIElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // How the open preview was opened: one opened by the mouse closes when it leaves.
   const by = useRef<"hover" | "click" | null>(null);
 
   const clear = () => {
@@ -113,8 +93,6 @@ export function PeekItem({
     }, 250);
   };
 
-  // Anchored under the hero, or over it when the screen ends too soon; the
-  // stylesheet ignores the coordinates on a phone.
   const place = () => {
     const li = item.current;
     const el = panel.current;
@@ -126,7 +104,6 @@ export function PeekItem({
       return;
     }
     const r = li.getBoundingClientRect();
-    // Right edge on the hero's, where its button sits, kept inside the screen.
     const left = Math.max(8, Math.min(r.right - WIDTH, window.innerWidth - WIDTH - 8));
     const above = window.innerHeight - r.bottom < ROOM_BELOW && r.top > ROOM_BELOW;
     el.style.setProperty("--peek-left", `${left}px`);
@@ -137,7 +114,6 @@ export function PeekItem({
   const onBeforeToggle = (e: React.ToggleEvent<HTMLDivElement>) => {
     if (e.newState === "open") {
       place();
-      // An anchored preview does not follow the page: it closes on scroll.
       if (window.matchMedia(ANCHORED).matches) {
         window.addEventListener("scroll", () => panel.current?.hidePopover(), { once: true, passive: true });
       }

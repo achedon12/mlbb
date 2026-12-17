@@ -12,17 +12,8 @@ import {
 } from "@/lib/push-server";
 
 /**
- * Subscription to patch notifications.
- *
- * - POST: subscribes this browser (subscription, language, favorites);
- * - PATCH: updates its favorites;
- * - DELETE: unsubscribes it.
- *
- * Every request carries the full subscription (`PushSubscription.toJSON()`):
- * changing or deleting it requires its `auth` secret, which only the
- * subscribed browser knows. The route is public: capped body, favorites limited
- * to the catalog, endpoint limited to known push services, and at most twenty
- * requests per minute per IP address.
+ * Patch notification subscription (POST subscribe, PATCH favourites, DELETE). Changing one requires
+ * its `auth` secret, which only the subscribed browser knows.
  */
 export const dynamic = "force-dynamic";
 
@@ -38,8 +29,7 @@ async function readRequest<K extends PushRequest["type"]>(
 ): Promise<Extract<PushRequest, { type: K }> | NextResponse> {
   if (!configPush()) return refusal(404, "notifications disabled");
   if (!allowed(addressOf(request))) return refusal(429, "too many requests");
-  // A form on another site cannot send JSON without a CORS preflight
-  // request, which this route does not accept.
+  // A cross-site form cannot send JSON without a CORS preflight, which this route refuses.
   if (request.headers.get("sec-fetch-site") === "cross-site") return refusal(403, "origin refused");
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
     return refusal(415, "JSON expected");
@@ -82,7 +72,6 @@ export async function PATCH(request: Request) {
   if (pushRequest instanceof NextResponse) return pushRequest;
   return storage("update", async () => {
     const issue = await updateSubscriber(pushRequest.abonnement, pushRequest.favoris, pushRequest.langue);
-    // 404: the browser subscribes again (subscription deleted server-side in the meantime).
     return issue === "unknown" ? refusal(404, "unknown subscription") : new NextResponse(null, { status: 204 });
   });
 }
@@ -91,7 +80,6 @@ export async function DELETE(request: Request) {
   const pushRequest = await readRequest(request, "unsubscribe");
   if (pushRequest instanceof NextResponse) return pushRequest;
   return storage("unsubscription", async () => {
-    // Same response whether the subscription existed or not: deletion is idempotent.
     await deleteSubscriber(pushRequest.abonnement);
     return new NextResponse(null, { status: 204 });
   });

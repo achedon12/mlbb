@@ -31,12 +31,6 @@ import { serializeJsonLd } from "@/lib/html";
 import { paging } from "@/lib/pager";
 import { site } from "@/lib/site";
 
-/**
- * One thread: the opening post, its replies thirty a page, the reply form.
- * Server-rendered and indexable, with its `DiscussionForumPosting`
- * structured data (the replies of the page as comments). A hidden thread
- * is only shown to moderators; a deleted one is gone.
- */
 export const dynamic = "force-dynamic";
 
 type Params = {
@@ -44,7 +38,7 @@ type Params = {
   searchParams: Promise<{ page?: string; login?: string }>;
 };
 
-/** The thread, null when it does not exist (or no longer), undefined when the database fails. */
+/** Null when the thread does not exist, undefined when the database fails. */
 async function load(segment: string): Promise<Thread | null | undefined> {
   const id = threadIdOf(segment);
   if (!id || !databaseConfigured()) return id ? undefined : null;
@@ -105,7 +99,6 @@ export default async function ThreadPage({ params, searchParams }: Params) {
   const ownThread = viewer === thread.authorId;
   const url = `${site.url}/${locale}${path}`;
   const shown = posts.filter((p) => !p.deletedAt && !p.hiddenAt);
-  // The stage shows the first hero the thread is about, else its category's art.
   const tagged = thread.heroes.map((s) => heroArt(s)).find(Boolean);
   const stageArt = tagged ?? heroArt(CATEGORY_ART[category].hero);
   const stagePosition = tagged ? "55% 20%" : CATEGORY_ART[category].position;

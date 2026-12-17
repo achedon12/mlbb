@@ -22,11 +22,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   });
 }
 
-/**
- * About: the stage, then who makes the site (only once the author has filled
- * `content/fr/editorial/auteur.md`), then the catalogue's prose. The sources
- * and the formulas have their own page, linked from the stage.
- */
 export default async function AboutPage({ params }: Params) {
   const { locale } = await params;
   const t = createT(locale);

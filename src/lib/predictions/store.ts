@@ -21,11 +21,9 @@ import {
 } from "./logic";
 
 /**
- * Esports predictions against the database (`PredictionMatch`,
- * `Prediction`, one `PredictionPost` per server) and the bot's one-off
- * records (`CommunityRecord`). The bot drives: every minute it asks what to
- * do in each server with a predictions channel (`syncPredictions`), does it
- * in Discord, and reports back.
+ * Esports predictions against the database (`PredictionMatch`, `Prediction`,
+ * one `PredictionPost` per server) and the bot's one-off records
+ * (`CommunityRecord`).
  */
 
 /** A record left `pending` this long (the bot stopped mid-way) may be taken again. */
@@ -169,11 +167,9 @@ async function predictionTargets(): Promise<Map<string, string>> {
 }
 
 /**
- * One round: the matches the tracker brings are opened, results copied,
- * and the bot is told, per server, what to post, close, settle, and which
- * leaderboards are due (ranked among that server's predictors). `shown`:
- * every tournament as the pages show them (live reads included).
- * `perGuild` false: a bot from before, which gets nothing to do.
+ * One round: the matches the tracker brings are opened, results copied, and the
+ * bot is told, per server, what to post, close, settle, and which leaderboards
+ * are due (ranked among that server's predictors).
  */
 export async function syncPredictions(shown: Tournament[], now: Date, perGuild = true): Promise<SyncAnswer> {
   const followed = new Set(
@@ -365,9 +361,7 @@ export async function latestSlug(guildId?: string): Promise<string | null> {
   return row?.slug ?? null;
 }
 
-// ─────────────────────────────────────────────────────────────
-// One-off records
-// ─────────────────────────────────────────────────────────────
+// ─── One-off records ───
 
 export interface CommunityRecordView {
   key: string;

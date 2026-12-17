@@ -1,11 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-/**
- * `checkCode` under a parallel burst: the attempt is reserved before the
- * service is asked, so twenty checks in flight at once (from twenty
- * addresses) reach the service five times, not twenty. An outage gives the
- * attempt back.
- */
+/** The attempt is reserved before the service is asked: twenty parallel checks reach it five times, not twenty. */
 let address = 0;
 const connect = vi.fn();
 

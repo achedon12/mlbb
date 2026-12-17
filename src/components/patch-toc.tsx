@@ -4,13 +4,6 @@ import { useEffect, useState } from "react";
 import { useT } from "@/i18n/provider";
 import { cn } from "@/lib/utils";
 
-/**
- * Table of contents of a patch note.
- *
- * A note runs to tens of thousands of characters: without landmarks, the
- * hero adjustments section is impossible to find. The table of contents
- * follows the reading and highlights the section on screen.
- */
 export interface Entry {
   level: number;
   title: string;
@@ -27,9 +20,8 @@ export function PatchToc({ entries }: { entries: Entry[] }) {
       .filter((n): n is HTMLElement => n !== null);
     if (titles.length === 0) return;
 
-    // The observed area is narrowed towards the top of the screen: the
-    // "current" section is the one just reached, not the one taking up the
-    // most space.
+    // The observed area is narrowed towards the top: the current section is the
+    // one just reached, not the largest.
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((e) => e.isIntersecting);

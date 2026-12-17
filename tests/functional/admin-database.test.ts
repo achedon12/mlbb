@@ -1,11 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-/**
- * The admin panels' lists and figures against a real Postgres: search,
- * filters, sorting and paging of the servers, one server, failed deliveries,
- * subscriptions, community counts. Same disposable database as
- * `bot-database.test.ts`; skipped without TEST_DATABASE_URL.
- */
+/** Same disposable database as `bot-database.test.ts`; skipped without TEST_DATABASE_URL. */
 const url = process.env.TEST_DATABASE_URL?.trim();
 const g = (n: number) => `1${String(n).padStart(17, "0")}`;
 const NOW = new Date("2026-12-16T10:00:00Z");

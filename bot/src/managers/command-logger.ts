@@ -4,10 +4,6 @@ import type { CommandLogEntry, SiteClient } from "../site/internal-api.js";
 /**
  * Command usage, counted for the admin panel: which commands, how fast, how
  * often they fail. No user id is recorded, only counts.
- *
- * Entries are buffered and sent every 30 s in one request, instead of one
- * request per command. If the site is down the buffer keeps growing up to a
- * cap, then drops the oldest entries: statistics are not worth the memory.
  */
 
 export const FLUSH_INTERVAL_MS = 30_000;

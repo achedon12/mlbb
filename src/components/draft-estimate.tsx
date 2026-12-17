@@ -9,11 +9,7 @@ import type { MeasuredRank } from "@/lib/measured-ranks";
 import { cn } from "@/lib/utils";
 import { FACTORS, percentages, type Estimate, type FactorKey, type PickReason } from "@/lib/win-estimate";
 
-/**
- * Live win estimate of the draft simulator: a balanced bar for the pinned
- * board, and the factors behind it, folded away. The model lives in
- * `lib/win-estimate`; this file only words it.
- */
+/** The model lives in `lib/win-estimate`; this file only words it. */
 
 const sideText: Record<Side, string> = { blue: "text-azure-500", red: "text-blood-500" };
 

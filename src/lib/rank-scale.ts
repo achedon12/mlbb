@@ -1,21 +1,4 @@
-/**
- * Ranked tier scale, from Warrior to Mythic Immortal.
- *
- * Two sources, which agree:
- *
- * - divisions and `rank_level` ranges: the game's official table, as
- *   returned by the statistics API (`/api/academy/ranks`, 29 entries, retrieved
- *   on September 11, 2026). It is the table `ranks.ts` takes its thresholds from; the
- *   tests check that both stay aligned;
- * - stars per division, mythic points, draft, bans and star points:
- *   the "Ranked" page of the Fandom wiki (accessed on September 11, 2026).
- *
- * A division covers `starsMax + 1` rank_levels (from 0 to max stars), except
- * Warrior II and I, which cover three: you enter them with one star.
- *
- * End-of-season rewards come from the "Season Rank Rewards" page
- * of the same wiki: amounts from a past season, to be presented as such.
- */
+/** Ranked tier scale, from Warrior to Mythic Immortal. */
 import { readableRank } from "./ranks";
 import type { MeasuredRank } from "./measured-ranks";
 
@@ -144,10 +127,9 @@ export function tierAppearance(p: TierScale): { color: string; image: string | n
 }
 
 /**
- * Rules per family, "Ranked" page: the draft opens at Epic V, with 3,
- * 4 then 5 bans per team in Epic, Legend and Mythic; climb
- * points grant one extra star at 100%, protection points prevent
- * losing one. The Mythic family has no climb points.
+ * Rules per family, "Ranked" page: the draft opens at Epic V, with 3, 4 then 5
+ * bans per team in Epic, Legend and Mythic; climb points grant one extra star
+ * at 100%, protection points prevent losing one.
  */
 export const RULES_FAMILY: Record<
   FamilyRank,

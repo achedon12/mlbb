@@ -4,16 +4,7 @@ import { reminderText } from "@/lib/reminder-text";
 import { icsCalendar, isRemindable, monthStart } from "@/lib/reminders";
 import { site } from "@/lib/site";
 
-/**
- * Calendar file for a month reminder: `/api/calendar/2026-12?lang=fr`.
- *
- * One event on the 1st at 00:00 server time, the instant StarLight resets
- * and the month's events begin, with an alarm at that moment. Written on the
- * fly from the events data, in the visitor's language: opening it adds the
- * reminder to the phone's calendar (iOS asks directly, Android opens it with
- * the calendar app). Works without notifications, an account or the site
- * being installed.
- */
+/** ICS file for a month reminder: one event at 00:00 server time on the 1st, when StarLight resets. */
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request, { params }: { params: Promise<{ month: string }> }) {

@@ -29,11 +29,7 @@ import { ReportError } from "@/components/report-error";
 
 type Params = { params: Promise<{ locale: Locale; slug: string }> };
 
-/**
- * One page per item, rendered on its first request then cached until the next
- * deploy: a hundred items in every language are a long tail not worth the
- * build time. Any other address is still a 404 (`sheet` finds no item).
- */
+/** Rendered on first request, then cached until the next deploy. */
 export const dynamicParams = true;
 export function generateStaticParams() {
   return [];
@@ -41,13 +37,8 @@ export function generateStaticParams() {
 
 const images = visuals.items as Record<string, string>;
 const heroName = (slug: string) => heroesBySlug.get(slug)?.name ?? slug;
-/** An effect already ends with a period: the sentence does not add a second one. */
 const withoutPoint = (text: string) => text.replace(/[.\s]+$/, "");
 
-/**
- * What the page and its metadata say about an item. The lead is made from
- * data: name, price, effect, heroes that take it across all ranks.
- */
 function sheet(locale: Locale, slug: string) {
   const o = itemsFor(locale).find((x) => x.slug === slug);
   if (!o) return null;
@@ -92,7 +83,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return metaPage(locale, { title: f.title, description: f.description, path: `/items/${slug}`, card: true });
 }
 
-/** On an item's page, another item opens on its own page. */
 const toPage: ToItem = (o, content, className) => (
   <Link href={`/items/${o.slug}`} className={className}>
     {content}
@@ -103,25 +93,21 @@ export default async function ItemPage({ params }: Params) {
   const { locale, slug } = await params;
   const f = sheet(locale, slug);
   if (!f) {
-    // A renamed item's old address leads to its page under the new name.
     const renamed = renamedItemSlug(slug);
     if (renamed && sheet(locale, renamed)) permanentRedirect(`/${locale}/items/${renamed}`);
     return <NotFoundPage />;
   }
   const { o, t, heroes, builders } = f;
 
-  // Every item for the recipes (a removed one may still name its parts), only
-  // the items in the game for the neighbours and the menu.
+  // Every item for the recipes (a removed one may still name its parts).
   const previews: PreviewItem[] = itemsFor(locale).map((x) => ({ ...x, image: images[x.slug] ?? null }));
   const inGame = previews.filter((x) => !x.removed);
   const item = previews.find((x) => x.slug === slug)!;
-  // A current item does not "build into" one that left the game.
   const catalog = catalogRecipes(o.removed ? previews : inGame);
   const hasRecipe = item.recipe.length > 0 || (catalog.outlets.get(item.name)?.length ?? 0) > 0;
   const price = (n: number) => `${n.toLocaleString(LOCALE_INTL[locale])} ${t("pages.itemsList.gold")}`;
   const category = t(`categories.${o.category}`);
 
-  // Neighboring items: same category, the closest in price, then sorted by price.
   const gap = (x: PreviewItem) => Math.abs((x.price ?? 0) - (o.price ?? 0));
   const similar = inGame
     .filter((x) => x.category === o.category && x.slug !== slug)

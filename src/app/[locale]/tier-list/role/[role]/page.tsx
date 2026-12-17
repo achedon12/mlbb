@@ -7,7 +7,6 @@ import { NotFoundPage } from "@/components/not-found-page";
 
 type Params = { params: Promise<{ locale: Locale; role: string }> };
 
-/** One page per role, all ranks combined: "/tier-list/role/marksman". */
 export function generateStaticParams() {
   return Object.values(SLUGS_ROLE).map((role) => ({ role }));
 }
@@ -17,7 +16,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const value = roleOfSlug(role);
   if (!value) return notFoundMetadata(locale);
   const filter = { type: "role", value } as const;
-  // Its own share card (`opengraph-image.tsx` next to this page), not the home one.
   return withCard(metaTierList(locale, "all", filter), locale, pathFilter(filter));
 }
 

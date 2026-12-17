@@ -1,10 +1,8 @@
 import type { z } from "zod";
 
 /**
- * HTTP plumbing shared by the public and internal site clients.
- *
- * Every call has a timeout: an interaction must be answered within Discord's
- * window, and a hung request would otherwise hold a delivery loop forever.
+ * HTTP plumbing shared by the public and internal site clients. Every call has
+ * a timeout: a hung request would miss Discord's interaction window.
  */
 
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;

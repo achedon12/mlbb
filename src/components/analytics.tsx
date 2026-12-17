@@ -3,20 +3,9 @@ import { AnalyticsTracker } from "@/components/analytics-tracker";
 import { VISITOR_COOKIE_SECONDS } from "@/lib/consent";
 
 /**
- * Matomo audience measurement, with no personal data, and no cookie unless
- * the visitor accepts them.
- *
- * Nothing is loaded by default. Setting `NEXT_PUBLIC_MATOMO_URL` and
- * `NEXT_PUBLIC_MATOMO_SITE_ID` makes the site include the Matomo tracker,
- * from the publisher's own self-hosted instance. `requireCookieConsent`
- * keeps it cookieless until the consent banner (`<ConsentBanner />`,
- * `lib/consent.ts`) records a yes; Matomo then remembers it in its own
- * `mtm_cookie_consent` cookie, and sets its visitor cookie for 13 months
- * at most. Without consent, the measurement goes on as before, cookieless.
- *
- * Page views are not sent here but by `<AnalyticsTracker />`, which also
- * counts the pages reached without a reload. Matomo applies the settings
- * below before anything queued earlier, whatever the order.
+ * Matomo, self-hosted, no personal data. Cookieless until the consent banner
+ * records a yes (`requireCookieConsent`). Page views are sent by
+ * `<AnalyticsTracker />`.
  */
 export function Analytics() {
   const url = process.env.NEXT_PUBLIC_MATOMO_URL;

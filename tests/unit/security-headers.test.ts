@@ -1,9 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-/**
- * The security headers live in `next.config.ts`. A later edit of that file
- * must not drop them silently.
- */
+/** A later edit of `next.config.ts` must not drop the security headers silently. */
 async function siteHeaders(env: Record<string, string> = {}) {
   vi.resetModules();
   for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value);

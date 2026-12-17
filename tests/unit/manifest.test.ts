@@ -4,11 +4,7 @@ import { describe, expect, it } from "vitest";
 import sharp from "sharp";
 import manifest from "@/app/manifest";
 
-/**
- * The web app manifest names generated files (`scripts/app-icons.mjs`,
- * `scripts/app-screenshots.mjs`): a renamed or forgotten one would break
- * installation without any build error.
- */
+/** A renamed or forgotten generated file would break installation without any build error. */
 const app = manifest();
 const file = (src: string) => join("public", src);
 

@@ -7,13 +7,8 @@ import { SearchAllButton } from "@/components/home/search-all-button";
 import { useT } from "@/i18n/provider";
 
 /**
- * Body of the site's 404 page, in the visitor's language: Dex, surprised,
- * what happened and where to go next (home, heroes, tier list, search).
- *
- * Shared by `[locale]/not-found.tsx` (the boundary every `notFound()` lands
- * in the browser) and `NotFoundPage`, which renders it on the server so the
- * 404 HTML is never an empty shell. Both render the exact same markup: when
- * the boundary takes over on the client, nothing moves.
+ * Shared by `[locale]/not-found.tsx` and `NotFoundPage` with identical markup,
+ * so nothing moves when the client boundary takes over.
  */
 export function NotFoundView() {
   const t = useT();

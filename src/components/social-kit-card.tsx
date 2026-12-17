@@ -7,14 +7,7 @@ import { trackEvent } from "@/lib/analytics";
 import { KIT_FORMATS, KIT_SIZES, kitFileName, kitPath, type KitCard, type KitFormat, type KitRequest } from "@/lib/social-kit";
 import { cn } from "@/lib/utils";
 
-/**
- * One template of the brand page's social kit: a preview of the visual in
- * the chosen format, a picker when the template takes a hero, a skin or a
- * title (always out of the catalogue), and a download link per format.
- * The visual is drawn by `/api/kit/<template>`; the page passes its words.
- *
- * Measured as `Social kit / Download / <template> <format>`.
- */
+/** The visual is drawn by `/api/kit/<template>`; the page passes its words. */
 export interface KitPick {
   label: string;
   /** The field of the card the picker sets. */

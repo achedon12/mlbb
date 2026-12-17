@@ -22,11 +22,7 @@ import { FREQUENT_HEROES, MATCHES_TEXT, STATS, historyRaw, pageHistory, matchRaw
 const decodeEntities = (html: string) =>
   html.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 
-/**
- * Player profile rendering with the sample responses: a real login requires a
- * code received in the game, so these renders are the only possible offline
- * end-to-end check.
- */
+/** A real login needs an in-game code: these renders are the only offline end-to-end check. */
 const render = (element: ReactElement) =>
   decodeEntities(
     renderToStaticMarkup(

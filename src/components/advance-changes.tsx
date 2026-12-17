@@ -24,9 +24,8 @@ import type { AdjustmentType } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 /**
- * Server-rendered building blocks of the Advance Server pages. Every change
- * is in the HTML from the start, unlike the live notes list that unfolds on
- * demand: test notes are short, and a reader comes for the details.
+ * Server-rendered building blocks of the Advance Server pages; every change is
+ * in the HTML from the start.
  */
 
 /** Ally blue for buffs, enemy red for nerfs, chalk for the plain adjustments; `edge` marks a card's left side. */
@@ -112,10 +111,8 @@ export function BalanceSummary({ balance, t, size = "md" }: { balance: AdvanceVe
 }
 
 /**
- * Changed heroes in three groups (buffed, nerfed, adjusted): buffs and nerfs
- * as rows of portraits with the direction's arrow in its colour, the plain
- * adjustments as a line of names. Each hero links to its page when the site
- * has one. A hero named twice appears once.
+ * Changed heroes grouped as buffed, nerfed or adjusted. A hero named twice
+ * appears once.
  */
 export function HeroChips({
   heroes,
@@ -259,11 +256,6 @@ function ChangeGroups({ groups, t, headingLevel }: { groups: AdvanceChangeGroup[
   );
 }
 
-/**
- * A changed hero, item, emblem or spell: name, direction, the designers'
- * reason, then every change. `portrait` shows a hero icon; `href` adds a
- * link to the page the site has for it.
- */
 export function EntryCard({
   entry,
   t,

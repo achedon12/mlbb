@@ -1,13 +1,6 @@
 /**
- * One tournament edition, from its Liquipedia pages to the entry written in
- * `src/data/game/esports.json`. Shared by the daily sync (`esports.mjs`, every
- * covered edition, from GitHub Actions) and the site's live refresh
- * (`src/lib/esports-live/`, the running tournament only, from the site
- * container): both read the same pages the same way, so a page shows the
- * same thing whichever of the two read it last.
- *
- * The requests go through a client with the shape of `liquipedia.mjs` (`api`,
- * `chunks`), passed in: the tests give a fake one.
+ * One tournament edition from its Liquipedia pages to its `esports.json` entry. Shared by the daily sync
+ * and the site's live refresh so both read pages the same way. The client is injected (fake in tests).
  */
 import { buildTournament, STAGE_ORDER, stageKey, teamKey } from "./esports-analysis.mjs";
 import { pageUrl } from "./liquipedia.mjs";
@@ -17,11 +10,7 @@ export const HERO_MODULE = "Module:HeroNames";
 /** Latest matches whose drafts are kept, per tournament. */
 export const DRAFTS = 10;
 
-/**
- * Tracked series. Each edition points to the next one in its infobox
- * (`next=`): from these seeds, the sync finds the season that starts on its
- * own, without touching this list. Adding a league takes one line.
- */
+/** Each edition points to the next (`next=`), so new seasons are found from these seeds. */
 export const SERIES = [
   { id: "m", pattern: /^M(\d+) World Championship$/, slug: (n) => `m${n}-world-championship`, short: (n) => `M${n}`, seed: "M7 World Championship" },
   { id: "msc", pattern: /^MSC\/(\d{4})$/, slug: (n) => `msc-${n}`, short: (n) => `MSC ${n}`, seed: "MSC/2026" },
@@ -75,10 +64,8 @@ export function teamKeys(analyses) {
 }
 
 /**
- * Official team names: pages write "rrq", "srg.og" or "ae", aliases that
- * Liquipedia resolves through an extension with no readable page. A single
- * `{{TeamPage|…}}` render for every alias not known yet, written into
- * `teams` (alias → name), which the caller keeps.
+ * Pages use team aliases ("rrq", "srg.og") that Liquipedia resolves without a readable page: one
+ * `{{TeamPage|…}}` render for all unknown aliases, cached into `teams` by the caller.
  */
 export async function resolveTeams(client, keys, teams, warn = console.warn) {
   const unknown = [...keys].filter((k) => !(k in teams));
@@ -99,16 +86,8 @@ export async function resolveTeams(client, keys, teams, warn = console.warn) {
 }
 
 /**
- * An edition's entry, as `esports.json` lists it.
- *
- * - `edition`: `{ page: { title, timestamp, analysis }, series, number, current }`;
- * - `stages`: its stage subpages (`stagePages`);
- * - `read`: analyzed pages by title (`{ title, timestamp, analysis }`, or
- *   null for a page that could not be read);
- * - `names`: `{ teamName, resolve, lookup }`.
- *
- * Also returns the stages as `buildLineups` takes them and the rosters the
- * pages list, for the player pages.
+ * An edition's `esports.json` entry, plus the stages and rosters needed by the player pages.
+ * `read`: analyzed pages by title, null for an unreadable one.
  */
 export function assembleEdition(edition, stages, read, { teamName, resolve, lookup, drafts = DRAFTS }) {
   const info = edition.page.analysis.infobox;

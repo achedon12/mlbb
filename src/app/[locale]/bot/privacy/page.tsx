@@ -11,7 +11,6 @@ import { NotFoundPage } from "@/components/not-found-page";
 
 type Params = { params: Promise<{ locale: Locale }> };
 
-/** The bot's privacy policy: the address Discord's developer portal and the bot lists ask for. */
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   if (!botClientId()) return notFoundMetadata(locale);

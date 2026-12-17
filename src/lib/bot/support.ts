@@ -1,22 +1,15 @@
 import { z } from "zod";
 
-/**
- * A server's support tickets and patch discussion threads, set by the bot
- * (`/staff`) or the dashboard and used by the bot (its ticket buttons, its
- * patch announcements): the channels and the staff role it uses, and the
- * tickets it keeps across restarts. Pure module, no database.
- */
-
 const snowflake = z.string().regex(/^\d{17,20}$/);
 
-/** The kinds of tickets the panel offers (the bot's `TICKET_CATEGORIES`). */
+/** The bot's `TICKET_CATEGORIES`. */
 export const TICKET_CATEGORIES = ["site", "bot", "account", "idea", "other"] as const;
 export const TICKET_STATUSES = ["open", "claimed", "closed", "deleted"] as const;
 export const TICKET_SUBJECT_MAX = 100;
-/** Tickets not deleted per server: the bot allows one per member and category; a ceiling against a runaway. */
+/** The bot allows one per member and category: a ceiling against a runaway. */
 export const MAX_ACTIVE_TICKETS = 200;
 
-/** What the bot changes: only the fields it sends; `null` clears a channel or the role. */
+/** Only the fields it sends; `null` clears a channel or the role. */
 export const supportInput = z
   .object({
     ticketCategoryId: snowflake.nullable().optional(),
@@ -51,7 +44,6 @@ export const SUPPORT_DEFAULTS: SupportView = {
   patchThreadVersion: null,
 };
 
-/** The columns read here, as Prisma returns them (null: a server without settings yet). */
 export function supportView(row: Partial<SupportView> | null): SupportView {
   return {
     ticketCategoryId: row?.ticketCategoryId ?? null,
@@ -64,12 +56,9 @@ export function supportView(row: Partial<SupportView> | null): SupportView {
   };
 }
 
-/** Only the fields sent, for an update (and the create of a server without settings yet). */
 export function supportWrite(input: SupportInput): Partial<SupportView> {
   return Object.fromEntries(Object.entries(input).filter(([, v]) => v !== undefined)) as Partial<SupportView>;
 }
-
-// ─── Tickets ───────────────────────────────────────────────────────────
 
 const ms = z.number().int().positive();
 
@@ -92,7 +81,6 @@ export type TicketInput = z.infer<typeof ticketInput>;
 
 export const ticketSaveInput = z.object({ ticket: ticketInput }).strict();
 
-/** A row as stored (only the fields read here). */
 export interface TicketRow {
   channelId: string;
   userId: string;
@@ -106,7 +94,7 @@ export interface TicketRow {
   deleteAt: Date | null;
 }
 
-/** What the bot reads back; a row that no longer reads (edited by hand) is dropped. */
+/** A row that no longer reads (edited by hand) is dropped. */
 export function ticketView(row: TicketRow): TicketInput | null {
   const parsed = ticketInput.safeParse({
     channelId: row.channelId,
@@ -123,7 +111,6 @@ export function ticketView(row: TicketRow): TicketInput | null {
   return parsed.success ? parsed.data : null;
 }
 
-/** The row to write for a ticket (its channel id is the key). */
 export const ticketRow = (guildId: string, ticket: TicketInput) => ({
   guildId,
   userId: ticket.userId,

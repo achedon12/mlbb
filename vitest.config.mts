@@ -1,10 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
-/**
- * Unit and functional tests (Vitest). Browser tests are separate, under
- * Playwright — see `playwright.config.ts`.
- */
 export default defineConfig({
   resolve: {
     alias: {

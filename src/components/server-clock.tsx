@@ -25,12 +25,8 @@ import {
 } from "@/lib/server-time";
 
 /**
- * Server clock, reset countdowns and local reset time in the main countries of
- * each site language.
- *
- * The first render starts from the `reference` instant, set by the server: HTML
- * and hydration agree, and search engines read a complete table. The browser
- * clock then takes over, aligned on each second.
+ * The first render uses the server's `reference` instant so HTML and hydration
+ * agree; the browser clock then takes over.
  */
 const ORDER_LOCALES: Locale[] = ["fr", "en", "it", "es"];
 
@@ -231,11 +227,6 @@ export function ServerClock({ reference, seasons }: { reference: number; seasons
           f={f}
         />
 
-        {/*
-          The world table and the countdown above already give most readers
-          their reset time: the countries of each site language are the
-          reference behind them, kept in the document and folded.
-        */}
         <Foldable label={t("tools.serverTime.countriesOpen")} className="mt-6">
           <div className="space-y-8">
             {locales.map((l) => (
@@ -261,10 +252,8 @@ export function ServerClock({ reference, seasons }: { reference: number; seasons
 }
 
 /**
- * Local reset times of a list of countries. Four columns over up to sixteen
- * rows: the table fits a 360 px screen once the cells stop reserving a
- * minimum width and the times may wrap. It stays a table — one row per
- * country reads in two lines, where a card would take four.
+ * Cells drop their minimum width so the table fits 360 px; a row reads in two
+ * lines where a card would take four.
  */
 function CountryTable({
   countries,

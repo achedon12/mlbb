@@ -32,18 +32,10 @@ import {
 import { rankingOfRank, RANKS_CLASSES } from "@/lib/tier-list";
 import { cn } from "@/lib/utils";
 
-/**
- * Hero statistics for a rank slice: the full table of rates
- * (win, ban, pick), their seven-day change and their thirty-day
- * curve. Like the tier list, each rank has its own address; the main
- * page shows all ranks combined.
- */
-
 const isMeasured = (v: number | null): v is number => typeof v === "number";
 
 const rowsByRank = new Map<MeasuredRank, RowStat[]>();
 
-/** Table rows, in ranking order; memoized, the page and its metadata share them. */
 function rowsOfRank(rank: MeasuredRank): RowStat[] {
   const already = rowsByRank.get(rank);
   if (already) return already;
@@ -75,7 +67,6 @@ function rowsOfRank(rank: MeasuredRank): RowStat[] {
 const firstBy = (rows: RowStat[], key: "win" | "ban" | "pick") =>
   rows.reduce((a, b) => (b[key] > a[key] ? b : a));
 
-/** Days covered by the rank's curves, for the dataset's temporal coverage. */
 function period(rank: MeasuredRank, rows: RowStat[]): string | null {
   let start: string | null = null;
   let end: string | null = null;
@@ -101,16 +92,13 @@ function variables(locale: Locale, t: T, rank: MeasuredRank, rows: RowStat[]) {
   };
 }
 
-/** One page per measured rank; "all ranks" stays the main address. */
 export const RANKS_MEASURED = RANKS_CLASSES.filter((r) => r !== "all");
 export const isRank = (r: string): r is MeasuredRank => (RANKS_MEASURED as string[]).includes(r);
 
-/** How many pages a rank's table holds, for the routes to prerender them. */
 export function pagesStatistics(rank: MeasuredRank): number {
   return pageCount(rowsOfRank(rank).length, SIZE_ROWS_CARDS);
 }
 
-/** Rows of a rank, for a route that has to count its pages. */
 export const rowsStatistics = rowsOfRank;
 
 export function metaStatistics(locale: Locale, rank: MeasuredRank, page = 1): Metadata {
@@ -147,9 +135,7 @@ export function Statistics({ locale, rank, page = 1 }: { locale: Locale; rank: M
   const threshold = new Intl.NumberFormat(locale, { minimumFractionDigits: 1 }).format(THRESHOLD_NOTABLE);
   const coverage = period(rank, rows);
 
-  // Dataset rather than list: it is what the page publishes, and Google
-  // Dataset Search indexes it. The ordered list of heroes already exists on the
-  // tier list of the same rank.
+  // Dataset rather than list: Google Dataset Search indexes it.
   const data = {
     "@context": "https://schema.org",
     "@type": "Dataset",
@@ -170,7 +156,6 @@ export function Statistics({ locale, rank, page = 1 }: { locale: Locale; rank: M
       name: t(`pages.statisticsTable.${c}`),
       unitText: "%",
     })),
-    // The public API only serves the all-ranks ranking.
     ...(all
       ? {
           distribution: [
@@ -219,7 +204,6 @@ export function Statistics({ locale, rank, page = 1 }: { locale: Locale; rank: M
           />
         }
       >
-        {/* Data sentence: what search results pick up as a snippet. */}
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-chalk-400">
           {t("pages.statistics.summary", {
             context: all ? t("pages.statistics.contextAll") : t("pages.statistics.contextRank", { rank: nameRank }),
@@ -270,11 +254,6 @@ export function Statistics({ locale, rank, page = 1 }: { locale: Locale; rank: M
   );
 }
 
-/**
- * The week's biggest rises or drops, as portraits: the gap in points is the
- * tile's figure, in ally blue or enemy red, the current rate under the name
- * for the screen reader as for the eye.
- */
 function Moves({
   locale,
   t,

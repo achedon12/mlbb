@@ -3,12 +3,8 @@ import type { SeriesRate } from "./evolution";
 import type { AdjustmentType } from "./types";
 
 /**
- * Win rate trends: change over a week, effect of a patch,
- * series aligned to be overlaid.
- *
- * Pure computations, without reading data: server pages apply them to
- * `evolution.json`, and a client component can import them without bundling the
- * file (type imports are erased at compile time).
+ * Win rate trends: change over a week, effect of a patch, series aligned to be
+ * overlaid.
  */
 
 /** Daily win rate series, aligned on its start date; a missing day is null. */
@@ -77,9 +73,7 @@ export interface Variation {
 
 /**
  * Change of a rate over a week (the win rate unless told otherwise): last
- * measurement against the one from D-7. Missing days are ignored; without a
- * recent measurement, without a reference at D-7 (within two days) or with too
- * few measurements in between, no trend rather than a made-up trend.
+ * measurement against the one from D-7.
  */
 export function variationWeek(series: WinStreak | null | undefined, rate: RateMeasure = "winRate"): Variation | null {
   const values = series?.[rate] ?? [];
@@ -129,10 +123,9 @@ export interface Motion {
 }
 
 /**
- * Biggest rises and drops of the week, among notable gaps. On
- * equal gap, the highest current rate (rises) or the lowest (drops)
- * comes first, then alphabetical order: the result does not depend on
- * input order.
+ * Biggest rises and drops of the week, among notable gaps. On equal gap, the
+ * highest current rate (rises) or the lowest (drops) comes first, then
+ * alphabetical order: the result does not depend on input order.
  */
 export function movesWeek(
   entries: { slug: string; series?: WinStreak | null }[],
@@ -187,10 +180,9 @@ export interface ImpactPatch {
 }
 
 /**
- * Average win rate over the seven days before and after a patch. The day
- * of the patch itself is excluded: it mixes games from before and after, and the
- * date used (notes going live) may precede the release by a day or
- * two. At least four measured days are required on each side.
+ * Average win rate over the seven days before and after a patch. The day of the
+ * patch itself is excluded: it mixes games from before and after, and the date
+ * used (notes going live) may precede the release by a day or two.
  */
 export function impactPatch(history: WinStreak | null | undefined, date: string | null | undefined) {
   if (!history || !date) return null;

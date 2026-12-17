@@ -3,16 +3,6 @@ import heroColors from "@/data/hero-colors.json";
 /**
  * A hero's accent colour, for its page: the dominant hue of its official
  * artwork (`scripts/hero-colors.mjs`), made readable on the night grounds.
- *
- * The raw colour is looked up by the path of the artwork the page actually
- * shows, which has gone through `shownIllustrations`: an artwork the site
- * withholds never gives its colour. Without a measure, the page keeps the
- * MLBB gold.
- *
- * The accent tints the poster's light, the gauges, the chips' edge and the
- * focus rings. It is also used as text (the epithet over the name), so it is
- * held to the text contrast (WCAG AA, 4.5:1) on every night ground it can sit
- * on, the lightest one included.
  */
 
 /** The night grounds the accent sits on, darkest to lightest (globals.css). */
@@ -78,9 +68,8 @@ function hslToRgb(h: number, s: number, l: number): Rgb {
 
 /**
  * The colour made fit for the page: saturation held in a band (a washed-out
- * accent reads as grey, a screaming one as neon), then lightness raised
- * until it reaches `MIN_CONTRAST` on the lightest night ground. Hue is kept:
- * it is the hero's.
+ * accent reads as grey, a screaming one as neon), then lightness raised until
+ * it reaches `MIN_CONTRAST` on the lightest night ground.
  */
 export function readableAccent(hex: string): string {
   const rgb = hexToRgb(hex);

@@ -14,13 +14,7 @@ import { sitePeriod, type SitePeriod } from "@/lib/admin/period";
 import { buildFigures, communityFigures, moderationFigures } from "@/lib/admin/site-stats";
 import { relativeChange } from "@/lib/bot/stats";
 
-/**
- * Site admin panel, overview: what waits for someone, who is on the site,
- * the audience and the community at a glance. A visitor who is not an admin
- * gets the 404 of any missing page, signed out included (`requireAdmin`).
- * Each block waits for its own source: Matomo being down or not configured
- * never hides the rest.
- */
+/** Non-admins get the plain 404 (`requireAdmin`). Each block waits for its own source, so Matomo down hides nothing else. */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<Record<string, string | string[] | undefined>> };

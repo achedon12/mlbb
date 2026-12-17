@@ -1,15 +1,6 @@
 /**
- * Web app manifest screenshots (the richer install dialog of Chrome and
- * Edge), taken from the live site with Playwright's Chromium.
- *
- *   node scripts/app-screenshots.mjs [--base https://mlbbdex.com]
- *
- * Writes `public/screenshots/<page>-narrow.webp` (1080x1920) and
- * `<page>-wide.webp` (1920x1080), English pages. The audience measurement
- * requests are blocked: the captures must not count as visits.
- *
- * The pages list is mirrored in `src/app/manifest.ts` (SCREENSHOTS): run
- * again after a redesign, then commit the images.
+ * Manifest screenshots taken from the live site with Playwright. Analytics requests are blocked so the
+ * captures do not count as visits. Page list mirrored in `src/app/manifest.ts` (SCREENSHOTS).
  */
 import { mkdir } from "node:fs/promises";
 import { chromium } from "@playwright/test";

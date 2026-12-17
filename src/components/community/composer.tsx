@@ -13,11 +13,7 @@ import { HeroTagsInput, type HeroOption } from "./hero-tags-input";
 import { QUIET } from "./post-actions";
 import { refusal, send } from "./request";
 
-/**
- * The forum's one writing form: a new thread, a reply, or the edit of
- * either. Markdown in a plain textarea, with a one-line reminder of the
- * syntax: no editor library, no preview script.
- */
+/** Markdown in a plain textarea: no editor library, no preview script. */
 
 export type ComposerMode =
   | { type: "thread"; category: Category }

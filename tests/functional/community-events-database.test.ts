@@ -1,13 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-/**
- * Community events of every server against a real Postgres: a post claimed
- * per server, predictions ranked among a server's own members, one tier list
- * for all, a weekly challenge per server.
- *
- * Needs a migrated, disposable database (see `bot-database.test.ts`).
- * Skipped without TEST_DATABASE_URL. Every table it uses is emptied first.
- */
+/** Needs a migrated, disposable database (see `bot-database.test.ts`); every table it uses is emptied first. */
 const url = process.env.TEST_DATABASE_URL?.trim();
 
 describe.skipIf(!url)("community events database paths", async () => {

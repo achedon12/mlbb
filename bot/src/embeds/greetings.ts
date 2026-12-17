@@ -4,13 +4,8 @@ import { GREETING_MAX_LENGTH, type GreetingKind } from "../site/schemas.js";
 import { baseEmbed, clip, withDex, type View } from "./common.js";
 
 /**
- * Welcome and goodbye messages, posted when a member joins or leaves.
- *
- * The text is the owner's (or the bot's default one),
- * so it is treated as untrusted twice over: mentions in it are neutralised
- * before the placeholders are filled, the names that fill them are escaped,
- * and `allowed_mentions` lets through at most the newcomer, never a role,
- * @everyone or @here, whatever the text says.
+ * Welcome and goodbye messages. The text is untrusted: its mentions are
+ * neutralised and `allowed_mentions` lets through at most the newcomer.
  */
 
 export const PLACEHOLDERS = ["user", "username", "server", "count"] as const;

@@ -4,13 +4,7 @@ import { guildOrOfficial } from "@/lib/bot/official";
 import { snowflake } from "@/lib/bot/settings";
 import { addEntries, challengeState, claimWeek, markWeekClosed, markWeekOpened, releaseWeek } from "@/lib/community-events/store";
 
-/**
- * A server's weekly challenge, for the bot (no `guildId`: a bot from
- * before, speaking for the official server): the week's state
- * (with the challenges of the previous weeks, the role and its holder, the
- * entries), claim before posting, opened, new entries, closed with the
- * votes and the winner, release on failure.
- */
+/** No `guildId`: an older bot, speaking for the official server. */
 export const dynamic = "force-dynamic";
 
 const week = z

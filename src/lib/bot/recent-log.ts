@@ -1,14 +1,7 @@
 import { open } from "node:fs/promises";
 import { join } from "node:path";
 
-/**
- * The last log rows worth a super admin's eye, read from the site's own log
- * files (`src/lib/log.ts`, one per day and level): every error, and the
- * warnings of the bot and backup paths. Only the time, the level and the
- * message are shown: a row's context (stacks, ids) stays in the file.
- *
- * Only the tail of each file is read, so a busy day costs the same.
- */
+/** Only time, level and message are shown: a row's context stays in the file. Only each file's tail is read. */
 
 const TAIL_BYTES = 128 * 1024;
 const WATCHED = /^(discord bot|database backup)/;
@@ -35,7 +28,6 @@ async function tail(path: string): Promise<string> {
   }
 }
 
-/** Pure: the rows of a log file's text to show, oldest first. */
 export function parseRows(text: string): LogRow[] {
   const rows: LogRow[] = [];
   for (const line of text.split("\n")) {

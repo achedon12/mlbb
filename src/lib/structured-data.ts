@@ -4,12 +4,8 @@ import { site } from "./site";
 
 /**
  * Structured data builders written for answer engines (search snippets,
- * assistants that cite a source): a page's factual questions as a
- * `FAQPage`, a hero's short answer, a month of game events as an `Event`.
- *
- * No data import: the pages hand over figures already measured and
- * formatted, so the builders stay pure and the tests run without the
- * catalogue. Every answer repeats text the page shows, never more.
+ * assistants that cite a source): a page's factual questions as a `FAQPage`, a
+ * hero's short answer, a month of game events as an `Event`.
  */
 
 export interface QuestionAnswer {
@@ -112,10 +108,9 @@ export function lastDayOfMonth(month: string): string {
 }
 
 /**
- * A month of in-game releases (its StarLight pass, Collector and event
- * skins) as an online `Event` running the whole calendar month, held in
- * the game itself. No `dateModified`: an `Event` is not a creative work;
- * the page's `CollectionPage` carries the data date.
+ * A month of in-game releases (its StarLight pass, Collector and event skins)
+ * as an online `Event` running the whole calendar month, held in the game
+ * itself.
  */
 export function eventMonthData(
   locale: Locale,

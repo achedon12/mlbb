@@ -13,14 +13,8 @@ import { MAP_GROUPS, MAP_POINTS, type MapPointKey, type MapSide } from "@/lib/ga
 import { cn } from "@/lib/utils";
 
 /**
- * Interactive map guide: our own schematic SVG of the Land of Dawn, with one
- * button per point of interest on top of it and the same points as a list.
- * The card texts are built by the server page (sourced values, translated);
- * this component only handles selection and keyboard moves.
- *
- * The markers form a single tab stop: arrow keys move between them (roving
- * tabindex), and the card follows the focus, so a keyboard user browses the
- * map the way a finger does.
+ * Card texts are built by the server page; this only handles selection and
+ * keyboard. Markers are a single tab stop (roving tabindex).
  */
 export interface MapCard {
   name: string;
@@ -47,10 +41,6 @@ const ICONS: Partial<Record<MapPointKey, LucideIcon>> = {
   base: Castle,
 };
 
-/**
- * The monsters' own portraits, shown on their markers and on their card:
- * the pit is recognised by its monster, as in the game.
- */
 const PORTRAITS: Partial<Record<MapPointKey, string>> = {
   turtle: "/visuels/monstres/turtle.webp",
   lord: "/visuels/monstres/lord.webp",

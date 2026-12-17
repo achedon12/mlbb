@@ -6,12 +6,7 @@ import { pagesAfterFirst, readPage, SIZE_CARDS } from "@/lib/pager";
 import { Heroes, metaHeroes, pagesHeroes } from "../../content";
 import { NotFoundPage } from "@/components/not-found-page";
 
-/**
- * Pages 2 and beyond of the catalogue. Prerendered like the first one — five
- * more pages per language, not a route rendered on every request — and, for a
- * number outside the list, a 404 rather than the same slice under a second
- * address.
- */
+/** Pages 2+ of the catalogue, prerendered; an out-of-range number is a 404, not a duplicate slice. */
 type Params = { params: Promise<{ locale: Locale; page: string }> };
 
 export function generateStaticParams() {

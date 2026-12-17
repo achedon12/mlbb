@@ -1,13 +1,7 @@
 /**
- * Tier list maker: state, operations and sharing by link.
- *
- * Pure module, without data: the page passes it the roster. Each operation
- * returns a new state; the interface only has to store it.
- *
- * The shared link carries the whole list in `?l=`: title, rows (name,
- * color, heroes by slug), as compressed text then base64url. Slugs
- * rather than indices: a link stays valid when a hero is added to the
- * roster. A 133-hero link fits in under one kilobyte.
+ * Tier list maker: state, operations and sharing by link. Pure module, without
+ * data: the page passes it the roster. Each operation returns a new state; the
+ * interface only has to store it.
  */
 
 import { decodeText, encodeText } from "./link-code";
@@ -152,9 +146,7 @@ export function colorText(background: string): string {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? "#0a0e1a" : "#ffffff";
 }
 
-// ─────────────────────────────────────────────────────────────
-// Sharing by link
-// ─────────────────────────────────────────────────────────────
+// ─── Sharing by link ───
 
 function clean(text: string, max: number): string {
   return text.replace(/[\t\n\r]/g, " ").trim().slice(0, max);

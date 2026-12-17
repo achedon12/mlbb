@@ -38,11 +38,6 @@ type Params = { params: Promise<{ locale: Locale; version: string }> };
 const PATH = "/patch-notes/advance-server";
 const CATEGORY_ORDER: AdvanceCategory[] = ["items", "emblems", "spells", "system"];
 
-/**
- * The build renders the newest version, the one under test; the older ones are
- * rendered on their first request then cached until the next deploy. An
- * unknown version still falls on the 404 (`advanceVersion`).
- */
 export const dynamicParams = true;
 
 export function generateStaticParams() {
@@ -54,7 +49,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const v = advanceVersion(locale, version);
   if (!v) return notFoundMetadata(locale);
   const t = createT(locale);
-  // The date, the hero counts and the first heroes named fill the description.
   const names = [...new Set(v.heroes.map((h) => heroesBySlug.get(h.slug)?.name ?? h.name))].slice(0, 4);
   const label = v.date ? `${v.version} (${longDate(locale, v.date)})` : v.version;
   const meta = metaPage(locale, {
@@ -77,8 +71,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       .map((k) => k.trim())
       .filter(Boolean),
   });
-  // Frozen since the wiki stopped documenting the test server: kept as an
-  // archive, out of the index (`advanceDocumented`).
+  // The wiki stopped documenting the test server: kept as an archive, out of the index.
   return advanceDocumented() ? meta : { ...meta, robots: { index: false, follow: true } };
 }
 
@@ -93,7 +86,6 @@ export default async function AdvanceServerVersionPage({ params }: Params) {
   const n = new Set(v.heroes.map((h) => h.slug)).size;
   const plural = new Intl.PluralRules(locale).select(n) === "one" ? "one" : "other";
   const title2 = "type-section scroll-mt-24 text-chalk-100";
-  // The heading names the version: the number is set huge, the words around it stay a line.
   const [headingBefore = "", headingAfter = ""] = heading.split(v.version).map((x) => x.trim());
 
   const structuredData = {

@@ -8,13 +8,7 @@ import motion from "@/components/catalogue-motion.module.css";
 import { heroesBySlug, illustrations } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-/**
- * Poster of an item, emblem or spell page: the icon shown large on its night
- * panel, the name in the display face beside it, and behind both the
- * artwork of the hero who plays the choice the most — the page is about
- * what that hero carries. One figure (price, cooldown, number of heroes) in
- * gold under the name: the one big number of the screen.
- */
+/** Behind the icon, the artwork of the hero who uses the choice most. */
 
 /** The hero's first official artwork, or nothing when the hero has none. */
 export function artOf(slug: string | undefined | null): string | null {
@@ -35,7 +29,6 @@ export function SheetPoster({
   title: string;
   lead: string;
   crumbs: Crumb[];
-  /** Icon of the item, emblem or spell. */
   image: string | null;
   /** Artwork shown behind the poster (the hero who takes the choice most). */
   art: string | null;
@@ -79,11 +72,6 @@ export function SheetPoster({
   );
 }
 
-/**
- * The heroes who take a choice, as a row of artwork tiles with their figure
- * in gold (win rate, share of games). The table under it keeps the numbers;
- * the row is what the eye meets first.
- */
 export function HeroArtRow({
   heroes,
   className,

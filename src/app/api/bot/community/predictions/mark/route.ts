@@ -3,11 +3,7 @@ import { ok, readSigned, refusal, withDatabase } from "@/lib/bot/internal";
 import { snowflake } from "@/lib/bot/settings";
 import { claimPost, markMatch, releasePost } from "@/lib/predictions/store";
 
-/**
- * The bot's posts of a match in a server: `claim` before posting (a lease),
- * `release` when it failed, else posted, closed or settled. No `guildId`: a
- * bot from before, speaking for the official server.
- */
+/** `claim` is a lease before posting. No `guildId`: an older bot, speaking for the official server. */
 export const dynamic = "force-dynamic";
 
 const body = z.object({

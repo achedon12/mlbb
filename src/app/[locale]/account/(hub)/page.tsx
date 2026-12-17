@@ -45,23 +45,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   return { title: t("pages.account.metaTitle"), description: t("pages.account.metaDescription"), alternates: metaLocales(locale, "/account"), robots: { index: false, follow: false } };
 }
 
-/** Personal page: never cached. */
 export const dynamic = "force-dynamic";
 
-/** Sections sit under the sticky header and the chip row. */
 const SECTION = "scroll-mt-36";
 
-/**
- * The account hub: one page for everything signed in.
- *
- * - a game session: the profile (ranks, level, season heroes, figures,
- *   friends), then the progress, favourites, Discord card and settings;
- *   while the login service is busy, the same page with the last known
- *   profile (or none) and a note that the live data will come back;
- * - a Discord login alone: the progress, favourites and settings, with an
- *   invitation to add the game account;
- * - nobody: the sign-in page. An expired game session asks for a new code.
- */
 /** How the Discord linked role flow ended (`/api/discord/linked-role/callback`). */
 const LINKED_ROLE = LINKED_ROLE_OUTCOMES;
 type LinkedRole = LinkedRoleOutcome;
@@ -80,7 +67,6 @@ export default async function AccountPage({
   const session = await sessionPlayer();
 
   if (session.state === "expired") {
-    // Token revoked before it expires: a new code is needed.
     return (
       <div className="mx-auto max-w-2xl px-4 py-20">
         <StateProfile type="expired" t={t} />
@@ -97,11 +83,9 @@ export default async function AccountPage({
   if (session.state === "missing" && !discord) redirect(isLocale(locale) ? `/${locale}/login` : "/en/login");
 
   const messages = messagesPage(locale, ["pages.progress", "pages.account"]);
-  // A login the progress sync can use: the owner, or a game session waiting for its profile.
   const syncs = owner.status === "ok" || session.state !== "missing";
   const ownerOk = owner.status === "ok";
 
-  // "Join with my roles": the bot side must be on, and its public id known for the link.
   const rolesJoin = botConfig() !== null && botClientId() !== null ? <DiscordRolesCard t={t} /> : null;
 
   const progress = (
@@ -148,7 +132,6 @@ export default async function AccountPage({
     </section>
   );
 
-  // ── Discord login alone ─────────────────────────────────────────────
   if (session.state === "missing") {
     const login = owner.status === "ok" ? owner.discord : null;
     const linked = owner.status === "ok" && discord !== null && owner.id !== discordAccountId(discord.id);
@@ -185,15 +168,11 @@ export default async function AccountPage({
     );
   }
 
-  // ── Game session (profile live, or the service busy) ────────────────
   const { token } = session;
   const live = session.state === "ok";
-  // Only a profile the service confirmed for this token chooses the id and the
-  // Discord card shown: never the token's unchecked claims.
+  // Only a profile the service confirmed for this token: never the token's unchecked claims.
   const profile = confirmedProfile(session);
 
-  // Two sources in parallel: stats (often down) and friends
-  // (on the auth subsystem, which stays online).
   const [stats, friendList, now] = await Promise.all([statistics(token), friends(token), requestTime()]);
 
   const level = profile ? celestialLevel(profile.level) : null;
@@ -211,7 +190,6 @@ export default async function AccountPage({
 
   return (
     <ExtendMessages messages={messages}>
-      {/* ── Profile poster: avatar, name, the two rank crests big ── */}
       <AccountPoster
         name={name}
         kicker={t("pages.account.hub.kicker")}
@@ -252,7 +230,6 @@ export default async function AccountPage({
       <AdminEntry locale={locale} />
 
       <div className="page-wrap space-y-14 py-10 sm:space-y-20 sm:py-14">
-        {/* ── Season: the player's heroes, as artwork, then the figures ── */}
         <section id="overview" aria-labelledby="account-overview" className={SECTION}>
           <SectionTitle id="account-overview" lead={t("pages.account.hub.overviewLead")} action={{ href: "/account/profile", label: t("pages.account.profileLink") }}>
             {t("pages.account.hub.overviewTitle")}
@@ -261,7 +238,6 @@ export default async function AccountPage({
             {stats.status === "ok" && stats.data.seasons[0] !== undefined && (
               <div>
                 <h3 className="mb-4 font-heading text-xl font-bold uppercase text-chalk-100">{t("pages.account.topHeroes")}</h3>
-                {/* Deferred: one more call to the service. */}
                 <Suspense fallback={<div className="bevel-lg skeleton min-h-[17rem]" />}>
                   <TopHeroes token={token} season={stats.data.seasons[0]} locale={locale} />
                 </Suspense>
@@ -277,7 +253,6 @@ export default async function AccountPage({
                 </DexNote>
               )}
             </div>
-            {/* The detailed profile has its own states: the link stays even when stats are down. */}
             <Link
               href="/account/profile"
               className="card-link group flex items-center gap-4 bg-night-800 p-5 shadow-[inset_3px_0_0_var(--color-gold-400)]"
@@ -294,7 +269,6 @@ export default async function AccountPage({
           </div>
         </section>
 
-        {/* ── Friends ────────────────────────────────────────────────────── */}
         <section id="friends" aria-labelledby="account-friends" className={SECTION}>
           <SectionTitle id="account-friends" lead={t("pages.account.hub.friendsLead")}>
             {t("pages.account.friends")}
@@ -311,13 +285,11 @@ export default async function AccountPage({
           )}
         </section>
 
-        {/* Without a game id there is no card section to hold the note. */}
         {linkedRole && !profile?.roleId && <LinkedRoleNote t={t} outcome={linkedRole} />}
         {rolesJoin}
         {progress}
         {favourites}
 
-        {/* ── Discord profile card (the bot's /profile) ────────────────── */}
         {profile?.roleId ? (
           <div className="[&>section]:scroll-mt-36">
             <ExtendMessages messages={messagesPage(locale, ["pages.discordCard"])}>
@@ -338,7 +310,6 @@ export default async function AccountPage({
   );
 }
 
-/** The Discord login's sign-out: a plain form to the logout route, back to the sign-in page. */
 function DiscordSignOut({ label, locale }: { label: string; locale: Locale }) {
   return (
     <form method="post" action="/api/discord/logout">
@@ -352,7 +323,6 @@ function DiscordSignOut({ label, locale }: { label: string; locale: Locale }) {
   );
 }
 
-/** Signed in with Discord only: the invitation to add the game account, the rank and friends it brings. */
 function LinkGameCard({ t, linkedName }: { t: T; linkedName: string | null }) {
   return (
     <div className="bevel-lg relative max-w-3xl overflow-hidden bg-linear-to-br from-gold-500/20 via-night-900 to-night-900 p-5 shadow-[inset_0_0_0_1px_rgb(245_196_81/0.45)] sm:p-7">
@@ -375,7 +345,6 @@ function LinkGameCard({ t, linkedName }: { t: T; linkedName: string | null }) {
   );
 }
 
-/** The season's most played heroes, read after the rest of the page is out. */
 async function TopHeroes({ token, season, locale }: { token: string; season: number; locale: Locale }) {
   const t = createT(locale);
   const list = await seasonHeroes(token, season);
@@ -385,7 +354,6 @@ async function TopHeroes({ token, season, locale }: { token: string; season: num
   return <PlayerTopHeroes heroes={list.data.heroes} t={t} locale={locale} />;
 }
 
-/** A rank crest tile: the smaller badge on a phone, the large crest from `lg`. */
 function RankTile({ label, rank, gold = false }: { label: string; rank: number; gold?: boolean }) {
   const readable = readableRank(rank);
   return (
@@ -421,10 +389,6 @@ function Figure({ label, value, outline = false, href }: { label: string; value:
   );
 }
 
-/**
- * Overall figures, over the seasons the service has kept. The detail —
- * season by season, hero by hero — is on the player profile.
- */
 function SummaryStatistics({ stats, locale }: { stats: StatsPlayer; locale: Locale }) {
   const t = createT(locale);
   if (stats.matches === 0) {
@@ -441,11 +405,6 @@ function SummaryStatistics({ stats, locale }: { stats: StatsPlayer; locale: Loca
   );
 }
 
-/**
- * The end of the Discord linked role flow: done, the card still to link,
- * outside the official server (with its invite), or failed; from "join with
- * my roles", in the server with no card yet, or not added (with the invite).
- */
 function LinkedRoleNote({ t, outcome }: { t: T; outcome: LinkedRole }) {
   const invite = outcome === "outside" || outcome === "joinFailed" ? communityInvite() : null;
   return (
@@ -469,7 +428,6 @@ function LinkedRoleNote({ t, outcome }: { t: T; outcome: LinkedRole }) {
   );
 }
 
-/** "Join with my roles": one Discord consent, the official server and its rank and lane roles. */
 function DiscordRolesCard({ t }: { t: T }) {
   return (
     <aside

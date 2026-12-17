@@ -1,9 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/**
- * Pick & Ban, Draft Spy and Exact Gold, played to the end on a phone with
- * the day's puzzle: the answers come from the very file the page asked for.
- */
+/** The answers come from the very file the page asked for. */
 test.use({ viewport: { width: 360, height: 740 }, permissions: ["clipboard-read", "clipboard-write"] });
 
 async function open<P>(page: Page, id: string): Promise<P> {

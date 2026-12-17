@@ -18,11 +18,8 @@ import { MAX_REMINDERS_BY_BROWSER, isRemindable, sortDue } from "@/lib/reminders
 
 /**
  * Month reminders by push notification: storage, wording and the clock that
- * sends them once a month opens.
- *
- * Separate from the patch subscribers: a visitor can ask to be told when
- * December opens without subscribing to patch news. Same folder, same
- * write-then-rename files and same queue as `push-server.ts`.
+ * sends them once a month opens. Separate from the patch subscribers: a visitor
+ * can ask to be told when December opens without subscribing to patch news.
  */
 
 /** Cap on stored reminders, so a script cannot fill the disk. */
@@ -79,19 +76,7 @@ export function sourceOf(address: string): string {
 
 export type Admission = "created" | "exists" | "full" | "limited" | "past" | "invalid";
 
-/**
- * Whether a new reminder may be stored, and the list to write. The rules a
- * script inventing subscriptions runs into:
- *
- * - the subscription must pass the patch subscription checks (https, a known
- *   push service, keys of the right shape);
- * - one endpoint holds at most `MAX_REMINDERS_BY_BROWSER`, whatever `auth`
- *   key it comes with;
- * - one address holds at most `MAX_REMINDERS_BY_SOURCE`, across endpoints;
- * - one month holds at most `MAX_REMINDERS_BY_MONTH`, so filling one month
- *   leaves the others open;
- * - reminders already past are purged before the caps are counted.
- */
+/** Whether a new reminder may be stored, and the list to write. */
 export function admitReminder(
   list: readonly StoredReminder[],
   request: { subscription: unknown; locale: Locale; month: string; source: string },

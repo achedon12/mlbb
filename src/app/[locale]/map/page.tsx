@@ -52,7 +52,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 const sectionTitle = "type-section text-chalk-100";
 const wikiPageName = (url: string) => decodeURIComponent(url.split("/wiki/")[1] ?? url).replaceAll("_", " ");
 
-/** Cards of every point of interest, built here so the browser only receives the finished text. */
 function mapCards(t: T, locale: Locale): Record<MapPointKey, MapCard> {
   const number = new Intl.NumberFormat(LOCALE_INTL[locale]);
   const seconds = (n: number) => t("pages.map.seconds", { n: number.format(n) });
@@ -287,16 +286,13 @@ function mapCards(t: T, locale: Locale): Record<MapPointKey, MapCard> {
 
 type RotationKey = "jungle" | "roam" | "gold" | "exp" | "mid";
 
-/** Lane of each rotation, whose guide the rotation card points to. */
 const ROTATION_LANES: Record<RotationKey, Lane> = { jungle: "Jungle", roam: "Roam", gold: "Gold", exp: "Exp", mid: "Mid" };
 
-/** The lane guide as a rotation link; none when the guide does not exist. */
 function guideLinks(lane: Lane, locale: Locale, t: T) {
   const g = guideOfLane(lane, locale);
   return g ? [{ href: `/guides/${g.slug}`, label: t("pages.guides.readGuide", { title: g.short }) }] : [];
 }
 
-/** Role tier lists linked from each rotation. */
 const ROTATION_ROLES: Record<RotationKey, Role[]> = {
   jungle: ["Assassin", "Fighter"],
   roam: ["Tank", "Support"],
@@ -315,7 +311,6 @@ export default async function MapPage({ params }: Params) {
     category: "GameApplication",
   });
 
-  // Values quoted by the rotation tips, all from the sourced constants.
   const values = {
     orange: formatTime(BUFFS["orange-buff"].firstSpawn),
     purple: formatTime(BUFFS["purple-buff"].firstSpawn),
@@ -350,10 +345,6 @@ export default async function MapPage({ params }: Params) {
   return (
     <ExtendMessages messages={messagesPage(locale, ["pages.mapUI"])}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
-      {/*
-        The map is the page: a short head — title, lead, and Dex telling how
-        to read the plan — then the plan itself, on the first screen.
-      */}
       <div className="page-wrap pt-3 sm:pt-5">
         <Breadcrumb
           crumbs={[{ name: t("pages.map.title") }]}
@@ -365,7 +356,6 @@ export default async function MapPage({ params }: Params) {
             <div aria-hidden className="eclat mt-4 h-[3px] w-24" />
             <PageLead lead={t("pages.map.lead")} />
           </div>
-          {/* Dex, map in hand, tells how to read the plan. */}
           <DexSays pose="carte" height={112} className="max-w-xl">
             <p className="text-sm leading-relaxed">{t("pages.map.reading")}</p>
           </DexSays>

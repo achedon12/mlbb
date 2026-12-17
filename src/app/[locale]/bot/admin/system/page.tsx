@@ -13,7 +13,6 @@ import type { BotConfig } from "@/lib/bot/config";
 import { recentLogRows, type LogRow } from "@/lib/bot/recent-log";
 import { listBackups, readStatus } from "@/lib/db-backup";
 
-/** Bot admin panel: the process and its shards, the recent log, the database's backups. */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<Record<string, string | string[] | undefined>> };

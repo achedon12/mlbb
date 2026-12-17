@@ -24,11 +24,7 @@ import { ReportError } from "@/components/report-error";
 
 type Params = { params: Promise<{ locale: Locale; slug: string }> };
 
-/** One page per battle spell, generated at build time; any other address is a 404. */
-// Rendered on demand outside the prerendered values: frozen parameters send an
-// unknown one down Next's internal no-fallback path, which answers 404 but logs
-// `NoFallbackError` every time a crawler tries an address that does not exist.
-// The page checks the value itself and renders the 404 page: the same 404, quietly.
+// Not frozen: an unknown value would log `NoFallbackError` on every hit; the page renders the 404 itself.
 export const dynamicParams = true;
 export function generateStaticParams() {
   return spellSheets.map((s) => ({ slug: s.slug }));
@@ -36,10 +32,6 @@ export function generateStaticParams() {
 
 const heroName = (slug: string) => heroesBySlug.get(slug)?.name ?? slug;
 
-/**
- * What the page and its metadata say about a spell: its effect when it is
- * described (no description is invented), and the heroes that take it.
- */
 function sheet(locale: Locale, slug: string) {
   const s = spellSheets.find((x) => x.slug === slug);
   if (!s) return null;

@@ -24,12 +24,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   });
 }
 
-/**
- * Guides hub: strategy guides, then one guide per lane. No search: thirteen
- * cards read at a glance. Each card is the guide's lead artwork with its
- * title over it; the first strategy guide takes the room of a cover story,
- * and Dex, map in hand, introduces the shelf.
- */
 export default async function GuidesPage({ params }: Params) {
   const { locale } = await params;
   const t = createT(locale);

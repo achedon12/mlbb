@@ -163,8 +163,6 @@ export function Waiting({ t, tiles = 4, panels = 2 }: { t: T; tiles?: number; pa
   );
 }
 
-// ── Matomo ───────────────────────────────────────────────────────────
-
 /** Why the audience figures are missing, and what to do about it. */
 export const MatomoProblem = ({ t, reason }: { t: T; reason: MatomoFailure }) => (
   <Problem title={t(`pages.admin.matomo.${reason}.title`)} tone={reason === "unconfigured" ? "warning" : "bad"}>

@@ -8,10 +8,8 @@ import { heroesBySlug } from "@/lib/data";
 import { patchCurrent } from "@/lib/freshness";
 
 /**
- * Changes of one hero being tested on the Advance Server, for its page.
  * Renders nothing unless a test build newer than the live patch touches the
- * hero: notes from an older build describe changes that have shipped, been
- * reworked or been dropped since.
+ * hero: older notes may describe shipped or dropped changes.
  */
 export function NextPatch({ slug, locale }: { slug: string; locale: Locale }) {
   const upcoming = upcomingForHero(advanceVersions(locale), slug, patchCurrent.version);

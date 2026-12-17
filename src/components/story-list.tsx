@@ -18,12 +18,7 @@ export interface GroupStories {
   heroes: EntryStory[];
 }
 
-/**
- * All the stories, by region, with a search on the name, full name, title
- * and affiliations. The server renders the whole list; the browser only
- * receives these tuples, not the tree of a hundred and thirty cards a second
- * time.
- */
+/** The browser only receives these tuples, not a second copy of the card tree. */
 export function StoryList({ groups, total }: { groups: GroupStories[]; total: number }) {
   const t = useT();
   const [search, setSearch] = useState("");
@@ -43,7 +38,6 @@ export function StoryList({ groups, total }: { groups: GroupStories[]; total: nu
     <div>
       <SearchField value={search} onChange={setSearch} label={t("pages.loreUI.search")} className="max-w-md" />
       <div className="mt-3 flex items-end gap-3">
-        {/* Nothing found: Dex is let down, beside the message. */}
         {term && found === 0 && <Dex pose="triste" height={96} />}
         <p aria-live="polite" className={found === 0 && term ? "dex-bubble text-sm" : "text-sm text-chalk-500"}>
           {!term

@@ -1,12 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 /**
- * The bot's database paths against a real Postgres: the bulk statements
- * (guild sync, deliveries), the narrowed pending list, the daily-post
- * list by hour, the aggregated leaderboard and admin figures, the welcome
- * and goodbye settings and the auto-roles (migration, signed read, failing
- * flag).
- *
  * Needs a migrated, disposable database, for instance:
  *   docker run -d --rm -p 127.0.0.1:55432:5432 -e POSTGRES_PASSWORD=t postgres:17-alpine
  *   DATABASE_URL=postgresql://postgres:t@127.0.0.1:55432/postgres npx prisma migrate deploy

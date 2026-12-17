@@ -1,10 +1,8 @@
 import { db } from "@/lib/db";
 import { ok, readSigned, withDatabase } from "@/lib/bot/internal";
 
-/** The servers with a weekly recap channel (and the bot still in them), for the bot's Sunday round. */
 export const dynamic = "force-dynamic";
 
-/** More than the bot will ever be in with a recap on; a cap, not a page. */
 const MAX_GUILDS = 5_000;
 
 export async function GET(request: Request) {

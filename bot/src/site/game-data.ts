@@ -7,13 +7,6 @@ import { NotFoundError, requestJson, type FetchLike } from "./http.js";
  * Game data, read from the site's public API (`/api/v1/*`), the same one any
  * third party may use. The bot holds no copy of the data files: it would go
  * stale at the next sync.
- *
- * Shapes follow `src/app/api/v1/**` in the site. Unknown fields are stripped
- * by the schemas, which keeps the cached objects small. Some endpoints
- * (`counters`, `builds`, `emblems`, `skins`...) are read as optional: on a
- * 404 the command falls back to a link to the page on the site.
- * `tests/unit/bot-api-contract.test.ts` (site side) runs this client against
- * the site's route handlers, so a path or a shape cannot drift unnoticed.
  */
 
 const envelope = <T extends z.ZodType>(data: T) => z.object({ data });

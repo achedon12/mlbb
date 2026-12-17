@@ -13,11 +13,6 @@ import { LANES, ROLES, type Suggestion } from "@/lib/draft";
 import type { Lane, Role } from "@/lib/types";
 import { keySearch, cn } from "@/lib/utils";
 
-/**
- * Pieces shared by the draft helper and the team analysis: a hero's
- * thumbnail, the roster picker window and a suggestion card.
- */
-
 /** What a hero needs to be shown and filtered. */
 export interface HeroPickable {
   slug: string;
@@ -37,14 +32,7 @@ export function HeroThumb({
   return <HeroPortrait source={heroes.icon} name={heroes.name} size={small ? "mini" : "icon"} decorative />;
 }
 
-/**
- * Picking a hero from the roster.
- *
- * The whole roster can be picked. The list opens on the heroes of the requested
- * lane (or on all of them), "All" widens it to the 133, and the role filter
- * narrows it. Typing a name searches the whole roster: the lane lets go
- * on its own.
- */
+/** Opens on the requested lane; typing a name searches the whole roster. */
 export function HeroSelector({
   heroes,
   excluded,

@@ -8,29 +8,9 @@ import { classifyError, errorLabel } from "./poster.js";
  * Auto-roles: the roles a server chose for the people who join, and the
  * ones for the bots added to it, given by the shard that received the
  * member event, in one `member.roles.add([...])` call per member.
- *
- * Membership screening: a member who has not yet accepted the server's
- * rules (`member.pending`) cannot be given a role, Discord refuses it. Such
- * a member is remembered (server and member id only, in memory) and given
- * the roles when Discord reports them no longer pending. That report comes
- * as `guildMemberUpdate`, or as `guildMemberAvailable` when the member is
- * no longer in the shard's (deliberately tiny) member cache, which is why
- * the bot cannot just compare the old and new member. Bots never go
- * through screening: they get theirs at once.
- *
- * Raids: assignments go through one queue per shard, a few at a time
- * (@discordjs/rest also waits out Discord's rate limits per route), and the
- * queue is capped: past it, a member is skipped and logged rather than
- * held in memory without bound.
- *
- * Every assignment checks again, against the cache at that moment, that
- * the bot has Manage Roles and each role is one it may give (see
- * `discord/auto-roles.ts`), and that the manager who chose the roles is
- * still a member who could give them (Manage Roles, roles below theirs, or
- * owner), so a manager cannot have the bot give a role they could not. When
- * either fails, or Discord answers that the bot lacks the permission, the
- * server's auto-roles are marked failing on the site, with the reason, and
- * skipped until the settings are saved again.
+ * Members still in screening (`pending`) are held until Discord lets them
+ * have roles. Each assignment re-checks that the manager who chose the roles
+ * could give them, so the bot never grants a role a manager could not.
  */
 
 /** Assignments running at once, per shard. */

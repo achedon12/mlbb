@@ -4,15 +4,7 @@ import type { BotConfig } from "./config";
 import { AUTO_ROLE_REFUSALS, GRANTER_REFUSALS, type GranterRefusal, type GreetingKind } from "./kinds";
 import { signedHeaders } from "./signature";
 
-/**
- * Calls to the bot's internal API (`bot/`, port 3100, internal network),
- * signed like the calls it makes to the site. Every answer is validated:
- * the dashboard renders what comes back, so a malformed answer is an error,
- * never something displayed as is.
- *
- * Short timeout: a page waiting on a bot that does not answer shows "the bot
- * is unreachable" after a few seconds rather than hanging.
- */
+/** Calls to the bot's internal API, signed. Answers are validated: the dashboard never displays a malformed one. */
 
 const TIMEOUT_MS = 5_000;
 
@@ -48,7 +40,7 @@ async function call<S extends z.ZodType>(
   }
   const parsed = schema.safeParse(await response.json().catch(() => null));
   if (!parsed.success) {
-    // Logged: a shape the two sides disagree on is a bug, not an outage.
+    // A shape the two sides disagree on is a bug, not an outage.
     void log("warning", "discord bot: unexpected answer", {
       path: path.split("?")[0],
       issues: parsed.error.issues.slice(0, 5).map((i) => `${i.path.join(".")}: ${i.message}`),
@@ -65,32 +57,20 @@ const guildSummary = z.object({ id: snowflake, name, icon: z.string().max(64).nu
 export type BotGuild = z.infer<typeof guildSummary>;
 
 const channel = z.object({ id: snowflake, name, type: z.enum(["text", "announcement"]) });
-/**
- * A role of the server. `assignable`: the bot may give it as an auto-role
- * (below its highest role, not managed, no dangerous permission); otherwise
- * `refusal` says why. An older bot sends neither: nothing is assignable.
- * Managed roles are listed for the auto-role picker only, never offered as
- * a mention.
- */
+/** `assignable`: below the bot's highest role, not managed, no dangerous permission. An older bot sends neither. */
 const role = z.object({
   id: snowflake,
   name,
   assignable: z.boolean().default(false),
   refusal: z.enum(AUTO_ROLE_REFUSALS).nullable().default(null),
 });
-/** A voice channel, for the temporary voice hub pickers. */
 const voiceChannel = z.object({ id: snowflake, name, category: name.nullable().default(null) });
-/** A category channel, for the tickets and `/lfg` voice pickers. */
 const category = z.object({ id: snowflake, name });
 export type BotChannel = z.infer<typeof channel>;
 export type BotRole = z.infer<typeof role>;
 export type BotVoiceChannel = z.infer<typeof voiceChannel>;
 export type BotCategory = z.infer<typeof category>;
-/**
- * `manageChannels` and `moveMembers`: what temporary voice channels need.
- * An older bot sends neither and no voice channel (nor category): the
- * sections show none.
- */
+/** An older bot sends neither and no voice channel: the sections show none. */
 export type GuildLists = {
   channels: BotChannel[];
   roles: BotRole[];
@@ -101,13 +81,10 @@ export type GuildLists = {
   moveMembers: boolean;
 };
 
-/** Roles an announcement may mention: managed ones (bots, boosts) are left out. */
+/** Managed roles (bots, boosts) are left out. */
 export const mentionableRoles = (roles: BotRole[]) => roles.filter((r) => r.refusal !== "managed");
 
-/**
- * discord.js's gateway `Status`, in its enum order: the shards send the
- * number (`client.ws.status`, 0 = Ready). A label sent as text is kept.
- */
+/** discord.js's gateway `Status` enum order: shards send the number (0 = Ready). */
 export const SHARD_STATUSES = [
   "ready",
   "connecting",
@@ -132,7 +109,6 @@ const stats = z.object({
       z.object({
         id: z.number().int(),
         status: shardStatus,
-        // -1 until the shard's first heartbeat: no ping known yet.
         ping: z.number().transform((p) => (p < 0 ? null : p)),
         guilds: z.number().int(),
         memoryMb: megabytes.optional(),
@@ -143,7 +119,6 @@ const stats = z.object({
   guildCount: z.number().int(),
   uptimeSec: seconds,
   memoryMb: megabytes,
-  // From newer bots only.
   version: z.string().max(32).optional(),
   node: z.string().max(32).optional(),
   totalShards: z.number().int().optional(),
@@ -158,23 +133,16 @@ function idOf(guild: string): string {
   return guild;
 }
 
-/** Servers where the user has Manage Server and the bot is present. */
 export const manageableGuilds = (config: BotConfig, user: string) =>
   call(config, "GET", `/internal/guilds/manageable?${q(user)}`, z.object({ guilds: z.array(guildSummary).max(500) })).then(
     (r) => r.guilds,
   );
 
-/** Asked again before every read and write of a server's settings. */
 export const canManage = (config: BotConfig, guild: string, user: string) =>
   call(config, "GET", `/internal/guilds/${idOf(guild)}/manageable?${q(user)}`, z.object({ manageable: z.boolean() })).then(
     (r) => r.manageable,
   );
 
-/**
- * The server's channels and roles, for the pickers and every write's
- * checks, and whether the bot holds Manage Roles there (auto-roles need it);
- * its voice channels, and Manage Channels and Move Members (temporary voice).
- */
 export const guildChannels = (config: BotConfig, guild: string): Promise<GuildLists> =>
   call(
     config,
@@ -191,11 +159,7 @@ export const guildChannels = (config: BotConfig, guild: string): Promise<GuildLi
     }),
   );
 
-/**
- * Which roles this user may have the bot give (auto-roles), the member
- * fetched live by the bot: owner, or Manage Roles and the role below their
- * highest. Only the roles with no refusal are in `grantable`.
- */
+/** Owner, or Manage Roles and the role below their highest; the member is fetched live by the bot. */
 export const grantableRoles = (config: BotConfig, guild: string, user: string) =>
   call(
     config,
@@ -210,19 +174,11 @@ export const grantableRoles = (config: BotConfig, guild: string, user: string) =
     grantable: new Set(r.roles.filter((role) => role.refusal === null).map((role) => role.id)),
   }));
 
-/**
- * Why this dashboard user may not give a role as an auto-role, or null when
- * they may. A role the bot did not answer for counts as refused: never
- * offered on a guess. (`null` is an answer: the role is grantable.)
- */
+/** A role the bot did not answer for counts as refused: never offered on a guess. */
 export function refusalFor(refusals: ReadonlyMap<string, GranterRefusal | null>, roleId: string): GranterRefusal | null {
   return refusals.has(roleId) ? (refusals.get(roleId) ?? null) : "not_member";
 }
 
-/**
- * A welcome or goodbye test: the text being edited (saved or not), shown
- * with the dashboard user as the member and the server as the site knows it.
- */
 export interface GreetingTest {
   kind: GreetingKind;
   message: string | null;
@@ -231,7 +187,6 @@ export interface GreetingTest {
   memberCount: number;
 }
 
-/** "Send a test": the announcement sample, or a greeting when one is given. */
 export const testPost = (config: BotConfig, guildId: string, channelId: string, greeting?: GreetingTest) =>
   call(config, "POST", "/internal/test-post", z.object({ ok: z.boolean(), error: z.string().max(300).optional() }), {
     guildId,
@@ -239,11 +194,9 @@ export const testPost = (config: BotConfig, guildId: string, channelId: string, 
     ...greeting,
   });
 
-/** The panels the dashboard can post: the ticket panel, the welcome role pickers. */
 export const PANEL_KINDS = ["tickets", "onboarding"] as const;
 export type PanelKind = (typeof PANEL_KINDS)[number];
 
-/** Posts a panel in a channel of the server; `categories`: the ticket panel's category menu. */
 export const postPanel = (config: BotConfig, guild: string, kind: PanelKind, channelId: string, categories = true) =>
   call(config, "POST", `/internal/guilds/${idOf(guild)}/panel`, z.object({ ok: z.boolean(), error: z.string().max(300).optional() }), {
     kind,
@@ -258,23 +211,16 @@ export const botStats = (config: BotConfig) => call(config, "GET", "/internal/st
 const emoji = z.object({ id: snowflake, name: z.string().min(1).max(32), animated: z.boolean().default(false) });
 export type BotEmoji = z.infer<typeof emoji>;
 
-/** The server's custom emojis, for the role menu pickers and the save's checks. */
 export const guildEmojis = (config: BotConfig, guild: string): Promise<BotEmoji[]> =>
   call(config, "GET", `/internal/guilds/${idOf(guild)}/emojis`, z.object({ emojis: z.array(emoji).max(500) })).then((r) => r.emojis);
 
-/**
- * The dashboard changed this server: the shard holding it forgets the
- * settings, role menus and managers it cached, so the change applies at
- * once rather than within minutes. A fresh body each time: the bot
- * refuses a signature it has already seen.
- */
+/** So a dashboard change applies at once. A fresh body each time: the bot refuses a replayed signature. */
 export const refreshGuild = (config: BotConfig, guild: string) =>
   call(config, "POST", `/internal/guilds/${idOf(guild)}/refresh`, z.unknown(), { nonce: crypto.randomUUID() });
 
-/** Same, never failing the dashboard's own answer: the cache expires within minutes anyway. */
+/** The cache expires within minutes anyway. */
 export const refreshGuildQuietly = (config: BotConfig, guild: string) => refreshGuild(config, guild).catch(() => undefined);
 
-/** What the bot needs to post a role menu: the stored menu, as it reads it from the site. */
 export interface BotRoleMenu {
   id: number;
   channelId: string;
@@ -287,7 +233,6 @@ export interface BotRoleMenu {
   messageChannelId: string | null;
 }
 
-/** Posts the menu's message, or edits the one already posted (moved when the channel changed). */
 export const publishRoleMenu = (config: BotConfig, guild: string, menu: BotRoleMenu) =>
   call(
     config,
@@ -297,7 +242,6 @@ export const publishRoleMenu = (config: BotConfig, guild: string, menu: BotRoleM
     { menu },
   );
 
-/** Deletes a deleted menu's message, best effort. */
 export const removeRoleMenuMessage = (config: BotConfig, guild: string, channelId: string, messageId: string) =>
   call(config, "POST", `/internal/guilds/${idOf(guild)}/role-menus/remove`, z.object({ ok: z.boolean() }), { channelId, messageId });
 
@@ -306,20 +250,15 @@ const linkedRolesResult = z.object({
   roles: z.record(z.string().max(32), snowflake),
   added: z.number().int().min(0),
   removed: z.number().int().min(0),
-  /** Only when `join` was sent (an older bot sends neither). */
+  /** Only when `join` was sent. */
   joined: z.boolean().optional(),
   guild: snowflake.optional(),
 });
 export type LinkedRolesResult = z.infer<typeof linkedRolesResult>;
 
 /**
- * Linked roles in the official server (the bot's `SUPPORT_GUILD_ID`): is the
- * user a member, and if so the bot gives them the `want` roles of its fixed
- * set and takes the others, creating any missing one. `roles`: the ids the
- * site remembers; the answer's are the ones to remember. A bot without an
- * official server answers 404 (`BotUnavailable`). Longer than the other
- * calls: the first one creates the roles. `join`: the member's access token
- * (scope `guilds.join`), for the bot to add them to the server first.
+ * Linked roles in the official server; a bot without one answers 404. Longer timeout: the first
+ * call creates the roles. `join`: the member's `guilds.join` token, to add them to the server first.
  */
 export const applyLinkedRoles = (config: BotConfig, input: { user: string; want: string[]; roles: Record<string, string>; join?: string }) =>
   call(config, "POST", "/internal/linked-roles", linkedRolesResult, input, 15_000);

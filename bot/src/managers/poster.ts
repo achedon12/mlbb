@@ -3,8 +3,7 @@ import { RESTJSONErrorCodes, Routes, type REST, type RESTPostAPIChannelMessageJS
 /**
  * Posting from the manager process, over Discord's REST API: a message to a
  * channel id needs no gateway connection, so the delivery loops do not care
- * which shard holds the server. Rate limits and 5xx retries are handled by
- * @discordjs/rest.
+ * which shard holds the server.
  */
 
 export interface Poster {

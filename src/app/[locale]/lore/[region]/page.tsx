@@ -27,7 +27,6 @@ import { NotFoundPage } from "@/components/not-found-page";
 
 type Params = { params: Promise<{ locale: Locale; region: string }> };
 
-/** Links shown right away; the others expand. */
 const LINKS_VISIBLE = 10;
 
 export function generateStaticParams() {
@@ -35,7 +34,6 @@ export function generateStaticParams() {
   return [];
 }
 
-/** Heroes most linked to the others in their profiles: the region's figures, for the description. */
 function figures(region: RegionLore, locale: Locale): string[] {
   const summary = summaryRegion(region, locale);
   const links = new Map<string, number>();
@@ -83,7 +81,6 @@ export default async function LoreRegionPage({ params }: Params) {
     return x ? nameRegion(x.name) : null;
   };
 
-  // Facts drawn from the data, one per line: nothing here is written by hand.
   const facts: string[] = [
     t("pages.lore.region.factRoles", {
       n: r.heroes.length,
@@ -195,7 +192,6 @@ export default async function LoreRegionPage({ params }: Params) {
 
         <section id="heroes" className={ENTRANCE}>
           <SectionTitle lead={t("pages.lore.region.heroesLead")}>{t("pages.lore.region.heroesTitle")}</SectionTitle>
-          {/* Each hero as a character card: the artwork in its frame, the name on it, the story's opening line under. */}
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {r.heroes.map((x) => {
               const sheet = h[x.slug]?.profile;
@@ -271,7 +267,7 @@ export default async function LoreRegionPage({ params }: Params) {
                   <summary className="cursor-pointer text-sm font-semibold text-gold-400 hover:text-gold-500">
                     {t("pages.lore.region.otherLinks", { n: summary.internal.length - LINKS_VISIBLE })}
                   </summary>
-                  {/* Rows without portraits: a large region counts more than a hundred links. */}
+                  {/* No portraits: a large region counts more than a hundred links. */}
                   <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-2 text-sm leading-relaxed md:grid-cols-2">
                     {summary.internal.slice(LINKS_VISIBLE).map((p) => (
                       <li key={`${p.a}-${p.b}`}>{rowLink(p)}</li>

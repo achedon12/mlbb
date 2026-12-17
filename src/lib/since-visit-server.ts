@@ -9,10 +9,9 @@ import { MAX_AWAY_DAYS, type SinceDigest } from "@/lib/since-visit";
 import type { Tier } from "@/lib/types";
 
 /**
- * Digest of recent changes for the "Since your last visit" strip, from the
- * data the site already has: patches, released skins, the daily rate history
- * behind the tier list, and the events lists. A few kilobytes, computed once
- * per build like the rest of the home page.
+ * Digest of recent changes for the "Since your last visit" strip, from the data
+ * the site already has: patches, released skins, the daily rate history behind
+ * the tier list, and the events lists.
  */
 
 /** Days of tier history kept: past that, the visitor gets the oldest. */

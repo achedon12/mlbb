@@ -1,11 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { lastKnownProfile, profile, resetBreakers } from "@/lib/mlbb-auth";
 
-/**
- * The basic profile is asked for several times on one page view (header,
- * progress sync, account page): a success is kept a minute, an outage half
- * a minute, and the last good one stays readable through a short outage.
- */
+/** A success is kept a minute, an outage half a minute; the last good one survives a short outage. */
 
 const INFO = { code: 0, data: { roleId: 11, zoneId: 22, name: "Leo", level: 40, rank_level: 100, history_rank_level: 120, reg_country: "FR" } };
 

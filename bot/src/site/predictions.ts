@@ -8,8 +8,7 @@ export type * from "./predictions-schemas.js";
 /**
  * The site's side of the esports predictions and weekly champions
  * (`/api/bot/community/*`): the predictions, the bot's one-off records
- * (posts, roles) and the week's daily games, per server. Same signed client
- * as everything else, through `SiteRequester`.
+ * (posts, roles) and the week's daily games, per server.
  */
 
 export interface Vote {

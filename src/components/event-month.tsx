@@ -12,11 +12,7 @@ import { longDate, listNames, monthYear } from "@/lib/freshness";
 import { RARITY_ORIGIN } from "@/lib/rarities";
 import { cn } from "@/lib/utils";
 
-/**
- * Content of one month of the events calendar: StarLight skin, Collector
- * skins, then the other releases by obtain mode. Server component, shared by
- * the month timeline and each month's page.
- */
+/** Server component, shared by the month timeline and each month's page. */
 
 export const heroName = (slug: string) => heroesBySlug.get(slug)?.name ?? slug;
 
@@ -67,10 +63,6 @@ export function monthSummary(t: T, locale: Locale, m: EventMonth): string[] {
   ].filter((x): x is string => !!x);
 }
 
-/**
- * Sections of a month. `page`: top-level sections with their explanation;
- * `timeline`: compact subheadings under the month title, groups side by side.
- */
 export function MonthContent({
   month: m,
   t,
@@ -102,10 +94,8 @@ export function MonthContent({
             <span className="font-body text-base font-normal normal-case not-italic tracking-normal text-chalk-500"> · {skinCount(skins.length)}</span>
           );
           const cards = skins.map((s) => eventCard(s, t, htmlLang, numbers));
-          // The month's headline skins (StarLight, Collector) are shown as
-          // posters, their full artwork in the frame; the other releases as
-          // shop portraits. In the timeline a month's groups share one row:
-          // fixed-width cards that wrap.
+          // Headline skins (StarLight, Collector) show their full artwork;
+          // other releases as shop portraits.
           const headline = mode === "starlight" || mode === "collector";
           const content =
             skins.length === 0 ? (

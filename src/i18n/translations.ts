@@ -12,26 +12,18 @@ import ru from "./messages/ru.json";
 
 const MESSAGES: Record<Locale, Tree> = { en, fr, it, es, id, fil, th, pt, ru } as unknown as Record<Locale, Tree>;
 
-/**
- * Builds a language's translation function. A missing key falls back on
- * the default language, then on the key itself: never a blank screen.
- */
+/** A missing key falls back on the default language, then on the key itself. */
 export function createT(locale: Locale): T {
   return createTFrom(MESSAGES[locale], MESSAGES[DEFAULT_LOCALE], { elide: locale === "fr" });
 }
 
-/** A language's full messages, to pass them to a client provider. */
 export function messagesFor(locale: Locale): Tree {
   return MESSAGES[locale];
 }
 
 export type { Tree, T };
 
-/**
- * Sections read only by server components: the browser has no
- * use for them. A section cited in a client component, even passed as an
- * argument (`tr("skinRarity", …)`), must stay out of this list.
- */
+/** Server-only sections. A section cited in a client component, even as an argument (`tr("skinRarity", …)`), must stay out. */
 const SERVER_ONLY = [
   "modeSheet", "story", "home", "prose", "newHero", "articleUI", "articleCategory",
   "heroData", "pushNotif", "why", "editorial", "shareCard",
@@ -48,13 +40,7 @@ function merge(base: Tree, above: Tree): Tree {
   return output;
 }
 
-/**
- * Sections specific to certain pages: the layout does not send them, the
- * page that needs them adds them (`messagesPage` + `ExtendMessages`). The
- * client catalog, repeated in every page, weighed 46 KB, 34 of which for these
- * sections. `pages.notFound` stays shared: the 404 page can appear
- * anywhere.
- */
+/** Page-specific sections, added by the page (`messagesPage` + `ExtendMessages`) to keep the shared client catalog small. */
 export const PAGE_SECTIONS = ["pages", "emblemData", "tools", "teamUI", "winRateTool", "draftUI", "compareUI", "loginForm", "emblemsUI"];
 const ALWAYS_COMMON = ["pages.notFound"];
 
@@ -62,7 +48,6 @@ function full(locale: Locale): Tree {
   return merge(MESSAGES[DEFAULT_LOCALE], MESSAGES[locale]);
 }
 
-/** Extracts from a tree only the requested dotted paths (`pages.heroDetail`). */
 function extract(tree: Tree, paths: string[]): Tree {
   const output: Tree = {};
   for (const path of paths) {
@@ -77,11 +62,6 @@ function extract(tree: Tree, paths: string[]): Tree {
   return output;
 }
 
-/**
- * Shared catalog passed to client components: the page's language,
- * completed by the default language for missing keys, without the
- * server-only sections or those specific to certain pages.
- */
 export function messagesClient(locale: Locale): Tree {
   const all = full(locale);
   const common = extract(all, ALWAYS_COMMON);
@@ -89,7 +69,6 @@ export function messagesClient(locale: Locale): Tree {
   return merge(all, common);
 }
 
-/** Page sections to add to the shared catalog, for this page's client components. */
 export function messagesPage(locale: Locale, paths: string[]): Tree {
   return extract(full(locale), paths);
 }

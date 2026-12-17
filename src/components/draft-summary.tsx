@@ -30,12 +30,7 @@ import { percentages, type Estimate } from "@/lib/win-estimate";
 import { DRAFT_WIN } from "@/lib/share-card";
 import { ShareImageButton } from "@/components/share-image-button";
 
-/**
- * Summary of a finished draft: each team run through the team analyzer
- * (lanes, damage, crowd control, measured duos), the measured matchups
- * between them, and the estimated win probability with the factors behind it
- * (`lib/win-estimate`), the same one the board shows during the draft.
- */
+/** Uses the same win estimate as the board during the draft (`lib/win-estimate`). */
 
 /** Numbers in the page language. */
 export interface NumberFormats {
@@ -131,7 +126,6 @@ export function DraftSummary({
         <GameDex mood="won" pose="saut" beat={0} height={120} />
       </div>
 
-      {/* -- Estimated win probability ------------------------------ */}
       <Card>
         <h3 className={heading3}>{t("pages.draftSimulatorUI.estimate.title")}</h3>
         <div className="mt-3">
@@ -156,7 +150,6 @@ export function DraftSummary({
         <EstimateDetails estimate={estimate} nameOf={nameOf} f={f} rank={rank} className="mt-4" />
       </Card>
 
-      {/* -- Both teams ------------------------------------------------- */}
       <div className="grid gap-6 lg:grid-cols-2">
         {(["blue", "red"] as const).map((side) => (
           <TeamCard
@@ -172,7 +165,6 @@ export function DraftSummary({
         ))}
       </div>
 
-      {/* -- Matchups --------------------------------------------------- */}
       {measures && (
         <div>
           <h3 className={heading3}>{t("pages.draftSimulatorUI.summary.matchups")}</h3>
@@ -210,7 +202,6 @@ export function DraftSummary({
         </div>
       )}
 
-      {/* -- Share ------------------------------------------------------ */}
       <div>
         <h3 className={heading3}>{t("pages.draftSimulatorUI.summary.share")}</h3>
         <p className="mt-1 text-sm text-chalk-500">{t("pages.draftSimulatorUI.summary.shareIntro")}</p>
@@ -277,7 +268,6 @@ function alertText(a: Alert, t: T, f: NumberFormats, nameOf: (slug: string) => s
   }
 }
 
-/** One team through the team analyzer. */
 function TeamCard({
   side,
   analysis,

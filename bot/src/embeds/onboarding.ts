@@ -15,10 +15,7 @@ import { escapeName } from "./greetings.js";
  * The onboarding message: a short welcome (or, for `/community panel`, an
  * invitation to everyone), three pickers (languages, lanes, rank) and a link
  * to the site's account page, where a member links their MLBB card for the
- * verified rank and lane roles. The pickers' values are role keys, not ids:
- * the message is posted before any role exists, the bot creates them on the
- * first pick. `onb:<server>:<group>` carries the server, for a copy sent by
- * direct message.
+ * verified rank and lane roles.
  */
 
 export const ONBOARDING_PREFIX = "onb";

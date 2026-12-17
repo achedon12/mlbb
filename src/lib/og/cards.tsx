@@ -33,8 +33,6 @@ import { nameInText, ogPose } from "./layout";
 /**
  * The share image of each kind of page, in the page's language and with its
  * real data: the same readers as the pages (`src/lib/*`), never a copy.
- * Each function returns the image, or null when the page does not exist
- * (the route then answers 404 rather than caching a blank card).
  */
 
 const ITEM_IMAGES = visuals.items as Record<string, string>;

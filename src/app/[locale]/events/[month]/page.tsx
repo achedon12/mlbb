@@ -27,13 +27,7 @@ import { cn } from "@/lib/utils";
 
 type Params = { params: Promise<{ locale: Locale; month: string }> };
 
-/**
- * Only months with at least one skin get a page. The build renders the months
- * people look for — the last past month, the current one and the announced
- * ones —; the archive, ten years of months in every language, is rendered on
- * its first request then cached until the next deploy. A month without a page
- * still falls on the 404 (`monthByKey`).
- */
+/** The build renders recent and announced months; the archive renders on first request. */
 export const dynamicParams = true;
 
 export function generateStaticParams() {
@@ -79,12 +73,9 @@ export default async function EventMonthPage({ params }: Params) {
     return x ? ([...x.starlight, ...x.collector].map(eventArt).find(Boolean) ?? null) : null;
   };
   const skins = [...m.starlight, ...m.collector, ...OTHER_MODES.flatMap((k) => m.others[k])];
-  // The poster: the month's StarLight skin, else its first headline skin with an artwork.
   const headline = [...m.starlight, ...m.collector, ...skins];
   const art = headline.map(eventArt).find(Boolean) ?? (headline[0] ? heroArt(headline[0].hero) : null);
   const numbers = new Intl.NumberFormat(LOCALE_INTL[locale]);
-  // The way on from the month, shown under its title and again at its end:
-  // the pages of the heroes it features, then the calendars and the tier list.
   const featured = [...new Set(headline.map((s) => s.hero))].filter((slug) => heroesBySlug.has(slug)).slice(0, 4);
   const calendarHref = calendarYears().includes(Number(year)) ? `/skins/calendar/${year}` : "/skins/calendar";
   const chip = "bevel-sm bg-night-800/90 px-2.5 py-1 text-chalk-200 transition-colors hover:bg-night-700 hover:text-gold-300";
@@ -99,7 +90,6 @@ export default async function EventMonthPage({ params }: Params) {
     })),
   });
 
-  // The month itself as an in-game event, its StarLight pass and releases.
   const eventData = eventMonthData(locale, {
     name: title,
     description: summary.join(" "),
@@ -177,7 +167,6 @@ export default async function EventMonthPage({ params }: Params) {
           <MonthContent month={m} t={t} locale={locale} variant="page" />
         </div>
 
-        {/* The month under way: the next one is what to wait for. */}
         {status === "current" && <UpcomingReminder locale={locale} />}
 
         <MonthNav
@@ -192,8 +181,6 @@ export default async function EventMonthPage({ params }: Params) {
             {t("pages.events.month.next.title")}
           </h2>
           <div aria-hidden className="eclat mt-3 h-[3px] w-24" />
-          {/* The heroes of the month on one side, the other calendars on the
-              other: the block fills the row instead of a lone portrait. */}
           <div className={cn("mt-6 grid gap-6", featured.length > 0 && "lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-10")}>
             {featured.length > 0 && (
               <div>

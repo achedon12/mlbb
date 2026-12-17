@@ -13,8 +13,7 @@ import { clip, COLORS, label, plain, type View } from "./common.js";
 /**
  * An `/lfg` post: what the author wants to play, who joined (each with
  * their rank or lane role when they have one), when it closes, and the
- * buttons. Closed, it keeps the list, greyed, without buttons. Mentions in
- * an embed never ping; the message is also sent with every mention off.
+ * buttons. Closed, it keeps the list, greyed, without buttons.
  */
 
 export const LFG_PREFIX = "lfg";

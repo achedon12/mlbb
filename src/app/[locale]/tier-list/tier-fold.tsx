@@ -6,15 +6,7 @@ import Link from "@/components/link";
 import { TierLines, type LabelsTier, type RowTier } from "./tier-lines";
 import type { LabelsPeek, PeekDict } from "./tier-peek";
 
-/**
- * A folded tier of the tier list.
- *
- * Its full rows (icon, rates, the preview with counters and items) are most
- * of the page's markup and pictures, for tiers most visitors never open. So
- * the closed fold holds the heroes' names alone, each a link to their page:
- * a crawler follows them and the browser's find-in-page still reaches them
- * (finding one opens the fold). The full rows mount on the first opening.
- */
+/** Closed, a tier holds names and links only (crawlers and find-in-page still reach them); rows mount on opening. */
 export function TierFold({
   label,
   rows,

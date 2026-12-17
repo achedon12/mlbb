@@ -1,30 +1,7 @@
 /**
- * Discord Linked Roles: what MLBBDex tells Discord about a player.
- *
- * A server admin creates a role with "Links" → MLBBDex and a condition on
- * these fields (Discord allows five per app, compared as integers, dates or
- * booleans). The player opens the role in Discord's "Linked Roles" menu,
- * goes through `/api/discord/linked-role`, and Discord grants the role while
- * the values pushed for them meet the condition.
- *
- * The fields (`schema.json`, registered by `scripts/discord-role-metadata.mjs`):
- *
- * - `rank_tier` (at least): the current rank on the ladder below, 1 to 10.
- * - `mythic_points` (at least): stars earned since entering Mythic, 0 below.
- * - `main_lane` (equal): the lane most of the season's matches went to, as a
- *   code: 1 Gold, 2 EXP, 3 Mid, 4 Jungle, 5 Roam. Discord has no string
- *   field; one integer compared with "equal" lets an admin make one role per
- *   lane with a single field, where booleans would take all five.
- * - `season_matches` (at least): matches of the latest season.
- * - `win_rate` (at least): win rate of the latest season, whole percent.
- *
- * Everything comes from the `/profile` card's snapshot (`ProfileSnapshot`):
- * a field Discord does not get counts as unmet, so a value that is not
- * known (no rank read, all-seasons figures only, no hero the site knows) is
- * left out rather than guessed. A card that is missing or too old to show
- * gives no field at all: every linked role goes.
- *
- * Pure: the store passes the card, the tests a sample.
+ * Discord Linked Roles: what MLBBDex tells Discord about a player. A server
+ * admin creates a role with "Links" → MLBBDex and a condition on these fields
+ * (Discord allows five per app, compared as integers, dates or booleans).
  */
 import type { Lane } from "@/lib/types";
 import { SNAPSHOT_MAX_MS, type ProfileSnapshot } from "@/lib/discord-profile/snapshot";
@@ -159,10 +136,9 @@ export interface RoleConnectionBody {
 }
 
 /**
- * The body of `PUT /users/@me/applications/{app}/role-connection`. The
- * in-game name only when the player made their card public: otherwise the
- * connection shows "MLBBDex" alone. No card, or figures older than the
- * card's 30 days: no metadata, which takes every linked role away.
+ * The body of `PUT /users/@me/applications/{app}/role-connection`. The in-game
+ * name only when the player made their card public: otherwise the connection
+ * shows "MLBBDex" alone.
  */
 export function roleConnectionBody(card: ConnectionCard | null, laneOf: (slug: string) => Lane | null, now = Date.now()): RoleConnectionBody {
   const fresh = card?.snapshot && now - card.snapshotAt.getTime() <= SNAPSHOT_MAX_MS ? card.snapshot : null;
@@ -174,9 +150,8 @@ export function roleConnectionBody(card: ConnectionCard | null, laneOf: (slug: s
 
 /**
  * The official server's roles a member qualifies for (the bot's fixed set,
- * `bot/src/managers/linked-roles.ts`), from the same values: their current
- * rank from Epic up, and their main lane. Nothing without values: every
- * role goes.
+ * `bot/src/managers/linked-roles.ts`), from the same values: their current rank
+ * from Epic up, and their main lane. Nothing without values: every role goes.
  */
 const RANK_ROLES: Record<number, string> = {
   5: "rank_epic",

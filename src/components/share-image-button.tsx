@@ -10,13 +10,8 @@ import { sharePath, type ShareCard } from "@/lib/share-card";
 import { cn } from "@/lib/utils";
 
 /**
- * "Partager en image": fetches the branded card of what is on screen
- * (`/api/share/<kind>`, 1080 × 1350) and hands it to the share sheet when
- * the device can share files; otherwise saves the PNG and copies the page's
- * link. A second, quieter link saves the landscape card (1200 × 630), the
- * one link previews use.
- *
- * Measured as `Share / <name> image`, with the method (`native` or `image`).
+ * Shares the `/api/share/<kind>` card through the share sheet when files can be
+ * shared, otherwise saves the PNG and copies the link.
  */
 type Status = "idle" | "busy" | "shared" | "saved" | "savedCopied" | "error";
 

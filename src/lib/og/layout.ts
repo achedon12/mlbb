@@ -108,10 +108,9 @@ export interface FittedTitle {
 }
 
 /**
- * Lines of the same count as `wrap(text, width)`, but as even as possible:
- * the narrowest width that still needs no more lines. "Base de
- * connaissances Mobile Legends: Bang Bang" ends on "Bang Bang", not on a
- * lone "Bang".
+ * Lines of the same count as `wrap(text, width)`, but as even as possible: the
+ * narrowest width that still needs no more lines. "Base de connaissances Mobile
+ * Legends: Bang Bang" ends on "Bang Bang", not on a lone "Bang".
  */
 export function balance(text: string, width: number): string[] {
   const target = wrap(text, width);
@@ -133,13 +132,8 @@ export const TITLE_LINE_HEIGHT = 0.94;
 
 /**
  * The largest size at which a title fits its box: `width` pixels wide and
- * `height` high, on `lines` lines at most, between `max` and `min` pixels,
- * its lines balanced, and no word cut in two as long as a smaller size
- * avoids it. Below `min`, the title is shortened until it fits at `min`.
- * Titles are drawn in capitals.
- *
- * The lines are drawn one by one: each is slanted on its own, where a slanted
- * block would push its first line right and its last one left.
+ * `height` high, on `lines` lines at most, between `max` and `min` pixels, its
+ * lines balanced, and no word cut in two as long as a smaller size avoids it.
  */
 export function fitTitle(
   title: string,

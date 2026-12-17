@@ -1,15 +1,6 @@
 /**
- * Dex's poses as PNG, for the brand kit (`/brand`): the site serves the
- * WebP files of `public/mascot/`, but a stream overlay, a slide or a Discord
- * emoji wants a PNG. Each pose is written twice, on a transparent ground:
- *
- * - `public/mascot/dex-<pose>.png`: the drawing at its own size;
- * - `public/mascot/dex-<pose>-square.png`: centred on a 512 × 512 square with
- *   a margin, the format of an avatar or an emoji (Discord scales it down).
- *
- *   node scripts/mascot-png.mjs
- *
- * The PNGs are committed, so this only runs again when a pose changes.
+ * PNG exports of the mascot poses for the brand kit: natural size and a 512 × 512 square (avatar, emoji).
+ * The PNGs are committed: rerun only when a pose changes.
  */
 import sharp from "sharp";
 

@@ -1,18 +1,6 @@
 /**
  * Donation links ("Support MLBBDex"): Ko-fi and PayPal.me, set on the server
  * with `SUPPORT_KOFI_URL` and `SUPPORT_PAYPAL_URL`.
- *
- * Read at runtime by `/api/support`, never inlined at build time: the pages
- * are prerendered, so a value read while rendering them would be frozen into
- * the image (and the image is built without the server's `.env`). The
- * browser asks the route once per page load, so recreating the container
- * with a new `.env` is enough to change or remove a link.
- *
- * A value that is not an https address on the platform's own domain is
- * ignored, as if unset: a typo or a tampered `.env` cannot turn the button
- * into a link to anywhere. With neither set, nothing is shown.
- *
- * Pure: also imported by the client, which checks the route's answer again.
  */
 export type SupportPlatform = "kofi" | "paypal";
 

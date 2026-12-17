@@ -13,7 +13,6 @@ import { faqPageData } from "@/lib/structured-data";
 
 type Params = { params: Promise<{ locale: Locale }> };
 
-/** Every daily game, the newest first, with the `pages.<key>` that holds its lead. */
 const GAMES = [...DAILY_GAMES.map((id) => ({ href: `/${id}`, key: GAME_KEY[id] as string })), { href: "/mlbbdle", key: "mlbbdle" }, { href: "/quiz", key: "quiz" }];
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -28,7 +27,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   });
 }
 
-/** Hub of the daily games: one card each, then what each one is. */
 export default async function GamesPage({ params }: Params) {
   const { locale } = await params;
   const t = createT(locale);

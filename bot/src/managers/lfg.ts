@@ -1,16 +1,10 @@
 import { log } from "../log.js";
 
 /**
- * `/lfg` ("looking for group"), in any server: a member posts
- * what they want to play (mode, rank, the role wanted, how many players),
- * the others join with a button, and the post closes itself once full,
- * after `LFG_TTL_MS`, or when its author (or a moderator) closes it.
- *
- * The rules are pure functions below, tested without Discord. The manager
- * keeps the open posts in memory, one change at a time per post, and
- * persists each change on the site (`LfgStore`) so that after a restart it
- * goes on with the open ones and closes the expired ones. Discord is
- * reached through `LfgDeps.edit` (re-rendering a post's message).
+ * `/lfg` ("looking for group"), in any server: a member posts what they
+ * want to play (mode, rank, the role wanted, how many players), the others
+ * join with a button, and the post closes itself once full, after
+ * `LFG_TTL_MS`, or when its author (or a moderator) closes it.
  */
 
 export const LFG_MODES = ["ranked", "classic", "brawl", "custom", "arcade"] as const;
@@ -79,8 +73,7 @@ const BREAK = "@\u200b";
 /**
  * The author's note, safe to show: one line, no control characters, no
  * mention of any kind (user, role, channel, @everyone / @here), no masked
- * link, at most `LFG_NOTE_MAX` characters. Blank: none. The message is
- * also sent with every mention turned off; this keeps the text itself clean.
+ * link, at most `LFG_NOTE_MAX` characters. Blank: none.
  */
 export function sanitizeNote(text: string | null | undefined): string | null {
   if (!text) return null;
@@ -253,8 +246,6 @@ export class LfgManager {
   /**
    * After the shard is ready: the server's stored posts, the expired ones
    * closed (their message edited, then forgotten), the others watched again.
-   * Null without a store; throws when the site cannot be read, for the
-   * caller to try again (`retryStartup`): nothing was changed then.
    */
   async restore(guildId: string): Promise<{ restored: number; closed: number } | null> {
     const store = this.deps.store;

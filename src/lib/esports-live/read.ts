@@ -4,12 +4,8 @@ import { mergeLive, type LiveRow } from "./plan";
 import { liveEnabled } from "./switch";
 
 /**
- * The tournaments as the pages show them: the data the site was built with,
- * each running tournament's live read laid over it when newer (`mergeLive`).
- *
- * The rows are kept a minute in the process, so a burst of page renders
- * costs one query. A database that does not answer within two seconds, or
- * at all, leaves the built data: a page never fails nor waits for this.
+ * Rows are kept a minute per process; a slow or absent database leaves the built data: a page never fails nor
+ * waits for this.
  */
 
 const KEEP_MS = 60_000;
@@ -45,12 +41,10 @@ async function rows(): Promise<LiveRow[]> {
   return pending;
 }
 
-/** Every published tournament, live reads included. */
 export async function shownTournaments(): Promise<Tournament[]> {
   return mergeLive(tournaments, await rows());
 }
 
-/** One tournament, live read included; `undefined` for an unknown slug. */
 export async function shownTournament(slug: string): Promise<Tournament | undefined> {
   if (!tournaments.some((t) => t.slug === slug)) return undefined;
   return (await shownTournaments()).find((t) => t.slug === slug);

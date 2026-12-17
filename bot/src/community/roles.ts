@@ -3,10 +3,8 @@ import { log } from "../log.js";
 import { classifyError, errorLabel } from "../managers/poster.js";
 
 /**
- * The roles the bot gives in a server (the week's champions, a
- * tournament's Oracle), over REST from the manager process. Every failure
- * (no Manage Roles, a role above the bot's own, a member gone) is logged and
- * skipped: a role never stops a post, and never crashes anything.
+ * The roles the bot gives in a server (the week's champions, a tournament's
+ * Oracle), over REST from the manager process.
  */
 
 export interface DiscordRole {
@@ -89,12 +87,7 @@ export async function ensureRole(
 /** A member who left the server: nothing to give or take any more. */
 const gone = (error: unknown) => (error as { code?: unknown }).code === RESTJSONErrorCodes.UnknownMember;
 
-/**
- * Gives `add` the role and takes it from `remove`, one call each. Returns
- * who holds it afterwards, as far as the bot knows: those it was given to,
- * those it was kept by, and those it could not be taken from (tried again
- * next time). A member gone counts as done.
- */
+/** Gives `add` the role and takes it from `remove`, one call each. */
 export async function applyRotation(
   api: RoleApi,
   guildId: string,

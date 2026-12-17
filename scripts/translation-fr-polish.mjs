@@ -1,29 +1,12 @@
 /**
- * French proofreading of the game data translated from English: skills,
- * items, modes, combos and the Advance Server notes (not the patch notes,
- * which `patch-translation.mjs` handles).
- *
- * The official French community turned the site down for its machine
- * translation. Beyond the shared vocabulary (`translation-glossary.mjs`), the
- * service leaves English stat names in French sentences ("10 % de Spell
- * Vamp"), conjugates a cooldown label as a verb ("Refroidir"), writes
- * "dommages", "vrais dégâts", "1 pile(s)" or "1ère Compétence", turns
- * "Minotaur" into "le Minotaure" and leaves whole English sentences in a
- * French paragraph. This module puts that right on output; the cache keeps
- * what the service returned, so a rule changed here only needs a rerun.
- *
- * It also finds the cached translations that left a sentence of their source
- * in English (`forgetUntranslated`), so that the next run translates them
- * again instead of keeping them for good.
+ * French proofreading of game data translated from English (not patch notes): fixes English stat names,
+ * verb-conjugated labels, "dommages", ordinals and untranslated sentences that got the site turned down by
+ * the French community. Applied on output; `forgetUntranslated` sends skipped sentences back.
  */
 
 // ── Hand translations of short labels ──────────────────────────────
 
-/**
- * Item summaries (the line under an item's name), keyed by their English
- * source: out of context the service read "Spell Vamp" as a vampire's spell,
- * "One-Hit Slow" as a slow hit and "Counter High HP" as "PV contre-élevé".
- */
+/** Item summaries by English source: out of context the service read "Spell Vamp" as a vampire's spell. */
 export const FR_SOURCE = new Map([
   ["Attack Speed", "Vitesse d'attaque"],
   ["CD Reduction", "Réduction du temps de recharge"],
@@ -52,10 +35,7 @@ export const FR_SOURCE = new Map([
   ["Ultimate CD Reduction", "Réduction du temps de recharge de l'ultime"],
 ]);
 
-/**
- * Stats as the site names them (`stats` in `src/i18n/messages/fr.json`),
- * longest first so that "Hybrid Lifesteal" wins over "Lifesteal".
- */
+/** Stats as the site names them, longest first so "Hybrid Lifesteal" wins over "Lifesteal". */
 const STATS = [
   ["Crit Damage Reduction", "réduction des dégâts critiques"],
   ["Cooldown Reduction", "réduction du temps de recharge"],
@@ -86,12 +66,7 @@ const STATS = [
 const STAT_NAMES = new Map(STATS);
 const STAT = new RegExp(`^\\+(\\d+(?:\\.\\d+)?)(%?) (${STATS.map(([en]) => en).join("|")})$`);
 
-/**
- * An item's stat line ("+30 Physical Attack, +10% Lifesteal"), written the
- * same way on every item: the service rendered each one differently ("+15
- * Attaque Physique", "+15 de puissance magique", "Régénération +4 PV").
- * Null when the text is not a stat line.
- */
+/** Stat lines rewritten one consistent way (the service varied per item); null if not a stat line. */
 export function frenchStatLine(source) {
   const parts = String(source ?? "")
     .trim()
@@ -107,11 +82,7 @@ export function frenchStatLine(source) {
   return out.length ? out.join(", ") : null;
 }
 
-/**
- * Whole labels of the Advance Server notes, as the service returned them:
- * "Cooldown" came back as the verb "Refroidir", "Cast Range" as a range of
- * cast iron.
- */
+/** Advance Server labels ("Cooldown" came back as the verb "Refroidir"). */
 export const FR_LABELS = new Map([
   ["Refroidir", "Temps de recharge"],
   ["Coût énergétique", "Coût en énergie"],
@@ -237,11 +208,7 @@ export const FR_RULES = [
   [/\b(\d+(?:re|e)|première|deuxième|troisième|quatrième|sa|son|ses|la|les|une|cette|chaque) Compétence(s?)\b/g, "$1 compétence$2"],
 ];
 
-/**
- * The French text to publish for `output`, the service's translation of
- * `source`. A stat line or a known label is rewritten whole; otherwise the
- * rules apply.
- */
+/** A stat line or known label is rewritten whole; otherwise the rules apply. */
 export function polishFrench(output, source) {
   if (typeof output !== "string" || !output) return output;
   const key = typeof source === "string" ? source.trim() : "";
@@ -257,10 +224,8 @@ export function polishFrench(output, source) {
 const ENGLISH = /\b(?:the|of|a|an|to|and|is|are|with|for|by|in|on|at|his|her|its|their|from|that|this|will|be|can|when|while|after|before|but|if|or|has|have)\b/gi;
 
 /**
- * The sentences of `source` (six words or more, three English function
- * words or more) found word for word in `output`: the service skipped them.
- * Skill and item names are a few words without "the", "and", "is": they do
- * not count.
+ * Source sentences (6+ words, 3+ English function words) found verbatim in `output`. Skill and item names
+ * do not count.
  */
 export function untranslatedSentences(source, output) {
   if (typeof source !== "string" || typeof output !== "string") return [];
@@ -270,11 +235,7 @@ export function untranslatedSentences(source, output) {
     .filter((s) => s.split(/\s+/).length >= 6 && (s.match(ENGLISH) ?? []).length >= 3 && output.includes(s));
 }
 
-/**
- * Drops from `cache` the translations into `tl` that kept an English sentence
- * of their source, so that the next `prepare` sends them again. Returns the
- * keys dropped.
- */
+/** Returns the dropped keys. */
 export function forgetUntranslated(cache, texts, sl, tl) {
   const dropped = [];
   for (const text of new Set(texts.map((x) => String(x).trim()))) {

@@ -1,13 +1,6 @@
 /**
- * News watch snapshot.
- *
- * The site must not query any external service at runtime: this script
- * reads the public feeds once (in CI, at a regular interval) and writes the
- * result to `src/data/game/watch.json`. The « Watch » page then only
- * reads this file.
- *
- * Only what an aggregator may legitimately show is displayed: title, date,
- * short excerpt and link to the source. The full content is never copied.
+ * News watch snapshot written to `src/data/game/watch.json` in CI: the site queries nothing at runtime.
+ * Only title, date, short excerpt and link are kept; full content is never copied.
  */
 import { writeFile } from "node:fs/promises";
 import { XMLParser } from "fast-xml-parser";

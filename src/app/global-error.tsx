@@ -3,10 +3,7 @@
 import { useEffect } from "react";
 import { LOCALES, DEFAULT_LOCALE, LOCALE_HTML, type Locale } from "@/i18n/config";
 
-/**
- * Its three sentences, hard-coded: importing the catalog here would put it back
- * into every page's JavaScript, since this boundary is loaded ahead of time.
- */
+/** Hard-coded: importing the catalog would put it in every page's JavaScript, as this boundary preloads. */
 const TEXTS: Record<Locale, { title: string; text: string; retry: string }> = {
   "fr": {
     "title": "Une erreur est survenue",
@@ -55,13 +52,7 @@ const TEXTS: Record<Locale, { title: string; text: string; retry: string }> = {
   }
 };
 
-/**
- * Last-resort error boundary.
- *
- * It only fires if the root layout itself fails: Next has then
- * replaced the whole document, hence the full `<html>`/`<body>` and the
- * inline styles, since the stylesheet may not be loaded.
- */
+/** Fires only when the root layout fails: full `<html>` and inline styles, the stylesheet may be missing. */
 export default function GlobalError({
   error,
   reset,
@@ -69,7 +60,6 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  // The error page replaces the whole document: the language is read from the address.
   const locale =
     (typeof window !== "undefined"
       ? LOCALES.find((l) => window.location.pathname.split("/")[1] === l)
@@ -97,7 +87,7 @@ export default function GlobalError({
           padding: "2rem",
         }}
       >
-        {/* Dex, surprised: a plain image, the stylesheet and the image optimiser may both be down. */}
+        {/* A plain image: the stylesheet and the image optimiser may both be down. */}
         {/* eslint-disable-next-line @next/next/no-img-element -- see above */}
         <img src="/mascot/dex-surpris.webp" alt="" width={176} height={232} style={{ display: "block" }} />
         <h1 style={{ margin: 0, fontSize: "2.25rem", fontWeight: 900, fontStyle: "italic", textTransform: "uppercase", letterSpacing: "-0.01em" }}>

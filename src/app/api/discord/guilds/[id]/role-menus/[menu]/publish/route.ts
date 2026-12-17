@@ -7,13 +7,7 @@ import { botRoleMenu, roleIdsOf, roleMenuView, storedOptions } from "@/lib/bot/r
 import { limitByMinute } from "@/lib/push-server";
 import { logError } from "@/lib/log";
 
-/**
- * "Publish / update the message": the bot posts the menu as saved, or
- * edits the message it already posted (a new one when the channel
- * changed, the old one deleted). Checked on this request: the user
- * manages the server, the channel is one the bot can post in, and every
- * role is still one it may give. A few per minute per user.
- */
+/** Posts or edits the menu message. Checked on this request: server manager, postable channel, grantable roles. */
 export const dynamic = "force-dynamic";
 
 const perUser = limitByMinute(6);
@@ -47,7 +41,6 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       where: { id: stored.id },
       data: { messageId: result.messageId, messageChannelId: result.channelId ?? stored.channelId, publishedAt: now, updatedAt: now },
     });
-    // The shard may have cached the menu with its old message: forgotten now.
     await refreshGuildQuietly(gate.config, id);
     return answer({ ok: true, menu: roleMenuView(row) });
   } catch (error) {

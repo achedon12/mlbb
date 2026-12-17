@@ -5,17 +5,9 @@ import type { Hero, Role } from "./types";
 import { keySearch } from "./utils";
 
 /**
- * Lore: regions, factions and links between heroes.
- *
- * Everything comes from the data: each hero's region (`heroes.json`) and its
- * narrative profile from the wiki (`stories`), in four languages. No text is
- * written here: a link exists only if a hero's profile names another, and its
- * nature is the one the profile gives it.
- *
- * Names are searched in the English profile: other languages sometimes
- * translate a hero name ("Minotaure", "Sabre"). The four languages' lists
- * being aligned, the link's nature is then read at the same position in the
- * page's language.
+ * Lore: regions, factions and links between heroes. Everything comes from the
+ * data: each hero's region (`heroes.json`) and its narrative profile from the
+ * wiki (`stories`), in four languages.
  */
 
 // ── Relations ──────────────────────────────────────────────────────

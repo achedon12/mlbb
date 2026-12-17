@@ -7,14 +7,7 @@ import { classifyError, errorLabel } from "./poster.js";
 
 /**
  * Posts a role menu's message, or edits the one already posted, from the
- * manager process over REST (the dashboard's "publish" button). The menu
- * comes from the site in the signed request; the channel must be one the
- * bot reports for that server.
- *
- * - never posted, or posted in another channel: a new message, and the
- *   old one (if any) deleted, best effort;
- * - posted in this channel: edited in place; if it was deleted meanwhile,
- *   posted again.
+ * manager process over REST (the dashboard's "publish" button).
  */
 
 export interface MessageRest {

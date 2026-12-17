@@ -2,14 +2,8 @@ import { ApplicationFlags, GatewayIntentBits, REST, Routes } from "discord.js";
 import { log } from "../log.js";
 
 /**
- * Gateway intents. `Guilds` is all the commands and announcements need.
- * `GuildVoiceStates` (not privileged) feeds the temporary voice channels:
- * who joins a hub, when a temporary channel empties
- * (`managers/temp-voice.ts`); the bot keeps the voice states (channel and
- * user ids) in memory, nothing more, and stores none.
- * `GuildMembers` (privileged) is asked for one reason only: the
- * `guildMemberAdd` / `guildMemberRemove` events behind the welcome and
- * goodbye messages. The bot never lists, fetches or stores members with it.
+ * Gateway intents. `GuildMembers` (privileged) is only for the join/leave
+ * events of the welcome messages: members are never listed or stored.
  * Never MessageContent, never presences.
  */
 
@@ -20,10 +14,8 @@ export function gatewayIntents(memberEvents: boolean): GatewayIntentBits[] {
 }
 
 /**
- * Has the developer portal switched "Server Members Intent" on? Discord
- * sets one of these two application flags (the "limited" one below 100
- * servers, the other once verified); without either, a connection asking
- * for GuildMembers is closed with 4014.
+ * Has the developer portal switched "Server Members Intent" on? Without it, a
+ * connection asking for GuildMembers is closed with 4014.
  */
 export function memberIntentEnabled(flags: number): boolean {
   return (flags & (ApplicationFlags.GatewayGuildMembers | ApplicationFlags.GatewayGuildMembersLimited)) !== 0;
@@ -38,9 +30,7 @@ export const MEMBER_INTENT_WARNING =
 /**
  * Asks Discord, before connecting, whether the member intent is granted,
  * so a bot without it connects with `Guilds` alone instead of being turned
- * away. When the question itself fails, the intent is assumed granted: a
- * refusal then closes the connection with 4014, the shard says why and
- * exits, and its respawn asks again.
+ * away.
  */
 export async function memberEventsAvailable(token: string, rest = new REST({ version: "10" }).setToken(token)): Promise<boolean> {
   try {

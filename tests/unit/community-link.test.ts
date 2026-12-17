@@ -1,11 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-/**
- * Linking a Discord member to a game account, and moderation on linked
- * members, against an in-memory stand-in for the Prisma client: just the
- * calls `linkAccounts`, `unlinkAccounts` and `moderate` make, with plain
- * `where` matching.
- */
+/** Against an in-memory stand-in for just the Prisma calls these functions make. */
 
 type Row = Record<string, unknown>;
 

@@ -1,16 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
-/**
- * The collection kept on the game account, against a real Postgres: the
- * routes' gates, the catalogue check, and the compare-and-set that turns a
- * write from a stale device into a conflict to merge.
- *
- * Needs a migrated, disposable database, for instance:
- *   docker run -d --rm -p 127.0.0.1:55432:5432 -e POSTGRES_PASSWORD=t postgres:17-alpine
- *   DATABASE_URL=postgresql://postgres:t@127.0.0.1:55432/postgres npx prisma migrate deploy
- *   TEST_DATABASE_URL=postgresql://postgres:t@127.0.0.1:55432/postgres npx vitest run tests/functional/collection-database.test.ts
- * Skipped without TEST_DATABASE_URL. The collection table is emptied first.
- */
+/** Needs a migrated, disposable database (see `bot-database.test.ts`); the collection table is emptied first. */
 const url = process.env.TEST_DATABASE_URL?.trim();
 
 const signedIn = { player: { status: "none" } as { status: "ok"; id: string; name: string } | { status: "none" } };

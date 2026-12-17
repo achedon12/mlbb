@@ -1,17 +1,6 @@
 /**
- * Site data model.
- *
- * Two distinct origins, deliberately kept apart:
- *
- * - **factual data** (heroes, skins, items, patches) is extracted
- *   automatically from the wiki by `npm run sync` and lives in
- *   `src/data/game/`. It is not edited by hand: the next
- *   sync would overwrite it.
- * - **editorial analysis** (comment, builds, counters) is written by
- *   hand in `src/data/heroes/`. It is layered on top, by `slug`.
- *
- * This separation lets the catalogue stay up to date on its own, without
- * preventing content that no extraction will ever produce from being written.
+ * Site data model: facts synced from the wiki (`src/data/game/`, never edited by
+ * hand) and hand-written analysis (`src/data/heroes/`), joined by `slug`.
  */
 
 /** The game's six roles. */
@@ -20,9 +9,7 @@ export type Role = "Tank" | "Fighter" | "Assassin" | "Mage" | "Marksman" | "Supp
 /** Lanes, translated from the wiki's English names. */
 export type Lane = "Gold" | "Exp" | "Mid" | "Jungle" | "Roam";
 
-// ─────────────────────────────────────────────────────────────
-// Data extracted from the wiki
-// ─────────────────────────────────────────────────────────────
+// ─── Data extracted from the wiki ───
 
 export interface HeroRatings {
   offense: number | null;
@@ -110,18 +97,14 @@ export interface SyncInfo {
   patches: number;
 }
 
-// ─────────────────────────────────────────────────────────────
-// Hand-written analysis
-// ─────────────────────────────────────────────────────────────
+// ─── Hand-written analysis ───
 
 export type SkillType = "Passive" | "Skill 1" | "Skill 2" | "Ultimate";
 
 /**
- * Skill as the wiki describes it.
- *
- * The name is the game's; the description is the official text, converted to
- * plain text. It serves as a fallback when no one has written an analysis in
- * French for this hero yet.
+ * Skill as the wiki describes it. The name is the game's; the description is
+ * the official text, converted to plain text. It serves as a fallback when no
+ * one has written an analysis in French for this hero yet.
  */
 export interface WikiSkill {
   name: string;

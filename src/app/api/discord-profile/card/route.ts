@@ -9,12 +9,7 @@ import { cardByAccount } from "@/lib/discord-profile/store";
 import { logError } from "@/lib/log";
 import { addressOf, limitByMinute } from "@/lib/push-server";
 
-/**
- * The signed-in player's own card, as the bot would post it: the preview of
- * the account page. `?locale=` picks the card's language. Only ever the
- * game account of this request's session; never cached by the browser
- * beyond the request (`?v=` in the page changes with the figures).
- */
+/** The session's own card only, never cached beyond the request (`?v=` changes with the figures). */
 export const dynamic = "force-dynamic";
 
 const byAddress = limitByMinute(12);
@@ -30,7 +25,6 @@ export async function GET(request: Request) {
 
   try {
     const card = await cardByAccount(player.id);
-    // The owner's own view: the same rules as /profile typed by its owner.
     if (!card?.snapshot || !cardAccess({ viewer: "self", target: "self", row: card, now: Date.now() }).ok) return refused(404, "no card");
     const png = await cardPng(card, locale);
     return new Response(new Uint8Array(png), {

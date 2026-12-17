@@ -16,23 +16,10 @@ import {
 } from "@/lib/consent";
 
 /**
- * The cookie banner: audience measurement cookies, yes or no.
- *
- * A bar along the bottom of the page, never a modal: the page stays usable
- * around it, and its absence of an answer counts as nothing — the
- * measurement simply stays cookieless. "Refuse" and "Accept" look exactly
- * alike, side by side, so that saying no is as easy as saying yes (CNIL).
- * Escape is not an answer: on a first visit it does nothing; reopened from
- * "Manage cookies", it closes the bar and keeps the choice already made.
- *
- * The server renders nothing, nor does the first render in the browser: a
- * visitor who has already chosen never sees it flash. Being fixed, it
- * cannot shift the layout. It carries `data-bottom-ui`, so the Discord
- * invitation steps aside while it is on screen.
- *
- * Mounted first in the page, just after the skip link: a keyboard reaches
- * it before the header. Reopened, it takes the focus, and gives it back to
- * the link that opened it once closed.
+ * Cookie banner: a bottom bar, never a modal; no answer means cookieless.
+ * "Refuse" and "Accept" look alike (CNIL). Nothing renders on the server or
+ * first client render, so a visitor who already chose never sees it flash.
+ * `data-bottom-ui` makes the Discord invitation step aside.
  */
 export function ConsentBanner() {
   const t = useT();

@@ -1,26 +1,17 @@
 /**
- * Circuit breaker for an outside service.
- *
- * When the service answers 429 or a 5xx, hammering it again only makes the
- * wait longer and every page slower. The breaker pauses all calls for the
- * time the service asked for (`Retry-After`), else a minute, doubling on
- * each consecutive failure up to a cap, and forgets everything on the first
- * answer that is not a failure. While paused, callers answer "unavailable"
- * without touching the network.
+ * Hammering a service that answers 429 or 5xx only lengthens the wait: pauses for `Retry-After`, else a doubling
+ * minute.
  */
 export interface Breaker {
-  /** True while calls must not go out. */
   paused(now?: number): boolean;
-  /** Records the answer's status: 429 and 5xx pause, anything else resets. */
   record(status: number, retryAfter: string | null, now?: number): void;
-  /** Back to the closed state (tests, or a manual reset). */
   reset(): void;
 }
 
-/** Statuses that mean the service is overloaded or down, not that the request is wrong. */
+/** Overloaded or down, not a wrong request. */
 export const isOutage = (status: number) => status === 429 || status >= 500;
 
-/** `Retry-After` as milliseconds from now: a number of seconds or an HTTP date. */
+/** A number of seconds or an HTTP date. */
 export function retryAfterMs(header: string | null, now = Date.now()): number | null {
   if (!header) return null;
   const value = header.trim();
@@ -41,8 +32,7 @@ export function createBreaker(baseMs = 60_000, maxMs = 10 * 60_000): Breaker {
         pausedUntil = 0;
         return;
       }
-      // Requests already in flight when the pause started land here too:
-      // they must not stretch a pause that is already running.
+      // Requests in flight when the pause started must not stretch it.
       if (now < pausedUntil) return;
       failures += 1;
       const base = retryAfterMs(retryAfter, now) ?? baseMs;

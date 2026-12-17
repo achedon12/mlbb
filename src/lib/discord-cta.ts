@@ -1,9 +1,4 @@
-/**
- * Which invitation to the community Discord fits a page. A visitor on a hero
- * page cares about that hero's next buff or nerf, one on the tier list about
- * the meta, one on MLBBdle about the daily games: the server has a channel
- * for each, and the invitation says which. Pure, so it can be tested.
- */
+/** The server has a channel per topic: the invitation names the one the page's visitor cares about. */
 
 export const DISCORD_CONTEXTS = [
   "hero",
@@ -20,12 +15,10 @@ export const DISCORD_CONTEXTS = [
 ] as const;
 export type DiscordContext = (typeof DISCORD_CONTEXTS)[number];
 
-/** Where a tracked invitation link sits, for the event name in the analytics. */
 export type DiscordPlacement = "Header" | "Menu" | "Footer" | "Inline" | "Band" | "Moment" | "Toast" | "Popup";
 
 const bare = (pathname: string) => pathname.replace(/^\/[a-z]{2,3}(?=\/|$)/, "") || "/";
 
-/** The invitation for a locale-prefixed path (or a bare one). */
 export function discordContext(pathname: string): DiscordContext {
   const path = bare(pathname);
   if (/^\/tools\/nickname(\/|$)/.test(path)) return "nickname";
@@ -41,12 +34,7 @@ export function discordContext(pathname: string): DiscordContext {
   return "default";
 }
 
-/**
- * The strategic pages (the most visited ones, Matomo, November 2026) that get
- * the invitation band above the footer, and its wording; null elsewhere and
- * on the pages that already hold an invitation of their own (a hero's main
- * page, the tier list, MLBBdle, a patch note, the community, the home page).
- */
+/** The most visited pages (Matomo, November 2026), minus those already holding an invitation. */
 export function bandContext(pathname: string): DiscordContext | null {
   const path = bare(pathname);
   const own =

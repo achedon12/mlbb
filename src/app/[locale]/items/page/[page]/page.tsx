@@ -6,11 +6,7 @@ import { pagesAfterFirst, readPage, SIZE_CARDS } from "@/lib/pager";
 import { Items, metaItems, pagesItems } from "../../content";
 import { NotFoundPage } from "@/components/not-found-page";
 
-/**
- * Pages 2 and beyond of the item catalogue. Prerendered like the first one,
- * and a 404 for a number outside the list rather than the same slice under a
- * second address.
- */
+/** Pages 2+ of the item catalogue, prerendered; an out-of-range number is a 404. */
 type Params = { params: Promise<{ locale: Locale; page: string }> };
 
 export function generateStaticParams() {

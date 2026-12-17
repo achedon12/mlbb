@@ -4,13 +4,7 @@ import { answer, guardMember, refusedFor, storageFailed } from "@/lib/community/
 import { reportTarget } from "@/lib/community/store";
 import { log } from "@/lib/log";
 
-/**
- * Report a thread, a reply or a teammate card to the moderators, signed-in
- * players only: `{ kind, id, reason, note? }` (reason: spam, abuse,
- * offtopic, personal, other; note up to 300 characters). One report per
- * account and target. Answers 201 `{ ok: true }`; 403 one's own or banned,
- * 404 unknown, 409 already reported.
- */
+/** One report per account and target. */
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {

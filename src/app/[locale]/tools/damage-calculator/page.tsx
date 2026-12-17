@@ -13,10 +13,8 @@ type Params = { params: Promise<{ locale: Locale }> };
 
 const PATH = "/tools/damage-calculator";
 
-/** Wiki pages the formula comes from; the rest of `SOURCES` concerns the build simulator. */
 const FORMULA_SOURCES = [SOURCES.physicalDefense, SOURCES.magicDefense, SOURCES.penetration, SOURCES.crit];
 
-/** "https://.../wiki/Physical_defense" to "Physical defense": the wiki page's own title. */
 const wikiPage = (url: string) => decodeURIComponent(url.split("/wiki/")[1] ?? url).replace(/_/g, " ");
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -50,7 +48,6 @@ export default async function DamageCalculatorPage({ params }: Params) {
         lead={t("pages.damageCalculator.lead")}
       />
       <div className="tool-enter page-wrap space-y-12 py-8">
-        {/* The stat labels and the item picker's come from the build simulator's section. */}
         <ExtendMessages messages={messagesPage(locale, ["pages.damageCalculatorUI", "pages.buildSimulatorUI", "draftUI"])}>
           <DamageCalculator data={damageCalculatorData(locale, t)} />
         </ExtendMessages>

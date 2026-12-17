@@ -14,11 +14,8 @@ import { cardByAccount, type StoredCard } from "@/lib/discord-profile/store";
 import { logError } from "@/lib/log";
 
 /**
- * The account page's Discord card: what the bot's /profile posts, and how
- * to link it. Linking needs both logins on the same browser, the game one
- * (this page) and Discord's (the button sends there and back here). Shown
- * only when the bot side and the database are configured. Its buttons'
- * texts (`pages.discordCard`) are given by the page.
+ * Linking needs both logins in the same browser: the game one (this page) and
+ * Discord's. Shown only when the bot and the database are configured.
  */
 export async function DiscordCardSection({
   locale,

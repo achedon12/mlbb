@@ -6,12 +6,9 @@ import { showMatch, type MatchShown } from "./player-profile";
 import { closeSession, tokenCurrent } from "./session";
 
 /**
- * Next matches of the player profile.
- *
- * The browser only sends the season and the pagination cursor; the token
- * stays in its httpOnly cookie, read here, server-side. Matches are sent back
- * already formatted — site sheet, portrait — and nothing more than what the
- * page displays.
+ * Next matches of the player profile. The browser only sends the season and the
+ * pagination cursor; the token stays in its httpOnly cookie, read here,
+ * server-side.
  */
 export type RunMatches =
   | { state: "ok"; matches: MatchShown[]; next: string | null }

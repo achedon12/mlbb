@@ -1,8 +1,7 @@
 /**
  * Scheduling for work the first screen does not need (extra mascot drawings,
- * the service worker, popups): it waits so that, on a phone, it neither
- * shares the network with the poster art (the LCP) nor lengthens hydration.
- * Browser only; each function returns its cancel function.
+ * the service worker, popups): it waits so that, on a phone, it neither shares
+ * the network with the poster art (the LCP) nor lengthens hydration.
  */
 
 /** Runs `run` when the main thread is idle, at most `timeout` ms later. */

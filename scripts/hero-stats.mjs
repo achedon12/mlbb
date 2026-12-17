@@ -1,38 +1,12 @@
 /**
- * Hero base stats: which source wins, field by field.
- *
- * Three sources, none complete on its own:
- *
- * - **the official patch notes** (`patches.json`, the notes Moonton publishes,
- *   read from the wikis): each "Attributes" section gives the value after the
- *   patch ("Base HP 2440 → 2500", "HP Growth 180 → 195"). Dated and official,
- *   but they only say what changed, and only for the patches the site keeps
- *   in detail;
- * - **Liquipedia** (`{{Infobox hero}}`): level-1 values for every hero, kept up
- *   to date by its editors after each patch (93 of the 117 changes of the
- *   2026 notes applied in November 2026). No level-15 values, no growth, no
- *   attack range;
- * - **the Fandom data module** (`Module:Hero/data`): levels 1 and 15 and the
- *   basic attack range for every hero, but no longer maintained for the
- *   attributes (15 of the same 117 changes applied).
- *
- * The rules:
- *
- * - **level 1**: the most recent patch note value, when one of the detailed
- *   patches changed that attribute; Liquipedia otherwise; Fandom last. The
- *   note wins over Liquipedia because it is the official text of the change,
- *   with its version: a Liquipedia page not yet edited after a patch lags
- *   behind it, never the other way round;
- * - **level 15**: level 1 plus 14 times the growth per level (the game's
- *   formula: Fandom's own values satisfy `v15 = v1 + 14 × growth`). The
- *   growth comes from the most recent patch note that changed it, else from
- *   Fandom's two values. Rebuilding level 15 this way keeps it consistent with
- *   the corrected level 1, instead of pairing a new base with an old curve;
- * - **attack range**: patch note, else Fandom (Liquipedia does not give it).
- *
- * A value no source gives stays absent, as before. The disagreements between
- * Liquipedia and the patch notes are returned to the caller, which reports
- * them in the sync log: they are the values worth checking in game.
+ * Hero base stats merged field by field from three incomplete sources: official patch notes (dated, only
+ * what changed), Liquipedia (level 1 only, well maintained) and the Fandom module (levels 1/15 and range,
+ * no longer maintained).
+ * - level 1: latest patch note value, else Liquipedia, else Fandom;
+ * - level 15: level 1 + 14 × growth (the game's formula), growth from the latest note else Fandom, so it
+ *   stays consistent with the corrected level 1;
+ * - attack range: patch note, else Fandom.
+ * Liquipedia/patch-note disagreements are returned for the sync log.
  */
 import { splitUnlabelled } from "./patch-parser.mjs";
 import { compareVersions } from "./patch-version.mjs";
@@ -64,11 +38,7 @@ const number = (v) => {
   return m ? Number(m[1]) : null;
 };
 
-/**
- * A patch note value: a number, or a number followed by its unit ("22.4 per
- * second", Marcel's HP regen in 2.1.88; "22.4/s"). A percentage or any other
- * text is not a base value.
- */
+/** A number, optionally with a unit ("22.4 per second", "22.4/s"); percentages are not base values. */
 const noteNumber = (v) => {
   const m = /^\s*(-?\d+(?:\.\d+)?)\s*(?:per second|\/\s*s(?:ec(?:ond)?)?)?\s*$/i.exec(String(v ?? ""));
   return m ? Number(m[1]) : null;
@@ -78,10 +48,8 @@ const noteNumber = (v) => {
 const text = (n) => String(Math.round(n * 100) / 100);
 
 /**
- * Attribute values set by the detailed patch notes, per hero slug: for each
- * stat field, the value after the most recent patch that changed it, and that
- * patch's version. Only the hero's "Attributes" section counts: a skill
- * section can carry a "Movement Speed" that is a buff, not a base value.
+ * Latest value and version per stat field from the detailed notes. Only "Attributes" sections count: a
+ * skill section's "Movement Speed" is a buff, not a base value.
  */
 export function patchAttributes(details) {
   const out = {};
@@ -108,12 +76,7 @@ export function patchAttributes(details) {
   return out;
 }
 
-/**
- * Final stats of one hero. `fandom` and `liquipedia` are stat records as in
- * `heroes.json` (strings), `patch` the hero's entry of `patchAttributes`.
- * Returns the stats, the source of each field, and the fields where
- * Liquipedia and the patch notes disagree.
- */
+/** Returns the stats, each field's source, and the Liquipedia/patch-note disagreements. */
 export function mergeHeroStats({ fandom, liquipedia, patch } = {}) {
   const f = fandom ?? {};
   const lp = liquipedia ?? {};

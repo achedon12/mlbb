@@ -14,7 +14,7 @@ import { sitePeriod, type SitePeriod } from "@/lib/admin/period";
 import { buildFigures, communityFigures, moderationFigures, notificationFigures } from "@/lib/admin/site-stats";
 import { relativeChange } from "@/lib/bot/stats";
 
-/** Site admin panel: accounts, forum, builds, notifications. Counts only, nobody is named. */
+/** Counts only, nobody is named. */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -53,7 +53,6 @@ export default async function SiteCommunityPage({ params, searchParams }: Params
 
 type Common = { t: T; f: AdminFormat; locale: Locale; period: SitePeriod };
 
-/** Figures that are a state, not a movement: one line each. */
 const Facts = ({ rows }: { rows: [string, string][] }) => (
   <dl className="mt-3 text-sm">
     {rows.map(([label, value]) => (
@@ -66,7 +65,7 @@ const Facts = ({ rows }: { rows: [string, string][] }) => (
 );
 
 async function Accounts({ t, f, locale, period }: Common) {
-  // One after the other: the database pool is small.
+  // Sequential: the database pool is small.
   const figures = await communityFigures(period).catch(() => null);
   const queue = figures && (await moderationFigures().catch(() => null));
   if (!figures) return <Problem title={t("pages.botAdmin.databaseUnreachable")} />;

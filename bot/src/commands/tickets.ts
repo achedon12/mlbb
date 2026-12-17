@@ -52,9 +52,6 @@ import {
  * (`ticket:new`, `ticket:pick`) ask for a subject in a modal
  * (`ticket:modal:<category>`), which opens the private channel; inside,
  * `ticket:close` / `ticket:claim`, then `ticket:reopen` / `ticket:delete`.
- * The rules and the persistence are `TicketManager`'s (`managers/tickets.ts`);
- * this reads Discord's side and answers, privately. Anything from another
- * server, or a channel that is no ticket, is refused.
  */
 
 const REFUSALS: Record<TicketRefusal, string> = {

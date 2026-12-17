@@ -25,13 +25,7 @@ import type { MeasuredRank } from "@/lib/measured-ranks";
 import { measure } from "@/lib/tier-list";
 import { cn, formatShortDate } from "@/lib/utils";
 
-/**
- * Player profile blocks.
- *
- * Stateless server components: they receive already-read data and the
- * translation function, so tests render them with sample responses, with no
- * session and no call to the service.
- */
+/** Stateless server components, so tests render them with sample responses. */
 
 /** Profile section: title, gold rule, optional lead. */
 export function SectionProfile({
@@ -57,10 +51,6 @@ export function SectionProfile({
   );
 }
 
-/**
- * Whole-page state: expired session, source down or account with no match.
- * Each one says what to do — sign in again, wait, go play.
- */
 export function StateProfile({ type, t }: { type: "expired" | "unavailable" | "empty"; t: T }) {
   const keys = {
     expired: ["expiredTitle", "expiredText"],
@@ -228,11 +218,7 @@ function HeroLink({
   );
 }
 
-/**
- * Most played heroes, against the bracket average. A table: columns of figures
- * are compared there, and screen readers announce each value with its
- * header.
- */
+/** A table: screen readers announce each value with its header. */
 export function HeroTable({
   rows,
   bucket,
@@ -384,10 +370,8 @@ function ListHeroTip({ entries, empty }: { entries: { hero: ShownHero; detail: s
 }
 
 /**
- * Advice: strengths, heroes below the bracket average, and the opponents who
- * keep showing up in losses. The latter need the details of several matches:
- * the page passes them already wrapped in a `Suspense`, so the rest renders
- * without waiting for them.
+ * The loss opponents need several match details: the page passes them wrapped
+ * in `Suspense`, so the rest renders without waiting.
  */
 export function HeroTips({
   rows,
@@ -486,11 +470,7 @@ export function ListNemeses({
   );
 }
 
-/**
- * Wait for a section read separately, announced without interrupting reading.
- * `text` replaces the default message; `className` reserves the space of the
- * upcoming section, so the page does not jump when it arrives.
- */
+/** `className` reserves the upcoming section's space so the page does not jump. */
 export function AnalysisInProgress({ t, text, className }: { t: T; text?: string; className?: string }) {
   return (
     <p role="status" className={cn("flex items-start gap-2.5 text-sm text-chalk-400", className)}>

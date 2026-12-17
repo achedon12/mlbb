@@ -16,16 +16,11 @@ import { readCommunity } from "@/lib/community-builds-server";
 import { listBuilds } from "@/lib/community-builds-store";
 import { heroesBySlug } from "@/lib/data";
 
-/**
- * Community builds of one hero, most voted first, each with its computed
- * stats and a link to open it in the simulator. Rendered on each request; a
- * hero without any build yet is not indexed (an empty page teaches nothing).
- */
+/** A hero without builds is not indexed. */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale; hero: string }> };
 
-/** Beyond this, the list is cut: the least voted builds stay reachable through the API. */
 const MAX_SHOWN = 50;
 
 const knownHero = (slug: string) => (simCatalog.heroes.has(slug) ? heroesBySlug.get(slug) : undefined);

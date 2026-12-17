@@ -11,7 +11,6 @@ import { dailySubscriptions } from "@/lib/bot/admin-lists";
 import { dailyStats, relativeChange, type StatsWindow } from "@/lib/bot/stats";
 import { DAILY_LABEL, gameLabel } from "@/lib/bot/type-label";
 
-/** Bot admin panel: who plays the daily games on Discord, which servers post them, and when. */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<Record<string, string | string[] | undefined>> };

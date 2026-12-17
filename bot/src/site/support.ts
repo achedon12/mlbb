@@ -6,11 +6,7 @@ import { anyBody, snowflake, unwrap } from "./schemas.js";
 
 /**
  * A server's support settings and tickets, on the site
- * (`/api/bot/guilds/:id/support`, `/api/bot/guilds/:id/tickets`). The bot
- * writes them (`/staff`, the tickets' buttons, the patch threads) and so
- * does the dashboard, which asks the shard to forget its copy (`forget`).
- * Pulls nothing of discord.js: the site's own tests run it against the
- * real routes.
+ * (`/api/bot/guilds/:id/support`, `/api/bot/guilds/:id/tickets`).
  */
 
 /** The kinds of tickets the panel offers, as the site stores them. */

@@ -1,14 +1,7 @@
 /**
- * The translation cache of the content data and the articles, shared by
- * `translate-data.mjs` and `translate-articles.mjs`.
- *
- * Keys are `source|target|text`. In memory it is one plain object, as it has
- * always been; on disk it is split by target language,
- * `scripts/translations-data/<target>.json`, so that no file comes near
- * GitHub's size limits as the data grows. Each file keeps its keys in the
- * order they were added (new ones at the end), one line of JSON, so that a run
- * only changes the files of the languages it translated. A key with no
- * language of its own would go to `_legacy.json`; there is none any more.
+ * Translation cache (`source|target|text` keys) shared by the data and article scripts. Split on disk by
+ * target language to stay under GitHub's size limits; keys stay in insertion order so a run only changes
+ * the languages it translated.
  */
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";

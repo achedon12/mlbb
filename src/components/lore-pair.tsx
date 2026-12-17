@@ -6,13 +6,7 @@ import type { LinkLore, LorePair } from "@/lib/lore";
 import type { Hero } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-/**
- * Two heroes linked by their pages, face to face: each one's portrait at an
- * end of the card, the second turned towards the first, and between them what
- * each page says about the other, word for word ("younger brother", "rival").
- * A side stays silent when its page does not name the other hero. `regions`:
- * each one's region label, for the links that cross a region boundary.
- */
+/** A side stays silent when its page does not name the other hero. */
 export function LorePairCard({
   pair,
   t,

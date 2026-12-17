@@ -15,15 +15,8 @@ import { addressOf, limitByMinute } from "@/lib/push-server";
 import { readCapped } from "@/lib/read-body";
 
 /**
- * Vote webhooks of the bot lists (`/api/bot/votes/topgg`, `/api/bot/votes/dbl`),
- * verified as each list documents it (`src/lib/bot/votes.ts`): top.gg's v1
- * HMAC signature when the request carries one, otherwise the secret in
- * `Authorization` (top.gg legacy, discordbotlist.com). Nothing is parsed
- * before the request is authenticated. A vote only counts for the admin
- * statistics: the bot is free, there is nothing to unlock.
- *
- * Without the bot, or without that list's secret, the route does not exist.
- * Every authentication failure answers the same 401.
+ * Bot list vote webhooks, verified as each list documents (`src/lib/bot/votes.ts`); nothing is parsed
+ * before authentication, and every failure answers the same 401.
  */
 export const dynamic = "force-dynamic";
 
@@ -44,7 +37,6 @@ export async function POST(request: Request, { params }: { params: Promise<{ lis
   if (!allowed(addressOf(request))) return refusal(429, "too many requests");
 
   const signed = list === "topgg" ? request.headers.get(TOPGG_SIGNATURE_HEADER) : null;
-  // The shared-secret header can be checked before reading anything.
   if (!signed && !authorizationMatches(request.headers.get("authorization"), secret)) return refusal(401, "unauthorized");
   const raw = await readCapped(request, MAX_BODY);
   if (raw === null) return refusal(413, "body too large");
@@ -65,13 +57,12 @@ export async function POST(request: Request, { params }: { params: Promise<{ lis
   const parsed = entry.voter.safeParse(json);
   if (!parsed.success) return refusal(400, "invalid vote");
   const user = parsed.data;
-  // A test event from the list's settings page: acknowledged, not counted.
   if (!user) return ok({ ok: true });
   try {
     await db().vote.create({ data: { list, discordUserId: user } });
     return ok({ ok: true });
   } catch (error) {
-    // Not stored: the list retries with the same signature, let it through then.
+    // Not stored: the list retries with the same signature, so let the retry through.
     if (replayKey) replays.forget(replayKey);
     await logError("discord bot: vote failed", error);
     return refusal(503, "storage unavailable");

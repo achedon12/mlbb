@@ -26,14 +26,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   });
 }
 
-/**
- * « Méthode et sources »: where each piece of data comes from, what the site
- * computes itself and with which thresholds, what is translated by a machine,
- * and how to report an error. The rules are not copied into the text: every
- * figure is the constant the code uses (`tier-list.ts`, `trends.ts`,
- * `scripts/measures.mjs`), passed as a variable, so the page cannot drift
- * from the computation.
- */
+/** Every figure is the constant the code uses, passed as a variable, so the page cannot drift from the computation. */
 export default async function MethodologyPage({ params }: Params) {
   const { locale } = await params;
   const t = createT(locale);
@@ -54,7 +47,6 @@ export default async function MethodologyPage({ params }: Params) {
         locale={locale}
         messageKey="methodology"
         variables={{
-          // Keys are the {placeholders} of the catalogue text.
           fandom: SOURCE_HOMES.fandom,
           liquipedia: SOURCE_HOMES.liquipedia,
           stats: SOURCE_HOMES.stats,

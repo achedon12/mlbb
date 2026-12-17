@@ -2,19 +2,9 @@ import { shiftDay, saveMatch, hash, type StatsQuiz } from "./quiz";
 import type { Lane, Role } from "./types";
 
 /**
- * MLBBdle: one secret hero per day, guessed by comparing their traits with
- * the heroes you propose (classic mode), or from a skill icon (skill mode).
+ * MLBBdle: one secret hero per day, guessed by comparing their traits with the
+ * heroes you propose (classic mode), or from a skill icon (skill mode).
  * Unlimited guesses, as on Loldle.
- *
- * Pure module, with no data and no browser: the server uses it to draw the
- * daily secrets, the client to compare guesses, fill the share grid and keep
- * the stats.
- *
- * The secret depends only on the UTC date and the roster: the same for
- * everyone, in every language. It is drawn day after day from the epoch so a
- * hero never returns within `WINDOW` days; a hero only becomes a candidate a
- * few days after release, so a newly synced hero never reshuffles the days
- * already played.
  */
 
 /** First day of the game: a day's number counts from this one. */
@@ -84,9 +74,7 @@ export interface MlbbdleHero {
   year: number | null;
 }
 
-// ─────────────────────────────────────────────────────────────
-// Comparison
-// ─────────────────────────────────────────────────────────────
+// ─── Comparison ───
 
 /** Green, orange, red; grey when either value is missing. */
 export type Verdict = "match" | "partial" | "miss" | "unknown";
@@ -137,9 +125,7 @@ export function compare(guess: MlbbdleHero, target: MlbbdleHero): Record<Column,
   };
 }
 
-// ─────────────────────────────────────────────────────────────
-// Skill mode
-// ─────────────────────────────────────────────────────────────
+// ─── Skill mode ───
 
 /** A skill icon, its name and an excerpt of its description, hero name masked. */
 export interface SkillPuzzle {
@@ -169,9 +155,7 @@ export function nextClue(misses: number): { key: SkillClue; remaining: number } 
   return c ? { key: c.key, remaining: c.threshold - misses } : null;
 }
 
-// ─────────────────────────────────────────────────────────────
-// Daily puzzle
-// ─────────────────────────────────────────────────────────────
+// ─── Daily puzzle ───
 
 export interface MlbbdlePuzzle {
   day: string;
@@ -269,9 +253,7 @@ export function drawRandom(slugs: string[], recent: string[], random: () => numb
   return free.length ? free[Math.min(free.length - 1, Math.floor(random() * free.length))] : null;
 }
 
-// ─────────────────────────────────────────────────────────────
-// Sharing and stats
-// ─────────────────────────────────────────────────────────────
+// ─── Sharing and stats ───
 
 const EMOJI: Record<Verdict, string> = { match: "🟩", partial: "🟧", miss: "🟥", unknown: "⬛" };
 

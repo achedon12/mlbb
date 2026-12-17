@@ -8,16 +8,9 @@ import { NotificationBell, useNotificationSync } from "@/components/favourite-no
 import { subscribeToFavourites, toggleFavourite, serverFavourites, snapshotFavourites } from "@/lib/favourites";
 
 /**
- * Favourite button.
- *
- * The state lives in the browser: `useSyncExternalStore` subscribes to it. The
- * third argument (the server snapshot) returns "not a favourite", the
- * neutral state shown until the browser takes over.
- *
- * Once the hero is a favourite, a bell offers patch notifications
- * (hidden when the server does not provide them). Every favourite change is
- * passed on to the subscription, if there is one. Adding one may offer, once,
- * to sign in so the list follows the visitor to their other devices.
+ * State lives in the browser via `useSyncExternalStore`; the server snapshot is
+ * "not a favourite". Every change is passed on to the push subscription, if
+ * any.
  */
 export function FavouriteButton({ hero: heroes }: { hero: string }) {
   const t = useT();

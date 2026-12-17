@@ -1,12 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/**
- * Tier list maker: placing heroes with the keyboard, editing the rows,
- * prefilling from our tier list, sharing by link, the browser save and the
- * confirmed reset. Everything is reached by role and accessible name, so the
- * journeys survive a redesign.
- */
-
 const URL_TOOL = "/fr/tools/tier-list-maker";
 const KEY_LIST = "mlbb_tier_liste";
 

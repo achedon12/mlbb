@@ -5,11 +5,7 @@ import { snowflake } from "@/lib/bot/settings";
 import { logError } from "@/lib/log";
 import { limitByMinute } from "@/lib/push-server";
 
-/**
- * "Post the panel" buttons: the bot posts the ticket panel or the welcome
- * role pickers in the chosen channel, if this user may manage the server
- * and the channel is one the bot reported. A few per minute per user.
- */
+/** The bot posts a panel in a channel it reported, if this user manages the server. Rate limited. */
 export const dynamic = "force-dynamic";
 
 const body = z.object({ kind: z.enum(PANEL_KINDS), channelId: snowflake, categories: z.boolean().default(true) }).strict();

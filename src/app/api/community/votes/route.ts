@@ -3,11 +3,7 @@ import { voteInput } from "@/lib/community/rules";
 import { answer, guardMember, refusedFor, storageFailed } from "@/lib/community/server";
 import { toggleVote } from "@/lib/community/store";
 
-/**
- * Upvote a thread or a reply, signed-in players only: `{ kind: "thread" |
- * "post", id }`. One vote per account; a second call takes it back. Answers
- * `{ score, voted }`; 403 one's own post or banned, 404 unknown or hidden.
- */
+/** One vote per account; a second call takes it back. */
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {

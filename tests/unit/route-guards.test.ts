@@ -3,12 +3,8 @@ import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 
 /**
- * Pages outside the build's list are rendered on their first request
- * (src/lib/prerender.ts). A dynamic route must therefore answer an unknown
- * value itself: with `dynamicParams = false`, or by checking it against its
- * data and rendering the 404 page (`<NotFoundPage />`, or `notFound()` in a
- * dynamic page) or redirecting. Otherwise a made-up address
- * renders a real-looking page, which the cache would keep.
+ * Pages outside the build list render on first request, so a dynamic route must reject unknown values
+ * itself; otherwise a made-up address renders a real-looking page the cache keeps.
  */
 const ROOT = join(process.cwd(), "src", "app", "[locale]");
 

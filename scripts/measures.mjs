@@ -1,9 +1,5 @@
 import { removeTags } from "./tags.mjs";
-/**
- * Pure computations of the measures sync: daily series, cumulative compacted
- * history, choice of player guides and skill combos. Kept apart from the
- * script so they can be tested without network access.
- */
+/** Pure computations of the measures sync, kept apart to be tested without network. */
 
 const DAY = 86400000;
 export const numberDay = (date) => Math.round(Date.parse(`${date}T00:00:00Z`) / DAY);
@@ -14,11 +10,7 @@ export const rounded = (v, decimals) =>
 /** Monday of a day number's week: day 0, January 1st 1970, was a Thursday. */
 const monday = (n) => n - ((((n + 3) % 7) + 7) % 7);
 
-/**
- * Series aligned on a shared start date, one point every `step` days
- * (1: daily, 7: weekly). A missing point stays a gap (null) rather than
- * shifting the following ones.
- */
+/** Series aligned on a shared start, one point every `step` days; a missing point stays null. */
 export function dailyStreak(points, step = 1) {
   if (points.length === 0) return null;
   const sorted = [...points].sort((a, b) => a.date.localeCompare(b.date));
@@ -67,12 +59,8 @@ function average(values, decimals) {
 }
 
 /**
- * A hero's stored series: the last `days` days at daily precision, older
- * weeks as averages, stored under `weeks` (dated by their Monday, one point
- * every seven days). The cutoff falls on a Monday: only whole weeks are
- * averaged, and a compacted week never moves again. If an already compacted
- * week still receives days (shortened window, backfill), the existing
- * average wins: it carried more measures.
+ * Last `days` days daily, older whole weeks (from Monday) as averages under `weeks`. An already compacted
+ * week keeps its existing average: it carried more measures.
  */
 export function compactHistory(points, weeksExisting = [], days = DAILY_DAYS) {
   if (points.length === 0) return null;
@@ -106,11 +94,8 @@ export function compactHistory(points, weeksExisting = [], days = DAILY_DAYS) {
 }
 
 /**
- * Long history, all ranks combined. The API only goes back thirty days: each
- * sync pours its own in here, and the file grows patch after patch — one
- * average per week beyond DAILY_DAYS, to stay compact. An already known day
- * takes the most recent measure. A file from before compaction, all at daily
- * precision, is read as is.
+ * The API only goes back thirty days, so each sync appends here; weekly averages beyond DAILY_DAYS. A
+ * known day takes the newest measure.
  */
 export function mergeHistory(existing, trends, days = DAILY_DAYS) {
   const output = {};
@@ -123,24 +108,15 @@ export function mergeHistory(existing, trends, days = DAILY_DAYS) {
   return output;
 }
 
-/**
- * Per-hero measures of this run, completed with the previous run's heroes it
- * did not serve. The academy API sometimes answers for only part of the
- * roster (rate limits, upstream errors): writing that answer as is erased the
- * builds and guides of every hero it skipped. A hero served this run always
- * takes the new values; heroes keep the previous order, new ones come last.
- * Returns the merged table and the slugs kept from the previous run.
- */
-/**
- * The ranking by rank, with the ranks this run did not get. One rank failing
- * at the API used to drop it from the file: on 2026-10-19 only « all » came
- * back, and every rank page of the tier list and the statistics answered 404
- * until the next sync. A missing rank now keeps its previous measurement.
- */
+/** A rank the API failed to return keeps its previous measurement instead of 404ing its pages. */
 export function keepMissingRanks(previous = {}, next = {}) {
   return { ...previous, ...next };
 }
 
+/**
+ * The academy API sometimes serves only part of the roster: heroes it skipped keep their previous
+ * measures instead of losing their builds and guides. Returns the merged table and the kept slugs.
+ */
 export function keepUnservedHeroes(previous = {}, next = {}) {
   const slugs = new Set([...Object.keys(previous), ...Object.keys(next)]);
   const merged = {};
@@ -155,12 +131,7 @@ export function keepUnservedHeroes(previous = {}, next = {}) {
   return { merged, kept };
 }
 
-/**
- * rank_level thresholds of guide authors, on the scale of
- * src/lib/ranks.ts: Epic from 76, Legend from 106, then the
- * mythic stars from 136 — Honor at 25 stars, Glory at 50. The
- * published level is the best rank the author has reached.
- */
+/** rank_level thresholds of guide authors on the scale of src/lib/ranks.ts (best rank reached). */
 export const AUTHOR_BANDS = {
   all: [0, Infinity],
   epic: [76, 106],
@@ -170,10 +141,7 @@ export const AUTHOR_BANDS = {
   glory: [186, Infinity],
 };
 
-/**
- * Guide picked for a rank: the most voted among authors of that rank; failing
- * that, from a higher rank. Null when no author reaches the rank.
- */
+/** Most voted guide among authors of that rank, else a higher rank; null if none. */
 export function chooseGuide(candidates, rank) {
   const [bottom, top] = AUTHOR_BANDS[rank];
   const byVotes = (a, b) => b.votes - a.votes || b.views - a.views;
@@ -185,10 +153,8 @@ export function chooseGuide(candidates, rank) {
 }
 
 /**
- * Duo duration buckets, in minutes: the same as a hero's duration curve
- * (evolution.json), from 10 to 20 minutes and more. The API also publishes
- * "under 6", "6-8" and "8-10": surrendered games or samples too thin (a duo
- * at 92% between 6 and 8 minutes), dropped.
+ * Same buckets as a hero's duration curve. The API's under-10-minute buckets (surrenders, thin samples)
+ * are dropped.
  */
 export const BUCKETS_DUO = [
   ["min_win_rate10_12", 10],
@@ -200,12 +166,8 @@ export const BUCKETS_DUO = [
 ];
 
 /**
- * A hero's duos in a rank, from `/heroes/{h}/compatibility`: the partners
- * that raise its win rate the most (`sub_hero`) and those that lower it the
- * most (`sub_hero_last`), five on each side.
- * `increase_win_rate` becomes a gap in points; the duo's rate per duration
- * bucket, a percentage — null when the bucket is empty (exactly 0).
- * Null when the API knows no partner for this rank.
+ * Five best (`sub_hero`) and five worst (`sub_hero_last`) partners from `/heroes/{h}/compatibility`; an
+ * empty bucket (exactly 0) is null. Null when the API knows no partner for this rank.
  */
 export function duosOfRank(block, byId, slug, max = 10) {
   const phases = (a) => {
@@ -230,10 +192,7 @@ export function duosOfRank(block, byId, slug, max = 10) {
   };
 }
 
-/**
- * Duos from the existing file topped up by a new read, rank by rank: a rank
- * the API did not serve this time keeps its previous measure.
- */
+/** A rank the API did not serve this time keeps its previous measure. */
 export function mergeDuos(existing, incoming) {
   const output = {};
   for (const slug of new Set([...Object.keys(existing ?? {}), ...Object.keys(incoming ?? {})])) {
@@ -256,12 +215,7 @@ const ORDER_COMBOS = ["laning", "teamfight"];
 /** "LANING COMBOS" → laning; null for an unknown title. */
 const typeCombo = (title) => ORDER_COMBOS.find((t) => normalizeName(title).startsWith(t)) ?? null;
 
-/**
- * The address behind an image proxy. The API started serving its icons
- * through wsrv.nl (`https://wsrv.nl/?url=<original>`), a host `next/image`
- * does not allow: every combo icon came back as an error. The original, on
- * Moonton's CDN, is allowed.
- */
+/** The API proxies icons through wsrv.nl, which `next/image` does not allow; the original CDN host is. */
 export function withoutProxy(address) {
   try {
     const u = new URL(address);
@@ -272,14 +226,9 @@ export function withoutProxy(address) {
 }
 
 /**
- * A hero's combos, from the API records (`skill-combos`).
- *
- * Each skill arrives there as a game identifier. The hero's API sheet
- * (`skills`: id, name) gives its name, which maps to the name shown by the
- * site (`skillsSite`, the wiki) and to its local icon (`icons`, by name). A
- * transformed form reuses a skill's name under another identifier: it keeps
- * the CDN icon, which tells it apart. The basic attack, missing from the
- * sheets, has a round identifier (the hero's followed by 00).
+ * Skills arrive as game ids, named through the API sheet then mapped to the wiki name and local icon.
+ * Transformed forms reuse a name under another id and keep the CDN icon; the basic attack's id is the
+ * hero's followed by 00.
  */
 export function heroCombos(records, skills, skillsSite, icons) {
   const namesSite = new Map(skillsSite.filter((c) => c?.name).map((c) => [normalizeName(c.name), c.name]));

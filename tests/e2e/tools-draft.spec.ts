@@ -1,10 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-/**
- * The draft page, both modes: the assistant (who you face, then what to take)
- * and the simulator (a whole draft, here with both sides held by the player so
- * no bot or timer gets in the way). Behaviour only: roles, names, the address.
- */
+/** In the simulator both sides are held by the player, so no bot or timer gets in the way. */
 
 /** A step of the assistant, found by its heading. */
 const step = (page: Page, name: RegExp) =>

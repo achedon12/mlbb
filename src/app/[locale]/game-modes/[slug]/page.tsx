@@ -33,7 +33,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   });
 }
 
-/** Groups consecutive list items to render them in a single `<ul>`. */
 function renderElements(elements: ModeSection["elements"]) {
   const blocks: React.ReactNode[] = [];
   let list: string[] = [];
@@ -92,10 +91,6 @@ export default async function GameModePage({ params }: Params) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
 
-      {/*
-        Poster of the mode: its artwork shown whole on the right, the name
-        in giant slanted capitals over the night, the tagline above it.
-      */}
       <section aria-labelledby="mode-title" className="relative isolate overflow-hidden">
         <span aria-hidden className="absolute inset-0 -z-20 bg-[linear-gradient(115deg,var(--color-night-800),var(--color-night-900)_50%,var(--color-night-950))]" />
         {mode.image && (

@@ -1,13 +1,7 @@
 /**
  * A request body read with a ceiling, before anything parses it.
- *
  * `request.text()` buffers whatever arrives: a `Content-Length` check alone
- * misses a chunked body, which declares no length. Here the declared length
- * is refused first, then the stream is read chunk by chunk and abandoned as
- * soon as it goes past the cap, so an oversized body never sits in memory
- * whole, and JSON.parse never sees it.
- *
- * Null when the body is too large (or the stream fails).
+ * misses a chunked body, which declares no length.
  */
 export async function readCapped(request: Request, max: number): Promise<string | null> {
   const declared = request.headers.get("content-length");

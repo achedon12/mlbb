@@ -1,13 +1,8 @@
 import { removeTags } from "./tags.mjs";
 
 /**
- * Full-size illustrations from a wiki hero page.
- *
- * Pages do not all follow the same template: the section is called
- * « Splash art », « Splash arts » or « Artwork », it sometimes opens with a
- * note, and often stacks several galleries (current visuals, then older ones).
- * Rows sometimes omit the « File: » prefix, and captions carry markup —
- * links, bold, a second line of detail.
+ * Full-size illustrations from a hero page. Section titles, notes, stacked galleries, missing "File:"
+ * prefixes and caption markup all vary between pages.
  */
 export function extractIllustrations(wikitext) {
   const output = [];
@@ -27,11 +22,7 @@ export function extractIllustrations(wikitext) {
   return output;
 }
 
-/**
- * Bodies of the sections whose title matches `title`. A section runs up to
- * the next heading of the same or a higher level; its subsections belong to
- * it.
- */
+/** A section runs up to the next heading of the same or higher level. */
 function sections(wikitext, title) {
   const bodies = [];
   const heading = new RegExp(`^(=+)\\s*${title.source}\\s*=+[ \\t]*$`, "gim");
@@ -45,14 +36,9 @@ function sections(wikitext, title) {
 }
 
 /**
- * Skins listed by the "Avatar icons" gallery of a hero page.
- *
- * Each row names the skin's icon after its game id, `Hero1284-icon.png|Tideborn
- * Sailor`: the same id as the skin module and the shop portrait
- * (`Hero1284-portrait.png`). The module stopped following the game in
- * October 2026, the hero pages did not: this gallery is how a skin newer
- * than the module gets its id. Painted variants (`Hero1284-color01-icon`)
- * are colours of a skin, not skins, and are left out.
+ * Skins from the "Avatar icons" gallery (`Hero1284-icon.png|Tideborn Sailor`), the same id as the skin
+ * module. The module stopped following the game, so this is how newer skins get their id. Colour
+ * variants are left out.
  */
 export function extractAvatarIcons(wikitext) {
   const output = [];
@@ -72,32 +58,19 @@ export function extractAvatarIcons(wikitext) {
 }
 
 /**
- * Words that mark a wiki file as something other than the live game's
- * artwork: an unreleased revamp ("Thamuz (Lord Lava; unreleased revamp).jpg"),
- * a test-server, advanced-server, beta or leaked visual, a pre-release
- * teaser or sneak peek, a draft or a prototype, a fan work, a
- * concept sketch, or the pre-revamp version kept for the record ("Masha
- * Rogue Talon (Original).jpg"). Skin names carry none of these words (checked
- * against the catalogue of November 2026: "Proto Sentinel", "Angelic Fan" and
- * "New Moon" are not caught).
+ * Markers of a file that is not the live artwork (unreleased revamp, test/beta/leak, teaser, draft, fan
+ * work, concept, pre-revamp original). Checked against the skin catalogue for false positives.
  */
 const PROVISIONAL =
   /\b(unreleased|upcoming|leak(?:ed|s)?|advanced?[ -]server|test[ -]server|beta|pre-?release|sneak[ -]?peeks?|teasers?|drafts?|prototypes?|work in progress|fan[ -]?art|fan[ -]?made|concept|wip)\b|\(original\)|\(old\)|\bpre-revamp\b/i;
 
-/**
- * Whether a wiki file is not the live artwork, from its name, the
- * description of its file page, its upload comment and its categories.
- */
 export function isProvisionalFile({ name = "", description = "", comment = "", categories = [] } = {}) {
   return [name, description, comment, ...categories].some((text) => PROVISIONAL.test(String(text ?? "")));
 }
 
 /**
- * The live file a provisional one stands next to on the wiki: the same name
- * without its marker. "Thamuz (Lord Lava; unreleased revamp).jpg" sits next
- * to "Thamuz (Lord Lava).jpg", the artwork the game shows; "Masha Rogue Talon
- * (Original).jpg" next to "Masha (Rogue Talon).jpg". Several spellings are
- * returned, the wiki uses them all; none when the name has no marker.
+ * Live files a provisional one stands next to: the same name without its marker, in every spelling the
+ * wiki uses ("Thamuz (Lord Lava; unreleased revamp).jpg" → "Thamuz (Lord Lava).jpg").
  */
 export function fallbackFileNames(file) {
   const ext = file.match(/\.(jpg|png)$/i)?.[0] ?? "";
@@ -118,36 +91,18 @@ export function fallbackFileNames(file) {
 }
 
 /**
- * Words that mark a wiki file as an altered copy of an artwork rather than
- * the artwork Moonton published: a beta or unfinished version ("Arlott
- * Splash Art Unfinished.png"), an edit ("Aldous Death-picsay.png", PicSay
- * being a phone photo editor), a crop or an upscale, and an older version
- * the wiki keeps under its years of use ("Kadita (Ocean Goddess;
- * 2018-2026).jpg"); a third party's copy too: a screenshot, a watermarked,
- * resized or stretched copy, a wallpaper cut from the artwork, a fan edit.
- * Only checked for full-size artwork: an icon's description has no reason
- * to use these words.
+ * Markers of an altered copy rather than the published artwork: beta/unfinished, edits (PicSay), crops,
+ * upscales, older dated versions, screenshots, watermarks, wallpapers, fan edits. Full-size only.
  */
 const ALTERED =
   /\b(?:beta|unfinished|edit(?:ed)?|crop(?:ped)?|upscaled?|retouched|resized|stretched|watermark(?:ed)?|screen(?:shot|cap)s?|wallpapers?|fan[ -]?edit)\b|picsay|[(;]\s*\d{4}\s*[-–]\s*\d{4}\s*\)/i;
 
-/**
- * Smallest width of an artwork the site shows full size. The official
- * artworks the wiki keeps are 1280 to 4000 pixels wide; the few below 960
- * (Miya "Captain Thorns", 554 x 334) are crops of a screenshot or of a
- * social media post.
- */
+/** Official artworks are 1280-4000 px wide; narrower ones are crops of screenshots or social posts. */
 export const ARTWORK_MIN_WIDTH = 960;
 /** Splash arts are drawn 16:9 (1.78), a few 16:10 or a little wider: anything else is a crop or a poster. */
 const ARTWORK_RATIO = [1.5, 2.1];
 
-/**
- * Why a full-size artwork is not the published one, or null: an altered
- * copy (`ALTERED`, from its name, description, upload comment or
- * categories), or a picture too small or of the wrong shape to be the
- * artwork itself. `width` and `height` are those of the wiki's current
- * version; unknown, they are not held against the file.
- */
+/** Why a full-size artwork is not the published one, or null. Unknown dimensions are not held against it. */
 export function alteredArtwork({ name = "", description = "", comment = "", categories = [], width, height } = {}) {
   if ([name, description, comment, ...categories].some((text) => ALTERED.test(String(text ?? "")))) return "altered";
   if (width && height) {
@@ -157,10 +112,7 @@ export function alteredArtwork({ name = "", description = "", comment = "", cate
   return null;
 }
 
-/**
- * The hero a wiki file is named after, out of `names`, or null: the longest
- * name the file starts with ("Selena (Gemini - Shadow).jpg" → "Selena").
- */
+/** Longest hero name the file starts with ("Selena (Gemini - Shadow).jpg" → "Selena"). */
 export function heroOfFile(file, names) {
   const stem = file.replace(/^File:/i, "").toLowerCase();
   let found = null;
@@ -173,24 +125,17 @@ export function heroOfFile(file, names) {
 }
 
 /**
- * The wiki's usual name for a skin's artwork, "Karina (Gemini - Halo).jpg":
- * the file a hero page should point to. Tried when the gallery points to an
- * altered copy, to another hero's artwork (Karina's "Gemini - Halo" row shows
- * "Selena (Gemini - Shadow).jpg") or to a file that does not exist.
+ * Usual artwork file name, "Karina (Gemini - Halo).jpg", tried when the gallery points to an altered,
+ * foreign or missing file.
  */
 export function usualFileName(hero, skin) {
   return `${hero} (${skin}).jpg`;
 }
 
 /**
- * Gallery rows of a hero page, in the order the sync tries them for each
- * skin: the first file that exists and is neither provisional nor altered
- * is the skin's artwork. A provisional or altered row gives way to the live
- * files it stands next to and to the usual name; a row that shows another
- * hero's artwork tries the hero's own file first, and is kept after it for
- * a shared artwork (Freya's "Christmas Carnival" is "Zilong (Christmas
- * Carnival).jpg", drawn for both); any other row is tried first, the usual
- * name after it in case the file is gone. `heroes` holds every hero name.
+ * Gallery rows in try order: the first existing file neither provisional nor altered wins. Provisional
+ * or altered rows give way to their live files and the usual name; a row showing another hero's artwork
+ * tries the hero's own file first but is kept for shared artworks (Freya/Zilong "Christmas Carnival").
  */
 export function candidateRows(rows, hero, heroes) {
   return rows.flatMap(({ file, skin }) => {
@@ -208,10 +153,8 @@ export function candidateRows(rows, hero, heroes) {
 }
 
 /**
- * Artworks checked by hand, kept off the site by hero and wiki file: each
- * one is caught by the rules above at the next sync (and replaced by the
- * hero's own file when the wiki has it), but a catalogue an older sync wrote
- * still holds it. Evidence is the wiki's file page, as of November 2026.
+ * Hand-checked artworks kept off the site: the rules catch them at the next sync, but an older catalogue
+ * may still hold them.
  */
 export const WITHHELD_ARTWORKS = [
   {
@@ -283,11 +226,7 @@ function cleanLegend(raw) {
   return removeTags(wiki).replace(/\s+/g, " ").trim();
 }
 
-/**
- * Comparison key for a skin name. The wiki caption and the data module do not
- * always agree on case or punctuation: « Vessel Of
- * Deceit » and « Vessel of Deceit » refer to the same skin.
- */
+/** Caption and module disagree on case and punctuation ("Vessel Of Deceit"). */
 export function normalizeNameSkin(name) {
   return name
     .toLowerCase()
@@ -299,16 +238,9 @@ export function normalizeNameSkin(name) {
 }
 
 /**
- * One id per skin across heroes. The wiki module keys each skin by its id,
- * but a copied entry can keep its model's `id` field: in October 2026, P.ACE
- * Cici (key 1234) still said 1255, P.ACE Zhuxin's id, and the collection
- * calculator, which stores owned skins by id, ticked both. On such a clash
- * between two heroes, the entry whose key differs from its `id` takes its key
- * — the one the wiki itself files it under. Colour variants share their base
- * skin's id within one hero, on purpose: they are left alone.
- *
- * `entries` holds { hero, key, id }; returns the ids to use, in order, and
- * the entries rewritten.
+ * One id per skin across heroes. A copied module entry can keep its model's `id` (P.ACE Cici said 1255,
+ * Zhuxin's id), which made the collection calculator tick both: on a cross-hero clash, the entry whose key
+ * differs from its `id` takes its key. Colour variants share their base id on purpose.
  */
 export function distinctSkinIds(entries) {
   const heroesById = new Map();

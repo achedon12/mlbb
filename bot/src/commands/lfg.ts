@@ -33,10 +33,8 @@ import { memberBadge, type BadgeRole } from "../managers/onboarding.js";
 import { errorLabel } from "../managers/poster.js";
 
 /**
- * `/lfg`, the "looking for group" post, and its buttons
- * (`lfg:join`, `lfg:leave`, `lfg:voice`, `lfg:close`). The rules and the
- * persistence are `LfgManager`'s (`managers/lfg.ts`); this reads Discord's
- * side: options, the member's roles, permissions, and answers.
+ * `/lfg`, the "looking for group" post, and its buttons (`lfg:join`,
+ * `lfg:leave`, `lfg:voice`, `lfg:close`).
  */
 
 const slotsOption = (o: SlashCommandIntegerOption) =>

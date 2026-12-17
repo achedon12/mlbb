@@ -4,12 +4,6 @@ import { idParam, replyInput } from "@/lib/community/rules";
 import { answer, guardMember, refused, refusedFor, storageFailed } from "@/lib/community/server";
 import { createReply } from "@/lib/community/store";
 
-/**
- * Replies to a thread, signed-in players only: `{ body }` (Markdown).
- * Answers 201 `{ id, page }` (the page of the thread the reply is on).
- * 404 unknown or hidden thread, 409 locked (`locked`) or the same text
- * again; otherwise the refusals of the thread creation.
- */
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {

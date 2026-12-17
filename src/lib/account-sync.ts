@@ -2,28 +2,9 @@ import { currentStreak, dayUtc, shiftDay, STATS_EMPTY, type StatsQuiz } from "./
 import { monthStart } from "./reminders";
 
 /**
- * Player progress kept on the account, next to the browser copy.
- *
- * The browser stays the working copy: favourites, the daily quiz and
- * MLBBdle stats, the practice records and the reminder months live in
- * `localStorage` and every page reads them there, signed in or not. Signed
- * in, the same data is also kept on the account so it follows the player to
- * another device. This module holds the decisions, with no network and no
- * storage: the shape of the data, how two copies merge, and the badges. Data
- * free, so a client component can import it.
- *
- * Merging never loses anything a player earned:
- * - lists (favourites) merge three ways from the last agreed copy, like the
- *   skin collection: a hero removed here and untouched elsewhere stays
- *   removed, one added elsewhere appears here;
- * - counters (days played, score distribution, practice totals) add what each
- *   side gained since the last agreed copy; with no agreed copy yet (the
- *   first sign-in on this browser), the larger of the two is kept, so a
- *   count is never inflated by being counted twice;
- * - a streak is a run of consecutive days ending on `dernier`: two runs that
- *   touch or overlap join into one, otherwise the most recent wins;
- * - records keep the best of both; reminders are the union of both, minus
- *   the months already past.
+ * Merge rules for progress kept both in the browser and on the account. Merging never loses
+ * anything earned: lists merge three ways, counters add each side's gain (the larger of the two
+ * without a common ancestor, so nothing is counted twice), touching streaks join.
  */
 
 /** Ceilings of a synced copy: far above real use, low enough to bound a row. */
@@ -35,14 +16,12 @@ export const HERO_SLUG = /^[a-z0-9-]{1,40}$/;
 export const DAY = /^\d{4}-\d{2}-\d{2}$/;
 export const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
 
-/** The MLBBdle practice record, as `mlbbdle-storage.ts` keeps it. */
 export interface MlbbdlePractice {
   found: number;
   guesses: number;
   best: number | null;
 }
 
-/** The quiz practice record, as `quiz-storage.ts` keeps it. */
 export interface QuizPractice {
   meilleure: number;
   jouees: number;
@@ -50,11 +29,9 @@ export interface QuizPractice {
 }
 
 export interface SyncData {
-  /** Hero slugs, in the order they were added. */
   favourites: string[];
   quiz: { daily: StatsQuiz; practice: QuizPractice };
   mlbbdle: { classic: StatsQuiz; skill: StatsQuiz; practice: MlbbdlePractice };
-  /** Months ("2026-12") the player asked to be reminded of, on any device. */
   reminders: string[];
 }
 
@@ -74,18 +51,12 @@ export function emptyData(): SyncData {
   };
 }
 
-// ── Normalising ────────────────────────────────────────────────────
-
 const count = (x: unknown): number =>
   typeof x === "number" && Number.isFinite(x) ? Math.min(MAX_COUNT, Math.max(0, Math.floor(x))) : 0;
 
 const isDay = (x: unknown): x is string => typeof x === "string" && DAY.test(x) && dayUtc(new Date(`${x}T00:00:00Z`)) === x;
 
-/**
- * Whatever the browser or the database holds, as a clean `StatsQuiz`: counts
- * as non-negative integers, a real day or null, a bounded distribution. A
- * streak without a day is no streak.
- */
+/** A streak without a day is no streak. */
 export function cleanStats(raw: unknown): StatsQuiz {
   if (!raw || typeof raw !== "object") return { ...STATS_EMPTY, distribution: [] };
   const s = raw as Partial<Record<keyof StatsQuiz, unknown>>;
@@ -114,7 +85,7 @@ function cleanMlbbdlePractice(raw: unknown): MlbbdlePractice {
 
 const uniqueInOrder = (values: Iterable<string>) => [...new Set(values)];
 
-/** Months still worth keeping at `now`: not opened more than two days ago. */
+/** Not opened more than two days ago. */
 export function liveMonths(months: Iterable<string>, now: number): string[] {
   return uniqueInOrder(months)
     .filter((m) => MONTH.test(m))
@@ -126,7 +97,6 @@ export function liveMonths(months: Iterable<string>, now: number): string[] {
     .slice(0, MAX_REMINDER_MONTHS);
 }
 
-/** Any stored or received value, as clean `SyncData`. Unknown keys are dropped. */
 export function cleanData(raw: unknown, now = Date.now()): SyncData {
   if (!raw || typeof raw !== "object") return emptyData();
   const d = raw as Record<string, unknown>;
@@ -141,8 +111,6 @@ export function cleanData(raw: unknown, now = Date.now()): SyncData {
   };
 }
 
-// ── Comparing ──────────────────────────────────────────────────────
-
 function sum(values: number[]): number {
   return values.reduce((n, x) => n + x, 0);
 }
@@ -153,7 +121,7 @@ function sameStats(a: StatsQuiz, b: StatsQuiz): boolean {
   return a.joues === b.joues && a.serie === b.serie && a.meilleure === b.meilleure && a.dernier === b.dernier && sameList(a.distribution, b.distribution);
 }
 
-/** Same content, favourites order included (the order is the player's). */
+/** Favourites order included: the order is the player's. */
 export function sameData(a: SyncData, b: SyncData): boolean {
   return (
     sameList(a.favourites, b.favourites) &&
@@ -170,14 +138,7 @@ export function sameData(a: SyncData, b: SyncData): boolean {
   );
 }
 
-// ── Merging ────────────────────────────────────────────────────────
-
-/**
- * Three-way merge of the favourites: an entry this side changed since the
- * common ancestor keeps this side's choice, otherwise the other side's.
- * Without an ancestor, the union. This side's order first, then the heroes
- * only the other side has, in its order.
- */
+/** Without an ancestor, the union; this side's order first. */
 export function mergeFavourites(base: readonly string[] | null, local: readonly string[], remote: readonly string[]): string[] {
   const l = new Set(local);
   const r = new Set(remote);
@@ -187,11 +148,7 @@ export function mergeFavourites(base: readonly string[] | null, local: readonly 
   return uniqueInOrder([...local, ...remote]).filter(keep).slice(0, MAX_FAVOURITES);
 }
 
-/**
- * A counter both sides moved on from `base`: the other side's value plus
- * what this side gained. Without `base`, the larger of the two (each device
- * may already count the same days: adding would count them twice).
- */
+/** Without `base`, the larger of the two: each device may already count the same days. */
 export function mergeCount(base: number | null, local: number, remote: number): number {
   if (base === null) return Math.max(local, remote);
   return Math.min(MAX_COUNT, remote + Math.max(0, local - base));
@@ -204,11 +161,7 @@ function mergeDistribution(base: number[] | null, local: number[], remote: numbe
 
 const daysBetween = (from: string, to: string) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
 
-/**
- * The streak of two copies: each is a run of `serie` consecutive days ending
- * on `dernier`. Runs that overlap or touch (one ends the day before the other
- * starts) are one run; otherwise the most recent one is the streak.
- */
+/** Runs that overlap or touch are one run; otherwise the most recent wins. */
 export function mergeStreak(a: Pick<StatsQuiz, "serie" | "dernier">, b: Pick<StatsQuiz, "serie" | "dernier">): { serie: number; dernier: string | null } {
   if (!a.dernier || a.serie < 1) return b.dernier && b.serie >= 1 ? { serie: b.serie, dernier: b.dernier } : { serie: 0, dernier: b.dernier ?? a.dernier };
   if (!b.dernier || b.serie < 1) return { serie: a.serie, dernier: a.dernier };
@@ -234,10 +187,7 @@ export function mergeStats(base: StatsQuiz | null, local: StatsQuiz, remote: Sta
   };
 }
 
-/**
- * Two copies of the whole progress. `base` is the copy both last agreed on
- * (null: none, the first sync of this browser with this account).
- */
+/** `base`: the copy both last agreed on; null on the first sync of this browser with this account. */
 export function mergeData(base: SyncData | null, local: SyncData, remote: SyncData, now = Date.now()): SyncData {
   const qb = base?.quiz.practice ?? null;
   const mb = base?.mlbbdle.practice ?? null;
@@ -269,21 +219,13 @@ export function mergeData(base: SyncData | null, local: SyncData, remote: SyncDa
   };
 }
 
-// ── Reconciling ────────────────────────────────────────────────────
-
-/** The copy kept on the account, as the API returns it. */
 export interface RemoteSync {
   data: SyncData;
-  /** ISO time of the last save: the version a write is based on. */
+  /** The version a write is based on. */
   updatedAt: string;
 }
 
-/**
- * What this browser remembers of the account copy: the account it was synced
- * with (an opaque key, not the account id), and the version and content last
- * agreed with the server, the common ancestor of the next merge. Local
- * changes are whatever differs from `base`: no flag to lose.
- */
+/** The account key is opaque (not the account id). Local changes are whatever differs from `base`: no flag to lose. */
 export interface SyncMeta {
   account: string;
   updatedAt: string | null;
@@ -293,28 +235,14 @@ export interface SyncMeta {
 export const KEY_ACCOUNT_SYNC = "mlbbdex:account-sync";
 
 export type Reconciled = {
-  /** The progress to keep in the browser. */
   result: SyncData;
-  /** Whether `result` must be sent to the account. */
   upload: boolean;
-  /** The first time this browser meets this account: its data joined the account's. */
   firstMerge: boolean;
-  /** The account copy this browser had agreed on is gone: it was deleted (from another device). */
+  /** The account copy was deleted from another device: nothing is sent back. */
   deleted: boolean;
 };
 
-/**
- * What to do when a signed-in page opens, from the browser copy, what the
- * browser remembers, and the account copy:
- * - first sync of this browser with this account (or a browser last synced
- *   with another one): both copies merged with no ancestor (union, larger
- *   counts, joined streaks) and sent, so nothing played on either side is
- *   lost;
- * - the copy this browser agreed on was deleted: the player asked for the
- *   account copy to go, so nothing is sent back; the browser keeps its own;
- * - otherwise a three-way merge from the last agreed copy, sent when it
- *   differs from the account's.
- */
+/** First sync merges both copies with no ancestor and sends the result, so nothing played on either side is lost. */
 export function reconcile(local: SyncData, meta: SyncMeta | null, remote: RemoteSync | null, account: string, now = Date.now()): Reconciled {
   const empty = sameData(local, emptyData());
   if (!meta || meta.account !== account || (meta.updatedAt === null && !remote)) {
@@ -339,18 +267,14 @@ export function readSyncMeta(raw: string | null): SyncMeta | null {
   }
 }
 
-// ── Progress and badges ────────────────────────────────────────────
-
 export const BADGES = ["streak7", "streak30", "mlbbdle10", "mlbbdle50", "firstTry", "quiz10", "allGames", "favourites5"] as const;
 export type Badge = (typeof BADGES)[number];
 
-/** Highest score with at least one day on it, or null. */
 export function bestScore(stats: StatsQuiz): number | null {
   for (let i = stats.distribution.length - 1; i >= 0; i--) if ((stats.distribution[i] ?? 0) > 0) return i;
   return null;
 }
 
-/** Fewest guesses on a won MLBBdle day, over both modes; null before the first win. */
 export function fewestGuesses(...modes: StatsQuiz[]): number | null {
   let best: number | null = null;
   for (const s of modes) {
@@ -367,7 +291,7 @@ export interface Progress {
   badges: Badge[];
 }
 
-/** What the profile shows, from the data and today's day (a streak not continued yesterday or today is over). */
+/** A streak not continued yesterday or today is over. */
 export function progressOf(d: SyncData, today: string): Progress {
   const { classic, skill } = d.mlbbdle;
   const quizDaily = d.quiz.daily;
@@ -399,18 +323,11 @@ export function progressOf(d: SyncData, today: string): Progress {
   };
 }
 
-// ── Public profile ─────────────────────────────────────────────────
-
-/**
- * What a public profile may show, each one chosen by its owner. The name
- * comes with the page itself; the picture is a choice too (a Discord
- * avatar's address carries the Discord id).
- */
+/** The picture is a choice too: a Discord avatar's address carries the Discord id. */
 export const PUBLIC_FIELDS = ["avatar", "favourites", "quiz", "mlbbdle", "badges"] as const;
 export type PublicField = (typeof PUBLIC_FIELDS)[number];
 export const SLUG = /^[A-Za-z0-9_-]{10,16}$/;
 
-/** The public view: only the fields the owner chose, nothing else from the data. */
 export interface PublicProfile {
   name: string;
   avatar: string | null;

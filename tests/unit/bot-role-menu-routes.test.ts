@@ -1,12 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-/**
- * The role menu routes, exercised as requests: the dashboard's create,
- * update, publish and delete (origin, session, live permission check,
- * channel, roles and emojis checked against the server in the path, the
- * confused-deputy guard) and the bot's signed read.
- */
-
 const SECRET = "a".repeat(64);
 const GUILD = "111111111111111111";
 const OTHER_GUILD = "999999999999999999";

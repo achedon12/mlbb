@@ -6,13 +6,7 @@ import { subscribeToFavourites, serverFavourites, snapshotFavourites } from "@/l
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/provider";
 
-/**
- * Star marking a favourite hero in a list.
- *
- * The state lives in the browser; the component renders nothing while the
- * hero is not a favourite, so as not to clutter the card. It lets you spot
- * your favourites at a glance while browsing the catalogue.
- */
+/** Renders nothing while the hero is not a favourite. */
 export function FavouriteIndicator({ slug, className }: { slug: string; className?: string }) {
   const t = useT();
   const favourites = useSyncExternalStore(subscribeToFavourites, snapshotFavourites, serverFavourites);

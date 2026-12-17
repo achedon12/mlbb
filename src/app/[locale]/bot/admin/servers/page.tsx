@@ -16,11 +16,6 @@ import { listServers, PAGE_SIZE, SERVER_SORTS, SERVER_STATES, serverQuery, type 
 import { periodOf, relativeChange, serverStats } from "@/lib/bot/stats";
 import { paging } from "@/lib/pager";
 
-/**
- * Bot admin panel: every server, searched, sorted, filtered and paged by the
- * database from what the address says (a plain form, no script), then the
- * arrivals and departures of the last 30 days.
- */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<Record<string, string | string[] | undefined>> };

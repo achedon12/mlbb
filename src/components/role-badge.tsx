@@ -6,13 +6,8 @@ import { imageRole } from "@/lib/emblems";
 import type { Role } from "@/lib/types";
 
 /**
- * Role of a hero: its emblem, then its name.
- *
- * The emblem is the sign the game itself uses, recognised on a card before
- * the word beside it is read. Purely decorative here — the badge names the
- * role right after it — fixed size, so a card keeps its height while the
- * image loads. One neutral tint for every role: the emblem tells them
- * apart, and six colours side by side made a rainbow of every hero list.
+ * Decorative emblem, fixed size so cards keep their height. One neutral tint:
+ * six colours made every hero list a rainbow.
  */
 export function RoleBadge({ role }: { role: Role }) {
   const t = useT();

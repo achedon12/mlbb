@@ -5,13 +5,8 @@ import { useT } from "@/i18n/provider";
 import { splitLead, LEAD_SHORT } from "@/lib/lead";
 
 /**
- * Opening paragraph of a page.
- *
- * Short lead: a plain paragraph. Long lead: the first sentence stays visible,
- * clamped to two lines on a phone, and the rest waits under a "Learn more"
- * line. The whole thing is a `<details>`: the text never leaves the document,
- * it opens with a tap or with the keyboard, and it needs no JavaScript —
- * which matters, since this sits above the fold on every page of the site.
+ * A `<details>` so the text stays in the document and opens with no JavaScript:
+ * this sits above the fold on every page.
  */
 export function PageLead({ lead }: { lead: string }) {
   const t = useT();

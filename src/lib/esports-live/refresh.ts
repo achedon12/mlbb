@@ -3,17 +3,8 @@ import { assembleEdition, HERO_MODULE, resolveTeams, seriesOf, sourceDate, stage
 import type { Tournament } from "@/lib/esports";
 
 /**
- * One live read of a running tournament from Liquipedia, through the same
- * code as the daily sync (`scripts/esports-edition.mjs`).
- *
- * A read asks, in one request, the latest revision of the main page, of its
- * stage pages and of the hero alias table, then downloads only the pages
- * that changed (ten per request). The stage list is listed again twice a
- * day; team aliases never met before are resolved in one render. On a
- * quiet read: one request.
- *
- * The client is `scripts/liquipedia.mjs` in production (User-Agent, gzip, one
- * request at a time, its spacing, its back-off), a fake in the tests.
+ * Reuses the daily sync's code. One request for all revisions, then only changed pages: a quiet read costs one
+ * request.
  */
 
 export interface LiquipediaClient {
@@ -23,9 +14,8 @@ export interface LiquipediaClient {
   contents: (titles: string[]) => Promise<Map<string, { revid: number; timestamp: string; text: string }>>;
 }
 
-/** What a tournament's live read keeps between two reads. */
 export interface LiveCache {
-  /** Analysis version: a newer site reads every page again. */
+  /** A newer site reads every page again. */
   version?: number;
   pages?: Record<string, { revid: number; timestamp: string; analysis: unknown }>;
   subpages?: { list: string[]; fetchedAt: string };
@@ -35,22 +25,16 @@ export interface LiveCache {
 
 /** Bump with `ANALYSIS_VERSION` of `scripts/esports.mjs`. */
 export const LIVE_ANALYSIS_VERSION = 3;
-/** The stage list is read again after this. */
 const SUBPAGES_EVERY_MS = 12 * 3_600_000;
 
 export interface ReadResult {
   tournament: Tournament;
   cache: LiveCache;
-  /** Whether a source page changed since the last read (else `tournament` is rebuilt from the cache alone). */
   changed: boolean;
   requests: number;
 }
 
-/**
- * Reads `base` (the published entry) again. `heroes`: the site's hero list
- * (`heroes.json`), to name the drafted heroes the way the sync does.
- * Throws when Liquipedia does not answer: the caller backs off.
- */
+/** Throws when Liquipedia does not answer: the caller backs off. */
 export async function readTournament(
   client: LiquipediaClient,
   base: Pick<Tournament, "page" | "current">,
@@ -91,7 +75,6 @@ export async function readTournament(
   }
   const stages = stagePages(title, cache.subpages.list) as { page: string; name: string; key: string }[];
 
-  // One request: every page's latest revision.
   const asked = [title, ...stages.map((s) => s.page), HERO_MODULE];
   const revs = await counted.revisions(asked);
   const toRead = [...new Set([...revs.values()].filter((r) => r && r.title !== HERO_MODULE && cache.pages[r.title]?.revid !== r.revid).map((r) => r!.title))];
@@ -104,7 +87,6 @@ export async function readTournament(
       else cache.pages[t] = { revid: c.revid, timestamp: c.timestamp, analysis: analyzePage(c.text) };
     }
   }
-  // Pages no longer asked for (a stage page deleted or renamed) leave the cache.
   const wanted = new Set([...revs.values()].filter(Boolean).map((r) => r!.title));
   for (const t of Object.keys(cache.pages)) if (!wanted.has(t)) delete cache.pages[t];
 
@@ -129,7 +111,6 @@ export async function readTournament(
   return { tournament: tournament as unknown as Tournament, cache, changed: toRead.length > 0 || moduleChanged, requests };
 }
 
-/** Most recent source revision of a read, as a date. */
 export const sourceAtOf = (t: Tournament) => {
   const d = sourceDate(t);
   return d ? new Date(d) : null;

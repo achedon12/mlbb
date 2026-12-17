@@ -1,13 +1,7 @@
-/**
- * Emojis of role menu options, without zod so the dashboard's client
- * component can use them: a unicode emoji, or a custom emoji of the server
- * written as Discord does (`<:name:id>`, `<a:name:id>` animated). The bot
- * reads them with the same rules (`bot/src/discord/role-menus.ts`).
- */
+/** Without zod for the dashboard's client component; same rules as `bot/src/discord/role-menus.ts`. */
 
 export type ParsedEmoji = { kind: "custom"; id: string; name: string; animated: boolean } | { kind: "unicode"; value: string };
 
-/** A custom emoji of the server, as the bot lists them. */
 export type ServerEmoji = { id: string; name: string; animated: boolean };
 
 const CUSTOM = /^<(a?):([A-Za-z0-9_]{2,32}):(\d{17,20})>$/;
@@ -22,7 +16,7 @@ export function parseEmoji(text: string): ParsedEmoji | null {
 
 export const customEmojiText = (emoji: ServerEmoji) => `<${emoji.animated ? "a" : ""}:${emoji.name}:${emoji.id}>`;
 
-/** The emoji's image on Discord's CDN (ids only, never a URL from the outside). */
+/** Ids only, never a URL from the outside. */
 export const emojiImage = (id: string, animated: boolean, size = 48) =>
   /^\d{17,20}$/.test(id) ? `https://cdn.discordapp.com/emojis/${id}.${animated ? "gif" : "webp"}?size=${size}` : null;
 
@@ -48,11 +42,7 @@ function distance(a: string, b: string): number {
   return row[b.length]!;
 }
 
-/**
- * The server's emoji named like a role, to fill an option in one go:
- * "Mythical Glory" finds `rank_mythical_glory`, or `rank_mythic_glory`
- * (a couple of letters apart). A tie or nothing close: none.
- */
+/** "Mythical Glory" also finds `rank_mythic_glory`; a tie or nothing close: none. */
 export function suggestEmoji(roleName: string, emojis: readonly ServerEmoji[]): ServerEmoji | null {
   const role = normalize(roleName);
   if (role.length < 3) return null;

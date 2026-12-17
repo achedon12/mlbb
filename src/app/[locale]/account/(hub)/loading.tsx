@@ -1,12 +1,7 @@
 import { DexLoading } from "@/components/dex-loading";
 import { Skeleton } from "@/components/dex-states";
 
-/**
- * While the account hub reads the profile, stats and friends: the poster's
- * frame (picture, name, facts) and the row of section chips hold their
- * place, so the page does not jump when it lands, and Dex says what is
- * being read.
- */
+/** Holds the poster's and chips' place so the page does not jump when it lands. */
 export default function Loading() {
   return (
     <>

@@ -11,7 +11,6 @@ import { NotFoundPage } from "@/components/not-found-page";
 
 type Params = { params: Promise<{ locale: Locale }> };
 
-/** The bot's terms of use, the other address the developer portal asks for. */
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   if (!botClientId()) return notFoundMetadata(locale);

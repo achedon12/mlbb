@@ -2,7 +2,7 @@ import { guildInfo, upsertGuild } from "@/lib/bot/guild-store";
 import { ok, readSigned, refusal, withDatabase } from "@/lib/bot/internal";
 import { isSnowflake } from "@/lib/bot/public";
 
-/** The bot was added to a server (or came back to it: its settings are still there). */
+/** Also when the bot comes back: its settings are still there. */
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {

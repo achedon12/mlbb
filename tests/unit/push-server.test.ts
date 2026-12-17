@@ -19,11 +19,7 @@ const {
   deleteSubscriber,
 } = await import("@/lib/push-server");
 
-/**
- * Subscription storage and sending rules, on a temporary folder and a fake
- * sender: never the same patch twice, nothing on first start, gone
- * subscriptions deleted.
- */
+/** On a temporary folder and a fake sender. */
 let folder: string;
 beforeEach(() => {
   folder = mkdtempSync(join(tmpdir(), "mlbb-push-"));

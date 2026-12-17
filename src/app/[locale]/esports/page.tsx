@@ -40,14 +40,9 @@ import { cn } from "@/lib/utils";
 
 type Params = { params: Promise<{ locale: Locale }> };
 
-/** Rendered again five minutes at most after a visit: the running tournament's results come in live (`src/lib/esports-live/`). */
+/** The running tournament's results come in live (`src/lib/esports-live/`). */
 export const revalidate = 300;
 
-/**
- * Esports hub: the covered tournaments, the pro meta over the recent ones and
- * the pro vs ranked comparison. Every figure is a count over the drafts
- * recorded on Liquipedia; the page states its window and its method.
- */
 const PATH = "/esports";
 
 const heroName = (slug: string) => heroesBySlug.get(slug)?.name ?? slug;
@@ -97,7 +92,6 @@ export default async function EsportsPage({ params }: Params) {
     },
   };
 
-  // The poster: the tournament being played, else the next one, else the latest.
   const featured =
     list.find((x) => tournamentStatus(x, now) === "live") ??
     list.find((x) => tournamentStatus(x, now) === "upcoming") ??
@@ -245,11 +239,6 @@ export default async function EsportsPage({ params }: Params) {
           <SectionTitle id="esports-versus" lead={t("pages.esports.versus.intro", { total: versus.total })}>
             {t("pages.esports.versus.title")}
           </SectionTitle>
-          {/*
-            The comparison is the page's follow-up question, not its subject:
-            twenty rows of two tables stay in the document, folded under the
-            sentence that says what they show.
-          */}
           <Foldable label={t("pages.esports.versus.open", { n: versus.proFavorites.length + versus.rankedFavorites.length })}>
           <div className="grid gap-5 lg:grid-cols-2 lg:gap-8">
             <VersusTable
@@ -270,11 +259,6 @@ export default async function EsportsPage({ params }: Params) {
           </Foldable>
         </section>
 
-        {/*
-          Reading key and the list of wiki pages the figures come from: a
-          reader must be able to check them, but they are not what the page is
-          about. They close it, folded.
-        */}
         <Foldable label={t("common.method")}>
           <p className="max-w-3xl text-xs leading-relaxed text-chalk-500">{t("pages.esports.method")}</p>
           <SourceCredit t={t} locale={locale} sources={list.flatMap((x) => x.sources)} className="mt-4" />
@@ -284,10 +268,6 @@ export default async function EsportsPage({ params }: Params) {
   );
 }
 
-/**
- * A top list as a row of portraits: the count in gold (red for bans) on each,
- * the sentence a screen reader hears beside it.
- */
 function HeroRow({
   title,
   heroes,
@@ -301,7 +281,6 @@ function HeroRow({
   figure: (h: ProHero) => string;
   label: (h: ProHero) => string;
   tone?: "gold" | "enemy";
-  /** In the wide column of a two-column row: fewer portraits a line. */
   narrow?: boolean;
 }) {
   return (
@@ -352,9 +331,6 @@ function VersusTable({
       {rows.length === 0 ? (
         <p className="text-sm text-chalk-500">{t("pages.esports.versus.none")}</p>
       ) : (
-        // Four columns of rates needed 26 rem and were put in a sideways
-        // scroller: they fit a 390 px screen once the cells stop reserving a
-        // minimum width. Still a table — a card would cost a line per hero.
         <div className="bevel bg-night-900">
           <CardsTable
             t={t}

@@ -28,15 +28,10 @@ import { NotFoundPage } from "@/components/not-found-page";
 
 type Params = { params: Promise<{ locale: Locale; year: string }> };
 
-// Rendered on demand outside the prerendered values: frozen parameters send an
-// unknown one down Next's internal no-fallback path, which answers 404 but logs
-// `NoFallbackError` every time a crawler tries an address that does not exist.
-// The page checks the value itself and renders the 404 page: the same 404, quietly.
+// Not frozen: an unknown value would log `NoFallbackError` on every hit; the page renders the 404 itself.
 export const dynamicParams = true;
 
 export function generateStaticParams() {
-  // The latest year only; the others are rendered on first request, then
-  // cached (src/lib/prerender.ts).
   return calendarYears().slice(0, 1).map((a) => ({ year: String(a) }));
 }
 
@@ -45,7 +40,6 @@ function yearOf(year: string): YearSkins | null {
   return groupByDate(releasedSkins().filter((s) => readRelease(s.release)?.year === n), "chronological")[0] ?? null;
 }
 
-/** Series and heroes that dominate the year, in figures. */
 function factsYear(a: YearSkins) {
   const skins = a.month.flatMap((m) => m.skins);
   const byHero = new Map<string, number>();
@@ -101,7 +95,6 @@ export default async function SkinsYearPage({ params }: Params) {
   const i = years.indexOf(a.year);
   const [next, previous] = [years[i - 1], years[i + 1]];
   const nameMonth = (m: number) => uppercase(monthYear(locale, `${a.year}-${String(m).padStart(2, "0")}-01`), localeHtml);
-  // The poster: the year's rarest skins that have an artwork, rarest first.
   const poster = a.month
     .flatMap((m) => m.skins)
     .filter((s) => skinArt(s.hero, s.name))
@@ -158,7 +151,6 @@ export default async function SkinsYearPage({ params }: Params) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
-      {/* The undated group's former anchor, still found in shared links. */}
       <OpenAnchor aliases={{ "m-inconnu": "m-unknown" }} />
       <PosterHeader
         title={t("pages.skinsCalendar.year.title", { year: a.year })}

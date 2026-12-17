@@ -1,12 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Profile } from "@/lib/mlbb-auth";
 
-/**
- * What the account pages may trust: the former progress page only ever
- * redirects within the site, and the account page only shows the id and the
- * Discord card of a profile the login service confirmed for the token.
- */
-
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
 vi.mock("next/navigation", () => ({
   notFound: () => {

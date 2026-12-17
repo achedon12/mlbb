@@ -4,14 +4,7 @@ import { NO_STORE, currentPlayer, guardMutation, isAdmin, refused, viewerId } fr
 import { deleteBuild, getBuild } from "@/lib/community-builds-store";
 import { log, logError } from "@/lib/log";
 
-/**
- * One community build.
- *
- * - GET, anyone: the `PublicBuild`, or 404.
- * - DELETE: by its author (game session), or by the administrator with
- *   `Authorization: Bearer <BUILDS_ADMIN_TOKEN>`. 204 on success, 401 not
- *   signed in, 403 someone else's build or other origin, 404 unknown.
- */
+/** DELETE: by its author, or with `Authorization: Bearer <BUILDS_ADMIN_TOKEN>`. */
 export const dynamic = "force-dynamic";
 
 type Context = { params: Promise<{ id: string }> };

@@ -2,10 +2,8 @@ import type { DexPose } from "@/components/mascot";
 import { illustrations } from "@/lib/data";
 
 /**
- * The face of each tool: one hero's official artwork for its poster and the
- * hub's card, and the pose Dex takes beside it. Fixed per tool, so a tool is
- * recognised from one visit to the next; a hero whose artwork is missing
- * falls back to the next one that has some.
+ * Fixed per tool so it is recognised between visits; a hero without artwork
+ * falls back to the next.
  */
 export const TOOL_ART: Record<string, { hero: string; dex: DexPose }> = {
   "/tools": { hero: "alucard", dex: "salut" },
@@ -47,7 +45,6 @@ export function artOf(hero: string): string | null {
   return null;
 }
 
-/** Artwork and Dex pose of a tool, by its path. */
 export function toolArt(href: string): { art: string | null; dex: DexPose } {
   const entry = TOOL_ART[href] ?? { hero: FALLBACK[0], dex: "idee" as DexPose };
   return { art: artOf(entry.hero), dex: entry.dex };

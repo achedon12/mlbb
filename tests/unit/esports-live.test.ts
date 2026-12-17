@@ -17,9 +17,7 @@ import { readTournament, type LiquipediaClient } from "@/lib/esports-live/refres
 import { liveEnabled } from "@/lib/esports-live/switch";
 import type { BracketMatch, Tournament } from "@/lib/esports";
 
-// ─────────────────────────────────────────────────────────────
-// Fixtures
-// ─────────────────────────────────────────────────────────────
+// ─── Fixtures
 
 const match = (teams: [string | null, string | null], date: string | null, result?: [number, number]): BracketMatch => ({
   teams,
@@ -74,9 +72,7 @@ function tournament(over: Partial<Tournament> = {}, matches: BracketMatch[] = []
 
 const at = (iso: string) => new Date(iso);
 
-// ─────────────────────────────────────────────────────────────
-// When to read
-// ─────────────────────────────────────────────────────────────
+// ─── When to read
 
 describe("live esports: when to read", () => {
   it("names every match by its stage, round and teams, the source's words kept", () => {
@@ -120,9 +116,7 @@ describe("live esports: when to read", () => {
   });
 });
 
-// ─────────────────────────────────────────────────────────────
-// What the pages show
-// ─────────────────────────────────────────────────────────────
+// ─── What the pages show
 
 describe("live esports: what the pages show", () => {
   it("lays a newer live read over the built entry, keeps the built one otherwise", () => {
@@ -152,9 +146,7 @@ describe("live esports: what the pages show", () => {
   });
 });
 
-// ─────────────────────────────────────────────────────────────
-// What the bot announces
-// ─────────────────────────────────────────────────────────────
+// ─── What the bot announces
 
 describe("live esports: what the bot announces", () => {
   const day = tournament({}, [
@@ -220,9 +212,7 @@ describe("live esports: what the bot announces", () => {
   });
 });
 
-// ─────────────────────────────────────────────────────────────
-// Reading Liquipedia
-// ─────────────────────────────────────────────────────────────
+// ─── Reading Liquipedia
 
 describe("live esports: a read", () => {
   const main = `{{Infobox league

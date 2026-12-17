@@ -2,23 +2,6 @@
  * Schematic plan of the Land of Dawn (classic mode), drawn for the site: no
  * game asset. Coordinates on a 100 x 100 square, y pointing down, our base in
  * the bottom left corner as on the player's screen.
- *
- * What the drawing takes from the wiki: three lanes with three turrets per
- * team ("Turret" page), a river across the map, the first Turtle next to the
- * EXP lane ("Turtle" page) and the Gold lane on the other side ("Minion"
- * page), the purple buff on the left side and the orange buff near the bottom
- * lane ("Thunder Fenrir", "Molten Fiend"), the Lithowanderer by the mid lane,
- * the Crabs near the side lanes, four Cyclone Eyes. Everything else
- * (distances, camp shapes) is schematic, not to scale.
- *
- * The wiki does not pin the Lord's pit: the Turtle page says the game shows
- * where the next Turtle spawns, and the Lord page that a Turtle still alive at
- * 8:00 turns into the Lord where it stands. The drawing puts a second pit
- * across the river and the Lord's card says so.
- *
- * Both halves mirror each other across the river: (x, y) -> (y, x) maps an
- * allied point to its enemy counterpart. A Turtle beside the EXP lane for both
- * teams requires it: each lane is the same lane from both sides.
  */
 import { SOURCES } from "@/lib/objectives";
 

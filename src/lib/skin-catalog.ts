@@ -11,16 +11,7 @@ export const heroRelative = (slug: string, path: string | null) =>
 export const absoluteHero = (slug: string, path: string | null) =>
   path && !path.startsWith("/") ? `${folder(slug)}${path}` : path;
 
-/**
- * Skin catalogue, for the release calendar and the collection
- * calculator.
- *
- * The server publishes a compact index (`/{locale}/skins/calendar/skins.json`),
- * as tuples, without repeated field names: about a thousand skins are sent to the
- * browser, and only when first needed. This module decodes it into readable
- * objects and holds the shared computations (dates, grouping, filters). It
- * imports no data: a client component can use it.
- */
+/** Skin catalogue, for the release calendar and the collection calculator. */
 
 export const ROLES_INDEX: readonly Role[] = ["Tank", "Fighter", "Assassin", "Mage", "Marksman", "Support"];
 export const AVAILABILITIES = ["Available", "Limited", "Upcoming"] as const;
@@ -246,9 +237,8 @@ export interface YearSkins {
 
 /**
  * Skins grouped by year then by month. `recent`: years and months from most
- * recent to oldest; `chronological`: the year reads from January to
- * December. Skins dated to the year only always close their year. A
- * skin without a readable date is dropped.
+ * recent to oldest; `chronological`: the year reads from January to December.
+ * Skins dated to the year only always close their year.
  */
 export function groupByDate(
   skins: readonly SkinCatalog[],

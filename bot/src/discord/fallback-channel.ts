@@ -2,12 +2,6 @@
  * Where the bot posts its own news in a server with no usable default
  * (system) channel: a chat channel it may write in, never one that would
  * make it look out of place.
- *
- * Left out: announcement channels, the rules and moderator-update channels
- * Discord knows of, and channels named for rules, news, welcome, logs or
- * staff. Among the rest, a channel named for chat or for bots comes first,
- * then the first one in the server's order. Null when nothing fits: the
- * message is then not posted at all.
  */
 
 export interface PostableChannel {

@@ -25,12 +25,8 @@ import { formatGap } from "@/lib/trends";
 import { cn } from "@/lib/utils";
 
 /**
- * Matchup matrix: your heroes in rows, the opponents in columns, each cell
- * the measured win-rate gap of the row hero against the column hero. The
- * roster ships with the page, the chosen rank's duels separately
- * (`/matchups/<rank>.json`), once per visit. Lineups and rank go through the
- * URL (`?a=…&b=…&rang=…`), read after mount: the page stays static, and a
- * matrix is shared by its link.
+ * Duels for the chosen rank load separately (`/matchups/<rank>.json`). Lineups
+ * and rank are in the URL, read after mount so the page stays static.
  */
 
 /** Requests already started, per rank: coming back to a rank reloads nothing. */
@@ -84,9 +80,8 @@ export function MatchupMatrix({
   const bySlug = useMemo(() => new Map(heroes.map((h) => [h.slug, h])), [heroes]);
   const nameOf = (slug: string) => bySlug.get(slug)?.name ?? slug;
 
-  // Server and first hydration start empty (identical, so no mismatch); only
-  // after mount are ?a=, ?b= and ?rang= adopted, then every change is written
-  // back to the URL.
+  // Server and first hydration start empty (no mismatch); ?a=, ?b= and ?rang=
+  // are adopted after mount, then written back.
   const rise = useRef(false);
   useEffect(() => {
     if (!rise.current) {

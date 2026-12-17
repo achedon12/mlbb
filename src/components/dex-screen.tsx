@@ -3,13 +3,8 @@ import { Dex, type DexPose } from "@/components/mascot";
 import { cn } from "@/lib/utils";
 
 /**
- * A page where something did not go as planned (not found, an error,
- * offline): Dex, big, with a line in a bubble, beside a giant figure, the
- * title and the ways out. No data and no hook, so the client boundaries
- * (`error.tsx`, the 404 view) can render it without the site's catalogue.
- *
- * The figure is drawn outlined, as the secondary score of the design
- * system, in gold or enemy red; the title is the page's only `h1`.
+ * No data and no hook, so error boundaries and the 404 view can render it
+ * without the catalogue. The title is the page's only `h1`.
  */
 export function DexScreen({
   figure,
@@ -28,7 +23,6 @@ export function DexScreen({
   pose?: DexPose;
   title: string;
   text: string;
-  /** What Dex says, in the bubble. */
   line: string;
   actions: ReactNode;
   /** Under the actions: more ways out. */

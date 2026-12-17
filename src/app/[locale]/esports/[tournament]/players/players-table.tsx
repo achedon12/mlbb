@@ -11,18 +11,15 @@ import { cn } from "@/lib/utils";
 export interface PlayerStatRow {
   slug: string;
   name: string;
-  /** Whether the player has a page. */
   linked: boolean;
   team: string;
   teamSlug: string;
   teamLinked: boolean;
   role: string;
-  /** Lane order, for sorting by role. */
   roleIndex: number;
   games: number;
   wins: number;
   losses: number;
-  /** In %, one decimal. */
   winRate: number;
   mvps: number;
   heroCount: number;
@@ -42,14 +39,8 @@ const LABEL: Record<Column, string> = {
   mvps: "mvps",
   heroCount: "heroes",
 };
-/** Short headers whose full word is given to assistive technologies. */
 const LONG: Partial<Record<Column, string>> = { wins: "winsLong", losses: "lossesLong" };
 
-/**
- * Player statistics of a tournament, sortable by any column. Like the hero
- * table, the server renders every row (by games played): sorting in the
- * browser only reorders them.
- */
 export function PlayersTable({ rows, name }: { rows: PlayerStatRow[]; name: string }) {
   const t = useT();
   const locale = useLocale();
@@ -155,7 +146,6 @@ export function PlayersTable({ rows, name }: { rows: PlayerStatRow[]; name: stri
   );
 }
 
-/** Sortable header: the button carries the action, `aria-sort` announces the order. */
 function SortHeader({
   column,
   sort,
@@ -168,7 +158,6 @@ function SortHeader({
   sort: { column: Column; descending: boolean };
   onSort: (c: Column) => void;
   className?: string;
-  /** Full word behind a short header ("W"). */
   long?: string;
   children: React.ReactNode;
 }) {

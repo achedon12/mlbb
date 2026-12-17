@@ -1,20 +1,6 @@
 /**
- * Emblem set and talent figures for the build simulator.
- *
- * Taken from the wiki "Emblems" page (`SOURCE_EMBLEMS`) on 11 September 2026
- * and copied in the game's own wording ("+275 HP"): the item attribute
- * reader (`parseBonus`) reads them as they are, with no second table to
- * maintain. `src/data/emblems.ts` describes emblems for the pages; this file
- * only carries the numbers.
- *
- * Tiers: the wiki files each talent under "standard 1", "standard 2" or
- * "core". Our measured builds confirm that split - each talent only ever
- * shows up on its own tier - and show every talent being taken with every
- * set: the set only fixes its three attributes.
- *
- * A talent with neither `attributes` nor `effect` works under a condition (in
- * combat, against a creep, below an HP threshold): it can be picked, but it
- * changes no displayed stat.
+ * Emblem figures for the build simulator, copied in the game's own wording so `parseBonus`
+ * reads them as is. A talent with neither `attributes` nor `effect` is conditional: no stat change.
  */
 export const SOURCE_EMBLEMS = "https://mobilelegends.fandom.com/wiki/Emblems";
 
@@ -50,7 +36,6 @@ export const TALENT_FIGURES: TalentFigures[] = [
   { key: "vitality", tier: 0, attributes: "+225 HP" },
   { key: "rupture", tier: 0, attributes: "+5 Adaptive Penetration" },
   { key: "inspire", tier: 0, attributes: "+5% Cooldown Reduction, +2 Mana Regen" },
-  // "Gain 8 extra Physical & Magic Defense": the game's hybrid defense.
   { key: "firmness", tier: 0, attributes: "+8 Hybrid Defense" },
   { key: "agility", tier: 0, attributes: "+4% Movement Speed" },
   { key: "fatal", tier: 0, attributes: "+5% Crit Chance, +5% Crit Damage" },

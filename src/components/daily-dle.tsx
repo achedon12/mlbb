@@ -10,10 +10,8 @@ import { currentStreak, dayUtc, shiftDay } from "@/lib/quiz";
 import { cn } from "@/lib/utils";
 
 /**
- * Today's MLBBdle, in one line: each mode solved or not, the streak, and the
- * time left before the next puzzle. Read from what MLBBdle already keeps in
- * the browser; nothing new is stored. Before mounting (and without storage)
- * it reads as a plain invitation to play.
+ * Reads what MLBBdle already keeps in the browser; before mounting it is a
+ * plain invitation.
  */
 
 type Status = "solved" | "started" | "open";
@@ -124,12 +122,9 @@ export function DailyDle({ place, className }: { place: string; className?: stri
 
 
 /**
- * Today's two games for the home page's gold band: the time left before
- * both renew (midnight UTC, the same day for MLBBdle and the quiz) in large
- * figures, one line on today's MLBBdle (each mode solved or not, the
- * streak), and the two buttons. Read from what MLBBdle already keeps in the
- * browser; before mounting it reads as a plain invitation to play. The
- * labels come from the server component, which owns the home catalogue.
+ * Both games renew at midnight UTC. Reads what MLBBdle keeps in the browser;
+ * before mounting it is a plain invitation. Labels come from the server
+ * component.
  */
 export function DailyGames({
   place,

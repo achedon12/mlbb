@@ -3,10 +3,7 @@ import { db } from "@/lib/db";
 import { ok, readSigned, withDatabase } from "@/lib/bot/internal";
 import { snowflake } from "@/lib/bot/settings";
 
-/**
- * Command counts, buffered by the bot and flushed every 30 seconds. No user
- * id: which command, in which server, how long, whether it worked.
- */
+/** Command counts, flushed by the bot every 30 seconds. No user id. */
 export const dynamic = "force-dynamic";
 
 const body = z

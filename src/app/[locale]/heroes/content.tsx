@@ -15,20 +15,12 @@ import type { Role } from "@/lib/types";
 import { heroListData, metaPage, metaPaged } from "@/i18n/seo";
 import { pageCount, SIZE_CARDS } from "@/lib/pager";
 
-/**
- * Hero catalogue, shared by `/heroes` and `/heroes/page/n`.
- *
- * The two routes render the same thing at a different offset, so neither
- * reads a query string: they stay prerendered, which is how the most visited
- * page of the site is served.
- */
+/** Shared by `/heroes` and `/heroes/page/n`; neither reads a query string, so both stay prerendered. */
 
 export const PATH_HEROES = "/heroes";
 
-/** How many pages the catalogue holds, for the routes to prerender them. */
 export const pagesHeroes = () => pageCount(allHeroes.length, SIZE_CARDS);
 
-/** Description built from data: roster size, patch and measurement date, top three of the tier list. */
 function descriptionCatalog(locale: Locale): string {
   const t = createT(locale);
   return t("pages.seo.heroes.description", {
@@ -68,7 +60,6 @@ export function Heroes({ locale, page = 1 }: { locale: Locale; page?: number }) 
     changed: dateMeasure,
   });
 
-  // Only the fields shown by the thumbnails are sent to the client.
   const previews = allHeroes.map((h) => {
     const rate = rateBySlug.get(h.slug);
     return {
@@ -84,9 +75,7 @@ export function Heroes({ locale, page = 1 }: { locale: Locale; page?: number }) 
     };
   });
 
-  // The poster: the five strongest heroes of the patch, side by side.
   const poster = leadersOf(rankingFull, 5).map((e) => heroArt(e.hero.slug));
-  // The role filter's art: the strongest hero of each role.
   const roleArt: Partial<Record<Role, string>> = {};
   for (const e of rankingFull) {
     for (const r of e.hero.roles) {

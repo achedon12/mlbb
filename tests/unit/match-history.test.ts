@@ -2,11 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { historyMatches, resetBreakers } from "@/lib/mlbb-auth";
 import { pageHistory, matchRaw } from "./player-samples";
 
-/**
- * History pagination, simulated service: each page answers according to its
- * cursor. The token changes in every test, since the response cache is keyed
- * by token.
- */
+/** The token changes in every test, since the response cache is keyed by token. */
 const CURSORS = ["4143043017340290910", "4143043017340290911", "4143043017340290912"];
 
 /** Three pages of twenty, then one of five; the second repeats the last match of the first. */

@@ -5,20 +5,8 @@ import { addressOf, configPush, triggerManually, limitByMinute, sameSecret } fro
 import { recentPatches } from "@/lib/patch-tracking";
 
 /**
- * Manual trigger of patch notifications, to try out the pipeline.
- *
- * Protected by the `PUSH_ADMIN_TOKEN` token (`Authorization: Bearer` header);
- * without a configured token, the route does not exist. Optional JSON body:
- *
- * - `version`: target patch (by default, the latest);
- * - `send`: `true` to send — otherwise a mere dry run, which returns the
- *   number of recipients and a preview of the messages;
- * - `target`: subscriber id (read from a dry run) to send to that subscriber
- *   only, without touching the last notified patch;
- * - `force`: send an already notified patch to everyone again.
- *
- * The former French names (`envoyer`, `cible`, `forcer`) are still read, so
- * that existing admin commands keep working.
+ * Manual trigger of patch notifications, behind `PUSH_ADMIN_TOKEN` (absent: no route). Dry run unless
+ * `send`; `target` sends to one subscriber, `force` resends. Old French field names are still read.
  */
 export const dynamic = "force-dynamic";
 

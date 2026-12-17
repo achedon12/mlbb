@@ -21,17 +21,8 @@ import { PRERENDERED_LOCALES } from "@/lib/prerender";
 import { THEME_SCRIPT } from "@/lib/theme";
 
 /**
- * Self-hosted fonts: `next/font` downloads them at build time and serves them
- * from the site — no third-party request on load.
- *
- * Preloads are kept for the faces of the first screen: Inter (body text,
- * `display: optional`, which only shows if it arrives in time) and Saira
- * Extra Condensed (the wordmark, the hero names, the page titles). Five
- * preloads, about 100 KB, competed with the page itself on a phone. Barlow
- * Condensed is no longer preloaded: `next/font` preloads a whole family or
- * none of it — splitting its weights would make two families and break the
- * weight matching — and its fallback is metric-adjusted, so the labels and
- * buttons it draws swap in place, without moving.
+ * Self-hosted by `next/font`. Barlow is not preloaded: `next/font` preloads a whole family or none,
+ * and its metric-adjusted fallback swaps in place.
  */
 const heading = Barlow_Condensed({
   subsets: ["latin"],
@@ -40,9 +31,7 @@ const heading = Barlow_Condensed({
   display: "swap",
   preload: false,
 });
-// The display type (hero names, page and section titles, score figures):
-// Saira Extra Condensed, the face of the wordmark. It has no italic of its
-// own: the browser slants it for `display-caps` (globals.css), as the wordmark is slanted.
+// No italic of its own: the browser slants it for `display-caps`.
 const display = Saira_Extra_Condensed({
   subsets: ["latin"],
   weight: ["800", "900"],
@@ -50,16 +39,8 @@ const display = Saira_Extra_Condensed({
   display: "swap",
 });
 
-// The figures (win rates, scores, counters): Saira's variable cut, the
-// wordmark's family, in its real italic and narrowed on its width axis to the
-// extra-condensed width (`.score`, `.figure`, globals.css). Its digits have
-// one width (tabular), so a counting figure never jitters, and they are the
-// same in every language: Cyrillic and Thai pages show their numbers in it
-// too. Not preloaded: until it arrives the figures use Saira Extra Condensed,
-// slanted by the browser, almost the same width. For that, no generated
-// fallback: next/font would otherwise put an Arial "Saira Fallback" in the
-// variable, ahead of `--font-display` (globals.css), and the figures would
-// show at Arial's full width, then narrow when Saira lands (a layout shift).
+// Figures: tabular digits in Saira's real italic. No generated fallback: an Arial
+// "Saira Fallback" would show at full width, then narrow when Saira lands (layout shift).
 const figure = Saira({
   subsets: ["latin"],
   style: "italic",
@@ -72,22 +53,14 @@ const figure = Saira({
   fallback: [],
 });
 
-// Body text is not repainted when the font arrives: without it in
-// time, the page keeps its fallback font, with metrics adjusted by
-// next/font. Headings keep Barlow Condensed no matter what.
+// `display: optional`: body text is never repainted when the font arrives late.
 const inter = Inter({
   subsets: ["latin"],
   variable: "--body-font",
   display: "optional",
 });
 
-/*
- * Barlow and Saira have neither Cyrillic nor Thai, and Inter no Thai: the
- * Russian and Thai pages take these fonts (`globals.css`, `:lang()`), a
- * condensed face for Cyrillic and Chakra Petch's squared one for Thai. Never
- * preloaded: the other languages do not load them, and their files are
- * fetched only for the characters they cover.
- */
+/* Cyrillic and Thai faces (`:lang()` in globals.css): never preloaded, fetched only for the characters they cover. */
 const headingCyrillic = Fira_Sans_Extra_Condensed({
   subsets: ["cyrillic"],
   weight: ["600", "700"],
@@ -131,11 +104,7 @@ const FONTS = [heading, display, figure, inter, headingCyrillic, displayCyrillic
 
 type Params = { params: Promise<{ locale: string }> };
 
-/**
- * One version of the site per language. Only the most visited languages are
- * generated at build time, the others on their first request
- * (`PRERENDERED_LOCALES`, src/lib/prerender.ts).
- */
+/** The other languages render on first request (`PRERENDERED_LOCALES`, src/lib/prerender.ts). */
 export function generateStaticParams() {
   return PRERENDERED_LOCALES.map((locale) => ({ locale }));
 }
@@ -151,8 +120,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: { default: title, template: `%s — ${site.name}` },
     description,
     alternates: {
-      // Language root: canonical and hreflang of the home page. Child pages
-      // declare their own alternates via `metaLocales`.
       ...metaLocales(locale, ""),
       types: { "application/rss+xml": [{ url: "/feed.xml", title: `${site.name}` }] },
     },
@@ -187,11 +154,10 @@ export default async function LocaleLayout({
   const t = createT(locale);
 
   return (
-    // `data-theme` is written by THEME_SCRIPT before React hydrates: the
-    // attribute the server did not render is expected.
+    // `data-theme` is written by THEME_SCRIPT before hydration.
     <html lang={LOCALE_HTML[locale] ?? LOCALE_HTML[DEFAULT_LOCALE]} className={FONTS} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
-        {/* First in the body, before anything is painted: a theme forced in the footer, without a flash. */}
+        {/* First in the body: a forced theme applies without a flash. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <LocaleProvider locale={locale} messages={messagesClient(locale)}>
           <a

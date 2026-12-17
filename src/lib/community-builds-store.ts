@@ -4,23 +4,13 @@ import { join } from "node:path";
 import { canPublish, toggleVote, type Publication, type PublishLimit, type StoredBuild } from "./community-builds";
 
 /**
- * Community build storage.
- *
- * Same approach as the push subscriptions (`src/lib/push-server.ts`): no
- * database, one JSON file in the `DONNEES_DIR` folder (the `donnees` Docker
- * volume), rewritten whole on each change - temporary file then rename, so a
- * crash never leaves half a file. Writes go one after another through a
- * queue, the server being a single process. The list is kept in memory
- * between writes: pages read it on every request.
- *
- * Size limits: the file never grows past `MAX_FILE_BYTES`; the number of
- * builds is capped by `LIMITS.totalBuilds` (`src/lib/community-builds.ts`).
+ * One JSON file in `DATA_DIR`, rewritten whole (temp file then rename) through a queue; kept in memory between
+ * writes.
  */
 
 const MAX_FILE_BYTES = 12 * 1024 * 1024;
 
-// DONNEES_DIR is the former name of DATA_DIR, still read as a fallback: the
-// production server may still set only the old name.
+// DONNEES_DIR is DATA_DIR's former name: production may still set only the old one.
 const folder = () => (process.env.DATA_DIR ?? process.env.DONNEES_DIR)?.trim() || "donnees-serveur";
 const storeFile = () => join(folder(), "community-builds.json");
 
@@ -73,7 +63,6 @@ async function writeBuilds(builds: StoredBuild[]): Promise<void> {
   cache = { file, builds };
 }
 
-/** Queue: one read-modify-write at a time. */
 let queue: Promise<unknown> = Promise.resolve();
 function serial<T>(task: () => Promise<T>): Promise<T> {
   const next = queue.then(task, task);
@@ -89,7 +78,7 @@ function modify<R>(change: (builds: StoredBuild[]) => { builds: StoredBuild[] | 
   });
 }
 
-/** Every stored build. Waits for pending writes, so a page sees its own vote. */
+/** Waits for pending writes, so a page sees its own vote. */
 export const listBuilds = (): Promise<StoredBuild[]> => serial(readBuilds);
 
 export async function getBuild(id: string): Promise<StoredBuild | null> {
@@ -125,7 +114,6 @@ export function voteBuild(
   return modify<VoteResult>((builds) => {
     const current = builds.find((b) => b.id === id);
     if (!current) return { builds: null, result: { ok: false, reason: "unknown" } };
-    // Voting for one's own build would only inflate it.
     if (current.author.id === vote) return { builds: null, result: { ok: false, reason: "own" } };
     const { build, voted } = toggleVote(current, vote, now);
     return {
@@ -135,7 +123,6 @@ export function voteBuild(
   });
 }
 
-/** Deletion by its author, or by the administrator (`admin`). */
 export function deleteBuild(id: string, requester: { authorId: string | null; admin: boolean }): Promise<DeleteResult> {
   return modify<DeleteResult>((builds) => {
     const current = builds.find((b) => b.id === id);

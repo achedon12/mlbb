@@ -2,15 +2,8 @@ import { shiftDay } from "@/lib/quiz";
 import type { DailyGame } from "./kinds";
 
 /**
- * The week's champions of the daily games in the bot's main server, pure:
- * the rows come from `DailyResult` (the games its members played through
- * the bot, by Discord id), the points and the ranking are tested here.
- *
- * Points, per game played (one result per game and day):
- * - MLBBdle, either mode: 10 for a hero found at the first guess, one less
- *   per extra guess, 3 at least;
- * - quiz: 2 per right answer, 1 at least for playing.
- * Equal points: more days played first, then Discord id (stable).
+ * MLBBdle: 10 points at the first guess, one less per extra guess, 3 at least; quiz: 2 per right answer, 1 at
+ * least.
  */
 
 export const WEEKLY_SIZE = 10;
@@ -28,29 +21,22 @@ export interface WeeklyEntry {
   discordUserId: string;
   discordUserName: string;
   points: number;
-  /** Days with at least one game played, in the week. */
   days: number;
-  /** Games played in the week. */
   plays: number;
-  /** Consecutive days played, ending on the week's last day or the one before. */
   streak: number;
 }
 
-/** Points of one result. */
 export function weeklyPoints(game: string, score: number): number {
   if (game === "quiz") return Math.max(1, 2 * score);
   return Math.max(3, 11 - Math.max(1, score));
 }
 
-/** The seven days (UTC, like the games' days) of the week starting on `monday`. */
+/** UTC, like the games' days. */
 export function weekDays(monday: string): string[] {
   return Array.from({ length: 7 }, (_, i) => shiftDay(monday, i));
 }
 
-/**
- * The run of consecutive days ending on `lastDay`, or on the day before when
- * `lastDay` was not played (the week's Sunday may still be young for some).
- */
+/** Or ending the day before when `lastDay` was not played (Sunday may still be young for some). */
 export function streakOf(played: Set<string>, lastDay: string): number {
   let day = played.has(lastDay) ? lastDay : shiftDay(lastDay, -1);
   let streak = 0;
@@ -61,10 +47,7 @@ export function streakOf(played: Set<string>, lastDay: string): number {
   return streak;
 }
 
-/**
- * The week's ranking. `rows`: the week's results and, for the streaks,
- * earlier ones (only the week's count for the points).
- */
+/** `rows` includes earlier results for the streaks; only the week's count for the points. */
 export function rankWeek(rows: WeeklyRow[], monday: string, size = WEEKLY_SIZE): WeeklyEntry[] {
   const days = new Set(weekDays(monday));
   const sunday = shiftDay(monday, 6);

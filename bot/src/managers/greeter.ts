@@ -7,19 +7,8 @@ import { classifyError, errorLabel, type Poster } from "./poster.js";
 /**
  * Welcome and goodbye messages, posted by the shard that received the
  * member event (a server's events always reach the same shard, so its
- * bursts are counted in one place).
- *
- * Raid safety: the first member of a burst is greeted at once; the members
- * after it, within the same 10 s window, are held. When the window closes,
- * up to 5 members in it get their own message each; more than that and the
- * held members get one summary instead ("Welcome to the N new members!"),
- * and the next window holds every member too, so a raid that goes on keeps
- * posting one summary every 10 s at most. Goodbyes follow the same rule
- * (a mass kick must not flood a channel either).
- *
- * Nothing about members is kept: a held member lives in memory until its
- * window closes, a few seconds, and at most the first few of a burst are
- * held at all (a summary only needs the count).
+ * bursts are counted in one place). Raid safety: past 5 members in a 10 s
+ * window, one summary message replaces the individual ones.
  */
 
 export const BURST_WINDOW_MS = 10_000;

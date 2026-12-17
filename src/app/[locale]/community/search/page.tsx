@@ -11,11 +11,7 @@ import { requestTime } from "@/lib/community/server";
 import { databaseConfigured } from "@/lib/db";
 import { paging } from "@/lib/pager";
 
-/**
- * Forum search: threads whose title, text or replies hold the words
- * (Postgres full text). Never indexed: a page per query would be endless
- * thin content.
- */
+/** Never indexed: a page per query would be endless thin content. */
 export const dynamic = "force-dynamic";
 
 type Params = {

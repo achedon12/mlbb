@@ -23,18 +23,7 @@ export interface CountersShown {
   winRate: number | null;
 }
 
-/**
- * Counters based on the game's win rates, rank by rank.
- *
- * Each row carries the gap in points, its real information: "strong against
- * Wanwan" says nothing, "+3.3 points against Wanwan" sizes the advantage. The
- * portraits make it instant to read: a hero is recognised by their face
- * before their name.
- *
- * A matchup does not weigh the same in Epic and in Mythical Glory: the page's
- * rank switches from one measurement to another. They all arrive with the page, which stays
- * static: changing rank triggers no request.
- */
+/** All ranks ship with the page, so changing rank triggers no request. */
 export function MeasuredCounters({
   name,
   byRank,
@@ -77,10 +66,6 @@ export function MeasuredCounters({
   );
 }
 
-/**
- * Teammates who make the hero win the most, at the page's rank: the gap
- * is that of its win rate when they play together.
- */
 export function TeammatesByRank({
   name,
   byRank,

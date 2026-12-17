@@ -3,13 +3,8 @@ import type { Locale } from "@/i18n/config";
 import { prefix } from "@/i18n/links";
 
 /**
- * Sanitisation of rendered HTML.
- *
- * Patch note content comes from the wiki, editable by anyone: it cannot be
- * injected into the page as is. Only an allowlist of formatting tags and
- * attributes is permitted, links are forced to external without referrer, and
- * only safe URL schemes are accepted — no `javascript:`, event handler or
- * `<script>` survives.
+ * Sanitisation of rendered HTML. Patch note content comes from the wiki,
+ * editable by anyone: only allowlisted tags, attributes and URL schemes survive.
  */
 const OPTIONS: sanitizeHtml.IOptions = {
   allowedTags: [
@@ -35,13 +30,7 @@ export function cleanHtml(html: string): string {
   return sanitizeHtml(html, OPTIONS);
 }
 
-/**
- * Sanitisation of a guide written for the site. Same allowlist, but a link to
- * another page of the site stays a site link: it gets the reader's language
- * and opens in the same tab, without `nofollow`, since these links are what
- * ties a guide to the heroes, items and tools it talks about. Only outside
- * links are forced to a new tab without referrer.
- */
+/** Sanitisation of a guide written for the site. */
 export function cleanGuideHtml(html: string, locale: Locale): string {
   return sanitizeHtml(html, {
     ...OPTIONS,

@@ -9,21 +9,8 @@ import type { GranterVerdict } from "./granters.js";
  * Self-assign role menus: a message the bot posted for a server (an embed,
  * a select menu of up to 25 roles, a "remove my roles" button), used by its
  * members to give themselves a role, or swap it in "single" mode (ranks).
- *
- * Nothing in the interaction is trusted beyond which menu and which of its
- * options were picked: the menu is read from the site (by the server the
- * interaction comes from, so another server's menu id finds nothing), the
- * message must be the one the site recorded for it, and every value must
- * be one of its options. Before each change, the same rules as the
- * auto-roles apply to every role touched, added or removed: the bot holds
- * Manage Roles, the role is below its own, not managed, without any
- * moderation or administration permission (`checkGuildRoles`), and the
- * manager who configured the menu could still give it themselves
- * (`granterVerdict`, cached a few minutes). A member is also limited to a
- * few changes in a short window, and to one at a time.
- *
- * Nothing is stored about the member: the counters of the rate limit stay
- * in memory, for the window only.
+ * Nothing in the interaction is trusted beyond which menu and option were
+ * picked: the menu, its message and every role are checked again.
  */
 
 export const ROLE_MENU_PREFIX = "rolemenu";
@@ -73,14 +60,8 @@ export interface RoleChange {
 }
 
 /**
- * What a pick does to a member's roles, from the menu as stored. `null`:
- * a value the menu does not hold (or more than one in single mode).
- *
- * - single: the role picked is given, the menu's other roles the member
- *   has are removed (one rank at a time);
- * - multiple: each role picked is toggled, given if missing, removed if held;
- * - clear: every role of the menu the member has is removed;
- * - set: the values picked are given, the menu's other roles removed.
+ * What a pick does to a member's roles, from the menu as stored. `null`: a
+ * value the menu does not hold (or more than one in single mode).
  */
 export function planRoleChange(menu: RoleMenuShape, memberRoles: ReadonlySet<string>, action: RoleMenuAction): RoleChange | null {
   const menuRoles = menu.options.map((o) => o.roleId);

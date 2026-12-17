@@ -6,14 +6,7 @@ import type { MeasuredRank } from "@/lib/measured-ranks";
 import { FilterGroup, Chip } from "@/components/chip";
 import { imageRank } from "@/lib/emblems";
 
-/**
- * Reference rank of a hero page.
- *
- * Header rates and counters change from one rank to another: a single state
- * drives them, so that a Mythic player reads the whole page at their level. The
- * picker, a single one, sits under the header rates: visible whichever
- * tab is open.
- */
+/** A single rank state drives every rate and counter of the hero page. */
 interface Context {
   rank: MeasuredRank;
   setRank: (rank: MeasuredRank) => void;

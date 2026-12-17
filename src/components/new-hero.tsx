@@ -14,18 +14,10 @@ export interface EnrichedNewHero extends NewHero {
   sheet: boolean;
 }
 
-/**
- * Showcase of a hero introduced by the patch.
- *
- * The most striking part of an update deserves better than a wall of text:
- * a banner with the hero's artwork, then their skills as cards — role, name,
- * effects — to grasp the kit at a glance.
- */
 export function NewHero({ hero: heroes, locale }: { hero: EnrichedNewHero; locale: Locale }) {
   const t = createT(locale);
   return (
     <div>
-      {/* Banner: artwork in the background, identity on top. */}
       <div
         id={heroes.anchor ?? undefined}
         className="scheme-dark bevel-lg group relative flex min-h-[20rem] scroll-mt-24 items-end overflow-hidden bg-night-900 sm:min-h-[26rem]"
@@ -79,7 +71,6 @@ export function NewHero({ hero: heroes, locale }: { hero: EnrichedNewHero; local
         </div>
       </div>
 
-      {/* Story and distinctive trait. */}
       {(heroes.lore.length > 0 || heroes.feature) && (
         <div className="mt-4 space-y-3">
           {heroes.lore.map((row, i) => (
@@ -96,7 +87,6 @@ export function NewHero({ hero: heroes, locale }: { hero: EnrichedNewHero; local
         </div>
       )}
 
-      {/* Kit: one card per skill. */}
       {heroes.skills.length > 0 && (
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {heroes.skills.map((c, i) => {

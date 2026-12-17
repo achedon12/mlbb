@@ -1,16 +1,8 @@
 import { cleanDescription } from "./wikitext.mjs";
 
 /**
- * Structured parsing of a patch note.
- *
- * Patch note wikitext follows a regular grammar that HTML rendering
- * flattens: each adjusted hero is introduced by `{{hi|Name}} {{pci|type}}`,
- * its skills by `{{ai|Name|Type}}`, and each change by a
- * `* Label: old → new` line. We turn it into a usable structure rather than
- * a wall of text, which is all a generic display would allow otherwise.
- *
- * What does not fit this grammar — designers' notes, new heroes, map
- * adjustments — is kept as is, as cleaned HTML.
+ * Structured parsing of patch note wikitext: `{{hi|Name}} {{pci|type}}` per hero, `{{ai|Name|Type}}` per
+ * skill, `* Label: old → new` per change. What does not fit stays as cleaned HTML.
  */
 
 /** Name of the subsection opened for changes listed before any heading. */
@@ -25,13 +17,7 @@ function typeChange(raw) {
   return { buff: "buff", nerf: "nerf", adjust: "adjust" }[raw] ?? null;
 }
 
-/**
- * Makes a `{{scale|...}}` scaling annotation readable.
- *
- * The wiki encodes a value there that grows with level — a base and
- * increments. We render it in plain text ("100 +80 MP") rather than drop it,
- * otherwise an attribute change would shrink to "before → after" with no values.
- */
+/** `{{scale|...}}` as plain text ("100 +80 MP") so a change keeps its values. */
 function renderScale(params) {
   const LABELS = {
     "total-pa": "AD",
@@ -62,11 +48,8 @@ function renderScale(params) {
 }
 
 /**
- * Label and old value of the left part of a change, when the label was
- * written without its colon: "Base HP 2594 → 2440" (Hanzo, 2.1.88) is
- * "Base HP" from "2594", not a change from "Base HP 2594". Only a label made
- * of words followed by a single value (a number, a percentage, seconds) is
- * split; anything else stays the old value, with no label.
+ * Label written without its colon: "Base HP 2594 → 2440" is "Base HP" from "2594". Only words followed by
+ * a single value are split.
  */
 export function splitUnlabelled(left) {
   const text = String(left ?? "").trim();
@@ -74,10 +57,7 @@ export function splitUnlabelled(left) {
   return m ? { label: m[1].trim(), before: m[2].trim() } : { label: null, before: text };
 }
 
-/**
- * Splits "label: before → after" (one arrow). The label precedes the first
- * ":"; without one, `splitUnlabelled` decides. Null without exactly one arrow.
- */
+/** "label: before → after"; null without exactly one arrow. */
 export function splitChange(line) {
   const parts = String(line).split(/\s*→\s*/);
   if (parts.length !== 2) return null;
@@ -86,12 +66,6 @@ export function splitChange(line) {
   return { ...splitUnlabelled(parts[0]), after: parts[1].trim() };
 }
 
-/**
- * Splits a change line into before / after when it contains them.
- *
- * "Base HP: 2440 → 2500" reads much better in two columns than as a sentence.
- * A line without an arrow stays plain text.
- */
 function analyzeChange(row) {
   const text = cleanRow(row);
   return splitChange(text) ?? { text };
@@ -106,11 +80,7 @@ function cleanRow(row) {
 }
 
 /**
- * Extracts hero adjustments from a block of wikitext.
- *
- * Each hero opens a block that runs until the next hero. Inside, the
- * `: {{...}}` subtitles open subsections (attributes, skills), and the
- * `* ...` lines are the changes of the current subsection.
+ * Each hero block runs to the next hero; `: {{...}}` subtitles open subsections, `* ...` lines are changes.
  */
 export function heroAdjustments(wikitext) {
   // The heading carries a Roman numeral that changed from version to version

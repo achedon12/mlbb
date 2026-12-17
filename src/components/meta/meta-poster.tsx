@@ -12,17 +12,8 @@ export function artOf(slug: string): string | null {
 }
 
 /**
- * The opening poster of the Meta pages (tier list, statistics, meta report,
- * community builds): the official artwork of the hero the page puts first
- * across the right of the screen, night closing in where the text sits, the
- * page's title, lead and facts on the left, and `feature` — the hero's name
- * in giant capitals with its one big figure — over the art.
- *
- * On a phone the art is a block at the top, the feature pulled up over its
- * foot and the title under it. The art's frame has its size before the
- * image arrives, and the image is loaded first: nothing moves when it does.
- * The one strong moment of the page is here (`affiche-art`, `affiche-name`
- * in globals.css), and it stops under `prefers-reduced-motion`.
+ * The art's frame is sized before the image, which loads first, so nothing
+ * moves. Animations stop under `prefers-reduced-motion`.
  */
 export function MetaPoster({
   title,

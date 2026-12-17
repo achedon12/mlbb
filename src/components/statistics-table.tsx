@@ -46,20 +46,10 @@ const notable = (gap: number) => Math.abs(gap) >= THRESHOLD_NOTABLE - 1e-9;
 const direction = (gap: number) => (!notable(gap) ? undefined : gap > 0 ? "rising" : "falling");
 
 /**
- * Statistics table, sortable, filterable and paged.
- *
- * The server renders the current page in the default order: search engines
- * and readers without JavaScript get real rows, and the other pages are one
- * `/statistics/page/n` link away, prerendered like the first. In the browser,
- * sorting, filters and search reorder those same rows with no request, and
- * the page goes back to the first one whenever the view changes — a page 4 of
- * a table that now holds nine rows would show nothing.
- *
- * The state goes into the URL after mount, like the hero catalogue: a sort
- * can be shared, and the rank links keep it.
- *
- * Cells have no class: `.cards-table` and `.stats-table` (globals.css) style
- * them by column, otherwise the same utilities would repeat over 133 rows.
+ * The server renders the current page in default order, so crawlers and no-JS
+ * readers get real rows; the browser sorts and filters those rows with no
+ * request. Cells have no class: `.cards-table` and `.stats-table` (globals.css)
+ * style them by column to avoid repeating utilities over 133 rows.
  */
 export function StatisticsTable({
   compactRows,

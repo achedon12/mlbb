@@ -2,11 +2,7 @@ import Link from "@/components/link";
 import { Dex, type DexPose } from "@/components/mascot";
 import type { T } from "@/i18n/translations";
 
-/**
- * Two game tiles, two `<li>` for the list of a "what next" block: MLBBdle,
- * the most played, and the page of all daily games. Their links carry
- * `data-track`, counted by the `ClickTrack` around them.
- */
+/** Links carry `data-track`, counted by the surrounding `ClickTrack`. */
 const TILES: { key: string; pose: DexPose }[] = [
   { key: "mlbbdle", pose: "reflexion" },
   { key: "games", pose: "idee" },

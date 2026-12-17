@@ -62,8 +62,6 @@ export function LocaleBar({ t, f, locale, title, rows }: { t: T; f: AdminFormat;
   );
 }
 
-// ── Health ───────────────────────────────────────────────────────────
-
 const SHARD_KEYS = new Set(["ready", "connecting", "reconnecting", "idle", "nearly", "disconnected", "waitingForGuilds", "identifying", "resuming", "unavailable"]);
 
 /** The bot's state, asked live; with `shards`, each one's own line. */
@@ -143,8 +141,6 @@ export function Health({ t, f, health, shards = false }: { t: T; f: AdminFormat;
     </div>
   );
 }
-
-// ── Log and backups ──────────────────────────────────────────────────
 
 export function Logs({ t, f, rows }: { t: T; f: AdminFormat; rows: LogRow[] }) {
   return (

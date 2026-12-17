@@ -12,12 +12,6 @@ import type { SyncNotice, SyncStatus } from "@/lib/collection-sync-client";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
-/**
- * The collection tool's side pieces: where the collection is saved, the
- * backup file, and the keyboard shortcuts. Kept apart from the list itself,
- * which is long enough.
- */
-
 const ICON: Record<Exclude<SyncStatus, "checking" | "saving">, typeof Cloud> = {
   browser: HardDrive,
   signedOut: HardDrive,
@@ -71,9 +65,7 @@ type Pending = { collection: StoredOwnership; ignored: number };
 type ImportState = "" | "size" | "json" | "format" | "version" | "empty" | "read" | "merged" | "replaced";
 
 /**
- * Export to a JSON file and import from one. A file read is not applied
- * at once: what it holds is shown first, with the choice to add it to the
- * collection or to replace the collection with it — an inline choice, so a
+ * A file read is previewed first, then added or replaces the collection: a
  * replacement is never one stray click away.
  */
 export function BackupPanel({
@@ -218,10 +210,8 @@ export function ShortcutsHelp({ open, onToggle }: { open: boolean; onToggle: (op
 }
 
 /**
- * The tool's key for a keydown, or null when the key belongs to something
- * else: typing in a field, a modified key, a key the tool does not bind.
- * Digits are read from the physical key too: on an AZERTY keyboard, the
- * unshifted "1" key types "&".
+ * Null when the key belongs to something else (a field, a modifier). Digits are
+ * read from the physical key too: on AZERTY the unshifted "1" types "&".
  */
 export function shortcutOf(e: KeyboardEvent): string | null {
   if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return null;

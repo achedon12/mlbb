@@ -1,14 +1,4 @@
-/**
- * Free hero rotation of the week.
- *
- * The game does not publish its weekly free heroes anywhere the sync can
- * read, so the list is editorial (`src/data/editorial/free-rotation.json`),
- * copied by hand from the game every Monday. A list nobody updated is worse
- * than no list: past `STALE_DAYS` after its week started, it is treated as
- * missing, and the page says so instead of showing last week's heroes.
- *
- * Pure module: the data is passed in, so the rules can be tested on any date.
- */
+/** Free hero rotation of the week. */
 
 /** Shape of the editorial file. */
 export interface FreeRotationData {

@@ -1,21 +1,4 @@
-/**
- * In-game events posted in the `events` channels: what the data dates, one
- * post per start day. Pure module: the months and the patch-notes events
- * come in as plain values (`announcement-store.ts`), tested without data.
- *
- * No source dates every event. What is known, and how well:
- *
- * - the StarLight pass of a month runs from its first to its last day (the
- *   patch notes say so when they list it: "from 12/01 to 12/31");
- * - the Collector draw of a month: the day the skin module gives it, else
- *   only the month (the wiki's monthly list); no end date;
- * - draws and collaborations: the release day of their skins in the skin
- *   module, one event per series and day; no end date;
- * - events the official patch notes list with their dates, start and end,
- *   when they list any.
- *
- * Nothing else is guessed: an unknown end stays unknown.
- */
+/** In-game events the data dates, one post per start day. No source dates every event: an unknown end stays unknown. */
 
 export const EVENT_KINDS = ["starlight", "collector", "draw", "event"] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];
@@ -30,19 +13,15 @@ export interface GameEvent {
   /** Stable across runs and data refreshes: what was posted is never posted again. */
   id: string;
   kind: EventKind;
-  /** As in the game: "StarLight", "Collector", a series, an event of the notes. */
   name: string;
-  /** YYYY-MM-DD, or YYYY-MM when only the month is known. */
+  /** YYYY-MM when only the month is known. */
   start: string;
-  /** YYYY-MM-DD; null when no source gives it. */
   end: string | null;
   skins: EventSkinRef[];
   image: string | null;
-  /** Patch notes that date it, for an event they list. */
   patch: string | null;
 }
 
-/** A calendar skin, as the events calendar holds it (`EventSkin`). */
 export interface MonthSkin {
   hero: string;
   name: string;
@@ -55,7 +34,6 @@ export interface MonthInput {
   month: string;
   starlight: MonthSkin[];
   collector: MonthSkin[];
-  /** Skins of draws, collaborations and other limited events. */
   event: MonthSkin[];
 }
 
@@ -66,22 +44,14 @@ export interface PatchEventInput {
   patch: string;
 }
 
-/** An event that started this many days ago is still news; older, it is not posted. */
 export const EVENT_GRACE_DAYS = 2;
-/** At most this many posts in one detection, and this many events in one post. */
 export const MAX_EVENT_POSTS = 3;
 export const MAX_EVENTS_PER_POST = 6;
-/** Skins named under one event. */
 export const MAX_EVENT_SKINS = 6;
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-/**
- * Series that are a shop category, not an event: a rarity ("Elite",
- * "Special 10th"), a pass or season reward, a tournament or community skin.
- * Their skins have no fixed price in the module either, which files them
- * with the draws (`obtainMode`), but no event starts with them.
- */
+/** Shop categories (rarities, passes, tournament skins), not events, though their skins also have no fixed price. */
 const NOT_AN_EVENT = /^(?:basic|normal|common|elite|special|epic|legend|deluxe|exquisite|exceptional|mythic|limited|mpl|msc|m\d+|create|champion|finals mvp|s\d+)\b/i;
 const shift = (date: string, days: number) => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
 const lastDay = (month: string) => {
@@ -98,10 +68,8 @@ const slug = (s: string) =>
     .slice(0, 60);
 const nameKey = (s: string) => slug(s).replace(/-/g, "");
 
-/** The day an event's post belongs to: its start, the first of the month when only the month is known. */
 export const startDay = (e: Pick<GameEvent, "start">) => (e.start.length === 7 ? `${e.start}-01` : e.start);
 
-/** Every event the data dates, by start. */
 export function gameEvents(o: {
   months: readonly MonthInput[];
   patchEvents: readonly PatchEventInput[];
@@ -137,7 +105,6 @@ export function gameEvents(o: {
         patch: null,
       });
     }
-    // A series without a name, or dated to the month only, says nothing of an event's day.
     for (const s of m.event) {
       if (!s.series || NOT_AN_EVENT.test(s.series) || !s.release || !DAY.test(s.release)) continue;
       const id = `draw:${slug(s.series)}:${s.release}`;
@@ -151,9 +118,7 @@ export function gameEvents(o: {
     }
   }
 
-  // An event of the notes that is a draw of the module (same day, its name
-  // within the notes' one: "Soul Vessels" in "Soul Vessels Draw") is one
-  // event: the notes' name and end, the module's skins.
+  // A notes event that is a module draw (same day, name contained) is one event: notes' name and end, module's skins.
   for (const p of o.patchEvents) {
     const draw = [...draws.values()].find((d) => d.start === p.start && nameKey(p.name).includes(nameKey(d.name)));
     if (draw) {
@@ -167,18 +132,15 @@ export function gameEvents(o: {
 }
 
 /**
- * Whether an event is news on `today`: it started today or in the last
- * `EVENT_GRACE_DAYS` days (a month-only start counts from the 1st, its
- * earliest possible day), and has not ended. An event that starts later is
- * posted on its day; one that started earlier never is, so a deployment
- * never posts the month's past events.
+ * An event that started before the grace window is never posted, so a deployment never posts the month's past
+ * events.
  */
 export function isFresh(e: Pick<GameEvent, "start" | "end">, today: string): boolean {
   const day = startDay(e);
   return day <= today && day >= shift(today, -EVENT_GRACE_DAYS) && (!e.end || e.end >= today);
 }
 
-/** Short stable hash of a text, for keys that must stay under 120 characters. */
+/** Keys must stay under 120 characters. */
 function hash(text: string): string {
   let h = 0x811c9dc5;
   for (let i = 0; i < text.length; i += 1) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
@@ -192,15 +154,8 @@ export interface EventCandidate {
 }
 
 /**
- * One candidate per start day among the fresh events, newest day first:
- * the events starting the same day make one post. The key names the day
- * and the events in it. The store leaves out the events already announced
- * (`announcedEventIds`) before calling this: an event is posted once, on
- * whichever of its grace days the detection runs, and one the data adds
- * later that day makes a post of its own.
- *
- * The payload keeps `month` and `url`: a bot that only knows the monthly
- * calendar post still shows "Events: December 2026" and its link.
+ * Events starting the same day make one post. `month` and `url` stay in the payload for older bots that only
+ * know the monthly post.
  */
 export function eventCandidates(events: readonly GameEvent[], today: string, monthPages: ReadonlySet<string>): EventCandidate[] {
   const byDay = new Map<string, GameEvent[]>();
@@ -239,7 +194,6 @@ function eventCandidate(day: string, list: readonly GameEvent[], monthPages: Rea
   };
 }
 
-/** Ids of the events in stored `events` payloads (the monthly posts of before carry none). */
 export function announcedEventIds(payloads: readonly unknown[]): Set<string> {
   const ids = new Set<string>();
   for (const p of payloads) {

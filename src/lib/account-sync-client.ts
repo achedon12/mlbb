@@ -20,38 +20,22 @@ import * as quiz from "./quiz-storage";
 import { isReminded, readReminders, writeReminder } from "./reminders";
 
 /**
- * Browser side of the progress sync. The progress lives in `localStorage` as
- * before, and every page keeps reading and writing it there; signed in, this
- * module also keeps it on the account:
- * - when a page opens, the account copy is read and reconciled with the
- *   browser's (`reconcile`): the first time, both are merged and nothing is
- *   lost; then three ways, from the copy both last agreed on;
- * - every local change (a favourite, a solved MLBBdle, a finished quiz, a
- *   reminder) is sent a moment later, debounced;
- * - a refusal because the account copy moved on (another device) merges and
- *   sends again; a network failure retries with a growing delay. Local
- *   changes are whatever differs from the agreed copy, so a change made
- *   offline is sent at the next visit.
- * Signed out, or on a site without a database, nothing is sent and nothing
- * changes: the browser copy is all there is, as it always was.
+ * Browser side of the progress sync: `localStorage` stays the working copy. Changes are debounced; a conflict
+ * merges and resends, a network failure retries with backoff, and offline changes go out at the next visit.
  */
 
 export type SyncStatus =
-  /** Not known yet. */
   | "checking"
-  /** The site keeps no account copies. */
   | "unavailable"
   | "signedOut"
   | "saving"
   | "saved"
-  /** The account did not answer: kept here, retried. */
   | "retrying"
-  /** Signed in, but the player deleted the account copy: this browser keeps its own and sends nothing until turned back on. */
+  /** The player deleted the account copy: this browser keeps its own and sends nothing until turned back on. */
   | "paused";
 
 export interface SyncState {
   status: SyncStatus;
-  /** Time of the last agreement with the account. */
   syncedAt: number | null;
 }
 
@@ -65,7 +49,6 @@ function set(next: Partial<SyncState>) {
 
 export const syncState = () => state;
 
-/** The session already says nobody is signed in: no request to make, prompts may show. */
 export function markSignedOut() {
   if (state.status === "checking") set({ status: "signedOut" });
 }
@@ -75,8 +58,6 @@ export function subscribeSync(listener: () => void): () => void {
   listeners.add(listener);
   return () => listeners.delete(listener);
 }
-
-// ── Browser copy ───────────────────────────────────────────────────
 
 function storageGet(key: string): string | null {
   try {
@@ -101,14 +82,13 @@ const unlistedFavourites = () => {
   return (Array.isArray(all) ? all : []).filter((s): s is string => typeof s === "string" && !(s in heroesBySlug));
 };
 
-/** The progress as this browser holds it, cleaned like the server cleans it. */
 export function readLocalProgress(now = Date.now()): SyncData {
   const reminders = Object.entries(readReminders())
     .filter(([, m]) => isReminded(m))
     .map(([month]) => month);
   return cleanData(
     {
-      // Heroes the site no longer lists are left out of the sync (the server would drop them anyway).
+      // Heroes no longer listed are left out (the server would drop them anyway).
       favourites: listed(readFavourites()),
       quiz: { daily: quiz.readStats(), practice: quiz.readPractice() },
       mlbbdle: { classic: dle.readStats("classic"), skill: dle.readStats("skill"), practice: dle.readPractice() },
@@ -118,11 +98,7 @@ export function readLocalProgress(now = Date.now()): SyncData {
   );
 }
 
-/**
- * Writes what the account brought into this browser, only where it differs,
- * without telling the sync (it is not a change to send back). A favourite
- * the browser holds that the sync left out (a hero no longer listed) stays.
- */
+/** Not reported to the sync: it is not a change to send back. */
 function writeLocalProgress(next: SyncData, previous: SyncData) {
   quietly(() => {
     if (next.favourites.join() !== previous.favourites.join()) {
@@ -143,10 +119,7 @@ function writeLocalProgress(next: SyncData, previous: SyncData) {
 
 const writeMeta = (meta: SyncMeta | null) => storageSet(KEY_ACCOUNT_SYNC, meta ? JSON.stringify(meta) : null);
 
-/** Set when the account copy was deleted: the account key it was deleted for. */
 const KEY_SYNC_OFF = "mlbbdex:account-sync-off";
-
-// ── Account copy ───────────────────────────────────────────────────
 
 type Fetched =
   | { kind: "unavailable" }
@@ -194,8 +167,6 @@ async function putAccount(data: SyncData, base: string | null): Promise<Put> {
   }
 }
 
-// ── The loop ───────────────────────────────────────────────────────
-
 const DEBOUNCE_MS = 2000;
 const RETRY_MIN_MS = 4000;
 const RETRY_MAX_MS = 120_000;
@@ -212,7 +183,6 @@ function schedule(delay: number) {
   timer = setTimeout(() => void syncNow(), delay);
 }
 
-/** One round: read the account copy, reconcile, write here, send there. */
 async function round(): Promise<void> {
   const fetched = await fetchAccount();
   if (fetched.kind === "unavailable" || fetched.kind === "signedOut") {
@@ -259,7 +229,7 @@ async function round(): Promise<void> {
     set({ status: "saving" });
     const put = await putAccount(r.result, remote?.updatedAt ?? null);
     if (put.kind === "saved") {
-      // What the server kept is the agreed copy (it may have dropped an entry it does not know).
+      // The server may have dropped an entry it does not know: its copy is the agreed one.
       const now = readLocalProgress();
       if (!sameData(put.remote.data, r.result) && sameData(now, r.result)) writeLocalProgress(put.remote.data, now);
       writeMeta({ account, updatedAt: put.remote.updatedAt, base: put.remote.data });
@@ -285,7 +255,6 @@ async function round(): Promise<void> {
   schedule(retryDelay);
 }
 
-/** Runs a sync round now (or right after the one running). */
 export function syncNow(): Promise<void> {
   clearTimeout(timer);
   if (running) {
@@ -306,7 +275,6 @@ export function syncNow(): Promise<void> {
 
 let started = false;
 
-/** Starts the sync for this page: once, from the layout. */
 export function startAccountSync(): () => void {
   if (started) return () => {};
   started = true;
@@ -329,14 +297,9 @@ export function startAccountSync(): () => void {
   };
 }
 
-/**
- * Removes the account's copy (and its public page). Every browser keeps its
- * own progress and stops sending it (each one sees the copy it agreed on is
- * gone), until the player turns the sync back on (`resumeAccountSync`).
- */
+/** Every browser keeps its progress and stops sending it until `resumeAccountSync`. */
 export async function deleteAccountCopy(): Promise<boolean> {
   try {
-    // The account key this browser must stop sending to.
     const fetched = await fetchAccount();
     if (fetched.kind !== "connected") return false;
     const r = await fetch("/api/account/sync", { method: "DELETE", credentials: "same-origin" });
@@ -351,7 +314,6 @@ export async function deleteAccountCopy(): Promise<boolean> {
   }
 }
 
-/** Turns the sync back on in this browser: its progress starts the account copy again. */
 export function resumeAccountSync(): Promise<void> {
   storageSet(KEY_SYNC_OFF, null);
   return syncNow();

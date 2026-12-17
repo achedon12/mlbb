@@ -1,11 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * The 404 page in the server HTML, as a crawler without JavaScript gets it:
- * the localized view inside the site's layout, never Next's empty error shell
- * (`src/components/not-found-page.tsx`). The status is only checked against a
- * production server (continuous integration): the development server renders
- * every page on demand, where the 404 signal cannot change the status.
+ * The 404 must render the localized page, never Next's empty error shell. The status is only
+ * checked against a production server: the dev server cannot change it.
  */
 const ADDRESSES = [
   "/fr/heroes/zzz",

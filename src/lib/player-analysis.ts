@@ -1,9 +1,6 @@
 /**
  * Player profile analyses: roles and lanes, trend over matches, and what the
  * player's rank plays on their heroes.
- *
- * Pure computations, no network call, like `player-profile`: pages and tests
- * pass them responses already read by `player-api`.
  */
 import type { ResolvedBuild } from "@/components/builds-by-rank";
 import { buildsPlayed, counters, heroesBySlug, type BuildPlayed } from "./data";
@@ -14,9 +11,7 @@ import type { MeasuredRank } from "./measured-ranks";
 import type { Lane, Role } from "./types";
 import { resolveBuild } from "./build-visuals";
 
-// ─────────────────────────────────────────────────────────────
-// Roles and lanes
-// ─────────────────────────────────────────────────────────────
+// ─── Roles and lanes ───
 
 /** Below this, a role or lane is neither a strength nor a weakness: too few matches. */
 export const MATCHES_MIN_ROLE = 10;
@@ -124,9 +119,7 @@ export function statsByPosition(matches: MatchSummary[]): SummaryRoles<Lane> {
   return summaryRoles(tallies, counted, excluded);
 }
 
-// ─────────────────────────────────────────────────────────────
-// Trend over matches
-// ─────────────────────────────────────────────────────────────
+// ─── Trend over matches ───
 
 /** Matches in the rolling average, and in the recent "form". */
 export const WINDOW_SHAPE = 10;
@@ -214,9 +207,7 @@ export function evolution(matches: MatchSummary[], window = WINDOW_SHAPE): Evolu
   };
 }
 
-// ─────────────────────────────────────────────────────────────
-// What the rank plays
-// ─────────────────────────────────────────────────────────────
+// ─── What the rank plays ───
 
 export interface CounterHard {
   hero: ShownHero;

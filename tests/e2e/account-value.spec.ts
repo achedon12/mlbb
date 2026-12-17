@@ -1,11 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-/**
- * The account value estimator counts skins by the Showcase's tiers: the
- * typed counts give back the game's collection points, and a screenshot of
- * the panel fills them in the browser (the real OCR, self-hosted, so this
- * test is slow).
- */
+/** Runs the real self-hosted OCR, so this test is slow. */
 test("typed Showcase counts give back the game's collection points", async ({ page }) => {
   await page.goto("/en/tools/account-value");
   const counts: [RegExp, string][] = [

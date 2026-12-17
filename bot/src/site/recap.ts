@@ -6,9 +6,7 @@ import { snowflake } from "./schemas.js";
  * The site's side of the weekly recap: the servers that want one
  * (`/api/bot/community/recap/guilds`), a server's week
  * (`/api/bot/community/recap`) and the `/recap` setting
- * (`/api/bot/guilds/:id/weekly-recap`). Zod only, nothing of discord.js.
- * Every section falls back to empty: a part the site cannot read is left
- * out of the post, not a reason to skip it.
+ * (`/api/bot/guilds/:id/weekly-recap`).
  */
 
 /** The lease on a server's recap (a community record); the site reads the same key. */

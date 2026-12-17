@@ -1,14 +1,4 @@
-/**
- * Tier list comments.
- *
- * The ranking itself is no longer written here: it is computed from the win
- * and ban rates reported by the game, and updates with every sync (see
- * `src/lib/tier-list.ts`).
- *
- * What remains hand-written is what the numbers do not say: *why* a hero
- * sits where it does. An entry is optional — a hero without a comment is
- * shown with its numbers alone.
- */
+/** Hand-written tier list comments (the ranking itself is computed, see `src/lib/tier-list.ts`). */
 export const notesTierList: Record<string, string> = {
   "khufra":
     "Réponse structurelle à toute la catégorie des héros mobiles, qui domine les hauts rangs classés.",

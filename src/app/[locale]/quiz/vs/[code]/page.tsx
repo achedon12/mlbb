@@ -6,18 +6,9 @@ import { createT } from "@/i18n/translations";
 import { parseDuelCode } from "@/lib/quiz";
 import { QuizContent } from "../../content";
 
-/**
- * "Challenge a friend" link: `/quiz/vs/75-5-7` is challenge #75 (its number
- * is the seed of its questions) and a score of 5 out of 7 to beat. The page
- * plays that very challenge; the sharer's name, when they gave one, rides in
- * the query (`?by=`) and is only read by the browser, so every link of a
- * score shares one cached page and one preview image.
- *
- * Not indexed: thousands of links, all the same game as `/quiz`.
- */
+/** `/quiz/vs/75-5-7`: challenge #75, score 5/7 to beat. `?by=` is read only in the browser so links share one cached page. */
 type Params = { params: Promise<{ locale: Locale; code: string }> };
 
-// Drawn on the first visit of each link, then kept a week.
 export const revalidate = 604800;
 
 export function generateStaticParams() {

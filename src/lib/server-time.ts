@@ -1,9 +1,7 @@
 /**
- * MLBB server time and resets.
- *
- * Pure module, without data: the clock client component imports it as
- * is. All deadlines are computed in UTC milliseconds, from a
- * single timezone constant.
+ * MLBB server time and resets. Pure module, without data: the clock client
+ * component imports it as is. All deadlines are computed in UTC milliseconds,
+ * from a single timezone constant.
  */
 import type { Locale } from "@/i18n/config";
 
@@ -13,13 +11,6 @@ const DAY = 86_400_000;
 /**
  * Server time offset from UTC, in minutes: UTC-8, all year round, without
  * daylight saving time.
- *
- * Source: Fandom wiki, "Server time" page (accessed on September 11, 2026),
- * https://mobilelegends.fandom.com/wiki/Server_time — "Coordinated Universal
- * Time (UTC) subtracted by eight hours". Its table confirms it (00:00 server
- * = 16:00 in Manila, 09:00 in Paris in winter), as do the patch notes, which
- * date season ends and starts "(Server Time)". Sources that claim
- * "midnight UTC+8" confuse the Asian audience's timezone with the game's.
  */
 export const SERVER_OFFSET_MIN = -8 * 60;
 
@@ -206,13 +197,6 @@ const SEASON_SPAN = 200 * DAY;
 /**
  * Season calendar: the editorial dates, completed by the patch-note
  * announcements of the seasons that follow them.
- *
- * The wiki dates its patch pages unreliably (an old note can carry this
- * year's date), so the year of an announcement is not taken from its patch:
- * it is the first one that puts the date after the bound it follows — the
- * season's start for an end, the previous season's end for a start — within
- * one season's span. An announcement for a season the editorial file already
- * dates, or with nothing to anchor it, is left out.
  */
 export function seasonCalendar(editorial: readonly Season[], announcements: readonly SeasonAnnouncement[]): Season[] {
   const seasons = new Map(editorial.map((s) => [s.season, { ...s }]));
@@ -256,9 +240,7 @@ export function nextSeason(calendar: readonly Season[], now: number): Season | n
 
 /**
  * Countries of the local times table, by site language: those where the game has the
- * most players speaking that language. The country name comes from Intl
- * (`DisplayNames`), in the reader's language; the city is only used to
- * tell apart countries with several timezones.
+ * most players speaking that language.
  */
 export interface CountryTimezone {
   /** ISO 3166-1 code. */

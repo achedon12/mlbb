@@ -52,7 +52,6 @@ export default async function NicknamePage({ params }: Params) {
     path: PATH,
     category: "UtilitiesApplication",
   });
-  // How to rename, which characters work, how long: what the searches that land here ask.
   const questions = ["4", "5", "6", "1", "2", "3"] as const;
   const answer = (q: string) => t(`pages.nickname.a${q}`, { min: GUIDE_LENGTH.min, max: GUIDE_LENGTH.max });
   const faqData = faqPageData(locale, {
@@ -146,7 +145,6 @@ export default async function NicknamePage({ params }: Params) {
         }
       >
         <NicknameGenerator />
-        {/* Nickname in hand: the ranking, then the day's games. */}
         <ClickTrack category="Nickname">
           <section aria-labelledby="nickname-next" className="mt-12 border-t border-night-800 pt-8">
             <h2 id="nickname-next" className="type-section text-chalk-100">

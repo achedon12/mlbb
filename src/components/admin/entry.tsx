@@ -7,10 +7,7 @@ import { adminFormat } from "@/lib/admin/format";
 import { moderationFigures } from "@/lib/admin/site-stats";
 import { botClientId } from "@/lib/bot/public";
 
-/**
- * The admin panels' way in, on an admin's own account page. Rendered on the
- * server, and nothing at all for anyone else: no element, no text.
- */
+/** Server-rendered, and nothing at all for non-admins. */
 export async function AdminEntry({ locale }: { locale: Locale }) {
   if (!(await currentAdmin())) return null;
   const t = createT(locale);

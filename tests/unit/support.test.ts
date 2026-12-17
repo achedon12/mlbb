@@ -10,10 +10,7 @@ import {
 } from "@/lib/support-prompt";
 import { GET } from "@/app/api/support/route";
 
-/**
- * Donation links: only an https page on the platform's own domain is ever
- * linked; anything else reads as unset, and with nothing set nothing shows.
- */
+/** Only an https page on the platform's own domain is ever linked. */
 describe("supportUrl", () => {
   it("accepts the platforms' https pages", () => {
     expect(supportUrl("https://ko-fi.com/achedon12", "kofi")).toBe("https://ko-fi.com/achedon12");

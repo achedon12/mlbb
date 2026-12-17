@@ -1,12 +1,8 @@
 /**
- * Result card of the Retribution trainer, drawn in a canvas in the
- * share card format (1200 x 630): as a still image, or animated and
- * recorded as a short video — the score counting up, the rounds dropping in one
- * by one, the lightning on the monster.
- *
- * No external image: drawing happens offline, with the fonts already
- * loaded by the page and the monster's local portrait, and nothing leaves the
- * browser until the player shares.
+ * Result card of the Retribution trainer, drawn in a canvas in the share card
+ * format (1200 x 630): as a still image, or animated and recorded as a short
+ * video — the score counting up, the rounds dropping in one by one, the
+ * lightning on the monster.
  */
 import type { Issue } from "./retribution";
 

@@ -4,14 +4,7 @@ import { answer, guardMember, refusedFor, storageFailed } from "@/lib/community/
 import { deleteCard, saveCard } from "@/lib/community/store";
 import { heroesBySlug } from "@/lib/data";
 
-/**
- * The signed-in player's own teammate card (one per account).
- * - PUT `{ region, rank, lanes, heroes?, languages, playTimes?, note?,
- *   gameId?, discord? }`: publishes or replaces it, listed for 7 days from
- *   now. 200 `{ id }`; 400 a field, 403 banned or hidden by moderation,
- *   422 the word filter.
- * - DELETE: takes it down. 204, or 404 when there was none.
- */
+/** The signed-in player's own teammate card, listed for 7 days from each save. */
 export const dynamic = "force-dynamic";
 
 export async function PUT(request: Request) {

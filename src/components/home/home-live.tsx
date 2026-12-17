@@ -8,10 +8,7 @@ import type { EventSkin } from "@/lib/events";
 import { eventMonths, referenceDate } from "@/lib/events-server";
 import { cn } from "@/lib/utils";
 
-/**
- * The skin's art: the wide official artwork when the gallery has it, drawn
- * edge to edge; the shop portrait otherwise (never a provisional visual).
- */
+/** Never a provisional visual. */
 function skinArt(s: EventSkin): { src: string; wide: boolean } | null {
   const wide = illustrations[s.hero]?.[s.name];
   if (wide) return { src: wide, wide: true };
@@ -22,12 +19,8 @@ function skinArt(s: EventSkin): { src: string; wide: boolean } | null {
 const skinHref = (s: EventSkin) => (s.anchor ? `/heroes/${s.hero}/skins#${s.anchor}` : `/heroes/${s.hero}/skins`);
 
 /**
- * The month in the game, as one poster across the whole screen: the month's
- * StarLight skin (or its Collector one), its name set over the art like a
- * season page, and two calls to action — the skin and the month's events.
- * A wide artwork fills the frame; a shop portrait stands at the right over
- * a blurred, darkened copy of itself, so a narrow image still holds a full
- * frame. Always dark: words over art.
+ * A narrow shop portrait stands over a blurred copy of itself so it still fills
+ * the frame. Always dark: words over art.
  */
 export function HomeLive({ locale, className }: { locale: Locale; className?: string }) {
   const t = createT(locale);

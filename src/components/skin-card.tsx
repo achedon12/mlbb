@@ -14,13 +14,7 @@ import { RarityBlade, RarityGem } from "@/components/skins/skin-tile";
 import { ProvisionalBadge } from "@/components/provisional-badge";
 import { inkStyle } from "@/lib/theme";
 
-/**
- * Skin thumbnail: the shop portrait with its rarity gem and blade, and on
- * the art its name (the whole frame links to the hero's gallery), its hero
- * and a few pre-formatted facts. No state
- * and no translation: the server-rendered calendar and its client-side
- * explorer share it.
- */
+/** No state and no translation: shared by the server calendar and its client explorer. */
 export interface PropsCardSkin {
   name: string;
   href: string;
@@ -59,11 +53,7 @@ export function propsCardSkin(
   };
 }
 
-/**
- * The frame of a skin without a portrait yet: the hero's portrait blurred and
- * dimmed when there is one, else a night panel lit by the rarity's colour
- * with the brand's slashes. Never an empty frame that reads as a broken image.
- */
+/** Never an empty frame that reads as a broken image. */
 export function MissingSkinArt({ fallback, color, sizes = "8rem" }: { fallback?: string | null; color: string; sizes?: string }) {
   return (
     <span aria-hidden className="absolute inset-0 overflow-hidden">

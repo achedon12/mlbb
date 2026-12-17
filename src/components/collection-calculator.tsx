@@ -61,13 +61,8 @@ const toggle = (set: ReadonlySet<string>, key: string) => {
 };
 
 /**
- * Collection calculator: the player ticks their heroes and skins, and sees
- * what they are worth at the in-game shop price, in diamonds.
- *
- * The skin index is requested when the tool loads, never bundled into the
- * page. The collection is kept in the browser (`localStorage`); signed in
- * with a game account, it is also saved to the account
- * (`useCollectionSync`), so it follows the player to another device.
+ * The skin index is fetched on load, never bundled. The collection is kept in
+ * `localStorage` and, when signed in, synced to the account.
  */
 export function CollectionCalculator({ page: pageServer = 1 }: { page?: number }) {
   const t = useT();
@@ -167,11 +162,10 @@ export function CollectionCalculator({ page: pageServer = 1 }: { page?: number }
     });
   }, [data, search, role, series, view, pool, playedOrder, heroes, skins]);
 
-  /* A hundred and thirty-four rows of checkboxes ran eighteen screens on a
-     phone. They are read one page at a time — the links are real addresses,
-     `/tools/collection/page/3`, so a middle click opens one — and any change
-     of filter starts again at the first: the fourth page of eleven results
-     holds nothing. */
+  /*
+   * Paginated with real addresses (`/tools/collection/page/3`); any filter
+   * change goes back to page one.
+   */
   const view_ = paging(list.length, page, SIZE_CARDS);
   const shown = slicePage(list, view_.page, SIZE_CARDS);
   const filter = <T,>(set: (v: T) => void) => (v: T) => {
@@ -288,7 +282,6 @@ export function CollectionCalculator({ page: pageServer = 1 }: { page?: number }
   return (
     <div className="space-y-10">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
-        {/* ── Summary ───────────────────────────────────────────────── */}
         <aside className="space-y-4 lg:sticky lg:top-24 lg:order-2" aria-labelledby="summary-title">
           <Card className="border-gold-500/30">
             <h2 id="summary-title" className="text-xs uppercase tracking-wide text-chalk-500">
@@ -362,7 +355,6 @@ export function CollectionCalculator({ page: pageServer = 1 }: { page?: number }
           </Card>
         </aside>
 
-        {/* ── Selection ─────────────────────────────────────────────── */}
         <div className="min-w-0 lg:order-1">
           <h2 className="font-heading text-2xl font-bold text-chalk-100">{t("pages.collectionUI.selectionTitle")}</h2>
           <div aria-hidden className="gold-rule mt-2 h-0.5 w-16" />
@@ -602,7 +594,6 @@ export function CollectionCalculator({ page: pageServer = 1 }: { page?: number }
         </div>
       </div>
 
-      {/* ── Detail ────────────────────────────────────────────────── */}
       {!empty && (
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           <section>

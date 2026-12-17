@@ -4,11 +4,7 @@ import { snowflake } from "@/lib/bot/settings";
 import { claimReminder, remindersDue, setReminders } from "@/lib/community-levels/store";
 import { isValidDay } from "@/lib/quiz";
 
-/**
- * Daily game streak reminders, for the bot. GET: today's members to remind.
- * POST `claim`: taken before the DM, once per member and day; `set`: a
- * member turns their reminders on or off.
- */
+/** Streak reminders: `claim` before the DM, once per member and day. */
 export const dynamic = "force-dynamic";
 
 const body = z.discriminatedUnion("action", [

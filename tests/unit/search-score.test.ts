@@ -7,11 +7,6 @@ import type { EntrySearch } from "@/lib/search";
 import { HERO_ALIASES, ITEM_ALIASES, SPELL_ALIASES, heroAliases } from "@/lib/search-aliases";
 import { allowedEdits, closest, distance, normalize, prepare, score, searchIndex, TYPO, typoOf } from "@/lib/search-score";
 
-/**
- * The global search's scorer and its aliases, on an index shaped like the
- * real one: every hero (with its counters page), the items, the spells and a
- * few skins.
- */
 const heroes = Object.entries(names as Record<string, string>);
 
 function index(locale: (typeof LOCALES)[number] = "en"): EntrySearch[] {

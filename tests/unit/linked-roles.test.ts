@@ -2,12 +2,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-/**
- * Discord Linked Roles: the values pushed for a player (from their /profile
- * card), the registered fields, the sealed grant, the flow's pure parts, and
- * the push itself against a stand-in Discord and database.
- */
-
 const SESSION_SECRET = "b".repeat(64);
 const CLIENT_ID = "123456789012345678";
 Object.assign(process.env, {

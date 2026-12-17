@@ -7,17 +7,8 @@ import { botConfig, type BotConfig } from "./config";
 import { HEADER_SIGNATURE, HEADER_TIMESTAMP, ReplayGuard, signedPath, verify } from "./signature";
 
 /**
- * Gate of the internal API (`/api/bot/*`), called by the bot only.
- *
- * In order: 404 when the bot is not configured (the routes do not exist for
- * a site without it), rate limit, body cap (declared length, then the stream
- * itself, before anything is parsed), signature over the raw body, then JSON
- * and zod validation. A route handler only sees a request that went through
- * every step.
- *
- * Every signature failure (missing, malformed, stale, forged, replayed)
- * answers the same 401: a caller without the secret learns nothing about
- * which check it failed. The reason goes to the log, without the headers.
+ * 404 when the bot is not configured, then rate limit, body cap, signature over the raw body, JSON and zod.
+ * Every signature failure answers the same 401: a caller without the secret learns nothing.
  */
 
 export const NO_STORE = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
@@ -70,7 +61,6 @@ export async function readSigned<S extends z.ZodType>(
   return { config, body: parsed.data, url };
 }
 
-/** Runs a database task, turning a failure into a logged 503. */
 export async function withDatabase(action: string, task: () => Promise<NextResponse>): Promise<NextResponse> {
   try {
     return await task();

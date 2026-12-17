@@ -1,13 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-/**
- * The official server's community data on the site: the pure shapes
- * (`@/lib/bot/community`), and the bot's real client (`CommunityApi`, from
- * `bot/src/site/community`) talking to the real signed routes through a
- * fetch that dispatches to them, over a database kept in memory. A field
- * the bot sends and the site refuses, or an answer the bot cannot read,
- * fails here.
- */
+/** The bot's real client against the real signed routes, over an in-memory database. */
 
 const SECRET = "a".repeat(64);
 const GUILD = "111111111111111111";

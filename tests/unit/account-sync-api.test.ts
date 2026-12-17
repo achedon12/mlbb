@@ -1,11 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-/**
- * The progress routes, against an in-memory stand-in for the two tables:
- * the gates (database, origin, sign-in, body type), the schema, and that a
- * request only ever reaches the row of the account its session proves. The
- * Postgres side (compare and set) is the same code as the collection's.
- */
+/** Against an in-memory stand-in for the two tables; the Postgres side is the collection's code. */
 
 type Row = { accountId: string; data: unknown; createdAt: Date; updatedAt: Date };
 type ProfileRow = { accountId: string; slug: string; public: boolean; fields: string[]; displayName: string | null; avatar: string | null; updatedAt: Date };

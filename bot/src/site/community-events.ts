@@ -6,8 +6,7 @@ import { anyBody } from "./schemas.js";
  * The site's side of the monthly tier list vote (one vote for every server,
  * posts per server) and the weekly challenge (per server)
  * (`/api/bot/community/tier-vote`, `/api/bot/community/challenge`), through
- * the same signed client as everything else. Zod only, nothing of
- * discord.js: the site's tests can parse its own answers with these.
+ * the same signed client as everything else.
  */
 
 const TIER_VOTE = "/api/bot/community/tier-vote";

@@ -8,7 +8,6 @@ import { dayUtc, isValidDay } from "@/lib/quiz";
 /** A server's leaderboard: `?guild=&game=&period=day|week|all[&day=YYYY-MM-DD]`. Top ten. */
 export const dynamic = "force-dynamic";
 
-/** All time is read as the last year: enough for a leaderboard, bounded for the database. */
 const ALL_TIME_DAYS = 366;
 
 export async function GET(request: Request) {
@@ -25,8 +24,7 @@ export async function GET(request: Request) {
   return withDatabase("leaderboard", async () => {
     const start = periodStart(period as Period, day) ?? new Date(Date.parse(`${day}T00:00:00Z`) - ALL_TIME_DAYS * 86_400_000).toISOString().slice(0, 10);
     const where = { guildId: guild, game, day: { gte: start, lte: day } };
-    // Summed per player by the database (index guildId, game, day): a year
-    // of a busy server is never loaded row by row.
+    // Summed by the database: a year of a busy server is never loaded row by row.
     const groups = await db().dailyResult.groupBy({
       by: ["discordUserId"],
       where,
@@ -39,7 +37,6 @@ export async function GET(request: Request) {
       take: LEADERBOARD_CANDIDATES,
     });
     if (!groups.length) return ok({ game, period, day, entries: [] });
-    // Each candidate's latest name: a renamed player shows under their current name.
     const names = await db().dailyResult.findMany({
       where: { ...where, discordUserId: { in: groups.map((g) => g.discordUserId) } },
       orderBy: [{ discordUserId: "asc" }, { day: "desc" }],

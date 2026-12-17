@@ -2,16 +2,8 @@ import rawData from "@/data/game/esports-players.json";
 import { tournamentBySlug, type Tournament } from "@/lib/esports";
 
 /**
- * Pro players and teams: rosters, lineups and drafts of every played match of
- * the covered tournaments (`node scripts/esports.mjs`, from Liquipedia, under
- * CC BY-SA 3.0).
- *
- * The source enters a draft as five heroes per team, in the lane order of the
- * team's roster; the sync gives each game the five players who played it
- * (starters, adjusted by the substitutions the match lists). A hero is thus
- * credited to the player of its slot. Liquipedia records no kills, deaths or
- * assists for Mobile Legends: there is no KDA here, only games, wins, MVP
- * awards and heroes.
+ * Liquipedia (CC BY-SA 3.0) records no kills, deaths or assists for Mobile Legends: no KDA here, only games,
+ * wins, MVPs and heroes.
  */
 
 export type ProRole = "exp" | "jungle" | "mid" | "gold" | "roam" | "flex";
@@ -19,9 +11,7 @@ export const ROLE_ORDER: ProRole[] = ["exp", "jungle", "mid", "gold", "roam", "f
 
 export interface ProPlayer {
   slug: string;
-  /** Name shown in the latest covered tournament. */
   name: string;
-  /** Liquipedia page title, when the page exists. */
   page: string | null;
   tournaments: { tournament: string; team: string; role: ProRole | null; status: "sub" | "former" | null }[];
 }
@@ -29,7 +19,7 @@ export interface ProPlayer {
 export interface ProTeam {
   slug: string;
   name: string;
-  /** Roster per tournament, player slugs in the source's order (starters first). */
+  /** Starters first. */
   tournaments: { tournament: string; players: string[] }[];
 }
 
@@ -39,7 +29,7 @@ export interface ProGame {
   winner: 1 | 2;
   duration: string | null;
   team1Side: "blue" | "red" | null;
-  /** In lane order; site slugs, or the source name when the hero is not recognized. */
+  /** In lane order; the source name when the hero is not recognized. */
   picks: [string[], string[]];
   bans: [string[], string[]];
   /** Only when a substitution makes them differ from the match's. */
@@ -50,7 +40,6 @@ export interface ProMatch {
   tournament: string;
   stage: string | null;
   date: string | null;
-  /** Team slugs. */
   teams: [string, string];
   score: [number, number] | null;
   winner: 1 | 2;
@@ -74,13 +63,10 @@ export const proMatches = data.matches;
 export const proUpdatedAt = data.updatedAt;
 export const playerBySlug = new Map(proPlayers.map((p) => [p.slug, p]));
 export const teamBySlug = new Map(proTeams.map((t) => [t.slug, t]));
-/** Team names as the tournament pages show them → team page. */
 export const teamSlugByName = new Map(proTeams.map((t) => [t.name, t.slug]));
 
-/** Players of a game: the game's own lineups, or else the match's. */
 export const gameLineups = (m: ProMatch, g: ProGame): Lineups => g.lineups ?? m.lineups;
 
-/** A draft credits heroes to players only when its five picks are entered. */
 const fullDraft = (picks: string[]) => picks.length === 5;
 
 export interface HeroLine {
@@ -92,13 +78,10 @@ export interface HeroLine {
 export interface PlayerLine {
   player: string;
   tournament: string;
-  /** Team the player last played for in this tournament. */
   team: string;
   games: number;
   wins: number;
-  /** Matches where the source names the player MVP. */
   mvps: number;
-  /** Most played first. */
   heroes: HeroLine[];
 }
 
@@ -106,10 +89,6 @@ function sortHeroes(heroes: Map<string, HeroLine>): HeroLine[] {
   return [...heroes.values()].sort((a, b) => b.games - a.games || b.wins - a.wins || a.slug.localeCompare(b.slug));
 }
 
-/**
- * Games, wins, MVPs and heroes of each player, per tournament. Pure: the
- * pages call it over the whole file once, the tests over a few matches.
- */
 export function playerLines(matches: ProMatch[]): PlayerLine[] {
   const lines = new Map<string, Omit<PlayerLine, "heroes"> & { heroes: Map<string, HeroLine> }>();
   const lineOf = (player: string, tournament: string, team: string) => {
@@ -152,49 +131,33 @@ export function playerLines(matches: ProMatch[]): PlayerLine[] {
 
 const allLines = playerLines(proMatches);
 
-/** A player gets a page once they have played a covered game. */
 export const playedSlugs = new Set(allLines.filter((l) => l.games > 0).map((l) => l.player));
 export const hasPlayerPage = (slug: string) => playedSlugs.has(slug);
 
-/** A team gets a page once it has played a covered match. */
 const teamsPlayed = new Set(proMatches.flatMap((m) => m.teams));
 export const hasTeamPage = (slug: string) => teamsPlayed.has(slug);
 
 export const rate = (wins: number, games: number) => (games ? (wins / games) * 100 : null);
 
-/** Role of a player in a tournament, as the roster gives it. */
 export function roleIn(player: ProPlayer, tournament: string): ProRole | null {
   return player.tournaments.findLast((t) => t.tournament === tournament)?.role ?? null;
 }
 
-// ─────────────────────────────────────────────────────────────
-// Tournament
-// ─────────────────────────────────────────────────────────────
-
-/** Players of a tournament with at least one game. */
 export function tournamentPlayers(tournament: string): PlayerLine[] {
   return allLines.filter((l) => l.tournament === tournament && l.games > 0);
 }
 
-/** Whether the tournament has player statistics to show. */
 export const hasPlayerStats = (tournament: string) => allLines.some((l) => l.tournament === tournament && l.games > 0);
-
-// ─────────────────────────────────────────────────────────────
-// Player
-// ─────────────────────────────────────────────────────────────
 
 export interface PlayerProfile {
   player: ProPlayer;
-  /** Latest team and role. */
   team: ProTeam | null;
   role: ProRole | null;
   games: number;
   wins: number;
   mvps: number;
   heroes: HeroLine[];
-  /** Latest tournament first. */
   tournaments: (PlayerLine & { turn: Tournament; role: ProRole | null })[];
-  /** Latest first, with the heroes the player played. */
   matches: { match: ProMatch; side: 0 | 1; heroes: { hero: string | null; won: boolean }[] }[];
 }
 
@@ -244,27 +207,19 @@ export function playerProfile(slug: string): PlayerProfile | null {
   };
 }
 
-// ─────────────────────────────────────────────────────────────
-// Team
-// ─────────────────────────────────────────────────────────────
-
 export interface TeamRecord {
   turn: Tournament;
-  /** Series won, lost; games won, lost. */
   series: [number, number];
   games: [number, number];
-  /** Players listed for this tournament, starters first, with their games. */
   roster: { player: ProPlayer; role: ProRole | null; status: "sub" | "former" | null; games: number }[];
   champion: boolean;
 }
 
 export interface TeamProfile {
   team: ProTeam;
-  /** Latest tournament first. */
   records: TeamRecord[];
   series: [number, number];
   games: [number, number];
-  /** Latest first. */
   matches: ProMatch[];
 }
 

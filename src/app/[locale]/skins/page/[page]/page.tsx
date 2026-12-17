@@ -5,7 +5,6 @@ import { readPage } from "@/lib/pager";
 import { metaSkins, pagesSkins, Skins } from "../../content";
 import { NotFoundPage } from "@/components/not-found-page";
 
-/** Pages 2 and beyond of the gallery, rendered on first request then cached. */
 type Params = { params: Promise<{ locale: Locale; page: string }> };
 
 export function generateStaticParams() {

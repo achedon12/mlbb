@@ -8,11 +8,7 @@ import { trackEvent } from "@/lib/analytics";
 import { enable, disable, stateCurrent, sync, type NotificationState } from "@/lib/push-client";
 import { cn } from "@/lib/utils";
 
-/**
- * Patch notifications for favourites: the toggle of the favourites
- * list and the bell on hero pages. The feature stays invisible as long as the
- * server lacks its keys, and permission is only requested on click.
- */
+/** Invisible while the server lacks its keys; permission is only requested on click. */
 
 type State = NotificationState | "loading";
 
@@ -25,9 +21,8 @@ const MESSAGES: Partial<Record<State, string>> = {
 };
 
 /**
- * Passes every favourites change on to the server when this browser is
- * subscribed. Mount it wherever favourites change, even without a toggle: without
- * a subscription, it is only a read of local storage.
+ * Mount wherever favourites change: without a subscription it is only a local
+ * storage read.
  */
 export function useNotificationSync(favourites: readonly string[]) {
   const locale = useLocale();
@@ -138,11 +133,7 @@ export function NotificationToggle({ favourites }: { favourites: readonly string
   );
 }
 
-/**
- * Compact bell, next to a hero page's favourite button. It acts on the
- * notifications of all favourites, not just this hero. The status message
- * only appears after a click, on its own line at the end of the row.
- */
+/** Acts on the notifications of all favourites, not just this hero. */
 export function NotificationBell({ favourites }: { favourites: readonly string[] }) {
   const t = useT();
   const { state, busy, error, toggle } = useNotifications(favourites);

@@ -1,24 +1,12 @@
 import { isIP } from "node:net";
 
 /**
- * The caller's address, as far as it can be trusted.
- *
- * Each reverse proxy in front of the server appends the address it received
- * the connection from to `X-Forwarded-For`; whatever comes before those
- * entries was written by the caller and proves nothing. The left-most entry,
- * the one usually read, is therefore the easiest to forge. The trustworthy
- * one is counted from the right: with `TRUSTED_PROXY_HOPS` proxies (1, the
- * nginx in front of the container), it is the entry that many places from
- * the end.
- *
- * `X-Real-IP` is not read: nothing guarantees that a proxy overwrote it
- * rather than passing on the caller's own value. Next's proxy has no access
- * to the socket's address either, so without a usable header the address is
- * unknown (`null`) rather than guessed.
+ * Proxies append to `X-Forwarded-For`, so the trustworthy entry is counted from the right (`TRUSTED_PROXY_HOPS`).
+ * `X-Real-IP` is not read: nothing guarantees a proxy overwrote it. Without a usable header: `null`, never a guess.
  */
 const DEFAULT_HOPS = 1;
 
-/** Read at runtime: the hosting can change without a rebuild. A bad value falls back to the default. */
+/** Read at runtime: the hosting can change without a rebuild. */
 export function trustedProxyHops(): number {
   const raw = process.env.TRUSTED_PROXY_HOPS?.trim();
   if (!raw) return DEFAULT_HOPS;

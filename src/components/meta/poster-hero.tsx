@@ -4,14 +4,7 @@ import { BadgeTier, Score } from "@/components/ui";
 import type { Tier } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-/**
- * What a Meta poster says about its hero: why it is there (`kicker`, the one
- * small label of the screen), its name in giant slanted capitals, its tier
- * crest and the one big figure, a second figure outlined beside it.
- *
- * `figure` and `second` are drawn for the eye; `label` is the sentence a
- * screen reader hears instead, a bare number meaning nothing out of sight.
- */
+/** `label` is what a screen reader hears instead of the bare figures. */
 export function PosterHero({
   href,
   kicker,

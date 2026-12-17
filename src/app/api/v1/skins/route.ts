@@ -4,18 +4,12 @@ import { heroGallery } from "@/lib/hero-skins";
 import { newest, rarityOfRank } from "@/lib/skin-catalog";
 import { releasedSkins } from "@/lib/skin-catalog-server";
 
-/**
- * Newest released skins, most recent first: the release calendar's order
- * (original skins and announced ones left out, dated at least to the month).
- * `?limit=` caps the list (20 by default, 100 at most).
- */
 // Reads `?limit=`: a static response would ignore it.
 export const dynamic = "force-dynamic";
 
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 100;
 
-/** The full artwork reads better large than the shop portrait; the portrait otherwise. */
 function artwork(hero: string, id: string, fallback: string | null): string | null {
   const h = heroesBySlug.get(hero);
   const skin = h ? heroGallery(h).skins.find((s) => s.id === id) : undefined;

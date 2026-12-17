@@ -1,9 +1,8 @@
 import { cn } from "@/lib/utils";
 
 /**
- * The look of form controls, shared by the dashboard and the admin panels.
- * Apart from any component: a server component that imports a constant from
- * a "use client" module gets a reference, not the text.
+ * Kept outside any component: a server component importing a constant from a
+ * "use client" module gets a reference, not the text.
  */
 
 /** A select or text field: 16 px text (no zoom on phones), 44 px tall. */

@@ -1,12 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/**
- * The strategy planner: heroes placed from the side panel, moved with the
- * keyboard, arrows drawn on the map, a history with Ctrl+Z / Ctrl+Y, and the
- * whole plan kept in the address fragment (`#plan=`). Elements are found by
- * their accessible names, never by how the board is drawn.
- */
-
 const URL = "/fr/tools/strategy-planner";
 
 const board = (page: Page) => page.getByRole("group", { name: /carte du plan/i });

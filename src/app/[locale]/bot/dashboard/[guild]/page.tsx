@@ -25,11 +25,6 @@ import { cn } from "@/lib/utils";
 
 type Params = { params: Promise<{ locale: Locale; guild: string }> };
 
-/**
- * One server's dashboard: its settings form and its delivery health. The
- * bot is asked first whether this user may manage this server; then for its
- * channels and roles, which feed the pickers.
- */
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -81,13 +76,11 @@ export default async function GuildPage({ params }: Params) {
   let lists: Awaited<ReturnType<typeof guildChannels>>;
   let granted: Awaited<ReturnType<typeof grantableRoles>>;
   let emojis: BotEmoji[];
-  // Throttled per account and address (see `dashboardReadAllowed`).
   if (!(await dashboardPageAllowed(user.id))) return message(t("pages.botDashboard.unreachable"));
   try {
     allowed = await canManage(config, id, user.id);
     if (!allowed) return message(t("pages.botDashboard.notAllowed"));
-    // Which roles this user may hand out: the auto-role pickers offer only those.
-    // The server's emojis feed the role menu pickers: without them (an older bot), none offered.
+    // Emojis feed the role menu pickers: an older bot sends none.
     [lists, granted, emojis] = await Promise.all([
       guildChannels(config, id),
       grantableRoles(config, id, user.id),
@@ -110,8 +103,7 @@ export default async function GuildPage({ params }: Params) {
   if (!guild || guild.leftAt) return message(t("pages.botDashboard.notAllowed"));
   const view = settingsView(guild.id, guild.settings);
   const menus = menuRows.map(roleMenuView);
-  // A menu set up by another manager who can no longer give its roles is
-  // paused (the bot refuses every click): asked live, for a few managers at most.
+  // A menu whose author can no longer give its roles is paused: asked live, for a few managers at most.
   const grantsBy = new Map<string, ReadonlySet<string>>([[user.id, granted.grantable]]);
   const others = [...new Set(menus.map((m) => m.configuredBy))].filter((u) => u !== user.id).slice(0, 3);
   for (const [other, grants] of await Promise.all(
@@ -129,7 +121,6 @@ export default async function GuildPage({ params }: Params) {
           kind: "on" as const,
           text: t("pages.botUI.statusCount", { on: menus.filter((m) => roleMenuStatus(m) !== "draft").length, total: menus.length }),
         };
-  // Temporary voice: attention when the bot lacks a permission it needs or a hub is gone.
   const hubs = guild.tempVoiceHubs.map(tempVoiceHubView);
   const voiceIds = new Set(lists.voiceChannels.map((c) => c.id));
   const tempVoiceState = !hubs.length

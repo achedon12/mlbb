@@ -8,18 +8,7 @@ import "@/components/meta/meta.css";
 import type { LabelsTier, RowTier } from "./tier-lines";
 import { PeekItem, type LabelsPeek, type PeekDict } from "./tier-peek";
 
-/**
- * The heroes of an open tier, as cards: the tall portrait first, the name in
- * the display face, the win rate as the card's figure (its week's move in
- * ally blue or enemy red), ban and pick beside it, the editorial note under.
- *
- * Client component for the same weight reason as `TierLines`: only the
- * values travel in the page data, and the markup carries named classes
- * (`meta.css`), not the same utilities thirty times.
- *
- * The whole card opens the hero page; the button in its corner opens the
- * hero's preview (`PeekItem`), when the page sends one.
- */
+/** Client component for the same weight reason as `TierLines`. */
 export function TierTiles({
   rows,
   labels,
@@ -41,7 +30,6 @@ export function TierTiles({
             <Link href={`/heroes/${l.slug}`} className="tt-card" data-track="Hero opened" data-track-name={l.slug}>
               <span className="tt-art">
                 {portrait ? (
-                  // 100 × 162 CSS pixels at most; the optimiser sends the 2x.
                   <LightImage src={portrait} alt="" width={100} height={162} immediate={start + i < 6} />
                 ) : (
                   <i aria-hidden className="tt-initials">

@@ -3,9 +3,7 @@ import { log } from "../log.js";
 
 /**
  * The bot's status line, under its name in the member list and on its
- * profile: the first thing a curious member reads. It rotates between a
- * few lines, all in English (a presence is the same for every server):
- * where to start, the daily game, and how many servers use the bot.
+ * profile: the first thing a curious member reads.
  */
 
 export const PRESENCE_INTERVAL_MS = 5 * 60 * 1000;

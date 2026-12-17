@@ -1,40 +1,24 @@
 import generatedEvolution from "@/data/game/evolution.json";
 import type { MeasuredRank } from "./measured-ranks";
 
-/**
- * Trend of a hero's rates: daily series over thirty days per rank, win rate
- * by match duration, and a long history accumulated from one sync to the
- * next. Read only by the hero page: the file stays out of pages that do not
- * need it.
- */
+/** Only the hero page reads this: the file stays out of pages that do not need it. */
 
-/** Daily rates aligned on a start date; a missing day is null. */
 export interface SeriesRate {
   start: string;
   winRate: (number | null)[];
   banRate: (number | null)[];
   pickRate: (number | null)[];
-  /**
-   * First day actually measured day by day, when the series starts with
-   * spread-out weeks (interpolated values). A computation that needs
-   * measurements, not a curve, must ignore the days before.
-   */
+  /** Days before are interpolated from weekly averages: a computation needing measurements must ignore them. */
   measuredSince?: string;
 }
 
-/**
- * History as stored: the latest days day by day, older weeks as averages
- * (see compactHistory, scripts/measures.mjs).
- * `weeks.start` is a Monday, one point every seven days.
- */
+/** Older weeks are stored as averages (see compactHistory, scripts/measures.mjs); `weeks.start` is a Monday. */
 export interface HistoryStored extends SeriesRate {
   weeks?: SeriesRate;
 }
 
-/** Win rate over a match duration bucket, in minutes. */
 export interface BucketDuration {
   from: number;
-  /** Absent for the last, open-ended bucket ("20 min and more"). */
   to: number | null;
   winRate: number;
 }
@@ -52,14 +36,7 @@ const numberDay = (date: string) => Math.round(Date.parse(`${date}T00:00:00Z`) /
 const dateOfDay = (n: number) => new Date(n * DAY).toISOString().slice(0, 10);
 const MEASURES = ["winRate", "banRate", "pickRate"] as const;
 
-/**
- * Turns a compacted history back into a daily series. Each weekly average is
- * placed in the middle of its week (the Thursday), and the days between two
- * known points are interpolated, up to the first day measured day by day: the
- * curve stays continuous, with no gap or step. The series starts on the first
- * Thursday — nothing is extrapolated — and the recent part is returned as is.
- * A history without weeks is already daily.
- */
+/** Weekly averages sit on their Thursday, days between are interpolated; nothing is extrapolated before the first. */
 export function spreadHistory(stored: HistoryStored): SeriesRate {
   const { weeks, ...daily } = stored;
   if (!weeks?.winRate.length) return daily;
@@ -76,8 +53,6 @@ export function spreadHistory(stored: HistoryStored): SeriesRate {
     measuredSince: daily.start,
   };
   for (const m of MEASURES) {
-    // Known points, as day numbers: the Thursdays of the measured weeks, then
-    // the first measured day of the daily part, which joins the two.
     const known = weeks[m].flatMap((v, k) => (v === null ? [] : [[monday + 7 * k + 3, v] as const]));
     const k = daily[m].findIndex((v) => v !== null);
     if (k >= 0) known.push([first + days + k, daily[m][k]!]);
@@ -102,11 +77,7 @@ export const durationOf = (slug: string) => E.duration[slug] ?? {};
 export const historyOf = (slug: string): SeriesRate | null =>
   E.history[slug] ? spreadHistory(E.history[slug]) : null;
 
-/**
- * First day the site's history covers, all heroes together (the date the
- * hero pages give as "since"), or null before the first measure. The API
- * only serves thirty days: everything before them is kept by the site.
- */
+/** The API only serves thirty days: everything before is kept by the site. */
 export function historyStart(): string | null {
   let first: string | null = null;
   for (const slug of Object.keys(E.history)) {

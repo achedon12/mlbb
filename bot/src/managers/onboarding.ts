@@ -8,19 +8,8 @@ import { classifyError, errorLabel } from "./poster.js";
  * Welcome onboarding, in any server that turns it on: a newcomer is greeted
  * with three pickers (languages, lanes, rank) giving them self-assignable
  * roles. The same pickers can be posted for everyone (`/community panel`).
- *
- * The roles are the bot's own: created in that server when missing, with
- * no permission, and remembered by id on the site (`onboardingRoles`), so a
- * role an admin renamed or recoloured is kept, never created twice. A role
- * that already exists under the exact same name is adopted instead of
- * duplicated. They are deliberately named apart from the linked roles
- * (verified rank and lane from the member's MLBB card, kept by another part
- * of the bot): a self-declared rank must never pass for a verified one.
- *
- * Before any change, the same checks as the role menus apply
- * (`checkGuildRoles`: Manage Roles, below the bot, not managed, no
- * dangerous permission), so an admin giving one of these roles a moderation
- * permission stops the bot from handing it out.
+ * Named apart from the linked roles: a self-declared rank must never pass
+ * for a verified one.
  */
 
 export const ONBOARDING_GROUPS = ["lang", "lane", "rank"] as const;
@@ -85,12 +74,7 @@ export interface RolePlan {
   create: OnboardingRoleSpec[];
 }
 
-/**
- * Pure: which of these specs have a role in the server. The remembered id
- * first, whatever the role is called now (an admin's rename is kept); then a
- * role of exactly the spec's name, not already used for another spec; the
- * rest are to create.
- */
+/** Pure: which of these specs have a role in the server. */
 export function planRoles(specs: readonly OnboardingRoleSpec[], remembered: Readonly<Record<string, string>>, existing: readonly ExistingRole[]): RolePlan {
   const byId = new Set(existing.map((r) => r.id));
   const plan: RolePlan = { ids: {}, adopted: [], create: [] };

@@ -1,22 +1,13 @@
 /**
- * What's new in the bot, newest first. Each entry is posted once, by
- * itself, in every server's default channel (see `announcements.ts`): only
- * the newest, within 30 days of its date, and never again for the same
- * version.
- *
- * Adding one: bump `version` in bot/package.json (a test keeps the two
- * equal) and write one to six short lines, in English (the bot's only
- * language), about what people can now do. A release without anything
- * new for them needs no entry.
+ * Only the newest entry is posted, once, within 30 days. Adding one: bump bot/package.json's version (a test
+ * keeps them equal).
  */
 export interface BotUpdate {
-  /** The bot's version, from bot/package.json. */
   version: string;
-  /** YYYY-MM-DD. */
   date: string;
-  /** The page the message opens, without the language. */
+  /** Without the language. */
   url: string;
-  /** Keyed `en`: the payload's shape from when the bot spoke several languages, which stored posts still have. */
+  /** Keyed `en`: the shape from when the bot spoke several languages, which stored posts still have. */
   items: { en: string[] };
 }
 

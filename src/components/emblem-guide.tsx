@@ -11,16 +11,8 @@ import { DexSays } from "@/components/mascot";
 import motion from "@/components/catalogue-motion.module.css";
 
 /**
- * Emblem guide.
- *
- * The six emblems open the page, large: choosing one is choosing a role.
- * Below, the talents, attributes and spells as aligned rows, each with its
- * icon on a night tile. A card grid forced a zigzag scan of the page to
- * compare two talents; aligned, they read in a single sweep.
- *
- * The chosen role does not filter, it orders: what you don't pick stays
- * visible, dimmed. Hiding it would deprive the reader of the comparison that
- * justifies their choice.
+ * The chosen role orders, it does not filter: the rest stays visible, dimmed,
+ * for comparison.
  */
 function textEmb(t: (k: string) => string, key: string, field: string, fallback: string | undefined) {
   const k = `emblemData.${key}.${field}`;
@@ -54,7 +46,6 @@ export function EmblemGuide({
 
   return (
     <div>
-      {/* ── The emblems, large: picking one is picking a role ─────────────── */}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div className="min-w-0">
           <h2 className="type-subtitle text-chalk-100">{t("emblemsUI.yourRole")}</h2>
@@ -120,7 +111,6 @@ export function EmblemGuide({
 
       <div aria-hidden className="eclat-rule my-10 sm:my-14" />
 
-      {/* ── Content ──────────────────────────────────────────────────── */}
       <div className="min-w-0 space-y-12 sm:space-y-16">
         <Section
           title={t("emblemsUI.talents")}

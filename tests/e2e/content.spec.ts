@@ -1,16 +1,7 @@
 import { expect, test, type ConsoleMessage } from "@playwright/test";
 import { PAGES, PLACEHOLDER, BROKEN_VALUE } from "../../scripts/smoke-check-rules.mjs";
 
-/**
- * Content checks in a real browser, on the pages of the smoke check table
- * marked `browser`. `scripts/smoke-check.mjs` reads the server HTML of the
- * whole table; this spec looks at what the page becomes once hydrated: the
- * text a visitor reads, the title after client navigation code ran, and any
- * console or page error during load (a hydration mismatch shows up there).
- *
- * Only static paths: discovered ones (compare pairs, latest patch) are left to
- * the smoke check, which reads the sitemap.
- */
+/** Hydrated content of the smoke check pages marked `browser`; a hydration mismatch shows up as a console error. */
 
 /** English and French for every page; the other languages on the pages that list them. */
 const BROWSER_LOCALES = ["en", "fr"];
@@ -21,10 +12,7 @@ const targets = PAGES.filter((page) => page.browser && !page.discover).flatMap((
     .map((locale) => ({ path: `/${locale}${page.path}`, allowed: page.allowedPlaceholders ?? [] })),
 );
 
-/**
- * A resource from another origin that fails to load (a remote image, say) is
- * not a regression of the site itself: only same-origin failures count.
- */
+/** Only same-origin load failures are regressions of the site. */
 function isThirdPartyResourceFailure(message: ConsoleMessage, origin: string): boolean {
   if (!/^Failed to load resource/i.test(message.text())) return false;
   const url = message.location().url;

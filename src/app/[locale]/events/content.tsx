@@ -24,14 +24,8 @@ import { pageCount, pageHref, paging, slicePage } from "@/lib/pager";
 import { cn } from "@/lib/utils";
 
 const PATH = "/events";
-/** Months detailed in the timeline; older ones stay one click away, in the index. */
 const TIMELINE_MONTHS = 12;
-/**
- * Months per page of the timeline. A detailed month is one full screen of a
- * phone — its StarLight skin, its Collector skins and every other release —
- * so twelve of them ran thirteen screens on their own. Two keep the section
- * around two, the other ten one link away.
- */
+/** A detailed month is a full phone screen: two per page. */
 const BY_PAGE = 2;
 
 export const PATH_EVENTS = PATH;
@@ -54,10 +48,8 @@ function description(locale: Locale): string {
   });
 }
 
-/** Months of the timeline, the ones the pages are cut out of. */
 export const monthsTimeline = () => eventMonths().filter((m) => m.month < currentMonth).slice(0, TIMELINE_MONTHS);
 
-/** How many pages the timeline holds, for the routes to prerender them. */
 export const pagesEvents = () => pageCount(monthsTimeline().length, BY_PAGE);
 
 export function metaEvents(locale: Locale, page = 1): Metadata {
@@ -89,7 +81,6 @@ export function Events({ locale, page = 1 }: { locale: Locale; page?: number }) 
   const view = paging(recent.length, page, BY_PAGE);
   const timeline = slicePage(recent, view.page, BY_PAGE);
   const latest = past[0];
-  // The poster: this month's StarLight artwork, else the latest month's.
   const posterArt =
     [thisMonth, latest].flatMap((m) => (m ? [...m.starlight, ...m.collector] : [])).map(eventArt).find(Boolean) ?? null;
   const link = "font-semibold text-gold-400 transition-colors hover:text-gold-500";
@@ -112,10 +103,6 @@ export function Events({ locale, page = 1 }: { locale: Locale; page?: number }) 
       </span>
     );
 
-  /*
-   * A month of the timeline: its title over a band of its StarLight artwork,
-   * then its skins. No frame: the band and the space around set it apart.
-   */
   const monthBlock = (m: EventMonth, status: MonthStatus) => {
     const art = [...m.starlight, ...m.collector].map(eventArt).find(Boolean) ?? null;
     return (
@@ -264,16 +251,11 @@ export function Events({ locale, page = 1 }: { locale: Locale; page?: number }) 
                 <li key={m.month}>{monthBlock(m, "past")}</li>
               ))}
             </ol>
-            {/* Real addresses: the older months open without a line of
-                JavaScript, and each one keeps its own page in the index below. */}
             <Pager paging={view} href={(n) => pageHref(PATH, null, n)} t={t} className="justify-start" />
           </section>
         )}
 
-        {/* Every month ever measured, as links. Two and a half screens of
-            chips at the foot of the page: folded, they stay in the document —
-            a closed `<details>` keeps its content, crawlers included — and
-            one tap away. */}
+        {/* Folded, the links stay in the document: a closed `<details>` keeps its content. */}
         <section id="all-months" className="scroll-mt-24">
           <h2 className="sr-only">{t("pages.events.allMonthsTitle")}</h2>
           <Foldable label={t("pages.events.allMonthsTitle")}>
@@ -304,8 +286,6 @@ export function Events({ locale, page = 1 }: { locale: Locale; page?: number }) 
           </Foldable>
         </section>
 
-        {/* Method and sources, where a method note belongs: available to
-            whoever wants to challenge a date, out of the way of the rest. */}
         <section id="sources" className="scroll-mt-24">
           <h2 className="sr-only">{t("pages.events.aboutTitle")}</h2>
           <Foldable label={t("pages.events.aboutTitle")}>

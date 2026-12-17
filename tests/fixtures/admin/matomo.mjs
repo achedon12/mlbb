@@ -1,8 +1,4 @@
-/**
- * Answers in the shape of Matomo's Reporting API (format=json), with made-up
- * figures. Shared by the unit tests and by the mock server of the admin's
- * browser tests. Never recorded from the real instance.
- */
+/** Made-up answers in the shape of Matomo's Reporting API, never recorded from the real instance. */
 
 const DAY = 86_400_000;
 const daysOf = (date) => {

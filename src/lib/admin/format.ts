@@ -1,7 +1,7 @@
 import { isLocale, LOCALE_INTL, LOCALE_NAME, type Locale } from "@/i18n/config";
 import type { T } from "@/i18n/translations";
 
-/** Numbers, dates and names of the admin panels, in the page's language. Times are UTC, and say so. */
+/** Times are UTC, and say so. */
 export function adminFormat(locale: Locale) {
   const intl = LOCALE_INTL[locale];
   const number = new Intl.NumberFormat(intl, { maximumFractionDigits: 0 });
@@ -27,7 +27,6 @@ export function adminFormat(locale: Locale) {
     number: (n: number) => number.format(n),
     decimal: (n: number) => decimal.format(n),
     percent: (n: number) => percent.format(n),
-    /** Shortened from 100,000 up, for the tiles. */
     tile: (n: number) => (n >= 100_000 ? compact.format(n) : number.format(n)),
     ms: (n: number) => `${number.format(n)} ms`,
     megabytes: (n: number) => unit(n, "megabyte"),
@@ -54,14 +53,12 @@ export function adminFormat(locale: Locale) {
     fullDay: date({ day: "numeric", month: "short", year: "numeric" }),
     time: date({ hour: "2-digit", minute: "2-digit" }),
     moment: date({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }),
-    /** Site languages by their own name, Discord's (en-US…) by the browser's. */
     language: (code: string) => (isLocale(code) ? LOCALE_NAME[code] : name(language, code)),
     country: (code: string) => name(region, code.toUpperCase()),
   };
 }
 export type AdminFormat = ReturnType<typeof adminFormat>;
 
-/** Axis and tooltip labels of a chart's buckets. */
 export function bucketLabels(keys: string[], bucket: "hour" | "day" | "week", f: AdminFormat, t: T) {
   const at = (key: string) => new Date(bucket === "hour" ? `${key}:00:00Z` : `${key}T00:00:00Z`);
   return {

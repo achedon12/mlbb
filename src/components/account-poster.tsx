@@ -2,14 +2,8 @@ import Image from "next/image";
 import { Breadcrumb, type Crumb } from "@/components/breadcrumb";
 
 /**
- * Opening of a player's page — their own account, their public profile — as
- * a poster: an official artwork behind, night closing in from the left and
- * the foot, the slow gold glow of the home stage, then the player's picture
- * in a bevelled gold frame beside their name in the display face. On a phone
- * the picture and the name share the first line; the facts and actions wrap
- * under them.
- *
- * A server component: everything it gets is data or already-rendered nodes.
+ * Opening poster of a player's page (own account or public profile). Server
+ * component.
  */
 export function AccountPoster({
   name,
@@ -34,8 +28,8 @@ export function AccountPoster({
   actions?: React.ReactNode;
   children?: React.ReactNode;
   /**
-   * A picture from an address `next/image` is not configured for (Discord's
-   * CDN): drawn by a plain `<img>`, the server having checked the address.
+   * For hosts `next/image` is not configured for (Discord's CDN); the server
+   * has checked the address.
    */
   plainAvatar?: boolean;
 }) {

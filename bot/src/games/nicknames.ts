@@ -1,17 +1,6 @@
 /**
- * Stylish nickname generator.
- *
- * No font is installed on the player's device: each "style" is a set of other
- * Unicode characters that look like Latin letters (mathematical alphanumeric
- * symbols, circled letters, full-width forms...). Only ASCII letters and
- * digits are converted; everything else (accents, spaces, symbols, other
- * scripts) is kept as typed, so the tool never mangles what the player wrote.
- *
- * Pure module with no browser dependency, so it is tested as is.
- *
- * Port of the site's `src/lib/nicknames.ts`: a nickname styled in Discord must
- * be the one the site gives, and `tests/nicknames.test.ts` compares both on
- * every style. Change the site's file first, then mirror it here.
+ * Stylish nickname generator. Port of the site's `src/lib/nicknames.ts`,
+ * compared by `tests/nicknames.test.ts`: change the site's file first.
  */
 
 /** Available styles, in display order. */
@@ -43,10 +32,8 @@ export type Style = (typeof STYLES)[number];
 
 /**
  * Contiguous block of characters: first code point of the capitals, the
- * lowercase letters and the digits. `exceptions` fills the holes of the
- * mathematical block: a dozen letters already existed elsewhere (h, B, C...
- * in Letterlike Symbols) and their slot in the block is reserved, hence empty;
- * looking them up there would render a box.
+ * lowercase letters and the digits. `exceptions` fills the reserved (empty)
+ * slots of the mathematical block, which would render a box.
  */
 interface Range {
   upper: number;
@@ -209,8 +196,7 @@ export const INPUT_MAX = 32;
  * Characters stripped from the input: controls, invisible format characters
  * (zero-width spaces, direction marks, joiners), private use, unassigned code
  * points, and the "fake blanks" used for invisible nicknames (Hangul fillers,
- * blank Braille pattern...). A nickname copied from the page must contain
- * nothing the player cannot see.
+ * blank Braille pattern...).
  */
 // The class lists lone code points (Hangul fillers next to each other), not a
 // combined character: the rule's warning does not apply.

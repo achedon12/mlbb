@@ -8,10 +8,7 @@ import { NotFoundPage } from "@/components/not-found-page";
 
 type Params = { params: Promise<{ locale: Locale; rank: string }> };
 
-// Rendered on demand outside the prerendered values: frozen parameters send an
-// unknown one down Next's internal no-fallback path, which answers 404 but logs
-// `NoFallbackError` every time a crawler tries an address that does not exist.
-// The page checks the value itself and renders the 404 page: the same 404, quietly.
+// Not frozen: an unknown value would log `NoFallbackError` on every hit; the page renders the 404 itself.
 export const dynamicParams = true;
 
 export function generateStaticParams() {

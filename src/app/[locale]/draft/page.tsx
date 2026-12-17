@@ -30,7 +30,6 @@ import { metaByRank, simulationHeroes } from "@/lib/simulation-catalog";
 import { RANKS_CLASSES } from "@/lib/tier-list";
 import { cn } from "@/lib/utils";
 
-/** Description built from data: covered heroes, measurement date and patch. */
 function descriptionDraft(locale: Locale): string {
   const t = createT(locale);
   return t("pages.seo.draft.simulatorDescription", { n: allHeroes.length, date: longDate(locale), v: patchCurrent.version });
@@ -49,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   });
 }
 
-/** Order of the sources in the list: the [n] references of the rules point to it. */
+/** Order of the sources: the [n] references of the rules point to it. */
 const SOURCE_KEYS = Object.keys(SOURCES) as SourceKey[];
 
 function SourceRefs({ keys, t }: { keys: SourceKey[]; t: T }) {
@@ -70,7 +69,6 @@ function SourceRefs({ keys, t }: { keys: SourceKey[]; t: T }) {
   );
 }
 
-/** A format's table, step by step: side, ban or pick, count. */
 function StepList({ steps, t }: { steps: Step[]; t: T }) {
   return (
     <ol aria-label={t("pages.draft.rules.order")} className="mt-4 flex flex-wrap gap-1.5">
@@ -93,7 +91,6 @@ function StepList({ steps, t }: { steps: Step[]; t: T }) {
   );
 }
 
-/** Header links, sized like a button: they sit on the title line from `sm` up. */
 const actionClass =
   "bevel-sm inline-flex min-h-11 items-center border border-night-700 px-3 py-2 text-sm font-semibold text-gold-400 transition-colors hover:border-gold-500/60 hover:text-gold-500";
 
@@ -106,8 +103,7 @@ export default async function DraftPage({ params }: { params: Promise<{ locale: 
     path: "/draft",
     category: "GameApplication",
   });
-  // The `heroData` catalog stays on the server: damage labels leave
-  // already resolved, as for the team analyzer.
+  // The `heroData` catalog stays on the server: damage labels leave resolved.
   const damage = (key: TypeDamage) => heroLabel(t, "damage", key) ?? key;
   const heading2 = "font-heading text-2xl font-bold text-chalk-100";
   const heading3 = "font-heading text-lg font-bold text-chalk-100";
@@ -144,7 +140,6 @@ export default async function DraftPage({ params }: { params: Promise<{ locale: 
           />
         </ExtendMessages>
 
-        {/* -- Format rules, sources and reading key, folded away ------- */}
         <Foldable id="rules" label={t("pages.draft.methodTitle")} className="mt-12">
           <div className="space-y-6">
             <div>

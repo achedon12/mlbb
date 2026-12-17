@@ -12,11 +12,7 @@ import { plural } from "@/lib/player-format";
 import { cn } from "@/lib/utils";
 import { refusal, send } from "./request";
 
-/**
- * The small actions under a post: upvote, report, and the author's own
- * edit and delete. Kept quiet - text buttons on one line - so a long thread
- * reads as text, not as a toolbar.
- */
+/** Text buttons on one line so a long thread reads as text, not a toolbar. */
 
 export const QUIET = "inline-flex min-h-11 items-center gap-1.5 px-1 text-sm text-chalk-400 transition-colors hover:text-chalk-100 disabled:opacity-60";
 

@@ -35,13 +35,9 @@ import type { Lane, Tier } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 /**
- * Team composition analysis.
- *
- * Up to five heroes, with no fixed position; all computation comes from
- * `lib/composition`. The catalogue ships with the page, the chosen rank's
- * measures separately (`/composition/<rank>.json`), once per visit. Team and
- * rank go through the URL (`?h=…&rang=…`), read after mount: the page stays
- * static, and a composition is shared by its link.
+ * All computation comes from `lib/composition`; rank measures load separately
+ * (`/composition/<rank>.json`). Team and rank live in the URL, read after mount
+ * so the page stays static.
  */
 
 /** Requests already started, per rank: coming back to a rank reloads nothing. */
@@ -93,9 +89,8 @@ export function TeamAnalysis({
 
   const bySlug = useMemo(() => new Map(heroes.map((h) => [h.slug, h])), [heroes]);
 
-  // Server and first hydration start from an empty team (identical, so no
-  // mismatch); only after mount do we adopt ?h= and ?rang=, then every change
-  // is written back to the URL.
+  // Server and first hydration start from an empty team (no mismatch); ?h= and
+  // ?rang= are adopted after mount, then written back.
   const rise = useRef(false);
   useEffect(() => {
     if (!rise.current) {
@@ -377,7 +372,6 @@ function Results({
           </dl>
         </div>
 
-        {/* ── Warnings ───────────────────────────────────────────────── */}
         <div>
           <h3 className={heading3}>{t("teamUI.alerts.title")}</h3>
           {alerts.length > 0 ? (
@@ -405,7 +399,6 @@ function Results({
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          {/* ── Lanes and roles ──────────────────────────────────────── */}
           <Card>
             <h3 className={heading3}>{t("teamUI.lanesRoles")}</h3>
             <ul className="mt-3 space-y-1.5">
@@ -449,7 +442,6 @@ function Results({
             </ul>
           </Card>
 
-          {/* ── Profile: damage and in-game ratings ──────────────────── */}
           <Card>
             <h3 className={heading3}>{t("teamUI.profile")}</h3>
             {damage.physicalShare !== null && (
@@ -507,7 +499,6 @@ function Results({
 
         {measures ? (
           <>
-            {/* ── Match duration ─────────────────────────────────────── */}
             <div>
               <h3 className={heading3}>{t("teamUI.duration")}</h3>
               {curve ? (
@@ -540,7 +531,6 @@ function Results({
             </div>
 
             <div className="grid gap-6 lg:grid-cols-2">
-              {/* ── Synergies ─────────────────────────────────────────── */}
               <div>
                 <h3 className={heading3}>{t("teamUI.synergies")}</h3>
                 <p className="mt-1 text-sm text-chalk-500">{t("teamUI.synergiesIntro")}</p>
@@ -575,7 +565,6 @@ function Results({
                 )}
               </div>
 
-              {/* ── Threats ───────────────────────────────────────────── */}
               <div>
                 <h3 className={heading3}>{t("teamUI.threats")}</h3>
                 <p className="mt-1 text-sm text-chalk-500">{t("teamUI.threatsIntro")}</p>
@@ -622,7 +611,6 @@ function Results({
         )}
       </section>
 
-      {/* ── Picks for the open lanes ─────────────────────────────────── */}
       {analysis.suggestions.length > 0 && (
         <section aria-labelledby="complete-title">
           <h2 id="complete-title" className="font-heading text-2xl font-bold text-chalk-100">

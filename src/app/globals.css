@@ -1,17 +1,7 @@
 @import "tailwindcss";
 
-/*
- * Visual direction: "the battle, writ large" (docs/design-brief.md, rules in
- * docs/design-system.md).
- *
- * Night backgrounds, MLBB gold for what matters, ally blue for what wins and
- * enemy red for what loses, chalk for text. The game's interface lends its
- * bevel cut, its gold and its skill flash ("éclat"); the official artwork,
- * shown large, does the rest. No other colour, except the tier and rarity
- * colours, which are information.
- */
+/* Visual direction: docs/design-brief.md, rules in docs/design-system.md. */
 @theme {
-  /* Night: the three grounds of the brief, plus two lines drawn from them. */
   --color-night-950: #06080f;
   --color-night-900: #0b1020;
   --color-night-850: #0f1529;
@@ -19,30 +9,24 @@
   --color-night-700: #1f2847;
   --color-night-600: #2e3a5f;
 
-  /* MLBB gold: 400 is the gold, 600 its dark side; 300 lights a hover. */
   --color-gold-300: #ffd87a;
   --color-gold-400: #f5c451;
   --color-gold-500: #e2ab38;
   --color-gold-600: #c8901e;
 
-  /* Ally blue: buffs, rises, what wins (6:1 on night). */
+  /* Ally blue: buffs, rises, what wins. */
   --color-azure-300: #80b3ff;
   --color-azure-400: #3d8bff;
   --color-azure-500: #3d8bff;
   --color-azure-600: #2a6fd6;
 
-  /* Enemy red: nerfs, drops, bans (5.9:1 on night). */
+  /* Enemy red: nerfs, drops, bans. */
   --color-blood-300: #ff8080;
   --color-blood-400: #ff4d4d;
   --color-blood-500: #ff4d4d;
   --color-blood-600: #d93636;
 
-  /*
-   * Legacy aliases. "Emerald" meant "good" across the site (rises, strong
-   * against, buffs): it is now the ally blue, so no page carries a green the
-   * palette does not have. Discord's blurple sat too close to violet: the
-   * invitations take the ally blue as well.
-   */
+  /* Legacy aliases: "emerald" (good) and Discord's blurple now map to the ally blue. */
   --color-emerald-300: #80b3ff;
   --color-emerald-400: #3d8bff;
   --color-emerald-500: #3d8bff;
@@ -51,7 +35,6 @@
   --color-blurple-500: #3d8bff;
   --color-blurple-600: #2a6fd6;
 
-  /* Chalk: 100 is the text, 400 the secondary text. */
   --color-chalk-100: #eef2fb;
   --color-chalk-200: #d7deec;
   --color-chalk-300: #bac4da;
@@ -59,7 +42,6 @@
   --color-chalk-500: #8691ae;
   --color-chalk-600: #6d7895;
 
-  /* Tiers: information, so they keep colours of their own. */
   --color-tier-splus: #ff7a3d;
   --color-tier-s: #f5c451;
   --color-tier-a: #3d8bff;
@@ -70,14 +52,8 @@
 /* Kept whole (`static`): the CSS files of the components read these too. */
 @theme static {
   /*
-   * Per-use colours. Tailwind looks `text-gold-400` up in `--text-color-*`
-   * before `--color-*` (same for borders, rings, outlines): the gold, blue
-   * and red keep ONE bright value for fills (`bg-gold-400`, gradients), and
-   * the light theme deepens only what is drawn as text or as a line on a
-   * pale ground. In the dark theme both are the same colour.
-   *
-   * `text-night-950/900` is ink on a bright fill (gold button, tier crest):
-   * it never turns light, whatever the theme.
+   * Per-use colours: Tailwind reads `--text-color-*` before `--color-*`, so fills keep
+   * one bright value while the light theme deepens only text and lines.
    */
   --text-color-night-950: #06080f;
   --text-color-night-900: #0b1020;
@@ -126,26 +102,14 @@
 }
 
 @theme {
-  /* Condensed faces: Barlow upright for headings and labels, Saira slanted for display. */
   --font-heading: var(--heading-font), "Arial Narrow", system-ui, sans-serif;
   --font-display: var(--display-font), var(--heading-font), "Arial Narrow", system-ui, sans-serif;
   --font-body: var(--body-font), system-ui, -apple-system, sans-serif;
 }
 
 /*
- * The light theme ("paper"): follows the system (`prefers-color-scheme`),
- * unless the visitor forced a theme in the footer (`data-theme` on <html>,
- * written before the first paint by the script of src/lib/theme.ts).
- *
- * Never a glaring white: a warm off-white ground, cards a notch lighter,
- * text in dark slate rather than black, muted beige lines. The gold stays
- * bright as a fill (with dark ink on it) and turns to a deep amber as text.
- * Contrasts (WCAG): chalk-100 13.8:1, chalk-400 6.3:1, chalk-500 5.3:1,
- * gold text 5.3:1, blue text 5.4:1, red text 5.8:1 on the ground.
- *
- * The block is written twice (system preference, forced choice): keep both
- * identical — tests/unit/theme.test.ts checks it, and that `.scheme-dark`
- * restores the dark values of @theme above.
+ * Light theme: follows the system unless `data-theme` forces one (src/lib/theme.ts).
+ * Written twice (system, forced): keep both identical, tests/unit/theme.test.ts checks it.
  */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
@@ -268,11 +232,8 @@
 
 :root {
   color-scheme: dark;
-  /* How dark a drop shadow is: full in the dark theme, softer on paper. */
   --shadow-strength: 1;
-  /* How much of a data colour (`.ink`) is kept as text: all of it on the night. */
   --ink-strength: 100%;
-  /* The game's lane icons are pale blue, drawn for the night: deepened on paper. */
   --lane-icon-filter: none;
 }
 
@@ -281,22 +242,15 @@
   .ink {
     color: color-mix(in srgb, var(--ink) var(--ink-strength), #1d2433);
   }
-  /* Served as is or through the image optimiser (`/_next/image?url=%2Fvisuels%2Flanes%2F…`). */
+  /* Served as is or through the image optimiser. */
   img:is([src*="/visuels/lanes/"], [src*="visuels%2Flanes%2F"]) {
     filter: var(--lane-icon-filter);
   }
 }
 
-/*
- * Always dark: an area that sets light text over official artwork (hero
- * posters, page banners, art tiles) keeps the night palette in both themes,
- * so its gradients still darken the art behind the words. Same values as
- * @theme above.
- */
-/* In the base layer: a utility on the same element (its own text colour) still wins. */
+/* Always dark: light text over official artwork keeps the night palette in both themes. */
 @layer base {
   .scheme-dark,
-  /* The art tiles drawn by CSS classes: names over a portrait. */
   .hero-tile-art,
   .art-tile,
   .arcade-card,
@@ -373,11 +327,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/*
- * Barlow Condensed has no Cyrillic or Thai letters, and Inter no Thai: the
- * script's own condensed face comes first, so a heading keeps one face for
- * its Latin words (hero names) as well.
- */
+/* Barlow Condensed lacks Cyrillic and Thai, Inter lacks Thai: the script's own face comes first. */
 :root:lang(ru) {
   --font-heading: var(--heading-font-cyrillic), var(--heading-font), "Arial Narrow", system-ui, sans-serif;
   --font-display: var(--display-font-cyrillic), var(--display-font), "Arial Narrow", system-ui, sans-serif;
@@ -386,11 +336,10 @@ body {
 :root:lang(th) {
   --font-heading: var(--heading-font-thai), var(--heading-font), "Segoe UI", system-ui, sans-serif;
   --font-display: var(--display-font-thai), var(--display-font), "Segoe UI", system-ui, sans-serif;
-  /* Inter for Latin, Noto Sans Thai for the Thai script. */
   --font-body: var(--body-font), var(--body-font-thai), system-ui, -apple-system, sans-serif;
 }
 
-/* In the base layer, so that a heading's own utilities (the display face) win. */
+/* In the base layer, so that a heading's own utilities win. */
 @layer base {
   h1, h2, h3, h4 {
     font-family: var(--font-heading);
@@ -398,10 +347,7 @@ body {
   }
 }
 
-/*
- * Visible keyboard focus: an offset golden ring. A bevelled shape clips
- * anything drawn outside it, so its ring is drawn inside instead.
- */
+/* A bevelled shape clips anything drawn outside it, so its ring is drawn inside. */
 :focus-visible {
   outline: 2px solid var(--outline-color-gold-400);
   outline-offset: 2px;
@@ -410,11 +356,7 @@ body {
   outline-offset: -3px;
 }
 
-/*
- * The bevel cut: ONE rule for the whole site. Top-right and bottom-left
- * corners cut at 45°, never rounded; only the size of the cut changes with
- * the size of the shape (`--cut`).
- */
+/* The bevel cut, one rule for the whole site: only the size of the cut varies (`--cut`). */
 @utility bevel {
   --cut: 0.75rem;
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
@@ -430,14 +372,6 @@ body {
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
 }
 
-/*
- * Page container, the one width of the whole site.
- *
- * Wide (100rem, 1600px) with gutters that grow with the screen: from 1rem on
- * a phone to 3rem on a large monitor. What must not stretch inside it (a
- * paragraph, a form, a card) caps its own width; the container itself only
- * keeps the page off the edges of a very wide screen.
- */
 @utility page-wrap {
   width: 100%;
   max-width: 100rem;
@@ -445,11 +379,7 @@ body {
   padding-inline: clamp(1rem, 0.4rem + 2.4vw, 3rem);
 }
 
-/*
- * The éclat: a slanted blade of light, the site's only luminous effect. It
- * separates sections and marks the active element. `gold-rule`, its old
- * name, draws the same blade wherever pages still use it.
- */
+/* `gold-rule` is the old name of `eclat`, still used by some pages. */
 @utility eclat {
   background: linear-gradient(90deg, var(--color-gold-600), var(--color-gold-300) 45%, #fff3cf 60%, var(--color-gold-400) 75%, transparent);
   clip-path: polygon(0.4rem 0, 100% 0, calc(100% - 0.4rem) 100%, 0 100%);
@@ -459,7 +389,7 @@ body {
   clip-path: polygon(0.4rem 0, 100% 0, calc(100% - 0.4rem) 100%, 0 100%);
 }
 
-/* Heavy extra-condensed, slanted like the wordmark (the browser slants Saira, which has no italic), always in capitals: hero names and big titles. */
+/* The browser slants Saira, which has no italic. */
 @utility display-caps {
   font-family: var(--font-display);
   font-style: italic;
@@ -470,7 +400,6 @@ body {
 }
 
 @layer components {
-  /* ── Type scale (fixed): giant · section · subtitle · text ───────────── */
   .type-giant {
     @apply display-caps;
     font-size: clamp(5rem, 1.5rem + 12vw, 9rem);
@@ -488,10 +417,6 @@ body {
     line-height: 1.15;
   }
 
-  /*
-   * The score figure: very large, condensed, gold. One per screen; the
-   * secondary figure beside it is outlined, not filled.
-   */
   .score {
     font-family: var(--font-display);
     font-style: italic;
@@ -506,11 +431,6 @@ body {
     -webkit-text-stroke: 1.5px var(--text-color-gold-400);
   }
 
-  /*
-   * The blade under an element: hidden at rest, it slides in under the
-   * hovered element and stays under the active one (aria-current,
-   * aria-selected, `.is-active`).
-   */
   .eclat-under {
     position: relative;
   }
@@ -536,7 +456,6 @@ body {
     opacity: 1;
   }
 
-  /* Section divider: a hairline with the blade at its start. */
   .eclat-rule {
     position: relative;
     height: 1px;
@@ -553,10 +472,6 @@ body {
     clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%);
   }
 
-  /*
-   * Tier crest: a bevelled shield, coloured by tier, the letter in heavy
-   * italic. `data-tier` picks the colour.
-   */
   .crest {
     --cut: 30%;
     display: inline-grid;
@@ -592,7 +507,6 @@ body {
   .crest[data-tier="B"] { --crest: var(--color-tier-b); }
   .crest[data-tier="C"] { --crest: var(--color-tier-c); color: var(--color-chalk-100); }
 
-  /* ── Buttons: primary gold, secondary outlined; both press in on click. ── */
   .btn {
     @apply bevel-sm inline-flex min-h-11 select-none items-center justify-center gap-2 px-5 font-heading text-base font-bold uppercase tracking-wide;
     transition: background-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.1s;
@@ -618,10 +532,6 @@ body {
     box-shadow: inset 0 0 0 1px var(--border-color-gold-400);
   }
 
-  /*
-   * Cards: a bevelled night surface, no frame. A card that is a link lifts
-   * 2 px on hover and the blade passes under it.
-   */
   .card {
     @apply bevel bg-night-900 p-5;
   }
@@ -629,10 +539,6 @@ body {
     @apply bevel bg-night-900 transition-[translate,background-color] duration-200 hover:-translate-y-0.5 hover:bg-night-850;
   }
 
-  /*
-   * Hero tile: the bevelled portrait with its key figure in gold over it.
-   * The portrait zooms 3 % inside its frame on hover.
-   */
   .hero-tile {
     @apply relative block transition-[translate] duration-200 hover:-translate-y-0.5;
   }
@@ -647,12 +553,7 @@ body {
   }
 }
 
-/*
- * The affiche's one strong moment: on arrival the artwork slides very
- * slightly and the name comes in on the slant. Transforms only — the name is
- * painted from the first frame, so it never holds the page's largest paint
- * back. Nothing moves on scroll.
- */
+/* Transforms only: the name is painted from the first frame, so it never delays the LCP. */
 @keyframes affiche-art {
   from {
     transform: scale(1.05) translateX(1.5%);
@@ -678,17 +579,7 @@ body {
   }
 }
 
-/*
- * Article styling.
- *
- * Handwritten rather than using the typography plugin: the site has only one
- * article template, and it avoids one more dependency.
- *
- * A phone screen is narrow, so a paragraph takes twice the lines it takes on
- * a laptop and the air between them counts double: the leading and the gaps
- * tighten a notch below `sm`, which is a screen off a long article, and go
- * back to their full value as soon as there is room.
- */
+/* Article styling, handwritten rather than the typography plugin (one template). */
 .prose-mlbb {
   line-height: 1.6;
   color: var(--color-chalk-300);
@@ -728,14 +619,6 @@ body {
   font-size: 0.9em;
 }
 
-/*
- * Patch notes taken from the wiki.
- *
- * They come with many headings, nested lists and balance
- * tables. Untreated, everything looks alike and the page
- * becomes unreadable: headings therefore reuse the golden rule of the site's
- * sections, and tables sit in their own scroll area.
- */
 .prose-mlbb h2 {
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--color-night-700);
@@ -778,7 +661,6 @@ body {
   color: var(--color-chalk-100);
   font-weight: 600;
 }
-/* A heading targeted by an anchor must not stick under the fixed header. */
 .prose-mlbb :is(h2, h3, h4)[id] {
   scroll-margin-top: 5rem;
 }
@@ -791,7 +673,6 @@ body {
   }
 }
 
-/* Mobile drawer: it slides up from the bottom of the screen. */
 @keyframes slide-up {
   from {
     transform: translateY(100%);
@@ -806,7 +687,6 @@ body {
   }
 }
 
-/* Discord invitation: it rises a few pixels, not the whole screen. */
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -823,27 +703,16 @@ body {
   }
 }
 
-/*
- * Long lists (heroes, tier list, items): the browser only computes the
- * style and layout of an element as it approaches the screen. The actual
- * size is remembered once the element has been displayed.
- */
 .offscreen {
   content-visibility: auto;
   contain-intrinsic-size: auto 5rem;
 }
 
-/*
- * Tier list rows. The same utilities were repeated over 132 rows,
- * in the HTML then in the page data: 150 KB of class attributes per
- * rank. Named once here, they weigh nothing anymore. The components layer
- * lets one-off utilities (accent, arrows) win.
- */
+/* Tier list rows: utilities named once here instead of repeated over 132 rows in HTML and page data. */
 @layer components {
   .tier-row {
     @apply bevel-sm flex flex-wrap items-center gap-x-3 gap-y-2 border border-night-700/70 bg-night-900/60 p-2.5 transition-colors hover:border-gold-500/60 sm:flex-nowrap;
   }
-  /* Deferred rendering of off-screen rows (see .offscreen), without a class on each row. */
   .tier-rows > li {
     content-visibility: auto;
     contain-intrinsic-size: auto 5rem;
@@ -869,7 +738,6 @@ body {
   .tier-row-icon {
     @apply bevel-sm size-10 shrink-0 bg-night-800 object-cover;
   }
-  /* A row's rate: label above, value below, the first one (win) in gold. */
   .tier-row-rates > div {
     @apply w-12 text-right sm:w-14;
   }
@@ -887,19 +755,7 @@ body {
   }
 }
 
-/*
- * Tables that turn into cards (`CardsTable`), and the statistics table built
- * on top of them. Same rule as the tier list: cells have no class, the table
- * carries its own. 133 rows no longer repeat their utilities in the HTML and
- * in the page data.
- *
- * A wide table on a 390 px screen used to be put in a horizontal scroller:
- * the reader dragged sideways to see a win rate. Below `sm` the rows become
- * cards — the row heading on its own line, each figure labelled by its
- * column, through `data-label` — and the column headings, which are the sort
- * buttons, become a wrapping row of chips above them. One markup, one server
- * render, no data written twice.
- */
+/* Tables that turn into cards below `sm` (`CardsTable`): cells carry no class, the table does. */
 @layer components {
   .cards-table {
     @apply w-full border-collapse text-sm tabular-nums;
@@ -929,12 +785,6 @@ body {
     @apply py-10 text-center text-chalk-500;
   }
 
-  /*
-   * Below `sm`, `.cards-table-cards` turns the rows into cards. A table of
-   * four short columns fits a 390 px screen as it is and keeps its rows —
-   * cards would cost height for nothing; a table of seven does not, and this
-   * is where it pays off.
-   */
   @media (width < 40rem) {
     .cards-table-cards,
     .cards-table-cards > thead,
@@ -944,7 +794,6 @@ body {
     .cards-table-cards > tbody > tr > :is(th, td) {
       @apply block;
     }
-    /* The column headings keep being the sort buttons; they line up as chips. */
     .cards-table-cards > thead {
       @apply bg-transparent;
     }
@@ -954,19 +803,12 @@ body {
     .cards-table-cards > thead > tr > th {
       @apply bevel-sm border border-night-700 px-2 py-1 text-left;
     }
-    /* A card: the row heading on its own line, then the figures packed on
-       the lines below, each behind the name of its column. They wrap as
-       needed, so three short times take one line where five rates take two —
-       a fixed grid would have given every table the height of the widest. */
     .cards-table-cards > tbody > tr {
       @apply bevel-sm mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 border border-night-700/70 bg-night-900/60 px-2.5 py-2;
     }
     .cards-table-cards > tbody > tr:hover > * {
       @apply bg-transparent;
     }
-    /* The row heading takes a line of its own only when the figures cannot
-       fit beside it: a hero and three rates read on two lines, a hero and
-       five rates on three. */
     .cards-table-cards > tbody > tr > th {
       @apply min-w-0 max-w-full shrink p-0 text-left;
       flex: 0 1 auto;
@@ -978,8 +820,6 @@ body {
       content: attr(data-label);
       @apply text-[0.65rem] uppercase tracking-wide text-chalk-500;
     }
-    /* Decoration the figures of the row already say, or a column too many
-       for the width: dropped on a phone, in both variants. */
     .cards-table .cards-table-wide {
       @apply hidden;
     }
@@ -992,9 +832,6 @@ body {
     .cards-table-cards > tbody > tr.cards-table-empty > td::before {
       content: none;
     }
-    /* The admin panels' tables mix names, states and reasons, and sort by a
-       form: the headings (not buttons there) go, the row's name takes its
-       own line, and each value sits under its label, on two columns. */
     .admin-panel .cards-table-cards > thead {
       @apply sr-only;
     }
@@ -1027,7 +864,6 @@ body {
   .stats-table tbody th small {
     @apply flex items-center gap-1 text-[0.65rem] uppercase tracking-wide text-chalk-500;
   }
-  /* Emblem of the main role, before the roles it names. */
   .stats-table tbody th small img {
     @apply size-3.5 shrink-0 object-contain;
   }
@@ -1058,7 +894,6 @@ body {
     stroke-linejoin: round;
     stroke-linecap: round;
   }
-  /* The drawing stretches horizontally; the stroke keeps its thickness. */
   .stats-table svg path {
     vector-effect: non-scaling-stroke;
   }
@@ -1094,7 +929,7 @@ body {
   }
 }
 
-/* ── Dex, the mascot (src/components/mascot.tsx) ───────────────────────── */
+/* ── Dex, the mascot (src/components/mascot.tsx) ── */
 @layer components { .dex { display: inline-block; position: relative; flex: none; } }
 .dex img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 14px rgb(0 0 0 / calc(0.45 * var(--shadow-strength)))); }
 .dex-idle { animation: dex-breathe 3.4s ease-in-out infinite; transform-origin: 50% 100%; }
@@ -1105,13 +940,7 @@ body {
 .dex-bubble { position: relative; max-width: 34rem; padding: 0.875rem 1.125rem; background: var(--color-night-800); border: 1px solid var(--color-night-600); color: var(--color-chalk-200); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
 @media (prefers-reduced-motion: reduce) { .dex-idle { animation: none; } }
 
-/* ══ Community, account, bot and site pages (src/components/stage.tsx) ═══════
- * The stage: the opening of the pages where people meet (forum, account,
- * bot, about…), an official artwork on the right with Dex at its edge. One
- * short entrance for the page's main block, a hover lift on the tiles and a
- * small hop of Dex when it is pointed at. Nothing moves on scroll, nothing
- * moves at all under prefers-reduced-motion.
- */
+/* ══ Community, account, bot and site pages (src/components/stage.tsx) ══ */
 @keyframes stage-rise {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
@@ -1125,12 +954,10 @@ body {
   .stage-dex { animation: stage-dex 0.55s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 }
 
-/* An artwork tile (category, top hero, door): the art zooms 3 % in its frame on hover. */
 .art-tile { position: relative; isolation: isolate; overflow: hidden; }
 .art-tile-img { transition: transform 0.4s ease-out, opacity 0.3s; }
 .art-tile:hover .art-tile-img, .art-tile:focus-visible .art-tile-img { transform: scale(1.03); }
 
-/* Night fields: the one input look of these pages, a bevelled night fill with a gold line on focus. */
 @layer components {
 .field {
   @apply bevel-sm block w-full bg-night-900 px-3.5 text-chalk-100 outline-none transition-shadow placeholder:text-chalk-600;
@@ -1140,7 +967,6 @@ body {
 .field:focus, .field:focus-visible { box-shadow: inset 0 0 0 1px var(--border-color-gold-400); outline: none; }
 }
 
-/* A numbered step (sign-in): the number in the display face inside a small crest. */
 .step-crest {
   --cut: 30%;
   display: inline-grid;
@@ -1160,16 +986,13 @@ body {
 .step-crest[data-state="active"] { background: var(--color-gold-400); color: var(--text-color-night-950); }
 .step-crest[data-state="done"] { background: var(--color-azure-400); color: var(--text-color-night-950); }
 
-/* Editorial pages (about, legal, privacy, contribute, api-doc): a sticky contents rail beside the text. */
 .editorial-rail a[aria-current="true"] { color: var(--text-color-gold-400); }
-/* ══ end of the community, account, bot and site pages ═══════════════════════ */
 
-/* ── Dex's bubbles: pop in after Dex, then float (mascot.tsx, tools.css) ── */
+/* ── Dex's bubbles (mascot.tsx, tools.css) ── */
 .dex-bubble, .game-bubble { transform-origin: 0% 100%; animation: bubble-pop 0.55s cubic-bezier(.2, 1.5, .4, 1) 0.25s both, bubble-float 4.6s ease-in-out 0.9s infinite; }
 .dex-says-right .dex-bubble { transform-origin: 100% 100%; }
 @keyframes bubble-pop { from { opacity: 0; transform: translateY(10px) scale(0.7); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes bubble-float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(-0.4deg); } }
-/* the thought trail: three little bubbles rising from Dex to his bubble */
 .dex-trail { display: inline-flex; flex-direction: column-reverse; align-items: flex-start; gap: 4px; align-self: flex-end; margin-bottom: 0.6rem; flex: none; }
 .dex-says-right .dex-trail { align-items: flex-end; }
 .dex-trail i { display: block; border-radius: 999px; background: var(--color-night-800); box-shadow: inset 0 0 0 1px var(--color-night-600); animation: trail-rise 2.4s ease-in-out infinite both; }
@@ -1181,9 +1004,9 @@ body {
 @keyframes trail-rise { 0% { opacity: 0; transform: translateY(6px) scale(0.6); } 25%, 75% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-6px) scale(0.8); } }
 @media (prefers-reduced-motion: reduce) { .dex-bubble, .game-bubble, .dex-trail i { animation: none; } }
 
-/* ── Dex alive (dex-live.tsx): rising bubbles, click burst, his own tips ── */
+/* ── Dex alive (dex-live.tsx) ── */
 .dex-live { position: relative; display: block; }
-/* layers: float+sway > lean toward the cursor > actions (squash, jump…) > the two faces */
+/* layers: float+sway > lean toward the cursor > actions > the two faces */
 .dex-live .dex-float { position: absolute; inset: 0; display: block; transform-origin: 50% 100%; }
 .dex-live .dex-idle { animation: dex-float 4.2s ease-in-out infinite; }
 .dex-tilt { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; transform: translateX(var(--dex-look, 0)) rotate(var(--dex-lean, 0)) scale(var(--dex-perk, 1)); transition: transform 0.45s cubic-bezier(.3, 1.4, .5, 1); }
@@ -1191,7 +1014,6 @@ body {
 .dex-live-btn { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; }
 .dex-live-btn:focus-visible { outline: 2px solid var(--outline-color-gold-400); outline-offset: 4px; }
 .dex-faces { position: absolute; inset: 0; display: block; transform-origin: 50% 100%; }
-/* Asleep: he curls up, floats slower and little z rise from him. */
 .dex-asleep .dex-idle { animation-duration: 7s; }
 .dex-asleep .dex-rise { display: none; }
 .dex-zzz { position: absolute; z-index: 4; right: 4%; top: 6%; pointer-events: none; }
@@ -1205,10 +1027,8 @@ body {
 .dex-face img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 14px rgb(0 0 0 / calc(0.45 * var(--shadow-strength)))); }
 @keyframes dex-float { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-7px) rotate(1.2deg); } }
 @keyframes dex-breathe-in { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.025, 0.975); } }
-/* his shadow on the ground follows the float */
 .dex-shadow { position: absolute; left: 18%; right: 18%; bottom: -4px; height: 10px; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / calc(0.55 * var(--shadow-strength))), transparent); animation: dex-shadow 4.2s ease-in-out infinite; }
 @keyframes dex-shadow { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(0.8); opacity: 0.5; } }
-/* arrival, the first time he comes into view */
 .dex-live:not(.dex-seen) .dex-float { opacity: 0; }
 .dex-seen .dex-float { animation: dex-drop 0.8s cubic-bezier(.3, 1.2, .5, 1) both, dex-float 4.2s ease-in-out 0.8s infinite; }
 .dex-seen .dex-float:not(.dex-idle) { animation: dex-drop 0.8s cubic-bezier(.3, 1.2, .5, 1) both; }
@@ -1216,7 +1036,6 @@ body {
 @keyframes dex-drop { 0% { opacity: 0; transform: translateY(-36px) scale(0.85, 1.12); } 45% { opacity: 1; transform: translateY(0) scale(0.95, 1.06); } 62% { transform: translateY(0) scale(1.14, 0.86); } 78% { transform: translateY(-6px) scale(0.97, 1.04); } 100% { transform: translateY(0) scale(1, 1); } }
 @keyframes dex-shadow-in { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 0.8; } }
 @media (scripting: none) { .dex-live:not(.dex-seen) .dex-float { opacity: 1; } }
-/* actions: the click jump and the idle fidgets */
 .dex-do-jump { animation: dex-do-jump 0.8s cubic-bezier(.3, .9, .4, 1); }
 @keyframes dex-do-jump { 0% { transform: none; } 14% { transform: scale(1.16, 0.82); } 42% { transform: translateY(-30px) scale(0.9, 1.12) rotate(-7deg); } 62% { transform: translateY(-34px) scale(0.98, 1.02) rotate(4deg); } 80% { transform: translateY(0) scale(1.14, 0.86); } 90% { transform: translateY(-3px) scale(0.97, 1.03); } 100% { transform: none; } }
 .dex-do-hop { animation: dex-do-hop 0.6s cubic-bezier(.3, .9, .4, 1); }
@@ -1227,11 +1046,9 @@ body {
 @keyframes dex-do-look { 0%, 100% { transform: none; } 20%, 40% { transform: translateX(-4px) rotate(-5deg) skewX(2deg); } 60%, 80% { transform: translateX(4px) rotate(5deg) skewX(-2deg); } }
 .dex-do-spin { animation: dex-do-spin 0.9s cubic-bezier(.4, 0, .3, 1); }
 @keyframes dex-do-spin { 0% { transform: none; } 15% { transform: scale(1.08, 0.9); } 50% { transform: translateY(-16px) rotateY(180deg); } 85% { transform: translateY(0) rotateY(360deg) scale(1.08, 0.92); } 100% { transform: rotateY(360deg); } }
-/* he bobs as he speaks */
 .dex-talking:not([class*="dex-do-"]) { animation: dex-talk 0.42s ease-in-out 6; }
 @keyframes dex-talk { 0%, 100% { transform: none; } 50% { transform: translateY(-3px) scale(1.02, 0.98); } }
 .dex-live-bubble { position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 0.5rem); width: max-content; max-width: min(17rem, 70vw); font-size: 0.875rem; line-height: 1.4; text-align: left; translate: -20% 0; pointer-events: none; }
-/* soap bubbles rising from Dex, then popping */
 .dex-rise, .dex-burst { position: absolute; left: 50%; bottom: 62%; width: 0; height: 0; pointer-events: none; z-index: 1; }
 .dex-rise i, .dex-burst i { position: absolute; display: block; border-radius: 999px; background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / 0.85), rgb(61 139 255 / 0.35) 45%, rgb(245 196 81 / 0.15) 70%, transparent 72%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); }
 .dex-rise i { animation: dex-bubble-up 5.5s ease-in infinite; opacity: 0; }
@@ -1251,19 +1068,12 @@ body {
   .dex-rise i, .dex-burst i { opacity: 0; }
   .dex-tilt { transition: none; transform: none; }
 }
-/* livelier bubbles overall */
 @keyframes bubble-float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-7px) rotate(-0.6deg); } }
 
-/* ══ Brand micro-states (src/components/dex-states.tsx, dex-loading.tsx) ═════
- * The small states that make or break the brand: the wait (Dex hopping, a
- * blade sweeping a bevelled track, bevelled skeletons), the confirmations
- * (a bevelled gold flash with Dex's head), and the finishing of the whole
- * site (selection, scrollbars, pointer). Nothing moves under
- * prefers-reduced-motion: the wait is then a still Dex and a still blade.
- */
+/* ══ Brand micro-states (src/components/dex-states.tsx, dex-loading.tsx) ══ */
 @layer base {
   ::selection { background: var(--color-gold-400); color: var(--text-color-night-950); }
-  /* Thin scrollbars, night track and gold thumb (Firefox and Chromium read the standard properties, Safari the pseudo-elements). */
+  /* Firefox and Chromium read the standard properties, Safari the pseudo-elements. */
   html { scrollbar-color: var(--color-gold-600) var(--color-night-950); }
   * { scrollbar-width: thin; scrollbar-color: var(--color-night-600) transparent; }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -1272,15 +1082,12 @@ body {
   ::-webkit-scrollbar-thumb:hover { background: var(--color-gold-600); }
   html::-webkit-scrollbar-thumb { background: var(--color-gold-600); }
   html::-webkit-scrollbar-thumb:hover { background: var(--color-gold-400); }
-  /* Everything clickable says so; what is not available says that too. */
   button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, select:not(:disabled), label:has(> input[type="checkbox"], > input[type="radio"]) { cursor: pointer; }
   button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
-  /* A bevelled button presses in on click, like .btn. */
   button:is(.bevel, .bevel-sm, .bevel-lg):not(:disabled):active { transform: translateY(1px) scale(0.98); }
 }
 
 @layer components {
-/* The wait: Dex hops on his shadow while a blade sweeps the track under the line. */
 .dex-loading { display: flex; align-items: flex-end; gap: 1rem; }
 .dex-loading-dex { position: relative; display: block; flex: none; isolation: isolate; }
 .dex-loading-dex img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 100%; filter: drop-shadow(0 4px 10px rgb(0 0 0 / calc(0.45 * var(--shadow-strength)))); }
@@ -1290,13 +1097,11 @@ body {
 @keyframes dex-loading-hop { 0%, 100% { transform: translateY(0) scale(1.06, 0.94); } 15% { transform: translateY(0) scale(0.96, 1.05); } 50% { transform: translateY(-14px) scale(0.98, 1.03) rotate(-3deg); } 85% { transform: translateY(0) scale(1.08, 0.92); } }
 @keyframes dex-loading-shadow { 0%, 15%, 85%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(0.6); opacity: 0.4; } }
 @keyframes dex-loading-sweep { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
-/* A small inline wait (a button, a status line): three slanted blades lighting up in turn. */
 .brand-spin { display: inline-flex; flex: none; align-items: center; gap: 2px; height: 1em; }
 .brand-spin i { display: block; width: 0.28em; height: 0.85em; background: currentColor; opacity: 0.35; transform: skewX(-18deg); }
 .brand-spin i:nth-child(2) { animation-delay: 0.15s; }
 .brand-spin i:nth-child(3) { animation-delay: 0.3s; }
 @keyframes brand-spin-blade { 0%, 100% { opacity: 0.3; transform: skewX(-18deg) scaleY(0.8); } 40% { opacity: 1; transform: skewX(-18deg) scaleY(1.1); } }
-/* Skeletons: bevelled night shapes the blade passes over, never grey rounded bars. */
 .skeleton { position: relative; display: block; overflow: hidden; background: var(--color-night-800); --cut: 0.45rem; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
 .skeleton::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgb(245 196 81 / 0.09) 45%, rgb(255 243 207 / 0.14) 50%, rgb(245 196 81 / 0.09) 55%, transparent 70%); transform: translateX(-100%); }
 @keyframes skeleton-sweep { to { transform: translateX(100%); } }
@@ -1309,15 +1114,12 @@ body {
 }
 @media (prefers-reduced-motion: reduce) { .dex-loading-track::before { left: 30%; } }
 
-/* Dex's head in a bevelled medallion: the bust of the full pose, zoomed from the top. */
 .dex-head { position: relative; display: inline-block; flex: none; overflow: hidden; background: var(--color-night-900); --cut: 0.3rem; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
 .dex-head img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: scale(1.5) translateY(4%); transform-origin: 50% 0; }
 
-/* A notice where a full Dex would be one too many (a tool under its header's Dex): his head, a line, the next step. */
 .dex-notice { display: flex; align-items: flex-start; gap: 0.875rem; padding: 1rem 1.125rem; background: var(--color-night-900); box-shadow: inset 3px 0 0 var(--color-gold-400); --cut: 0.75rem; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
 .dex-notice-error { box-shadow: inset 3px 0 0 var(--color-blood-400); }
 .dex-notice .dex-head { width: 2.75rem; height: 2.75rem; background: var(--color-night-800); }
-/* A confirmation (copied, saved, voted…) or a small failure: a bevelled flash, gold edge, Dex's head. */
 .brand-flash { display: inline-flex; align-items: center; gap: 0.5rem; max-width: 100%; padding: 0.3rem 0.75rem 0.3rem 0.3rem; font-size: 0.875rem; line-height: 1.3; color: var(--color-chalk-100); background: linear-gradient(90deg, rgb(245 196 81 / 0.16), rgb(245 196 81 / 0.04) 70%), var(--color-night-800); box-shadow: inset 3px 0 0 var(--color-gold-400); --cut: 0.45rem; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
 .brand-flash-error { background: linear-gradient(90deg, rgb(255 77 77 / 0.14), rgb(255 77 77 / 0.03) 70%), var(--color-night-800); box-shadow: inset 3px 0 0 var(--color-blood-400); }
 .brand-flash .dex-head { width: 1.75rem; height: 1.75rem; }
@@ -1328,21 +1130,10 @@ body {
   .brand-flash .dex-head { animation: brand-flash-head 0.6s ease-out 0.2s both; }
 }
 }
-/* ══ end of the brand micro-states ═══════════════════════════════════════════ */
 
-/* ══ Hero page: accent and cinematic poster ══════════════════════════════════
- * (src/components/hero-cinematic.tsx, src/lib/hero-accent.ts)
- *
- * `--hero-accent` is the hero's own colour, taken from its official artwork
- * and held to text contrast on night (hero-accent.ts); it falls back to the
- * gold. It tints the poster's light, the epithet, the lane chips' edge, the
- * gauges and the focus rings of the hero page, nothing else.
- *
- * The poster is built in layers that drift at their own depth with the
- * pointer and the scroll (`--px`, `--py`, `--scroll`, written by
- * PosterParallax): the artwork slowly, the light faster, the name barely.
- * Transforms only. Under prefers-reduced-motion the variables are never
- * written and every layer stays put.
+/*
+ * ══ Hero page (src/components/hero-cinematic.tsx, src/lib/hero-accent.ts) ══
+ * `--px`, `--py`, `--scroll` are written by PosterParallax, never under prefers-reduced-motion.
  */
 .hero-accent { --hero-accent: var(--color-gold-400); }
 .hero-accent :focus-visible { outline-color: var(--hero-accent); }
@@ -1353,7 +1144,6 @@ body {
   transform: translate3d(calc(var(--px) * -14px), calc(var(--scroll) * 16% + var(--py) * -8px), 0) scale(1.08);
   transform-origin: 50% 30%;
 }
-/* The hero's light: two washes of its colour, low left behind the name and high right in the art's sky. */
 .cine-light {
   background:
     radial-gradient(55% 65% at 15% 92%, color-mix(in srgb, var(--hero-accent) 34%, transparent), transparent 72%),
@@ -1362,13 +1152,11 @@ body {
   transform: translate3d(calc(var(--px) * 26px), calc(var(--scroll) * -28px + var(--py) * 14px), 0);
 }
 .cine-vignette { background: radial-gradient(125% 95% at 58% 32%, transparent 48%, rgb(6 8 15 / 0.8) 100%); }
-/* The éclat along the art's foot, in the hero's colour. */
 .cine-edge {
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--hero-accent) 22%, color-mix(in srgb, var(--hero-accent) 40%, #fff) 34%, transparent 70%);
 }
 .cine-name { transform: translate3d(calc(var(--px) * 5px), calc(var(--scroll) * -22px), 0); }
-/* A printed offset in the hero's colour under the giant name: a cut, not a halo. */
 .cine-name h1 { text-shadow: 0.045em 0.045em 0 color-mix(in srgb, var(--hero-accent) 55%, transparent); }
 .cine-chip { box-shadow: inset 0 -2px 0 var(--hero-accent); }
 .gauge-accent { background: var(--hero-accent); }
@@ -1377,7 +1165,7 @@ body {
   .cine-art, .cine-light, .cine-name { will-change: transform; }
 }
 
-/* Revealed one after the other (Cascade): each child's rank in `--i`, a gauge's notches in `--n`. */
+/* Cascade: each child's rank in `--i`, a gauge's notches in `--n`. */
 @keyframes cascade-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes notch-in { from { opacity: 0.15; transform: scaleY(0.3); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -1389,59 +1177,37 @@ body {
   .cascade.is-in .gauge-lit { animation-delay: calc(0.2s + var(--i, 0) * 60ms + var(--n, 0) * 35ms); }
 }
 
-/* The portrait flies from the hero list to the hero page (React's ViewTransition, share="hero-morph"). */
+/* React's ViewTransition, share="hero-morph". */
 ::view-transition-group(.hero-morph) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
-/* ══ end of the hero page ════════════════════════════════════════════════════ */
 
-/* ══ Patch recap, "bilan" (src/app/[locale]/patch-notes/[slug]/bilan) ═════════
- * A story page: each chapter rises into place as it scrolls into view, driven
- * by the scroll itself (no script). Only where the browser has scroll-driven
- * animations, and never under prefers-reduced-motion: the chapters are then
- * simply there. Transforms and opacity only.
- */
+/* ══ Patch recap (src/app/[locale]/patch-notes/[slug]/bilan): scroll-driven, no script ══ */
 @keyframes recap-chapter-in { from { opacity: 0.15; transform: translateY(2.5rem); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .recap-chapter { animation: recap-chapter-in linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
   }
 }
-/* ══ end of the patch recap ══════════════════════════════════════════════════ */
 
-/* ══ Brand stage: motion tokens, figures and the posters' stage ══
- * (docs/design-system.md, "Motion" and "Brand stage"). Kept in one section: the
- * tokens first, then the figures' face, then the stage (glow, Dex).
- * Everything rests under prefers-reduced-motion.
- */
+/* ══ Brand stage: motion tokens, figures and the posters' stage (docs/design-system.md) ══ */
 
-/* Easing curves, as Tailwind tokens (`ease-brand-out`…) and plain variables. */
 @theme {
-  /* Out: a quick start that settles; arrivals, reveals, the poster. */
   --ease-brand-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  /* In-out: slow drifts that loop (the glow). */
   --ease-brand-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  /* Spring: a small overshoot, for Dex and what pops (bubbles, flashes). */
   --ease-brand-spring: cubic-bezier(0.3, 1.4, 0.5, 1);
 
-  /* Figures: Saira's true italic at the extra-condensed width, then the display face. */
   --font-figure: var(--figure-font), var(--font-display);
 }
 
 :root {
-  /* Durations: fast for hovers and presses, base for small entries, slow for the one strong moment. */
   --duration-fast: 150ms;
   --duration-base: 320ms;
   --duration-slow: 650ms;
 }
 
 @layer components {
-  /*
-   * The figures' face: the score and every key figure. Tabular, lining
-   * digits in Saira's own italic (not slanted by the browser), at the
-   * wordmark's extra-condensed width.
-   */
   .score,
   .figure {
     font-family: var(--font-figure);
@@ -1457,7 +1223,6 @@ body {
   }
 }
 
-/* The glow: gold and ally blue, behind the whole poster, drifting slowly. */
 .stage-glow {
   position: absolute;
   inset: 0;
@@ -1480,10 +1245,8 @@ body {
   100% { transform: translate3d(-1%, 2%, 0) scale(1.02); }
 }
 
-/* The blade under the title sweeps in once, after the name. */
 @keyframes stage-blade { from { transform: scaleX(0); } to { transform: none; } }
 
-/* Dex on the stage: a narrow bubble, so the art keeps its sky. */
 .stage-dex .dex-bubble { max-width: 19rem; }
 @media (width < 64rem) {
   .stage-dex .dex-bubble { max-width: 100%; }
@@ -1493,14 +1256,8 @@ body {
   .stage-glow::before { animation: stage-glow 22s var(--ease-brand-in-out) infinite alternate; }
   .stage-blade { transform-origin: left; animation: stage-blade var(--duration-slow) var(--ease-brand-out) 0.3s both; }
 }
-/* ══ end of the brand stage ══════════════════════════════════════════════════ */
 
-/* ══ Home poster ═════════════════════════════════════════════════════════════
- * The home page's first screen (home-hero.tsx): the artwork settles once on
- * arrival (a slow, slight zoom out, transform only), and a dozen sparks glint
- * in place over it. Nothing moves on scroll; all of it rests under
- * prefers-reduced-motion, where the sparks leave.
- */
+/* ══ Home poster (home-hero.tsx) ══ */
 @keyframes home-art {
   from { transform: scale(1.07); }
   to { transform: none; }
@@ -1528,4 +1285,3 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .home-sparks { display: none; }
 }
-/* ══ end of the home poster ═════════════════════════════════════════════════ */

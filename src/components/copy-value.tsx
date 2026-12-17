@@ -4,11 +4,7 @@ import { useEffect, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/**
- * A button that copies a short value (a colour code) to the clipboard and
- * says so for a moment, out loud too (`aria-live`). The labels come from the
- * server page, so the button needs no catalogue of its own.
- */
+/** Labels come from the server page, so the button needs no catalogue. */
 export function CopyValue({ value, label, copiedLabel, className }: {
   value: string;
   /** Accessible name, "Copy #F5C451". */

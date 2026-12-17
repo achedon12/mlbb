@@ -8,9 +8,7 @@ import type { Hero } from "./types";
 
 /**
  * What a social kit visual may name, on the server, and the brand page's
- * defaults. Heroes and skins only with an official artwork the site shows
- * (`illustrations`, `heroGallery`: `shownIllustrations` and
- * `isPublishedArtwork` already applied), never a fan or provisional copy.
+ * defaults.
  */
 
 /** Heroes with at least one official artwork. */

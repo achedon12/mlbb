@@ -14,13 +14,6 @@ import { currentDiscordUser } from "@/lib/bot/session";
 
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<{ login?: string }> };
 
-/**
- * Dashboard home: Discord login, then the servers this user can manage,
- * asked live to the bot (Manage Server in that server, bot present), each a
- * card leading to its settings, and a distinct card to add the bot to
- * another server (the login reads no server list: those cannot be named).
- * Private and dynamic: never indexed, never cached.
- */
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -38,8 +31,6 @@ export default async function DashboardPage({ params, searchParams }: Params) {
   const user = await currentDiscordUser(config);
 
   let guilds: BotGuild[] | null = null;
-  // Throttled per account and address (see `dashboardReadAllowed`): past
-  // the ceiling, the page says the bot is unreachable for a moment.
   if (user && (await dashboardPageAllowed(user.id))) guilds = await manageableGuilds(config, user.id).catch(() => null);
 
   const addCard = (

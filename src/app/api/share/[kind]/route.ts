@@ -5,15 +5,8 @@ import { shareCatalog } from "@/lib/share-catalog";
 import { site } from "@/lib/site";
 
 /**
- * "Partager en image": the branded PNG of a build, a draft, the tier list, a
- * MLBBdle result or a patch recap, 1080 × 1350 or 1200 × 630.
- *
- * Only the site's own data is drawn: the query is checked slug by slug
- * against the catalog (`parseShareRequest`), no URL, picture or free text is
- * read from it. Any other spelling of a valid query is sent to its one
- * canonical address, so each image is drawn and cached once. The data only
- * changes with a deploy: a day in the browser, a week on the shared caches.
- * The `/api` rate limit (`src/proxy.ts`) applies.
+ * Branded share PNGs. Only the site's own data is drawn: the query is checked against the catalog,
+ * and other spellings redirect to the canonical address so each image is cached once.
  */
 export const dynamic = "force-dynamic";
 

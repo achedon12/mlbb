@@ -2,11 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { Client } from "pg";
 import { DATA_DIR, serverEnv } from "./env";
 
-/**
- * Global setup: fills the throwaway database (migrated by the server as it
- * starts) and the data folder. Refuses anything but a database on this
- * machine, as it empties the tables first.
- */
+/** Refuses anything but a database on this machine: it empties the tables first. */
 const DAY = 86_400_000;
 
 export default async function seed() {

@@ -1,34 +1,13 @@
 /**
- * Skin catalogue: one list per hero, from four sources weighed together.
- *
- * - `Module:Skin/data` on the Fandom wiki: ids, rarities, prices, dates. The
- *   richest source, but edited by hand, and it stopped following the game on
- *   5 October 2026: the StarLight skin of November, Kagura's "Feast of
- *   Eternity" and the Naruto collaboration are missing from it.
- * - The "Avatar icons" gallery of each Fandom hero page, still kept up to
- *   date: skin id and name, nothing else (`extractAvatarIcons`).
- * - The Liquipedia gallery of each hero (`Kagura/Gallery`), which lists the
- *   skins of the live game: it confirms a skin is out.
- * - The StarLight and Collector pages of the Fandom wiki, which date each
- *   skin of these series to its month (`scripts/events.mjs`).
- *
- * A skin is listed only once it is out (see `skinRelease` in
- * `release.mjs`): one the hero page shows but no source dates or confirms
- * stays out, like the module's skins marked "Upcoming" or dated "202X".
- *
- * The module's own fields are checked against the other sources on the way:
- * ids against the hero page, dates against the monthly pages and the hero's
- * release, seasons against Liquipedia, and known misspellings. A short table
- * of corrections covers what no rule can tell. Kept apart from `sync.mjs` so
- * the merge can be tested on fixtures.
+ * Skin catalogue merged from the Fandom skin module (rich but stale since October 2026), hero-page
+ * "Avatar icons" galleries (ids), Liquipedia galleries (confirm release) and monthly StarLight/Collector
+ * pages (dates). Only released skins are listed (`skinRelease`); module fields are cross-checked and a
+ * short corrections table covers what no rule can.
  */
 import { normalizeNameSkin } from "./gallery.mjs";
 import { skinRelease } from "./release.mjs";
 
-/**
- * Skins of a Liquipedia hero gallery page: one `{{Skin |name= |type=
- * |availability= }}` template each.
- */
+/** One `{{Skin |name= |type= |availability= }}` template per skin. */
 export function parseLiquipediaSkins(wikitext) {
   const skins = [];
   for (const block of String(wikitext).matchAll(/\{\{\s*Skin\s*\n([\s\S]*?)\n\s*\}\}/gi)) {
@@ -40,12 +19,7 @@ export function parseLiquipediaSkins(wikitext) {
   return skins;
 }
 
-/**
- * Misspellings and variant spellings of the module, fixed in the free text
- * the site shows (availability, label, acquisition): "Avaliable via the Bang
- * Bang Card" (Mathilda's "Arcane Verdict"), "Annual Starlight" next to
- * "Annual StarLight", "Obtain via" next to "Obtained via".
- */
+/** Module misspellings fixed in the shown free text ("Avaliable", "Annual Starlight", "Obtain via"). */
 const TYPOS = [
   [/\bAvaliable\b/g, "Available"],
   [/\bavaliable\b/g, "available"],
@@ -61,18 +35,13 @@ export function fixTypos(value) {
 }
 
 /**
- * Corrections no rule can make, each checked against a source. One applies
- * only while the module still holds the wrong value (`from`): once the wiki
- * is fixed, it does nothing. `to: null` removes a value known to be wrong
- * when the right one is not known.
+ * Corrections no rule can make, each with evidence. Applied only while the module still holds `from`;
+ * `to: null` removes a known-wrong value.
  */
 export const SKIN_CORRECTIONS = [
   {
-    // Basic skin sold since Sora came out (18 December 2025); the module
-    // dates it 18 December 2026. The rule on dates to come fixes it until
-    // that day, this entry keeps it right afterwards.
-    // Evidence: https://liquipedia.net/mobilelegends/Sora/Gallery (Basic,
-    // In-Game Store, 269 diamonds) and https://mobilelegends.fandom.com/wiki/Sora
+    // Sold since Sora's release (18 December 2025); the module says 2026.
+    // Evidence: https://liquipedia.net/mobilelegends/Sora/Gallery
     hero: "sora",
     id: "1312",
     field: "release",
@@ -80,11 +49,8 @@ export const SKIN_CORRECTIONS = [
     to: "2025-12-18",
   },
   {
-    // Season 39 skin dated 18 December 2026, the same wrong year as Sora's
-    // skin above. Its exact date is not documented: no date rather than a
-    // wrong one once 18 December 2026 has passed.
-    // Evidence: https://liquipedia.net/mobilelegends/Balmond/Gallery
-    // ("Ironhide Berserker", Seasonal, availability "Season 39").
+    // Same wrong year as Sora's; exact date unknown, so no date rather than a wrong one.
+    // Evidence: https://liquipedia.net/mobilelegends/Balmond/Gallery ("Ironhide Berserker", Season 39).
     hero: "balmond",
     id: "100210",
     field: "release",
@@ -106,18 +72,10 @@ export function applyCorrections(hero, skin, corrections = SKIN_CORRECTIONS) {
 }
 
 /**
- * Module ids checked against the hero page's "Avatar icons" gallery, whose
- * files carry the game's ids ("Hero1304-icon.png"). When the gallery gives a
- * module skin's id to a skin the module lacks, and lists the module skin
- * under another free id, the module mixed the two up: the gallery's id is
- * kept, and the skin owning the module's id is then added from the gallery
- * like any skin the module lacks.
- *
- * Obsidia's module lists "Imperatrix Arashi" as 1303 and lacks "Magitech
- * Wraith"; the hero page, the StarLight page and the portrait files give 1303
- * to "Magitech Wraith" (StarLight, May 2026) and 1304 to "Imperatrix Arashi".
- *
- * Returns the module list with fixed ids, and the changes `{ name, from, to }`.
+ * Module ids checked against the hero page's "Avatar icons" gallery (game ids in file names). When the
+ * gallery gives a module skin's id to a skin the module lacks and lists the module skin under another free
+ * id, the module mixed them up (Obsidia: "Magitech Wraith" is 1303, not "Imperatrix Arashi"): the
+ * gallery's id wins. Returns the fixed list and the changes `{ name, from, to }`.
  */
 export function reconcileIds(fromModule, gallery = []) {
   const nameById = new Map(gallery.map((a) => [a.id, normalizeNameSkin(a.name)]));
@@ -144,13 +102,8 @@ const seasonOf = (text, pattern) => {
 };
 
 /**
- * Label and acquisition text of a season skin checked against each other:
- * the label "S39" and the text "Season 31" cannot both be right (Balmond's
- * "Ironhide Berserker"). Liquipedia's availability ("Season 39") settles it
- * when it agrees with one of them; otherwise the text, the less structured
- * of the two, is dropped rather than shown against the label.
- *
- * Returns the skin and a description of the change, or null when they agree.
+ * Season label vs acquisition text ("S39" vs "Season 31"): Liquipedia settles it when it agrees with one,
+ * otherwise the less structured text is dropped. Null when they agree.
  */
 export function checkSeason(skin, liquipediaAvailability = null) {
   const label = seasonOf(skin.label, /^S(\d+)$/i);
@@ -189,23 +142,9 @@ function availabilityFrom(liquipedia) {
 }
 
 /**
- * The released skins of each hero, and what the merge did.
- *
- * - `moduleSkins`: `{ slug: Skin[] }`, the normalized module (see
- *   `normalizeSkins` in `sync.mjs`);
- * - `avatars`: `{ slug: { id, name }[] }`, the hero pages' icon galleries;
- * - `liquipedia`: `{ slug: { name, type, availability }[] }`, or null when
- *   Liquipedia did not answer: nothing is confirmed then, the dates decide;
- * - `events`: StarLight and Collector entries `{ hero, skin, id, month,
- *   series }`, `series` being the label to give a skin the module lacks;
- * - `heroes`: the released heroes, whose id is also their default skin's,
- *   and whose `release` tells a wrong year on a skin's date.
- *
- * Returns `skins` (`{ slug: Skin[] }`, each with `released: true`), `added`
- * (skins the module lacks, taken from the hero pages) and `hidden` (skins
- * left out as not released yet), both as `{ hero, id, name }`, and `fixes`,
- * the changes made to the module's fields, `{ hero, id, name, fix }`, for the
- * sync's log.
+ * Released skins per hero, merged from the module, hero-page avatars, Liquipedia (null if it did not
+ * answer: dates decide then), monthly events and the heroes. Returns `skins`, plus `added`, `hidden` and
+ * `fixes` for the sync log.
  */
 export function mergeSkins({ moduleSkins, avatars = {}, liquipedia = null, events = [], heroes, now = Date.now() }) {
   // A series entry, found by skin name, or by id when no other skin has that name.

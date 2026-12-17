@@ -13,13 +13,9 @@ import {
 import { FIELD, HELP, LABEL, Notice, Toggle } from "@/components/bot/dashboard-ui";
 
 /**
- * "Auto-roles" part of a server's settings form: a switch, then up to 3
- * roles for the people who join and up to 3 for the bots added. The roles
- * come from the bot with whether it may give each one, and whether the
- * signed-in manager may (Manage Roles and below their highest role, or
- * owner): the others are listed but disabled, with the reason. The save
- * checks it all again with the bot (`checkAgainstGuild`, `autoRoleWrite`),
- * whatever this page sends.
+ * Roles the bot or the signed-in manager cannot give are listed but disabled,
+ * with the reason. The save re-checks everything with the bot
+ * (`checkAgainstGuild`, `autoRoleWrite`).
  */
 
 export type AutoRolesValue = { roleIds: string[]; botRoleIds: string[] };

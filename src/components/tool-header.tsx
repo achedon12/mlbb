@@ -8,14 +8,8 @@ import { cn } from "@/lib/utils";
 import "./tools.css";
 
 /**
- * Poster header of a tool or game page: the tool's hero artwork across the
- * right of the header, night closing in from the left and the foot where the
- * text sits, the title in the display face and Dex standing at the edge of
- * the art in the tool's pose. The same slots as `PageHeader` (meta, actions,
- * folded details, children), so a page swaps one for the other.
- *
- * Kept short: the tool, not its poster, is what the visitor came for, and it
- * starts within the first screen even on a phone.
+ * Same slots as `PageHeader`, so a page swaps one for the other. Kept short so
+ * the tool starts within a phone's first screen.
  */
 export function ToolHeader({
   path,

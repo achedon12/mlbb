@@ -26,23 +26,11 @@ import { cn } from "@/lib/utils";
 import { visualItem } from "@/lib/build-visuals";
 import { NotFoundPage } from "@/components/not-found-page";
 
-/**
- * Head-to-head page "{a} vs {b}": who wins the duel, rank by rank.
- *
- * Any two known heroes get a page, in alphabetical order of the slugs: the
- * reverse order falls on the 404. Only a selection of the measured duels is
- * offered to engines (`pairsSitemap`); a pair with no measured duel says
- * `noindex, follow`. A plain page, all server components.
- */
+/** Head-to-head page: slugs in alphabetical order, the reverse falls on the 404. */
 
 type Params = { params: Promise<{ locale: Locale; pair: string }> };
 
-// Thousands of pairs in every language: generating them at build time would add
-// gigabytes for pages visited one at a time. Each one is rendered on its
-// first request, then served from the cache until the next deploy (the data
-// only changes through one, so a timed revalidation would re-render identical
-// pages); a pair in reverse order or with an unknown hero falls on the 404
-// (`resolve`).
+// Thousands of pairs per language: rendered on first request rather than at build time.
 export const dynamicParams = true;
 
 export function generateStaticParams() {
@@ -51,7 +39,6 @@ export function generateStaticParams() {
 
 const nameOf = (slug: string) => heroesBySlug.get(slug)?.name ?? slug;
 
-/** The two heroes of a canonical segment, or null. */
 function resolve(pair: string): { a: Hero; b: Hero } | null {
   const p = readPair(pair);
   const a = p?.canonical ? heroesBySlug.get(p.a) : undefined;
@@ -62,7 +49,6 @@ function resolve(pair: string): { a: Hero; b: Hero } | null {
 const contextOf = (t: T, rank: MeasuredRank) =>
   rank === "all" ? t("pages.duos.allRanks") : t("pages.duos.atRank", { rank: t(`measuredRanks.${rank}`) });
 
-/** Duel verdict, shared by the description, the standfirst and the FAQ answer. */
 function verdict(locale: Locale, a: Hero, b: Hero) {
   const t = createT(locale);
   const duels = duelByRank(counters, a.slug, b.slug);
@@ -99,14 +85,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     card: true,
     type: "article",
   });
-  // A pair with no measured duel at any rank is not in the sitemap and has
-  // nothing of its own to show (two hero sheets side by side): `noindex,
-  // follow`, like the paged lists, so engines still follow its hero links.
-  // Measured pairs left out of the sitemap (`pairsSitemap`) stay indexable.
+  // No measured duel: `noindex, follow`, so engines still follow its hero links.
   return ref ? meta : { ...meta, robots: { index: false, follow: true } };
 }
 
-/** A hero's most played build on its main lane, at the requested rank or all ranks. */
 function buildOf(h: Hero, rank: MeasuredRank) {
   const byLane = buildsPlayed[h.slug] ?? {};
   const lane = h.lanes.find((l) => byLane[l]) ?? Object.keys(byLane)[0];
@@ -126,7 +108,6 @@ export default async function VersusPage({ params }: Params) {
   const { duels, ref, sentence } = verdict(locale, a, b);
   const rankRef: MeasuredRank = ref?.rank ?? "all";
 
-  // Win rate by game length: at the verdict's rank when both are measured there.
   const [da, db] = [durationOf(a.slug), durationOf(b.slug)];
   const rankDuration: MeasuredRank | null = da[rankRef] && db[rankRef] ? rankRef : da.all && db.all ? "all" : null;
   const byPhase = rankDuration ? phasesDuel(da[rankDuration], db[rankDuration]) : [];
@@ -148,10 +129,8 @@ export default async function VersusPage({ params }: Params) {
               })
             : t("pages.versus.duration.equal", { a: a.name, b: b.name });
 
-  // Profiles at the verdict's rank: tier list rates and in-game ratings.
   const [sa, sb] = [statsByRank(a.slug)[rankRef], statsByRank(b.slug)[rankRef]];
 
-  // Builds: each one's most played, and the items a rule sets against the other.
   const catalog = new Map(itemsFor(locale).map((o) => [o.slug, o]));
   const englishBonus = new Map(itemsFor("en").map((o) => [o.slug, o.bonus]));
   const counterOf = (h: Hero) => {
@@ -216,7 +195,6 @@ export default async function VersusPage({ params }: Params) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
 
-      {/* ── The versus poster: the two artworks facing each other ──── */}
       <section aria-labelledby="pair-title" className="relative isolate">
         <VersusPoster
           priority
@@ -241,7 +219,6 @@ export default async function VersusPage({ params }: Params) {
                 { name: t("pages.compare.title"), href: "/compare" },
                 {
                   name: title,
-                  // Sibling pages: the first hero's other measured duels.
                   siblings: measuredOpponents(counters, a.slug)
                     .filter((e) => heroesBySlug.has(e.slug))
                     .slice(0, 20)
@@ -268,7 +245,6 @@ export default async function VersusPage({ params }: Params) {
 
       <div className="page-wrap">
       <div className="mx-auto max-w-5xl space-y-14 pb-14 pt-10 sm:space-y-20 sm:pt-14">
-        {/* ── Verdict, rank by rank: the page's one big figure ───────── */}
         <section aria-labelledby="verdict" className="motion-safe:animate-[rise-in_0.45s_ease-out_both]">
           <SectionTitle id="verdict">{question}</SectionTitle>
           {ref ? (
@@ -301,7 +277,6 @@ export default async function VersusPage({ params }: Params) {
           <p className="mt-2 text-xs leading-relaxed text-chalk-500">{t("pages.versus.gapsNote", { a: a.name, b: b.name })}</p>
         </section>
 
-        {/* ── Early or late game ───────────────────────────────────── */}
         {rankDuration && sentenceDuration && (
           <section aria-labelledby="duration">
             <SectionTitle id="duration">{t("pages.versus.duration.title")}</SectionTitle>
@@ -341,8 +316,6 @@ export default async function VersusPage({ params }: Params) {
           </section>
         )}
 
-        {/* ── Profiles ─────────────────────────────────────────────── */}
-        {/* Table only, no radar: the page stays light, and the radar lives in the comparator. */}
         <section aria-labelledby="profiles">
           <SectionTitle id="profiles">{t("pages.versus.profiles", { rank: t(`measuredRanks.${rankRef}`) })}</SectionTitle>
           <div className="max-w-xl">
@@ -388,7 +361,6 @@ export default async function VersusPage({ params }: Params) {
           </div>
         </section>
 
-        {/* ── Builds ───────────────────────────────────────────────── */}
         {builds.some((x) => x.played || x.counter.length > 0) && (
           <section aria-labelledby="builds">
             <SectionTitle id="builds">{t("pages.versus.builds.title")}</SectionTitle>
@@ -430,7 +402,6 @@ export default async function VersusPage({ params }: Params) {
           </section>
         )}
 
-        {/* ── On the same team ─────────────────────────────────────── */}
         {team.length > 0 && (
           <section aria-labelledby="team">
             <SectionTitle id="team">{t("pages.versus.team.title", { a: a.name, b: b.name })}</SectionTitle>
@@ -450,7 +421,6 @@ export default async function VersusPage({ params }: Params) {
           </section>
         )}
 
-        {/* ── Going further ────────────────────────────────────────── */}
         <section aria-labelledby="links">
           <SectionTitle id="links">{t("pages.versus.links.title")}</SectionTitle>
           <ul className="flex flex-wrap gap-2">
@@ -505,7 +475,6 @@ export default async function VersusPage({ params }: Params) {
   );
 }
 
-/** Duel gaps by rank: the net advantage, then what each one loses or gains against the other. */
 function TableDuel({
   t,
   duels,
@@ -556,10 +525,7 @@ function TableDuel({
   );
 }
 
-/**
- * Items inline, by name, linked to the catalog when the item is listed.
- * No icon: thousands of head-to-head pages, each one must stay light.
- */
+/** No icons: thousands of head-to-head pages must each stay light. */
 function ItemList({ items: list }: { items: { name: string; slug: string | null }[] }) {
   return (
     <ul className="mt-2 flex flex-wrap gap-1.5 text-sm text-chalk-100 [&_a]:hover:text-gold-400 [&_li]:bg-night-800 [&_li]:px-2 [&_li]:py-1">

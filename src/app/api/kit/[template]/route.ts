@@ -5,17 +5,8 @@ import { kitCatalog } from "@/lib/social-kit-catalog";
 import { site } from "@/lib/site";
 
 /**
- * The social kit's visuals (brand page, "Kit réseaux sociaux"): a new patch,
- * the patch's top 5, a hero, a skin or a community announcement, square
- * 1080 × 1080, portrait 1080 × 1350 or story 1080 × 1920.
- *
- * Same rules as the share images (`/api/share/<kind>`): the query is checked
- * against the catalog (`parseKitRequest`), an announcement's title is one of
- * the catalogue's messages, no URL, picture or free text is read from it.
- * Any other spelling of a valid query is sent to its one canonical address,
- * so each visual is drawn and cached once. The data only changes with a
- * deploy: a day in the browser, a week on the shared caches. The `/api`
- * rate limit (`src/proxy.ts`) applies.
+ * Social kit visuals. Same rules as `/api/share/<kind>`: the query is checked against the catalog, no
+ * free text is read, and other spellings redirect to the canonical address so each is cached once.
  */
 export const dynamic = "force-dynamic";
 

@@ -11,10 +11,6 @@ import {
 } from "@/i18n/config";
 import { metaLocales, OG_LOCALE } from "@/i18n/seo";
 
-/**
- * The language tables around `LOCALES`: what a browser, a search engine and
- * `Intl` are told about each language.
- */
 describe("site languages", () => {
   it("are URL segments: lowercase, no region", () => {
     for (const l of LOCALES) expect(l).toMatch(/^[a-z]{2,3}$/);

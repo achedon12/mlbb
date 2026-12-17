@@ -1,11 +1,4 @@
-/*
- * A guide's text, on top of the site's article styling (`.prose-mlbb`,
- * globals.css): a guide is an illustrated article, so its section titles
- * take the display face with the éclat under them, its numbered steps show
- * their number as an outlined score figure, and its bullets are small gold
- * blades. Scoped to the guides: news, legal and about pages keep the plain
- * article styling.
- */
+/* Guide styling on top of `.prose-mlbb` (globals.css), scoped to guides only. */
 
 .body:global(.prose-mlbb) h2 {
   margin-top: 3rem;

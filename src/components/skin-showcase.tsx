@@ -8,16 +8,8 @@ import { CURRENCIES, type SkinFull } from "@/lib/skins";
 import { inkStyle } from "@/lib/theme";
 
 /**
- * Skin showcase.
- *
- * A single place where a skin is chosen, and everything follows: the large
- * illustration, the info panel, and even the portrait at the top of the hero
- * page. The chosen skin state is therefore shared between the header and the
- * tab, through this context — otherwise two out-of-sync selectors would be
- * needed.
- *
- * The skin type and join live in `@/lib/skins` and `@/lib/hero-skins`, shared
- * with each hero's gallery.
+ * The chosen skin is shared between the header portrait and the showcase tab
+ * through this context.
  */
 export type { SkinFull };
 
@@ -70,9 +62,8 @@ function useSkin() {
 }
 
 /**
- * The artwork of the hero page's poster. The server renders the default
- * illustration, loaded first; once the visitor picks a skin in the showcase,
- * the poster takes that skin's illustration, in the same frame (no shift).
+ * Server renders the default illustration; a picked skin replaces it in the
+ * same frame (no shift).
  */
 export function ShowcaseArt({
   fallback,
@@ -88,12 +79,7 @@ export function ShowcaseArt({
   return <Image key={source} src={source} alt="" fill priority={!chosen} fetchPriority={chosen ? undefined : "high"} sizes={sizes} className={className} />;
 }
 
-/**
- * Portrait at the top of the hero page.
- *
- * Follows the skin chosen in the showcase. Without a skin or an image, it
- * falls back to the base portrait rather than leaving a hole.
- */
+/** Falls back to the base portrait rather than leaving a hole. */
 export function ShowcasePortrait({
   name,
   portraitDefault,
@@ -142,7 +128,6 @@ export function SkinShowcase({ skins }: { skins: SkinFull[] }) {
 
   return (
     <div>
-      {/* Legend of the rarities present. */}
       <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
         {presentRarities(skins.map((s) => s.rarity)).map((r) => (
           <li key={r.key} className="flex items-center gap-1.5 text-xs text-chalk-500">
@@ -152,11 +137,6 @@ export function SkinShowcase({ skins }: { skins: SkinFull[] }) {
         ))}
       </ul>
 
-      {/*
-        Single panel: the chosen skin's illustration fills the background, the
-        info sits on top. Choosing a skin changes that background — the whole
-        showcase on one surface, with no detached image.
-      */}
       <div className="scheme-dark bevel relative mt-5 overflow-hidden border border-night-700/70">
         {active.illustration ? (
           <Image
@@ -168,9 +148,8 @@ export function SkinShowcase({ skins }: { skins: SkinFull[] }) {
             className="object-cover object-top"
           />
         ) : (
-          // Without an illustration on the wiki, the shop portrait takes over,
-          // aligned right: the panel keeps an image rather than an empty
-          // background.
+          // Without a wiki illustration, the shop portrait takes over so the
+          // panel keeps an image.
           active.portrait && (
             <Image
               key={active.id}
@@ -228,7 +207,6 @@ export function SkinShowcase({ skins }: { skins: SkinFull[] }) {
         </div>
       </div>
 
-      {/* ── Selection grid ─────────────────────────────────────────────── */}
       <ul className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
         {skins.map((s) => {
           const selected = s.id === active.id;

@@ -3,11 +3,6 @@ import { ok, readSigned, refusal, withDatabase } from "@/lib/bot/internal";
 import { isSnowflake } from "@/lib/bot/public";
 import { supportInput, supportView, supportWrite } from "@/lib/bot/support";
 
-/**
- * A server's support settings (tickets' category, staff role and log
- * channel; patch discussion threads), read and written by the bot
- * (`/staff`); the dashboard writes the same columns. Unknown server: 404.
- */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ id: string }> };

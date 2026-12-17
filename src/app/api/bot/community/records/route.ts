@@ -2,12 +2,7 @@ import { z } from "zod";
 import { ok, readSigned, refusal, withDatabase } from "@/lib/bot/internal";
 import { claimRecord, completeRecord, readRecord, releaseRecord } from "@/lib/predictions/store";
 
-/**
- * The bot's one-off records in its main server (a leaderboard posted, a
- * week's champions, the roles it created): `GET ?key=` reads one, `POST`
- * claims one before the work, marks it done (with what to remember) after,
- * or releases it when the work failed.
- */
+/** One-off records: claim before the work, done after, release on failure. */
 export const dynamic = "force-dynamic";
 
 const key = z.string().regex(/^[\w:.-]{1,120}$/);

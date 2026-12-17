@@ -3,9 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { proxy } from "@/proxy";
 
 /**
- * The API rate limit, keyed by the address nginx saw: rewriting the
- * left-most `X-Forwarded-For` entry must not buy a fresh window. Each case
- * uses addresses of its own, the windows living in the module.
+ * Rewriting the left-most `X-Forwarded-For` entry must not buy a fresh window. The windows live in
+ * the module, so each case uses addresses of its own.
  */
 const LIMIT = 90;
 const event = { waitUntil: () => {} } as unknown as NextFetchEvent;

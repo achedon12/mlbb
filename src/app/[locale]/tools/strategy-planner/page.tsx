@@ -31,7 +31,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function StrategyPlannerPage({ params }: Params) {
   const { locale } = await params;
   const t = createT(locale);
-  // The roster reduced to what a token needs: a name and an icon.
   const heroes: PlannerHero[] = allHeroes.map((h) => ({ slug: h.slug, name: h.name, icon: h.images.icon ?? h.images.portrait }));
   const markers = Object.fromEntries(
     MARKERS.map((m) => [m, { name: t(`pages.map.point.${m}.name`), image: OBJECTIVES[m].image }]),

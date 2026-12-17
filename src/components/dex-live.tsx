@@ -39,33 +39,10 @@ const talkPose = (pose: DexPose): DexPose => (pose === "parle" ? "debout" : "par
 const PRELOAD: DexPose[] = ["parle", "coucou", "coucou2", "cligne", "leve", "joie", "bravo", "saut", "pointe", "dodo"];
 
 /**
- * The living part of every Dex (see `mascot.tsx`), built like a cartoon
- * character in layers that each move on their own rhythm:
- *
- * - **arrival**: he drops in when he first comes into view and lands with a
- *   squash, his shadow growing under him;
- * - **idle**: he floats and sways (one layer) while breathing (another), out
- *   of step, and his shadow on the ground follows the float;
- * - **attention**: on a pointer device he leans and looks toward the cursor
- *   when it comes near, and perks up on hover;
- * - **hello**: he waves once he has landed;
- * - **fidgets**: every few seconds, a small random act, only while he is on
- *   screen: a hop, a wiggle, a pirouette, looking up, waving, clapping,
- *   pointing, blinking. An act is a few frames (other drawings of him) on top
- *   of a move; each swap of drawing comes with a quick squash, which hides
- *   that two drawings never line up exactly;
- * - **click**: anticipation squash, a stretched jump with a happy drawing, a
- *   landing squash, a burst of bubbles and a tip suited to the page;
- * - **talking**: while his bubble shows he switches to his talking drawing
- *   and bobs as he speaks;
- * - **sleep**: left alone long enough, he curls up and dozes (little z rise);
- *   the visitor's next move wakes him with a start;
- * - soap bubbles rise from him and pop.
- *
- * When no bubble already stands beside him he says a tip on his own now and
- * then; only one Dex per page does, the first to appear, so a page with
- * several Dex never chatters. Everything rests under
- * `prefers-reduced-motion` (globals.css).
+ * Dex's animation layers (arrival, idle, attention, fidgets, click, talking,
+ * sleep, bubbles). A squash accompanies each drawing swap to hide misalignment.
+ * Only the first Dex on a page speaks unprompted. Everything rests under
+ * `prefers-reduced-motion`.
  */
 const SECTIONS: [RegExp, string][] = [
   [/^\/heroes\/[^/]+/, "hero"], [/^\/heroes|^\/compare|^\/lore/, "heroes"],
@@ -151,10 +128,8 @@ export function DexLive({ pose, width, height, alt, priority, still }: {
       setSeen(true);
       if (waved || still || reducedMotion()) return;
       waved = true;
-      // His other drawings (ten images) and the wave wait until the page has
-      // loaded and the main thread is idle: on a phone they would otherwise
-      // share the network with the poster art (the LCP) and add renders to
-      // hydration.
+      // The extra drawings wait for load and idle: on a phone they would
+      // compete with the LCP art and hydration.
       cancelIdle = afterLoad(() => {
         setExtra(PRELOAD);
         acting.current.push(setTimeout(() => perform(WAVE), 900));

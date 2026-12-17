@@ -22,13 +22,7 @@ import {
   type SimItem,
 } from "@/lib/build-simulator";
 
-/**
- * Build simulator: reading the wiki's attribute texts, computing stats
- * (unique attributes, same-name passives, adaptive attributes, caps) and the
- * build code in the URL. Heroes and items are hand-made so every expectation
- * can be checked by head; one test also sweeps the real catalog so no
- * attribute slips past the reader unnoticed.
- */
+/** Hand-made heroes and items so expectations can be checked by head; one test sweeps the real catalog. */
 
 type RawItem = { slug: string; name: string; category: string; price: number | null; bonus: string | null; unique: string | null; passive: string | null };
 type RawHero = Parameters<typeof prepareHero>[0];
@@ -101,10 +95,7 @@ describe("attribute reading", () => {
         for (const other of parseBonus(text).others) uncomputed.add(other.replace(/^\+[\d.]+%?\s*/, ""));
       }
     }
-    // Healing, slow reduction or crit damage taken: nothing to compute in a
-    // stat sheet. "Magic Lifesteal" no longer exists since patch 1.7.94
-    // (Magic lifesteal page): reading it as lifesteal would be a guess. The
-    // percentage adaptive attack is Floryn's item.
+    // Not stat-sheet figures. "Magic Lifesteal" was removed in 1.7.94: reading it as lifesteal would be a guess.
     expect([...uncomputed].sort()).toEqual(
       ["Adaptive Attack", "Crit Damage Reduction", "Healing Effect", "Magic Lifesteal", "Slow Reduction"].sort(),
     );

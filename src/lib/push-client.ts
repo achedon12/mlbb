@@ -1,15 +1,8 @@
 import type { Locale } from "@/i18n/config";
 
 /**
- * Patch notifications, browser side.
- *
- * Subscribes this browser with its push service (Google, Mozilla, Apple…)
- * using the server's public key, then hands the subscription to the server
- * along with the language and favourites. Since favourites live in the
- * browser, every change is forwarded to the server.
- *
- * Permission is only requested when the toggle is clicked: never on page
- * load.
+ * Patch notifications, browser side. Permission is only requested when the
+ * toggle is clicked: never on page load.
  */
 export type NotificationState =
   | "unavailable" // feature disabled on the server: nothing to show

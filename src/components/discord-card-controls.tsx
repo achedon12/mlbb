@@ -7,11 +7,7 @@ import { Link2, RefreshCw, Trash2 } from "lucide-react";
 import { useT } from "@/i18n/provider";
 import { trackEvent } from "@/lib/analytics";
 
-/**
- * Buttons of the account page's Discord card (`/api/discord-profile`):
- * link, update the figures, the two options, unlink. Each change is the
- * visitor's own click; the page reloads its server part afterwards.
- */
+/** Each change is the visitor's own click; the page then refreshes its server part. */
 
 type State = { type: "idle" | "sending" | "done" | "confirm" } | { type: "error"; message: string };
 type Answer = { status: number; data: { error?: unknown } };

@@ -15,21 +15,16 @@ import { discordLink, type Author } from "./store";
 import { resolveOwner, type DiscordLoginWithAvatar, type Owner } from "@/lib/account-owner";
 
 /**
- * Request side of the community routes: who is asking, may they, and the
- * shape of refusals. Order on every mutating route: database configured,
- * same origin (required, like the dashboard's routes), the address's rate,
- * the session, the account's rate, then the body (capped while it is read,
- * JSON, zod). Every answer is `no-store`.
+ * Order on every mutating route: database configured, same origin, address rate, session, account rate,
+ * then the body (capped while read). Every answer is `no-store`.
  */
 
 const NO_STORE = { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" };
 export const refused = (status: number, error: string) => NextResponse.json({ error }, { status, headers: NO_STORE });
 export const answer = (data: unknown, status = 200) => NextResponse.json(data, { status, headers: NO_STORE });
 
-/** Every mutating community request from one address, per minute. */
 const byAddress = limitByMinute(40);
 
-/** Per account and per minute, by kind of action. */
 export const accountLimits = {
   thread: limitByMinute(2),
   reply: limitByMinute(6),
@@ -37,18 +32,15 @@ export const accountLimits = {
   vote: limitByMinute(30),
   report: limitByMinute(10),
   card: limitByMinute(6),
-  /** Collection saves: debounced by the browser, so a few a minute at most while ticking. */
+  /** Debounced by the browser, so a few a minute at most. */
   collection: limitByMinute(20),
-  /** Progress saves (favourites, games, reminders): debounced by the browser like the collection. */
   progress: limitByMinute(20),
-  /** Public profile settings: a toggle or two at a time. */
   profile: limitByMinute(6),
 } as const;
 export type LimitKind = keyof typeof accountLimits;
 
 type Guarded<T> = { author: Author; body: T } | NextResponse;
 
-/** Signed-in game account, or the refusal. */
 async function playerOrRefusal(): Promise<Author | NextResponse> {
   const player: Player = await currentPlayer().catch((): Player => ({ status: "unavailable" }));
   if (player.status === "none") return refused(401, "sign in required");
@@ -56,7 +48,6 @@ async function playerOrRefusal(): Promise<Author | NextResponse> {
   return { id: player.id, name: player.name, provider: "game" };
 }
 
-/** The Discord login (the dashboard's sealed session cookie), or null; null too when the bot side is not configured. */
 export async function currentDiscordLogin(): Promise<DiscordLogin> {
   const config = botConfig();
   if (!config) return null;
@@ -64,11 +55,7 @@ export async function currentDiscordLogin(): Promise<DiscordLogin> {
   return user ? { id: user.id, name: user.name } : null;
 }
 
-/**
- * The community member behind this request, game account or Discord account
- * (see `resolveMember`). The Discord member's link is read from the database;
- * when that read fails, a Discord login alone counts as unavailable.
- */
+/** When reading the Discord link fails, a Discord login alone counts as unavailable. */
 export async function currentMember(now = Date.now()): Promise<Member> {
   const [game, discord] = await Promise.all([
     currentPlayer().catch((): Player => ({ status: "unavailable" })),
@@ -87,7 +74,6 @@ export async function currentMember(now = Date.now()): Promise<Member> {
   return resolveMember({ game, discord, link, now });
 }
 
-/** Signed-in member, game account or Discord account, or the refusal. */
 async function memberOrRefusal(): Promise<Author | NextResponse> {
   const member = await currentMember();
   if (member.status === "none") return refused(401, "sign in required");
@@ -97,7 +83,6 @@ async function memberOrRefusal(): Promise<Author | NextResponse> {
   return member.author;
 }
 
-/** Body read under the cap, then JSON, then the schema. */
 export async function readJsonBody<S extends z.ZodType>(request: Request, schema: S): Promise<{ data: z.infer<S> } | NextResponse> {
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return refused(415, "JSON expected");
   const raw = await readCapped(request, MAX_BODY_BYTES);
@@ -116,15 +101,12 @@ export async function readJsonBody<S extends z.ZodType>(request: Request, schema
   return { data: parsed.data };
 }
 
-/**
- * Gate of the community's mutating routes: a game account or a Discord
- * account. `schema` null: no body (a DELETE).
- */
+/** `schema` null: no body (a DELETE). */
 export function guardMember<S extends z.ZodType>(request: Request, kind: LimitKind, schema: S | null): Promise<Guarded<z.infer<S>>> {
   return guard(request, kind, schema, memberOrRefusal);
 }
 
-/** Gate of the routes tied to the game account itself (the collection): no Discord login. */
+/** The collection is tied to the game account itself: no Discord login. */
 export function guardPlayer<S extends z.ZodType>(request: Request, kind: LimitKind, schema: S | null): Promise<Guarded<z.infer<S>>> {
   return guard(request, kind, schema, playerOrRefusal);
 }
@@ -147,9 +129,6 @@ async function guard<S extends z.ZodType>(
   return { author, body: body.data };
 }
 
-// -- Progress owner ----------------------------------------------------------
-
-/** The Discord login with its avatar hash, or null. */
 async function discordLoginWithAvatar(): Promise<DiscordLoginWithAvatar> {
   const config = botConfig();
   if (!config) return null;
@@ -157,10 +136,7 @@ async function discordLoginWithAvatar(): Promise<DiscordLoginWithAvatar> {
   return user ? { id: user.id, name: user.name, avatar: user.avatar } : null;
 }
 
-/**
- * Whose progress this request may read and write (see `resolveOwner`): the
- * game login, or the Discord login (as its linked game account when linked).
- */
+/** A Discord login acts as its linked game account. */
 export async function currentOwner(now = Date.now()): Promise<Owner> {
   const [game, discord] = await Promise.all([
     currentPlayer().catch((): Player => ({ status: "unavailable" })),
@@ -180,7 +156,6 @@ export async function currentOwner(now = Date.now()): Promise<Owner> {
 
 type OwnerOk = Extract<Owner, { status: "ok" }>;
 
-/** Signed-in owner, or the refusal. */
 export async function ownerOrRefusal(): Promise<OwnerOk | NextResponse> {
   const owner = await currentOwner();
   if (owner.status === "none") return refused(401, "sign in required");
@@ -189,11 +164,7 @@ export async function ownerOrRefusal(): Promise<OwnerOk | NextResponse> {
   return owner;
 }
 
-/**
- * Gate of the progress routes, in the order of `guard`: database, same
- * origin, the address's rate, the owner, the owner's rate, then the body.
- * `schema` null: no body (a DELETE).
- */
+/** Same order as the other guards. `schema` null: no body. */
 export async function guardOwner<S extends z.ZodType>(
   request: Request,
   kind: "progress" | "profile",
@@ -214,11 +185,8 @@ export async function guardOwner<S extends z.ZodType>(
 const linkRate = limitByMinute(3);
 
 /**
- * Gate of the account link and of its undoing: both logins on this request,
- * the game one confirmed by the login service, the Discord one by its sealed
- * cookie. No body. The Discord account's age does not matter here: once
- * linked, it acts as the game account; once unlinked, `resolveMember` checks
- * it again on every request.
+ * No age check: once linked the Discord account acts as the game account; once unlinked `resolveMember` checks
+ * it again.
  */
 export async function guardLink(request: Request): Promise<{ game: Author; discord: Author } | NextResponse> {
   if (!databaseConfigured()) return refused(404, "not found");
@@ -232,10 +200,6 @@ export async function guardLink(request: Request): Promise<{ game: Author; disco
   return { game, discord: { id, name: discordDisplayName(discord.name, id), provider: "discord" } };
 }
 
-/**
- * HTTP status of a storage refusal; the `error` is the reason itself, which
- * the forms turn into a sentence.
- */
 const STATUS: Record<string, number> = {
   unknown: 404,
   forbidden: 403,
@@ -257,27 +221,17 @@ const STATUS: Record<string, number> = {
 
 export const refusedFor = (reason: string) => refused(STATUS[reason] ?? 400, reason);
 
-/**
- * The request time, for the pages: read once, outside of rendering (a
- * render must stay pure), and passed down to the dates and edit windows.
- */
+/** Read once outside rendering: a render must stay pure. */
 export async function requestTime(): Promise<number> {
   return Date.now();
 }
 
-/** Storage failures answer 503, logged with the route's context. */
 export async function storageFailed(what: string, error: unknown, context?: Record<string, unknown>): Promise<NextResponse> {
   await logError(`community: ${what} failed`, error, context);
   return refused(503, "storage unavailable");
 }
 
-// -- Moderators ------------------------------------------------------------
-
-/**
- * The site's moderators are the bot's super admins: a Discord login (the
- * dashboard's sealed session cookie) whose id is listed in
- * BOT_SUPER_ADMIN_IDS, checked on every request.
- */
+/** Moderators are the bot's super admins (BOT_SUPER_ADMIN_IDS), checked on every request. */
 export async function currentModerator(): Promise<DiscordSession | null> {
   const config = botConfig();
   if (!config) return null;
@@ -287,7 +241,7 @@ export async function currentModerator(): Promise<DiscordSession | null> {
 
 const moderatorRate = limitByMinute(60);
 
-/** Gate of the moderation route: anyone but a moderator gets the same 404. */
+/** Anyone but a moderator gets the same 404. */
 export async function guardModerator<S extends z.ZodType>(
   request: Request,
   schema: S,
@@ -302,5 +256,4 @@ export async function guardModerator<S extends z.ZodType>(
   return { moderator, body: body.data };
 }
 
-/** Whether the forum offers the Discord login: the bot side (and its OAuth app) is configured. */
 export const discordLoginEnabled = () => botConfig() !== null;

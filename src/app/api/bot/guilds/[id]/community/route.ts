@@ -3,12 +3,6 @@ import { ok, readSigned, refusal, withDatabase } from "@/lib/bot/internal";
 import { isSnowflake } from "@/lib/bot/public";
 import { communityInput, communityView, communityWrite } from "@/lib/bot/community";
 
-/**
- * A server's community settings (`/lfg` channel and voice category,
- * welcome onboarding, the self-assignable roles kept by id, the community
- * events' channels), read and written by the bot (`/community`); the
- * dashboard writes the same columns. Unknown server: 404.
- */
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ id: string }> };

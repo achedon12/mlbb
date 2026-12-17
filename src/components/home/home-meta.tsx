@@ -11,23 +11,12 @@ import { cn } from "@/lib/utils";
 /** Heroes in the patch's top: five read at a glance, the full ranking is one click away. */
 const TOP = 5;
 
-/**
- * The number one's art for this row: its second official artwork when it
- * has one (the poster above already shows the first), its first otherwise.
- */
+/** Its second artwork when it has one: the poster above already shows the first. */
 function leaderArt(slug: string): string | null {
   const arts = Object.values(illustrations[slug] ?? {});
   return arts[1] ?? arts[0] ?? null;
 }
 
-/**
- * The meta in one screen and one message: who rules the patch. The title
- * names the number one, then the patch's top five stand in a row as large
- * art — the number one twice as wide, in its official artwork, the four
- * others in their tall portraits — each with its rank in a large outlined
- * figure and its name and win rate over the art. One call to action: the
- * tier list. The detailed rankings live on their pages.
- */
 export function HomeMeta({ locale, className }: { locale: Locale; className?: string }) {
   const t = createT(locale);
   const top = rankingFull.slice(0, TOP);
@@ -72,11 +61,6 @@ export function HomeMeta({ locale, className }: { locale: Locale; className?: st
   );
 }
 
-/**
- * One of the top five, as a tall frame of art: the rank in a large outlined
- * figure at the top, the name and the win rate over the foot, where the
- * night closes in. The art zooms a little on hover.
- */
 function TopArt({ entry: e, rank, wide, locale, t }: { entry: RankedEntry; rank: number; wide: boolean; locale: Locale; t: T }) {
   const art = wide ? (leaderArt(e.hero.slug) ?? e.hero.images.portrait) : (e.hero.images.portrait ?? e.hero.images.icon);
   return (

@@ -10,12 +10,8 @@ import { loginHref } from "@/lib/login-next";
 import { cn } from "@/lib/utils";
 
 /**
- * Two-step sign-in.
- *
- * First the player ID and server, which trigger sending a code to the in-game
- * mailbox; then the code, which opens the session. The state returned by the
- * first action carries the move to the second, so the same component chains
- * both without navigation.
+ * The state returned by the first step (code sent) carries the move to the
+ * second, with no navigation.
  */
 export function LoginForm({
   next,
@@ -90,10 +86,7 @@ export function LoginForm({
   );
 }
 
-/**
- * The two steps, staged: the current one in gold, the one done in blue.
- * The step reads as text too ("Step 1 of 2"), the crests are decoration.
- */
+/** The step also reads as text; the crests are decorative. */
 function Steps({ current }: { current: 1 | 2 }) {
   const t = useT();
   return (

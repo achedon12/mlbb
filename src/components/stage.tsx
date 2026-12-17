@@ -6,11 +6,7 @@ import { PageLead } from "@/components/page-lead";
 import { heroesBySlug, illustrations } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-/**
- * An official artwork of a hero, by its slug: the skin named, or the first
- * one shown (the hero's own art). Null when the hero has none, so a page
- * never points at a missing file.
- */
+/** Null when the hero has none, so a page never points at a missing file. */
 export function heroArt(slug: string, skin?: string): string | null {
   const bySkin = illustrations[slug];
   if (!bySkin) return null;
@@ -24,16 +20,8 @@ export function heroPortrait(slug: string): string | null {
 }
 
 /**
- * Opening of the pages where people meet (community, account, bot, about,
- * contribute…): `PageHeader`'s slots set on a stage. An official artwork
- * fills the right of the screen, night closing in from the left and the
- * foot, and Dex, the site's host, stands at the edge of the art with the
- * pose of the moment. On a phone the art is a band at the top with Dex on
- * it, the title under them.
- *
- * The art is decorative (`alt=""`), loaded first in a frame whose size is
- * set before it arrives; it slides in once (`affiche-art`), the title comes
- * in on the slant (`affiche-name`), both off under reduced motion.
+ * Art is decorative (`alt=""`), in a frame sized before it loads; entrance
+ * animations are off under reduced motion.
  */
 export function StageHeader({
   title,
@@ -155,11 +143,7 @@ export function StageHeader({
   );
 }
 
-/**
- * Dex hosting an empty state, a sign-in block or a tip: the mascot beside a
- * bevelled bubble. Server-safe (no hook), for the places that speak to the
- * visitor rather than show data.
- */
+/** Server-safe (no hook). */
 export function DexNote({
   pose = "reflexion",
   height = 110,

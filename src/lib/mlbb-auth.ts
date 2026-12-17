@@ -1,13 +1,6 @@
 /**
- * Game account login.
- *
- * Moonton exposes no API, but its official code-based login flow exists:
- * the game sends a four-digit code to the player's in-game mailbox, and
- * that code, valid for five minutes, proves account ownership.
- * A community API relays this flow and returns an access token.
- *
- * Everything goes through the server: the token is never exposed to the
- * browser, and no password is ever requested or transmitted.
+ * Game account login. Everything goes through the server: the token is never
+ * exposed to the browser, and no password is ever requested or transmitted.
  */
 import { createHash } from "node:crypto";
 import {
@@ -31,11 +24,9 @@ import { createBreaker, isOutage } from "@/lib/circuit-breaker";
 const BASE = "https://arena.rone.dev/api/user";
 
 /**
- * Moonton authentication subsystem.
- *
- * Separate from the battle report: this is the service that manages accounts,
- * and it stays online when match statistics are down. The token obtained
- * through the login flow is accepted there as is.
+ * Moonton authentication subsystem. Separate from the battle report: this is
+ * the service that manages accounts, and it stays online when match statistics
+ * are down. The token obtained through the login flow is accepted there as is.
  */
 const MOONTON = "https://sg-api.mobilelegends.com/base";
 const X_ACTID = "2728785";
@@ -147,11 +138,8 @@ export async function sendCode(
 }
 
 /**
- * Exchanges the code for an access token.
- * The token is a JWT signed by the service, valid for several days.
- *
- * The code goes as the four digits the player typed, a string: as a number,
- * a code starting with 0 ("0123") would lose its first digit.
+ * Exchanges the code for an access token (a JWT valid several days). The code
+ * goes as a string: as a number, "0123" would lose its leading zero.
  */
 export async function connect(
   roleId: number,
@@ -184,14 +172,7 @@ export async function connect(
   }
 }
 
-/**
- * State of an authenticated response.
- *
- * Three cases are kept apart because they call for different reactions:
- * the session has expired (log out), the data exists, or the Moonton source
- * is temporarily down — which it signals with its own code, and which must
- * not look like a site outage.
- */
+/** State of an authenticated response; a Moonton outage must not read as an expired session. */
 export type Result<T> =
   | { status: "ok"; data: T }
   | { status: "expired" }
@@ -226,17 +207,9 @@ async function authenticated<T>(
 }
 
 /**
- * Short-lived cache of authenticated responses.
- *
- * A profile visit calls the service about fifteen times — seasons, heroes,
- * matches, then the details of the latest matches. Reloading the page or
- * paginating must not request everything again: each successful response is
- * kept a few minutes in server memory, under a key derived from the token —
- * never the token itself. Nothing is written to disk or shared between
- * players. An outage ("unavailable") is kept only half a minute, so a page
- * reload during a wave of 429s does not send the same calls again; an
- * expired session is never kept. Two simultaneous calls to the same path
- * share the same request.
+ * Short-lived cache of authenticated responses. A profile visit calls the
+ * service about fifteen times — seasons, heroes, matches, then the details of
+ * the latest matches.
  */
 const MEMORY = new Map<string, { end: number; value: Promise<Result<unknown>> }>();
 const MEMORY_MAX = 500;
@@ -287,9 +260,8 @@ export function friendAvatar(path: string | undefined): string | null {
 /**
  * The last profile the service gave for a token, kept a few hours in server
  * memory (under the token's hash) so that a short outage of the service — a
- * wave of 429s — still lets the header and the account page name the
- * player, with a note that the live figures are away. Never written to disk,
- * never shared between tokens.
+ * wave of 429s — still lets the header and the account page name the player,
+ * with a note that the live figures are away.
  */
 const LAST_PROFILE = new Map<string, { until: number; profile: Profile }>();
 const LAST_PROFILE_SECONDS = 6 * 3600;
@@ -381,14 +353,8 @@ function inDelay<T>(promise: Promise<T>, ms: number): Promise<T | null> {
 }
 
 /**
- * Recent matches of the season, pages chained, up to `max`.
- *
- * Each page's cursor comes from the previous one: pages cannot be requested
- * in parallel. They go through the same cache as the match list — the first
- * one is already read by the page, the next ones also serve the "older
- * matches" button. A time budget bounds the wait; a page missing along the
- * way stops reading at what has been gathered. `end` tells whether the start
- * of the season was reached.
+ * Recent matches of the season, pages chained, up to `max`. Each page's cursor
+ * comes from the previous one: pages cannot be requested in parallel.
  */
 export async function historyMatches(
   token: string,
@@ -430,11 +396,8 @@ const MAX_HERO_PAGES = 5;
 const HEROES_PER_PAGE = 30;
 
 /**
- * All heroes played in the season, pages chained.
- *
- * Their sum gives the season summary, which the service does not provide
- * ready-made. If an intermediate page is missing, what was read is kept and
- * flagged: the summary is then a minimum, not a total.
+ * All heroes played in the season, pages chained. Their sum gives the season
+ * summary, which the service does not provide ready-made.
  */
 export async function seasonHeroes(
   token: string,
@@ -503,11 +466,9 @@ export async function detailsMatches(
 }
 
 /**
- * The player's friend list.
- *
- * The battle report also exposes friends, but it is offline; this route, on
- * the authentication subsystem, returns names and avatars. IDs are hashed
- * there — so a friend cannot be linked to their profile, only displayed.
+ * The player's friend list. The battle report also exposes friends, but it is
+ * offline; this route, on the authentication subsystem, returns names and
+ * avatars.
  */
 export async function friends(token: string): Promise<Result<Friend[]>> {
   const { roleId, zoneId } = identity(token);

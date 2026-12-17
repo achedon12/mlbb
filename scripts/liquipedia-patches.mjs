@@ -1,18 +1,6 @@
 /**
- * Patch list and patch notes read from Liquipedia.
- *
- * The Fandom wiki stopped following the game in the autumn of 2026 (no page
- * for 2.2.23, none for the hotfixes): Liquipedia is the source of truth for
- * which patches exist, when each one was released and which one is live. Its
- * patch pages are structured wikitext — an `{{Infobox patch}}` with the
- * release date, one `{{Herobc/New}}` per hero, one `{{Gameplaybc}}` per item,
- * talent or battlefield change — read through `action=query`, without any
- * render: this module turns them into the same shape as the Fandom notes
- * (`patches.json` details), so the site shows both the same way.
- *
- * Everything here is pure (no network), so that the parsing is tested on
- * fixtures; the requests live in `fetchLiquipediaPatches`, which takes the
- * client as an argument.
+ * Patch list and notes from Liquipedia, the source of truth since Fandom stopped following the game.
+ * Pure parsing into the same shape as the Fandom notes; requests live in `fetchLiquipediaPatches`.
  */
 import { compareVersions, readVersion } from "./patch-version.mjs";
 import { splitChange } from "./patch-parser.mjs";
@@ -65,10 +53,7 @@ function splitTopLevel(text, separator) {
   return out;
 }
 
-/**
- * Top-level templates of a wikitext, in order: name, named parameters,
- * positional parameters, and where they sit in the text.
- */
+/** Top-level templates in order: name, named and positional parameters, position in the text. */
 export function templates(text) {
   const found = [];
   let i = 0;
@@ -130,9 +115,7 @@ function stripAll(text, re) {
 }
 
 /**
- * One inline wikitext fragment, as plain text (`html: false`, for structured
- * fields) or as safe HTML (bold, italics and line breaks kept, the rest
- * escaped). ">>" becomes "→", the notation of the other notes on the site.
+ * Plain text (`html: false`) or safe HTML (bold, italics, line breaks kept, the rest escaped). ">>" → "→".
  */
 export function inline(text, { html = false } = {}) {
   let s = stripAll(String(text ?? ""), /<!--[\s\S]*?-->/g)
@@ -175,10 +158,7 @@ export function inline(text, { html = false } = {}) {
 /** Lines of a change list: blank lines and <br> separate them. */
 const lines = (text) => inline(text).split("\n").map((l) => l.trim()).filter(Boolean);
 
-/**
- * A change line: before / after when it has one arrow, plain text otherwise
- * (same reading as the Fandom notes, `patch-parser.mjs`).
- */
+/** Before / after when the line has one arrow, plain text otherwise (as `patch-parser.mjs`). */
 export function change(line) {
   return splitChange(line) ?? { text: line };
 }
@@ -354,7 +334,6 @@ function bodyHtml(raw, anchors) {
   const out = [];
   let last = 0;
   const flushText = (chunk) => {
-    // Sub-headings (=== and ====) inside the section.
     const pieces = chunk.split(/^(={3,5})\s*(.+?)\s*\1\s*$/m);
     for (let i = 0; i < pieces.length; i += 3) {
       const html = blockHtml(pieces[i] ?? "");
@@ -380,11 +359,6 @@ function bodyHtml(raw, anchors) {
 
 const HERO_SECTION = /hero/i;
 
-/**
- * A Liquipedia patch page, in the shape of `patches.json` details: table of
- * contents, sections (the hero sections taken over by the site's components,
- * like the Fandom notes), new or revamped heroes and hero adjustments.
- */
 export function liquipediaDetail(page, { version, title, link }) {
   const wikitext = withoutComments(page);
   const info = infobox(wikitext) ?? { release: null, highlights: [] };
@@ -485,11 +459,7 @@ export function liquipediaVersion(title) {
   return m ? readVersion(m[1]) : null;
 }
 
-/**
- * Liquipedia patch list from its page titles and infoboxes. A page with no
- * release date, or one in the future, announces a patch that is not live yet:
- * it is left out, so that it never shows as the live patch.
- */
+/** A page with no or a future release date is left out, so it never shows as the live patch. */
 export function liquipediaList(pages, { today, url }) {
   const byVersion = new Map();
   for (const p of pages) {
@@ -501,12 +471,8 @@ export function liquipediaList(pages, { today, url }) {
 }
 
 /**
- * Both lists merged by version. A Fandom entry keeps its title and link (its
- * notes are the ones shown when they exist) and takes Liquipedia's release
- * date; a version only Liquipedia knows (2.2.23, the hotfixes) is added with
- * Liquipedia's page. Nothing is dropped: a Fandom version missing from
- * Liquipedia stays, with no date, and a version of the previous list that
- * neither wiki answered for this run (an outage) stays as it was.
+ * Merged by version: Fandom keeps its title and link and takes Liquipedia's date; Liquipedia-only versions
+ * are added. Nothing is dropped, including previous versions neither wiki answered for (outage).
  */
 export function mergeLists(fandom, liquipedia, previous = []) {
   const lp = new Map(liquipedia.map((p) => [p.version, p]));
@@ -527,11 +493,8 @@ export function mergeLists(fandom, liquipedia, previous = []) {
 }
 
 /**
- * Details of one version, from what each wiki gave. The Fandom notes stay
- * when they exist (richer HTML, the site's history); Liquipedia gives the
- * release date and, when the Fandom page lists no hero change (2.1.90's
- * did not), the hero adjustments. A version with Liquipedia notes only is
- * shown from them.
+ * Fandom notes win when they exist; Liquipedia gives the date and the hero adjustments when Fandom
+ * lists none.
  */
 export function mergeDetail(fandom, liquipedia) {
   if (!fandom) return liquipedia ?? null;
@@ -557,10 +520,7 @@ export function mergeDetail(fandom, liquipedia) {
 export const CACHE_VERSION = 1;
 
 /**
- * Every Liquipedia patch page with its release date. One request lists the
- * pages with their latest revision; only pages changed since the cache are
- * downloaded again (ten per request), so a run where nothing moved costs a
- * single request. `client` is `scripts/liquipedia.mjs` (`api`, `contents`).
+ * One request lists pages with their latest revision; only changed pages are downloaded (ten per request).
  */
 export async function liquipediaPages(client, cache) {
   const listed = [];

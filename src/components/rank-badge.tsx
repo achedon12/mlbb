@@ -7,13 +7,6 @@ import { useT } from "@/i18n/provider";
 import { cn } from "@/lib/utils";
 import { inkStyle } from "@/lib/theme";
 
-/**
- * Rank badge: official emblem, name, division and star count.
- *
- * The same rank shows in two sizes — at the top of the profile and in the
- * stat cards — hence a single component, with the emblem carrying most of the
- * visual reading.
- */
 export function RankBadge({
   rank,
   size = "md",

@@ -13,12 +13,7 @@ import {
 } from "@/lib/bot/settings";
 import { logError } from "@/lib/log";
 
-/**
- * Saves a server's settings from the dashboard. The bot is asked, at the
- * moment of saving, whether this user may manage the server, and which
- * channels and roles exist, and which roles it may give: nothing from the
- * page is trusted on its own.
- */
+/** The bot is asked at save time who may manage the server and what exists: nothing from the page is trusted. */
 export const dynamic = "force-dynamic";
 
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -33,12 +28,8 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     if (!guild || guild.leftAt) return refused(404, "unknown server");
     const stored = settingsView(id, guild.settings).autoRoles;
     const unchanged = !autoRolesChanged(stored, gate.body.autoRoles);
-    // Auto-roles: only the roles the bot reported as assignable, on this
-    // request. Without Manage Roles they are still saved (the dashboard
-    // warns, the bot marks them failing at the next join): turning the
-    // permission back on must not need a second save. Lists left as they
-    // were are not checked again: another manager's save of an unrelated
-    // setting must not fail on them (the bot checks them at every join).
+    // Only roles the bot reports as assignable. Saved even without Manage Roles, so restoring the permission
+    // needs no second save; unchanged lists are not rechecked (another manager's unrelated save must not fail).
     const assignable = new Set(lists.roles.filter((r) => r.assignable).map((r) => r.id));
     if (unchanged) for (const roleId of [...stored.roleIds, ...stored.botRoleIds]) assignable.add(roleId);
     const checked = checkAgainstGuild(
@@ -59,7 +50,6 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 
     const row = settingsRow(checked.value, autoRoles.write);
     const settings = await db().guildSettings.upsert({ where: { guildId: id }, create: { guildId: id, ...row }, update: row });
-    // The bot applies the change now rather than when its cached copy expires.
     await refreshGuildQuietly(gate.config, id);
     return answer(settingsView(id, settings));
   } catch (error) {

@@ -7,15 +7,8 @@ import type { DiscordContext } from "@/lib/discord-cta";
 import { DiscordMark } from "./bot/discord-mark";
 
 /**
- * The invitation card itself, loaded on demand by `DiscordPopup`.
- *
- * A labelled region, not a dialog: the page stays fully usable around it and
- * focus is never moved into it. Escape still closes it when the keyboard is
- * already inside. On a phone it is a slim bar along the bottom, inside the
- * gutter and above the home indicator, without the Discord tile so the
- * words keep the width (the blurple button says where it leads); from `md`
- * up, a compact card in the bottom right corner. The rise only plays when
- * motion is welcome.
+ * A labelled region, not a dialog: focus is never moved into it. Escape still
+ * closes it when focus is already inside.
  */
 export function DiscordPopupCard({
   invite,

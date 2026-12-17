@@ -59,14 +59,6 @@ const LABEL_NOTE: Record<keyof HeroComparable["notes"], string> = {
 const MAX_HEROES = 3;
 const SETTINGS = ["a", "b", "c"] as const;
 
-/**
- * Comparator for two or three heroes.
- *
- * In-game ratings and the chosen rank's rates show in a radar, then in a
- * table where the best value of each row stands out; the thirty-day win
- * curves are overlaid below. Each hero keeps its colour and line pattern
- * throughout.
- */
 export function HeroComparator({
   heroes,
   ranks,
@@ -84,11 +76,9 @@ export function HeroComparator({
   const buttonAdd = useRef<HTMLButtonElement>(null);
   const thirdField = useRef<HTMLInputElement>(null);
 
-  // The choice goes through the URL on the client, which keeps the page static
-  // and makes the comparison shareable. Server rendering and first hydration
-  // start from the first two heroes (identical on both sides, so no mismatch);
-  // only after mount do we adopt ?a=&b=&c=&rang= if they name known heroes and
-  // a known rank, then every change is written back to the URL.
+  // Server render and first hydration use the first two heroes (no mismatch);
+  // ?a=&b=&c=&rang= are adopted after mount, then changes are written back to
+  // the URL.
   const rise = useRef(false);
   useEffect(() => {
     if (!rise.current) {
@@ -260,9 +250,8 @@ interface RowTable {
 }
 
 /**
- * Exact values, one hero per column: the readable counterpart of the radar. On
- * each row, the best value stands out, in colour and spelled out for screen
- * readers.
+ * The readable counterpart of the radar; the best value per row is also spelled
+ * out for screen readers.
  */
 function ComparisonTable({ heroes, rank }: { heroes: HeroComparable[]; rank: MeasuredRank }) {
   const t = useT();
@@ -385,11 +374,9 @@ function loadTrends(slug: string): Promise<TrendsWin> {
 const measures = (s: WinStreak | undefined) => (s?.winRate ?? []).filter((v): v is number => v !== null);
 
 /**
- * Thirty-day win rates of the chosen heroes, overlaid. The comparator's
- * catalogue has no history: each chosen hero fetches its static file
- * (`/trends/<slug>.json`), once per visit. The curves follow the comparator's
- * rank; without data at that rank, they fall back to the first rank all
- * heroes share, and say so.
+ * Each chosen hero fetches `/trends/<slug>.json` once per visit. Without data
+ * at the chosen rank, falls back to the first rank all heroes share, and says
+ * so.
  */
 function ComparedCurves({ heroes, rank }: { heroes: HeroComparable[]; rank: MeasuredRank }) {
   const t = useT();
@@ -492,14 +479,6 @@ function ComparedCurves({ heroes, rank }: { heroes: HeroComparable[]; rank: Meas
   );
 }
 
-/**
- * Hero selection, by search.
- *
- * A dropdown of 133 names forces scrolling through the list; here, you type
- * the first letters and the list narrows. The field shows the chosen hero
- * while not searching. Keyboard: arrows to browse, Enter to choose, Escape to
- * cancel.
- */
 function Picker({
   label,
   heroes,

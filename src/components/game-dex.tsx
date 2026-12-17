@@ -4,12 +4,8 @@ import { Dex, type DexPose } from "@/components/mascot";
 import { cn } from "@/lib/utils";
 
 /**
- * Dex as the games' companion: he reacts to each answer. He greets at the
- * start, is surprised by a miss, thinks it over when the answer gets close,
- * is glad of a good answer, applauds a win and is let down by a loss. A
- * screen can force another pose (`pose`): the jump for a perfect score. The pose is swapped, no new asset; the short movement
- * replays on each answer (`beat`) and stays still under
- * `prefers-reduced-motion` (tools.css).
+ * Dex reacts to each answer; `pose` can force one. The movement replays on each
+ * `beat` and stays still under `prefers-reduced-motion`.
  */
 export type GameMood = "start" | "miss" | "close" | "good" | "won" | "over";
 

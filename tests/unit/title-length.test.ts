@@ -10,15 +10,7 @@ import { MEASURED_RANKS } from "@/lib/measured-ranks";
 import { pairsSitemap } from "@/lib/pairs";
 import { FILTERS_LANE, FILTERS_ROLE } from "@/lib/tier-list-filters";
 
-/**
- * Titles of the main page types, built from the French source messages with
- * the real data (every hero, every rank, lane and role, the current patch and
- * month), the way the pages' `generateMetadata` build them.
- *
- * A search result shows about 60 characters: past `TITLE_MAX`, the end of the
- * title (the patch, the month) is cut. French is the source the other
- * languages are translated from, so it is the one held to the limit here.
- */
+/** A search result shows about 60 characters; French is the source language, so it is held to the limit. */
 const t = createT("fr");
 const v = patchCurrent.version;
 const month = monthYear("fr");

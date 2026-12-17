@@ -4,18 +4,8 @@ import { log } from "../log.js";
 
 /**
  * Linked roles, in the official MLBBDex server only (`SUPPORT_GUILD_ID`).
- *
- * Discord's public API has no way for an app to set a role's Linked Roles
- * requirements (the role's "Links" tab): those are configured by hand in
- * the server settings. So the bot does it itself: it keeps a fixed set of
- * roles in that server (created when missing, recreated when deleted, never
- * duplicated: the site remembers their ids, so a rename by an admin is
- * kept), and gives each linked member the ones their card qualifies for
- * (decided by the site from the same values as the role connection), taking
- * away the others. Other servers are never touched.
- *
- * No permission is ever given to these roles. Missing Manage Roles, or a
- * role above the bot's own, costs a warning and that change only.
+ * Discord's API cannot set a role's Linked Roles requirements, so the bot keeps
+ * its own roles (ids remembered on the site) and assigns them itself.
  */
 
 export interface LinkedRoleSpec {

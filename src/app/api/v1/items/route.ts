@@ -1,12 +1,7 @@
 import { itemsFor } from "@/lib/data";
 import { localeParam, responseApi } from "@/lib/api";
 
-/**
- * Shop items, filterable by category. `?locale=` picks the language of the
- * names and effects (English by default, and for an unknown value).
- */
-// This route reads query parameters: freezing it at build time
-// would return the same response whatever the requested filter.
+// Reads query parameters: a static response would ignore the filter.
 export const dynamic = "force-dynamic";
 
 export function GET(request: Request) {

@@ -1,13 +1,7 @@
 import { NextResponse } from "next/server";
 import { measuredCores, simCatalog } from "@/lib/build-catalog";
 
-/**
- * Cores actually played by a hero, for the simulator.
- *
- * Every rank and lane fits in a few KB per hero, but 600 KB for the whole
- * roster: the simulator only loads the chosen hero's. One file per hero,
- * frozen at build time like the data it serves.
- */
+/** One file per hero: the whole roster would be 600 KB. */
 export const dynamic = "force-static";
 export const dynamicParams = false;
 

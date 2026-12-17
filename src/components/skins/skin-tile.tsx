@@ -3,11 +3,7 @@ import { LightImage } from "@/components/light-image";
 import Link from "@/components/link";
 import { cn } from "@/lib/utils";
 
-/**
- * The skin pieces of the gallery and the calendar: the rarity gem, the
- * rarity blade, and the portrait tile that carries both. Rarity colours are
- * information, the only colours outside the palette here.
- */
+/** Rarity colours are information, the only colours outside the palette here. */
 
 /** A bevelled shield in the rarity's colour, empty: the game's gem. */
 export function RarityGem({ color, className }: { color: string; className?: string }) {
@@ -32,10 +28,8 @@ export function RarityBlade({ color, className }: { color: string; className?: s
 }
 
 /**
- * A skin's shop portrait in its frame: the name on the art, the rarity gem
- * in the corner and its blade along the foot. It rises 2 px and the portrait
- * zooms 4 % inside the frame on hover. `alt` names the skin for screen
- * readers; the visible name then stays out of their way.
+ * `alt` names the skin for screen readers; the visible name then stays out of
+ * their way.
  */
 export function SkinTile({
   href,
@@ -92,12 +86,7 @@ export function SkinTile({
   );
 }
 
-/**
- * A wide artwork tile for the gallery's feature and the calendar's series:
- * bevelled, the art zooming inside its frame on hover, the name in the
- * display face on it. `plain` renders a plain `<a>`, for a link to the same
- * page with a query the page reads on load.
- */
+/** `plain` renders a plain `<a>`, for a same-page link with a query read on load. */
 export function SkinArtTile({
   href,
   art,

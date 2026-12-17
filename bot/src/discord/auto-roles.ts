@@ -1,14 +1,9 @@
 import { PermissionFlagsBits, type Guild, type GuildMember, type Role } from "discord.js";
 
 /**
- * Which roles the bot agrees to give as auto-roles. The same rules feed the
- * dashboard's pickers (through `/internal/guilds/:id/channels`) and are
- * applied again right before every assignment, against the bot's cache at
- * that moment: a role edited after it was saved is refused then.
- *
- * Never escalate a newcomer: a role carrying any permission below would
- * hand moderation or administration to whoever joins (or to any bot
- * added), so it is refused even when the bot could technically give it.
+ * Which roles the bot agrees to give as auto-roles, re-checked before every
+ * assignment. A role with any permission below is refused: it would hand
+ * moderation to whoever joins.
  */
 
 export const DANGEROUS_PERMISSIONS =
@@ -81,13 +76,9 @@ export function checkRoles(manageRoles: boolean, roles: { id: string; facts: Rol
 // ─── The person who chose the roles ───────────────────────────────────
 
 /**
- * Why a server manager may not hand out a role through the bot. Manage
- * Server is enough to open the dashboard, not to give roles: without this
- * check, a manager without Manage Roles, or below the role, could have the
- * bot give it to an account of theirs that joins (the bot acting as a
- * confused deputy). Discord's own rule applies instead: Manage Roles (or
- * Administrator) and the role strictly below the person's highest role;
- * the owner may give any role (below the bot's, checked apart).
+ * Why a server manager may not hand out a role through the bot. Manage Server
+ * opens the dashboard but must not let the bot act as a confused deputy:
+ * Discord's own rule applies (Manage Roles and the role below theirs).
  */
 export type GranterRefusal = "not_member" | "no_manage_roles" | "above_user";
 

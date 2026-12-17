@@ -33,14 +33,8 @@ import {
 import { cn } from "@/lib/utils";
 
 /**
- * Objective timer, meant to sit next to the game screen: match clock, big
- * "objective killed" buttons, upcoming spawns and alerts at 30 then 10 seconds
- * (vibration, optional beep, highlight, screen reader announcement).
- *
- * Everything runs in the browser: no request, so it works offline once the
- * page is loaded. The match lives in the tab (sessionStorage): an accidental
- * reload keeps it, a new tab starts fresh. Alert settings persist from one
- * match to the next (localStorage).
+ * No request, so it works offline. The match lives in sessionStorage (a reload
+ * keeps it, a new tab starts fresh); alert settings in localStorage.
  */
 const MATCH_KEY = "mlbb_timer_match";
 const SETTINGS_KEY = "mlbb_timer_settings";

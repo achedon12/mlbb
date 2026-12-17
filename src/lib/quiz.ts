@@ -3,17 +3,8 @@ import type { Lane, Role } from "./types";
 import { keySearch } from "./utils";
 
 /**
- * MLBB quiz: daily challenge and practice.
- *
- * Module with no data and no browser dependency. The server uses it to
- * draw the daily challenge from the pool (`quiz-data.ts`); the client, to
- * redo the same draw offline from the cached pool, and for
- * practice rounds.
- *
- * The challenge depends only on the UTC date: everyone gets the same one, in
- * every language — only the texts change. Each pick takes the candidate with
- * the smallest hash of "date + slug" rather than an index in a list:
- * a newly released hero does not reshuffle challenges already played.
+ * MLBB quiz: daily challenge and practice. Module with no data and no browser
+ * dependency.
  */
 
 export type TypeRound = "skill" | "skin" | "story" | "item" | "duel";
@@ -46,9 +37,7 @@ export const EMOJI_ROUND: Record<TypeRound, string> = {
   duel: "⚖️",
 };
 
-// ─────────────────────────────────────────────────────────────
-// Pool
-// ─────────────────────────────────────────────────────────────
+// ─── Pool ───
 
 /** A hero as the quiz compares it: enough to suggest, compare and give hints. */
 export interface QuizHero {
@@ -110,9 +99,7 @@ export interface PoolQuiz {
   victoires: Record<string, number>;
 }
 
-// ─────────────────────────────────────────────────────────────
-// Rounds
-// ─────────────────────────────────────────────────────────────
+// ─── Rounds ───
 
 export interface DuelHero {
   slug: string;
@@ -284,9 +271,7 @@ export function generateChallenge(pool: PoolQuiz, day: string): Challenge {
   return { jour: day, numero: numberChallenge(day), version: pool.version, mesure: pool.mesure, manches: rounds };
 }
 
-// ─────────────────────────────────────────────────────────────
-// Dates
-// ─────────────────────────────────────────────────────────────
+// ─── Dates ───
 
 /** UTC day of a date, "2026-09-11": the challenge changes at midnight UTC for everyone. */
 export function dayUtc(date: Date): string {
@@ -309,9 +294,7 @@ export function numberChallenge(day: string): number {
   return Math.round((Date.parse(`${day}T00:00:00Z`) - Date.parse(`${EPOCH}T00:00:00Z`)) / 86_400_000) + 1;
 }
 
-// ─────────────────────────────────────────────────────────────
-// Texts
-// ─────────────────────────────────────────────────────────────
+// ─── Texts ───
 
 export const MASK = "▢▢▢";
 
@@ -347,9 +330,7 @@ export function cut(text: string, max: number): string {
   return `${start.slice(0, word > 0 ? word : max).replace(/[,;:]$/, "")}…`;
 }
 
-// ─────────────────────────────────────────────────────────────
-// Answers and comparisons
-// ─────────────────────────────────────────────────────────────
+// ─── Answers and comparisons ───
 
 /** Winner of each duel pair. */
 export function responsesDuel(round: Extract<Round, { type: "duel" }>): string[] {
@@ -451,9 +432,7 @@ export function searchOptions<T extends { slug: string; name: string }>(
     .map((x) => x.o);
 }
 
-// ─────────────────────────────────────────────────────────────
-// Sharing and statistics
-// ─────────────────────────────────────────────────────────────
+// ─── Sharing and statistics ───
 
 /**
  * Grid row: one square per attempt, revealing nothing about the answer. Unplayed
@@ -511,9 +490,7 @@ export function currentStreak(stats: StatsQuiz, today: string): number {
   return stats.dernier === today || stats.dernier === shiftDay(today, -1) ? stats.serie : 0;
 }
 
-// ─────────────────────────────────────────────────────────────
-// Rank, challenge links
-// ─────────────────────────────────────────────────────────────
+// ─── Rank, challenge links ───
 
 /** Rank title of a score, from Warrior (nothing found) to Mythical Glory (everything). */
 export const QUIZ_RANKS = ["warrior", "elite", "master", "grandmaster", "epic", "legend", "mythic", "glory"] as const;

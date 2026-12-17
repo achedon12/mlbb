@@ -20,7 +20,6 @@ type Params = { params: Promise<{ locale: Locale }> };
 const PATH = "/tools/account-value";
 
 const ASSUMPTIONS = assumptionsData as Assumptions;
-/** Tier costs, from the synced catalogue: rebuilt with it at every sync. */
 const MODEL = (() => {
   const c = catalogSkins();
   return modelOf(skinsCollectible(c), c.heroes.length, emblems.length, ASSUMPTIONS);

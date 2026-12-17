@@ -1,20 +1,8 @@
 #!/usr/bin/env node
 /**
- * Content smoke check of a running MLBBDex.
- *
- *   node scripts/smoke-check.mjs <baseUrl>
- *   node scripts/smoke-check.mjs https://mlbbdex.com
- *   node scripts/smoke-check.mjs http://127.0.0.1:3009
- *
- * Checking status codes is not enough: a page whose title reads
- * "Best {plural} in MLBB", or an API answering `{connecte}` instead of
- * `{connected}`, still answers 200. This script fetches a representative set
- * of pages in every language and the endpoints the client depends on, then
- * checks what they contain (see `smoke-check-rules.mjs`).
- *
- * Exits 1 with the list of every failure, 0 when everything passes. No
- * dependency: Node 22 and its global fetch. Polite with production: a few
- * requests at a time, a timeout and a single retry.
+ * Content smoke check of a running site: `node scripts/smoke-check.mjs <baseUrl>`.
+ * A 200 is not enough (a raw `{plural}` in a title still answers 200), so pages and endpoints are checked
+ * for content (`smoke-check-rules.mjs`). Polite with production: few concurrent requests, one retry.
  */
 import {
   ENDPOINTS,

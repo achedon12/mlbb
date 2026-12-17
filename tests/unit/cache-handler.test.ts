@@ -5,10 +5,7 @@ import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
 import CacheHandler from "../../cache-handler.mjs";
 import { nodeFs } from "next/dist/server/lib/node-fs-methods";
 
-/**
- * The response cache writes to disk whatever anyone requests: it must keep
- * only successful pages, and stay within its cap whatever the traffic.
- */
+/** The cache writes whatever anyone requests: it must keep only successful pages and stay within its cap. */
 const ROOT = mkdtempSync(join(tmpdir(), "cache-handler-"));
 let build = 0;
 let dist: string;

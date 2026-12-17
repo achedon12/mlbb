@@ -2,10 +2,8 @@ import type { ShardStats } from "../discord/shard-api.js";
 
 /**
  * The answer of `GET /internal/stats`, read by the site's admin panel
- * (`src/lib/bot/client.ts`, which validates it). `status` is discord.js's
- * gateway `Status` number (0 = Ready); a shard that did not answer (dead,
- * respawning) is listed as `"unavailable"` instead of failing the whole
- * answer, which made the panel say the bot was down.
+ * (`src/lib/bot/client.ts`, which validates it). A shard that does not
+ * answer is listed as `"unavailable"` rather than failing the whole answer.
  */
 export interface StatsAnswer {
   shards: (ShardStats | { id: number; status: "unavailable"; ping: -1; guilds: 0 })[];

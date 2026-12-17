@@ -5,23 +5,8 @@ import { MEASURED_RANKS, type MeasuredRank } from "./measured-ranks";
 import type { Hero, Tier } from "./types";
 
 /**
- * Computed tier list.
- *
- * It no longer relies on opinion but on the rates reported by the game:
- * win, ban and pick. The ranking therefore rebuilds itself on every
- * sync, and follows patches without intervention.
- *
- * The score combines two signals that say different things:
- *
- * - the **win rate** measures what the hero delivers once played;
- * - the **ban rate** measures what players fear, which captures the
- *   heroes too strong to be left available — precisely those whose win
- *   rate is misleadingly low because they are rarely available.
- *
- * The pick rate does not enter the score: it measures popularity,
- * not power. It is only used to judge how far a win rate can be trusted:
- * flagging the fragile measurements, and ordering heroes inside a tier
- * (see `winRateAdjusted`).
+ * Computed tier list from the rates the game reports (win, ban, pick): it
+ * rebuilds on every sync and follows patches without intervention.
  */
 export interface RankedEntry {
   hero: Hero;
@@ -64,13 +49,7 @@ export const measure = RANKING.measuredAt;
 /** Below this pick rate, measurements become noisy. */
 export const THRESHOLD_RELIABILITY = 0.3;
 
-/**
- * A win rate drawn from few games overstates its gap to 50 %. The pick
- * rate weighs it as a sample size: the gap keeps the share
- * `pick / (pick + THRESHOLD_RELIABILITY)`, so a hero at the reliability
- * threshold keeps half of it, a hero picked in 2 % of drafts nearly all.
- * The ban rate is measured over every game and is not corrected.
- */
+/** A win rate drawn from few games overstates its gap to 50 %. */
 export function winRateAdjusted(winRate: number, pickRate: number): number {
   const p = Math.max(pickRate, 0);
   return 50 + (winRate - 50) * (p / (p + THRESHOLD_RELIABILITY));
@@ -121,11 +100,9 @@ function tier(value: number): Tier {
 export const ruleTierList = { score, tier };
 
 /**
- * Order of a ranking: by tier, the tier itself following the raw score
- * (the bounds of the methodology page); inside a tier, the reliably
- * measured heroes first, each group by its sample-adjusted score. A hero
- * with a striking win rate over a handful of games keeps its tier and its
- * numbers, but no longer heads the list.
+ * Order of a ranking: by tier, the tier itself following the raw score (the
+ * bounds of the methodology page); inside a tier, the reliably measured heroes
+ * first, each group by its sample-adjusted score.
  */
 function compareEntries(a: RankedEntry, b: RankedEntry): number {
   return (

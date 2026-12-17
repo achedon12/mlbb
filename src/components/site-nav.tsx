@@ -12,19 +12,10 @@ import { NavLinks, NavPanel } from "./nav-panel";
 const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALES.join("|")})(?=/|$)`);
 
 /**
- * Header navigation: six section buttons, each opening its panel.
- *
- * One tree for every width. From `xl` up the buttons sit in the header and a
- * panel drops under it, across the page; below, the burger opens the same
- * tree as a full-height sheet where the buttons are accordion headers.
- *
- * The full panels (icons, descriptions, layout) are only built in the
- * browser, for the open section: rendered on the server for each of the six
- * sections, they weighed some 85 KB of HTML in every page, and as much again
- * in its RSC payload. A closed section keeps its links in the HTML as a bare
- * list (`NavLinks`), so crawlers still find every address of the menu. The
- * labels come from the shared client catalog (`nav`), the structure from
- * `SECTIONS`: nothing is passed down from the server.
+ * One tree for every width: a dropdown from `xl`, an accordion sheet below.
+ * Full panels are built in the browser only for the open section:
+ * server-rendered they weighed ~85 KB of HTML per page, plus the RSC payload.
+ * Closed sections keep a bare link list (`NavLinks`) for crawlers.
  */
 
 const DESKTOP = "(min-width: 80rem) and (hover: hover)";
@@ -68,9 +59,8 @@ export function SiteNav({
     if (!open && !sheet) return;
     const burger = document.getElementById("nav-burger");
     const onKey = (e: KeyboardEvent) => {
-      // The open sheet covers the page: Tab cycles through the header (sheet,
-      // search, language, account, burger) instead of walking into the links
-      // hidden behind it.
+      // The open sheet covers the page: Tab cycles through the header instead
+      // of the hidden links.
       if (e.key === "Tab" && sheet && nav.current) {
         const scope = nav.current.closest("header") ?? nav.current;
         const stops = [

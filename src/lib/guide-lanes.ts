@@ -3,16 +3,9 @@ import type { MeasuredRank } from "./measured-ranks";
 import type { Lane } from "./types";
 
 /**
- * What a lane plays, read from the builds actually played.
- *
- * Each hero publishes, by lane and rank, its most played builds with their
- * share of the hero's games. A lane's guide wants the other view: across every
- * hero played there, which items, spells, emblems and talents come back the
- * most. Each hero weighs by how much it is played (its pick rate), so that an
- * item bought by one hero nobody picks does not outrank an item every popular
- * hero builds.
- *
- * Pure functions, without imported data: tests pass them hand-made builds.
+ * What a lane plays, read from the builds actually played. Each hero publishes,
+ * by lane and rank, its most played builds with their share of the hero's
+ * games.
  */
 
 export type KitPart = "items" | "spells" | "emblems" | "talents";
