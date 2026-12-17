@@ -50,6 +50,15 @@ describe("analytics", () => {
     expect(queue()?.[0]).toEqual(["setCustomUrl", "https://mlbbdex.com/en"]);
   });
 
+  it("counts nothing on a page marked as untracked", async () => {
+    const a = await load(true);
+    vi.stubGlobal("document", { querySelector: (s: string) => (s === "[data-untracked]" ? {} : null) });
+    a.trackPageView({ url: "https://mlbbdex.com/en", title: "Home" });
+    a.trackEvent("App", "Install");
+    expect(queue() ?? []).toEqual([]);
+    vi.stubGlobal("document", undefined);
+  });
+
   it("drops the trailing arguments an event does not have", async () => {
     const a = await load(true);
     a.trackEvent("App", "Install");

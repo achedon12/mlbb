@@ -2,7 +2,7 @@ import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Charts of the bot's admin panel, drawn by hand in HTML and SVG: no chart
+ * Charts of the admin panels (site and bot), drawn by hand in HTML and SVG: no chart
  * library, no JavaScript. Every mark that carries a value is focusable and
  * shows its tooltip on hover and on keyboard focus (CSS only); every chart
  * also has a screen-reader table, so no value depends on hovering or on
@@ -82,11 +82,12 @@ function TimeTicks({ labels }: { labels: string[] }) {
 }
 
 function Gridlines({ max, format, half = true }: { max: number; format: (n: number) => string; half?: boolean }) {
-  const lines = half ? [max, max / 2, 0] : [max, 0];
+  // No middle line at a half: counts are whole, its label would be rounded wrong.
+  const lines = half && Number.isInteger(max / 2) ? [max, max / 2, 0] : [max, 0];
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 flex flex-col justify-between">
       {lines.map((v) => (
-        <div key={v} className="flex items-center gap-2">
+        <div key={v} className="flex h-0 items-center gap-2">
           <span className="w-7 shrink-0 text-right text-[0.65rem] tabular-nums text-chalk-600">{format(v)}</span>
           <span className="h-px flex-1 bg-night-700/80" />
         </div>
@@ -142,6 +143,7 @@ export function StackedColumns({
               <div
                 key={r.key}
                 tabIndex={0}
+                role="img"
                 aria-label={`${long[i]} : ${format(totals[i])} ${unitLabel}`}
                 className="group relative flex h-full min-w-0 flex-1 items-end justify-center outline-none hover:bg-chalk-100/[0.03] focus-visible:bg-chalk-100/[0.05]"
               >
@@ -233,7 +235,7 @@ export function FlowColumns({
       <div className="relative mt-3 h-44">
         <div aria-hidden className="pointer-events-none absolute inset-0 flex flex-col justify-between">
           {[max, 0, max].map((v, i) => (
-            <div key={i} className="flex items-center gap-2">
+            <div key={i} className="flex h-0 items-center gap-2">
               <span className="w-7 shrink-0 text-right text-[0.65rem] tabular-nums text-chalk-600">{i === 2 ? `−${format(v)}` : format(v)}</span>
               <span className={cn("h-px flex-1", i === 1 ? "bg-chalk-600/60" : "bg-night-700/80")} />
             </div>
@@ -244,6 +246,7 @@ export function FlowColumns({
             <div
               key={r.key}
               tabIndex={0}
+              role="img"
               aria-label={`${long[i]} : ${format(r.joins)} ${joinsLabel}, ${format(r.leaves)} ${leavesLabel}`}
               className="group relative flex h-full min-w-0 flex-1 flex-col items-center outline-none hover:bg-chalk-100/[0.03] focus-visible:bg-chalk-100/[0.05]"
             >
@@ -405,7 +408,7 @@ export function Sparkline({ values, tall = false }: { values: number[]; tall?: b
   if (values.length < 2 || Math.max(...values) === Math.min(...values)) {
     return (
       <svg aria-hidden viewBox="0 0 100 24" preserveAspectRatio="none" className={cn(size, "w-full")}>
-        <line x1="0" x2="100" y1="20" y2="20" stroke="#2a3758" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+        <line x1="0" x2="100" y1="20" y2="20" stroke="var(--color-night-600)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
       </svg>
     );
   }
@@ -418,12 +421,12 @@ export function Sparkline({ values, tall = false }: { values: number[]; tall?: b
     <span aria-hidden className={cn("relative block", size)}>
       <svg viewBox="0 0 100 24" preserveAspectRatio="none" className="size-full overflow-visible">
         {tall && (
-          <polygon points={`0,24 ${points.map(([x, y]) => `${x},${y}`).join(" ")} 100,24`} fill="#e0a92e" fillOpacity="0.08" />
+          <polygon points={`0,24 ${points.map(([x, y]) => `${x},${y}`).join(" ")} 100,24`} fill="var(--color-gold-400)" fillOpacity="0.12" />
         )}
         <polyline
           points={points.map(([x, y]) => `${x},${y}`).join(" ")}
           fill="none"
-          stroke={tall ? "#b8871f" : "#66728f"}
+          stroke={tall ? "var(--color-gold-600)" : "var(--color-chalk-600)"}
           strokeWidth="2"
           strokeLinejoin="round"
           strokeLinecap="round"
@@ -458,40 +461,40 @@ export function Kpi({
   className?: string;
   label: string;
   value: string;
-  /** Relative change; null when the window before had nothing. */
-  change: number | null;
+  /** Relative change; null when the window before had nothing. Left out: a state, not compared. */
+  change?: number | null;
   goodWhenUp?: boolean;
-  /** "vs the 7 days before". */
-  changeLabel: string;
+  /** "vs the 7 days before"; on a figure without a change, what it counts. */
+  changeLabel?: string;
   /** Said instead of a change when there is no base. */
-  noBase: string;
+  noBase?: string;
   trend?: number[];
   hero?: boolean;
 }) {
   const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1, signDisplay: "exceptZero" });
-  const flat = change === null || Math.abs(change) < 0.0005;
+  const flat = change === undefined || change === null || Math.abs(change) < 0.0005;
   const good = !flat && (change! > 0) === goodWhenUp;
   const Icon = flat ? Minus : change! > 0 ? ArrowUpRight : ArrowDownRight;
   return (
     <div
       className={cn(
-        "bevel flex flex-col border p-4",
+        "bevel flex min-w-0 flex-col border p-3.5 sm:p-4",
         className,
         hero ? "border-gold-500/50 bg-gradient-to-br from-gold-500/[0.12] via-night-850/80 to-night-850/80" : "border-night-700/70 bg-night-850/70",
       )}
     >
       <dt className="text-sm text-chalk-300">{label}</dt>
       <dd className="contents">
-        <span className={cn("mt-1 font-heading font-bold text-chalk-100", hero ? "text-4xl sm:text-5xl" : "text-3xl")}>{value}</span>
+        <span className={cn("mt-1 font-heading font-bold text-chalk-100", hero ? "text-4xl sm:text-5xl" : "text-2xl sm:text-3xl")}>{value}</span>
         <span
           className={cn(
-            "mt-1 flex items-center gap-1 text-xs",
-            flat ? "text-chalk-500" : good ? "text-[#4fd1a5]" : "text-blood-400",
+            "mt-1 flex flex-wrap items-center gap-x-1 text-xs",
+            flat ? "text-chalk-500" : good ? "text-azure-300" : "text-blood-400",
           )}
         >
-          <Icon aria-hidden className="size-3.5" />
-          {change === null ? noBase : <span className="font-semibold tabular-nums">{percent.format(change)}</span>}
-          {change !== null && <span className="text-chalk-500">{changeLabel}</span>}
+          {change !== undefined && change !== null && <Icon aria-hidden className="size-3.5" />}
+          {change === undefined ? <span>{changeLabel}</span> : change === null ? noBase : <span className="font-semibold tabular-nums">{percent.format(change)}</span>}
+          {change !== undefined && change !== null && <span className="text-chalk-500">{changeLabel}</span>}
         </span>
         {trend && (
           <span className={cn("mt-auto block pt-3", hero && "lg:pt-6")}>

@@ -37,6 +37,20 @@ jobs:
   browser:
     name: Browser (Playwright)
     runs-on: ubuntu-latest
+    # Read by the admin panels' step alone; the other steps run without a
+    # database, as a site deployed without the bot.
+    services:
+      postgres:
+        image: postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+        env:
+          POSTGRES_PASSWORD: throwaway
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -60,6 +74,15 @@ jobs:
         run: npm run test:e2e
         env:
           CI: "true"
+
+      # The admin panels, on the same build: with the bot's variables, a
+      # seeded database, and mocks of the bot and Matomo (tests/admin-e2e).
+      - name: Playwright, admin panels
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run test:e2e:admin
+        env:
+          CI: "true"
+          ADMIN_DATABASE_URL: postgresql://postgres:throwaway@127.0.0.1:5432/postgres
 
       # Content checks on the same build: titles, placeholders, empty pages,
       # translations and the JSON the client reads (see scripts/smoke-check.mjs).

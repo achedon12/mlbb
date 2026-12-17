@@ -101,6 +101,7 @@ describe("in the browser", () => {
       get cookie() {
         return cookie;
       },
+      querySelector: () => null,
     });
   });
 

@@ -594,25 +594,41 @@ with its `rank_*` emojis).
   for members and 3 for bots, a warning when the bot lacks Manage Roles or
   a role is above its own), role menus (see above), "send a test" buttons,
   delivery health.
-- `/[locale]/bot/admin` — super admins, over 24 h (by hour), 7 or 30 days
-  (by UTC day), each figure against the window before of the same length:
-  bot health (status, uptime, memory, version, each shard's status, ping,
-  servers and memory, asked live to the bot); tiles for commands run,
-  active servers, members reached, daily game players, servers using the
-  bot, error rate, p95 response time, announcements posted and votes;
-  commands per bucket stacked by command (top five, then "other"), top
-  commands with errors and p95, p95 per bucket, users' languages, most
-  active servers; joins and leaves per bucket, server languages,
-  biggest servers, failing settings; deliveries per announcement type and
-  status, last failures; daily game players per day and game; the last
-  errors and bot warnings of the site's log; the database backups.
-  Actions: "flush announcements", "back up now". Every figure is
-  aggregated by Postgres (`src/lib/bot/stats.ts`, a few queries at a time
-  so the five-connection pool stays free for the bot) and every chart is
+- `/[locale]/bot/admin` — super admins only (a signed-in user who is not one
+  gets a 404). Over 24 h (by hour), 7 or 30 days (by UTC day), each figure
+  against the window before of the same length:
+  - overview: what needs attention (`src/lib/admin/alerts.ts`: bot down,
+    shard not ready, failing settings, failed deliveries, error rate of 5 %
+    or more, failed or old backup), the bot's health, the main figures;
+  - `/servers`: every server, searched by name or id, filtered (present,
+    failing, left), sorted and paged by the database; joins, leaves and
+    languages. `/servers/[id]`: one server's settings (read only), use
+    over 30 days and latest posts;
+  - `/commands`: commands per bucket, errors, p95, users' languages, most
+    active servers;
+  - `/announcements`: deliveries per bucket, type and status, where each of
+    the last announcements stands, every failure with its reason, how many
+    servers receive each type; action "flush announcements";
+  - `/games`: players and results of the daily games, the servers that play,
+    which games servers post and when;
+  - `/system`: shards, the last errors and bot warnings of the site's log,
+    database backups; action "back up now".
+
+  Every figure is aggregated by Postgres (`src/lib/bot/stats.ts`,
+  `src/lib/bot/admin-lists.ts`, a few queries at a time so the
+  five-connection pool stays free for the bot) and every chart is
   server-rendered HTML/SVG with CSS tooltips and a screen-reader table
-  (`src/components/bot/admin-charts.tsx`). `CommandLog` stores no user
-  id, so there is no "unique users of commands" figure: the unique
-  players come from the daily games.
+  (`src/components/admin/charts.tsx`). `CommandLog` stores no user id, so
+  there is no "unique users of commands" figure: the unique players come
+  from the daily games.
+- `/[locale]/account/admin` — the site's side, same frame, same people (a 404
+  for everyone else, signed out included): audience, pages, events and goals,
+  public API (read from Matomo with `MATOMO_API_TOKEN`, the token that
+  already counts the API calls, see `.env.example`; a fixed list of read-only
+  reports on the two configured sites, `src/lib/admin/matomo-client.ts`), accounts, forum, builds and notifications (counts only).
+  Periods are 7 days, 28 days or 13 weeks, whole UTC days ending yesterday.
+  Reached from an admin's own account page, signed in with Discord.
+  Neither panel is counted in Matomo (`data-untracked`).
 - `/[locale]/bot/privacy`, `/[locale]/bot/terms` — required by Discord's
   developer portal and the bot lists.
 - The community Discord server link (permanent invite,
@@ -698,7 +714,8 @@ Site: `DATABASE_URL`, `BOT_API_SECRET`, `BOT_INTERNAL_URL`
 `DISCORD_CLIENT_SECRET`, `BOT_SUPER_ADMIN_IDS`,
 `NEXT_PUBLIC_DISCORD_CLIENT_ID`, `NEXT_PUBLIC_DISCORD_INVITE_URL`,
 `TOPGG_WEBHOOK_SECRET`, `DBL_WEBHOOK_SECRET`, `TRUSTED_PROXY_HOPS`
-(reverse proxies appending to `X-Forwarded-For`, default 1), `BACKUP_DIR`
+(reverse proxies appending to `X-Forwarded-For`, default 1),
+`MATOMO_API_TOKEN` (optional: API call counting and the site's admin panel), `BACKUP_DIR`
 (database dumps, `/app/backups` in the image).
 
 Bot: `DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `BOT_API_SECRET`,
