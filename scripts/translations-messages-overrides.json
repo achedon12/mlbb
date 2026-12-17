@@ -8537,8 +8537,8 @@
       "text": "The server's default channel"
     },
     "pages.botUI.botUpdatesHelp": {
-      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
-      "text": "A short message when the bot gains features, with no mention. The default channel is the one Discord uses for system messages; if it is unavailable, the bot uses a channel already chosen here."
+      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici, sinon un salon de discussion où il peut écrire.",
+      "text": "A short message when the bot gains features, with no mention. The default channel is the one Discord uses for system messages; if it is unavailable, the bot uses a channel already chosen here, else a chat channel it can post in."
     },
     "pages.admin.title": {
       "fr": "Administration du site",
@@ -14987,8 +14987,8 @@
       "text": "Canal predeterminado del servidor"
     },
     "pages.botUI.botUpdatesHelp": {
-      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
-      "text": "Un mensaje corto cuando el bot gana funciones, sin menciones. El canal predeterminado es el de los mensajes del sistema de Discord; si no está disponible, el bot usa un canal ya elegido aquí."
+      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici, sinon un salon de discussion où il peut écrire.",
+      "text": "Un mensaje corto cuando el bot gana funciones, sin menciones. El canal predeterminado es el de los mensajes del sistema de Discord; si no está disponible, el bot usa un canal ya elegido aquí; si no, un canal de chat donde pueda escribir."
     },
     "pages.botAdmin.failed": {
       "fr": "Échecs",
@@ -22665,8 +22665,8 @@
       "text": "Channel default server"
     },
     "pages.botUI.botUpdatesHelp": {
-      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
-      "text": "Pesan singkat saat bot punya fitur baru, tanpa mention. Channel default adalah channel pesan sistem Discord; jika tidak tersedia, bot memakai channel yang sudah dipilih di sini."
+      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici, sinon un salon de discussion où il peut écrire.",
+      "text": "Pesan singkat saat bot punya fitur baru, tanpa mention. Channel default adalah channel pesan sistem Discord; jika tidak tersedia, bot memakai channel yang sudah dipilih di sini, jika tidak, channel obrolan tempat bot bisa menulis."
     },
     "pages.botAdmin.failed": {
       "fr": "Échecs",
@@ -28203,8 +28203,8 @@
       "text": "Canale predefinito del server"
     },
     "pages.botUI.botUpdatesHelp": {
-      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
-      "text": "Un breve messaggio quando il bot ha nuove funzioni, senza menzioni. Il canale predefinito è quello dei messaggi di sistema di Discord; se non è disponibile, il bot usa un canale già scelto qui."
+      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici, sinon un salon de discussion où il peut écrire.",
+      "text": "Un breve messaggio quando il bot ha nuove funzioni, senza menzioni. Il canale predefinito è quello dei messaggi di sistema di Discord; se non è disponibile, il bot usa un canale già scelto qui, altrimenti un canale di chat in cui può scrivere."
     },
     "pages.botAdmin.failed": {
       "fr": "Échecs",
@@ -44133,8 +44133,8 @@
       "text": "Default na channel ng server"
     },
     "pages.botUI.botUpdatesHelp": {
-      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
-      "text": "Maikling mensahe kapag may bagong feature ang bot, walang mention. Ang default na channel ay ang ginagamit ng Discord para sa system messages; kung hindi ito magamit, gagamitin ng bot ang channel na napili na rito."
+      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici, sinon un salon de discussion où il peut écrire.",
+      "text": "Maikling mensahe kapag may bagong feature ang bot, walang mention. Ang default na channel ay ang ginagamit ng Discord para sa system messages; kung hindi ito magamit, gagamitin ng bot ang channel na napili na rito, o kung wala, isang chat channel na puwede nitong sulatan."
     },
     "pages.botAdmin.outcomes.failed": {
       "fr": "Échec",
@@ -58959,8 +58959,8 @@
       "text": "ช่องเริ่มต้นของเซิร์ฟเวอร์"
     },
     "pages.botUI.botUpdatesHelp": {
-      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
-      "text": "ข้อความสั้นๆ เมื่อบอทมีฟีเจอร์ใหม่ โดยไม่แท็กใคร ช่องเริ่มต้นคือช่องข้อความระบบของ Discord หากใช้ไม่ได้ บอทจะใช้ช่องที่เลือกไว้แล้วที่นี่"
+      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici, sinon un salon de discussion où il peut écrire.",
+      "text": "ข้อความสั้นๆ เมื่อบอทมีฟีเจอร์ใหม่ โดยไม่แท็กใคร ช่องเริ่มต้นคือช่องข้อความระบบของ Discord หากใช้ไม่ได้ บอทจะใช้ช่องที่เลือกไว้แล้วที่นี่ หรือห้องแชตที่บอตโพสต์ได้"
     },
     "pages.botAdmin.outcomes.failed": {
       "fr": "Échec",
@@ -71725,8 +71725,8 @@
       "text": "Canal padrão do servidor"
     },
     "pages.botUI.botUpdatesHelp": {
-      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
-      "text": "Uma mensagem curta quando o bot ganha funções, sem menções. O canal padrão é o das mensagens do sistema do Discord; se não estiver disponível, o bot usa um canal já escolhido aqui."
+      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici, sinon un salon de discussion où il peut écrire.",
+      "text": "Uma mensagem curta quando o bot ganha funções, sem menções. O canal padrão é o das mensagens do sistema do Discord; se não estiver disponível, o bot usa um canal já escolhido aqui, senão um canal de conversa onde possa escrever."
     },
     "pages.botAdmin.outcomes.failed": {
       "fr": "Échec",
@@ -85979,8 +85979,8 @@
       "text": "Канал сервера по умолчанию"
     },
     "pages.botUI.botUpdatesHelp": {
-      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici.",
-      "text": "Короткое сообщение о новых функциях бота, без упоминаний. Канал по умолчанию — канал системных сообщений Discord; если он недоступен, бот использует канал, уже выбранный здесь."
+      "fr": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici, sinon un salon de discussion où il peut écrire.",
+      "text": "Короткое сообщение о новых функциях бота, без упоминаний. Канал по умолчанию — канал системных сообщений Discord; если он недоступен, бот использует канал, уже выбранный здесь, а если его нет — канал для общения, где бот может писать."
     },
     "pages.botAdmin.outcomes.failed": {
       "fr": "Échec",
