@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COMMANDS } from "../src/commands/index.js";
+import { COMMANDS, SUPPORT_COMMANDS } from "../src/commands/index.js";
 import { HELP_ORDER } from "../src/commands/help.js";
 import { DISCORD_LOCALES, LOCALES, MESSAGES, leafKeys, resolveLocale, t } from "../src/i18n/index.js";
 
@@ -47,12 +47,13 @@ describe("translations", () => {
 });
 
 describe("commands", () => {
-  const built = COMMANDS.map((c) => c.data());
+  // The official server's own commands (registered there only) are held to the same rules, outside /help.
+  const built = [...COMMANDS, ...SUPPORT_COMMANDS].map((c) => c.data());
 
   it("every command has an i18n entry and a /help line", () => {
     const keys = Object.keys(MESSAGES.en.commands as object);
-    for (const c of COMMANDS) expect(keys).toContain(c.key);
-    for (const key of keys) expect(COMMANDS.map((c) => c.key)).toContain(key);
+    for (const c of [...COMMANDS, ...SUPPORT_COMMANDS]) expect(keys).toContain(c.key);
+    for (const key of keys) expect([...COMMANDS, ...SUPPORT_COMMANDS].map((c) => c.key)).toContain(key);
     for (const c of COMMANDS) if (c.key !== "help") expect(HELP_ORDER).toContain(c.key);
   });
 

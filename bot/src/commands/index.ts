@@ -1,6 +1,7 @@
 import type { Command, ComponentHandler } from "../discord/types.js";
 import { about } from "./about.js";
 import { build } from "./build.js";
+import { community } from "./community.js";
 import { compare } from "./compare.js";
 import { counter } from "./counter.js";
 import { dailyPlayHandler } from "./daily-play.js";
@@ -11,8 +12,10 @@ import { hero, heroButtonsHandler } from "./hero.js";
 import { invite } from "./invite.js";
 import { item } from "./item.js";
 import { leaderboard } from "./leaderboard.js";
+import { lfg, lfgButtons } from "./lfg.js";
 import { mlbbdle } from "./mlbbdle.js";
 import { nickname, nicknameMenu } from "./nickname.js";
+import { onboardingPicker } from "./onboarding.js";
 import { patch } from "./patch.js";
 import { profile } from "./profile.js";
 import { quiz, quizButtonsHandler } from "./quiz.js";
@@ -29,9 +32,24 @@ export const COMMANDS: Command[] = [
   nickname, mlbbdle, quiz, leaderboard, servertime, profile, setup, help, invite, about,
 ];
 
-export const COMPONENTS: ComponentHandler[] = [heroButtonsHandler, nicknameMenu, quizButtonsHandler, dailyPlayHandler, helpMenu, roleMenuHandler];
+/**
+ * The official server's own commands (`SUPPORT_GUILD_ID`), registered in
+ * that server only by the shard holding it (`discord/community.ts`).
+ */
+export const SUPPORT_COMMANDS: Command[] = [lfg, community];
+
+export const COMPONENTS: ComponentHandler[] = [
+  heroButtonsHandler,
+  nicknameMenu,
+  quizButtonsHandler,
+  dailyPlayHandler,
+  helpMenu,
+  roleMenuHandler,
+  lfgButtons,
+  onboardingPicker,
+];
 
 /** Commands by their English name, which is what interactions carry. */
 export function commandMap(): Map<string, Command> {
-  return new Map(COMMANDS.map((c) => [c.data().name, c]));
+  return new Map([...COMMANDS, ...SUPPORT_COMMANDS].map((c) => [c.data().name, c]));
 }

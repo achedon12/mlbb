@@ -32,6 +32,7 @@ model Guild {
   roleMenus         RoleMenu[]
   tempVoiceHubs     TempVoiceHub[]
   tempVoiceChannels TempVoiceChannel[]
+  lfgPosts          LfgPost[]
 
   @@index([leftAt])
   /// Joins per day, in the admin panel.
@@ -107,6 +108,20 @@ model GuildSettings {
   botUpdatesOff       Boolean @default(false)
   botUpdatesChannelId String? @db.VarChar(20)
 
+  /// Official server only (the bot's SUPPORT_GUILD_ID), set with its
+  /// `/community` command. `/lfg` posts in `lfgChannelId` (null: where the
+  /// command was used); the group's voice channels are created in
+  /// `lfgVoiceCategoryId` (null: no voice button). Newcomers are greeted in
+  /// `onboardingChannelId`, or by direct message when `onboardingDm` is on
+  /// and no channel is set. `onboardingRoles`: `{ key: roleId }` of the
+  /// self-assignable roles the bot created or adopted, kept by id so a role
+  /// renamed by an admin is never created twice.
+  lfgChannelId        String? @db.VarChar(20)
+  lfgVoiceCategoryId  String? @db.VarChar(20)
+  onboardingChannelId String? @db.VarChar(20)
+  onboardingDm        Boolean @default(false)
+  onboardingRoles     Json?
+
   /// The hourly daily-post round reads one hour's servers only.
   @@index([dailyHourUtc])
 }
@@ -173,6 +188,30 @@ model TempVoiceChannel {
   hubChannelId String   @db.VarChar(20)
   ownerId      String   @db.VarChar(20)
   createdAt    DateTime @default(now())
+
+  @@index([guildId])
+}
+
+/// An open `/lfg` post of the official server, keyed by its message: kept
+/// so that the bot, after a restart, goes on with the open groups and closes
+/// the expired ones. Deleted when the group closes (full, expired, closed by
+/// its author or a moderator). `members`: `[{ id, badge }]`, the author
+/// first; `badge` a role id shown next to the member, or null.
+model LfgPost {
+  messageId      String   @id @db.VarChar(20)
+  guildId        String   @db.VarChar(20)
+  guild          Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  channelId      String   @db.VarChar(20)
+  authorId       String   @db.VarChar(20)
+  mode           String   @db.VarChar(16)
+  rank           String?  @db.VarChar(16)
+  lane           String?  @db.VarChar(16)
+  slots          Int
+  note           String?  @db.VarChar(120)
+  members        Json
+  voiceChannelId String?  @db.VarChar(20)
+  expiresAt      DateTime
+  createdAt      DateTime @default(now())
 
   @@index([guildId])
 }

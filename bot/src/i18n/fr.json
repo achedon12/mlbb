@@ -199,6 +199,68 @@
     "about": {
       "name": "à-propos",
       "description": "À propos de MLBBDex : version, serveurs, disponibilité, site, serveur d'aide, vote"
+    },
+    "lfg": {
+      "name": "lfg",
+      "description": "Recherche de groupe : publie ce que tu veux jouer et laisse les joueurs rejoindre",
+      "options": {
+        "mode": {
+          "name": "mode",
+          "description": "Mode de jeu"
+        },
+        "slots": {
+          "name": "places",
+          "description": "Joueurs recherchés en plus de toi (1 à 4)"
+        },
+        "lane": {
+          "name": "lane",
+          "description": "Rôle recherché"
+        },
+        "rank": {
+          "name": "rang",
+          "description": "Rang de la partie"
+        },
+        "note": {
+          "name": "note",
+          "description": "Une courte note (sans mention)"
+        }
+      }
+    },
+    "community": {
+      "name": "communauté",
+      "description": "Serveur officiel : salon LFG, catégorie vocale et accueil des nouveaux",
+      "options": {
+        "channel": {
+          "name": "salon",
+          "description": "Salon textuel (vide pour retirer)"
+        },
+        "category": {
+          "name": "catégorie",
+          "description": "Catégorie des salons vocaux des groupes (vide : pas de vocal)"
+        },
+        "dm": {
+          "name": "mp",
+          "description": "Accueillir en message privé si aucun salon n'est défini (désactivé par défaut)"
+        }
+      },
+      "sub": {
+        "lfg": {
+          "name": "lfg",
+          "description": "Où vont les annonces /lfg et où leurs salons vocaux sont créés"
+        },
+        "welcome": {
+          "name": "accueil",
+          "description": "Où les nouveaux sont accueillis avec le choix des rôles"
+        },
+        "panel": {
+          "name": "panneau",
+          "description": "Publier le choix des rôles dans ce salon, pour tout le monde"
+        },
+        "show": {
+          "name": "afficher",
+          "description": "Afficher les réglages actuels"
+        }
+      }
     }
   },
   "choices": {
@@ -261,6 +323,33 @@
       "superscript": "Exposant",
       "strikethrough": "Barré",
       "underline": "Souligné"
+    },
+    "lfgMode": {
+      "ranked": "Classée",
+      "classic": "Normale",
+      "brawl": "Brawl",
+      "custom": "Personnalisée",
+      "arcade": "Arcade"
+    },
+    "lfgRank": {
+      "warrior": "Guerrier",
+      "elite": "Élite",
+      "master": "Maître",
+      "grandmaster": "Grand maître",
+      "epic": "Épique",
+      "legend": "Légende",
+      "mythic": "Mythique",
+      "honor": "Honneur mythique",
+      "glory": "Gloire mythique",
+      "immortal": "Immortel mythique"
+    },
+    "lfgLane": {
+      "any": "Peu importe",
+      "gold": "Lane d'or",
+      "exp": "Lane d'expérience",
+      "mid": "Lane du milieu",
+      "jungle": "Jungle",
+      "roam": "Roam"
     }
   },
   "ui": {
@@ -553,6 +642,82 @@
         "body": "Trois de ces objets coûtent exactement l'or du jour. Lesquels ?",
         "rules": "Choisis trois objets dont le total tombe pile sur le budget. Tu as quatre essais, et chacun donne l'écart en or. Merci de ne pas donner la réponse ici avant demain !"
       }
+    },
+    "community": {
+      "unavailable": "Cette commande ne fonctionne que sur le serveur officiel MLBBDex.",
+      "cannotPost": "MLBBDex ne peut pas publier dans {channel} : il lui faut Voir le salon, Envoyer des messages et Intégrer des liens.",
+      "panelPosted": "Choix des rôles publié.",
+      "needsManageChannels": "MLBBDex a besoin de Gérer les salons sur la catégorie vocale pour créer les salons des groupes.",
+      "needsManageRoles": "MLBBDex a besoin de Gérer les rôles, avec son rôle au-dessus des rôles d'accueil, pour les donner.",
+      "title": "Réglages du serveur officiel",
+      "lfgChannel": "Salon LFG",
+      "anyChannel": "Là où /lfg est utilisé",
+      "lfgCategory": "Catégorie vocale",
+      "welcomeChannel": "Salon d'accueil",
+      "welcomeDm": "Accueil en MP",
+      "roles": "Rôles gérés",
+      "on": "Activé",
+      "off": "Désactivé"
+    },
+    "lfg": {
+      "title": "Recherche de groupe · {mode}",
+      "titleClosed": "Groupe fermé · {mode}",
+      "by": "Publié par {user}",
+      "rank": "Rang",
+      "anyRank": "Tous rangs",
+      "lane": "Rôle recherché",
+      "slots": "Joueurs",
+      "players": "Groupe",
+      "freeSlot": "place libre",
+      "voice": "Salon vocal",
+      "status": "Statut",
+      "closesAt": "Ouvert, se ferme {time}",
+      "closed": {
+        "full": "Complet : bonne partie !",
+        "expired": "Fermé après une heure sans être complet.",
+        "author": "Fermé par son auteur.",
+        "moderator": "Fermé par un modérateur."
+      },
+      "join": "Rejoindre",
+      "leave": "Quitter",
+      "voiceButton": "Salon vocal",
+      "close": "Fermer",
+      "alreadyOpen": "Tu as déjà un groupe ouvert : {link}. Ferme-le avant d'en publier un autre.",
+      "slowDown": "Doucement : attends un peu avant de réessayer.",
+      "cannotPost": "Ton groupe n'a pas pu être publié : MLBBDex ne peut pas écrire dans le salon LFG ni ici. Préviens un modérateur.",
+      "posted": "Ton groupe est publié : {link}. Il se ferme tout seul quand il est complet ou au bout d'une heure.",
+      "refused": {
+        "unknown": "Ce groupe n'est plus ouvert.",
+        "expired": "Ce groupe a expiré.",
+        "author": "C'est ton propre groupe : ferme-le plutôt.",
+        "already": "Tu es déjà dans ce groupe.",
+        "full": "Ce groupe est complet.",
+        "notMember": "Tu n'es pas dans ce groupe.",
+        "notAllowed": "Seul son auteur ou un modérateur peut fermer ce groupe."
+      },
+      "joined": "Tu as rejoint le groupe.",
+      "left": "Tu as quitté le groupe.",
+      "closedByYou": "Groupe fermé.",
+      "full": "Le groupe est complet : bonne partie !",
+      "voiceFailed": "Le salon vocal n'a pas pu être créé. Demande à un modérateur de vérifier les permissions de MLBBDex.",
+      "voiceReady": "Le salon vocal du groupe : {channel}. Il est supprimé une fois vide."
+    },
+    "onboarding": {
+      "pick": {
+        "lang": "Langues que tu parles",
+        "lane": "Lanes que tu joues",
+        "rank": "Ton rang"
+      },
+      "welcomeTitle": "Bienvenue, {name} !",
+      "panelTitle": "Choisis tes rôles",
+      "welcomeBody": "Content de t'avoir sur {server}. Dis-nous en un peu plus sur toi pour trouver des coéquipiers plus vite.",
+      "panelBody": "Choisis tes langues, tes lanes et ton rang : les autres joueurs les voient, et /lfg les affiche à côté de ton nom.",
+      "howTo": "Utilise les menus ci-dessous ; tu peux changer à tout moment. Ensuite, essaie /lfg pour trouver un groupe.",
+      "linkedRoles": "Tu veux un rôle de rang et de lane vérifié ? Lie ta carte MLBB sur MLBBDex, puis choisis le rôle lié du serveur.",
+      "linkButton": "Lier ma carte MLBB",
+      "unchanged": "Rien à changer : ce sont déjà tes rôles.",
+      "refused": "MLBBDex ne peut pas donner ces rôles pour l'instant : il lui faut Gérer les rôles et son rôle au-dessus d'eux.",
+      "unknown": "Ces menus ne sont plus actifs."
     }
   },
   "labels": {
