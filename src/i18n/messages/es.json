@@ -581,7 +581,7 @@
         "botTitle": "El bot",
         "bot": "El bot banea lo más alto de la clasificación del rango elegido, que combina tasa de victoria y tasa de ban. Para sus picks solo conserva los héroes que añaden una línea a su equipo y los ordena según nuestros datos del rango: counters a tus picks, dúos con los suyos, tasa de victoria. Cada elección se explica en una línea.",
         "advantageTitle": "Las opciones de victoria estimadas",
-        "advantage": "Durante el draft, una barra estima las posibilidades de cada equipo basándose en cinco factores, contabilizados en puntos de índice de victorias: la fuerza de los héroes en el rango, los duelos entre los dos equipos y los dúos de cada uno (medidos en el juego clasificado, según lo indicado en la wiki), un carril duplicado o la ausencia de un tanque, y daño de un solo tipo. Los tres primeros cuentan como la mitad, porque se superponen. Su suma pasa por una curva logística: dos equipos iguales están al 50% y el resultado se queda entre el 25 y el 75%. Las elecciones sugeridas son las que más aumentan esta estimación. Es un punto de referencia, no una predicción.",
+        "advantage": "Durante el draft, una barra estima las opciones de cada equipo a partir de cinco factores, contados en puntos de tasa de victoria: la fuerza de los héroes en el rango, los duelos entre los dos equipos y los dúos de cada uno (medidos en clasificatoria, si no tomados de la wiki), una línea repetida o la falta de tanque, y el daño de un solo tipo. Los tres primeros cuentan la mitad, porque se solapan. Su suma pasa por una curva logística: dos equipos iguales están al 50 %, y el resultado se queda entre el 25 y el 75 %. Los picks sugeridos son los que más suben esta estimación. Es una referencia, no una predicción.",
         "sources": "Fuentes",
         "sourceRef": "Fuente: {site}, {page}"
       },
@@ -1215,8 +1215,8 @@
     },
     "seo": {
       "hero": {
-        "title": "{name} MLBB: construcción, emblema, contadores (nivel {tier}, parche {v})",
-        "titleNoTier": "{name} MLBB: construcción, emblema, contadores (parche {v})",
+        "title": "{name} MLBB: build, emblema, counters (tier {tier}, parche {v})",
+        "titleNoTier": "{name} MLBB: build, emblema, counters (parche {v})",
         "titleShort": "{name}: build, emblema, counters (parche {v})",
         "counters": "Mejores contadores de {name} a {rank}: {counters}.",
         "countersAll": "Mejores contadores de {name}, todos los rangos combinados: {counters}.",
@@ -1331,7 +1331,7 @@
         "description": "Consulta los héroes y máscaras que posees de {heroes} héroes y {skins} máscaras: mira cuánto cuestan al precio de tienda de Mobile Legends: Bang Bang, en diamantes, por rareza y por serie. Gratis, sin registro, guardado en tu navegador."
       },
       "events": {
-        "title": "Eventos de MLBB: StarLight, Coleccionista y Skins del mes",
+        "title": "Eventos MLBB: StarLight, Collector y skins del mes",
         "description": "Calendario de eventos de Mobile Legends: Bang Bang, de {start} a {end} ({n} meses): skin StarLight, skins de coleccionista, sorteos y tienda. Última StarLight conocida: {latest}."
       },
       "eventsMonth": {
@@ -1388,7 +1388,7 @@
       },
       "accountValue": {
         "title": "Estimador del valor de una cuenta de MLBB",
-        "description": "¿Cuánto costó tu colección de Mobile Legends? Copie sus apariciones por categoría de Showcase ({skins} apariciones en catálogo), verifique sus puntos de colección y obtenga un orden de magnitud en diamantes, USD, EUR, PHP, IDR y MYR, con un método mostrado."
+        "description": "¿Cuánto costó tu colección de Mobile Legends? Copia tus skins por categoría del Escaparate ({skins} skins en el catálogo), comprueba tus puntos de colección y obtén un orden de magnitud en diamantes, USD, EUR, PHP, IDR y MYR, con el método a la vista."
       },
       "quizDuel": {
         "title": "¿Puedes superar {score} en el quiz MLBB n.º {n}?",
@@ -2521,7 +2521,7 @@
       "calendarLink": "Calendario de todos los skins, año por año",
       "source": "Listas StarLight y Collector, fechas, rarezas y precios tomados de la {link}, con licencia CC BY-SA.",
       "month": {
-        "title": "StarLight MLBB {month}: Eventos y apariciones",
+        "title": "StarLight MLBB {month}: eventos y skins",
         "announced": "Mes anunciado: estos skins figuran en una lista de la wiki de la comunidad antes de su lanzamiento en el juego. Fechas y precios aún por confirmar.",
         "navMonths": "Mes anterior y siguiente",
         "allMonths": "Todos los meses",
@@ -4002,10 +4002,10 @@
       "average": "En promedio, con {chance} probabilidad crítica: {damage} de daño por ataque básico."
     },
     "bot": {
-      "title": "Dex MLBB: el robot de Discord Mobile Legends",
+      "title": "Dex MLBB — el bot de Discord de Mobile Legends",
       "breadcrumb": "Bot de Discord",
-      "metaTitle": "Dex MLBB, el bot de Discord Mobile Legends: compilaciones, contadores, lista de niveles",
-      "metaDescription": "Dex MLBB, el bot gratuito MLBBDex Discord para Mobile Legends: compilaciones y contadores medidos en juegos clasificados, lista de niveles, notas de parches, alertas de nuevas apariciones y MLBBdle del día, en cinco idiomas.",
+      "metaTitle": "Dex MLBB, el bot de Discord de Mobile Legends: builds, counters, tier list",
+      "metaDescription": "Dex MLBB, el bot de Discord gratuito de MLBBDex para Mobile Legends: builds y counters medidos en partidas clasificatorias, tier list, notas de parche, avisos de nuevas skins y el MLBBdle del día, en cinco idiomas.",
       "lead": "Builds, counters, tier list y notas de parche de Mobile Legends: Bang Bang, medidos en partidas clasificatorias y actualizados cada día, directamente en tu servidor. Además, un MLBBdle diario para tu comunidad. Gratis, en cinco idiomas.",
       "add": "Añadir a Discord",
       "join": "Unirse al servidor",
@@ -4027,7 +4027,7 @@
         "metaText": "/tierlist calcula la tier list a partir de las tasas de victoria, pick y baneo, en todos los rangos o de Épico a Gloria Mítica, por línea o por rol.",
         "metaAlt": "La respuesta de /tierlist en Discord: los tiers S+, S y A",
         "newsTitle": "Parches y anuncios automáticos",
-        "newsText": "/patch resume el último parche: mejoras, nerfs y héroes modificados. El bot también puede publicar nuevos parches, apariciones, eventos, servidores avanzados y resultados de deportes electrónicos por sí solo en los lobbys que elijas, con una función que mencionar.",
+        "newsText": "/patch resume el último parche: buffs, nerfs y héroes modificados. El bot también puede publicar por sí solo los nuevos parches, skins, eventos, el Advance Server y los resultados de esports en los canales que elijas, con un rol para mencionar.",
         "newsAlt": "La respuesta de /patch en Discord: buffs, nerfs y héroes modificados",
         "dailyTitle": "MLBBdle y quiz del día",
         "dailyText": "Adivina el héroe del día en modo clásico o habilidad, el mismo que en la web, y comparaos en la clasificación del servidor. El bot puede publicar el juego cada día a la hora que elijas.",
@@ -4038,7 +4038,7 @@
         "welcomeTitle": "Mensajes de bienvenida",
         "welcomeText": "Bienvenidas y despedidas en el canal que elijas, con tu texto o el nuestro, y un solo mensaje cuando llega un raid.",
         "toolsTitle": "Herramientas",
-        "toolsText": "Elegante generador de apodos (21 estilos), tiempo del servidor del juego y reinicio de cuentas regresivas.",
+        "toolsText": "Generador de nicks con estilo (21 estilos), hora del servidor del juego y cuentas atrás de los reinicios.",
         "languagesTitle": "Cinco idiomas",
         "languagesText": "Comandos y respuestas en inglés, francés, italiano, español e indonesio, según el idioma del servidor o de cada miembro.",
         "freeTitle": "Gratis de verdad",
@@ -4066,11 +4066,11 @@
         "patch": "Resumen del último parche, o de una versión: buffs, nerfs, héroes modificados.",
         "skins": "Las skins más recientes, o todas las de un héroe.",
         "events": "Los eventos actuales y próximos.",
-        "nickname": "Un apodo elegante, con 21 estilos para elegir.",
+        "nickname": "Un nick con estilo, con 21 estilos a elegir.",
         "mlbbdle": "El MLBBdle del día, en modo clásico o habilidad.",
         "quiz": "El quiz del día, con botones para responder.",
         "leaderboard": "La clasificación del servidor en los juegos del día: hoy, esta semana o histórica.",
-        "servertime": "Hora del servidor del juego y reinicio de cuentas regresivas.",
+        "servertime": "La hora del servidor del juego y las cuentas atrás de los reinicios.",
         "setup": "Enlace al panel de control del servidor (requiere el permiso Gestionar servidor).",
         "help": "Los comandos por categoría, cada uno con un ejemplo.",
         "invite": "El enlace para añadir el bot a otro servidor.",
@@ -4092,7 +4092,7 @@
       "faqTitle": "Preguntas frecuentes",
       "faq1q": "¿El bot es gratis?",
       "faq1a": "Sí, del todo: sin suscripción, sin funciones reservadas, sin voto obligatorio, sin publicidad. Como la web, lo paga su autor.",
-      "faq2q": "¿Cómo agrego Dex MLBB a mi servidor?",
+      "faq2q": "¿Cómo añado Dex MLBB a mi servidor?",
       "faq2a": "Haz clic en \"Añadir a Discord\", elige un servidor en el que tengas el permiso Gestionar servidor y confirma. Los comandos aparecen en cuanto escribes / en un canal.",
       "faq3q": "¿Cómo configuro los anuncios?",
       "faq3a": "Abre el panel de control con tu cuenta de Discord (o escribe /setup): elige un canal, y si quieres un rol para mencionar, para cada tipo de anuncio. Necesitas el permiso Gestionar servidor.",
@@ -4106,8 +4106,8 @@
       "faq7a": "El nombre y los ajustes de tu servidor, lo que ya ha publicado y, para las clasificaciones, el id y el nombre de Discord de los jugadores de los juegos del día. Los detalles están en la página de privacidad del bot.",
       "faq8q": "¿El MLBBdle de Discord es el mismo que el de la web?",
       "faq8a": "Sí: el mismo héroe, la misma habilidad y las mismas rondas del quiz cada día UTC, en todos los idiomas.",
-      "ctaTitle": "Agregue Dex MLBB a su servidor",
-      "ctaText": "Un minuto para agregarlo, nada que pagar. ¿Preguntas o una idea? El servidor de la comunidad te está esperando.",
+      "ctaTitle": "Añade Dex MLBB a tu servidor",
+      "ctaText": "Un minuto para añadirlo, nada que pagar. ¿Preguntas o una idea? El servidor de la comunidad te espera.",
       "privacy": "Privacidad del bot",
       "terms": "Condiciones de uso",
       "dexLine": "Hola, soy Dex! En Discord, mi nombre es Dex MLBB: escribe /hero, /build o /tierlist y te responderé con los archivos y cifras del sitio.",
@@ -4176,7 +4176,7 @@
       "members": "{count} miembros",
       "admin": "Panel de administración",
       "loginTitle": "Inicia sesión para configurar el bot",
-      "addBotLead": "¿No aparece un servidor que administras? Invita a Dex MLBB allí y luego regresa aquí.",
+      "addBotLead": "¿Falta un servidor que gestionas? Invita a Dex MLBB y vuelve aquí.",
       "botPresent": "Dex MLBB está en este servidor",
       "noManageRoles": "Sin el permiso Gestionar roles",
       "deliveriesLead": "Los últimos anuncios publicados en este servidor y los que fallaron."
@@ -4204,7 +4204,7 @@
       "save": "Ahorrar",
       "saving": "Registro…",
       "saved": "Configuraciones guardadas.",
-      "saveFailed": "La grabación no se realizó. Intentar otra vez.",
+      "saveFailed": "No se ha podido guardar. Inténtalo de nuevo.",
       "test": "Enviar una prueba",
       "testSent": "Mensaje de prueba enviado.",
       "testFailed": "La prueba no se pudo enviar a esta sala.",
@@ -4277,7 +4277,7 @@
         "delete": "Eliminar",
         "deleteConfirm": "¿Eliminar el menú «{title}» y su mensaje en Discord?",
         "deleted": "Menú eliminado.",
-        "deleteFailed": "La eliminación no se realizó. Intentar otra vez.",
+        "deleteFailed": "No se ha podido eliminar. Inténtalo de nuevo.",
         "publish": "Publicar el mensaje",
         "update": "Actualizar el mensaje",
         "publishing": "Publicando…",
@@ -4288,7 +4288,7 @@
           "invalid_menu": "Discord ha rechazado el mensaje: puede que se haya eliminado un emoji del menú. Edita el menú y vuelve a publicarlo.",
           "rolesUnavailable": "El bot ya no puede dar un rol del menú (eliminado, por encima de su rol o con permisos de moderación): edita el menú.",
           "rateLimited": "Demasiadas publicaciones seguidas: espera un minuto.",
-          "failed": "La publicación no se realizó. Intentar otra vez."
+          "failed": "No se ha podido publicar. Inténtalo de nuevo."
         },
         "statusPublished": "Publicado en #{channel}",
         "statusDraft": "Aún no publicado",
@@ -4311,7 +4311,7 @@
         "descriptionHelp": "Opcional, 1.000 caracteres como máximo. Vacío: una frase por defecto, en el idioma del servidor.",
         "options": "Roles del menú ({count}/{max})",
         "optionsList": "Roles del menú",
-        "optionsHelp": "La etiqueta y el emoji aparecen en el menú. Cuando un emoji de servidor tiene el nombre del rol (rank_legend para Leyenda), se elige automáticamente.",
+        "optionsHelp": "La etiqueta y el emoji se muestran en el menú. Cuando un emoji del servidor lleva el nombre del rol (rank_legend para Leyenda), se elige automáticamente.",
         "addRole": "Añadir un rol…",
         "label": "Etiqueta",
         "emoji": "Emoji",
@@ -4324,7 +4324,7 @@
         "save": "Guardar el menú",
         "cancel": "Cancelar",
         "saved": "Menú guardado. Publícalo para actualizar el mensaje en Discord.",
-        "saveFailed": "La grabación no se realizó. Verifique el menú y vuelva a intentarlo.",
+        "saveFailed": "No se ha podido guardar. Revisa el menú e inténtalo de nuevo.",
         "notGrantable": "No puedes dar tú mismo uno de estos roles (permiso Gestionar roles, rol por encima del tuyo): el bot no lo dará en tu lugar.",
         "tooMany": "Este servidor ya tiene 10 menús, el máximo.",
         "paused": "El gestor que configuró este menú ya no puede dar algunos de sus roles: los miembros reciben un error. Guarda tú el menú para retomarlo (necesitas poder dar sus roles).",
@@ -4371,7 +4371,7 @@
           "limit": "El límite de usuarios va de 0 a {max}.",
           "unknownChannel": "Un canal de entrada ya no es un canal de voz de este servidor: vuelve a cargar la página.",
           "rateLimited": "Demasiados guardados seguidos: espera un minuto.",
-          "failed": "La grabación no se realizó. Intentar otra vez."
+          "failed": "No se pudo guardar. Inténtalo de nuevo."
         }
       },
       "dailyPickBan": "Canal de Pick & Ban",
@@ -4741,7 +4741,7 @@
       "basisShop": "Precio mediano en la tienda ({n} precios registrados)",
       "basisDraw": "Mediana estimada de un sorteo",
       "basisFlat": "Valor simbólico",
-      "notListed": "no listado",
+      "notListed": "no listadas",
       "catalogNote": "El catálogo sigue la wiki y a veces cuenta algunas skins menos que el juego, hasta que se añaden las novedades: por eso los campos no tienen máximo.",
       "drawSources": "Fuentes de los costes de sorteo:",
       "methodMoney": "Los diamantes se convierten a dólares al precio de una recarga habitual, sin bono de primera recarga: {usd} USD por diamante, es decir {per100} USD por cada cien. Los diamantes que quedan en la cuenta se suman al total.",
@@ -4771,7 +4771,7 @@
       "reset": "Borrar todo",
       "share_copied": "Enlace copiado.",
       "share_shared": "Resultado compartido.",
-      "share_failed": "El intercambio no sucedió.",
+      "share_failed": "No se pudo compartir.",
       "shareText": "Mi colección de MLBB costó unos {cost}; una cuenta comparable: de {low} a {high} (estimación orientativa).",
       "shareTextCost": "Mi colección de MLBB costó unos {cost} (estimación orientativa).",
       "resultTitle": "Valor estimado de mi cuenta de MLBB",
@@ -4780,7 +4780,7 @@
       "import_done": "Skins y héroes tomados de tu colección: {n} skins clasificadas por categoría.",
       "import_unmapped": "Skins sin categoría conocida, que se dejan fuera: {n}.",
       "import_variants": "Las apariencias coloreadas no están en el catálogo: añádelas a mano, como los puntos de los demás paneles.",
-      "import_failed": "No pude cargar el catálogo de apariencias. Intentar otra vez.",
+      "import_failed": "No he podido cargar el catálogo de skins. Inténtalo de nuevo.",
       "skinsTitle": "Tu colección, como en el Showcase",
       "whereTitle": "Dónde encontrar estos números",
       "wherePath": "Perfil > Escaparate > Colección",
@@ -4797,8 +4797,8 @@
         "headerOff": "El total leído ({read}) no coincide con la suma de las filas ({sum}): revisa los campos marcados.",
         "rowsCheck": "Por revisar: {tiers}.",
         "missing": "No leídas, rellénalas a mano: {tiers}.",
-        "failed": "No encuentro los puntos de recogida en esta imagen. Pruebe una captura clara del Showcase, con el panel abierto.",
-        "error": "El reproductor no se inicia en este navegador. Copia los números a mano.",
+        "failed": "No encuentro los puntos de colección en esta imagen. Prueba con una captura nítida del Escaparate, con el panel abierto.",
+        "error": "El lector no arranca en este navegador. Copia los números a mano.",
         "detected": "detectado",
         "check": "por revisar",
         "doneItems": "{group}: {points} puntos detectados en tu captura.",
@@ -4813,10 +4813,10 @@
         "common": "Común",
         "painted": "Skins pintadas"
       },
-      "pointsEach": "{points} puntos uno",
-      "costShop": "≈ {n} diamantes uno (tienda)",
-      "costDraw": "≈ {n} diamantes uno (acuñación estimada)",
-      "costFlat": "≈ {n} diamantes uno (valor simbólico)",
+      "pointsEach": "{points} puntos cada una",
+      "costShop": "≈ {n} diamantes cada una (tienda)",
+      "costDraw": "≈ {n} diamantes cada una (sorteo estimado)",
+      "costFlat": "≈ {n} diamantes cada una (valor simbólico)",
       "pointsTitle": "Puntos de colección",
       "pointsCheck": "Compara con el total en tu Escaparate, bajo tu título de coleccionista: si es idéntico, tus números son correctos.",
       "accountTitle": "Tu cuenta",
@@ -5093,8 +5093,8 @@
         "unknown": "Este contenido ya no existe.",
         "title": "El título debe tener entre {min} y {max} caracteres.",
         "body": "El mensaje debe tener entre {min} y {max} caracteres.",
-        "invalid": "Envío rechazado: comprobar los campos.",
-        "unavailable": "El servicio no responde en este momento. Inténtalo de nuevo en un momento."
+        "invalid": "Envío rechazado: revisa los campos.",
+        "unavailable": "El servicio no responde por ahora. Vuelve a intentarlo en un momento."
       },
       "regions": {
         "id": "Indonesia",
@@ -6036,7 +6036,7 @@
       "esportsNext": "Próximo torneo, el {date}",
       "starlight": "StarLight de {month}",
       "serverTime": "Hora del servidor",
-      "reset": "poner de nuevo en"
+      "reset": "reinicio en"
     },
     "esportsStrip": {
       "label": "Torneo en curso",
@@ -6278,7 +6278,7 @@
     "collection": {
       "title": "Colección de skins",
       "intro": "La herramienta de colección guarda los héroes y las skins que marcas en tu navegador (almacenamiento local). Si has iniciado sesión con tu cuenta del juego, el servidor del sitio también conserva, en su base de datos:",
-      "data": "la misma huella de cuenta que la comunidad (nunca su ID de juego), la lista de héroes y apariciones marcados y la fecha del último registro; nada más, y nada se muestra a nadie.",
+      "data": "la misma huella de cuenta que la comunidad (nunca tu ID del juego), la lista de héroes y skins marcados y la fecha del último guardado; nada más, y no se muestra a nadie.",
       "usage": "Solo sirve para encontrar tu colección en tus otros dispositivos. El filtro «los que juego» lee tus héroes de la temporada en el servicio de inicio de sesión cuando lo activas, sin guardar nada.",
       "deletion": "Para vaciar la copia de tu cuenta, borra tu colección en la herramienta con la sesión iniciada; para eliminar el registro en sí, escribe a {contact}."
     },
@@ -7339,7 +7339,7 @@
     },
     "patch": {
       "title": "Entérate el primero del próximo parche",
-      "text": "Notas de parche, servidor avanzado y nuevas máscaras publicadas automáticamente en Discord."
+      "text": "Notas de parche, Advance Server y nuevas skins publicados automáticamente en el Discord."
     },
     "daily": {
       "title": "MLBBdle y el quiz, con otros jugadores",
@@ -7355,7 +7355,7 @@
     },
     "skins": {
       "title": "Entérate primero de las nuevas skins",
-      "text": "Nuevas máscaras, StarLight e impresiones llegarán a Discord tan pronto como se lancen."
+      "text": "Las nuevas skins, el StarLight y los sorteos llegan al Discord en cuanto salen."
     },
     "tools": {
       "title": "Prepara tus drafts con tu equipo",
@@ -7480,7 +7480,7 @@
     "splusHeroes": "héroes en S+",
     "bestWin": "mejor tasa de victorias: {hero}",
     "itemsInGame": "objetos en el juego",
-    "heroesUsing": "los héroes lo toman",
+    "heroesUsing": "héroes lo usan",
     "builtBy": "En las builds de {heroes}",
     "minutes": "{n} min de lectura",
     "skinsCount": "skins",
@@ -7494,7 +7494,7 @@
     "tool": "herramienta gratuita",
     "game": "juego del dia",
     "toolsKicker": "Herramientas gratuitas",
-    "heroesCount": "héroe",
+    "heroesCount": "héroes",
     "regions": "regiones",
     "sources": "fuentes",
     "modesCount": "{n} modos de juego",

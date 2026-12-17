@@ -348,7 +348,7 @@
     "heroes": {
       "title": "Heroes",
       "lead": "The game's {heroes} heroes and their {skins} skins, filterable by role and lane. The {analyses} profiles marked “Analysis” also include commentary, builds and counters.",
-      "metaDescription": "The {heroes} heroes of Mobile Legends: Bang Bang, filterable by role and position: portraits, appearances, statistics and {analyses} written analyses.",
+      "metaDescription": "The {heroes} heroes of Mobile Legends: Bang Bang, filterable by role and lane: portraits, skins, stats and {analyses} written analyses.",
       "ogDescription": "The {heroes} heroes of Mobile Legends: Bang Bang, with their {skins} appearances.",
       "listLd": "Mobile Legends: Bang Bang heroes"
     },
@@ -581,7 +581,7 @@
         "botTitle": "The bot",
         "bot": "The bot bans from the top of the ranking at the chosen rank, which combines win rate and ban rate. For its picks it only keeps heroes that add a lane to its team, ranked on our data at that rank: counters to your picks, duos with its own, win rate. Every choice is explained in one line.",
         "advantageTitle": "The estimated win chances",
-        "advantage": "During the draft, a bar estimates the chances of each team based on five factors, counted in win rate points: the strength of the heroes in the rank, the duels between the two teams and the duos of each (measured in ranked play, otherwise noted by the wiki), a duplicate lane or the absence of a tank, and damage of a single type. The first three count for half, because they overlap. Their sum passes through a logistic curve: two equal teams are at 50%, and the result remains between 25 and 75%. The suggested picks are those that increase this estimate the most. It's a benchmark, not a prediction.",
+        "advantage": "During the draft, a bar estimates each team's chances from five factors, counted in win-rate points: the heroes' strength at the rank, the duels between the two teams and each team's duos (measured in ranked matches, otherwise taken from the wiki), a doubled lane or a missing tank, and single-type damage. The first three count for half, as they overlap. Their sum goes through a logistic curve: two equal teams sit at 50%, and the result stays between 25 and 75%. The suggested picks are the ones that raise this estimate the most. It is a guide, not a prediction.",
         "sources": "Sources",
         "sourceRef": "Source: {site}, {page}"
       },
@@ -1232,7 +1232,7 @@
       },
       "heroes": {
         "title": "All {n} MLBB Heroes: Roles, Lanes & Tiers (Patch {v})",
-        "description": "The {n} heroes of Mobile Legends: Bang Bang with role, lane, tier and victory rate (patch {v}, data from {date}). The strongest of the moment: {top}. Added to this are {skins} appearances and {analyses} written analyses."
+        "description": "The {n} Mobile Legends: Bang Bang heroes with role, lane, tier and win rate (patch {v}, data from {date}). Strongest right now: {top}. Plus {skins} skins and {analyses} written analyses."
       },
       "items": {
         "title": "All {n} MLBB Items: Stats, Recipes & Prices (Patch {v})",
@@ -1320,7 +1320,7 @@
       },
       "skinsCalendar": {
         "title": "MLBB Appearances Schedule: All Appearances by Release Date",
-        "description": "{n} appearances of Mobile Legends: Bang Bang releases from {start} to {end}, month by month, with heroes, rarity, series (Collector, StarLight, Epic, Legend…) and price. Most recent in our data: {latest} ({date})."
+        "description": "{n} Mobile Legends: Bang Bang skins released from {start} to {end}, month by month, with hero, rarity, series (Collector, StarLight, Epic, Legend…) and price. Most recent in our data: {latest} ({date})."
       },
       "calendarYear": {
         "title": "MLBB appearances released in {year}: the list month by month",
@@ -1331,7 +1331,7 @@
         "description": "Check the heroes and skins you own from {heroes} heroes and {skins} skins: see what they cost at the Mobile Legends: Bang Bang store price, in diamonds, by rarity and by series. Free, without registration, saved in your browser."
       },
       "events": {
-        "title": "MLBB Events: StarLight, Collector and Skins of the Month",
+        "title": "MLBB events: StarLight, Collector and monthly skins",
         "description": "The Mobile Legends: Bang Bang event calendar, from {start} to {end} ({n} months): StarLight skin, Collector skins, draws and store. Last known StarLight: {latest}."
       },
       "eventsMonth": {
@@ -1343,7 +1343,7 @@
       },
       "drawCalculator": {
         "title": "MLBB Draw Calculator: Diamonds and Odds",
-        "description": "How many diamonds for an MLBB event appearance? Chances according to your budget, average number of draws with guarantee, thresholds of 50, 90 and 99% and curve. Free, in-browser, sourced presets."
+        "description": "How many diamonds for an MLBB event skin? Odds for your budget, average number of draws with the guarantee, 50, 90 and 99% thresholds and a curve. Free, in your browser, sourced presets."
       },
       "mlbbdle": {
         "title": "MLBBdle: daily Mobile Legends hero guessing game",
@@ -1388,7 +1388,7 @@
       },
       "accountValue": {
         "title": "MLBB account value estimator",
-        "description": "How much did your Mobile Legends collection cost? Copy your appearances by Showcase category ({skins} catalog appearances), check your collection points and obtain an order of magnitude in diamonds, USD, EUR, PHP, IDR and MYR, with a displayed method."
+        "description": "How much did your Mobile Legends collection cost? Copy your skins by Showcase tier ({skins} skins in the catalogue), check your collection points and get an order of magnitude in diamonds, USD, EUR, PHP, IDR and MYR, with the method shown."
       },
       "quizDuel": {
         "title": "Can you beat {score} on MLBB Quiz #{n}?",
@@ -2395,7 +2395,7 @@
       "colOwned": "Owned",
       "colDiamonds": "Diamonds",
       "raresTitle": "Your rarest skins",
-      "raresHelp": "Classified by rarity, then limited editions and smaller series first.",
+      "raresHelp": "Sorted by rarity, then limited editions and the smallest series first.",
       "seriesTitle": "Series completion",
       "seriesHelp": "Series you have started come first, the most complete on top.",
       "showAllSeries": "Show all series ({n})",
@@ -2521,7 +2521,7 @@
       "calendarLink": "Calendar of every skin, year by year",
       "source": "StarLight and Collector lists, dates, rarities and prices from the {link}, under the CC BY-SA license.",
       "month": {
-        "title": "StarLight MLBB {month}: Events and Appearances",
+        "title": "MLBB StarLight {month}: events and skins",
         "announced": "Announced month: these skins are on a community wiki list ahead of their in-game release. Dates and prices are still to be confirmed.",
         "navMonths": "Previous and next month",
         "allMonths": "All months",
@@ -4005,7 +4005,7 @@
       "title": "Dex MLBB — the Mobile Legends Discord bot",
       "breadcrumb": "Discord bot",
       "metaTitle": "Dex MLBB, the Mobile Legends Discord bot: builds, counters, tier list",
-      "metaDescription": "Dex MLBB, the free MLBBDex Discord bot for Mobile Legends: builds and counters measured in ranked games, tier list, patch notes, new appearance alerts and MLBBdle of the day, in five languages.",
+      "metaDescription": "Dex MLBB, MLBBDex's free Discord bot for Mobile Legends: builds and counters measured on ranked matches, tier list, patch notes, new skin alerts and the daily MLBBdle, in five languages.",
       "lead": "Mobile Legends: Bang Bang builds, counters, tier list and patch notes, measured on ranked matches and updated daily, on your server. Plus a daily MLBBdle for your community. Free, in five languages.",
       "add": "Add to Discord",
       "join": "Join the server",
@@ -4027,7 +4027,7 @@
         "metaText": "/tierlist builds the tier list from win, pick and ban rates, across all ranks or from Epic to Mythical Glory, by lane or by role.",
         "metaAlt": "The /tierlist reply in Discord: the S+, S and A tiers",
         "newsTitle": "Patches and automatic announcements",
-        "newsText": "/patch summarizes the latest patch: buffs, nerfs and modified heroes. The bot can also publish new patches, appearances, events, Advance server and esports results on its own in the lobbies of your choice, with a role to mention.",
+        "newsText": "/patch sums up the latest patch: buffs, nerfs and changed heroes. The bot can also post new patches, skins, events, the Advance Server and esports results on its own, in the channels you choose, with a role to mention.",
         "newsAlt": "The /patch reply in Discord: buffs, nerfs and changed heroes",
         "dailyTitle": "Daily MLBBdle and quiz",
         "dailyText": "Guess today's hero in classic or skill mode, the same one as on the site, then compare yourselves on the server leaderboard. The bot can post the game every day at the hour you pick.",
@@ -4066,11 +4066,11 @@
         "patch": "Summary of the latest patch, or of a given version: buffs, nerfs, changed heroes.",
         "skins": "The newest skins, or every skin of a hero.",
         "events": "Current and upcoming events.",
-        "nickname": "A stylish nickname, with 21 styles to choose from.",
+        "nickname": "A styled nickname, with 21 styles to choose from.",
         "mlbbdle": "Today's MLBBdle, in classic or skill mode.",
         "quiz": "Today's quiz, with buttons to answer.",
         "leaderboard": "The server's daily games leaderboard: today, this week or all time.",
-        "servertime": "Game server time and reset countdowns.",
+        "servertime": "The game server time and the reset countdowns.",
         "setup": "Link to the server's dashboard (Manage Server permission required).",
         "help": "The commands by category, with an example for each.",
         "invite": "The link to add the bot to another server.",
@@ -4107,7 +4107,7 @@
       "faq8q": "Is the Discord MLBBdle the same as the site's?",
       "faq8a": "Yes: the same hero, the same skill and the same quiz rounds every UTC day, in every language.",
       "ctaTitle": "Add Dex MLBB to your server",
-      "ctaText": "One minute to add it, nothing to pay. Questions or an idea? The community server is waiting for you.",
+      "ctaText": "One minute to add, nothing to pay. Questions or an idea? The community server is waiting for you.",
       "privacy": "Bot privacy",
       "terms": "Terms of use",
       "dexLine": "Hi, I'm Dex! On Discord I go by Dex MLBB: type /hero, /build or /tierlist and I answer with the site's pages and figures.",
@@ -4176,8 +4176,8 @@
       "members": "{count} members",
       "admin": "Admin panel",
       "loginTitle": "Log in to set up the bot",
-      "addBotLead": "A server you manage does not appear? Invite Dex MLBB there, then come back here.",
-      "botPresent": "Dex MLBB is on this server",
+      "addBotLead": "A server you manage is missing? Invite Dex MLBB to it, then come back here.",
+      "botPresent": "Dex MLBB is in this server",
       "noManageRoles": "No Manage Roles permission",
       "deliveriesLead": "The latest announcements posted on this server, and those that failed."
     },
@@ -4311,7 +4311,7 @@
         "descriptionHelp": "Optional, 1,000 characters at most. Empty: a default sentence, in the server's language.",
         "options": "Roles of the menu ({count}/{max})",
         "optionsList": "Roles of the menu",
-        "optionsHelp": "The label and emoji appear in the menu. When a server emoji has the name of the role (rank_legend for Legend), it is automatically chosen.",
+        "optionsHelp": "The label and the emoji show in the menu. When one of the server's emojis is named after the role (rank_legend for Legend), it is picked for you.",
         "addRole": "Add a role…",
         "label": "Label",
         "emoji": "Emoji",
@@ -4731,7 +4731,7 @@
       "warning": "Buying, selling or trading an account breaks Moonton's terms of service: the account can be banned or taken back by its former owner, and scams are common. This estimate measures what a collection cost; it does not set a price. Nothing is sent to a server.",
       "methodTitle": "The method, figure by figure",
       "methodPoints": "The tiers are the ones of the game's Showcase, with the collection points the game gives each skin. The points total is a check: it should land on the total the game shows.",
-      "methodCost": "Each appearance counts towards the typical cost for its category. Premium, Exceptional and Common are sold in stores: their cost is the median price in diamonds of appearances in the category, recorded in the game data. Legend, Grandiose and Exquisite are obtained by drawing: their cost is the rounded median of the costs published by player guides, and these costs vary a lot from one event and from one player to another. A colorful appearance counts for symbolic value.",
+      "methodCost": "Each skin counts for the typical cost of its category. Deluxe, Exceptional and Common are sold in the shop: their cost is the median diamond price of the category's skins, taken from the game data. Legend, Grand and Exquisite come from draws: their cost is the rounded median of the costs published by player guides, and those costs vary a lot from one event and one player to the next. A painted skin counts for a token value.",
       "tableCaption": "Points and cost counted per skin, by tier",
       "colTier": "Tier",
       "colPoints": "Points",
@@ -4813,10 +4813,10 @@
         "common": "Common",
         "painted": "Painted skins"
       },
-      "pointsEach": "{points} points one",
-      "costShop": "≈ {n} diamonds one (shop)",
-      "costDraw": "≈ {n} diamonds one (estimated mintage)",
-      "costFlat": "≈ {n} diamonds one (symbolic value)",
+      "pointsEach": "{points} points each",
+      "costShop": "≈ {n} diamonds each (shop)",
+      "costDraw": "≈ {n} diamonds each (estimated draw)",
+      "costFlat": "≈ {n} diamonds each (token value)",
       "pointsTitle": "Collection points",
       "pointsCheck": "Compare with the total of your Showcase, under your collector title: if it is the same, your numbers are right.",
       "accountTitle": "Your account",
@@ -5952,7 +5952,7 @@
     },
     "ranked": {
       "tagline": "Climb the ranks",
-      "text": "The competitive line. Each victory earns stars to move up from Warrior to Mythical Immortal, with bans and drafting from Epic."
+      "text": "The competitive queue. Every win earns stars to climb from Warrior to Mythical Immortal, with bans and draft from Epic up."
     },
     "brawl": {
       "tagline": "One lane, right away",
@@ -5968,7 +5968,7 @@
     },
     "arcade-mode": {
       "tagline": "Limited-time modes",
-      "text": "Special modes offered for a limited time, in rotation: Magic Chess, Survival and other variants."
+      "text": "Special modes available for a limited time, in rotation: Magic Chess, Survival and other variants."
     }
   },
   "roles": {
@@ -6036,7 +6036,7 @@
       "esportsNext": "Next tournament, {date}",
       "starlight": "StarLight for {month}",
       "serverTime": "Server time",
-      "reset": "put back in"
+      "reset": "reset in"
     },
     "esportsStrip": {
       "label": "Tournament under way",
@@ -6278,7 +6278,7 @@
     "collection": {
       "title": "Skin collection",
       "intro": "The collection tool keeps the heroes and skins you tick in your browser (local storage). If you are signed in with your game account, the site's server also keeps, in its database:",
-      "data": "the same account imprint as the community (never your game ID), the list of checked heroes and appearances, and the date of the last registration; nothing else, and nothing is shown to anyone.",
+      "data": "the same account fingerprint as the community (never your game ID), the list of ticked heroes and skins, and the date of the last save; nothing else, and nothing is shown to anyone.",
       "usage": "This copy is only used to restore your collection on your other devices. The \"the ones I play\" filter reads your heroes for the season from the login service when you turn it on, without storing anything.",
       "deletion": "To empty your account's copy, clear your collection in the tool while signed in; to delete the record itself, write to {contact}."
     },
@@ -6450,7 +6450,7 @@
           "ul": [
             "Tier list tiers: score = win rate + {weightBan} × ban rate. S+ from {tierSPlus} points, S from {tierS}, A from {tierA}, B from {tierB}, C below. The pick rate is not part of the score.",
             "The same computation is run again for each rank bracket (Epic, Legend, Mythic, Mythical Honor, Mythical Glory), for each lane and for each role.",
-            "Reliability: a victory rate measured over a few games is reduced to around 50% in proportion to its sample (the difference at 50% keeps the selection part / (selection + {reliability})). A hero chosen in less than {reliability}% of games, or from whom this correction removes more than {gapFragile} points, remains ranked with its own numbers, but it is marked with an asterisk and placed after the reliably measured heroes of its tier. In a level, the order follows the corrected score, and No. 1 and the podium only go to heroes measured reliably.",
+            "Reliability: a win rate measured on few games is pulled toward 50% in proportion to its sample (the gap to 50% keeps the share pick / (pick + {reliability})). A hero picked in fewer than {reliability}% of games, or that this correction moves by more than {gapFragile} points, stays ranked with its own figures, but is marked with an asterisk and placed after the reliably measured heroes of its tier. Within a tier, the order follows the corrected score, and #1 and the podium only go to reliably measured heroes.",
             "Trends: the seven-day change in win rate is only shown from a {notable}-point gap; below that, it is lost in rounding.",
             "Effect of a patch: for each changed hero, the average win rate over the {daysImpact} days after the patch, compared with the {daysImpact} days before it, leaving out the day itself. At least {minImpact} measured days are needed on each side; a gap under {thresholdImpact} points is shown in grey, as not significant.",
             "History: the API only serves the last thirty days. The site keeps every reading since {historyStart}, day by day over the last {dailyDays} days, then as weekly averages. The older weeks are never used to measure a patch's effect.",
@@ -7339,7 +7339,7 @@
     },
     "patch": {
       "title": "Be first to know the next patch",
-      "text": "Patch notes, Advance server and new skins automatically published on the Discord."
+      "text": "Patch notes, Advance Server and new skins posted automatically on the Discord."
     },
     "daily": {
       "title": "MLBBdle and the quiz, with other players",
@@ -7355,7 +7355,7 @@
     },
     "skins": {
       "title": "Know about new skins first",
-      "text": "New skins, StarLight, and prints are coming to Discord as soon as they are released."
+      "text": "New skins, StarLight and draws land on the Discord the moment they're out."
     },
     "tools": {
       "title": "Plan your drafts with your squad",
@@ -7480,7 +7480,7 @@
     "splusHeroes": "S+ heroes",
     "bestWin": "best win rate: {hero}",
     "itemsInGame": "items in the game",
-    "heroesUsing": "heroes take it",
+    "heroesUsing": "heroes build it",
     "builtBy": "In the builds of {heroes}",
     "minutes": "{n} min read",
     "skinsCount": "skins",
@@ -7494,7 +7494,7 @@
     "tool": "Free tool",
     "game": "Game of the day",
     "toolsKicker": "Free tools",
-    "heroesCount": "hero",
+    "heroesCount": "heroes",
     "regions": "regions",
     "sources": "sources",
     "modesCount": "{n} game modes",

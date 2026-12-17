@@ -51,7 +51,7 @@
     },
     "gameModes": {
       "label": "Mode Permainan",
-      "desc": "Klasik, Peringkat, Perkelahian…"
+      "desc": "Classic, Ranked, Brawl…"
     },
     "items": {
       "label": "Item",
@@ -412,7 +412,7 @@
       "matchupsIntro": "Duel yang dikomentari dengan tangan, melebihi angka.",
       "comfortable": "{name} kuat melawan",
       "difficulty2": "{name} kesulitan melawan",
-      "metaDescription": "{name}: {roles} Mobile Legends: Bang Bang, yang dimainkan di {lanes}. Menghitung dan membangun berdasarkan peringkat, skill, sejarah, dan {skins} penampilan.",
+      "metaDescription": "{name}: {roles} di Mobile Legends: Bang Bang, dimainkan di {lanes}. Counter dan build per rank, skill, lore, dan {skins} skin.",
       "compare": "Bandingkan",
       "titleSheet": "{name}: build, counter, dan statistik",
       "ogTagline": "Build, counter, dan statistik berdasarkan peringkat",
@@ -581,7 +581,7 @@
         "botTitle": "Botnya",
         "bot": "Bot melarang di peringkat teratas dari peringkat yang dipilih, yang menggabungkan win rate dan ban rate. Untuk pilihannya, dia hanya mempertahankan hero yang menambahkan lane ke timnya dan memberi peringkat pada mereka berdasarkan pengukuran peringkat kami: melawan pilihan Anda, berduet dengan miliknya sendiri, dan win rate. Setiap pilihan dijelaskan dalam satu baris.",
         "advantageTitle": "Perkiraan peluang menang",
-        "advantage": "Selama draft, sebuah bar memperkirakan peluang masing-masing tim berdasarkan lima faktor, dihitung dalam poin win rate: kekuatan para hero di peringkat, duel antara dua tim dan duo masing-masing (diukur dalam permainan peringkat, sebaliknya dicatat oleh wiki), lane duplikat atau tidak adanya tank, dan damage satu jenis. Tiga yang pertama dihitung setengahnya, karena tumpang tindih. Jumlah mereka melewati kurva logistik: dua tim yang setara memiliki persentase 50%, dan hasilnya tetap antara 25 dan 75%. Pilihan yang disarankan adalah pilihan yang paling meningkatkan perkiraan ini. Itu adalah patokan, bukan prediksi.",
+        "advantage": "Selama draft, sebuah bar memperkirakan peluang tiap tim dari lima faktor, dihitung dalam poin win rate: kekuatan hero di rank tersebut, duel antara kedua tim dan duo di tiap tim (terukur di ranked, jika tidak diambil dari wiki), lane ganda atau tanpa tank, dan damage satu jenis. Tiga faktor pertama dihitung setengah, karena saling tumpang tindih. Jumlahnya melewati kurva logistik: dua tim yang setara berada di 50%, dan hasilnya tetap di antara 25 dan 75%. Pick yang disarankan adalah yang paling menaikkan perkiraan ini. Ini panduan, bukan prediksi.",
         "sources": "Sumber",
         "sourceRef": "Sumber: {site}, {page}"
       },
@@ -1215,8 +1215,8 @@
     },
     "seo": {
       "hero": {
-        "title": "{name} MLBB: build, emblem, counter (tingkat {tier}, patch {v})",
-        "titleNoTier": "{name} MLBB: build, emblem, counter (patch {v})",
+        "title": "Build, Emblem & Counter {name} MLBB (Tier {tier}, Patch {v})",
+        "titleNoTier": "Build, Emblem & Counter {name} MLBB (Patch {v})",
         "titleShort": "Build, Emblem & Counter {name} (Patch {v})",
         "counters": "Counter terbaik dari {name} hingga {rank}: {counters}.",
         "countersAll": "Counter terbaik {name}, semua peringkat digabungkan: {counters}.",
@@ -1290,7 +1290,7 @@
         "description": "Laporan meta MLBB {date} (patch {v}): {first} di bagian atas daftar tier, {banned} paling banyak di-ban ({ban}). Naik turunnya minggu ini, perubahan tingkatan, ban, pilihan, dan hero terbaik berdasarkan lane."
       },
       "serverTime": {
-        "title": "Waktu server MLBB: reset harian dan hitung mundur",
+        "title": "Waktu Server MLBB & Hitung Mundur Reset Harian",
         "description": "Waktu server Mobile Legends (UTC−8) aktif, termasuk hitung mundur hingga rilis harian ({utc} UTC), rilis mingguan Senin, StarLight mendatang dan akhir musim, serta waktu rilis lokal di negara Anda."
       },
       "ranks": {
@@ -1319,11 +1319,11 @@
         "description": "{region}: {n} hero Mobile Legends: Bang Bang, termasuk {names}. Cerita mereka, faksi mereka dan hubungan yang menyatukan mereka, diambil dari arsip mereka."
       },
       "skinsCalendar": {
-        "title": "Jadwal Penampilan MLBB: Semua Penampilan Berdasarkan Tanggal Rilis",
+        "title": "Kalender Skin MLBB: Semua Skin per Tanggal Rilis",
         "description": "{n} penampilan Mobile Legends: Bang Bang rilis dari {start} hingga {end}, bulan demi bulan, dengan hero, kelangkaan, seri (Kolektor, StarLight, Epic, Legend…) dan harga. Data terbaru kami: {latest} ({date})."
       },
       "calendarYear": {
-        "title": "Penampilan MLBB dirilis pada {year}: daftar bulan demi bulan",
+        "title": "Skin MLBB Rilis {year}: Daftar Lengkap per Bulan",
         "description": "Skin Mobile Legends: Bang Bang dirilis pada {year} ({n}), bulan demi bulan, dengan kelangkaan dan harga. Seri utama: {series}. Hero yang paling banyak dilayani: {hero}."
       },
       "collection": {
@@ -1331,7 +1331,7 @@
         "description": "Periksa hero dan skin yang Anda miliki dari {heroes} hero dan {skins} skin: lihat berapa harganya berdasarkan harga toko Mobile Legends: Bang Bang, dalam berlian, berdasarkan kelangkaan, dan berdasarkan seri. Gratis, tanpa registrasi, disimpan di browser Anda."
       },
       "events": {
-        "title": "Acara MLBB: StarLight, Kolektor, dan Skin Bulan Ini",
+        "title": "Event MLBB: StarLight, Collector & Skin Bulan Ini",
         "description": "Kalender acara Mobile Legends: Bang Bang, dari {start} hingga {end} ({n} bulan): Skin StarLight, skin Kolektor, undian, dan simpan. StarLight yang terakhir diketahui: {latest}."
       },
       "eventsMonth": {
@@ -1388,7 +1388,7 @@
       },
       "accountValue": {
         "title": "Estimasi nilai akun MLBB",
-        "description": "Berapa Harga Koleksi Mobile Legends Kalian? Salin penampilan Anda berdasarkan kategori Showcase ({skins} tampilan katalog), periksa titik koleksi Anda dan dapatkan urutan besarnya dalam berlian, USD, EUR, PHP, IDR dan MYR, dengan metode yang ditampilkan."
+        "description": "Berapa biaya koleksi Mobile Legends-mu? Salin skin-mu per kategori Showcase ({skins} skin di katalog), cek poin koleksimu, dan dapatkan perkiraan dalam diamond, USD, EUR, PHP, IDR, dan MYR, dengan metode yang ditampilkan."
       },
       "quizDuel": {
         "title": "Bisakah kamu mengalahkan {score} di Kuis MLBB #{n}?",
@@ -1551,7 +1551,7 @@
         "none": "Tidak ada aturan peralatan yang berlaku untuk {name}."
       },
       "duration": {
-        "title": "Ketika {name} menang paling sedikit",
+        "title": "Saat {name} paling jarang menang",
         "sentence": "{name} menang paling sedikit dalam permainan {weak} ({weakRate}) dan terbanyak dalam permainan {strong} ({strongRate}).",
         "rank": "Peringkat: {rank}",
         "none": "Belum ada pengukuran berdasarkan durasi permainan untuk {name}."
@@ -1700,8 +1700,8 @@
     "heroSkins": {
       "title": "Skin {name}",
       "titleElision": "{name} Skin",
-      "metaTitle": "Penampilan {name}: {n} penampilan dan ilustrasi",
-      "metaTitleElision": "Penampilan {name}: penampilan dan ilustrasi {n}",
+      "metaTitle": "Skin {name}: Semua {n} Skin & Artwork",
+      "metaTitleElision": "Skin {name}: Semua {n} Skin & Artwork",
       "metaDescription": "{name}: {n} skin Mobile Legends: Bang Bang, dengan karya seni, kelangkaan, tanggal rilis, ketersediaan dan harga.",
       "lead": "{name} akun {n} skin. Setiap kartu menunjukkan karya seni, kelangkaan, tanggal rilis, ketersediaan, dan harga jika diketahui.",
       "latest": "Skin terbaru bertanggal: {skin} ({date}).",
@@ -2521,7 +2521,7 @@
       "calendarLink": "Kalender semua skin, tahun demi tahun",
       "source": "Daftar StarLight dan Kolektor, tanggal, kelangkaan dan harga diambil dari {link}, di bawah lisensi CC BY-SA.",
       "month": {
-        "title": "StarLight MLBB {month}: Acara dan Penampilan",
+        "title": "StarLight MLBB {month}: Event dan Skin",
         "announced": "Bulan yang diumumkan: Skin ini muncul pada daftar di wiki komunitas sebelum dirilis dalam game. Tanggal dan harga masih harus dikonfirmasi.",
         "navMonths": "Sebelumnya dan bulan depan",
         "allMonths": "Setiap bulan",
@@ -4005,11 +4005,11 @@
       "title": "Dex MLBB — bot Discord Mobile Legends",
       "breadcrumb": "Bot Discord",
       "metaTitle": "Dex MLBB, bot Discord Mobile Legends: build, counter, tier list",
-      "metaDescription": "Dex MLBB, bot MLBBDex Discord gratis untuk Mobile Legends: build dan counter diukur berdasarkan peringkat game, tier list, patch notes, peringatan penampilan baru, dan MLBBdle hari ini, dalam lima bahasa.",
+      "metaDescription": "Dex MLBB, bot Discord gratis dari MLBBDex untuk Mobile Legends: build dan counter yang diukur dari pertandingan ranked, tier list, patch notes, info skin baru, dan MLBBdle harian, dalam lima bahasa.",
       "lead": "Build, counter, tier list, dan patch note Mobile Legends: Bang Bang, diukur dari pertandingan ranked dan diperbarui setiap hari, langsung di server kamu. Ditambah MLBBdle harian untuk komunitas kamu. Gratis, dalam lima bahasa.",
       "add": "Tambahkan ke Discord",
       "join": "Gabung ke server",
-      "vote": "Pilih Dex MLBB",
+      "vote": "Vote Dex MLBB",
       "dashboard": "Dasbor",
       "servers": "Dipakai di {count} server",
       "free": "100% gratis",
@@ -4027,7 +4027,7 @@
         "metaText": "/tierlist menghitung tier list dari win rate, pick rate, dan ban rate, di semua rank atau dari Epic sampai Mythical Glory, per lane atau per role.",
         "metaAlt": "Balasan /tierlist di Discord: tier S+, S, dan A",
         "newsTitle": "Patch dan pengumuman otomatis",
-        "newsText": "/patch merangkum patch terbaru: buff, nerf, dan hero yang dimodifikasi. Bot juga dapat mempublikasikan patch baru, penampilan, acara, server lanjutan, dan hasil esports di lobi pilihan Anda, dengan peran tambahan.",
+        "newsText": "/patch merangkum patch terbaru: buff, nerf, dan hero yang diubah. Bot juga bisa memposting sendiri patch baru, skin, event, Advance Server, dan hasil esports di channel pilihan kamu, dengan role untuk di-mention.",
         "newsAlt": "Balasan /patch di Discord: buff, nerf, dan hero yang diubah",
         "dailyTitle": "MLBBdle dan kuis harian",
         "dailyText": "Tebak hero hari ini dalam mode klasik atau skill, sama dengan di situs, lalu bandingkan skor di leaderboard server. Bot bisa memposting game ini setiap hari di jam yang kamu pilih.",
@@ -4038,7 +4038,7 @@
         "welcomeTitle": "Pesan sambutan",
         "welcomeText": "Ucapan selamat datang dan selamat tinggal di channel pilihan kamu, dengan teks kamu atau teks kami, dan satu pesan saja saat ada raid.",
         "toolsTitle": "Alat",
-        "toolsText": "Generator nama panggilan penuh gaya (21 gaya), waktu server game, dan hitungan mundur reset.",
+        "toolsText": "Generator nickname keren (21 gaya), waktu server game, dan hitung mundur reset.",
         "languagesTitle": "Lima bahasa",
         "languagesText": "Perintah dan balasan dalam bahasa Inggris, Prancis, Italia, Spanyol, dan Indonesia, sesuai bahasa server atau bahasa tiap member.",
         "freeTitle": "Benar-benar gratis",
@@ -4066,11 +4066,11 @@
         "patch": "Ringkasan patch terbaru, atau versi tertentu: buff, nerf, hero yang diubah.",
         "skins": "Skin terbaru, atau semua skin seorang hero.",
         "events": "Event yang sedang dan akan berlangsung.",
-        "nickname": "Nama panggilan penuh gaya, dengan 21 gaya untuk dipilih.",
+        "nickname": "Nickname keren, dengan 21 pilihan gaya.",
         "mlbbdle": "MLBBdle hari ini, mode klasik atau skill.",
         "quiz": "Kuis hari ini, dengan tombol untuk menjawab.",
         "leaderboard": "Leaderboard server untuk game harian: hari ini, minggu ini, atau sepanjang masa.",
-        "servertime": "Waktu server game dan setel ulang hitungan mundur.",
+        "servertime": "Waktu server game dan hitung mundur reset.",
         "setup": "Link ke dasbor server (perlu izin Kelola Server).",
         "help": "Perintah per kategori, masing-masing dengan contoh.",
         "invite": "Link untuk menambahkan bot ke server lain.",
@@ -4106,8 +4106,8 @@
       "faq7a": "Nama dan pengaturan server kamu, apa yang sudah diposting, dan, untuk leaderboard, id dan nama Discord pemain game harian. Detailnya ada di halaman privasi bot.",
       "faq8q": "Apakah MLBBdle di Discord sama dengan di situs?",
       "faq8a": "Ya: hero yang sama, skill yang sama, dan ronde kuis yang sama setiap hari UTC, dalam semua bahasa.",
-      "ctaTitle": "Tambahkan Dex MLBB ke server Anda",
-      "ctaText": "Satu menit untuk menambahkannya, tidak ada yang perlu dibayar. Pertanyaan atau ide? Server komunitas sedang menunggu Anda.",
+      "ctaTitle": "Tambahkan Dex MLBB ke server kamu",
+      "ctaText": "Satu menit untuk menambahkan, tanpa biaya. Ada pertanyaan atau ide? Server komunitas menunggu kamu.",
       "privacy": "Privasi bot",
       "terms": "Ketentuan penggunaan",
       "dexLine": "Hai, saya Dex! Di Discord, nama saya Dex MLBB: ketik /hero, /build atau /tierlist, dan saya akan menjawab Anda dengan file dan gambar situs.",
@@ -4204,7 +4204,7 @@
       "save": "Menyimpan",
       "saving": "Pendaftaran…",
       "saved": "Pengaturan tersimpan.",
-      "saveFailed": "Rekamannya tidak berhasil. Coba lagi.",
+      "saveFailed": "Gagal menyimpan. Coba lagi.",
       "test": "Kirim tes",
       "testSent": "Pesan percobaan terkirim.",
       "testFailed": "Tes tidak dapat dikirim ke ruang tunggu ini.",
@@ -4277,7 +4277,7 @@
         "delete": "Hapus",
         "deleteConfirm": "Hapus menu “{title}” beserta pesannya di Discord?",
         "deleted": "Menu dihapus.",
-        "deleteFailed": "Penghapusan tidak berhasil. Coba lagi.",
+        "deleteFailed": "Gagal menghapus. Coba lagi.",
         "publish": "Terbitkan pesan",
         "update": "Perbarui pesan",
         "publishing": "Menerbitkan…",
@@ -4288,7 +4288,7 @@
           "invalid_menu": "Discord menolak pesan: mungkin ada emoji menu yang sudah dihapus. Ubah menu, lalu terbitkan.",
           "rolesUnavailable": "Ada role di menu yang tidak bisa lagi diberikan bot (dihapus, di atas role bot, atau punya izin moderasi): ubah menu.",
           "rateLimited": "Terlalu banyak penerbitan berturut-turut: tunggu satu menit.",
-          "failed": "Publikasinya tidak berhasil. Coba lagi."
+          "failed": "Gagal menerbitkan. Coba lagi."
         },
         "statusPublished": "Diterbitkan di #{channel}",
         "statusDraft": "Belum diterbitkan",
@@ -4311,7 +4311,7 @@
         "descriptionHelp": "Opsional, paling banyak 1.000 karakter. Kosong: kalimat bawaan, dalam bahasa server.",
         "options": "Role di menu ({count}/{max})",
         "optionsList": "Role di menu",
-        "optionsHelp": "Label dan emoji muncul di menu. Ketika emoji server memiliki nama peran (rank_legend untuk Legend), maka secara otomatis dipilih.",
+        "optionsHelp": "Label dan emoji tampil di menu. Jika ada emoji server yang bernama sama dengan role (rank_legend untuk Legend), emoji itu langsung dipilih.",
         "addRole": "Tambah role…",
         "label": "Label",
         "emoji": "Emoji",
@@ -4324,7 +4324,7 @@
         "save": "Simpan menu",
         "cancel": "Batal",
         "saved": "Menu disimpan. Terbitkan untuk memperbarui pesan di Discord.",
-        "saveFailed": "Rekamannya tidak berhasil. Periksa menu, lalu coba lagi.",
+        "saveFailed": "Gagal menyimpan. Periksa menu dan coba lagi.",
         "notGrantable": "Kamu tidak bisa memberikan salah satu role ini sendiri (izin Kelola Role, role di atas role kamu): bot tidak akan memberikannya untukmu.",
         "tooMany": "Server ini sudah punya 10 menu, batas maksimal.",
         "paused": "Pengelola yang mengatur menu ini tidak bisa lagi memberikan sebagian role-nya: anggota mendapat pesan galat. Simpan menu ini sendiri untuk mengambil alih (kamu harus bisa memberikan role-nya).",
@@ -4371,7 +4371,7 @@
           "limit": "Batas pengguna dari 0 sampai {max}.",
           "unknownChannel": "Sebuah channel hub bukan lagi channel suara di server ini: muat ulang halaman.",
           "rateLimited": "Terlalu banyak penyimpanan berturut-turut: tunggu satu menit.",
-          "failed": "Rekamannya tidak berhasil. Coba lagi."
+          "failed": "Gagal menyimpan. Coba lagi."
         }
       },
       "dailyPickBan": "Channel Pick & Ban",
@@ -4771,7 +4771,7 @@
       "reset": "Hapus semua",
       "share_copied": "Tautan disalin.",
       "share_shared": "Hasil dibagikan.",
-      "share_failed": "Pembagian itu tidak terjadi.",
+      "share_failed": "Gagal membagikan.",
       "shareText": "Koleksi MLBB saya menghabiskan sekitar {cost}; akun yang sebanding: {low} sampai {high} (estimasi indikatif).",
       "shareTextCost": "Koleksi MLBB saya menghabiskan sekitar {cost} (estimasi indikatif).",
       "resultTitle": "Estimasi nilai akun MLBB saya",
@@ -4780,7 +4780,7 @@
       "import_done": "Skin dan hero diambil dari koleksimu: {n} skin dikelompokkan per kategori.",
       "import_unmapped": "Skin tanpa kategori yang dikenal, tidak dihitung: {n}.",
       "import_variants": "Tampilan berwarna tidak ada dalam katalog: tambahkan dengan tangan, seperti titik pada panel lainnya.",
-      "import_failed": "Saya tidak dapat memuat katalog penampilan. Coba lagi.",
+      "import_failed": "Katalog skin gagal dimuat. Coba lagi.",
       "skinsTitle": "Koleksi Anda, seperti di Showcase",
       "whereTitle": "Di mana menemukan angka ini",
       "wherePath": "Profil > Showcase > Koleksi",
@@ -4797,8 +4797,8 @@
         "headerOff": "Total yang terbaca ({read}) tidak sama dengan jumlah baris ({sum}): periksa kolom yang ditandai.",
         "rowsCheck": "Perlu dicek: {tiers}.",
         "missing": "Tidak terbaca, isi manual: {tiers}.",
-        "failed": "Saya tidak dapat menemukan titik pengumpulan di gambar ini. Cobalah menangkap Showcase dengan jelas, panel terbuka.",
-        "error": "Pemutar tidak memulai di browser ini. Salin nomornya dengan tangan.",
+        "failed": "Poin koleksi tidak ditemukan di gambar ini. Coba screenshot Showcase yang jelas, dengan panelnya terbuka.",
+        "error": "Pembaca tidak bisa berjalan di browser ini. Salin angkanya secara manual.",
         "detected": "terdeteksi",
         "check": "perlu dicek",
         "doneItems": "{group}: {points} poin terdeteksi pada tangkapan Anda.",
@@ -4813,10 +4813,10 @@
         "common": "Common",
         "painted": "Skin Painted"
       },
-      "pointsEach": "{points} poin satu",
-      "costShop": "≈ {n} berlian satu (toko)",
-      "costDraw": "≈ {n} berlian satu (perkiraan cetakan)",
-      "costFlat": "≈ {n} berlian satu (nilai simbolis)",
+      "pointsEach": "{points} poin per skin",
+      "costShop": "≈ {n} diamond per skin (toko)",
+      "costDraw": "≈ {n} diamond per skin (perkiraan draw)",
+      "costFlat": "≈ {n} diamond per skin (nilai simbolis)",
       "pointsTitle": "Poin koleksi",
       "pointsCheck": "Bandingkan dengan jumlah total di Etalase Anda, di bawah judul kolektor Anda: jika sama, nomor Anda benar.",
       "accountTitle": "Akun kamu",
@@ -5093,8 +5093,8 @@
         "unknown": "Konten ini sudah tidak ada.",
         "title": "Judul harus antara {min} dan {max} karakter.",
         "body": "Pesan harus antara {min} dan {max} karakter.",
-        "invalid": "Pengiriman ditolak: periksa kolomnya.",
-        "unavailable": "Layanan ini tidak merespons saat ini. Coba lagi sebentar lagi."
+        "invalid": "Ditolak: periksa isian.",
+        "unavailable": "Layanan sedang tidak merespons. Coba lagi sebentar lagi."
       },
       "regions": {
         "id": "Indonesia",
@@ -6036,7 +6036,7 @@
       "esportsNext": "Turnamen berikutnya, {date}",
       "starlight": "StarLight {month}",
       "serverTime": "Waktu server",
-      "reset": "masukkan kembali"
+      "reset": "reset dalam"
     },
     "esportsStrip": {
       "label": "Turnamen berlangsung",
@@ -6278,7 +6278,7 @@
     "collection": {
       "title": "Koleksi skin",
       "intro": "Alat koleksi menyimpan hero dan skin yang Anda centang di browser Anda (penyimpanan lokal). Jika Anda masuk dengan akun game, server situs juga menyimpan di basis datanya:",
-      "data": "jejak akun yang sama dengan komunitas (tidak pernah ID permainan Anda), daftar hero dan penampilan yang diperiksa, dan tanggal pendaftaran terakhir; tidak ada yang lain, dan tidak ada yang diperlihatkan kepada siapa pun.",
+      "data": "sidik akun yang sama dengan komunitas (tidak pernah ID game Anda), daftar hero dan skin yang dicentang, serta tanggal penyimpanan terakhir; tidak ada yang lain, dan tidak ditampilkan kepada siapa pun.",
       "usage": "Data ini hanya dipakai agar koleksi Anda bisa dibuka di perangkat lain. Filter \"yang saya mainkan\" membaca hero musim ini dari layanan login saat Anda mengaktifkannya, tanpa menyimpan apa pun.",
       "deletion": "Untuk mengosongkan salinan di akun Anda, hapus koleksi di alat saat masuk; untuk menghapus datanya sepenuhnya, tulis ke {contact}."
     },
@@ -6769,7 +6769,7 @@
       "bestFor": "Marksman Gold Lane."
     },
     "support-emblem": {
-      "name": "Emblem Dukungan",
+      "name": "Support Emblem",
       "bonus": "Pengurangan cooldown dan kecepatan gerakan",
       "bestFor": "Support dan roamer non-tank."
     },
@@ -7200,7 +7200,7 @@
       "deadline": {
         "daily": "Reset harian",
         "weekly": "Reset mingguan",
-        "starlight": "Cahaya Bintang Baru",
+        "starlight": "StarLight baru",
         "season": "Akhir season ranked"
       },
       "on": "Pada {date} ({zone})",
@@ -7339,7 +7339,7 @@
     },
     "patch": {
       "title": "Tahu duluan soal patch berikutnya",
-      "text": "Patch notes, Server lanjutan, dan skin baru dipublikasikan secara otomatis di Discord."
+      "text": "Patch notes, Advance Server, dan skin baru diposting otomatis di Discord."
     },
     "daily": {
       "title": "MLBBdle dan kuis, bareng pemain lain",
@@ -7355,7 +7355,7 @@
     },
     "skins": {
       "title": "Tahu duluan soal skin baru",
-      "text": "Skin baru, StarLight, dan cetakan akan hadir di Discord segera setelah dirilis."
+      "text": "Skin baru, StarLight, dan draw langsung masuk ke Discord begitu rilis."
     },
     "tools": {
       "title": "Siapkan draft bareng tim",
@@ -7480,7 +7480,7 @@
     "splusHeroes": "hero di S+",
     "bestWin": "win rate terbaik: {hero}",
     "itemsInGame": "item dalam game",
-    "heroesUsing": "hero mengambilnya",
+    "heroesUsing": "hero memakainya",
     "builtBy": "Di build {heroes}",
     "minutes": "{n} menit membaca",
     "skinsCount": "skin",
