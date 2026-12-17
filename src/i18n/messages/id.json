@@ -4086,6 +4086,7 @@
         "leaderboard": "Leaderboard server untuk game harian: hari ini, minggu ini, atau sepanjang masa.",
         "servertime": "Waktu server game dan hitung mundur reset.",
         "setup": "Link ke dasbor server (perlu izin Kelola Server).",
+        "recap": "Rekap mingguan setiap Minggu malam di saluran pilihanmu (perlu izin Kelola Server).",
         "help": "Perintah per kategori, masing-masing dengan contoh.",
         "invite": "Link untuk menambahkan bot ke server lain.",
         "about": "Versi, jumlah server, link ke situs, server bantuan, dan vote.",

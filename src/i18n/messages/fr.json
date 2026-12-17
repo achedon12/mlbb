@@ -4086,6 +4086,7 @@
         "leaderboard": "Le classement du serveur aux jeux du jour : du jour, de la semaine ou depuis le début.",
         "servertime": "L'heure du serveur de jeu et les comptes à rebours des remises à zéro.",
         "setup": "Lien vers le tableau de bord du serveur (permission Gérer le serveur requise).",
+        "recap": "Un récapitulatif de la semaine chaque dimanche soir dans le salon choisi (permission Gérer le serveur requise).",
         "help": "Les commandes par catégorie, avec un exemple pour chacune.",
         "invite": "Le lien pour ajouter le bot à un autre serveur.",
         "about": "Version, nombre de serveurs, liens vers le site, le serveur d'entraide et le vote.",

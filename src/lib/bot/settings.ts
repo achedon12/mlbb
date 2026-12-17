@@ -70,6 +70,8 @@ export type GuildSettingsView = {
   dailyHourUtc: number;
   /** What's new in the bot: `channelId` null for the server's default channel. */
   botUpdates: { off: boolean; channelId: string | null };
+  /** The Sunday recap's channel; null: off. */
+  weeklyRecapChannelId: string | null;
   autoRoles: AutoRoleSetting;
 } & Record<AnnouncementType, AnnouncementSetting> &
   Record<GreetingKind, GreetingSetting>;
@@ -84,6 +86,8 @@ export type SettingsRow = {
   dailyHourUtc: number;
   botUpdatesOff: boolean;
   botUpdatesChannelId: string | null;
+  /** Absent from a row written by a save that left it alone. */
+  weeklyRecapChannelId?: string | null;
   autoRoleIds: string[];
   botAutoRoleIds: string[];
   autoRoleFailing: boolean;
@@ -128,6 +132,7 @@ export function settingsView(guildId: string, row: SettingsRow | null): GuildSet
     dailyExactGoldChannelId: row?.dailyExactGoldChannelId ?? null,
     dailyHourUtc: row?.dailyHourUtc ?? DEFAULT_DAILY_HOUR,
     botUpdates: { off: row?.botUpdatesOff ?? false, channelId: row?.botUpdatesChannelId ?? null },
+    weeklyRecapChannelId: row?.weeklyRecapChannelId ?? null,
     autoRoles: {
       roleIds: row?.autoRoleIds ?? [],
       botRoleIds: row?.botAutoRoleIds ?? [],
@@ -178,6 +183,8 @@ export const settingsInput = z
     dailyHourUtc: z.number().int().min(0).max(23),
     // Absent from a dashboard page opened before this setting: the default.
     botUpdates: z.object({ off: z.boolean(), channelId: optionalId }).strict().default({ off: false, channelId: null }),
+    // Absent: left as it is (also set by the bot's `/recap`).
+    weeklyRecapChannelId: optionalId.optional(),
     welcome: greetingInput,
     goodbye: greetingInput,
     /** `roleIds` for the people who join, `botRoleIds` for the bots added. */
@@ -216,6 +223,7 @@ export function checkAgainstGuild(
   }
   const updates = value.botUpdates.channelId;
   if (updates && !channels.has(updates)) return { ok: false, field: "botUpdates.channelId" };
+  if (value.weeklyRecapChannelId && !channels.has(value.weeklyRecapChannelId)) return { ok: false, field: "weeklyRecapChannelId" };
   for (const kind of GREETING_KINDS) {
     const id = value[kind].channelId;
     if (id && !channels.has(id)) return { ok: false, field: `${kind}.channelId` };
@@ -303,6 +311,7 @@ export function settingsRow(input: SettingsInput, autoRoles: AutoRoleWrite = OFF
     autoRoleFailReason: autoRoles.failReason,
     autoRolesConfiguredBy: autoRoles.configuredBy,
   } as SettingsRow;
+  if (input.weeklyRecapChannelId !== undefined) row.weeklyRecapChannelId = input.weeklyRecapChannelId;
   for (const type of ANNOUNCEMENT_TYPES) {
     row[`${type}ChannelId`] = input.announcements[type].channelId;
     row[`${type}RoleId`] = input.announcements[type].roleId;

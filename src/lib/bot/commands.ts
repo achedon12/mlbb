@@ -26,6 +26,7 @@ export const BOT_COMMANDS: { name: string; options?: string; category: BotCatego
   { name: "servertime", category: "tools" },
   { name: "profile", options: "[user]", category: "tools" },
   { name: "setup", category: "setup" },
+  { name: "recap", options: "[channel]", category: "setup" },
   { name: "help", category: "setup" },
   { name: "invite", category: "setup" },
   { name: "about", category: "setup" },

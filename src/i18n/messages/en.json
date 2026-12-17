@@ -4086,6 +4086,7 @@
         "leaderboard": "The server's daily games leaderboard: today, this week or all time.",
         "servertime": "The game server time and the reset countdowns.",
         "setup": "Link to the server's dashboard (Manage Server permission required).",
+        "recap": "A weekly recap every Sunday evening in the channel you choose (Manage Server permission required).",
         "help": "The commands by category, with an example for each.",
         "invite": "The link to add the bot to another server.",
         "about": "Version, server count, links to the site, the support server and voting.",

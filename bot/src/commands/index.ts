@@ -20,6 +20,7 @@ import { patch } from "./patch.js";
 import { predictHandler, predictions } from "./predictions.js";
 import { profile } from "./profile.js";
 import { quiz, quizButtonsHandler } from "./quiz.js";
+import { recap } from "./recap.js";
 import { roleMenuHandler } from "./role-menu.js";
 import { servertime } from "./servertime.js";
 import { setup } from "./setup.js";
@@ -33,7 +34,7 @@ import { tierVoteHandler } from "./tier-vote.js";
 /** Every slash command, registered globally by `npm run deploy-commands`. */
 export const COMMANDS: Command[] = [
   hero, build, counter, tierlist, compare, item, emblem, spell, patch, skins, events,
-  nickname, mlbbdle, quiz, leaderboard, servertime, profile, setup, help, invite, about,
+  nickname, mlbbdle, quiz, leaderboard, servertime, profile, setup, recap, help, invite, about,
 ];
 
 /**
