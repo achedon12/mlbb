@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { announcementMessage, allowedMentionsFor, monthName, testMessage } from "../src/embeds/announcements.js";
+import { announcementMessage, allowedMentionsFor, dayName, monthName, testMessage } from "../src/embeds/announcements.js";
 import { makeView, notFoundEmbed, plain } from "../src/embeds/common.js";
 import { dailyPost, leaderboardEmbed, mlbbdleClassicEmbed, mlbbdleSolvedPublic, quizButtons, quizStepEmbed } from "../src/embeds/daily.js";
 import { bestBuild, buildEmbed, counterEmbed, heroButtons, heroEmbed, itemEmbed, tierlistEmbed } from "../src/embeds/game.js";
@@ -264,6 +264,60 @@ describe("events announcement", () => {
     expect(msg.embeds?.[0]?.title).toBe("Événements : novembre 2026");
     expect(monthName("2026-11", "en")).toBe("November 2026");
     expect(monthName("soon", "en")).toBe("soon");
+  });
+
+  const starlight = {
+    id: "starlight:2026-12",
+    kind: "starlight",
+    name: "StarLight",
+    start: "2026-12-01",
+    end: "2026-12-31",
+    skins: [{ hero: "suyou", heroName: "Suyou", name: "Frostblade Duelist" }],
+    more: 0,
+  };
+  const collector = { id: "collector:2026-12", kind: "collector", name: "Collector", start: "2026-12", end: null, skins: [{ heroName: "Bruno", name: "The Purifier" }], more: 2 };
+  const day = (events: unknown[], extra: Record<string, unknown> = {}) => ({
+    month: "2026-12",
+    day: "2026-12-01",
+    url: "/events/2026-12",
+    image: "/visuels/heros/suyou/skins/1265-frostblade-duelist.webp",
+    events,
+    ...extra,
+  });
+
+  it("shows one event with its dates, what it gives and its picture", () => {
+    const msg = announcementMessage("events", day([starlight]), "en", ROLE, SITE)!;
+    const embed = msg.embeds![0]!;
+    expect(embed.title).toBe("StarLight pass: December 2026");
+    expect(embed.description).toBe("📅 December 1 → December 31\n• Suyou — Frostblade Duelist");
+    expect(embed.image?.url).toBe(`${SITE}/visuels/heros/suyou/skins/1265-frostblade-duelist.webp`);
+    expect(embed.url).toContain("/events/2026-12");
+    expect(msg.content).toBe(`<@&${ROLE}>`);
+    expect(msg.allowed_mentions).toEqual(allowedMentionsFor(ROLE));
+  });
+
+  it("groups the events of a day in one post, in the server's language", () => {
+    const msg = announcementMessage("events", day([starlight, collector]), "fr", null, SITE)!;
+    const embed = msg.embeds![0]!;
+    expect(embed.title).toBe("Événements en jeu à partir du 1 décembre");
+    expect(embed.fields?.map((f) => f.name)).toEqual(["Pass StarLight : décembre 2026", "Tirage Collector : décembre 2026"]);
+    // A Collector dated to the month only says so, nothing more; the skins left out are counted.
+    expect(embed.fields?.[1]?.value).toBe("📅 En décembre 2026\n• Bruno — The Purifier\n-# +2 autres");
+  });
+
+  it("gives an event without an end its start only, its name as the game writes it, escaped", () => {
+    const draw = { id: "draw:x", kind: "draw", name: "The *Aspirants*", start: "2026-12-17", end: null, skins: [] };
+    const embed = announcementMessage("events", day([draw], { image: null }), "es", null, SITE)!.embeds![0]!;
+    expect(embed.title).toBe("The \\*Aspirants\\*");
+    expect(embed.description).toBe("📅 Desde el 17 de diciembre");
+    expect(embed.image).toBeUndefined();
+  });
+
+  it("refuses a malformed event list rather than posting half of it", () => {
+    expect(announcementMessage("events", day([{ ...starlight, start: "soon" }]), "en", null, SITE)).toBeNull();
+    expect(announcementMessage("events", day([]), "en", null, SITE)).toBeNull();
+    expect(dayName("2026-12-17", "it")).toBe("17 dicembre");
+    expect(dayName("soon", "en")).toBe("soon");
   });
 });
 

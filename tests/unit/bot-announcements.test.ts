@@ -30,11 +30,12 @@ function sources(): Sources {
       { hero: "miya", heroName: "Miya", id: "4", name: "Future", release: "2026-12-01", image: null, anchor: "" },
       { hero: "miya", heroName: "Miya", id: "5", name: "Year only", release: "2026", image: null, anchor: "" },
     ],
-    months: [
-      { month: "2026-12", total: 3, starlight: [] },
-      { month: "2026-11", total: 5, starlight: ["Miya — New"] },
-      { month: "2026-10", total: 4, starlight: [] },
+    events: [
+      { id: "starlight:2026-11", kind: "starlight", name: "StarLight", start: "2026-11-01", end: "2026-11-30", skins: [], image: null, patch: null },
+      { id: "draw:zodiac:2026-11-13", kind: "draw", name: "Zodiac", start: "2026-11-13", end: null, skins: [], image: null, patch: null },
+      { id: "starlight:2026-12", kind: "starlight", name: "StarLight", start: "2026-12-01", end: "2026-12-31", skins: [], image: null, patch: null },
     ],
+    eventMonths: ["2026-12", "2026-11"],
     advance: [{ version: "2.2.20", title: "Advance 2.2.20", date: "2026-11-01" }],
     updates: [],
     tournaments: [
@@ -52,7 +53,7 @@ describe("announcement detection", () => {
     const found = detect(sources(), TODAY);
     expect(keys(found, "patches")).toEqual(["2.2.16"]);
     expect(keys(found, "skins")).toEqual(["miya:1", "miya:2"]);
-    expect(keys(found, "events")).toEqual(["2026-12", "2026-11"]);
+    expect(keys(found, "events")).toEqual([expect.stringMatching(/^2026-11-13:/)]);
     expect(keys(found, "advanceServer")).toEqual(["2.2.20"]);
     expect(keys(found, "esports")).toEqual(["mpl-id-s18:champion"]);
     const patch = found.find((c) => c.type === "patches")!;
