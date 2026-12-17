@@ -190,6 +190,20 @@ describe("daily posts", () => {
     expect(flaky.dailyGuilds).toHaveBeenCalledTimes(2);
   });
 
+  it("does not start a second round while one is still running", async () => {
+    let release!: () => void;
+    const slow = { ...site, dailyGuilds: vi.fn(() => new Promise<Awaited<ReturnType<typeof site.dailyGuilds>>>((r) => (release = () => void site.dailyGuilds(12).then(r)))) };
+    const p = poster();
+    const now = Date.UTC(2026, 10, 14, 12, 0, 30);
+    const daily = new DailyPoster({ site: slow, poster: p, siteUrl: "https://mlbbdex.com", botId: "1", now: () => now });
+    const first = daily.tick();
+    await daily.tick();
+    expect(slow.dailyGuilds).toHaveBeenCalledTimes(1);
+    release();
+    await first;
+    expect(p.post).toHaveBeenCalledTimes(1);
+  });
+
   it("does not post again when today's message is already in the channel", async () => {
     const p = poster(["daily:mlbbdle:2026-11-14"]);
     const daily = new DailyPoster({ site, poster: p, siteUrl: "https://mlbbdex.com", botId: "1" });

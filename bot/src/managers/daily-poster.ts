@@ -45,6 +45,8 @@ export interface DailyPosterDeps {
 export class DailyPoster {
   private lastHour: string | null = null;
   private retryAt = 0;
+  /** A round can outlast the one-minute check: the next tick waits for it instead of posting alongside. */
+  private running = false;
   private timer: NodeJS.Timeout | null = null;
   private readonly posted = new Set<string>();
   private readonly now: () => number;
@@ -75,12 +77,15 @@ export class DailyPoster {
     const now = new Date(this.now());
     const hourKey = now.toISOString().slice(0, 13);
     if (hourKey === this.lastHour) return;
-    if (now.getTime() < this.retryAt) return;
+    if (now.getTime() < this.retryAt || this.running) return;
+    this.running = true;
     let failed = true;
     try {
       failed = (await this.round(now.getUTCHours(), dayUtc(now.getTime()))).failed > 0;
     } catch (error) {
       log.warn("daily posts failed", { error });
+    } finally {
+      this.running = false;
     }
     if (failed) this.retryAt = now.getTime() + RETRY_INTERVAL_MS;
     else {
