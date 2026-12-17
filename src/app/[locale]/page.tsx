@@ -1,6 +1,7 @@
 import { serializeJsonLd } from "@/lib/html";
 import { HomeCommunity } from "@/components/home/home-community";
 import { HomeDaily } from "@/components/home/home-daily";
+import { HomeEsportsStrip } from "@/components/home/home-esports-strip";
 import { HomeHero } from "@/components/home/home-hero";
 import { HomeJump } from "@/components/home/home-jump";
 import { HomeLive } from "@/components/home/home-live";
@@ -41,6 +42,12 @@ const dataHome = (locale: Locale) => ({
   ],
 });
 
+/**
+ * Rendered again five minutes at most after a visit: the tournament strip
+ * follows the matches of a running tournament (`src/lib/esports-live/`).
+ */
+export const revalidate = 300;
+
 /** A band's inner block: the page container, with a quarter of a screen of air. */
 const INNER = "page-wrap py-20 sm:py-28 lg:py-32";
 
@@ -72,6 +79,9 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(dataHome(locale)) }}
       />
+
+      {/* While a tournament is played: its match of the moment, one tap from its page. */}
+      <HomeEsportsStrip locale={locale} />
 
       <HomeHero locale={locale} />
 

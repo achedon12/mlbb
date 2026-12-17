@@ -6038,6 +6038,15 @@
       "serverTime": "Server time",
       "reset": "put back in"
     },
+    "esportsStrip": {
+      "label": "Tournament under way",
+      "running": "{name} under way",
+      "live": "Live now",
+      "next": "Next match",
+      "result": "Latest result",
+      "vs": "vs",
+      "cta": "See the tournament"
+    },
     "meta": {
       "title": "The meta of patch {version}",
       "top5": "Top 5 of the patch",

@@ -6038,6 +6038,15 @@
       "serverTime": "Oras ng server",
       "reset": "ipasok muli"
     },
+    "esportsStrip": {
+      "label": "Kasalukuyang tournament",
+      "running": "{name} ngayon",
+      "live": "Live ngayon",
+      "next": "Susunod na laban",
+      "result": "Huling resulta",
+      "vs": "vs",
+      "cta": "Tingnan ang tournament"
+    },
     "meta": {
       "title": "Ang meta ng patch {version}",
       "top5": "Nangungunang 5 ng patch",
