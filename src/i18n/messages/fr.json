@@ -4307,7 +4307,7 @@
       "dailyExactGold": "Salon de Bourse pleine",
       "botUpdates": "Nouveautés du bot",
       "defaultChannel": "Salon par défaut du serveur",
-      "botUpdatesHelp": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici."
+      "botUpdatesHelp": "Un court message quand le bot gagne des fonctions, sans mention. Le salon par défaut est celui des messages système de Discord ; s'il est indisponible, le bot utilise un salon déjà choisi ici, sinon un salon de discussion où il peut écrire."
     },
     "botAdmin": {
       "title": "Administration du bot",

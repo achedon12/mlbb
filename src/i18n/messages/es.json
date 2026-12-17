@@ -4307,7 +4307,7 @@
       "dailyExactGold": "Canal de Exact Gold",
       "botUpdates": "Novedades del bot",
       "defaultChannel": "Canal predeterminado del servidor",
-      "botUpdatesHelp": "Un mensaje corto cuando el bot gana funciones, sin menciones. El canal predeterminado es el de los mensajes del sistema de Discord; si no está disponible, el bot usa un canal ya elegido aquí."
+      "botUpdatesHelp": "Un mensaje corto cuando el bot gana funciones, sin menciones. El canal predeterminado es el de los mensajes del sistema de Discord; si no está disponible, el bot usa un canal ya elegido aquí; si no, un canal de chat donde pueda escribir."
     },
     "botAdmin": {
       "title": "administración de bots",

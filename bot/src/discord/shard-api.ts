@@ -10,6 +10,7 @@ import {
   type GranterRefusal,
   type RoleRefusal,
 } from "./auto-roles.js";
+import { fallbackChannel } from "./fallback-channel.js";
 import type { GuildSummary } from "../site/internal-api.js";
 
 /**
@@ -48,6 +49,8 @@ export interface VoiceChannelChoice {
 export interface GuildLists {
   /** Discord's system channel of the server, when the bot may post in it. */
   defaultChannelId: string | null;
+  /** A chat channel the bot may post in, for its own news when nothing better is known (`fallback-channel.ts`). */
+  chatChannelId: string | null;
   channels: ChannelChoice[];
   roles: RoleChoice[];
   manageRoles: boolean;
@@ -199,6 +202,12 @@ export function createShardApi(client: Client, hooks: ShardHooks = {}): ShardApi
         .map((c) => ({ id: c.id, name: c.name, category: c.parent?.name ?? null }));
       return {
         defaultChannelId: channels.some((c) => c.id === guild.systemChannelId) ? guild.systemChannelId : null,
+        chatChannelId: fallbackChannel(channels, [
+              guild.rulesChannelId,
+              guild.publicUpdatesChannelId,
+              guild.safetyAlertsChannelId,
+              ...guild.channels.cache.filter((c) => "nsfw" in c && c.nsfw).keys(),
+            ]),
         channels: channels.slice(0, 500),
         roles,
         manageRoles: me.permissions.has(PermissionFlagsBits.ManageRoles),

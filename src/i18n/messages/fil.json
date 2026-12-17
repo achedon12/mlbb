@@ -4307,7 +4307,7 @@
       "dailyExactGold": "Channel ng Exact Gold",
       "botUpdates": "Ano ang bago sa bot",
       "defaultChannel": "Default na channel ng server",
-      "botUpdatesHelp": "Maikling mensahe kapag may bagong feature ang bot, walang mention. Ang default na channel ay ang ginagamit ng Discord para sa system messages; kung hindi ito magamit, gagamitin ng bot ang channel na napili na rito."
+      "botUpdatesHelp": "Maikling mensahe kapag may bagong feature ang bot, walang mention. Ang default na channel ay ang ginagamit ng Discord para sa system messages; kung hindi ito magamit, gagamitin ng bot ang channel na napili na rito, o kung wala, isang chat channel na puwede nitong sulatan."
     },
     "botAdmin": {
       "title": "Administration ng bot",

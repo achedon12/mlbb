@@ -47,6 +47,8 @@ export interface DeliveryDeps {
   ownsChannel?: (guildId: string, channelId: string) => Promise<boolean>;
   /** The server's default channel (Discord's system channel), null when the bot cannot post there. */
   defaultChannel?: (guildId: string) => Promise<string | null>;
+  /** A chat channel the bot may post in, chosen by its name (`fallback-channel.ts`): the last resort. */
+  chatChannel?: (guildId: string) => Promise<string | null>;
   now?: () => number;
 }
 
@@ -153,14 +155,19 @@ export class DeliveryService {
 
   /**
    * Where to post: the configured channel; without one (a bot update), the
-   * server's default channel, else one its owner already gave the bot. Null
-   * when none of them is a channel of this server the bot can post in.
+   * server's default channel, else one its owner already gave the bot, else
+   * a chat channel the bot may post in. Null when there is none of them.
    */
   private async channelOf(target: Announcement["targets"][number]): Promise<string | null> {
     const owned = async (id: string | null) =>
       id && (!this.deps.ownsChannel || (await this.deps.ownsChannel(target.guildId, id))) ? id : null;
     if (target.channelId) return owned(target.channelId);
-    return (await this.deps.defaultChannel?.(target.guildId)) ?? owned(target.fallbackChannelId);
+    return (
+      (await this.deps.defaultChannel?.(target.guildId)) ??
+      (await owned(target.fallbackChannelId)) ??
+      (await this.deps.chatChannel?.(target.guildId)) ??
+      null
+    );
   }
 
   private async deliver(

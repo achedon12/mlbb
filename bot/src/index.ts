@@ -98,6 +98,7 @@ const delivery = site
       siteUrl: config.SITE_URL,
       ownsChannel,
       defaultChannel: async (guildId) => (await fleet.channels(guildId))?.defaultChannelId ?? null,
+      chatChannel: async (guildId) => (await fleet.channels(guildId))?.chatChannelId ?? null,
     })
   : null;
 const daily = site
