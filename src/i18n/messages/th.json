@@ -489,6 +489,14 @@
         "emblem": "Emblem",
         "buildWin": "Win Rate {rate}%",
         "counteredBy": "โดนเคาน์เตอร์โดย",
+        "allies": "เพื่อนร่วมทีมที่ดีที่สุด",
+        "notMeasured": "ยังมีเกมแรงก์ไม่มากพอที่จะวัด{list}",
+        "missing": {
+          "winRate": "อัตราชนะ",
+          "build": "บิลด์",
+          "counters": "เคาน์เตอร์",
+          "allies": "เพื่อนร่วมทีม"
+        },
         "jump": "ทางลัดไปยังส่วนต่างๆ"
       },
       "answer": {
