@@ -43,11 +43,16 @@ export const LINKED_ROLE_KEYS = LINKED_ROLE_SPECS.map((s) => s.key);
 const snowflake = z.string().regex(/^\d{17,20}$/);
 const key = z.string().refine((k) => LINKED_ROLE_KEYS.includes(k));
 
-/** What the site sends: the member, the roles they qualify for, and the ids it remembers. */
+/**
+ * What the site sends: the member, the roles they qualify for, and the ids it
+ * remembers. `join`: the member's OAuth access token (scope `guilds.join`),
+ * to add them to the server first when they are not in it. Never logged.
+ */
 export const linkedRolesBody = z.object({
   user: snowflake,
   want: z.array(key).max(LINKED_ROLE_KEYS.length),
   roles: z.record(z.string(), snowflake).refine((r) => Object.keys(r).every((k) => LINKED_ROLE_KEYS.includes(k))),
+  join: z.string().min(1).max(500).optional(),
 });
 export type LinkedRolesInput = z.infer<typeof linkedRolesBody>;
 
@@ -58,6 +63,9 @@ export interface LinkedRolesResult {
   roles: Record<string, string>;
   added: number;
   removed: number;
+  /** Only when `join` was sent: the member was added just now, and the server's id. */
+  joined?: boolean;
+  guild?: string;
 }
 
 /**
@@ -84,15 +92,34 @@ const REASON = "MLBBDex linked roles";
 /** The slice of discord.js's REST client used here (a fake in the tests). */
 export type RoleRest = Pick<REST, "get" | "post" | "put" | "delete">;
 
+const notMember = (error: unknown) => codeOf(error) === RESTJSONErrorCodes.UnknownMember || codeOf(error) === RESTJSONErrorCodes.UnknownUser;
+
+/**
+ * Adds the user to the server with their own `guilds.join` token. The error
+ * is never passed on: discord.js keeps the request body, token included.
+ */
+async function addMember(rest: RoleRest, guildId: string, user: string, token: string): Promise<boolean> {
+  try {
+    await rest.put(Routes.guildMember(guildId, user), { body: { access_token: token } });
+    return true;
+  } catch (error) {
+    log.warn("linked role member not added", { code: codeOf(error) });
+    return false;
+  }
+}
+
 export async function applyLinkedRoles(rest: RoleRest, guildId: string, input: LinkedRolesInput): Promise<LinkedRolesResult> {
+  let joined = false;
   let member: { roles: string[] };
   try {
     member = (await rest.get(Routes.guildMember(guildId, input.user))) as { roles: string[] };
   } catch (error) {
-    if (codeOf(error) === RESTJSONErrorCodes.UnknownMember || codeOf(error) === RESTJSONErrorCodes.UnknownUser) {
-      return { member: false, roles: input.roles, added: 0, removed: 0 };
+    if (!notMember(error)) throw error;
+    if (!input.join || !(await addMember(rest, guildId, input.user, input.join))) {
+      return { member: false, roles: input.roles, added: 0, removed: 0, ...(input.join ? { joined: false, guild: guildId } : {}) };
     }
-    throw error;
+    joined = true;
+    member = (await rest.get(Routes.guildMember(guildId, input.user))) as { roles: string[] };
   }
 
   const roles = { ...input.roles };
@@ -132,7 +159,7 @@ export async function applyLinkedRoles(rest: RoleRest, guildId: string, input: L
       log.warn("linked role not removed", { code: codeOf(error) });
     }
   }
-  return { member: true, roles, added, removed };
+  return { member: true, roles, added, removed, ...(input.join ? { joined, guild: guildId } : {}) };
 }
 
 /**

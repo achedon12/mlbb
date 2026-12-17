@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { DiscordMark } from "@/components/bot/discord-mark";
 import { DiscordJoinLink } from "@/components/discord-join-link";
+import { DiscordRolesLink } from "@/components/discord-roles-link";
 import { HomeWhy } from "@/components/home/home-why";
 import type { Locale } from "@/i18n/config";
 import { createT } from "@/i18n/translations";
@@ -39,6 +40,7 @@ export function HomeCommunity({ locale, className }: { locale: Locale; className
               {t("discordPopup.join")}
               <ArrowRight size={16} aria-hidden />
             </DiscordJoinLink>
+            <DiscordRolesLink placement="Home" className="mt-4 block w-fit font-semibold text-night-950 underline decoration-2 underline-offset-4 hover:decoration-4" />
           </section>
         )}
       </div>

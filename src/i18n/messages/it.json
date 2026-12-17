@@ -5269,7 +5269,9 @@
         "link": "Manca un passo: accedi con il tuo account di gioco in questa pagina e collegagli la tua scheda profilo Discord. I tuoi ruoli collegati si aggiorneranno appena sarà collegata.",
         "outside": "I ruoli collegati di MLBBDex sono disponibili solo sul server Discord ufficiale di MLBBDex.",
         "join": "Entra nel server",
-        "failed": "Il collegamento con Discord non è riuscito. Riprova dal menu Ruoli collegati del server."
+        "failed": "Il collegamento con Discord non è riuscito. Riprova dal menu Ruoli collegati del server.",
+        "joined": "Sei nel server Discord di MLBBDex. Per ottenere lì i ruoli di rango e di lane, accedi con il tuo account di gioco in questa pagina e collegagli la tua scheda profilo Discord.",
+        "joinFailed": "Non è stato possibile aggiungerti al server Discord di MLBBDex. Riprova tra poco, oppure entra con l'invito."
       },
       "card": {
         "wins": "Vittorie",
@@ -7771,5 +7773,25 @@
     "afterMlbbdle": "Trovare ! MLBBDex è gratuito e senza pubblicità: un caffè aiuta a mantenerlo tale.",
     "afterQuiz": "Quiz completato! MLBBDex è gratuito e senza pubblicità: un caffè aiuta a mantenerlo tale.",
     "later": "Dopo"
+  },
+  "memberDay": {
+    "label": "La tua giornata",
+    "hello": "Ciao di nuovo, {name}",
+    "helloAnon": "Ciao di nuovo",
+    "level": "Livello {n}",
+    "celestial": "Livello celeste {n}",
+    "noStreak": "Nessuna serie in corso",
+    "streak1": "Serie di 1 giorno",
+    "streak": "Serie di {n} giorni",
+    "best": "record: {n}",
+    "left": "Non ancora giocati oggi",
+    "allDone": "Hai finito tutti i giochi di oggi. A domani!",
+    "account": "Il mio account"
+  },
+  "discordRoles": {
+    "join": "Entra con i miei ruoli",
+    "hint": "Entra nel server Discord ufficiale con un clic: il tuo rango e la tua lane diventano ruoli.",
+    "title": "I tuoi ruoli su Discord",
+    "text": "Entra nel server ufficiale di MLBBDex con un clic: il tuo rango e la tua lane principale diventano ruoli, aggiornati con la tua scheda profilo Discord. Sei già membro? I tuoi ruoli vengono semplicemente aggiornati."
   }
 }

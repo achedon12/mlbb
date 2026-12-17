@@ -4,6 +4,7 @@ import type { DiscordContext } from "@/lib/discord-cta";
 import { cn } from "@/lib/utils";
 import { DiscordMark } from "./bot/discord-mark";
 import { DiscordJoinLink } from "./discord-join-link";
+import { DiscordRolesLink } from "./discord-roles-link";
 
 /**
  * An invitation to the community server inside a page, worded for what the
@@ -28,14 +29,17 @@ export function DiscordInvite({ t, context, text, className }: { t: T; context: 
           <p className="mt-1.5 text-sm leading-snug text-chalk-300">{text ?? t(`discordCta.${context}.text`)}</p>
         </div>
       </div>
-      <DiscordJoinLink
-        href={invite}
-        placement="Inline"
-        context={context}
-        className="btn btn-primary shrink-0"
-      >
-        {t("discordCta.join")}
-      </DiscordJoinLink>
+      <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2">
+        <DiscordJoinLink
+          href={invite}
+          placement="Inline"
+          context={context}
+          className="btn btn-primary"
+        >
+          {t("discordCta.join")}
+        </DiscordJoinLink>
+        <DiscordRolesLink placement="Inline" className="text-sm font-semibold text-azure-300 underline underline-offset-4 hover:text-gold-300" />
+      </div>
     </aside>
   );
 }

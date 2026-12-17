@@ -6,9 +6,9 @@ import { acceptCallback } from "@/lib/bot/oauth";
 import { cookieOptions, sealSession, SESSION_COOKIE, SESSION_TTL_S } from "@/lib/bot/session";
 import { databaseConfigured } from "@/lib/db";
 import { profileDiscordKey } from "@/lib/discord-profile/access";
-import { exchangeCode, grantUser, LINKED_ROLE_CALLBACK, LINKED_ROLE_COOKIE, LINKED_ROLE_PATH, linkedRoleTarget, type LinkedRoleOutcome } from "@/lib/linked-roles/discord";
+import { exchangeCode, grantUser, joinTarget, LINKED_ROLE_CALLBACK, LINKED_ROLE_COOKIE, LINKED_ROLE_PATH, linkedRoleTarget } from "@/lib/linked-roles/discord";
 import { openLinkedRolePending } from "@/lib/linked-roles/pending";
-import { pushLinkedRole, saveGrant } from "@/lib/linked-roles/store";
+import { joinAndPushLinkedRole, pushLinkedRole, saveGrant } from "@/lib/linked-roles/store";
 import { logError } from "@/lib/log";
 import { addressOf, limitByMinute } from "@/lib/push-server";
 
@@ -27,6 +27,10 @@ import { addressOf, limitByMinute } from "@/lib/push-server";
  * there, the values follow by themselves), `outside`, or `failed`. The member is also
  * signed in with Discord on the site, as with the login, so linking the card
  * only asks for the game account.
+ *
+ * "Join with roles" (`/join`, marked in the sealed exchange) ends here too:
+ * the bot adds the member to the official server with the grant's
+ * `guilds.join`, and a push that worked lands in the server on Discord.
  */
 export const dynamic = "force-dynamic";
 
@@ -38,16 +42,19 @@ export async function GET(request: Request) {
   if (!allowed(addressOf(request))) return refused(429, "too many requests");
 
   const pending = openLinkedRolePending(config.sessionSecret, (await cookies()).get(LINKED_ROLE_COOKIE)?.value);
-  const land = (outcome: LinkedRoleOutcome) => {
-    const response = NextResponse.redirect(new URL(linkedRoleTarget(pending?.locale, outcome), siteOrigin(request)), 303);
+  const join = pending?.join === true;
+  const land = (target: string) => {
+    const response = NextResponse.redirect(new URL(target, siteOrigin(request)), 303);
     response.headers.set("Cache-Control", "private, no-store");
     // Single use: the state and verifier go, whatever the outcome.
     response.cookies.set(LINKED_ROLE_COOKIE, "", cookieOptions(0, LINKED_ROLE_PATH));
     return response;
   };
 
+  const failed = () => land(linkedRoleTarget(pending?.locale, join ? "joinFailed" : "failed"));
+
   const accepted = acceptCallback(pending, new URL(request.url).searchParams);
-  if (!accepted) return land("failed");
+  if (!accepted) return failed();
 
   try {
     const grant = await exchangeCode({
@@ -57,13 +64,20 @@ export async function GET(request: Request) {
       code: accepted.code,
       verifier: accepted.verifier,
     });
-    if (!grant) return land("failed");
+    if (!grant) return failed();
     const user = await grantUser(grant.access);
-    if (!user) return land("failed");
+    if (!user) return failed();
     const discordKey = profileDiscordKey(user.id);
     await saveGrant(config, discordKey, grant, user.id);
-    const pushed = await pushLinkedRole(config, discordKey);
-    const response = land(pushed === "ok" ? "ok" : pushed === "empty" ? "link" : pushed === "outside" ? "outside" : "failed");
+    let target: string;
+    if (join) {
+      const { outcome, guild } = await joinAndPushLinkedRole(config, discordKey);
+      target = joinTarget(pending?.locale, outcome, guild);
+    } else {
+      const pushed = await pushLinkedRole(config, discordKey);
+      target = linkedRoleTarget(pending?.locale, pushed === "ok" ? "ok" : pushed === "empty" ? "link" : pushed === "outside" ? "outside" : "failed");
+    }
+    const response = land(target);
     response.cookies.set(
       SESSION_COOKIE,
       sealSession(config, { id: user.id, name: (user.global_name || user.username).slice(0, 64), avatar: user.avatar ?? null }),
@@ -72,6 +86,6 @@ export async function GET(request: Request) {
     return response;
   } catch (error) {
     await logError("discord linked role failed", error);
-    return land("failed");
+    return failed();
   }
 }

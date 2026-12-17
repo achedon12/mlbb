@@ -85,13 +85,21 @@ async function keepRoleSlots(before: Record<string, string>, after: Record<strin
   }
 }
 
-/** The bot gives the member the roles in `want` and takes the others; null when it could not tell (down, no official server). */
-async function applyRoles(config: BotConfig, user: string, want: string[]): Promise<boolean | null> {
+/**
+ * The bot gives the member the roles in `want` and takes the others (adding
+ * them to the server first with `join`, their access token); null when it
+ * could not tell (down, no official server).
+ */
+async function applyRolesWith(config: BotConfig, user: string, want: string[], join?: string): Promise<{ member: boolean; guild: string | null } | null> {
   const before = await roleSlots();
-  const result = await applyLinkedRoles(config, { user, want, roles: before }).catch(() => null);
+  const result = await applyLinkedRoles(config, { user, want, roles: before, ...(join ? { join } : {}) }).catch(() => null);
   if (!result) return null;
   await keepRoleSlots(before, result.roles);
-  return result.member;
+  return { member: result.member, guild: result.guild ?? null };
+}
+
+async function applyRoles(config: BotConfig, user: string, want: string[]): Promise<boolean | null> {
+  return (await applyRolesWith(config, user, want))?.member ?? null;
 }
 
 /**
@@ -102,26 +110,44 @@ async function applyRoles(config: BotConfig, user: string, want: string[]): Prom
  * linked role flow (or revoked it), nothing to do. "failed": Discord or the
  * bot did not answer, nothing changed.
  */
-export async function pushLinkedRole(config: BotConfig, discordKey: string): Promise<"ok" | "empty" | "outside" | "none" | "failed"> {
+export type PushOutcome = "ok" | "empty" | "outside" | "none" | "failed";
+
+export async function pushLinkedRole(config: BotConfig, discordKey: string): Promise<PushOutcome> {
+  return (await pushWith(config, discordKey, false)).outcome;
+}
+
+/**
+ * The "join with roles" flow: like `pushLinkedRole`, but someone outside the
+ * official server is added to it first, with the grant's `guilds.join`.
+ * `guild`: the server's id, as the bot answered it.
+ */
+export function joinAndPushLinkedRole(config: BotConfig, discordKey: string): Promise<{ outcome: PushOutcome; guild: string | null }> {
+  return pushWith(config, discordKey, true);
+}
+
+async function pushWith(config: BotConfig, discordKey: string, join: boolean): Promise<{ outcome: PushOutcome; guild: string | null }> {
+  let guild: string | null = null;
+  const end = (outcome: PushOutcome) => ({ outcome, guild });
   const { access, discordId } = await accessToken(config, discordKey);
-  if (!access) return "none";
+  if (!access) return end("none");
   const user = discordId ?? (await grantUser(access))?.id ?? null;
-  if (!user) return "failed";
+  if (!user) return end("failed");
   const body = roleConnectionBody(await cardByDiscord(discordKey), laneOf);
-  const member = await applyRoles(config, user, plannedRoleKeys(body.metadata));
-  if (member === null) return "failed";
-  if (!member) {
+  const applied = await applyRolesWith(config, user, plannedRoleKeys(body.metadata), join ? access : undefined);
+  if (applied === null) return end("failed");
+  guild = applied.guild;
+  if (!applied.member) {
     await deleteRoleConnection(config.clientId, access);
-    return "outside";
+    return end("outside");
   }
   const result = await putRoleConnection(config.clientId, access, body);
   if (result === "revoked") {
     // The member removed the app: no connection any more, so no roles either.
     await retireGrant(config, discordKey, user);
-    return "none";
+    return end("none");
   }
-  if (result !== "ok") return "failed";
-  return Object.keys(body.metadata).length > 0 ? "ok" : "empty";
+  if (result !== "ok") return end("failed");
+  return end(Object.keys(body.metadata).length > 0 ? "ok" : "empty");
 }
 
 /**

@@ -5269,7 +5269,9 @@
         "link": "Isa pang hakbang: mag-sign in gamit ang game account mo sa page na ito at i-link dito ang Discord profile card mo. Susunod ang linked roles mo kapag naka-link na ito.",
         "outside": "Sa opisyal na MLBBDex Discord server lang available ang MLBBDex linked roles.",
         "join": "Sumali sa server",
-        "failed": "Hindi natuloy ang pag-link sa Discord. Subukan ulit mula sa Linked Roles menu ng server."
+        "failed": "Hindi natuloy ang pag-link sa Discord. Subukan ulit mula sa Linked Roles menu ng server.",
+        "joined": "Nasa MLBBDex Discord server ka na. Para makuha roon ang rank at lane roles mo, mag-sign in gamit ang game account mo sa page na ito at i-link dito ang Discord profile card mo.",
+        "joinFailed": "Hindi ka namin naidagdag sa MLBBDex Discord server. Subukan ulit mamaya, o sumali gamit ang invite."
       },
       "card": {
         "wins": "Panalo",
@@ -7771,5 +7773,25 @@
     "afterMlbbdle": "Hanapin ! Ang MLBBEx ay libre at walang ad: ang isang kape ay nakakatulong na panatilihin itong ganoon.",
     "afterQuiz": "Tapos na ang pagsusulit! Ang MLBBEx ay libre at walang ad: ang isang kape ay nakakatulong na panatilihin itong ganoon.",
     "later": "Mamaya"
+  },
+  "memberDay": {
+    "label": "Ang araw mo",
+    "hello": "Maligayang pagbabalik, {name}",
+    "helloAnon": "Maligayang pagbabalik",
+    "level": "Level {n}",
+    "celestial": "Celestial level {n}",
+    "noStreak": "Walang streak ngayon",
+    "streak1": "1 araw na streak",
+    "streak": "{n} araw na streak",
+    "best": "pinakamahaba: {n}",
+    "left": "Hindi pa nalalaro ngayon",
+    "allDone": "Tapos na ang lahat ng laro ngayon. Kita tayo bukas!",
+    "account": "Ang aking account"
+  },
+  "discordRoles": {
+    "join": "Sumali kasama ang roles ko",
+    "hint": "Sumali sa opisyal na Discord server sa isang click: magiging roles doon ang rank at lane mo.",
+    "title": "Ang roles mo sa Discord",
+    "text": "Sumali sa opisyal na MLBBDex server sa isang click: magiging roles doon ang rank at main lane mo, na sumusunod sa Discord profile card mo. Member ka na? Maa-update lang ang roles mo."
   }
 }

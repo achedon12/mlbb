@@ -12,21 +12,23 @@ import type { RoleConnectionBody } from "./metadata";
  * Unlike the login, this grant is kept: the values must follow the card when
  * its figures change, long after the player went through the flow. It is
  * stored sealed (AES-256-GCM, its own purpose of `BOT_SESSION_SECRET`), never
- * logged, never sent anywhere but Discord.
+ * logged, never sent anywhere but Discord (and, for "join with roles", to the
+ * bot on the internal network, which adds the member with it).
  */
 
 export const LINKED_ROLE_SCOPE = "identify role_connections.write";
+/** "Join with roles": the same grant, plus `guilds.join` for the bot to add the member to the official server. */
+export const LINKED_ROLE_JOIN_SCOPE = "identify guilds.join role_connections.write";
 
 /** The OAuth exchange of the linked role flow: its own cookie, sent only to its own routes. */
 export const LINKED_ROLE_COOKIE = "mlbbdex_discord_linked_role";
-export const LINKED_ROLE_PATH = "/api/discord/linked-role";
-export const LINKED_ROLE_CALLBACK = `${LINKED_ROLE_PATH}/callback`;
+export { LINKED_ROLE_CALLBACK, LINKED_ROLE_JOIN, LINKED_ROLE_PATH } from "./paths";
 
-export function linkedRoleAuthorizeUrl(o: { clientId: string; redirectUri: string; state: string; challenge: string }): string {
+export function linkedRoleAuthorizeUrl(o: { clientId: string; redirectUri: string; state: string; challenge: string; join?: boolean }): string {
   const url = new URL(AUTHORIZE_URL);
   url.searchParams.set("response_type", "code");
   url.searchParams.set("client_id", o.clientId);
-  url.searchParams.set("scope", LINKED_ROLE_SCOPE);
+  url.searchParams.set("scope", o.join ? LINKED_ROLE_JOIN_SCOPE : LINKED_ROLE_SCOPE);
   url.searchParams.set("redirect_uri", o.redirectUri);
   url.searchParams.set("state", o.state);
   url.searchParams.set("code_challenge", o.challenge);
@@ -34,8 +36,13 @@ export function linkedRoleAuthorizeUrl(o: { clientId: string; redirectUri: strin
   return url.toString();
 }
 
-/** What the flow ends on, shown by the account page (`?linkedRole=`). `outside`: not in the official server. */
-export type LinkedRoleOutcome = "ok" | "link" | "outside" | "failed";
+/**
+ * What the flow ends on, shown by the account page (`?linkedRole=`).
+ * `outside`: not in the official server. From "join with roles": `joined`
+ * (in the server, no card yet) and `joinFailed`.
+ */
+export const LINKED_ROLE_OUTCOMES = ["ok", "link", "outside", "failed", "joined", "joinFailed"] as const;
+export type LinkedRoleOutcome = (typeof LINKED_ROLE_OUTCOMES)[number];
 
 /**
  * Where the flow lands: the account page, at the Discord card, in the
@@ -45,6 +52,15 @@ export type LinkedRoleOutcome = "ok" | "link" | "outside" | "failed";
 export function linkedRoleTarget(locale: string | undefined, outcome: LinkedRoleOutcome): string {
   const lang: Locale = locale && isLocale(locale) ? locale : "en";
   return `/${lang}/account?linkedRole=${outcome}#discord-card`;
+}
+
+/**
+ * Where "join with roles" ends: the official server in Discord when the
+ * values are pushed, else the account page. `guild` comes from the bot.
+ */
+export function joinTarget(locale: string | undefined, outcome: "ok" | "empty" | "outside" | "none" | "failed", guild: string | null): string {
+  if (outcome === "ok" && guild && /^\d{17,20}$/.test(guild)) return `https://discord.com/channels/${guild}`;
+  return linkedRoleTarget(locale, outcome === "ok" ? "ok" : outcome === "empty" ? "joined" : "joinFailed");
 }
 
 /** The grant as kept: refresh token, access token and its expiry (seconds). */

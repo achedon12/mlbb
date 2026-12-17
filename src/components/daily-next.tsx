@@ -5,12 +5,8 @@ import { Flame } from "lucide-react";
 import Link from "@/components/link";
 import { useT } from "@/i18n/provider";
 import { trackEvent } from "@/lib/analytics";
-import { readDailyStats } from "@/lib/daily-game-storage";
-import { DAILY_GAMES, GAME_KEY, type DailyGameId } from "@/lib/daily-games";
-import { readStats as readDleStats } from "@/lib/mlbbdle-storage";
+import { DAILY_NAV_KEY as KEY, DAILY_ORDER as ORDER, dayState, readDayStats, type DailyGame as Game, type DayState as Today } from "@/lib/member-day";
 import { SYNCED_EVENT } from "@/lib/progress-signal";
-import { currentStreak } from "@/lib/quiz";
-import { readStats as readQuizStats } from "@/lib/quiz-storage";
 import { cn } from "@/lib/utils";
 
 /**
@@ -23,41 +19,12 @@ import { cn } from "@/lib/utils";
  * game it opens.
  */
 
-type Game = "mlbbdle" | "quiz" | DailyGameId;
-
-/** The two long-standing games first, then the newer ones. */
-const ORDER: Game[] = ["mlbbdle", "quiz", ...DAILY_GAMES];
-/** `nav.<key>` of each game's name. */
-const KEY: Record<Game, string> = { mlbbdle: "mlbbdle", quiz: "quiz", ...GAME_KEY };
-
-interface Today {
-  played: Set<Game>;
-  /** MLBBdle modes solved today, out of two. */
-  dle: number;
-  streak: number;
-}
-
-function readToday(day: string): Today {
-  const quiz = readQuizStats();
-  const dle = [readDleStats("classic"), readDleStats("skill")];
-  const others = DAILY_GAMES.map((id) => [id, readDailyStats(id)] as const);
-  const solved = dle.filter((s) => s.dernier === day).length;
-  const played = new Set<Game>(others.filter(([, s]) => s.dernier === day).map(([id]) => id));
-  if (quiz.dernier === day) played.add("quiz");
-  if (solved === 2) played.add("mlbbdle");
-  return {
-    played,
-    dle: solved,
-    streak: Math.max(...[quiz, ...dle, ...others.map(([, s]) => s)].map((s) => currentStreak(s, day))),
-  };
-}
-
 export function DailyNext({ from, day, className }: { from: Game; day: string; className?: string }) {
   const t = useT();
   const [today, setToday] = useState<Today | null>(null);
 
   useEffect(() => {
-    const update = () => setToday(readToday(day));
+    const update = () => setToday(dayState(readDayStats(), day));
     const first = setTimeout(update, 0);
     // Signed in, the account may bring a game played on another device.
     window.addEventListener(SYNCED_EVENT, update);

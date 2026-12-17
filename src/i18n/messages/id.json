@@ -5269,7 +5269,9 @@
         "link": "Satu langkah lagi: masuk dengan akun game di halaman ini lalu tautkan kartu profil Discord-mu. Peran tertautmu akan mengikuti begitu kartu ditautkan.",
         "outside": "Peran tertaut MLBBDex hanya tersedia di server Discord resmi MLBBDex.",
         "join": "Gabung ke server",
-        "failed": "Penautan dengan Discord gagal. Coba lagi dari menu Peran Tertaut di server."
+        "failed": "Penautan dengan Discord gagal. Coba lagi dari menu Peran Tertaut di server.",
+        "joined": "Kamu sudah ada di server Discord MLBBDex. Untuk mendapatkan peran rank dan lane di sana, masuk dengan akun game di halaman ini lalu tautkan kartu profil Discord-mu.",
+        "joinFailed": "Kami tidak bisa menambahkanmu ke server Discord MLBBDex. Coba lagi sebentar lagi, atau gabung lewat undangan."
       },
       "card": {
         "wins": "Menang",
@@ -7771,5 +7773,25 @@
     "afterMlbbdle": "Menemukan ! MLBBDex gratis dan bebas iklan: kopi membantu menjaganya tetap seperti itu.",
     "afterQuiz": "Kuis selesai! MLBBDex gratis dan bebas iklan: kopi membantu menjaganya tetap seperti itu.",
     "later": "Nanti"
+  },
+  "memberDay": {
+    "label": "Harimu",
+    "hello": "Selamat datang kembali, {name}",
+    "helloAnon": "Selamat datang kembali",
+    "level": "Level {n}",
+    "celestial": "Level Celestial {n}",
+    "noStreak": "Belum ada streak",
+    "streak1": "Streak 1 hari",
+    "streak": "Streak {n} hari",
+    "best": "rekor: {n}",
+    "left": "Belum dimainkan hari ini",
+    "allDone": "Semua game hari ini sudah selesai. Sampai besok!",
+    "account": "Akun saya"
+  },
+  "discordRoles": {
+    "join": "Gabung dengan peranku",
+    "hint": "Gabung ke server Discord resmi dengan satu klik: rank dan lane-mu jadi peran di sana.",
+    "title": "Peranmu di Discord",
+    "text": "Gabung ke server resmi MLBBDex dengan satu klik: rank dan lane utamamu jadi peran di sana, selalu mengikuti kartu profil Discord-mu. Sudah jadi anggota? Peranmu cukup diperbarui."
   }
 }

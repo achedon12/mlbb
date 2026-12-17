@@ -288,6 +288,9 @@ const linkedRolesResult = z.object({
   roles: z.record(z.string().max(32), snowflake),
   added: z.number().int().min(0),
   removed: z.number().int().min(0),
+  /** Only when `join` was sent (an older bot sends neither). */
+  joined: z.boolean().optional(),
+  guild: snowflake.optional(),
 });
 export type LinkedRolesResult = z.infer<typeof linkedRolesResult>;
 
@@ -297,7 +300,8 @@ export type LinkedRolesResult = z.infer<typeof linkedRolesResult>;
  * set and takes the others, creating any missing one. `roles`: the ids the
  * site remembers; the answer's are the ones to remember. A bot without an
  * official server answers 404 (`BotUnavailable`). Longer than the other
- * calls: the first one creates the roles.
+ * calls: the first one creates the roles. `join`: the member's access token
+ * (scope `guilds.join`), for the bot to add them to the server first.
  */
-export const applyLinkedRoles = (config: BotConfig, input: { user: string; want: string[]; roles: Record<string, string> }) =>
+export const applyLinkedRoles = (config: BotConfig, input: { user: string; want: string[]; roles: Record<string, string>; join?: string }) =>
   call(config, "POST", "/internal/linked-roles", linkedRolesResult, input, 15_000);

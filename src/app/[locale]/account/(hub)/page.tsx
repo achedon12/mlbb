@@ -33,7 +33,11 @@ import { discordAccountId } from "@/lib/community/identity";
 import type { Owner } from "@/lib/account-owner";
 import { databaseConfigured } from "@/lib/db";
 import { cn } from "@/lib/utils";
-import { communityInvite } from "@/lib/bot/public";
+import { botClientId, communityInvite } from "@/lib/bot/public";
+import { botConfig } from "@/lib/bot/config";
+import { LINKED_ROLE_OUTCOMES, type LinkedRoleOutcome } from "@/lib/linked-roles/discord";
+import { DiscordMark } from "@/components/bot/discord-mark";
+import { DiscordRolesLink } from "@/components/discord-roles-link";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -59,8 +63,8 @@ const SECTION = "scroll-mt-36";
  * - nobody: the sign-in page. An expired game session asks for a new code.
  */
 /** How the Discord linked role flow ended (`/api/discord/linked-role/callback`). */
-const LINKED_ROLE = ["ok", "link", "outside", "failed"] as const;
-type LinkedRole = (typeof LINKED_ROLE)[number];
+const LINKED_ROLE = LINKED_ROLE_OUTCOMES;
+type LinkedRole = LinkedRoleOutcome;
 
 export default async function AccountPage({
   params,
@@ -96,6 +100,9 @@ export default async function AccountPage({
   // A login the progress sync can use: the owner, or a game session waiting for its profile.
   const syncs = owner.status === "ok" || session.state !== "missing";
   const ownerOk = owner.status === "ok";
+
+  // "Join with my roles": the bot side must be on, and its public id known for the link.
+  const rolesJoin = botConfig() !== null && botClientId() !== null ? <DiscordRolesCard t={t} /> : null;
 
   const progress = (
     <section id="progress" aria-labelledby="account-progress" className={SECTION}>
@@ -169,6 +176,7 @@ export default async function AccountPage({
         <AdminEntry locale={locale} />
         <div className="page-wrap space-y-14 py-10 sm:space-y-20 sm:py-14">
           {linkedRole && <LinkedRoleNote t={t} outcome={linkedRole} />}
+          {rolesJoin}
           {progress}
           {favourites}
           {settings}
@@ -303,6 +311,9 @@ export default async function AccountPage({
           )}
         </section>
 
+        {/* Without a game id there is no card section to hold the note. */}
+        {linkedRole && !profile?.roleId && <LinkedRoleNote t={t} outcome={linkedRole} />}
+        {rolesJoin}
         {progress}
         {favourites}
 
@@ -432,16 +443,17 @@ function SummaryStatistics({ stats, locale }: { stats: StatsPlayer; locale: Loca
 
 /**
  * The end of the Discord linked role flow: done, the card still to link,
- * outside the official server (with its invite), or failed.
+ * outside the official server (with its invite), or failed; from "join with
+ * my roles", in the server with no card yet, or not added (with the invite).
  */
 function LinkedRoleNote({ t, outcome }: { t: T; outcome: LinkedRole }) {
-  const invite = outcome === "outside" ? communityInvite() : null;
+  const invite = outcome === "outside" || outcome === "joinFailed" ? communityInvite() : null;
   return (
     <p
       role="status"
       className={cn(
         "bevel-sm max-w-2xl border bg-night-900 p-3 text-sm leading-relaxed text-chalk-200",
-        outcome === "failed" || outcome === "outside" ? "border-red-500/60" : "border-azure-400/60",
+        outcome === "failed" || outcome === "outside" || outcome === "joinFailed" ? "border-red-500/60" : "border-azure-400/60",
       )}
     >
       {t(`pages.discordCard.linkedRole.${outcome}`)}
@@ -454,5 +466,28 @@ function LinkedRoleNote({ t, outcome }: { t: T; outcome: LinkedRole }) {
         </>
       )}
     </p>
+  );
+}
+
+/** "Join with my roles": one Discord consent, the official server and its rank and lane roles. */
+function DiscordRolesCard({ t }: { t: T }) {
+  return (
+    <aside
+      aria-labelledby="discord-roles"
+      className="bevel-lg flex max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-4 bg-night-800 p-5 sm:px-8 sm:py-6"
+    >
+      <div className="flex min-w-0 flex-1 items-center gap-3">
+        <span aria-hidden className="bevel-sm grid size-12 shrink-0 place-items-center bg-azure-500 text-night-950">
+          <DiscordMark />
+        </span>
+        <div className="min-w-0">
+          <h2 id="discord-roles" className="display-caps text-2xl text-chalk-100 sm:text-3xl">
+            {t("discordRoles.title")}
+          </h2>
+          <p className="mt-1.5 text-sm leading-snug text-chalk-300">{t("discordRoles.text")}</p>
+        </div>
+      </div>
+      <DiscordRolesLink placement="Account" known className="btn btn-primary shrink-0" />
+    </aside>
   );
 }
