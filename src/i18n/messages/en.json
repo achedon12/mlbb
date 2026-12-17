@@ -3056,7 +3056,8 @@
       },
       "tournament": {
         "intro": "{name}: standings, results, hero picks and bans and the latest drafts, from {games} games recorded on Liquipedia.",
-        "introUpcoming": "{name} has not started yet. Standings, drafts and hero statistics will appear here as soon as the first games are recorded."
+        "introUpcoming": "{name} has not started yet. Standings, drafts and hero statistics will appear here as soon as the first games are recorded.",
+        "introStarted": "{name} has started: schedule, standings and bracket below. Results, picks and bans come in with the daily update."
       },
       "facts": {
         "status": "Status",
@@ -3228,6 +3229,36 @@
           "winRate": "Win rate",
           "mvps": "MVP"
         }
+      },
+      "view": {
+        "stagesNav": "Tournament stages",
+        "upper": "Upper bracket",
+        "lower": "Lower bracket",
+        "standings": "Standings",
+        "matches": "Matches",
+        "bracket": "Bracket",
+        "board": "Full bracket: {title}",
+        "roundPicker": "Rounds: {title}",
+        "listPicker": "Matches: {title}",
+        "previous": "Previous",
+        "next": "Next",
+        "advances": "Winner → {round}",
+        "crowned": "The winner takes the title",
+        "notPlayed": "not played yet",
+        "dateTbd": "Date to be confirmed",
+        "swissRounds": "Rounds",
+        "swissBoard": "Swiss stage rounds",
+        "swissRule": "Each round pits teams with the same record against each other: {n} wins qualify, {n} losses eliminate.",
+        "record": "Record {w}–{l}",
+        "tiers": {
+          "high": "High",
+          "mid": "Mid",
+          "low": "Low"
+        },
+        "nextMatch": "Next match",
+        "vs": "vs",
+        "startsIn": "in {time}",
+        "started": "has started"
       }
     },
     "esportsUI": {

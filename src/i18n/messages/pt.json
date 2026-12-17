@@ -3056,7 +3056,8 @@
       },
       "tournament": {
         "intro": "{name}: classificação, resultados, picks e bans dos heróis e últimos drafts, com base em {games} partidas registradas na Liquipedia.",
-        "introUpcoming": "{name} ainda não começou. Classificações, drafts e estatísticas dos heróis aparecerão aqui assim que as primeiras partidas forem registradas."
+        "introUpcoming": "{name} ainda não começou. Classificações, drafts e estatísticas dos heróis aparecerão aqui assim que as primeiras partidas forem registradas.",
+        "introStarted": "{name} começou: calendário, classificações e chave abaixo. Resultados, picks e bans chegam com a atualização diária."
       },
       "facts": {
         "status": "Status",
@@ -3228,6 +3229,36 @@
           "winRate": "Taxa de vitória",
           "mvps": "MVP"
         }
+      },
+      "view": {
+        "stagesNav": "Fases do torneio",
+        "upper": "Chave superior",
+        "lower": "Chave inferior",
+        "standings": "Classificação",
+        "matches": "Partidas",
+        "bracket": "Chave",
+        "board": "Chave completa: {title}",
+        "roundPicker": "Rodadas: {title}",
+        "listPicker": "Partidas: {title}",
+        "previous": "Anterior",
+        "next": "Próxima",
+        "advances": "Vencedor → {round}",
+        "crowned": "O vencedor leva o título",
+        "notPlayed": "ainda não jogada",
+        "dateTbd": "Data a confirmar",
+        "swissRounds": "Rodadas",
+        "swissBoard": "Rodadas da fase suíça",
+        "swissRule": "Cada rodada coloca frente a frente equipes com a mesma campanha: {n} vitórias classificam, {n} derrotas eliminam.",
+        "record": "Campanha {w}–{l}",
+        "tiers": {
+          "high": "Alta",
+          "mid": "Média",
+          "low": "Baixa"
+        },
+        "nextMatch": "Próxima partida",
+        "vs": "vs",
+        "startsIn": "em {time}",
+        "started": "começou"
       }
     },
     "esportsUI": {
