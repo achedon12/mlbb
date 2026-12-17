@@ -536,7 +536,7 @@ export function StandingTable({
   champion: string | null;
 }) {
   const zones = [...new Set(standing.rows.map((r) => r.zone).filter(knownZone))];
-  const cell = "px-2 py-2 text-right sm:px-3";
+  const cell = "whitespace-nowrap px-2 py-2 text-right sm:px-3";
   return (
     <div className="min-w-0">
       {heading && <h4 className="mb-3 font-heading text-lg font-bold uppercase text-chalk-100">{heading}</h4>}
@@ -554,7 +554,7 @@ export function StandingTable({
               <th scope="col" className="w-14 px-2 py-2 text-right font-medium sm:w-16 sm:px-3">
                 {t("pages.esports.standings.series")}
               </th>
-              <th scope="col" className="hidden w-16 px-3 py-2 text-right font-medium sm:table-cell">
+              <th scope="col" className="hidden w-20 px-3 py-2 text-right font-medium sm:table-cell">
                 {t("pages.esports.standings.games")}
               </th>
               <th scope="col" className="w-11 px-2 py-2 text-right font-medium sm:w-14 sm:px-3">
