@@ -13,6 +13,7 @@ const WIDTHS = [
 const PAGES = [
   { name: "home", path: "/fr" },
   { name: "home-en", path: "/en" },
+  { name: "nickname-en", path: "/en/tools/nickname" },
 ];
 
 for (const { name: size, width, height } of WIDTHS) {
