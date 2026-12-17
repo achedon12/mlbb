@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { DailyPoster } from "../src/managers/daily-poster.js";
+import { DailyPoster, RETRY_INTERVAL_MS } from "../src/managers/daily-poster.js";
 import { backoffDelay, BACKOFF_BASE_MS, BACKOFF_MAX_MS, DeliveryService, MAX_ATTEMPTS } from "../src/managers/delivery.js";
 import { classifyError } from "../src/managers/poster.js";
 import type { DeliveryReport } from "../src/site/internal-api.js";
@@ -162,6 +162,46 @@ describe("daily posts", () => {
     expect(JSON.stringify(p.post.mock.calls[0])).toContain("daily:mlbbdle:2026-11-14");
     // Same hour again (restart, second tick): nothing more.
     expect(await daily.run(12, "2026-11-14")).toBe(0);
+  });
+
+  it("tries a failed round again a few minutes later, within the hour, and posts once", async () => {
+    const p = poster();
+    let down = true;
+    const flaky = {
+      ...site,
+      dailyGuilds: vi.fn(async (hour: number) => {
+        if (down) throw new Error("site restarting");
+        return site.dailyGuilds(hour);
+      }),
+    };
+    let now = Date.UTC(2026, 10, 14, 12, 0, 30);
+    const daily = new DailyPoster({ site: flaky, poster: p, siteUrl: "https://mlbbdex.com", botId: "1", now: () => now });
+    await daily.tick();
+    expect(p.post).not.toHaveBeenCalled();
+    down = false;
+    now += 60_000;
+    await daily.tick(); // Too soon: waits for the retry delay.
+    expect(flaky.dailyGuilds).toHaveBeenCalledTimes(1);
+    now += RETRY_INTERVAL_MS;
+    await daily.tick();
+    expect(p.post).toHaveBeenCalledTimes(1);
+    now += RETRY_INTERVAL_MS;
+    await daily.tick(); // The hour is done.
+    expect(flaky.dailyGuilds).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not start a second round while one is still running", async () => {
+    let release!: () => void;
+    const slow = { ...site, dailyGuilds: vi.fn(() => new Promise<Awaited<ReturnType<typeof site.dailyGuilds>>>((r) => (release = () => void site.dailyGuilds(12).then(r)))) };
+    const p = poster();
+    const now = Date.UTC(2026, 10, 14, 12, 0, 30);
+    const daily = new DailyPoster({ site: slow, poster: p, siteUrl: "https://mlbbdex.com", botId: "1", now: () => now });
+    const first = daily.tick();
+    await daily.tick();
+    expect(slow.dailyGuilds).toHaveBeenCalledTimes(1);
+    release();
+    await first;
+    expect(p.post).toHaveBeenCalledTimes(1);
   });
 
   it("does not post again when today's message is already in the channel", async () => {

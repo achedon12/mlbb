@@ -19,6 +19,8 @@ import { classifyError, type Poster } from "./poster.js";
  */
 
 const CHECK_INTERVAL_MS = 60 * 1000;
+/** A failed round (the site restarting during a deploy, Discord down) is tried again this often, within its hour. */
+export const RETRY_INTERVAL_MS = 5 * 60 * 1000;
 const POST_CONCURRENCY = 4;
 
 type DailyGame = "mlbbdle" | "quiz" | SiteGame;
@@ -42,6 +44,9 @@ export interface DailyPosterDeps {
 
 export class DailyPoster {
   private lastHour: string | null = null;
+  private retryAt = 0;
+  /** A round can outlast the one-minute check: the next tick waits for it instead of posting alongside. */
+  private running = false;
   private timer: NodeJS.Timeout | null = null;
   private readonly posted = new Set<string>();
   private readonly now: () => number;
@@ -62,23 +67,42 @@ export class DailyPoster {
     this.timer = null;
   }
 
-  /** Runs the hour's posts once per UTC hour. */
+  /**
+   * Runs the hour's posts once per UTC hour. A round that failed, entirely or
+   * for one channel, is run again every few minutes until the hour ends:
+   * posting is idempotent (each message carries its day's marker), so the
+   * channels already served are skipped.
+   */
   async tick(): Promise<void> {
     const now = new Date(this.now());
     const hourKey = now.toISOString().slice(0, 13);
     if (hourKey === this.lastHour) return;
-    this.lastHour = hourKey;
+    if (now.getTime() < this.retryAt || this.running) return;
+    this.running = true;
+    let failed = true;
     try {
-      await this.run(now.getUTCHours(), dayUtc(now.getTime()));
+      failed = (await this.round(now.getUTCHours(), dayUtc(now.getTime()))).failed > 0;
     } catch (error) {
       log.warn("daily posts failed", { error });
+    } finally {
+      this.running = false;
+    }
+    if (failed) this.retryAt = now.getTime() + RETRY_INTERVAL_MS;
+    else {
+      this.lastHour = hourKey;
+      this.retryAt = 0;
     }
   }
 
   async run(hour: number, day: string): Promise<number> {
+    return (await this.round(hour, day)).sent;
+  }
+
+  private async round(hour: number, day: string): Promise<{ sent: number; failed: number }> {
     for (const key of this.posted) if (!key.startsWith(day)) this.posted.delete(key);
     const guilds = await this.deps.site.dailyGuilds(hour);
     let count = 0;
+    let failed = 0;
     await runLimited(
       guilds.map(({ guildId, ...settings }) => async () => {
         const locale = isLocale(settings.locale) ? settings.locale : "en";
@@ -91,13 +115,15 @@ export class DailyPoster {
         ] as const) {
           if (!channelId) continue;
           if (this.deps.ownsChannel && !(await this.deps.ownsChannel(guildId, channelId).catch(() => false))) continue;
-          if (await this.postOnce(game, day, channelId, locale)) count++;
+          const result = await this.postOnce(game, day, channelId, locale);
+          if (result === "sent") count++;
+          if (result === "failed") failed++;
         }
       }),
       POST_CONCURRENCY,
     );
     if (count) log.info("daily posts sent", { count, hour });
-    return count;
+    return { sent: count, failed };
   }
 
   private async postOnce(
@@ -105,27 +131,30 @@ export class DailyPoster {
     day: string,
     channelId: string,
     locale: Parameters<typeof makeView>[0],
-  ): Promise<boolean> {
+  ): Promise<"sent" | "skipped" | "failed"> {
     const key = `${day}:${game}:${channelId}`;
-    if (this.posted.has(key)) return false;
+    if (this.posted.has(key)) return "skipped";
     const marker = `daily:${game}:${day}`;
     try {
       const recent = await this.deps.poster.recentCustomIds(channelId, this.deps.botId);
       if (recent.includes(marker)) {
         this.posted.add(key);
-        return false;
+        return "skipped";
       }
       // Cached by the site client: one request per language and day.
       const post = postOf(makeView(locale, this.deps.siteUrl, `daily-${game}`), game, day, await this.deps.site.daily(day, locale));
-      if (!post) return false;
+      if (!post) return "skipped";
       await this.deps.poster.post(channelId, post);
       this.posted.add(key);
-      return true;
+      return "sent";
     } catch (error) {
       // A channel the bot can no longer use is skipped for the day rather than retried every hour.
-      if (classifyError(error) === "forbidden") this.posted.add(key);
       log.warn("daily post failed", { game, error });
-      return false;
+      if (classifyError(error) === "forbidden") {
+        this.posted.add(key);
+        return "skipped";
+      }
+      return "failed";
     }
   }
 }
