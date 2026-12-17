@@ -51,7 +51,7 @@
     },
     "gameModes": {
       "label": "Modos de jogo",
-      "desc": "Clássico, Classificado, Brawl…"
+      "desc": "Clássico, Ranqueado, Brawl…"
     },
     "items": {
       "label": "Itens",
@@ -335,7 +335,7 @@
   "pages": {
     "modes": {
       "title": "Modos de jogo",
-      "lead": "Do clássico 5v5 aos jogos Brawl rápidos, cada modo muda as regras. Escolha um para descobrir os detalhes.",
+      "lead": "Do clássico 5v5 às partidas rápidas de Brawl, cada modo muda as regras. Escolha um para ver os detalhes.",
       "discover": "Conhecer o modo",
       "metaDescription": "Os modos de jogo de Mobile Legends: Bang Bang, apresentados um a um, com as regras detalhadas.",
       "ogDescription": "Os modos de jogo de Mobile Legends: Bang Bang e o que os diferencia.",
@@ -348,8 +348,8 @@
     "heroes": {
       "title": "Heróis",
       "lead": "Os {heroes} heróis do jogo e suas {skins} skins, filtráveis por função e lane. Os {analyses} perfis marcados como “Análise” também trazem comentários, builds e counters.",
-      "metaDescription": "Os {heroes} heróis de Mobile Legends: Bang Bang, filtráveis ​​por função e posição: retratos, aparências, estatísticas e {analyses} análises escritas.",
-      "ogDescription": "Os heróis {heroes} de Mobile Legends: Bang Bang, com suas aparições {skins}.",
+      "metaDescription": "Os {heroes} heróis de Mobile Legends: Bang Bang, filtráveis por função e lane: retratos, skins, atributos e {analyses} análises escritas.",
+      "ogDescription": "Os {heroes} heróis de Mobile Legends: Bang Bang, com suas {skins} skins.",
       "listLd": "Heróis de Mobile Legends: Bang Bang"
     },
     "heroesList": {
@@ -412,7 +412,7 @@
       "matchupsIntro": "Confrontos comentados à mão, além dos números.",
       "comfortable": "{name} vai bem contra",
       "difficulty2": "{name} sofre contra",
-      "metaDescription": "{name}: {roles} de Mobile Legends: Bang Bang, que é jogado em {lanes}. Counters e builds por classificação, habilidades, história e {skins} aparências.",
+      "metaDescription": "{name}: {roles} de Mobile Legends: Bang Bang, jogado em {lanes}. Counters e builds por elo, habilidades, história e {skins} skins.",
       "compare": "Comparar",
       "titleSheet": "{name}: build, counters e estatísticas",
       "ogTagline": "Builds, counters e estatísticas por elo",
@@ -581,7 +581,7 @@
         "botTitle": "O bot",
         "bot": "O bot bane a partir do topo do ranking do elo escolhido, que combina taxa de vitória e taxa de ban. Nos picks, ele só considera os heróis que acrescentam uma lane ao time e os classifica pelos nossos dados do elo: counters contra os seus picks, duplas com os dele, taxa de vitória. Cada escolha é explicada em uma linha.",
         "advantageTitle": "Chances de vitória estimadas",
-        "advantage": "Durante o draft, uma barra estima as chances de cada equipe com base em cinco fatores, contados em pontos de taxa de vitória: a força dos heróis na classificação, os duelos entre as duas equipes e as duplas de cada uma (medidas no jogo classificado, caso contrário observado pela wiki), uma lane duplicada ou a ausência de um tanque e danos de um único tipo. Os três primeiros contam pela metade, porque se sobrepõem. A soma deles passa por uma curva logística: duas equipes iguais estão em 50% e o resultado fica entre 25 e 75%. As escolhas sugeridas são aquelas que mais aumentam esta estimativa. É uma referência, não uma previsão.",
+        "advantage": "Durante o draft, uma barra estima as chances de cada time com base em cinco fatores, contados em pontos de taxa de vitória: a força dos heróis no elo, os duelos entre os dois times e as duplas de cada um (medidos em partidas ranqueadas ou, na falta disso, tirados da wiki), uma lane duplicada ou a falta de tanque, e dano de um único tipo. Os três primeiros contam pela metade, porque se sobrepõem. A soma passa por uma curva logística: dois times iguais ficam em 50%, e o resultado fica entre 25 e 75%. Os picks sugeridos são os que mais aumentam essa estimativa. É uma referência, não uma previsão.",
         "sources": "Fontes",
         "sourceRef": "Fonte: {site}, {page}"
       },
@@ -864,7 +864,7 @@
     "apiDoc": {
       "title": "API pública",
       "lead": "Os dados do site estão disponíveis em JSON, sem chave nem cadastro. Fique à vontade — a única exigência é citar a fonte, que acompanha cada resposta.",
-      "metaDescription": "Uma API JSON aberta nos dados do site Mobile Legends: Bang Bang: heróis, habilidades, skins, itens, patches e classificações. Sem chave, sem registro.",
+      "metaDescription": "Uma API JSON aberta com os dados de Mobile Legends: Bang Bang do site: heróis, habilidades, skins, itens, patches e ranking. Sem chave, sem cadastro.",
       "ogDescription": "Heróis, itens, patches e ranking em JSON, sem chave.",
       "statHeroes": "Heróis",
       "statItems": "Itens",
@@ -984,7 +984,7 @@
       "copyFailed": "Não consegui copiar: copie o endereço da página.",
       "intro": "Adicione pelo menos um herói de cada lado para exibir a matriz. O endereço da página guarda suas escolhas e o elo: basta compartilhá-lo.",
       "loading": "Preparando os duelos do elo…",
-      "error": "Não consegui carregar duelos desse nível. Tente novamente ou mude de classificação.",
+      "error": "Não consegui carregar os duelos deste elo. Tente novamente ou mude de elo.",
       "matrixTitle": "Duelos · {rank}",
       "measured": "Duelos medidos: {n} de {total}.",
       "caption": "Diferença de taxa de vitória dos seus heróis (linhas) contra os adversários (colunas), {rank}",
@@ -1215,11 +1215,11 @@
     },
     "seo": {
       "hero": {
-        "title": "{name} MLBB: build, emblema, counters (camada {tier}, patch {v})",
+        "title": "{name} MLBB: build, emblema, counters (tier {tier}, patch {v})",
         "titleNoTier": "{name} MLBB: build, emblema, counters (patch {v})",
         "titleShort": "{name}: build, emblema, counters (patch {v})",
-        "counters": "Melhores counters de {name} a {rank}: {counters}.",
-        "countersAll": "Melhores counters de {name}, todas as classificações combinadas: {counters}.",
+        "counters": "Melhores counters de {name} no {rank}: {counters}.",
+        "countersAll": "Melhores counters de {name}, considerando todos os elos: {counters}.",
         "build": "Build mais usada: {items}.",
         "buildEmblem": "Build mais usada: {items}, emblema {emblem}.",
         "rate": "{winRate} de vitórias, tier {tier}."
@@ -1232,7 +1232,7 @@
       },
       "heroes": {
         "title": "Todos os {n} heróis MLBB: funções, lanes e tiers (patch {v})",
-        "description": "Os heróis {n} de Mobile Legends: Bang Bang com função, lane, nível e taxa de vitória (patch {v}, dados de {date}). O mais forte do momento: {top}. Somam-se a isso {skins} aparições e {analyses} análises escritas."
+        "description": "Todos os {n} heróis de Mobile Legends: Bang Bang com função, lane, tier e taxa de vitória (patch {v}, dados de {date}). Os mais fortes agora: {top}. E ainda {skins} skins e {analyses} análises escritas."
       },
       "items": {
         "title": "Os {n} itens de MLBB: atributos, receitas e preços (patch {v})",
@@ -1290,7 +1290,7 @@
         "description": "Relatório do meta de MLBB de {date} (patch {v}): {first} no topo da tier list, {banned} é o mais banido ({ban}). Altas e quedas da semana, mudanças de tier, bans, picks e melhores heróis por lane."
       },
       "serverTime": {
-        "title": "Horário do servidor MLBB: reset diário e contagem regressiva",
+        "title": "Horário do servidor de MLBB: reset diário e contagem regressiva",
         "description": "Horário do servidor de Mobile Legends (UTC−8) ao vivo, com contagem regressiva para o reset diário ({utc} UTC), o reset semanal de segunda-feira, o próximo Starlight e o fim da temporada, além do horário local do reset no seu país."
       },
       "ranks": {
@@ -1304,7 +1304,7 @@
       },
       "quiz": {
         "title": "Quiz de MLBB: adivinhe o herói do dia",
-        "description": "Questionário diário de Mobile Legends: Adivinhe o herói com base em um feitiço, skin ou história, encontre o item e a melhor taxa de vitória. Livre."
+        "description": "Quiz diário de Mobile Legends: adivinhe o herói por uma habilidade, uma skin ou a história dele, descubra o item e a maior taxa de vitória. Grátis."
       },
       "tierMaker": {
         "title": "Criador de tier list de MLBB: crie e compartilhe a sua",
@@ -1319,20 +1319,20 @@
         "description": "{region}: {n} heróis de Mobile Legends: Bang Bang, incluindo {names}. Suas histórias, suas facções e os laços que os unem, tirados das suas páginas."
       },
       "skinsCalendar": {
-        "title": "Cronograma de aparições da MLBB: todas as aparições por data de lançamento",
-        "description": "{n} aparições de Mobile Legends: Bang Bang lança de {start} a {end}, mês a mês, com heróis, raridade, séries (Collector, StarLight, Epic, Legend…) e preço. Mais recente em nossos dados: {latest} ({date})."
+        "title": "Calendário de skins de MLBB: todas as skins por data de lançamento",
+        "description": "{n} skins de Mobile Legends: Bang Bang lançadas de {start} a {end}, mês a mês, com herói, raridade, série (Collector, StarLight, Epic, Legend…) e preço. A mais recente nos nossos dados: {latest} ({date})."
       },
       "calendarYear": {
-        "title": "Aparições na MLBB lançadas em {year}: a lista mês a mês",
-        "description": "Mobile Legends: Skins Bang Bang lançadas em {year} ({n}), mês a mês, com raridade e preço. Série principal: {series}. Herói mais servido: {hero}."
+        "title": "Skins de MLBB lançadas em {year}: a lista mês a mês",
+        "description": "Skins de Mobile Legends: Bang Bang lançadas em {year} ({n}), mês a mês, com raridade e preço. Séries principais: {series}. Herói com mais skins novas: {hero}."
       },
       "collection": {
         "title": "Calculadora de valor da coleção de MLBB (diamantes)",
-        "description": "Verifique os heróis e skins que você possui de {heroes} heróis e {skins} skins: veja quanto custam no preço da loja Mobile Legends: Bang Bang, em diamantes, por raridade e por série. Gratuito, sem cadastro, salvo no seu navegador."
+        "description": "Marque os heróis e as skins que você tem entre {heroes} heróis e {skins} skins: veja quanto custam pelo preço da loja de Mobile Legends: Bang Bang, em diamantes, por raridade e por série. Grátis, sem cadastro, salvo no seu navegador."
       },
       "events": {
-        "title": "Eventos da MLBB: StarLight, Colecionador e Skins do Mês",
-        "description": "Calendário de eventos Mobile Legends: Bang Bang, de {start} a {end} ({n} meses): skin StarLight, skins de colecionador, sorteios e loja. Última StarLight conhecida: {latest}."
+        "title": "Eventos de MLBB: StarLight, Collector e skins do mês",
+        "description": "O calendário de eventos de Mobile Legends: Bang Bang, de {start} a {end} ({n} meses): skin StarLight, skins Collector, sorteios e loja. Última StarLight conhecida: {latest}."
       },
       "eventsMonth": {
         "metaDescription": "Mobile Legends: Bang Bang em {month}: {summary}"
@@ -1343,7 +1343,7 @@
       },
       "drawCalculator": {
         "title": "Calculadora de sorteios de MLBB: diamantes e chances",
-        "description": "Quantos diamantes para uma participação em um evento da MLBB? Chances de acordo com seu orçamento, média de sorteios com garantia, limites de 50, 90 e 99% e curva. Predefinições gratuitas, no navegador e de origem."
+        "description": "Quantos diamantes para uma skin de evento de MLBB? Chances de acordo com o seu orçamento, número médio de sorteios com garantia, marcos de 50, 90 e 99% e gráfico. Grátis, no navegador, predefinições com fontes."
       },
       "mlbbdle": {
         "title": "MLBBdle: o jogo diário de adivinhar o herói de Mobile Legends",
@@ -1388,7 +1388,7 @@
       },
       "accountValue": {
         "title": "Estimativa do valor de uma conta de MLBB",
-        "description": "Quanto custou sua coleção do Mobile Legends? Copie suas aparições por categoria Showcase ({skins} aparições no catálogo), verifique seus pontos de coleta e obtenha uma ordem de grandeza em diamantes, USD, EUR, PHP, IDR e MYR, com um método exibido."
+        "description": "Quanto custou sua coleção de Mobile Legends? Copie suas skins por categoria da Vitrine ({skins} skins no catálogo), confira seus pontos de coleção e tenha uma ordem de grandeza em diamantes, USD, EUR, PHP, IDR e MYR, com o método à vista."
       },
       "quizDuel": {
         "title": "Consegue bater {score} no quiz MLBB nº {n}?",
@@ -1679,8 +1679,8 @@
     "skins": {
       "title": "Skins de MLBB",
       "lead": "As {n} skins dos {h} heróis de Mobile Legends, agrupadas por herói. Abra um herói para ver cada arte com raridade, data de lançamento e preço.",
-      "metaTitle": "Aparências na MLBB: {n} aparições e ilustrações de heróis",
-      "metaDescription": "Todas as skins Mobile Legends: Bang Bang, herói por herói: {n} skins para {h} heróis, com arte, raridade, data de lançamento e preço. Mais recente: {latest} ({hero}).",
+      "metaTitle": "Skins de MLBB: as {n} skins e artes dos heróis",
+      "metaDescription": "Todas as skins de Mobile Legends: Bang Bang, herói por herói: {n} skins para {h} heróis, com artes, raridade, data de lançamento e preço. Mais recente: {latest} ({hero}).",
       "updatedOn": "Atualizado em {date}",
       "latest": "Últimas skins",
       "latestIntro": "Os lançamentos mais recentes com data conhecida, incluindo as próximas skins.",
@@ -1700,9 +1700,9 @@
     "heroSkins": {
       "title": "Skins de {name}",
       "titleElision": "Skins de {name}",
-      "metaTitle": "Aparições de {name}: {n} aparências e ilustrações",
-      "metaTitleElision": "Aparições de {name}: as aparências e ilustrações de {n}",
-      "metaDescription": "{name}: as skins {n} de Mobile Legends: Bang Bang, com arte, raridade, data de lançamento, disponibilidade e preço.",
+      "metaTitle": "Skins de {name}: todas as {n} skins e artes",
+      "metaTitleElision": "Skins de {name}: todas as {n} skins e artes",
+      "metaDescription": "Todas as {n} skins de {name} em Mobile Legends: Bang Bang, com artes, raridade, data de lançamento, disponibilidade e preço.",
       "lead": "{name} tem {n} skins. Cada card mostra a arte, a raridade, a data de lançamento, a disponibilidade e o preço, quando conhecidos.",
       "latest": "Skin datada mais recente: {skin} ({date}).",
       "price": "Preço",
@@ -1822,7 +1822,7 @@
     },
     "serverTime": {
       "title": "Horário do servidor de MLBB e resets",
-      "lead": "Horário do servidor Live Mobile Legends e tempo restante antes de cada redefinição: diariamente às 00:00 horário do servidor ({utc} UTC), semanalmente na segunda-feira, StarLight no primeiro dia do mês.",
+      "lead": "O horário do servidor de Mobile Legends ao vivo e o tempo que falta para cada reset: diário às 00:00 no horário do servidor ({utc} UTC), semanal na segunda-feira, StarLight no dia 1º de cada mês.",
       "rulesTitle": "Horários importantes",
       "timezoneTitle": "Fuso horário do servidor",
       "timezoneText": "UTC−8 o ano inteiro: o horário do servidor nunca muda para o horário de verão.",
@@ -1831,7 +1831,7 @@
       "weeklyTitle": "Reset semanal",
       "weeklyText": "Toda segunda-feira às 00:00 no horário do servidor, ou seja, {utc} UTC na segunda-feira: as tarefas semanais recomeçam.",
       "starlightTitle": "StarLight",
-      "starlightText": "No dia 1º de cada mês, às 00:00 horário do servidor ({utc} UTC): uma nova StarLight começa, com suas recompensas, tarefas e loja reiniciada.",
+      "starlightText": "No dia 1º de cada mês às 00:00 no horário do servidor ({utc} UTC): começa um novo StarLight, com recompensas, tarefas e loja resetadas.",
       "seasonTitle": "Fim da temporada",
       "seasonText": "O jogo informa a data nas patch notes, no horário do servidor (“a temporada 31 termina em 15/3 às 23:59:59”). A contagem regressiva a usa assim que ela é publicada.",
       "updateTitle": "Atualizações do jogo",
@@ -1846,7 +1846,7 @@
       "ranksLink": "Entender o sistema de elos",
       "sourcesTitle": "Fontes",
       "sourceServer": "Wiki Fandom, página “Server time”: fuso horário do servidor, resets diário e semanal, horários das atualizações",
-      "sourceStarlight": "Wiki Fandom, página “StarLight”: novo StarLight no dia 1º de cada mês às 00:00 horário do servidor",
+      "sourceStarlight": "Wiki Fandom, página “StarLight”: novo StarLight no dia 1º do mês às 00:00 no horário do servidor",
       "sourcePatch": "Notas do patch {v}: datas da temporada no horário do servidor",
       "seasonsTitle": "Calendário das temporadas ranqueadas",
       "seasonsCurrent": "A temporada {n} está em andamento.",
@@ -1990,7 +1990,7 @@
       "dailyMode": "Desafio do dia",
       "practiceMode": "Treino",
       "loading": "Preparando a partida…",
-      "loadError": "Não consigo carregar o teste. Verifique sua conexão: depois de visitar a página, ela também poderá ser reproduzida offline.",
+      "loadError": "Não consigo carregar o quiz. Verifique sua conexão: depois que você visita a página, ele também funciona offline.",
       "retry": "Tente novamente",
       "puzzleNumber": "Desafio nº {n} · {date}",
       "offline": "Desafio preparado offline",
@@ -2180,7 +2180,7 @@
       "shareLink": "Compartilhar link",
       "linkCopied": "Link copiado: ele contém toda a sua lista.",
       "linkShared": "Link compartilhado.",
-      "linkError": "Não consegui copiar o link deste navegador.",
+      "linkError": "Não consegui copiar o link neste navegador.",
       "empty": "Devolver tudo à reserva",
       "reset": "Começar de novo",
       "confirmEmpty": "Devolver todos os heróis à reserva?",
@@ -2218,8 +2218,8 @@
       "backToMyList": "Voltar para minha lista",
       "announceSelect": "Seleção: {name}. Escolha uma linha.",
       "announceDeselect": "Seleção cancelada.",
-      "announcePlaced": "{name}: em {row}, posição {position} em {n}.",
-      "announceBench": "{name}: retorno à reserva.",
+      "announcePlaced": "{name}: em {row}, posição {position} de {n}.",
+      "announceBench": "{name}: de volta à reserva.",
       "announceMoved": "{name} na posição {position} de {n}.",
       "announceMeta": "Tier list {rank} carregada.",
       "announceEmpty": "Todos os heróis voltaram para a reserva.",
@@ -2285,7 +2285,7 @@
       "crumb": "Calendário",
       "crumbSkins": "Skins",
       "lead": "Todas as skins de Mobile Legends por mês de lançamento, de {start} a {end}: {n} skins com herói, raridade, série e preço. Filtre por herói, função, série, raridade ou ano.",
-      "thisMonthTitle": "Saídas em {month}",
+      "thisMonthTitle": "Lançadas em {month}",
       "thisMonthEmpty": "Nenhuma skin datada de {month} em nossos dados ainda. O mês mais recente listado pela wiki da comunidade é {latest}.",
       "seeLatest": "Ver as skins mais recentes",
       "latestTitle": "Últimas skins",
@@ -2351,7 +2351,7 @@
     },
     "collectionUI": {
       "loading": "Separando os heróis e as skins…",
-      "error": "Não consigo carregar a lista de aparições. Verifique sua conexão e recarregue a página.",
+      "error": "Não consigo carregar a lista de skins. Verifique sua conexão e recarregue a página.",
       "valueTitle": "Valor de loja da sua coleção",
       "heroes": "Heróis",
       "skins": "Skins",
@@ -2366,7 +2366,7 @@
       "share": "Compartilhar o resumo",
       "share_copied": "Resumo copiado para a área de transferência.",
       "share_shared": "Resumo compartilhado.",
-      "share_failed": "O compartilhamento não foi realizado: copie o resumo acima à mão.",
+      "share_failed": "Não foi possível compartilhar: copie o resumo acima manualmente.",
       "selectionTitle": "Seus heróis e suas skins",
       "search": "Buscar um herói ou uma skin",
       "role": "Função",
@@ -2395,7 +2395,7 @@
       "colOwned": "Na coleção",
       "colDiamonds": "Diamantes",
       "raresTitle": "Suas skins mais raras",
-      "raresHelp": "Classificado por raridade, depois edições limitadas e séries menores primeiro.",
+      "raresHelp": "Por raridade, e depois as edições limitadas e as séries menores primeiro.",
       "seriesTitle": "Progresso por série",
       "seriesHelp": "As séries iniciadas primeiro, as mais completas no topo.",
       "showAllSeries": "Ver todas as séries ({n})",
@@ -2457,7 +2457,7 @@
     "events": {
       "title": "Calendário de eventos de MLBB: StarLight, Collector e skins do mês",
       "breadcrumb": "Eventos",
-      "lead": "Cada mês de Mobile Legends: Bang Bang, com o mais recente no topo: skin StarLight, skins de colecionador e skins de eventos, sorteios ou lojas lançadas naquele mês. {n} meses documentados, de {start} a {end}.",
+      "lead": "Cada mês de Mobile Legends: Bang Bang, do mais recente ao mais antigo: a skin StarLight, as skins Collector e as skins de evento, de sorteio ou de loja lançadas naquele mês. {n} meses documentados, de {start} a {end}.",
       "thisMonthTitle": "Este mês: {month}",
       "thisMonthEmpty": "Ainda não há skins de {month} nos nossos dados: a wiki da comunidade completa as listas depois do lançamento. Último mês documentado: {latest}.",
       "seeMonth": "Ver {month}",
@@ -2482,7 +2482,7 @@
       "modes": {
         "starlight": {
           "title": "Skin StarLight",
-          "desc": "Reservado aos associados StarLight do mês: é obtido com a assinatura mensal, sem sorteio."
+          "desc": "Exclusiva para os membros StarLight do mês: vem com a assinatura mensal, sem sorteio."
         },
         "collector": {
           "title": "Skins Collector",
@@ -2521,7 +2521,7 @@
       "calendarLink": "Calendário de todas as skins, ano a ano",
       "source": "Listas StarLight e Collector, datas, raridades e preços retirados de {link}, sob licença CC BY-SA.",
       "month": {
-        "title": "StarLight MLBB {month}: Eventos e Aparições",
+        "title": "StarLight de MLBB em {month}: eventos e skins",
         "announced": "Mês anunciado: estas skins aparecem em uma lista da wiki da comunidade antes do lançamento no jogo. Datas e preços ainda precisam ser confirmados.",
         "navMonths": "Mês anterior e seguinte",
         "allMonths": "Todos os meses",
@@ -2620,7 +2620,7 @@
       "copy": "Copiar",
       "copyStyle": "Copiar o estilo {style}",
       "copied": "Copiado: {nickname}",
-      "copyFailed": "Não consegui copiar: selecione o apelido e copie manualmente.",
+      "copyFailed": "Não consegui copiar: selecione o nick e copie-o manualmente.",
       "length": "Tamanho: {n}",
       "units": "{u} em unidades UTF-16",
       "overGuide": "Mais longo do que os {max} caracteres indicados por um guia: o jogo pode recusá-lo.",
@@ -2707,7 +2707,7 @@
         "newArrivalSkin": "uma skin",
         "newArrivalHero": "um herói"
       },
-      "presetNote": "Valores do wiki da MLBB, página modificada em {date}: chance de obtenção de {prize} entre os prêmios oferecidos, e não um prêmio específico. Verifique as regras do jogo, elas mudam.",
+      "presetNote": "Valores da wiki de MLBB, página editada em {date}: chance de obter {prize} entre os prêmios oferecidos, e não um prêmio específico. Confira as regras no jogo, elas mudam.",
       "wikiLink": "Ver a página",
       "cost": "Preço de um sorteio (diamantes)",
       "tenCost": "Preço do sorteio x10 (opcional)",
@@ -2776,7 +2776,7 @@
         "damage": "Físico, mágico ou misto. Dano misto contra físico ou mágico dá uma célula laranja.",
         "range": "Corpo a corpo, à distância ou híbrido. Alcance híbrido contra corpo a corpo ou à distância dá uma célula laranja.",
         "resource": "O que as habilidades consomem: mana, energia ou nada.",
-        "region": "A pátria do herói no universo Mobile Legends (Império de Moniyan, Eruditio, Abyss, etc.).",
+        "region": "A terra natal do herói no universo de Mobile Legends (Moniyan Empire, Eruditio, Abyss…).",
         "year": "O ano de lançamento. A seta indica se o herói secreto é mais novo ou mais antigo."
       },
       "modesTitle": "Os três modos",
@@ -3457,7 +3457,7 @@
       "buffsTitle": "Buffs roxos e laranja",
       "buffsText": "Buff laranja em {orange}, buff roxo em {purple}. Cada um volta {respawn} s depois de morrer e seu efeito dura {duration} s. Cada jungle tem os seus: o timer acompanha o seu buff e o do adversário separadamente.",
       "campsTitle": "Outros camps",
-      "campsText": "Lithowanderer em {litho} (retorna {lithoRespawn} s após a morte), Olho da Tempestade em {cyclone} (recarrega {cycloneRecharge} s), Pequeno Caranguejo em {littleCrab} (a cada {littleCrabRespawn} s). O Caranguejo chega em {crab} de acordo com seu arquivo, em {crabGuide} de acordo com o guia wiki, e então retorna {crabRespawn} s após sua morte. O cronômetro os exibe no início do jogo, sem alerta.",
+      "campsText": "Lithowanderer em {litho} (volta {lithoRespawn} s depois de morrer), Olho do Ciclone em {cyclone} (recarga de {cycloneRecharge} s), Caranguejo Pequeno em {littleCrab} (a cada {littleCrabRespawn} s). O Caranguejo chega em {crab} segundo a página dele e em {crabGuide} segundo o guia da wiki, e depois volta {crabRespawn} s depois de morrer. O timer mostra esses camps no início da partida, sem alerta.",
       "usageTitle": "Como usar na partida",
       "usage1": "Deixe o celular ao lado da tela e toque em “{start}” no início da partida. Já está na partida? Digite o tempo mostrado no jogo (345 para 3:45) e depois toque em “{apply}”.",
       "usage2": "Sempre que um objetivo morrer, toque no botão dele: o retorno é calculado a partir do segundo exibido. Um toque errado se desfaz com um gesto.",
@@ -3872,8 +3872,8 @@
       "errors": {
         "signIn": "Sua sessão expirou: entre novamente.",
         "tooFast": "Muitas solicitações seguidas: tente novamente em um minuto.",
-        "voteFailed": "Seu voto não foi aprovado. Tente novamente.",
-        "deleteFailed": "Não consegui remover esta build. Tente novamente.",
+        "voteFailed": "Seu voto não foi registrado. Tente novamente.",
+        "deleteFailed": "Não consegui excluir esta build. Tente novamente.",
         "title": "O título deve ter de {min} a {max} caracteres.",
         "ratings": "As notas não podem exceder {max} caracteres.",
         "link": "Sem links nem endereços de sites no título ou nas notas.",
@@ -4002,10 +4002,10 @@
       "average": "Em média, com {chance} de chance de crítico: {damage} de dano por ataque básico."
     },
     "bot": {
-      "title": "Dex MLBB – o bot Discord Mobile Legends",
+      "title": "Dex MLBB: o bot de Discord do Mobile Legends",
       "breadcrumb": "Bot de Discord",
-      "metaTitle": "Dex MLBB, o bot Discord Mobile Legends: builds, counters, tier list",
-      "metaDescription": "Dex MLBB, o bot MLBBDex Discord gratuito para Mobile Legends: builds e counters medidos em jogos classificados, tier list, patch notes, alertas de novas aparências e MLBBdle do dia, em cinco idiomas.",
+      "metaTitle": "Dex MLBB, bot de Discord do Mobile Legends: builds, counters, tier list",
+      "metaDescription": "Dex MLBB, o bot de Discord gratuito do MLBBDex para Mobile Legends: builds e counters medidos em partidas ranqueadas, tier list, patch notes, alertas de novas skins e o MLBBdle do dia, em cinco idiomas.",
       "lead": "Builds, counters, tier list e patch notes de Mobile Legends: Bang Bang, medidos em partidas ranqueadas e atualizados todos os dias, direto no seu servidor. E ainda um MLBBdle diário para a sua comunidade. Gratuito, em cinco idiomas.",
       "add": "Adicionar ao Discord",
       "join": "Entrar no servidor",
@@ -4027,7 +4027,7 @@
         "metaText": "/tierlist calcula a tier list a partir das taxas de vitória, de pick e de ban, em todos os elos ou de Épico a Glória Mítica, por lane ou por função.",
         "metaAlt": "A resposta de /tierlist no Discord: os tiers S+, S e A",
         "newsTitle": "Patches e anúncios automáticos",
-        "newsText": "/patch resume o patch mais recente: buffs, nerfs e heróis modificados. O bot também pode publicar novos patches, aparências, eventos, servidores avançados e resultados de esports por conta própria nos lobbies de sua escolha, com uma função a ser mencionada.",
+        "newsText": "/patch resume o último patch: buffs, nerfs e heróis alterados. O bot também pode publicar sozinho novos patches, skins, eventos, o Advance Server e resultados de Esports nos canais que você escolher, com um cargo para mencionar.",
         "newsAlt": "A resposta de /patch no Discord: buffs, nerfs e heróis alterados",
         "dailyTitle": "MLBBdle e quiz do dia",
         "dailyText": "Adivinhe o herói do dia no modo clássico ou de habilidade, o mesmo do site, e depois comparem-se no ranking do servidor. O bot pode publicar o jogo todos os dias no horário que você escolher.",
@@ -4038,7 +4038,7 @@
         "welcomeTitle": "Mensagens de boas-vindas",
         "welcomeText": "Boas-vindas e despedidas no canal que você escolher, com o seu texto ou o nosso, e uma única mensagem quando chega um raid.",
         "toolsTitle": "Ferramentas",
-        "toolsText": "Gerador de apelidos estiloso (21 estilos), horário do servidor de jogos e redefinição de contagens regressivas.",
+        "toolsText": "Gerador de nick estilizado (21 estilos), horário do servidor do jogo e contagens regressivas dos resets.",
         "languagesTitle": "Cinco idiomas",
         "languagesText": "Comandos e respostas em inglês, francês, italiano, espanhol e indonésio, de acordo com o idioma do servidor ou de cada membro.",
         "freeTitle": "Grátis para sempre",
@@ -4066,11 +4066,11 @@
         "patch": "Resumo do último patch, ou de uma versão específica: buffs, nerfs, heróis alterados.",
         "skins": "As últimas skins lançadas, ou todas as de um herói.",
         "events": "Eventos atuais e futuros.",
-        "nickname": "Um apelido estiloso, com 21 estilos para você escolher.",
+        "nickname": "Um nick estilizado, com 21 estilos para escolher.",
         "mlbbdle": "O MLBBdle de hoje, no modo clássico ou de habilidade.",
         "quiz": "O quiz de hoje, com botões para responder.",
         "leaderboard": "O ranking do servidor nos jogos do dia, por dia, semana ou desde o início.",
-        "servertime": "Hora do servidor do jogo e redefinição de contagens regressivas.",
+        "servertime": "O horário do servidor do jogo e as contagens regressivas dos resets.",
         "setup": "Link para o painel do servidor (requer a permissão Gerenciar servidor).",
         "help": "Os comandos por categoria, com um exemplo para cada um.",
         "invite": "O link para adicionar o bot a outro servidor.",
@@ -4092,7 +4092,7 @@
       "faqTitle": "Perguntas frequentes",
       "faq1q": "O bot é gratuito?",
       "faq1a": "Sim, totalmente: sem assinatura, sem recurso bloqueado, sem voto obrigatório, sem anúncios. Assim como o site, ele é bancado pelo próprio autor.",
-      "faq2q": "Como adiciono Dex MLBB ao meu servidor?",
+      "faq2q": "Como adiciono o Dex MLBB ao meu servidor?",
       "faq2a": "Clique em “Adicionar ao Discord”, escolha um servidor em que você tenha a permissão Gerenciar servidor e confirme. Os comandos aparecem assim que você digita / em um canal.",
       "faq3q": "Como configuro os anúncios?",
       "faq3a": "Abra o painel com sua conta do Discord (ou digite /setup): para cada tipo de anúncio, escolha um canal e, se quiser, um cargo para mencionar. É preciso ter a permissão Gerenciar servidor.",
@@ -4106,7 +4106,7 @@
       "faq7a": "O nome e as configurações do seu servidor, o que ele já publicou e, para os rankings, o ID e o nome no Discord dos jogadores dos jogos do dia. Os detalhes estão na página de privacidade do bot.",
       "faq8q": "O MLBBdle no Discord é igual ao do site?",
       "faq8a": "Sim: o mesmo herói, a mesma habilidade e as mesmas rodadas de quiz a cada dia UTC, em todos os idiomas.",
-      "ctaTitle": "Adicione Dex MLBB ao seu servidor",
+      "ctaTitle": "Adicione o Dex MLBB ao seu servidor",
       "ctaText": "Um minuto para adicionar, nada a pagar. Dúvidas ou uma ideia? O servidor da comunidade está esperando por você.",
       "privacy": "Privacidade do bot",
       "terms": "Termos de uso",
@@ -4115,7 +4115,7 @@
     },
     "botPrivacy": {
       "title": "Privacidade do bot de Discord",
-      "metaDescription": "O que o bot Discord Dex MLBB mantém, por que, por quanto tempo e como excluí-lo.",
+      "metaDescription": "O que o bot de Discord Dex MLBB armazena, por quê, por quanto tempo e como solicitar a exclusão.",
       "lead": "O que o bot armazena, por quê e por quanto tempo.",
       "storedTitle": "O que é armazenado",
       "storedServer": "Para cada servidor: seu ID, nome, ícone, número de membros, idioma, configurações (canais, cargos, horário dos jogos do dia, textos das mensagens de boas-vindas e de despedida) e a lista de anúncios já publicados.",
@@ -4139,9 +4139,9 @@
     },
     "botTerms": {
       "title": "Termos de uso do bot de Discord",
-      "metaDescription": "Termos de uso do Dex MLBB Discord Bot: Serviço gratuito, uso justo, dados do jogo fornecidos sem garantia.",
+      "metaDescription": "Termos de uso do bot de Discord Dex MLBB: serviço gratuito, uso justo, dados do jogo fornecidos sem garantia.",
       "lead": "As regras simples de um serviço gratuito.",
-      "p1": "O MLBB Dex Bot (MLBBDex) é um projeto de fãs independente e gratuito, sem relação com Moonton. Mobile Legends: Bang Bang é uma marca da Shanghai Moonton Technology Co., Ltd.",
+      "p1": "O bot Dex MLBB (MLBBDex) é um projeto de fã independente e gratuito, sem vínculo com a Moonton. Mobile Legends: Bang Bang é uma marca da Shanghai Moonton Technology Co., Ltd.",
       "p2": "Os dados (estatísticas, builds, tier list, patch notes) são fornecidos como estão, sem garantia de precisão ou disponibilidade. Os textos são provenientes do wiki Mobile Legends (Fandom) e da Liquipedia, sob licença CC BY-SA; os números vêm de estatísticas de jogos classificados. As imagens e nomes do jogo permanecem © Moonton, e os das colaborações © seus detentores de direitos.",
       "p3": "Não faça uso indevido do bot: nada de automação abusiva de comandos, nem tentativas de acessar as configurações de um servidor que você não gerencia. O serviço pode ser limitado ou removido de um servidor que abuse dele.",
       "p4": "O serviço pode mudar, ser interrompido ou encerrado a qualquer momento. As regras do Discord (Termos de Serviço e Diretrizes da Comunidade) se aplicam ao seu uso.",
@@ -4154,7 +4154,7 @@
       "lead": "Configure o bot para cada um dos seus servidores: idioma, anúncios, jogos do dia, mensagens de boas-vindas e cargos automáticos.",
       "login": "Entrar com o Discord",
       "loginLead": "Entre com o Discord para ver os servidores que você gerencia. Apenas o seu ID é lido: nenhum acesso às suas mensagens nem aos seus servidores.",
-      "loginFailed": "A conexão não foi realizada. Tente novamente.",
+      "loginFailed": "O login não deu certo. Tente novamente.",
       "logout": "Sair",
       "signedAs": "Conectado como {name}",
       "serversTitle": "Seus servidores",
@@ -4176,7 +4176,7 @@
       "members": "{count} membros",
       "admin": "Painel de administração",
       "loginTitle": "Entre para configurar o bot",
-      "addBotLead": "Um servidor que você gerencia não aparece? Convide Dex MLBB para lá e depois volte aqui.",
+      "addBotLead": "Algum servidor que você gerencia não aparece? Convide o Dex MLBB para ele e depois volte aqui.",
       "botPresent": "Dex MLBB está neste servidor",
       "noManageRoles": "Sem a permissão Gerenciar cargos",
       "deliveriesLead": "Os últimos anúncios publicados neste servidor e os que falharam."
@@ -4204,10 +4204,10 @@
       "save": "Salvar",
       "saving": "Salvando…",
       "saved": "Configurações salvas.",
-      "saveFailed": "A gravação não foi realizada. Tente novamente.",
+      "saveFailed": "Não foi possível salvar. Tente novamente.",
       "test": "Enviar um teste",
       "testSent": "Mensagem de teste enviada.",
-      "testFailed": "O teste não pôde ser enviado para esta sala.",
+      "testFailed": "Não foi possível enviar o teste para este canal.",
       "failing": "O bot não conseguiu publicar neste canal: verifique as permissões dele e salve.",
       "greetingsTitle": "Boas-vindas e despedidas",
       "greetingsLead": "Uma mensagem no canal que você escolher quando um membro entra ou sai, no idioma do servidor. Só o recém-chegado é mencionado; se mais de 5 pessoas entrarem em 10 segundos, o bot publica uma única mensagem para todas.",
@@ -4277,7 +4277,7 @@
         "delete": "Excluir",
         "deleteConfirm": "Excluir o menu “{title}” e sua mensagem no Discord?",
         "deleted": "Menu excluído.",
-        "deleteFailed": "A exclusão não foi concluída. Tente novamente.",
+        "deleteFailed": "Não foi possível excluir. Tente novamente.",
         "publish": "Publicar a mensagem",
         "update": "Atualizar a mensagem",
         "publishing": "Publicando…",
@@ -4288,7 +4288,7 @@
           "invalid_menu": "O Discord recusou a mensagem: talvez um emoji do menu tenha sido excluído. Edite o menu e publique-o de novo.",
           "rolesUnavailable": "Um cargo do menu não pode mais ser atribuído pelo bot (excluído, acima do cargo dele ou com permissões de moderação): edite o menu.",
           "rateLimited": "Muitas publicações seguidas: aguarde um minuto.",
-          "failed": "A publicação não foi adiante. Tente novamente."
+          "failed": "A publicação falhou. Tente novamente."
         },
         "statusPublished": "Publicado em #{channel}",
         "statusDraft": "Ainda não publicado",
@@ -4311,7 +4311,7 @@
         "descriptionHelp": "Opcional, no máximo 1.000 caracteres. Vazio: uma frase padrão, no idioma do servidor.",
         "options": "Cargos do menu ({count}/{max})",
         "optionsList": "Cargos do menu",
-        "optionsHelp": "O rótulo e o emoji aparecem no menu. Quando um emoji de servidor tem o nome da função (rank_legend para Legend), ele é escolhido automaticamente.",
+        "optionsHelp": "O rótulo e o emoji aparecem no menu. Quando um emoji do servidor tem o nome do cargo (rank_legend para Lenda), ele é escolhido automaticamente.",
         "addRole": "Adicionar um cargo…",
         "label": "Rótulo",
         "emoji": "Emoji",
@@ -4324,7 +4324,7 @@
         "save": "Salvar o menu",
         "cancel": "Cancelar",
         "saved": "Menu salvo. Publique-o para atualizar a mensagem no Discord.",
-        "saveFailed": "A gravação não foi realizada. Verifique o menu e tente novamente.",
+        "saveFailed": "Não foi possível salvar. Verifique o menu e tente novamente.",
         "notGrantable": "Você não pode atribuir um desses cargos por conta própria (permissão Gerenciar cargos, cargo acima do seu): o bot não vai atribuí-lo no seu lugar.",
         "tooMany": "Este servidor já tem 10 menus, o máximo permitido.",
         "paused": "O gestor que configurou este menu não pode mais atribuir alguns dos cargos dele: os membros recebem um erro. Salve o menu você mesmo para assumi-lo (é preciso poder atribuir os cargos dele).",
@@ -4371,7 +4371,7 @@
           "limit": "O limite de usuários vai de 0 a {max}.",
           "unknownChannel": "Um canal de entrada não é mais um canal de voz deste servidor: recarregue a página.",
           "rateLimited": "Muitos salvamentos seguidos: espere um minuto.",
-          "failed": "A gravação não foi realizada. Tente novamente."
+          "failed": "Não foi possível salvar. Tente de novo."
         }
       },
       "dailyPickBan": "Canal do Pick & Ban",
@@ -4771,7 +4771,7 @@
       "reset": "Limpar tudo",
       "share_copied": "Link copiado.",
       "share_shared": "Resultado compartilhado.",
-      "share_failed": "A partilha não aconteceu.",
+      "share_failed": "Não deu para compartilhar.",
       "shareText": "Minha coleção de MLBB custou cerca de {cost}; uma conta comparável: {low} a {high} (estimativa indicativa).",
       "shareTextCost": "Minha coleção de MLBB custou cerca de {cost} (estimativa indicativa).",
       "resultTitle": "Valor estimado da minha conta de MLBB",
@@ -4780,7 +4780,7 @@
       "import_done": "Skins e heróis trazidos da sua coleção: {n} skins classificadas por categoria.",
       "import_unmapped": "Skins sem categoria conhecida, deixadas de fora: {n}.",
       "import_variants": "As aparências coloridas não estão no catálogo: adicione-as à mão, como os pontos dos demais painéis.",
-      "import_failed": "Não consegui carregar o catálogo de aparências. Tente novamente.",
+      "import_failed": "Não consegui carregar o catálogo de skins. Tente novamente.",
       "skinsTitle": "Sua coleção, como no Showcase",
       "whereTitle": "Onde encontrar esses números",
       "wherePath": "Perfil > Vitrine > Coleção",
@@ -4797,8 +4797,8 @@
         "headerOff": "O total lido ({read}) não bate com a soma das linhas ({sum}): confira os campos marcados.",
         "rowsCheck": "Conferir: {tiers}.",
         "missing": "Não lidas, preencha à mão: {tiers}.",
-        "failed": "Não consigo encontrar os pontos de coleta nesta imagem. Tente uma captura nítida do Showcase, painel aberto.",
-        "error": "O player não inicia neste navegador. Copie os números à mão.",
+        "failed": "Não encontro os pontos de coleção nesta imagem. Tente uma captura nítida da Vitrine, com o painel aberto.",
+        "error": "O leitor não inicia neste navegador. Copie os números à mão.",
         "detected": "detectado",
         "check": "conferir",
         "doneItems": "{group}: {points} pontos detectados na sua captura.",
@@ -4813,10 +4813,10 @@
         "common": "Common",
         "painted": "Skins Painted"
       },
-      "pointsEach": "{points} pontos um",
-      "costShop": "≈ {n} diamantes um (loja)",
-      "costDraw": "≈ {n} diamantes um (cunhagem estimada)",
-      "costFlat": "≈ {n} diamantes um (valor simbólico)",
+      "pointsEach": "{points} pontos cada",
+      "costShop": "≈ {n} diamantes cada (loja)",
+      "costDraw": "≈ {n} diamantes cada (sorteio estimado)",
+      "costFlat": "≈ {n} diamantes cada (valor simbólico)",
       "pointsTitle": "Pontos de coleção",
       "pointsCheck": "Compare com o total na sua Vitrine, sob o seu título de colecionador: se for idêntico, seus números estão corretos.",
       "accountTitle": "Sua conta",
@@ -5094,7 +5094,7 @@
         "title": "O título deve ter entre {min} e {max} caracteres.",
         "body": "A mensagem deve ter entre {min} e {max} caracteres.",
         "invalid": "Envio recusado: verifique os campos.",
-        "unavailable": "O serviço não está respondendo no momento. Tente novamente em alguns instantes."
+        "unavailable": "O serviço não está respondendo no momento. Tente novamente daqui a pouco."
       },
       "regions": {
         "id": "Indonésia",
@@ -5952,7 +5952,7 @@
     },
     "ranked": {
       "tagline": "Suba de elo",
-      "text": "A linha competitiva. Cada vitória rende estrelas para passar de Warrior a Mythical Immortal, com bans e drafting de Epic."
+      "text": "A fila competitiva. Cada vitória rende estrelas e leva você de Guerreiro até Imortal Mítico, com bans e pick em draft a partir de Épico."
     },
     "brawl": {
       "tagline": "Uma lane, ação imediata",
@@ -5968,7 +5968,7 @@
     },
     "arcade-mode": {
       "tagline": "Modos por tempo limitado",
-      "text": "Modos especiais oferecidos por tempo limitado, em rotação: Magic Chess, Survival e outras variantes."
+      "text": "Uma rotação de modos especiais e festivos (Magic Chess, Survival e outras variantes) disponíveis por tempo limitado."
     }
   },
   "roles": {
@@ -6036,7 +6036,7 @@
       "esportsNext": "Próximo torneio, {date}",
       "starlight": "StarLight de {month}",
       "serverTime": "Hora do servidor",
-      "reset": "colocar de volta"
+      "reset": "reset em"
     },
     "esportsStrip": {
       "label": "Torneio em andamento",
@@ -6256,7 +6256,7 @@
     },
     "bot": {
       "title": "Bot de Discord (opcional)",
-      "intro": "Se você usar o bot Discord Dex MLBB ou seu painel, o servidor do site também mantém:",
+      "intro": "Se você usa o bot de Discord Dex MLBB ou o painel dele, o servidor do site também guarda:",
       "cookie": "um cookie de sessão criptografado, `mlbbdex_discord` (httpOnly, 7 dias), se você fizer login com o Discord no painel ou fórum: seu ID do Discord, nome e avatar, nada mais; nenhum token Discord é retido;",
       "servers": "para cada servidor onde o bot está presente: seu nome, idioma e configurações;",
       "results": "para os rankings dos jogos do dia jogados no Discord: o ID e o nome no Discord dos jogadores e suas pontuações.",
@@ -6518,7 +6518,7 @@
     "none": "Nenhum herói corresponde.",
     "curves": "Taxa de vitória em {n} dias",
     "loading": "Carregando curvas…",
-    "curvesError": "Não consegui carregar as curvas. Tente novamente em alguns instantes.",
+    "curvesError": "Não consegui carregar as curvas. Tente de novo daqui a pouco.",
     "noCurve": "Ainda não há dados diários para esses dois heróis.",
     "noCurveAtRank": "Ainda não há dados diários para {name} neste elo.",
     "curvesSummary": "Taxa de vitória diária em {n} dias, {rank}: {details}.",
@@ -6685,10 +6685,10 @@
     "points": "{n} pontos"
   },
   "favourites": {
-    "intro": "Salvo neste navegador. Conectados, eles também são mantidos na sua conta e seguem você em seus outros dispositivos.",
-    "nonePre": "Ainda não há favorito. Em uma ficha de herói,",
+    "intro": "Salvos neste navegador. Com login, eles também ficam guardados na sua conta e acompanham você nos seus outros dispositivos.",
+    "nonePre": "Nenhum favorito ainda. Na página de um herói, ",
     "noLink": "adicione um",
-    "nonePost": ": Vou guardar aqui para você.",
+    "nonePost": ": eu guardo aqui para você.",
     "account": "{n} herói(s)",
     "kept1": "mantido à mão",
     "kept": "mantidos à mão",
@@ -6710,7 +6710,7 @@
       "denied": "As notificações estão bloqueadas para este site: permita-as nas configurações do seu navegador e tente novamente.",
       "unsupported": "Este navegador não é compatível com notificações da web.",
       "iosInstall": "No iPhone e no iPad, instale primeiro o site: Compartilhar e depois “Adicionar à Tela de Início”. Em seguida, abra-o pelo ícone para ativar as notificações.",
-      "error": "Não funcionou. Tente novamente em alguns instantes.",
+      "error": "Algo deu errado. Tente novamente daqui a pouco.",
       "life": "Para isso, o servidor guarda o endereço de notificação deste navegador e a lista dos seus favoritos até você desativar.",
       "privacyLink": "Leia a política de privacidade"
     }
@@ -6769,7 +6769,7 @@
       "bestFor": "Atiradores da lane de ouro."
     },
     "support-emblem": {
-      "name": "Emblema de suporte",
+      "name": "Support Emblem",
       "bonus": "Redução de recarga e velocidade de movimento",
       "bestFor": "Suportes e roamers que não são tanques."
     },
@@ -7135,7 +7135,7 @@
     "intro": "Adicione um primeiro herói para iniciar a análise. Ela fica mais completa a cada adição, e o endereço da página guarda a sua composição: basta compartilhá-lo.",
     "analysis": "Análise",
     "loading": "Carregando os dados deste elo…",
-    "error": "Não consegui carregar as medidas para esta classificação. Tente novamente ou escolha outra classificação.",
+    "error": "Não consegui carregar os dados deste elo. Tente novamente ou escolha outro elo.",
     "averageRate": "Taxa média de vitórias",
     "lanesCovered": "Lanes ocupadas",
     "synergyCount": "Sinergias",
@@ -7200,7 +7200,7 @@
       "deadline": {
         "daily": "Reset diário",
         "weekly": "Reset semanal",
-        "starlight": "Nova StarLight",
+        "starlight": "Novo StarLight",
         "season": "Fim da temporada ranqueada"
       },
       "on": "Em {date} ({zone})",
@@ -7339,7 +7339,7 @@
     },
     "patch": {
       "title": "Saiba primeiro do próximo patch",
-      "text": "Patch notes, Advance Server e novas skins publicadas automaticamente no Discord."
+      "text": "Patch notes, Advance Server e novas skins postados automaticamente no Discord."
     },
     "daily": {
       "title": "MLBBdle e quiz, com outros jogadores",
@@ -7355,7 +7355,7 @@
     },
     "skins": {
       "title": "Saiba primeiro das novas skins",
-      "text": "Novas skins, StarLight e estampas chegarão ao Discord assim que forem lançadas."
+      "text": "Novas skins, StarLight e sorteios chegam ao Discord assim que saem."
     },
     "tools": {
       "title": "Prepare seus drafts com seu time",
@@ -7480,7 +7480,7 @@
     "splusHeroes": "heróis em S+",
     "bestWin": "melhor taxa de vitória: {hero}",
     "itemsInGame": "itens no jogo",
-    "heroesUsing": "heróis peguem",
+    "heroesUsing": "heróis o usam",
     "builtBy": "Nas builds de {heroes}",
     "minutes": "{n} min de leitura",
     "skinsCount": "skins",
@@ -7494,7 +7494,7 @@
     "tool": "Ferramenta gratuita",
     "game": "Jogo do dia",
     "toolsKicker": "Ferramentas gratuitas",
-    "heroesCount": "herói",
+    "heroesCount": "heróis",
     "regions": "regiões",
     "sources": "fontes",
     "modesCount": "{n} modos de jogo",
