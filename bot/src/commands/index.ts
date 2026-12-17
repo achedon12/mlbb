@@ -1,4 +1,5 @@
 import type { Command, ComponentHandler } from "../discord/types.js";
+import { tierVoteHandler } from "./tier-vote.js";
 import { about } from "./about.js";
 import { build } from "./build.js";
 import { community } from "./community.js";
@@ -58,3 +59,6 @@ export const COMPONENTS: ComponentHandler[] = [
 export function commandMap(): Map<string, Command> {
   return new Map([...COMMANDS, ...SUPPORT_COMMANDS].map((c) => [c.data().name, c]));
 }
+
+// The official server's monthly tier list vote (its buttons answer only there).
+COMPONENTS.push(tierVoteHandler);

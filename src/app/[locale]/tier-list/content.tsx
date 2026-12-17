@@ -481,6 +481,7 @@ export function TierList({
             <ActionLink href={rank === "all" ? "/statistics" : `/statistics/${rank}`}>
               {t("pages.statistics.fromTierListLink")}
             </ActionLink>
+            <ActionLink href="/tier-list/community">{t("pages.tierList.community.tab")}</ActionLink>
             {/* The share image draws a rank's ranking: not offered on a lane or a role. */}
             {!filter && ranking.length > 0 && (
               <ShareImageButton card={{ kind: "tier-list", rank }} name="Tier list" className="w-full" />

@@ -703,6 +703,20 @@
         "draft": "Pilih dan ban hero-hero ini di draft peringkat.",
         "lists": "Tier list lainnya",
         "top": "No.1: {name}"
+      },
+      "community": {
+        "tab": "Tier list komunitas",
+        "title": "Tier list komunitas",
+        "metaTitle": "Tier list MLBB komunitas",
+        "description": "Hero terkuat di setiap lane menurut anggota server Discord MLBBDex, dipilih setiap bulan.",
+        "lead": "Setiap bulan, anggota server Discord MLBBDex memilih hingga lima hero terkuat di setiap lane. Skor hero adalah persentase pemilih di lane-nya yang menyebutnya.",
+        "method": "Tier: S mulai {s} dari pemilih lane, A mulai {a}, B mulai {b}, C mulai {c}, D di bawahnya. Tier list resmi dihitung dari statistik game.",
+        "month": "Voting {month} · {voters} pemilih",
+        "laneVoters": "{count} pemilih",
+        "laneEmpty": "Belum ada suara untuk lane ini bulan ini.",
+        "empty": "Voting pertama sedang berlangsung di server Discord: hasilnya akan muncul di sini pada tanggal 1 bulan depan.",
+        "official": "Tier list resmi",
+        "join": "Voting bulan ini berlangsung di server Discord: pilih hero terkuatmu di setiap lane."
       }
     },
     "patchNotes": {

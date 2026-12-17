@@ -36,6 +36,10 @@ const schema = z.object({
   TOPGG_TOKEN: optional,
   DBL_TOKEN: optional,
   DBOTSGG_TOKEN: optional,
+  /** The official server's monthly tier list vote: posted in this channel; off without it. */
+  TIER_VOTE_CHANNEL_ID: optional.refine((v) => v === undefined || SNOWFLAKE.test(v), "must be a channel id (a snowflake)"),
+  /** The official server's weekly challenge: posted in this channel; off without it. */
+  WEEKLY_CHALLENGE_CHANNEL_ID: optional.refine((v) => v === undefined || SNOWFLAKE.test(v), "must be a channel id (a snowflake)"),
   SUPPORT_SERVER_URL: optional.pipe(z.url({ protocol: /^https$/ }).optional()),
   /** The community server: replies there do not offer "Add to your server". */
   SUPPORT_GUILD_ID: optional.refine((v) => v === undefined || SNOWFLAKE.test(v), "must be a server id (a snowflake)"),

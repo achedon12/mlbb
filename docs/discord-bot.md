@@ -893,6 +893,54 @@ the site needs no id of its own, the bot owns everything guild-specific.
 - The community Discord server link (permanent invite,
   `NEXT_PUBLIC_DISCORD_INVITE_URL`) in the header, footer and `/bot`.
 
+## Official server: monthly tier list vote and weekly challenge
+
+Only in the server named by `SUPPORT_GUILD_ID`, each feature off until its
+channel is set (`TIER_VOTE_CHANNEL_ID`, `WEEKLY_CHALLENGE_CHANNEL_ID`). Run
+by the manager process over REST (`bot/src/managers/community-events.ts`),
+every minute, in Paris time (`bot/src/community/schedule.ts`).
+
+- **Community tier list vote** (bot `community/tier-vote.ts`,
+  `commands/tier-vote.ts`; site `src/lib/community-events/`). On the 1st
+  from 10:00 (caught up until the 25th) the bot posts the month's vote: a
+  button per lane. A click opens the member's own picker (ephemeral): the
+  lane's heroes (from the site's `/api/v1/heroes`) in one or two menus of
+  25 options at most, up to five "strongest" heroes per lane, with the
+  current picks preselected and a "remove all" button. Picks are saved at
+  once (`CommunityTierVote`, one row per member and lane) and changeable
+  until the month ends in Paris; the site checks every hero belongs to the
+  lane. On the 1st from 9:00 (caught up for a week) the past month's
+  results are computed (`tallyTierVotes`: a hero's score is the share of
+  its lane's voters who named it; S from 40 %, A 25 %, B 15 %, C 8 %, D
+  below), stored on `CommunityTierMonth` and posted, and the month's vote
+  post loses its buttons. The latest results show on
+  `/[locale]/tier-list/community`, linked from the tier list.
+- **Weekly challenge** (bot `community/challenges.ts`, about thirty
+  challenges, `community/challenge-entries.ts`). On Monday from 10:00
+  (caught up until Saturday) the bot posts the week's challenge, drawn
+  stably from the week among those not given in the last 24 weeks; some
+  name heroes from the live statistics (under 48 % win rate, most banned,
+  least played, newest…). A public thread is opened on the post. Every two
+  minutes the bot reads the thread: a member's first image post before
+  Sunday 20:00 is their entry (`WeeklyChallengeEntry`, one per member),
+  and gets the vote emoji 🔥. On Sunday from 20:00 (caught up until
+  Tuesday) the votes are counted (the emoji's reactions, the bot and the
+  author left out), the most voted entry wins (a tie goes to the earliest
+  entry; no winner without a vote), the "Weekly challenge" role (created
+  if missing, remembered by id on `WeeklyChallenge`) is taken from last
+  week's winner and given to the new one, the result is posted and the
+  thread locked.
+- Every post is claimed on the site first (`claimUntil`, a ten-minute
+  lease) and looked for among the channel's latest messages before it is
+  sent: a restart never posts twice. A channel outside the server, a
+  missing permission or role is logged (once an hour) and skipped.
+- Needs, in that server: View Channel, Send Messages, Embed Links, Read
+  Message History, Add Reactions, Create Public Threads, Manage Threads (to
+  lock the thread) and Manage Roles (the bot's role above the challenge
+  role); and **Message Content Intent** in the developer portal, without
+  which the screenshots in the thread are invisible to the bot (a warning
+  says so at start).
+
 ## Database backups
 
 One `pg_dump` a day at 03:30 UTC, the three newest kept
