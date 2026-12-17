@@ -703,6 +703,20 @@
         "draft": "Pick and ban these heroes in a ranked draft.",
         "lists": "Other tier lists",
         "top": "No. 1: {name}"
+      },
+      "community": {
+        "tab": "Community tier list",
+        "title": "Community tier list",
+        "metaTitle": "MLBB community tier list",
+        "description": "The strongest heroes of each lane according to the members of the MLBBDex Discord server, voted every month.",
+        "lead": "Every month, the members of the MLBBDex Discord server name up to five of the strongest heroes in each lane. A hero's score is the share of its lane's voters who named it.",
+        "method": "Tiers: S from {s} of the lane's voters, A from {a}, B from {b}, C from {c}, D below. The official tier list is computed from the game's statistics instead.",
+        "month": "{month} vote · {voters} voters",
+        "laneVoters": "{count} voters",
+        "laneEmpty": "No votes for this lane this month.",
+        "empty": "The first vote is under way on the Discord server: results will show here on the 1st of next month.",
+        "official": "Official tier list",
+        "join": "This month's vote takes place on the Discord server: pick your strongest heroes in each lane."
       }
     },
     "patchNotes": {

@@ -12,6 +12,8 @@ import { CommunityEvents, restMessages } from "./managers/community-events.js";
 import { restRoles } from "./community/roles.js";
 import { predictionsApi } from "./site/predictions.js";
 import { DeliveryService } from "./managers/delivery.js";
+import { TierVoteChallengeManager, restEventsDiscord } from "./managers/tier-vote-challenge.js";
+import { communityEventsApi } from "./site/community-events.js";
 import { Fleet } from "./managers/fleet.js";
 import { ListingPoster, postCommandsToDbl } from "./managers/listing.js";
 import { COMMANDS } from "./commands/index.js";
@@ -145,6 +147,24 @@ const communityEvents =
         weeklyChannelId: config.WEEKLY_CHAMPIONS_CHANNEL_ID,
       })
     : null;
+// The official server's monthly tier list vote and weekly challenge: there only, each off without its channel.
+const eventsGuildId = config.SUPPORT_GUILD_ID;
+const tierVoteChallenge =
+  site && eventsGuildId
+    ? new TierVoteChallengeManager({
+        guildId: eventsGuildId,
+        botId: clientId,
+        api: communityEventsApi(site),
+        discord: restEventsDiscord(rest),
+        roles: restRoles(rest, clientId),
+        locale: () => site.guildLocale(eventsGuildId),
+        ownsChannel: (channelId) => ownsChannel(eventsGuildId, channelId),
+        stats: async () => ({ rankings: (await gameData.rankings()).heroes, heroes: await gameData.heroes() }),
+        siteUrl: config.SITE_URL,
+        voteChannelId: config.TIER_VOTE_CHANNEL_ID,
+        challengeChannelId: config.WEEKLY_CHALLENGE_CHANNEL_ID,
+      })
+    : null;
 const listing = new ListingPoster(clientId, { topgg: config.TOPGG_TOKEN, dbl: config.DBL_TOKEN, dbotsgg: config.DBOTSGG_TOKEN }, async () => ({
   guilds: (await fleet.guilds()).length,
   shards: fleet.shardCount,
@@ -253,6 +273,7 @@ async function shutdown(signal: string): Promise<void> {
   daily?.stop();
   communityEvents?.stop();
   listing.stop();
+  tierVoteChallenge?.stop();
   if (fullSyncTimer) clearInterval(fullSyncTimer);
   server.close();
   // Each shard flushes its command logs on SIGTERM before leaving.
@@ -281,6 +302,7 @@ delivery?.start();
 daily?.start();
 communityEvents?.start();
 listing.start();
+tierVoteChallenge?.start();
 // Once per start: discordbotlist.com lists the commands from what it was
 // last sent, so a deploy that changed them shows there too.
 if (config.DBL_TOKEN) void postCommandsToDbl(clientId, config.DBL_TOKEN, COMMANDS.map((c) => c.data()));

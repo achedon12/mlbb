@@ -28,6 +28,7 @@ import { ticketHandler } from "./tickets.js";
 import { skins } from "./skins.js";
 import { spell } from "./spell.js";
 import { tierlist } from "./tierlist.js";
+import { tierVoteHandler } from "./tier-vote.js";
 
 /** Every slash command, registered globally by `npm run deploy-commands`. */
 export const COMMANDS: Command[] = [
@@ -52,6 +53,8 @@ export const COMPONENTS: ComponentHandler[] = [
   onboardingPicker,
   ticketHandler,
   predictHandler,
+  // The official server's monthly tier list vote (its buttons answer only there).
+  tierVoteHandler,
 ];
 
 /** Commands by their English name, which is what interactions carry. */

@@ -703,6 +703,20 @@
         "draft": "Escolha e bana esses heróis em um draft classificado.",
         "lists": "Outras tier lists",
         "top": "Nº 1: {name}"
+      },
+      "community": {
+        "tab": "Tier list da comunidade",
+        "title": "Tier list da comunidade",
+        "metaTitle": "Tier list de MLBB da comunidade",
+        "description": "Os heróis mais fortes de cada rota segundo os membros do servidor do Discord do MLBBDex, votados todo mês.",
+        "lead": "Todo mês, os membros do servidor do Discord do MLBBDex escolhem até cinco dos heróis mais fortes de cada rota. A pontuação de um herói é a parcela dos votantes da rota que o citaram.",
+        "method": "Tiers: S a partir de {s} dos votantes da rota, A a partir de {a}, B a partir de {b}, C a partir de {c}, D abaixo disso. Já a tier list oficial é calculada a partir das estatísticas do jogo.",
+        "month": "Votação de {month} · {voters} votantes",
+        "laneVoters": "{count} votantes",
+        "laneEmpty": "Nenhum voto para esta rota este mês.",
+        "empty": "A primeira votação está em andamento no servidor do Discord: os resultados aparecerão aqui no dia 1º do próximo mês.",
+        "official": "Tier list oficial",
+        "join": "A votação do mês acontece no servidor do Discord: escolha seus heróis mais fortes de cada rota."
       }
     },
     "patchNotes": {
