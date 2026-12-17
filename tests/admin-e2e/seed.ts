@@ -15,10 +15,20 @@ export default async function seed() {
   const db = new Client({ connectionString: url.href });
   await db.connect();
   try {
-    await db.query(
-      `TRUNCATE "Guild", "GuildSettings", "Announcement", "Delivery", "CommandLog", "DailyResult", "Vote", "CommunityMember",
-       "ForumThread", "ForumPost", "ForumVote", "CommunityReport", "DataReport", "PlayerSync" RESTART IDENTITY CASCADE`,
-    );
+    // The server's start-up chores (announcements recorded at boot) may hold
+    // these tables at that very moment: a deadlock is tried again.
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await db.query(
+          `TRUNCATE "Guild", "GuildSettings", "Announcement", "Delivery", "CommandLog", "DailyResult", "Vote", "CommunityMember",
+           "ForumThread", "ForumPost", "ForumVote", "CommunityReport", "DataReport", "PlayerSync" RESTART IDENTITY CASCADE`,
+        );
+        break;
+      } catch (error) {
+        if ((error as { code?: string }).code !== "40P01" || attempt >= 5) throw error;
+        await new Promise((r) => setTimeout(r, 500 * attempt));
+      }
+    }
     await db.query(
       `INSERT INTO "Guild" ("id", "name", "memberCount", "locale", "joinedAt", "leftAt", "updatedAt")
        SELECT (100000000000000000 + n)::text,
