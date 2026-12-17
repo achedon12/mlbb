@@ -19,6 +19,9 @@ export const DATA_DIR = `${process.cwd()}/test-results/admin-data`;
 export const serverEnv = {
   PORT: String(PORT),
   DATABASE_URL: process.env.ADMIN_DATABASE_URL ?? "",
+  // The live esports refresh would read Liquipedia and write announcements
+  // while the seed empties those tables (a deadlock): off in tests.
+  ESPORTS_LIVE: "off",
   BOT_API_SECRET: "e2e-api-secret-".padEnd(64, "a"),
   BOT_SESSION_SECRET: SESSION_SECRET,
   BOT_INTERNAL_URL: `http://127.0.0.1:${BOT_PORT}`,
