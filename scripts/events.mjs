@@ -1,27 +1,7 @@
 /**
- * Events calendar: the StarLight and Collector skins of every month.
- *
- *     node scripts/events.mjs
- *
- * The wiki's skin module dates these two series poorly (a StarLight skin can
- * stay "upcoming" there months after its release) and lags months behind the
- * list pages. The "StarLight" and "Collector Skins" pages, on the other hand,
- * keep one gallery per month, reviewed by the community: "Hanabi - Chic
- * Glamour / September 2025". This script reads them and writes
- * `src/data/game/events.json`, which the site joins to the skin catalogue.
- *
- * Nothing is translated here: hero and skin names stay as in the game. The
- * "Upcoming content" page is not read: it collects leaks, without dates.
- * Neither is the wiki's "Events" page, left as it was in 2022.
- *
- * The only source that dates an event to the day, start and end, is the
- * official patch notes, already synced into `src/data/game/patches.json`:
- * some list their events ("The [Tidal Treasure Hunt] event will be available
- * from 04/30 to 06/28 (Server Time)"). Those lines are read too, under
- * `patchEvents`; many patches have none (since September 2026 the game puts
- * its monthly events in its News tab instead).
- *
- * Two requests only, spaced out; on failure the previous file stays in place.
+ * Events calendar: monthly StarLight and Collector skins from the wiki's per-month galleries (the skin
+ * module dates them poorly), plus event dates listed in synced patch notes (`patchEvents`).
+ * On failure the previous file stays in place.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
@@ -38,11 +18,7 @@ export const PAGES = {
   collector: { title: "Collector Skins", section: "Collector Skins List" },
 };
 
-/**
- * A list that loses more than a fifth of its entries between two runs has
- * more likely been broken (vandalism, rewrite) than pruned: the previous one
- * is kept instead.
- */
+/** A list losing over a fifth of its entries was more likely broken than pruned: keep the previous one. */
 const TOLERATED_LOSS = 0.8;
 
 const MONTHS = {
@@ -101,12 +77,8 @@ const plainText = (s) =>
     .trim();
 
 /**
- * One gallery line: file, caption (bold or not), then month and year.
- * Between caption and month the wiki has written `<br>` (until January
- * 2026), a few spaces (since February 2026), and at times `&nbsp;`, a comma
- * or a bracket: any run of them is accepted, none is required. The month is
- * a month name or its abbreviation ("Sept."), so a caption word followed by
- * a year is not taken for one.
+ * Between caption and month the wiki has used `<br>`, spaces, `&nbsp;`, commas or brackets: any run is
+ * accepted, none required. Requiring a month name keeps "caption word + year" from matching.
  */
 const GALLERY_LINE = new RegExp(
   String.raw`^[ \t]*(?:File:|Image:)?([^|\n]+?)[ \t]*\|[ \t]*(?:'''(.+?)'''|([^'\n<|]+?))` +
@@ -120,12 +92,8 @@ const GALLERY_LINE = new RegExp(
 const HERO_SKIN = /\s[-–—]\s/;
 
 /**
- * Entries of a monthly gallery. A line reads
- * `File:Hero106011-portrait.png|'''Hanabi - Chic Glamour'''<br>September 2025`,
- * or since February 2026 `…|'''Odette - Song of Devotion'''    February 2026`;
- * the portrait number is the skin's id in the wiki module. "No Collector
- * Skin Released" (portrait Hero000) states that no skin came out that month:
- * that is information, kept as such.
+ * `File:Hero106011-portrait.png|'''Hanabi - Chic Glamour'''<br>September 2025`; the portrait number is
+ * the skin id. "No Collector Skin Released" (Hero000) is kept as information.
  */
 export function readGallery(wikitext) {
   const entries = [];
@@ -150,11 +118,8 @@ export function readGallery(wikitext) {
 }
 
 /**
- * GitHub Actions warnings (`::warning::` lines), one per list that has no
- * entry for the current month. The StarLight skin comes out on the 1st, and
- * a month without a Collector skin is written down as such ("No Collector
- * Skin Released"): a silent gap means the page changed its layout and the
- * reader no longer understands it, as when the `<br>` went in February 2026.
+ * `::warning::` per list with no entry for the current month: a silent gap means the page layout
+ * changed and the reader no longer understands it.
  */
 export function currentMonthWarnings(lists, now = Date.now()) {
   const month = new Date(now).toISOString().slice(0, 7);
@@ -189,24 +154,14 @@ const DATE_RANGE = /\b(\d{1,2})\/(\d{1,2})(?:\s+\d{1,2}:\d{2})?\s*(?:-|–|to)\s
 /** A capitalised word of an event name: "Grand", "Kagura's", "5vs5", "M5". */
 const WORD = String.raw`[A-Z0-9][\w'’&.-]*`;
 
-/**
- * Ways the notes name an event, tried in order: in brackets ("The [Tide
- * Clash 5vs5] event"), as capitalised words before "event" or "mini-game"
- * ("The Grand Adventure event", "participate in the Nostalgia event"), or a
- * pass or vault that "is" or "will be" there ("MSC Pass is here", "The
- * Diamonds Vault will be available"). A line that matches none ("The new
- * Kagura skin will be available") is not taken: no name is made up.
- */
+/** Ways the notes name an event, tried in order. A line matching none is skipped: no name is made up. */
 const EVENT_NAMES = [
   /\[([^\]\n]{2,80})\]/,
   new RegExp(String.raw`\b[Tt]he ((?:${WORD}\s+){0,5}?${WORD})\s+(?:events?|mini-game)\b`),
   new RegExp(String.raw`^(?:\d+\.\s*)?(?:The\s+)?((?:${WORD}\s+){0,4}(?:Pass|Vault))\s+(?:is|will)\b`),
 ];
 
-/**
- * StarLight and Collector skins have their own monthly lists (above): a
- * patch-notes line about them would announce the same thing twice.
- */
+/** Already covered by the monthly lists. */
 const LISTED_ELSEWHERE = /\b(?:starlight|collector)\b/i;
 
 /** Plain text, never HTML: what is left of a tag goes, then entities are decoded, `&amp;` last. */
@@ -233,10 +188,8 @@ const iso = (y, m, d) => {
 };
 
 /**
- * Start and end of a "month/day to month/day" range in notes released on
- * `patchDate`. The year is the patch's; a start more than half a year off
- * belongs to the next (or previous) one, and an end before its start to
- * the year after it.
+ * The year is the patch's; a start over half a year off belongs to the adjacent year, an end before its
+ * start to the next.
  */
 export function rangeDates(patchDate, [m1, d1, m2, d2]) {
   const [py, pm] = patchDate.split("-").map(Number);
@@ -246,7 +199,6 @@ export function rangeDates(patchDate, [m1, d1, m2, d2]) {
   return start && end && end >= start ? { start, end } : null;
 }
 
-/** Name of the event a line is about, or null. */
 export function eventName(line) {
   for (const re of EVENT_NAMES) {
     const name = re.exec(line)?.[1]?.replace(/\s+/g, " ").trim();
@@ -255,11 +207,7 @@ export function eventName(line) {
   return null;
 }
 
-/**
- * Events a patch's notes date: one per line of an events section that holds
- * both a name and a range. `{ name, start, end, patch, text }`, `text` being
- * the line as the notes wrote it (English).
- */
+/** One event per events-section line holding a name and a range: `{ name, start, end, patch, text }`. */
 export function patchEvents(patch) {
   if (!patch?.date || !Array.isArray(patch.sections)) return [];
   const out = [];

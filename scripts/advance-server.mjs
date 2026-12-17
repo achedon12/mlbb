@@ -1,21 +1,7 @@
 /**
- * Advance Server patch notes (the Mobile Legends test server).
- *
- * The wiki publishes one page per test build: "Patch Notes 1.8.92 (Advanced
- * Server)", "(Advance Server)" on the oldest ones. We turn them into
- * structured data (hero, item, emblem, spell and system changes) with the
- * date and link of each page. Events, skins and free heroes are left out:
- * they say nothing about the balance changes to come.
- *
- *     node scripts/advance-server.mjs                     data + translations
- *     node scripts/advance-server.mjs --no-translation    data only
- *     node scripts/advance-server.mjs --translation-only  translations of the saved data, no wiki call
- *
- * `--locale id` narrows the translations to the named languages.
- *
- * Writes `src/data/game/advance-server.json` (English, the wiki's language)
- * and `src/data/game/advance-server/<locale>.json` for every other site language. If the wiki does not
- * answer, the script fails before writing anything: the previous data stays.
+ * Advance Server (test server) patch notes from the wiki, as structured data plus translations.
+ * Flags: --no-translation, --translation-only, --locale <id>. Fails before writing if the wiki
+ * does not answer, so the previous data stays.
  */
 import { compareVersions } from "./patch-version.mjs";
 import { existsSync } from "node:fs";
@@ -31,10 +17,7 @@ import { forgetUntranslated, polishFrench } from "./translation-fr-polish.mjs";
 import { combineShields, forgetLost, namesPattern, restoreListLabel, shieldLabels, shieldWith } from "./translation-shield.mjs";
 import { restoreDashName } from "./translation-official-names.mjs";
 
-/**
- * The game's name and the list labels ("a.", "VII.") hidden from the
- * service, which wrote "Légendes mobiles" and "un." (`translation-shield.mjs`).
- */
+/** Game name and list labels ("a.", "VII.") hidden from the translation service, which mangled them. */
 const GAME_NAME_RE = namesPattern([]);
 const shield = combineShields(shieldWith(GAME_NAME_RE), shieldLabels);
 
@@ -45,11 +28,7 @@ const OUTPUT = "src/data/game/advance-server.json";
 const TRANSLATIONS_DIR = "src/data/game/advance-server";
 const CACHE = "scripts/advance-server-translations.json";
 
-/**
- * Versions whose content is kept. Older ones stay listed with a link to the
- * wiki: test notes several years old would weigh a lot for content nobody
- * looks for anymore.
- */
+/** Versions whose content is kept; older ones only keep a wiki link. */
 export const DETAILED_VERSIONS = 24;
 
 // ─────────────────────────────────────────────────────────────
@@ -73,10 +52,7 @@ export function wikiUrl(title) {
   return `${WIKI}/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`;
 }
 
-/**
- * One page per version, newest first. When two titles name the same version,
- * the wiki's current spelling ("Advanced") wins, then the longest page.
- */
+/** One page per version, newest first; on duplicates the "Advanced" spelling wins, then the longest page. */
 export function pickPages(pages) {
   const byVersion = new Map();
   const rank = (p) => (/advanced server/i.test(p.title) ? 1 : 0);
@@ -104,10 +80,7 @@ const MONTHS = {
 };
 
 /**
- * Release date announced by the infobox (`release_date`), as ISO. The field
- * is free text: "7 February 2024", "March 28, 2024 (server time)", "April
- * 1st, 2022, 19:00". An incomplete ("February ??th") or impossible date is
- * null rather than a guess.
+ * Infobox `release_date` (free text) as ISO; incomplete or impossible dates give null rather than a guess.
  */
 export function releaseDate(wikitext) {
   const raw = String(wikitext).match(/\|\s*release_date\s*=([^|\n}]*)/i)?.[1] ?? "";
@@ -150,9 +123,7 @@ export function infoboxSummary(wikitext) {
 // ─────────────────────────────────────────────────────────────
 
 /**
- * Brings the spellings that changed over the years down to one: template
- * case, `name=` parameter, merged cells (`rowspan`), image files, nested
- * templates. The parsing then only has one grammar to know.
+ * Folds the spellings used over the years (template case, `name=`, rowspan, files, nesting) into one grammar.
  */
 export function normalizeWikitext(wikitext) {
   return removeComments(String(wikitext).replace(/\r/g, ""))
@@ -194,14 +165,8 @@ const SUBTITLE_BOLD = /^[:|]*\s*'''\s*([^'{}[\]]+?)\s*:?\s*'''\s*:?\s*((?:\{\{pc
 const SUBTITLE_PCI = /^[:|]*\s*([^'{}*#:|=<>[\]]{2,60}?)\s*:?\s*((?:\{\{pci\|\w+\}\}\s*)+)$/;
 
 /**
- * Body of an entry (a hero, an item…) rewritten in the grammar that
- * `heroAdjustments` reads: subtitles as `{{link|…}}` or `{{ai|…}}`, changes
- * as `* …`. The notes write subtitles several ways (bold, followed by a
- * `{{pci}}`, or a short plain line followed by a list) and only their
- * position tells them apart from a sentence.
- *
- * Also returns the subtitles in order, with their tag ("removed", "new"…),
- * which the parser's grammar does not keep.
+ * Rewrites an entry body into the grammar `heroAdjustments` reads, and returns its subtitles with their
+ * tag. Subtitles are written several ways and only their position tells them apart from a sentence.
  */
 export function normalizeBody(lines) {
   const clean = lines
@@ -262,18 +227,13 @@ export function normalizeBody(lines) {
   return { text: output.join("\n"), subtitles };
 }
 
-/** The live parser's change, with English field names. */
 function toChange(c) {
   return "text" in c ? { text: c.text } : { label: c.label, before: c.before, after: c.after };
 }
 
 const LIVE_TYPES = { buff: "buff", nerf: "nerf", adjust: "adjust" };
 
-/**
- * Intro and change groups of an entry, read by the live patch parser: the
- * "before → after" changes and `{{scale}}` values then look exactly like the
- * ones of the Official Server notes.
- */
+/** Intro and change groups of an entry, read by the live patch parser. */
 export function analyzeBody(lines) {
   const { text, subtitles } = normalizeBody(lines);
   const [entry] = heroAdjustments(`==Hero Adjustments==\n:{{hi|_}} {{pci|adjust}}\n${text}\n`);
@@ -309,10 +269,7 @@ function cleanHeading(title) {
     .trim();
 }
 
-/**
- * Blocks of the page, one per heading: the chain of headings containing it
- * (h2 then subheadings) and its text up to the next heading of any level.
- */
+/** Page blocks, one per heading: the heading chain and the text up to the next heading. */
 export function splitHeadings(wikitext) {
   const blocks = [];
   const stack = [];
@@ -336,9 +293,7 @@ const OFF_TOPIC =
   /event|free hero|skin|fragment|undocumented|draw|summon|star ?light|allstar|magic chess|aspirant|lucky|diamond|emote|bingo|recharge|album/i;
 
 /**
- * Category of a block from its headings: heroes, items, emblems, spells,
- * system, designer notes, new heroes — or null for what does not touch the
- * balance (events, skins, free heroes).
+ * Category of a block from its headings, or null for what does not touch balance (events, skins, free heroes).
  */
 export function sectionCategory(titles) {
   const h2 = titles[0] ?? "";
@@ -366,10 +321,8 @@ const OPENERS = {
 };
 
 /**
- * Does a line open an entry? In a table, it is the first cell of a row that
- * names a hero (or an item…). Outside a table, the line must hold nothing
- * but the template and its `{{pci}}`; the definition lists of the oldest
- * notes (`:{{hi|Name}}`) go without one.
+ * In a table, an opener is the first cell of a row; outside, the line holds only the template and its
+ * `{{pci}}` (optional in the oldest definition-list notes).
  */
 function isOpener(line, templates, { firstCell = false, pciOptional = false } = {}) {
   const names = templates.join("|");
@@ -380,11 +333,7 @@ function isOpener(line, templates, { firstCell = false, pciOptional = false } = 
   return Boolean(m[3].trim()) || (pciOptional && m[1].length > 0);
 }
 
-/**
- * Cuts a block into entries (a hero, an item…) and free lines. In a table,
- * an entry runs until the next opener: a merged cell (`rowspan`) spreads one
- * hero over several rows.
- */
+/** Cuts a block into entries and free lines. In a table an entry runs until the next opener (rowspan). */
 export function splitBlock(body, templates, { heroes = false } = {}) {
   const entries = [];
   const free = [];
@@ -437,10 +386,7 @@ export function splitBlock(body, templates, { heroes = false } = {}) {
   return { entries, free };
 }
 
-/**
- * A raw entry (head and lines) turned into data. A hero is named by its
- * template alone: "Revamped {{hi|Phoveus}}" is Phoveus.
- */
+/** A hero is named by its template alone: "Revamped {{hi|Phoveus}}" is Phoveus. */
 export function readEntry({ head, lines }, { heroes = false } = {}) {
   const { type, tag } = readPci(head);
   const heroLinks = [...head.matchAll(/\{\{hi\|([^{}|]+)\}\}/g)];
@@ -450,11 +396,7 @@ export function readEntry({ head, lines }, { heroes = false } = {}) {
   return { name, type, tag, intro, sections };
 }
 
-/**
- * Lines outside any entry ("Optimized the targeting logic…"), each read as a
- * change: a "before >> after" line looks like the hero ones, the rest stays
- * text. A `<br>` starts a sub-line.
- */
+/** Lines outside any entry, each read as a change; a `<br>` starts a sub-line. */
 export function freeLines(lines) {
   const output = [];
   for (const raw of lines) {
@@ -474,7 +416,6 @@ export function freeLines(lines) {
   return output;
 }
 
-/** Paragraphs of the designers' notes. */
 function paragraphs(body) {
   return String(body)
     .split(/\n|<br\s*\/?>/i)
@@ -511,10 +452,8 @@ export function buildIndex(list) {
 }
 
 /**
- * Hero announced by a heading ("New Hero: Cici, the Buoyant Performer",
- * "Revamped Hero: Frost Oracle - Aurora"): first a piece that is exactly a
- * hero name, then a run of one to three words that is one ("Popol and Kupa"
- * has three).
+ * Hero announced by a heading ("New Hero: Cici, the Buoyant Performer"): a piece that is exactly a hero
+ * name, up to three words ("Popol and Kupa").
  */
 export function newHeroFromTitle(title, heroIndex) {
   const kind = /revamp/i.test(title) ? "revamp" : "new";
@@ -541,11 +480,7 @@ export function balance(heroes) {
 // Whole page
 // ─────────────────────────────────────────────────────────────
 
-/**
- * Everything an Advance Server notes page says about the balance: summary,
- * designers' notes, new heroes, hero changes, then items, emblems, spells
- * and system, in page order.
- */
+/** Everything an Advance Server notes page says about balance, in page order. */
 export function analyzePage(wikitext, { heroes = new Map(), items = new Map() } = {}) {
   const w = normalizeWikitext(wikitext);
   const result = { summary: infoboxSummary(w), designerNotes: [], newHeroes: [], heroes: [], sections: [] };
@@ -592,11 +527,7 @@ export function analyzePage(wikitext, { heroes = new Map(), items = new Map() } 
 // Translation
 // ─────────────────────────────────────────────────────────────
 
-/**
- * Translated copy of a version. Left as is: hero, item and skill names (the
- * game's own, as on the hero pages), before/after values, links and dates.
- * `t` returns its argument when it has no translation.
- */
+/** Translated copy of a version. Names, values, links and dates are left as is. */
 export function translateVersion(v, t) {
   const tr = (x) => (x ? t(x) : x);
   const change = (c) => ("text" in c ? { ...c, text: tr(c.text) } : { ...c, label: tr(c.label) });
@@ -628,7 +559,6 @@ export function translateVersion(v, t) {
   };
 }
 
-/** Texts to translate in a version, in the order the rebuild asks for them. */
 export function versionTexts(v) {
   const texts = [];
   translateVersion(v, (x) => {
@@ -733,11 +663,7 @@ async function api(params) {
   throw new Error("Wiki unreachable.");
 }
 
-/**
- * Advance Server notes pages: by title, and by the wiki's categories for any
- * page with an unexpected title. Redirects and empty pages (created with no
- * content) are dropped.
- */
+/** Notes pages by title and by category (for unexpected titles); redirects and empty pages dropped. */
 async function advancePages() {
   const titles = new Set();
   let next;

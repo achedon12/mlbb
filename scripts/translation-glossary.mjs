@@ -1,30 +1,13 @@
 /**
- * Game vocabulary per target language, applied to machine translations.
- *
- * Indonesian players, like the game's Indonesian client, keep most MOBA terms
- * in English: "hero", "skin", "build", "counter", "win rate", "Gold Lane".
- * The translation service renders them literally ("pahlawan", "kulit",
- * "penghitung", "tingkat kemenangan"), which no player searches for. This
- * table puts the players' words back.
- *
- * It is applied when a script writes its output, not to the cache: the cache
- * keeps what the service returned (and any hand correction), so changing a
- * term here only needs a rerun, never a new translation. Hero stories are
- * left out: in a narrative, "pahlawan" or "pembunuh" are ordinary words.
- *
- * Each rule: a pattern (whole words, case-insensitive, an attached `-nya`
- * suffix allowed in Indonesian) and its replacement. A lowercase replacement
- * takes a capital when the translated word had one. `scope: "messages"` limits a rule to the
- * interface catalogue, where the ambiguous word can only mean the game term.
+ * Game vocabulary per target language, applied to machine translations on output (not the cache), so a
+ * change only needs a rerun. Players use terms the service translates literally ("pahlawan" for "hero").
+ * Hero stories are left out. Rules: whole-word, case-insensitive patterns; a lowercase replacement takes
+ * the source capital; `scope: "messages"` limits a rule to the interface catalogue.
  */
 
 /**
- * French skins: "apparence", the word of the game's French client, which
- * the official community expects ("Nouvelle peau" got the site turned down).
- * The service writes "peau" (the organ) or the anglicism "skin", which is
- * masculine: its articles and adjectives are rewritten to agree with
- * "apparence", a feminine noun. Not in a link, an anchor or a variable ("/skins",
- * "#new-skins", "{skins}"), nor in an English event name ("Skin Label").
+ * French "skin" → "apparence" (the French client's word; "peau" got the site turned down), articles and
+ * adjectives made feminine. Not in links, anchors, variables or English event names ("Skin Label").
  */
 const SKIN = "(?<![/#={\"_-])(?<!MLabel\\s)skin";
 const SKIN_END = "(?!\\s+(?:Label|Giveaway|Draw|Pack|Box|Shop)\\b)(?![-_])";
@@ -158,21 +141,14 @@ const SKIN_FR = [
 ];
 
 const RULES = {
-  // French is the source of the interface, but game data taken from the wiki
-  // (skills, items, modes, patches) is translated into it from English. French
-  // players keep the game's English names for lanes, spells and items, and
-  // the site's own words for roles ("Tireur", "Combattant") and stats ("PV").
+  // Game data translated into French from English: English names for lanes, spells and items, the site's
+  // words for roles and stats.
   fr: [
     // The game's own name is never translated ("Légendes mobiles : Bang
     // Bang"), and keeps its colon without the French space before it.
     ["Légendes mobiles\\s*: Bang Bang", "Mobile Legends: Bang Bang"],
     ["Légendes mobiles", "Mobile Legends"],
     ["Mobile Legends\\s+: Bang Bang", "Mobile Legends: Bang Bang", { caseSensitive: true }],
-    // Skins: "apparence", the French client's word, everywhere on the site.
-    // "Peau" (the organ, feminine like "apparence") came back for "skin";
-    // "skin" (masculine) is the anglicism, rewritten with its articles and
-    // adjectives. The client's own names for the painted and shining skins
-    // come first. An English event name ("Skin Label") stays as it is.
     ...SKIN_FR,
     // Stats: patch notes abbreviate damage ("DMG Taken +4%"), which came
     // back as "DÉG", "DMG pris", "DMG Prise".
@@ -182,11 +158,7 @@ const RULES = {
     ["DÉG", "Dégâts", { caseSensitive: true }],
     // Battle spells keep their English names, like on the spell pages.
     ["Rétribution", "Retribution", { caseSensitive: true }],
-    // Modes and events keep the game's English names, as the modes pages
-    // write them: "Brawl", "Card Brawl", "Magic Chess", "StarLight". The
-    // service wrote "Bagarre", "Bagarre de cartes", "Échecs magiques",
-    // "Lumière des étoiles", next to "Brawl" in the same notes. A brawl or a
-    // starlight in lowercase is an ordinary word.
+    // Modes and events keep their English names; lowercase "brawl" or "starlight" are ordinary words.
     ["Bagarre de cartes", "Card Brawl"],
     ["Bagarre (?:des ombres|de l'ombre)", "Shadow Brawl"],
     ["Bagarres", "Brawl", { caseSensitive: true }],
@@ -242,7 +214,6 @@ const RULES = {
     ["immunité lente", "immunité aux ralentissements"],
     ["immunité au ralentissement", "immunité aux ralentissements"],
     ["immunité de contrôle", "immunité aux contrôles"],
-    // Roles, as the site names them.
     ["tireurs d'élite", "tireurs"],
     ["tireur d'élite", "tireur"],
     ["réservoirs", "tanks"],
@@ -375,10 +346,7 @@ const RULES = {
     ["MLBDex", "MLBBDex", { caseSensitive: true }],
   ],
 
-  // Thai players read the game's Thai words where the client has them (ป่า,
-  // เต่า, ลอร์ด) and English or transliterated ones for the rest (Tier List,
-  // Win Rate, บิลด์, สกิน). No word boundary in Thai: long, unambiguous
-  // terms only; docs/glossary/th.md.
+  // No word boundaries in Thai: long, unambiguous terms only; docs/glossary/th.md.
   th: [
     ["ตำนานมือถือ", "Mobile Legends"],
     ["Mobile Legends: ปังปัง", "Mobile Legends: Bang Bang"],
@@ -430,9 +398,6 @@ const RULES = {
     ["ส่วนลด", "รีเซ็ต", { scope: "messages" }],
   ],
 
-  // Brazilian players mix Portuguese and English: "herói", "atirador",
-  // "tanque", but "build", "counter", "tier list", "skin", "jungle". The
-  // service writes "construção", "contador", "pele", even "Lendas Móveis";
   // docs/glossary/pt.md.
   pt: [
     ["Lendas Móveis", "Mobile Legends"],
@@ -496,10 +461,7 @@ const RULES = {
     ["lustre", "buff", { scope: "messages" }],
   ],
 
-  // Spanish and Italian players say "skin" (feminine, "la skin"), as the
-  // site's interface does. The service wrote "piel"/"pelle" (the organ) and
-  // "aspecto", which also means an aspect: "aspectos destacados" (the
-  // highlights) stays.
+  // Spanish and Italian say "la skin"; "aspectos destacados" (highlights) stays.
   es: [
     ["Leyendas móviles\\s*: Bang Bang", "Mobile Legends: Bang Bang"],
     ["Leyendas móviles", "Mobile Legends"],
@@ -623,17 +585,12 @@ const RULES = {
   ],
 };
 
-/**
- * A suffix the language attaches to the word itself, kept after the
- * replacement: Indonesian "pahlawannya" becomes "heronya".
- */
+/** Suffix kept after the replacement: "pahlawannya" → "heronya". */
 const SUFFIX = { id: "nya" };
 
 /**
- * Thai writes no space between words: a Thai term has no word boundary to
- * look for, the letters before and after it are the next words. A pattern
- * starting or ending with Thai letters is matched without a boundary on that
- * side, so only longer, unambiguous Thai terms belong in the table.
+ * Thai has no spaces: a pattern starting or ending with Thai letters is matched without a boundary on that
+ * side, so only long, unambiguous Thai terms belong in the table.
  */
 const THAI = /\p{sc=Thai}/u;
 
@@ -660,11 +617,7 @@ function rulesFor(locale, scope) {
   return compiled.get(key);
 }
 
-/**
- * Applies a language's game vocabulary to a translated text. `scope` is
- * "messages" for the interface catalogue, "data" for game data and articles.
- * Languages without rules come back unchanged.
- */
+/** `scope`: "messages" for the interface catalogue, "data" for game data and articles. */
 export function applyGlossary(text, locale, scope = "data") {
   if (typeof text !== "string" || !RULES[locale]) return text;
   let output = text;
@@ -691,28 +644,16 @@ export function applyGlossary(text, locale, scope = "data") {
 // ── Hero names ─────────────────────────────────────────────────────
 
 /**
- * Hero names stay as the game writes them, in Latin letters, in every
- * language. The service transliterates them into Cyrillic or Thai ("Хуфра",
- * "คูฟรา"), or worse, translates them ("Moskov" becomes Moscow, "Sun" the
- * sun): pages would then name a hero differently from its own card.
- *
- * `names` maps each hero name to the service's rendering of the name alone
- * (cached like any text). A rendering that is a dictionary word in that
- * language is left out: replacing it would rename the sun, a lily or a jaw
- * in a hero's story. A name is only restored in a text whose source names
- * that hero, which keeps an unrelated word that happens to share the letters
- * untouched.
+ * Hero names stay in Latin letters: the service transliterates ("Хуфра") or translates them ("Moskov" →
+ * Moscow). Renderings that are dictionary words are left out, and a name is only restored where the source
+ * names that hero, so ordinary words are untouched.
  */
 const NOT_A_NAME = {
   ru: ["Alpha", "Atlas", "Aurora", "Chang'e", "Chip", "Jawhead", "Joy", "Lylia", "Moskov", "Saber", "Sun", "Uranus", "Yin"],
   th: ["Bane", "Chang'e", "Chip", "Franco", "Jawhead", "Moskov", "Nana", "Phoveus", "Ruby", "Sun", "Uranus", "Yve"],
 };
 
-/**
- * Russian declines names ("Хуфра", "Хуфры", "Хуфрой"): each rendering
- * matches with the case endings its last letter allows. Names ending in
- * -о, -и, -у, -э and the like do not decline.
- */
+/** Russian declines names: each rendering matches the case endings its last letter allows. */
 function russianForms(name) {
   const last = name.at(-1);
   const stem = name.slice(0, -1);
@@ -724,7 +665,6 @@ function russianForms(name) {
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-/** Compiled restorations for one language, from the name map. */
 export function nameRules(names, locale) {
   const skip = new Set(NOT_A_NAME[locale] ?? []);
   const rules = [];

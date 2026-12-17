@@ -1,12 +1,6 @@
 /**
- * Content checks shared by the smoke check (`scripts/smoke-check.mjs`) and the
- * browser spec (`tests/e2e/content.spec.ts`).
- *
- * A green HTTP status says nothing about what the page shows: a raw
- * `{placeholder}` in a title, an empty legal page or an untranslated label all
- * answer 200. The rules here read the HTML (or JSON) and say what is wrong, in
- * words a person can act on. Everything in this module is pure: no network, no
- * file system, so it can be unit tested.
+ * Pure content checks shared by `smoke-check.mjs` and `tests/e2e/content.spec.ts`: they read the HTML or
+ * JSON and say what is wrong (raw placeholders, empty pages, untranslated labels).
  */
 import { compareVersions } from "./patch-version.mjs";
 
@@ -22,35 +16,16 @@ const LATEST = ["fil", "th", "pt", "ru"];
 /** Placeholder left by a message that was not interpolated: `{plural}`, `{count}`. */
 export const PLACEHOLDER = /\{[A-Za-z_][A-Za-z0-9_]*\}/g;
 
-/**
- * Values that only a broken computation leaves on a page: a rate rendered from
- * a missing field (`NaN %`), an object printed as text, an unparsed date. The
- * hero pages showed `NaN %` in every rank bracket for two days, with a green
- * build, green tests and a green smoke check — hence this scan.
- */
+/** Values only a broken computation leaves on a page; `NaN %` once shipped past green builds and tests. */
 export const BROKEN_VALUE = /\[object Object\]|\bNaN\b|\bInvalid Date\b/g;
 
 /** Below this many words in the main content, a page is considered empty. */
 export const MIN_WORDS = 40;
 
 /**
- * Pages to check, as paths without the locale prefix (`""` is the home page).
- *
- * Static paths come from `src/lib/sitemap.ts`, and the runner checks they are
- * still listed in the sitemap (the union of the child sitemaps), so a moved route fails loudly instead of being
- * silently skipped. Entries with `discover` have no fixed path: the runner
- * picks one from the sitemap (compare pairs and patch versions change).
- *
- * Options:
- * - `locales`: languages to check the page in;
- * - `browser`: also opened in a real browser by the Playwright spec;
- * - `minWords`: minimum word count of the main content (default `MIN_WORDS`);
- *   the fixed text pages ask for more, so a page that renders only its
- *   heading fails;
- * - `allowedPlaceholders`: placeholders the page shows on purpose (the API
- *   documentation lists `/api/v1/heroes/{slug}`);
- * - `includes` / `excludes`: per locale, phrases the main content must (or
- *   must not) contain, matched as whole words.
+ * Pages to check, locale-less (`""` is home). Static paths must still be in the sitemap so a moved route
+ * fails loudly; `discover` entries pick a path from it. Options: `locales`, `browser` (Playwright too),
+ * `minWords`, `allowedPlaceholders`, and per-locale `includes`/`excludes` whole-word phrases.
  */
 export const PAGES = [
   { path: "", locales: ALL, browser: true },
@@ -202,10 +177,8 @@ export const PAGES = [
 export const MISSING_PAGE = "/en/smoke-check-missing-page";
 
 /**
- * Addresses whose status is the point of the check. Pagination lives in the
- * path, so a page that does not exist must be a 404 and not a server error:
- * a build once answered `NoFallbackError` on one of these. The old `.png`
- * name of a visual must still reach its `.webp` file.
+ * Status is the point: a missing paginated page must be a 404, not a server error, and old `.png` visual
+ * names must still reach their `.webp`.
  */
 export const EDGE_PATHS = [
   { path: "/fr/heroes/page/2", status: 200 },
@@ -234,9 +207,8 @@ export function decodeEntities(text) {
 }
 
 /**
- * Text a visitor sees: scripts, styles and templates dropped (the React
- * payload repeats every message, placeholders included), tags stripped,
- * entities decoded, whitespace collapsed.
+ * Visible text: scripts, styles and templates dropped (the React payload repeats every message), tags
+ * stripped, entities decoded, whitespace collapsed.
  */
 export function visibleText(html) {
   return decodeEntities(
@@ -271,7 +243,6 @@ export function extractTitle(html) {
   return found ? decodeEntities(found[1]).replace(/\s+/g, " ").trim() : null;
 }
 
-/** Content of `<meta name="description">`, decoded; null when there is none. */
 export function extractDescription(html) {
   for (const tag of String(html).match(/<meta\b[^>]*>/gi) ?? []) {
     if (!/\bname\s*=\s*["']description["']/i.test(tag)) continue;
@@ -281,29 +252,19 @@ export function extractDescription(html) {
   return null;
 }
 
-/** Value of `<html lang>`; null when missing. */
 export function extractLang(html) {
   const tag = String(html).match(/<html\b[^>]*>/i);
   const lang = tag?.[0].match(/\blang\s*=\s*["']([^"']*)["']/i);
   return lang ? lang[1] : null;
 }
 
-/**
- * Words as the language's word breaker sees them. Thai writes no space
- * between words and its vowel marks are not letters: counting runs of
- * letters gave a Thai page a meaningless figure, so the dictionary-based
- * segmenter does the counting.
- */
+/** The segmenter counts words properly in Thai, which has no spaces. */
 const WORDS = new Intl.Segmenter(undefined, { granularity: "word" });
 export const countWords = (text) => [...WORDS.segment(String(text))].filter((s) => s.isWordLike).length;
 
 const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-/**
- * A letter or digit that would make a match part of a longer word. Thai
- * letters do not count: Thai has no spaces, so "Retribution" or a Thai term
- * stands right against the Thai text around it.
- */
+/** Thai letters do not count: Thai has no spaces, so terms stand right against the surrounding text. */
 const WORD_CHAR = "[\\p{N}]|[^\\P{L}\\p{sc=Thai}]";
 
 /** Whether `phrase` appears in `text` as whole words ("Exquis" is not in "Exquisite"). */
@@ -311,12 +272,7 @@ export function containsPhrase(text, phrase) {
   return new RegExp(`(?<!${WORD_CHAR})${escapeRegExp(phrase)}(?!${WORD_CHAR})`, "u").test(text);
 }
 
-/**
- * Checks one rendered page. Returns the list of problems, empty when the
- * page is fine.
- *
- * @param {{ html: string, status: number, locale: string, page: object, expectedStatus?: number }} input
- */
+/** @param {{ html: string, status: number, locale: string, page: object, expectedStatus?: number }} input */
 export function inspectPage({ html, status, locale, page, expectedStatus = 200 }) {
   const problems = [];
   if (status !== expectedStatus) problems.push(`status ${status}, expected ${expectedStatus}`);
@@ -369,9 +325,8 @@ const isObject = (v) => typeof v === "object" && v !== null && !Array.isArray(v)
 export const API_LANES = ["Gold", "Jungle", "Mid", "Exp", "Roam"];
 
 /**
- * Non-HTML endpoints. `check` receives the parsed body (JSON) or the text,
- * and returns the list of problems. `placeholders: false` skips the
- * placeholder scan (llms.txt documents `{slug}` URL patterns on purpose).
+ * `check` gets the parsed JSON or the text. `placeholders: false` skips the placeholder scan (llms.txt
+ * documents `{slug}` patterns on purpose).
  */
 export const ENDPOINTS = [
   {
@@ -459,11 +414,7 @@ export const ENDPOINTS = [
   },
 ];
 
-/**
- * Child sitemaps `/sitemap.xml` must list, as `/sitemaps/<name>.xml`: same
- * names and order as `SITEMAPS` in `src/lib/sitemap.ts`
- * (tests/unit/smoke-check.test.mjs checks they match).
- */
+/** Same names and order as `SITEMAPS` in `src/lib/sitemap.ts` (checked by a unit test). */
 export const SITEMAP_CHILDREN = [
   "pages",
   "tier-lists",
@@ -486,12 +437,7 @@ export const MIN_SITEMAP_URLS = 1000;
 
 const SITEMAP_NAMESPACE = "http://www.sitemaps.org/schemas/sitemap/0.9";
 
-/**
- * Well-formedness problems of an XML document, for the flat documents a
- * sitemap is: balanced and properly nested tags, no stray `<` or unescaped `&`
- * in text, a single root. Not a full parser (no DTD, CDATA or comments, which
- * sitemaps do not use).
- */
+/** Well-formedness of a flat XML document like a sitemap; not a full parser (no DTD, CDATA, comments). */
 export function xmlProblems(xml) {
   const text = String(xml);
   const stack = [];
@@ -521,11 +467,7 @@ export function xmlProblems(xml) {
   return [];
 }
 
-/**
- * Structure problems of a sitemap document: well-formed, rooted at `root`
- * (`urlset` or `sitemapindex`) in the sitemaps.org namespace, every entry
- * (`url` or `sitemap`) holding exactly one absolute http(s) `<loc>`.
- */
+/** Rooted at `root` in the sitemaps.org namespace, each entry with exactly one absolute http(s) `<loc>`. */
 export function sitemapStructureProblems(xml, root) {
   const text = String(xml);
   const problems = xmlProblems(text);
@@ -546,7 +488,6 @@ export function sitemapStructureProblems(xml, root) {
   return [];
 }
 
-/** Child sitemap addresses listed by a sitemap index. */
 export function sitemapIndexLocs(xml) {
   return [...String(xml).matchAll(/<sitemap>[\s\S]*?<loc>\s*([^<\s]+)\s*<\/loc>[\s\S]*?<\/sitemap>/g)].map((m) =>
     decodeEntities(m[1]),
@@ -580,10 +521,7 @@ export function checkSitemapChild(xml) {
   return sitemapStructureProblems(xml, "urlset");
 }
 
-/**
- * Problems of the child sitemaps taken together (`{ name: paths }`): enough
- * URLs overall, and no URL listed by two children (or twice by one).
- */
+/** Enough URLs overall, and no URL listed twice across children. */
 export function checkSitemapUnion(pathsByChild) {
   const all = Object.values(pathsByChild).flat();
   const problems = all.length > MIN_SITEMAP_URLS ? [] : [`only ${all.length} URLs, expected more than ${MIN_SITEMAP_URLS}`];
@@ -622,9 +560,8 @@ const ESPORTS_DISCOVERY = {
 };
 
 /**
- * Turns the page table into concrete paths (locale-less) using the sitemap.
- * Returns `{ pages, problems }`: a static path missing from the sitemap, or a
- * discovery that finds nothing, is a problem.
+ * Concrete paths from the page table and the sitemap; a static path missing from it or an empty discovery
+ * is a problem.
  */
 export function resolvePages(paths, table = PAGES) {
   const english = new Set(paths.filter((p) => p === "/en" || p.startsWith("/en/")).map((p) => p.slice(3)));

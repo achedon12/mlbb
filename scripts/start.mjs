@@ -1,11 +1,6 @@
 /**
- * Starts the production build locally.
- *
- * `next start` does not work with `output: "standalone"`: the standalone
- * server expects static assets next to it, whereas Next leaves them
- * in `.next/static` and `public/`. In production, the Dockerfile does
- * that placement; this script reproduces it so a build can be
- * checked locally.
+ * Starts the production build locally: the standalone server expects static assets next to it, which
+ * the Dockerfile arranges in production and this script reproduces.
  */
 import { access, cp, readFile } from "node:fs/promises";
 import { spawn, spawnSync } from "node:child_process";
@@ -22,14 +17,7 @@ try {
 await cp(".next/static", `${ROOT}/.next/static`, { recursive: true });
 await cp("public", `${ROOT}/public`, { recursive: true }).catch(() => {});
 
-/**
- * Loads `.env.local`.
- *
- * The standalone server starts from `.next/standalone/`: it finds no
- * environment file there, and Next does not walk up to the project root.
- * So `.env.local` is read by hand for development; in production,
- * the container provides the variables.
- */
+/** The standalone server runs from `.next/standalone/` and does not find the root `.env.local`. */
 async function environmentLocal() {
   const variables = {};
   try {

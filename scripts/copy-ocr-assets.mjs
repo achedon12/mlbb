@@ -1,12 +1,6 @@
 /**
- * Copies the screenshot reader of the account value estimator into
- * `public/ocr/`: the Tesseract worker, its WebAssembly core (LSTM builds
- * only, one per CPU feature level; the browser downloads one) and the
- * compact English model. Served from the site itself, so the page needs no
- * third-party host and the image never leaves the browser.
- *
- * Runs before `dev` and `build`; the folder is not versioned, the versions
- * come from the lock file.
+ * Copies the Tesseract worker, cores and English model into `public/ocr/` so the estimator needs no
+ * third-party host and screenshots never leave the browser. Runs before `dev` and `build`.
  */
 import { copyFile, mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";

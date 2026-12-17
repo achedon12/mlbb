@@ -1,9 +1,5 @@
 /**
- * Site languages, for the Node scripts.
- *
- * The list lives in `src/i18n/config.ts` (`LOCALES`); the scripts cannot import
- * TypeScript, so they read the array literal from that file. Adding a language
- * there is then enough for the translate scripts to produce it.
+ * Site languages for the Node scripts, read from the `LOCALES` literal of `src/i18n/config.ts` (no TS import).
  */
 import { readFileSync } from "node:fs";
 
@@ -21,10 +17,8 @@ export function readLocales(source = readFileSync(CONFIG, "utf8")) {
 export const LOCALES = readLocales();
 
 /**
- * Target languages for a run: every language but the source, narrowed to
- * those named on the command line (`--locale id`, repeatable or comma
- * separated). A named language not yet in `LOCALES` is accepted: a new
- * language is translated before it is switched on in the config.
+ * Every language but the source, narrowed by `--locale`. Languages not yet in `LOCALES` are accepted so
+ * they can be translated before being switched on.
  */
 export function targetLocales(source, argv = process.argv.slice(2)) {
   const requested = [];

@@ -1,20 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- drawn by the image engine (satori), not a page: next/image has no place here. */
 /**
- * The README key art: a store-banner poster of MLBBDex, drawn with the share
- * images' pipeline (satori through `next/og`, the faces and pictures of
- * `src/lib/og/assets.ts`, the palette of `frame.tsx`) and finished with sharp
- * (sky, light rays, sparkles, vignette, JPEG).
- *
- *   npm run readme:poster
- *
- * Writes `.github/readme/poster.jpg` (1920 × 1080) and
- * `.github/readme/social-preview.jpg` (1280 × 640, GitHub's social preview),
- * both from the same composition: the social one is laid out on a 1920 × 960
- * canvas, its scene a little smaller, then scaled down.
- *
- * The heroes are picked by hand for their artwork (fan favourites and the
- * meta's leaders); their tier crest comes from the live tier list and every
- * figure of the strip from the game data, so a new run stays true.
+ * README key art (`.github/readme/poster.jpg` and the social preview) drawn with the share-image pipeline
+ * and finished with sharp. Figures and tier crests come from live data so a rerun stays true.
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -40,10 +27,7 @@ interface Cast {
   focus: number;
 }
 
-/**
- * Seats around Dex, back to front: x of the card's centre, top, size, tilt,
- * and how far back it sits (0 front, 1 farthest: blurred, darker).
- */
+/** Card seats back to front; `depth` 0 is front, 1 farthest (blurred, darker). */
 interface Seat {
   cx: number;
   top: number;
@@ -135,12 +119,7 @@ async function render(node: ReactNode, width: number, height: number): Promise<B
 const abs = (left: number, top: number, extra: Record<string, string | number> = {}) =>
   ({ position: "absolute", left, top, display: "flex", ...extra }) as const;
 
-/**
- * One hero card, as the site draws them: a bevelled frame of gold, the
- * artwork inside, the name in slanted capitals on a night fade, the tier
- * crest when the hero is at the top. Drawn flat, then tilted by sharp
- * (satori clips before it rotates).
- */
+/** Drawn flat, then tilted by sharp: satori clips before it rotates. */
 async function card(c: Cast, s: Seat, right: boolean): Promise<{ src: string; w: number; h: number }> {
   const { w, h } = s;
   const border = Math.round(w * 0.018) + 3;

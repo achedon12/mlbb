@@ -1,18 +1,6 @@
 /**
- * Game data synchronization.
- *
- * Everything the site shows about heroes, skins, items and patches is
- * extracted from the community wiki, which stores its data in Scribunto
- * modules — structured Lua tables, far more reliable to read than rendered
- * HTML.
- *
- *     npm run sync            data only
- *     npm run sync -- --images   data + visuals download
- *     npm run sync -- --patches  patch list and notes only (Fandom + Liquipedia)
- *     npm run sync -- --heroes   heroes, base stats and skills only
- *
- * The output is written to `src/data/game/`. Visuals go to `public/visuels/`,
- * versioned with the repository: the image build needs no access to the wiki.
+ * Game data sync from the community wiki's Scribunto modules (Lua tables, more reliable than HTML).
+ * Flags: --images, --patches, --heroes. Visuals are committed so the build needs no wiki access.
  */
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
@@ -68,24 +56,13 @@ import {
 } from "./measures.mjs";
 
 const WIKI = "https://mobilelegends.fandom.com/api.php";
-/**
- * Match statistics.
- *
- * The wiki describes the game but measures nothing. This community API exposes
- * the win, ban and pick rates reported by the game — the only verifiable
- * source for a ranking that is not an opinion.
- */
+/** The community API's win, ban and pick rates: the wiki measures nothing. */
 const STATS = ARENA;
 
 /** Number of patch notes whose full content is fetched. */
 const DETAILED_PATCHES = 12;
 const UA = "MLBB-sync/1.0 (https://mlbbdex.com; contact via github.com/achedon12)";
 const OUTPUT = "src/data/game";
-/**
- * Every request to the community API goes through this client: one request
- * per address and per run, answers cached on disk (a day for the measures,
- * longer for the catalogue), requests spaced out (see arena-client.mjs).
- */
 const arena = createArenaClient({ userAgent: UA, cacheDir: process.env.ARENA_CACHE_DIR || ".cache/arena" });
 process.on("exit", () => {
   if (arena.stats.network + arena.stats.cached > 0) console.log(arena.summary());
@@ -112,7 +89,6 @@ async function api(settings) {
         signal: AbortSignal.timeout(45000),
       });
       if (response.ok) return response.json();
-      // 429: give the service some breathing room before retrying.
       if (response.status === 429) await pause(3000 * attempt);
       else throw new Error(`HTTP ${response.status}`);
     } catch (error) {
@@ -182,24 +158,14 @@ function normalizeSkins(raw) {
   return byHero;
 }
 
-/**
- * An item effect as plain text. The module joins an item's two passives with
- * an "@" ("…for 2 seconds.@ Redemption: …"), a separator its own template
- * turns into a line break: here, the sentences simply follow each other.
- */
+/** The module joins an item's two passives with "@", which its template renders as a line break. */
 const effectText = (v) => plainValue(clean(v)?.replace(/\s*@\s*/g, " "));
 
 function normalizeItems(raw) {
   return Object.entries(raw)
     .filter(([, o]) => !empty(o?.name))
-    // The wiki module mixes in template rows that are not items: standalone
-    // effects ("Passive - Favor") and mechanic flags ("Throw Forbidden"). None
-    // has a price, stats or an effect of its own — that is what sets them
-    // apart from a real item.
-    // A shop item has a price, or at least stats. Anything with neither is an
-    // enchantment or an interaction toggle between heroes ("Allow Throw",
-    // "Passive - Favor"): the wiki keeps them in the same module, the site
-    // must not present them as items.
+    // The module mixes in non-items (standalone effects, toggles like "Throw Forbidden"): a real item has a
+    // price or at least stats.
     .filter(([, o]) => count(o.price) > 0 || !empty(o.bonus))
     .map(([, o]) => ({
       slug: slugify(o.name),
@@ -225,10 +191,8 @@ function normalizeItems(raw) {
 // ─────────────────────────────────────────────────────────────
 
 /**
- * What the wiki says of each file resolved during this run, by download URL:
- * its title, the SHA-1 and date of its current version, and whether it is a
- * provisional visual (see `isProvisionalFile`). `download` compares the
- * SHA-1 with the one of the last download to refresh replaced files.
+ * Wiki metadata (title, SHA-1, date, provisional) of each file resolved this run, by download URL;
+ * `download` compares the SHA-1 to refresh replaced files.
  */
 const fileInfo = new Map();
 
@@ -273,13 +237,7 @@ function recordFile(page) {
   return url;
 }
 
-/**
- * Resolves image URLs in batches.
- *
- * The wiki names visuals after the hero or skin identifier, the same
- * convention for both. Queries go out in batches of 50, the API limit for an
- * anonymous request.
- */
+/** Batches of 50, the API limit for anonymous requests. */
 async function urlsImages(credentials, variant) {
   const found = {};
 
@@ -305,15 +263,8 @@ async function urlsImages(credentials, variant) {
 }
 
 /**
- * Resolves wiki files referenced by their exact name.
- *
- * Hero visuals follow a numeric convention; items, emblems, talents and
- * spells are named after their English label. This function covers the
- * second case.
- *
- * `extension` is the extension of the **wiki's** page title, not of the local
- * file: the wiki catalogues almost everything under `File:....png`, whatever
- * the bytes it actually serves. `download` decides what to write on disk.
+ * Files by exact name (items, emblems, talents, spells). `extension` is the wiki page title's: the wiki
+ * names almost everything `.png` whatever bytes it serves.
  */
 async function urlsFiles(names, extension = "png") {
   const found = {};
@@ -343,32 +294,15 @@ async function urlsFiles(names, extension = "png") {
   return found;
 }
 
-/** True when the buffer already holds a WebP image (RIFF container). */
 function isWebp(data) {
   return data.length > 12 && data.toString("ascii", 0, 4) === "RIFF" && data.toString("ascii", 8, 12) === "WEBP";
 }
 
 /**
- * Downloads a visual, or refreshes it when the wiki replaced it.
- *
- * The wiki's full-size illustrations weigh up to 3 MB each, across 745 files:
- * as is, they add more than 200 MB to the repository and to every clone. They
- * are scaled down to a useful web width and converted to WebP, which cuts the
- * size by six with no visible difference on screen.
- *
- * Portraits and icons are already small and already WebP: the wiki names its
- * files `.png` but serves WebP bytes for most of them. Everything is stored
- * under a `.webp` name, so the file's name matches what is inside it and the
- * site sends the right `Content-Type`. The bytes are written untouched when
- * they are already WebP — re-encoding a lossy image only loses quality — and
- * converted otherwise, which is the case for the few icons that come from the
- * game's API rather than the wiki.
- *
- * A file already on disk is kept while the wiki's version is the one it was
- * made from (see `refreshDecision`): `manifest` records, per local path, the
- * wiki file and SHA-1 of the last download. Returns `ok` (new file),
- * `refreshed` (replaced by the wiki's newer version), `exists` (kept) or
- * `failed`.
+ * Downloads or refreshes a visual. Full-size artworks (up to 3 MB each) are scaled down and converted to
+ * WebP to keep the repo small. Everything is stored as `.webp` so the right `Content-Type` is sent; bytes
+ * already WebP are written untouched (re-encoding only loses quality). A file is kept while its manifest
+ * SHA-1 matches the wiki's. Returns `ok`, `refreshed`, `exists` or `failed`.
  */
 async function download({ url, path, optimize = false, width = 1280 }, manifest) {
   const current = fileInfo.get(url);
@@ -392,9 +326,7 @@ async function download({ url, path, optimize = false, width = 1280 }, manifest)
       const sharp = (await import("sharp")).default;
       output = await sharp(data).resize({ width, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
     } else if (path.endsWith(".webp") && !isWebp(data)) {
-      // 92 is generous for a 100x100 icon with an alpha channel: a quarter of
-      // the weight of the source PNG, and no visible difference at any size
-      // the site displays it.
+      // 92 for a 100x100 icon with alpha: a quarter of the PNG's weight, no visible difference.
       const sharp = (await import("sharp")).default;
       output = await sharp(data).webp({ quality: 92, alphaQuality: 100, effort: 6 }).toBuffer();
     }
@@ -416,16 +348,7 @@ async function download({ url, path, optimize = false, width = 1280 }, manifest)
   }
 }
 
-/**
- * Arranges visuals by hero.
- *
- * The site must not depend on any external URL: every image is copied
- * locally, under a readable path rather than the wiki's numeric identifier.
- *
- *     public/visuels/heros/khufra/portrait.webp
- *     public/visuels/heros/khufra/icone.webp
- *     public/visuels/heros/khufra/skins/782-desert-owl.webp
- */
+/** Local, readable paths for every hero visual: the site depends on no external URL. */
 function planVisuals(heroes, skins, portraits, icons) {
   const plan = [];
   const paths = {};
@@ -457,14 +380,6 @@ function planVisuals(heroes, skins, portraits, icons) {
   return { plan, paths };
 }
 
-/**
- * Arranges visuals that do not belong to a hero.
- *
- *     public/visuels/objets/blade-of-despair.webp
- *     public/visuels/emblemes/tank.webp
- *     public/visuels/talents/impure-rage.webp
- *     public/visuels/sorts/flicker.webp
- */
 function planFiles(urls, folder) {
   const plan = [];
   const paths = {};
@@ -478,13 +393,7 @@ function planFiles(urls, folder) {
   return { plan, paths };
 }
 
-/**
- * Emblems, talents and battle spells.
- *
- * The wiki exposes no data module for them: the list is declared here, and
- * every name was checked against an existing file. A name that stops existing
- * simply drops out of the visuals.
- */
+/** No wiki data module for these: the list is declared here. A name that stops existing simply drops out. */
 const EMBLEMS = [
   "Tank Emblem", "Fighter Emblem", "Assassin Emblem",
   "Mage Emblem", "Marksman Emblem", "Support Emblem",
@@ -518,24 +427,7 @@ const SPELLS = [
 // Skills and illustrations
 // ─────────────────────────────────────────────────────────────
 
-/**
- * Extracts skills and illustrations from a hero page.
- *
- * Two pieces of information the data modules do not carry:
- *
- * - the `{{Ability}}` template declares the **English name** of each skill,
- *   which is also the name of its icon on the wiki;
- * - the "Splash art" gallery lists the full-size illustrations of each skin,
- *   much larger than the shop portraits.
- */
-/**
- * Extracts the `{{Ability ...}}` templates of a page by counting braces.
- *
- * A regex would fail: the description nests other templates (`{{Scale}}`,
- * `{{ai}}`), and the template closes sometimes with "\n}}", sometimes with "}}"
- * stuck to the last field. Braces are therefore counted to find the real
- * closing, whatever the layout.
- */
+/** Braces are counted: descriptions nest templates and the closing `}}` layout varies, so a regex fails. */
 function templatesAbility(wikitext) {
   const results = [];
   const re = /\{\{Ability\b/gi;
@@ -564,13 +456,8 @@ function templatesAbility(wikitext) {
 }
 
 function extractFromPage(wikitext) {
-  // Skills are declared section by section, and each section holds only one
-  // — sometimes none. The search is therefore bounded between one heading and
-  // the next.
-  //
-  // Simply taking the `{{Ability}}` templates in text order would be wrong on
-  // two counts: a page mentions other heroes' skills, and a section without a
-  // template would pull up the one from the following section.
+  // Search bounded by section: a page mentions other heroes' skills, and a section without a template must
+  // not pull up the next section's.
   const events = [
     ...[...wikitext.matchAll(/^=+\s*(.+?)\s*=+\s*$/gm)].map((m) => ({
       position: m.index,
@@ -589,11 +476,8 @@ function extractFromPage(wikitext) {
         type: "skill",
         value: withoutTags(body.match(/\|?\s*name\s*=\s*(.+)/)?.[1] ?? "").trim() || undefined,
         description: description ? cleanDescription(description) : null,
-        // The icon file name, often different from the displayed name: the
-        // skill "Contract: Transform" has the image "Contract Transform"
-        // (without the colon, which file names lack). The whitespace after
-        // the "=" is limited to the line so the next field is not captured
-        // when the value is empty.
+        // Icon names drop punctuation ("Contract Transform"); whitespace after "=" stays on the line so an empty
+        // value does not capture the next field.
         image: body.match(/\|\s*image\s*=[ \t]*(.+)/i)?.[1]?.trim() || null,
         // Per-level figures, kept when the official sheet has none.
         cooldown: levelValues(body.match(/\|\s*cooldown\s*=[ \t]*(.+)/i)?.[1]),
@@ -608,8 +492,6 @@ function extractFromPage(wikitext) {
   for (const [i, e] of events.entries()) {
     if (e.type !== "heading" || !EXPECTED.includes(e.value)) continue;
 
-    // Move on to the next heading: whatever lies between the two belongs to
-    // this section.
     for (const next of events.slice(i + 1)) {
       if (next.type === "heading") break;
       if (next.value) {
@@ -625,12 +507,9 @@ function extractFromPage(wikitext) {
     }
   }
 
-  // Empty slots are kept: the position in the list carries the meaning
-  // (passive, skill 1, skill 2, ultimate).
+  // Empty slots kept: the position means passive, skill 1, skill 2, ultimate.
   const skills = EXPECTED.map((key) => bySection[key] ?? null);
 
-  // The "Splash art" gallery lists the full-size illustrations of each skin,
-  // much larger than the shop portraits.
   const illustrations = extractIllustrations(wikitext);
 
   return {
@@ -644,7 +523,6 @@ function extractFromPage(wikitext) {
   };
 }
 
-/** Walks through hero pages, in batches, to extract these two blocks. */
 async function heroPages(heroes) {
   const output = {};
 
@@ -682,19 +560,11 @@ async function heroPages(heroes) {
   return output;
 }
 
-/**
- * Measured ranks, in API order.
- *
- * `all` aggregates every match; the others isolate one bracket of the ladder,
- * from Epic to Mythic Glory. Rates and matchups really change from one bracket
- * to the next — Aamon's worst opponent is not the same in Epic and in Glory —,
- * hence one measurement per rank rather than a single average.
- */
+/** `all` plus one bracket per rank: matchups really differ between brackets. */
 const MEASURED_RANKS = ["all", "epic", "legend", "mythic", "honor", "glory"];
 
 /** Game identifier to slug table, from the same endpoint as the rest. */
 async function heroTableById(heroes) {
-  // Game identifier to slug table, from the same endpoint as the rest.
   let answer;
   try {
     answer = await arena.json(`${STATS}/heroes?size=200`, { required: true });
@@ -716,19 +586,12 @@ async function heroTableById(heroes) {
   return byId;
 }
 
-/**
- * JSON from an API address, or null if it does not answer. A transient error
- * (overload, timeout) deserves two more attempts, spaced out.
- */
+/** Null if the API does not answer after `attempts` tries. */
 function jsonFrom(url, attempts = 3) {
   return arena.json(url, { attempts });
 }
 
-/**
- * Writes evolution.json: daily series, one line per hero to keep diffs
- * readable. A hero the API did not serve keeps its previous measurements, and
- * the history accumulates from one synchronization to the next.
- */
+/** One line per hero for readable diffs. Unserved heroes keep their previous measurements. */
 async function writeEvolution(complementary) {
   const existing = await readJson(`${OUTPUT}/evolution.json`);
   const evolution = {
@@ -746,11 +609,7 @@ async function writeEvolution(complementary) {
   );
 }
 
-/**
- * `--evolution`: refreshes only teammates, trends and match durations, on
- * heroes already synchronized. Enough to fill in these measurements when the
- * API gave out during a full synchronization.
- */
+/** `--evolution`: refreshes teammates, trends and durations only, after an API outage during a full sync. */
 async function evolutionSingle() {
   const heroes = await readJson(`${OUTPUT}/heroes.json`);
   if (!Array.isArray(heroes) || heroes.length === 0) throw new Error("Run a full synchronization first.");
@@ -771,13 +630,8 @@ async function evolutionSingle() {
 }
 
 /**
- * `--measures`: the daily refresh of everything measured in ranked games —
- * ranking (win, ban and pick rates, per rank), counters, played builds, plus
- * teammates and trends — on heroes already synchronized, without rereading
- * the wiki. The weekly full sync still does the catalogue. Same merge rules
- * as `main`: a source that does not answer keeps the previous values, and a
- * hero it did not serve keeps his. Icons of talents or spells new to a build
- * are only downloaded by the full sync.
+ * `--measures`: daily refresh of ranked measures on already synced heroes, without the wiki. A source
+ * that does not answer keeps the previous values; new build icons wait for the full sync.
  */
 async function measuresDaily() {
   const heroes = await readJson(`${OUTPUT}/heroes.json`);
@@ -846,12 +700,7 @@ async function measuresDaily() {
   console.log(`  ${Object.keys(complementary.trends ?? {}).length} heroes with trends`);
 }
 
-/**
- * Skill combos recommended by the game, per hero: the API describes them in
- * English and refers to each skill by its identifier, which the hero sheet
- * (`skillsArena`, see fetchArenaSkills) turns into a name. The local icon is
- * used when the skill is recognized, otherwise the CDN one.
- */
+/** The API refers to skills by id, which the hero sheet turns into a name; local icon when recognized. */
 async function combosArena(heroes, skillsArena, skillsSite, icons) {
   const output = {};
   let silent = 0;
@@ -874,10 +723,7 @@ async function combosArena(heroes, skillsArena, skillsSite, icons) {
   return output;
 }
 
-/**
- * Writes combos.json, one line per hero. A hero the API did not serve keeps
- * its previous combos.
- */
+/** Unserved heroes keep their previous combos. */
 async function writeCombos(combos) {
   const all = { ...(await readJson(`${OUTPUT}/combos.json`)), ...combos };
   const rows = Object.keys(all)
@@ -887,10 +733,7 @@ async function writeCombos(combos) {
   return Object.keys(all).length;
 }
 
-/**
- * `--combos`: re-reads only combos, on heroes, skills and icons already
- * synchronized. No other file is rewritten.
- */
+/** `--combos`: re-reads combos only; no other file is rewritten. */
 async function combosOnly() {
   const heroes = await readJson(`${OUTPUT}/heroes.json`);
   if (!Array.isArray(heroes) || heroes.length === 0) throw new Error("Run a full synchronization first.");
@@ -910,13 +753,8 @@ const DAYS_DUOS = 30;
 const DUOS_IN_FLIGHT = 6;
 
 /**
- * Duos of each hero, for each rank: the five partners that raise its win rate
- * the most, the five that lower it the most, and the duo's rate per match
- * duration bracket (`/heroes/{h}/compatibility`).
- *
- * A hero's six ranks go out together, six requests in flight at most; each
- * retries twice (jsonFrom). An API silent for eight heroes in a row will not
- * come back before the end: what was gathered is kept.
+ * Duos per hero and rank (`/heroes/{h}/compatibility`). Six requests in flight at most; an API silent for
+ * eight heroes in a row will not come back, so what was gathered is kept.
  */
 async function duosArena(heroes, byId) {
   const output = {};
@@ -950,10 +788,7 @@ async function duosArena(heroes, byId) {
   return output;
 }
 
-/**
- * Writes duos.json, one hero per line. A hero or rank the API did not serve
- * keeps its previous measurement.
- */
+/** Unserved heroes or ranks keep their previous measurement. */
 async function writeDuos(duos) {
   const existing = (await readJson(`${OUTPUT}/duos.json`)).heroes ?? {};
   const all = mergeDuos(existing, duos ?? {});
@@ -961,10 +796,7 @@ async function writeDuos(duos) {
   return Object.keys(all).length;
 }
 
-/**
- * `--duos`: re-reads only duos, on heroes already synchronized. No other file
- * is rewritten. Heroes still without duos go first.
- */
+/** `--duos`: re-reads duos only; heroes still without duos go first. */
 async function duosOnly() {
   const heroes = await readJson(`${OUTPUT}/heroes.json`);
   if (!Array.isArray(heroes) || heroes.length === 0) throw new Error("Run a full synchronization first.");
@@ -977,14 +809,7 @@ async function duosOnly() {
   console.log(`  ${Object.keys(duos).length} heroes re-read, ${total} in duos.json`);
 }
 
-/**
- * Teammates, trends and rates per match duration, for each rank.
- *
- * The academy publishes, for each hero: the change in its win rate depending
- * on its teammate, its daily rates (win, ban, pick) over thirty days, and its
- * win rate per match duration bracket — enough to tell whether it matters
- * early or late in the match. Duration is measured on its main lane.
- */
+/** Teammate impact, 30-day daily rates and win rate per match duration (on the main lane), per rank. */
 async function teammatesAndTrends(heroes, byId) {
   const teammates = {};
   const trends = {};
@@ -1054,13 +879,8 @@ async function teammatesAndTrends(heroes, byId) {
 }
 
 /**
- * Actual counters, with win rates, for each rank.
- *
- * The academy exposes, for each hero, the win rate of all its opponents and,
- * above all, how that rate changes when they face it: `increase_win_rate`.
- * Negative, the opponent loses ground — the hero counters it; positive, the
- * opponent gains the upper hand. This yields counters backed by numbers, both
- * ways, where the written analysis covers only a handful of heroes.
+ * Counters backed by numbers: `increase_win_rate` is how an opponent's win rate moves against the hero
+ * (negative: the hero counters it).
  */
 async function actualCounters(heroes) {
   const byId = await heroTableById(heroes);
@@ -1075,7 +895,6 @@ async function actualCounters(heroes) {
       const opponents = Array.isArray(block?.sub_hero) ? block.sub_hero : [];
       if (opponents.length === 0) return null;
 
-      // Keep only known opponents, with their change.
       const notes = opponents
         .map((a) => ({
           slug: byId.get(a.heroid),
@@ -1083,16 +902,11 @@ async function actualCounters(heroes) {
         }))
         .filter((a) => a.slug && a.slug !== h.slug);
 
-      // `increase_win_rate` is the change in the hero's win rate in this duel:
-      // positive, it wins more → it counters the opponent; negative, it
-      // struggles. Sorted from most to least favorable.
       const byDelta = [...notes].sort((a, b) => b.delta - a.delta);
       const point = (a) => ({ slug: a.slug, advantage: Math.round(a.delta * 1000) / 10 });
 
       return {
-        // positive advantage: the hero is strong against this target.
         strong: byDelta.slice(0, 6).map(point),
-        // negative advantage: the hero struggles.
         weak: byDelta.slice(-6).reverse().map(point),
         winRate: block.main_hero_win_rate
           ? Math.round(block.main_hero_win_rate * 1000) / 10
@@ -1107,8 +921,7 @@ async function actualCounters(heroes) {
   const output = {};
 
   for (const [i, h] of heroes.entries()) {
-    // The six ranks of a hero go out together: the API takes nearly three
-    // seconds to answer, so in series the synchronization would last half an hour.
+    // The API takes ~3 s per answer: in series the sync would last half an hour.
     const results = await Promise.all(MEASURED_RANKS.map((rank) => countersOfRank(h, rank)));
     const byRank = {};
     MEASURED_RANKS.forEach((rank, j) => {
@@ -1127,19 +940,9 @@ async function actualCounters(heroes) {
 const API_LANES = { Gold: "gold", Exp: "exp", Mid: "mid", Jungle: "jungle", Roam: "roam" };
 
 /**
- * Builds actually played, per lane and per rank.
- *
- * The academy publishes, for each hero, lane and rank, the current builds with
- * their pick and win rates: three core items, the emblem, its three talents and
- * the spell. The three most played are kept. Items, talents and spells arrive
- * as identifiers: three API tables turn them into names, the very names that
- * link each choice to its visual.
- *
- * These builds carry only the core items. The full equipment exists only in
- * the guides players publish on the academy: for each lane and each rank, the
- * best-rated six-item guide from an author of that rank is kept, or failing
- * that from a higher rank. It is an opinion, not a measurement — the sheet
- * presents it as such.
+ * Top three played builds per lane and rank (core items, emblem, talents, spell), ids mapped to names.
+ * The full six-item build only exists in player guides: the best-rated one from an author of that rank
+ * (else higher) is kept, presented as an opinion, not a measurement.
  */
 async function buildsActual(heroes) {
   const table = async (path) => {
@@ -1300,11 +1103,8 @@ async function buildsActual(heroes) {
 // ─────────────────────────────────────────────────────────────
 
 /**
- * The ranking payload of a rank. The community API's firewall refuses this
- * endpoint (HTTP 403) to the cloud runners of the daily workflow, while it
- * answers the production server: the workflow then fetches it through the
- * server into RANKING_RELAY_DIR, read first. A missing or unreadable relayed
- * file falls back on the API itself.
+ * The API's firewall returns 403 to the workflow's cloud runners but not to the production server, so the
+ * workflow relays this payload through the server into RANKING_RELAY_DIR; falls back on the API.
  */
 async function rankingPayload(rank) {
   const relay = process.env.RANKING_RELAY_DIR;
@@ -1323,13 +1123,7 @@ async function rankingPayload(rank) {
   }
 }
 
-/**
- * Win, ban and pick rates, for each rank.
- *
- * This API's identifiers are not the wiki's: matching is done by name, after
- * converting both to the same slug format. A hero without a match is simply
- * ignored rather than attached at random.
- */
+/** API ids differ from the wiki's: matched by slugified name; unmatched heroes are ignored, not guessed. */
 async function ranking(heroes) {
   const known = new Set(heroes.map((h) => h.slug));
 
@@ -1358,7 +1152,6 @@ async function ranking(heroes) {
     return { rate, orphans };
   }
 
-  // Only six requests: they go out together.
   const results = await Promise.allSettled(MEASURED_RANKS.map(rateOfRank));
 
   // Without the all-ranks measurement, the tier list has no basis: fail, and
@@ -1375,13 +1168,7 @@ async function ranking(heroes) {
   return byRank;
 }
 
-/**
- * Relations between heroes: counters and synergies.
- *
- * The API exposes, for each hero, those it is strong against, those that give
- * it trouble, and those it combines with. Its identifiers are not the wiki's:
- * matching is done by name.
- */
+/** Counters and synergies; API ids differ from the wiki's, so matched by name. */
 async function relations(heroes) {
   const bySlug = new Map(heroes.map((h) => [h.slug, h]));
 
@@ -1394,7 +1181,6 @@ async function relations(heroes) {
 
   const records = answer?.data?.records ?? [];
 
-  // API identifier to site slug table, built from the names.
   const byId = new Map();
   for (const entry of records) {
     const name = entry?.data?.hero?.data?.name;
@@ -1464,10 +1250,7 @@ async function patches() {
   } while (run);
 
   /**
-   * The wiki publishes several pages for the same version: the official notes,
-   * the test server ones ("Advanced Server"), and sometimes a separate balance
-   * adjustment. Only the most authoritative is kept — showing "1.8.30" three
-   * times would tell nobody anything.
+   * Several wiki pages per version (official, Advanced Server, balance): only the most authoritative is kept.
    */
   const rank = (title) => {
     if (/advanced server/i.test(title)) return 2;
@@ -1497,11 +1280,7 @@ async function patches() {
   return [...byVersion.values()].sort((a, b) => compareVersions(b.version, a.version));
 }
 
-/**
- * Date of each detailed patch: the first revision of its wiki page, created
- * on release day or within a few days. It places patches on the rate
- * charts.
- */
+/** First revision of the wiki page, created on or near release day. */
 async function datePatches(detail) {
   for (const patch of Object.values(detail)) {
     try {
@@ -1521,14 +1300,7 @@ async function datePatches(detail) {
   }
 }
 
-/**
- * Full content of the most recent patch notes.
- *
- * The wiki is asked for its own HTML rendering rather than parsing wikitext,
- * then whatever only makes sense on the wiki is cleaned out. Only the latest
- * patches are fetched: all 249 pages would amount to several megabytes of
- * content nobody reads anymore.
- */
+/** Only the latest patches are fetched, rendered by the wiki then cleaned. */
 async function contentPatches(list) {
   const contents = {};
 
@@ -1545,9 +1317,7 @@ async function contentPatches(list) {
       const raw = data.parse?.text;
       if (!raw) continue;
 
-      // Two complementary reads: the HTML rendering for free-form sections
-      // (designers' note, battlefield), and the wikitext to extract hero
-      // adjustments as structured data — hero, type, diffs.
+      // HTML for free-form sections, wikitext for structured hero adjustments.
       let adjustments = [];
       try {
         const wt = await api({
@@ -1564,10 +1334,7 @@ async function contentPatches(list) {
 
       const { html } = cleanRender(raw, patch.link);
 
-      // The body is split into sections: the page renders some as is and
-      // replaces others — new heroes, adjustments — with a rich component. The
-      // new heroes' presentation is extracted and the HTML of sections taken
-      // over by a component is emptied, as there is no point keeping it.
+      // Sections taken over by a component (new heroes, adjustments) are emptied after extraction.
       const sections = splitSections(html);
       let introduced = [];
       const sectionsRendered = sections.map((s) => {
@@ -1587,7 +1354,6 @@ async function contentPatches(list) {
         toc: toc(html),
         sections: sectionsRendered,
         newHeroes: introduced,
-        // Hero adjustments mapped to slugs, to link to the hero pages.
         adjustments: adjustments.map((a) => ({ ...a, slug: slugify(a.name) })),
         balance: summary(adjustments),
       };
@@ -1606,16 +1372,9 @@ async function contentPatches(list) {
 const LIQUIPEDIA_CACHE = "scripts/patches-cache.json";
 
 /**
- * Patch list and notes, from both wikis.
- *
- * Liquipedia decides which patches exist, when each one was released and
- * which one is live: the Fandom wiki stopped at 2.2.16 and never listed the
- * hotfixes. The notes of the most recent patches come from the Fandom page
- * when there is one (it is what the site always showed), from Liquipedia's
- * otherwise; Liquipedia also fills the hero changes a Fandom page lacks. See
- * `liquipedia-patches.mjs` for the merge. Nothing already published is
- * dropped: a patch detailed before stays detailed, a source that does not
- * answer leaves the previous data in place.
+ * Patch list and notes from both wikis: Liquipedia decides which patches exist and their dates (Fandom
+ * stopped at 2.2.16, no hotfixes); notes prefer Fandom. Nothing published is dropped, and a source that
+ * does not answer leaves the previous data in place.
  */
 async function syncPatches() {
   const before = await readJson(`${OUTPUT}/patches.json`);
@@ -1699,7 +1458,6 @@ async function patchesOnly() {
 }
 
 
-/** Reads an already generated JSON, or an empty object if it does not exist yet. */
 async function readJson(path) {
   try {
     return JSON.parse(await readFile(path, "utf8"));
@@ -1708,22 +1466,16 @@ async function readJson(path) {
   }
 }
 
-/**
- * Official hero sheets, from the community API: Moonton's in-game text for
- * every skill (name, description, cooldown, cost, icon), every form included.
- * See `skills.mjs` for how they meet the wiki's.
- */
+/** Moonton's in-game text for every skill and form, via the community API (see `skills.mjs`). */
 async function fetchArenaSkills(heroes) {
   const output = {};
-  // The API also exposes a one-line tagline ("story"): it is collected along
-  // the way, without an extra query.
+  // The one-line tagline ("story") comes with the same answer.
   const taglines = {};
   // So are the lanes, in the game's order (see `withOfficialLanes`).
   const lanes = {};
 
   for (const [i, h] of heroes.entries()) {
-    // A transient error (an HTML error page instead of JSON) gets two more
-    // attempts: a hero left out falls back on the wiki's older text.
+    // A hero left out falls back on the wiki's older text.
     const data = (await jsonFrom(`${STATS}/heroes/${encodeURIComponent(h.name)}?lang=en`))?.data?.records?.[0]?.data?.hero?.data;
     const skills = officialSkills(data);
     if (skills.length > 0) output[h.slug] = skills;
@@ -1739,14 +1491,7 @@ async function fetchArenaSkills(heroes) {
   return { skills: output, taglines, lanes };
 }
 
-/**
- * Game modes, from the wiki.
- *
- * The "Game Modes" page lists the official battle modes in a gallery; each
- * mode has its own page, from which the introduction paragraph and the image
- * are taken. The community API does not cover modes: the wiki is the only
- * structured source.
- */
+/** Game modes from the wiki's "Game Modes" gallery and each mode's page (the API does not cover modes). */
 async function modesOfGame() {
   const gallery = await api({
     action: "parse",
@@ -1762,7 +1507,6 @@ async function modesOfGame() {
   }));
   if (entries.length === 0) return [];
 
-  // Images: a single request for all gallery files.
   const dataImg = await api({
     action: "query",
     titles: entries.map((e) => `File:${e.file}`).join("|"),
@@ -1775,17 +1519,12 @@ async function modesOfGame() {
       .map((p) => [p.title.replace(/^File:/, ""), p.imageinfo[0].url.split("/revision")[0]]),
   );
 
-  // A mode's introduction paragraph is taken from its page. The gallery link
-  // and the displayed label sometimes differ ("Arcade" vs "Arcade Mode");
-  // both are tried before giving up.
-  // Housekeeping sections, of no interest to a reader: they are skipped.
+  // Housekeeping sections, skipped.
   const IGNORED_SECTIONS = [
     "trivia", "gallery", "references", "navigation", "see also",
     "ranked mode subpages", "external links",
   ];
 
-  // The page is read once, as raw wikitext, to extract the introduction and
-  // the detailed sections.
   const content = async (title) => {
     try {
       const rep = await api({
@@ -1800,7 +1539,6 @@ async function modesOfGame() {
       const wt = page?.revisions?.[0]?.slots?.main?.["*"];
       if (!wt) return null;
 
-      // The introduction: whatever precedes the first section heading.
       const intro = wt.split(/\n==/)[0];
       const description = cleanLore(intro).find((p) => p.length > 40) ?? null;
 
@@ -1813,8 +1551,7 @@ async function modesOfGame() {
 
   const modes = [];
   for (const e of entries) {
-    // The gallery link and the displayed label sometimes differ
-    // ("Arcade" vs "Arcade Mode"): both are tried.
+    // Gallery link and label sometimes differ ("Arcade" vs "Arcade Mode"): both are tried.
     const c = (await content(e.page)) ?? (await content(e.name));
 
     modes.push({
@@ -1831,13 +1568,8 @@ async function modesOfGame() {
 }
 
 /**
- * Official rank emblems.
- *
- * The rank tiers (from Warrior to Epic, then the Mythic family) are stable and
- * coded on the site side; only the emblems are fetched here, from the wiki, to
- * stay fresh if their file changes. The Mythic sub-tiers (Honor, Glory,
- * Immortal) do not exist in the game table: their images are taken from the
- * wiki, where they are documented.
+ * Rank emblems from the wiki; tiers are coded on the site. Mythic sub-tiers are not in the game table, so
+ * their images come from the wiki too.
  */
 async function ranks() {
   const FILES = {
@@ -1879,10 +1611,7 @@ async function ranks() {
   return { images };
 }
 
-/**
- * Portraits of the Retribution trainer's monsters: the main image of their
- * wiki page. The 12-minute Lord reuses the 8-minute one.
- */
+/** The 12-minute Lord reuses the 8-minute one. */
 async function monsters() {
   const PAGES = { lord: "Lord", turtle: "Turtle", "purple-buff": "Thunder Fenrir", "orange-buff": "Molten Fiend" };
   const data = await api({
@@ -1908,11 +1637,7 @@ async function monsters() {
 // Released content
 // ─────────────────────────────────────────────────────────────
 
-/**
- * Slugs of the heroes the live game lists: the community API relays Moonton's
- * own hero list; Liquipedia's hero category stands in when the API does not
- * answer. Null when neither does: the release dates decide alone then.
- */
+/** From the API (Moonton's list), else Liquipedia's category; null when neither answers. */
 async function officialHeroes() {
   try {
     const answer = await jsonFrom(`${STATS}/heroes?size=200`);
@@ -1937,11 +1662,7 @@ async function officialHeroes() {
   return null;
 }
 
-/**
- * Skins of each hero's Liquipedia gallery (`Kagura/Gallery`), which follows
- * the live game: `{ slug: [{ name, type, availability }] }`. Null when
- * Liquipedia does not answer; a hero without a gallery page is left out.
- */
+/** `{ slug: [{ name, type, availability }] }`; null when Liquipedia does not answer. */
 async function liquipediaGalleries(heroes) {
   try {
     const output = {};
@@ -1971,11 +1692,7 @@ async function liquipediaGalleries(heroes) {
   }
 }
 
-/**
- * StarLight and Collector skins dated to their month, from the two wiki
- * pages `scripts/events.mjs` reads. When the wiki does not answer, the
- * calendar that script wrote last time.
- */
+/** Falls back on the calendar `events.mjs` wrote last time when the wiki does not answer. */
 async function seriesEntries(heroes) {
   const label = { starlight: "StarLight", collector: "Collector" };
   const entries = [];
@@ -1999,12 +1716,8 @@ async function seriesEntries(heroes) {
 }
 
 /**
- * Removes the visuals of what is no longer listed: the folder of a hero
- * that is not released (Dori's artwork, downloaded in November 2026), and
- * the portrait and artwork of a hidden skin, or of an artwork left out as
- * provisional with no live file to replace it. The data sync workflow
- * commits public/visuels with `git add -A`, deletions included. `planned`
- * holds every path this run wrote or kept: none of them is touched.
+ * Removes visuals of what is no longer listed (unreleased heroes, hidden skins, provisional artworks with
+ * no replacement). The workflow commits with `git add -A`; nothing in `planned` is touched.
  */
 async function pruneVisuals({ heroes, hidden, withdrawn, planned, manifest }) {
   const removed = [];
@@ -2029,10 +1742,7 @@ async function pruneVisuals({ heroes, hidden, withdrawn, planned, manifest }) {
 // Execution
 // ─────────────────────────────────────────────────────────────
 
-/**
- * Hero pages (wiki) and official sheets (API), merged slot by slot: see
- * `skills.mjs`. `matched` is the official skill of each slot, for its icon.
- */
+/** `matched` is the official skill of each slot, for its icon. */
 async function heroSkills(heroes, read = null) {
   if (!read) console.log("Reading hero pages…");
   const pages = read ?? (await heroPages(heroes));
@@ -2074,11 +1784,7 @@ async function heroSkills(heroes, read = null) {
 
 const LIQUIPEDIA_GAME_CACHE = "scripts/liquipedia-game-cache.json";
 
-/**
- * Corrects each hero's `stats` in place: Liquipedia's level-1 attributes and
- * the official patch notes over the Fandom module, field by field (see
- * `hero-stats.mjs`). Without Liquipedia, the patch notes still apply.
- */
+/** In place, field by field (see `hero-stats.mjs`); patch notes still apply without Liquipedia. */
 async function heroBaseStats(heroes, patchDetails) {
   const cache = await readJson(LIQUIPEDIA_GAME_CACHE);
   let pages = new Map();
@@ -2105,11 +1811,7 @@ async function heroBaseStats(heroes, patchDetails) {
   if (conflicts.length) console.warn(`  Liquipedia behind the patch notes (${conflicts.length}):\n    ${conflicts.join("\n    ")}`);
 }
 
-/**
- * `--heroes`: re-reads only the hero catalogue, base stats and skills (wiki,
- * official sheets, Liquipedia), on the patch notes already synchronized.
- * Writes `heroes.json`, `skills.json` and the English skills the site reads.
- */
+/** `--heroes`: re-reads the catalogue, base stats and skills on the already synced patch notes. */
 async function heroesOnly() {
   // Only the heroes already listed: a new or unreleased hero enters through
   // the full sync, which checks the official list.
@@ -2126,11 +1828,7 @@ async function heroesOnly() {
   console.log(`\nWritten to ${OUTPUT}/: heroes.json, skills.json, skills/en.json`);
 }
 
-/**
- * Marks the items out of the game (`removed: true`), from Liquipedia's status
- * and the official catalogue (see `items.mjs`), and reports the prices the
- * wiki and Liquipedia disagree on. Drops the wiki's raw `availability`.
- */
+/** Sets `removed: true` (see `items.mjs`), reports price gaps and drops the raw `availability`. */
 async function itemsInGame(items) {
   const official = await jsonFrom(`${STATS}/academy/equipment?size=500`);
   const names = official?.data?.records?.length ? officialItemNames(official.data.records) : null;
@@ -2176,8 +1874,6 @@ async function main() {
   console.log("Reading hero pages…");
   const pages = await heroPages(catalogue);
 
-  // Only released heroes are listed: the wiki documents announced ones
-  // ahead of time (Dori, "TBA", November 2026).
   console.log("Released heroes…");
   // The wiki often still says "TBA" on release day: Liquipedia has the date.
   await fillReleaseDates(catalogue);
@@ -2199,7 +1895,6 @@ async function main() {
       (unreleased.length ? `, left out: ${unreleased.map((h) => `${h.name} (${h.release ?? "no date"})`).join(", ")}` : ""),
   );
 
-  // Skins: the module, completed by the hero pages, kept to released ones.
   console.log("Skins…");
   const merged = mergeSkins({
     moduleSkins,
@@ -2231,10 +1926,8 @@ async function main() {
 
   const { skillsArena, taglines, finalSkills, matched } = await heroSkills(heroes, pages);
 
-  // ── Hero stories ───────────────────────────────────────────────────
-  // Two complementary sources: the API's one-line tagline and the wiki's long
-  // story (lore, narrative profile, trivia). A hero is only listed if it
-  // brings at least one of the two.
+  // ── Hero stories ──────────────────────────────────────────────────
+  // API tagline and wiki story; a hero needs at least one.
   const stories = {};
   for (const h of heroes) {
     const story = pages[h.slug]?.story ?? null;
@@ -2257,8 +1950,6 @@ async function main() {
     stats = await ranking(heroes);
     console.log(`  ${Object.keys(stats.all).length} heroes measured, ${Object.keys(stats).length} ranks`);
   } catch (error) {
-    // An unavailable statistics source must not fail the whole
-    // synchronization: the site falls back on the previous ranking.
     console.warn(`  statistics unavailable (${error.message}) — ranking unchanged`);
     stats = null;
   }
@@ -2331,13 +2022,9 @@ async function main() {
     ...heroes.map((h) => h.id),
     ...Object.values(skins).flat().map((s) => s.id),
   ];
-  // Two formats: the vertical portrait for hero pages and galleries, the
-  // square icon for compact lists.
   const portraits = await urlsImages(credentials, "portrait");
   const icons = await urlsImages(heroes.map((h) => h.id), "icon");
-  // A portrait or icon the wiki marks as provisional (test server, leak), or
-  // whose size is not the game's (a crop, a stretched copy, a thumbnail), is
-  // not the official file: the file already on disk, if any, stays as it is.
+  // Provisional or misshapen portraits and icons are not the official file: the one on disk, if any, stays.
   for (const [urls, kind] of [
     [portraits, "portrait"],
     [icons, "icon"],
@@ -2351,8 +2038,6 @@ async function main() {
 
   const { plan, paths } = planVisuals(heroes, skins, portraits, icons);
 
-  // Rank emblems copied locally, like everything else: no image served from an
-  // external host at runtime.
   for (const [key, url] of Object.entries(emblemsRanks.images)) {
     if (!url || url.startsWith("/")) continue;
     plan.push({
@@ -2364,15 +2049,11 @@ async function main() {
     emblemsRanks.images[key] = `/visuels/rangs/${key}.webp`;
   }
 
-  // Portraits of the Retribution trainer's monsters, same treatment.
   for (const [key, url] of Object.entries(await monsters())) {
     plan.push({ url, path: `public/visuels/monstres/${key}.webp`, optimize: true, width: 320 });
   }
 
-  // ── Mode visuals ───────────────────────────────────────────────────
-  // Like everything else, a mode's image is copied locally: the site must not
-  // depend on any external URL at runtime. The download is planned and the
-  // wiki URL is replaced with the local path in `modes.json`.
+  // ── Mode visuals ──────────────────────────────────────────────────
   for (const mode of modes) {
     if (!mode.image || mode.image.startsWith("/")) continue;
     plan.push({
@@ -2384,12 +2065,9 @@ async function main() {
     mode.image = `/visuels/modes/${mode.slug}.webp`;
   }
 
-  // ── Skill icons ────────────────────────────────────────────────────
-  // The icon file takes the name from the template's "image" field when it
-  // exists, often different from the displayed name ("Contract Transform" for
-  // the skill "Contract: Transform"); otherwise it falls back on the name.
-  // A slot renamed by the official sheet (a revamp) has a new icon: the wiki
-  // file of the old skill is not used for it.
+  // ── Skill icons ───────────────────────────────────────────────────
+  // The template's "image" field often differs from the name. A slot renamed by a revamp does not reuse the
+  // old skill's wiki icon.
   const fileIcon = (slug, i, name) => {
     const wiki = pages[slug]?.skills?.[i];
     return wiki?.name === name ? (wiki.image ?? name) : name;
@@ -2425,8 +2103,7 @@ async function main() {
           width: 128,
         });
       } else if (arena[i]?.icon) {
-        // Fallback: the official icon from the API CDN, copied locally like
-        // everything else — the site serves no image from an external host.
+        // Fallback: the API CDN's official icon, copied locally.
         const file = `${slugify(name)}.webp`;
         icons[name] = `/visuels/competences/${file}`;
         plan.push({
@@ -2437,7 +2114,6 @@ async function main() {
         });
         iconsArena += 1;
       } else if (visualsExisting[slug]?.[name]) {
-        // Neither wiki nor API: keep the icon resolved previously.
         icons[name] = visualsExisting[slug][name];
       }
     });
@@ -2454,12 +2130,8 @@ async function main() {
   const combos = await combosArena(heroes, skillsArena, finalSkills, visualsSkills);
   console.log(`  ${Object.keys(combos).length} heroes with combos`);
 
-  // ── Full-size illustrations ────────────────────────────────────────
-  // A gallery row whose file is provisional ("Thamuz (Lord Lava; unreleased
-  // revamp).jpg", "Masha Rogue Talon (Original).jpg") or altered (an edit, a
-  // crop) gives way to the live file it stands next to on the wiki, or to
-  // the hero's file under the usual name; a row showing another hero's
-  // artwork tries the hero's own first (see `candidateRows`).
+  // ── Full-size illustrations ───────────────────────────────────────
+  // Provisional or altered rows give way to live files (see `candidateRows`).
   const heroNames = heroes.map((h) => h.name);
   const nameBySlug = new Map(heroes.map((h) => [h.slug, h.name]));
   const rowsBySlug = Object.fromEntries(
@@ -2471,7 +2143,6 @@ async function main() {
   const namesIllustrations = [
     ...new Set(Object.values(rowsBySlug).flatMap((rows) => rows.map((r) => r.file))),
   ];
-  // Illustrations come as .jpg as well as .png: both are queried.
   const [toJpg, toPng] = await Promise.all([
     urlsFiles(
       namesIllustrations.filter((f) => f.endsWith(".jpg")).map((f) => f.replace(/\.jpg$/, "")),
@@ -2486,18 +2157,15 @@ async function main() {
 
   const hiddenNames = new Set(merged.hidden.map((h) => `${h.hero}:${normalizeNameSkin(h.name)}`));
   const illustrations = {};
-  // Artwork paths of a provisional file with no live file to replace it.
   const withdrawnIllustrations = [];
   let provisionalReplaced = 0;
   let unlisted = 0;
   for (const [slug, rows] of Object.entries(rowsBySlug)) {
     const bySkin = {};
-    // The illustration is stored under the data module's name, the one the
-    // hero page uses to find it, as soon as the caption matches it.
+    // Stored under the module's name, the one the hero page looks up.
     const namesModule = new Map(
       (skins[slug] ?? []).map((s) => [normalizeNameSkin(s.name), s.name]),
     );
-    // Skins one of whose artworks was set aside as provisional.
     const setAside = new Set(
       pages[slug].illustrations
         .filter(({ file }) => isProvisionalFile({ name: file }) || alteredArtwork({ name: file }))
@@ -2512,10 +2180,7 @@ async function main() {
         setAside.add(skin);
         continue;
       }
-      // The artwork of a skin left out as not released yet is not shown. A
-      // caption the catalogue does not know otherwise (another spelling,
-      // "Exoracial Executioner" for "Exoracial Executer", a painted variant)
-      // stays a lone artwork, under the caption's name.
+      // Unreleased skins' artworks are not shown; an unknown caption stays a lone artwork under its own name.
       if (hiddenNames.has(`${slug}:${normalizeNameSkin(skin)}`)) {
         unlisted += 1;
         continue;
@@ -2532,7 +2197,6 @@ async function main() {
         optimize: true,
       });
     }
-    // A provisional artwork with nothing to replace it is withdrawn.
     for (const skin of setAside) {
       const nameSkin = namesModule.get(normalizeNameSkin(skin)) ?? skin;
       if (!bySkin[nameSkin]) {
@@ -2574,10 +2238,7 @@ async function main() {
   const [visualsItems, visualsEmblems, visualsTalents, spellVisuals] =
     batches.map((l) => l.paths);
 
-  // Recent talents and spells missing from the wiki (Rupture, War Cry,
-  // Flameshot…): the API's official icon fills them in, copied locally like
-  // everything else. Without --images, only what is already on disk is
-  // referenced.
+  // Talents and spells missing from the wiki get the API's icon. Without --images, only files on disk count.
   for (const [type, icons, target] of [
     ["talents", iconsBuilds.talents, visualsTalents],
     ["sorts", iconsBuilds.spells, spellVisuals],
@@ -2604,7 +2265,6 @@ async function main() {
     const results = { ok: 0, refreshed: 0, exists: 0, failed: 0 };
     const refreshed = [];
 
-    // In small batches: fast enough, without saturating the wiki.
     for (let i = 0; i < plan.length; i += 8) {
       const batch = plan.slice(i, i + 8);
       const outcomes = await Promise.all(batch.map((v) => download(v, manifest)));
@@ -2641,12 +2301,9 @@ async function main() {
   const write = (name, data) =>
     writeFile(`${OUTPUT}/${name}.json`, JSON.stringify(data, null, 2) + "\n");
 
-  // Measurements (ranking, counters, synergies) are grouped in a single file.
-  // Each has its own availability: when a source does not answer, the
-  // previous value is kept rather than erased. The ranking also keeps its
-  // date, since it does not refresh at the same pace as the rest.
+  // A source that does not answer keeps its previous value; the ranking keeps its own date.
   const statsExisting = await readJson(`${OUTPUT}/statistics.json`);
-  // Per hero as well: a partial answer only replaces the heroes it served.
+  // A partial answer only replaces the heroes it served.
   const perHero = (name, next) => {
     const { merged, kept } = keepUnservedHeroes(statsExisting[name], next ?? {});
     if (next && kept.length) console.warn(`  ${name}: ${kept.length} heroes not served this run, previous values kept`);
@@ -2662,7 +2319,6 @@ async function main() {
     counters: perHero("counters", counters),
     builds: perHero("builds", builds),
     guides: perHero("guides", guides),
-    // Per hero: one the API did not serve keeps its teammates.
     teammates: { ...(statsExisting.teammates ?? {}), ...(complementary?.teammates ?? {}) },
     relations: links ?? statsExisting.relations ?? {},
   };
@@ -2670,27 +2326,19 @@ async function main() {
   // Name-by-slug table, shipped client-side without the rest of the catalog.
   const names = Object.fromEntries(heroes.map((h) => [h.slug, h.name]));
 
-  // Wiki markup that got through the cleanup ("[[", "{{", "|image=", "===")
-  // would show as is on the pages: every text about to be written is checked,
-  // and each leftover reported, so a new wiki template is noticed at the
-  // first sync rather than by a reader.
+  // Reports wiki markup that survived cleanup, so a new template is noticed at the first sync.
   reportMarkup({ heroes, skins, items, skills: finalSkills, modes, stories });
 
   await Promise.all([
-    // Catalogue
     write("heroes", heroes),
     write("skins", skins),
     write("items", items),
     write("skills", finalSkills),
-    // The files the site reads in English, and the translations' source:
-    // without them, a sync never reached the pages.
     write("items/en", items),
     write("skills/en", finalSkills),
     write("modes", modes),
     write("stories", stories),
-    // The English pages read `<dataset>/en.json`, the source every other
-    // language is translated from (`translate-data.mjs`): written here, from
-    // the wiki, so a sync reaches the pages instead of a frozen copy.
+    // English source every other language is translated from: written here so a sync reaches the pages.
     write("stories/en", stories),
     write("modes/en", modes),
     write("ranks", emblemsRanks),
@@ -2698,7 +2346,6 @@ async function main() {
     writeEvolution(complementary),
     writeCombos(combos),
     writeDuos(duos),
-    // All visual paths, grouped
     write("visuals", {
       heroes: paths,
       illustrations,
@@ -2708,10 +2355,8 @@ async function main() {
       talents: visualsTalents,
       spells: spellVisuals,
     }),
-    // Measurements and patches, grouped
     write("statistics", statistics),
     write("patches", { list: patchList, details: patchDetails }),
-    // Synchronization metadata
     write("sync", {
       date: new Date().toISOString(),
       source: "https://mobilelegends.fandom.com",
@@ -2722,8 +2367,6 @@ async function main() {
       rankings: stats ? Object.keys(stats.all).length : null,
       counters: counters ? Object.keys(counters).length : null,
       builds: builds ? Object.keys(builds).length : null,
-      // The wiki provides the catalog; Liquipedia the patch list and the
-      // notes the wiki lacks; the community API provides the measurements.
       sources: [
         "https://mobilelegends.fandom.com",
         "https://liquipedia.net/mobilelegends",

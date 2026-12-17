@@ -1,31 +1,15 @@
 /**
- * Game names in the translated game data that stay as the game writes them.
- *
- * The French client names ranks, modes, currencies and emblems in French, and
- * the site follows it (`content/fr/lore/GLOSSAIRE.md`, "Noms officiels"). Two
- * families are kept in English, in every language: the effect names of the
- * items ("Deter", "Lifebane"), which the service translated on one item
- * ("Dissuasion") and left in English on the next, and the Arcade sub-modes,
- * which it turned into "Boummandre" or "Échecs TD".
- *
- * Like the rest of the translation pipeline, it works on output: the cache
- * keeps what the service returned, so a rule changed here only needs a rerun.
+ * Game names kept as the game writes them in translated data: item effect names and Arcade sub-modes,
+ * which the service translated inconsistently. Applied on output.
  */
 
 // ── Item effects ───────────────────────────────────────────────────
 
-/**
- * An effect name opening a sentence of an item text: "Deter: When hit…",
- * "… for 3 seconds. Lifebane: Upon dealing damage…". One to five words, each
- * capitalised ("of" and "the" aside), then a colon and a space.
- */
+/** "Deter: When hit…": one to five capitalised words, then ": ". */
 const SOURCE_LABEL =
   /(?:^|(?<=[.!?)]\s+))([A-Z][\w'’&-]*(?:\s+(?:of|the|[A-Z][\w'’&-]*)){0,4}):\s/gu;
 
-/**
- * Labels that open a sentence the same way but are not names: "Cooldown: 60
- * seconds." Counted to pair the labels, translated like the prose.
- */
+/** Same shape but not names; counted to pair the labels. */
 const NOT_NAMES = new Set(["Cooldown", "Note", "Duration", "Range"]);
 
 /** The labels opening the sentences of an English item text, in order. */
@@ -36,11 +20,7 @@ export function effectNames(source) {
   return sourceLabels(source).filter((n) => !NOT_NAMES.has(n));
 }
 
-/**
- * The labels of a translated item text: what precedes a colon at the start of
- * the text or of a sentence, six words at most and no figure ("20 % :" is not
- * a name). Thai writes no full stop: there a label follows a space.
- */
+/** Up to six words and no figure before a colon; Thai has no full stop, so there a label follows a space. */
 function outputLabels(output) {
   const thai = /\p{sc=Thai}/u.test(output);
   const start = thai ? String.raw`(?:^|(?<=\s))` : String.raw`(?:^|(?<=[.!?)。]\s+))`;
@@ -55,11 +35,8 @@ function outputLabels(output) {
 }
 
 /**
- * `output` with the effect names of its English `source` put back: "Dissuasion :
- * lorsqu'il…" becomes "Deter : lorsqu'il…", the language's own spacing before
- * the colon kept. The labels are matched in order; when the translation does
- * not have as many as the source, only an opening one is restored, which
- * keeps a colon in the prose untouched.
+ * Puts the source's effect names back ("Dissuasion :" → "Deter :"), keeping the language's spacing. When
+ * label counts differ, only an opening one is restored.
  */
 export function restoreEffectNames(output, source) {
   if (typeof output !== "string" || !output) return output;
@@ -83,12 +60,7 @@ export function restoreEffectNames(output, source) {
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-/**
- * The effect names of the items, where the patch notes name them: after
- * "Unique Passive -", "Passive -" or "Active -" ("[Unique Passive - Deter]").
- * Elsewhere "Shield", "Gift" or "Magic" are ordinary words, so the pattern
- * only matches them there.
- */
+/** Only after "Unique Passive -", "Passive -" or "Active -": elsewhere "Shield" or "Gift" are plain words. */
 export function effectNamesPattern(names) {
   const list = [...new Set(names)]
     .filter((n) => n && n.length > 2)
@@ -97,11 +69,7 @@ export function effectNamesPattern(names) {
   return new RegExp(`(?<=\\b(?:Passive|Active)\\s?[-–]\\s?)(?:${list.join("|")})(?![\\p{L}\\p{N}])`, "gu");
 }
 
-/**
- * A heading of the form "Unique Passive - Lifebane" whose translation kept
- * the dash: the part after it goes back to the source's name ("Passif unique
- * - Dissuasion" becomes "Passif unique - Deter").
- */
+/** "Passif unique - Dissuasion" → "Passif unique - Deter". */
 export function restoreDashName(output, source) {
   if (typeof output !== "string") return output;
   const m = /^\s*(?:Unique\s+)?(?:Passive|Active)\s*[-–]\s*(.+?)\s*$/u.exec(String(source ?? ""));
@@ -113,27 +81,14 @@ export function restoreDashName(output, source) {
 
 // ── Arcade sub-modes ───────────────────────────────────────────────
 
-/**
- * Modes whose sections are named after the game's own sub-modes (Arcade's
- * "Mayhem", "Ravage", "Chess TD", "Boommander"): their titles stay as the
- * game writes them, in every language.
- */
+/** Sections named after Arcade sub-modes keep the game's titles. */
 export const MODES_NAMED_SECTIONS = new Set(["arcade-mode"]);
 
 /** Section titles of the other modes that keep the game's name, as the site already wrote "Draft Pick". */
 export const MODE_SECTION_NAMES = new Set(["Draft Pick"]);
 
-/**
- * Names of the Arcade sub-modes that are no ordinary word, protected in the
- * modes' prose too ("A fascinating competition called Boommander"). "Mirror",
- * "Survival" or "Arena" are words as well: only their section title keeps
- * them.
- */
+/** Sub-mode names that are no ordinary word, protected in prose too. */
 export const SUB_MODE_NAMES = ["Brawl&Mirror", "Boommander", "Chess TD", "Deathbattle", "Magic Chess", "Shadow Brawl", "Mayhem"];
 
-/**
- * The names the game data shields from the service: the sub-modes above.
- * Ranks, currencies and emblems have French names in the French client and
- * are left to the translation and the French proofreading.
- */
+/** Ranks, currencies and emblems have French names in the French client: left to translation and polish. */
 export const DATA_NAMES = [...SUB_MODE_NAMES];

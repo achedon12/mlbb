@@ -1,12 +1,6 @@
 /**
- * Heroes released since the last sync.
- *
- * The daily run only refreshes measures: without this check, a hero out on a
- * Wednesday waited for the next Monday (Dori, 16 December 2026). It compares
- * the live game's hero list with `heroes.json` and, when a released hero is
- * missing, tells the workflow to run the full sync the same day.
- *
- *     node scripts/new-heroes.mjs   prints them; `names=` in $GITHUB_OUTPUT
+ * Detects released heroes missing from `heroes.json` so the workflow runs the full sync the same day
+ * instead of waiting for the weekly one. Prints them and sets `names=` in $GITHUB_OUTPUT.
  */
 import { appendFile, readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
@@ -19,10 +13,7 @@ import { isReleasedHero, releaseStart, releaseState } from "./release.mjs";
 /** Hero names in an answer of the community API's hero list. */
 export const listedNames = (answer) => (answer?.data?.records ?? []).map((r) => r?.data?.hero?.data?.name).filter(Boolean);
 
-/**
- * Release dates Liquipedia gives these heroes: `Map name → text`. Empty when
- * it does not answer: a missing date then stays missing.
- */
+/** `Map name → text`; empty when Liquipedia does not answer. */
 export async function liquipediaReleaseDates(names, client = liquipedia) {
   const dates = new Map();
   if (!names.length) return dates;
@@ -44,10 +35,7 @@ const wikiDate = (text) =>
     ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(releaseStart(text))
     : text;
 
-/**
- * Gives a hero the wiki has not dated yet ("TBA", often for days after the
- * release) the date on Liquipedia. A hero already dated is left alone.
- */
+/** Fills Liquipedia's date for heroes the wiki still marks "TBA". */
 export async function fillReleaseDates(heroes, client = liquipedia) {
   const undated = heroes.filter((h) => releaseState(h.release) === "unknown");
   const dates = await liquipediaReleaseDates(undated.map((h) => h.name), client);

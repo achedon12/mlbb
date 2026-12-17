@@ -1,12 +1,6 @@
 /**
- * Plain text of a string that may carry HTML: wiki captions,
- * descriptions from the stats API.
- *
- * A single-pass regular expression replacement would let a nested tag
- * re-form (« <scr<b>ipt> » yields « <script> »). Here,
- * a character-by-character walk strips each tag, and starts over
- * until nothing changes: no « < » followed by a letter, « / »,
- * « ! » or « ? » ever gets out. A text angle bracket (« HP < 30 % ») stays.
+ * Strips tags by repeating a char-by-char pass until stable: a single regex pass lets a nested tag re-form
+ * (`<scr<b>ipt>`). A text angle bracket ("HP < 30 %") stays.
  */
 export function removeTags(text) {
   let previous;
@@ -37,13 +31,8 @@ function unPassage(text) {
 }
 
 /**
- * Wikitext without its HTML comments (`<!-- … -->`).
- *
- * Same trap as tags: removing comments in a single pass lets one re-form
- * from the pieces around a removed one (« <!<!---->-- x --> » yields
- * « <!-- x --> »). The text is scanned, then scanned again until nothing
- * changes. An unclosed comment runs to the end of the text, as MediaWiki
- * reads it.
+ * Repeated until stable for the same reason as tags (`<!<!---->-- x -->`). An unclosed comment runs to the
+ * end, as MediaWiki reads it.
  */
 export function removeComments(text) {
   let previous;

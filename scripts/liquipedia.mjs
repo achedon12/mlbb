@@ -1,14 +1,7 @@
 /**
- * Liquipedia MediaWiki API client, shared by the esports sync and the patch
- * list sync.
- *
- * The API terms (https://liquipedia.net/api-terms-of-use) are followed to the
- * letter: descriptive User-Agent with a contact, gzip, one request at a time,
- * two seconds between requests and thirty seconds between renders
- * (`action=parse`, and `expandtemplates`, treated the same way). The
- * throttle is per process: the scripts using this module share it.
- * Liquipedia content is licensed under CC BY-SA 3.0: every page showing it
- * credits it.
+ * Liquipedia API client shared by the esports and patch syncs. Follows the API terms: descriptive UA,
+ * gzip, one request at a time, 2 s between requests and 30 s between renders (`parse`, `expandtemplates`).
+ * The throttle is per process. Content is CC BY-SA 3.0 and must be credited.
  */
 export const API = "https://liquipedia.net/mobilelegends/api.php";
 export const WIKI = "https://liquipedia.net/mobilelegends/";

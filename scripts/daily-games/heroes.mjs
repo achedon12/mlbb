@@ -21,10 +21,7 @@ function genderOf(raw) {
   return g.startsWith("genderless") ? "none" : "";
 }
 
-/**
- * Heroes with the traits the games ask about, as `<field>.<key>` (fields and
- * keys of the MLBBdle roster, which also holds their labels).
- */
+/** Heroes with the traits the games ask about, as `<field>.<key>` of the MLBBdle roster. */
 export async function loadHeroes() {
   const read = async (f) => JSON.parse(await readFile(`src/data/game/${f}.json`, "utf8"));
   const [heroes, stories] = await Promise.all([read("heroes"), read("stories")]);

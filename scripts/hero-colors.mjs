@@ -1,22 +1,7 @@
 /**
- * Accent colour of each hero, taken from its official artwork and written to
- * `src/data/hero-colors.json` (outside `src/data/game/`, which only the sync
- * writes). The hero page tints its poster, its gauges and its focus rings
- * with it (`src/lib/hero-accent.ts`).
- *
- * The file is keyed by artwork path, not by hero: the page looks up the
- * colour of the artwork it actually shows, which has already gone through
- * `shownIllustrations` (`src/lib/listed.ts`). A withheld, altered or
- * provisional artwork may have a colour here, it is never read. Only the
- * first few artworks of each hero are measured: the page's poster is the
- * first one that passes the filter.
- *
- * The colour is the most present saturated hue of the artwork, weighted by
- * saturation and kept away from near-black and near-white pixels, so a dark
- * background or a sky does not win over the character. Its lightness is
- * clamped for contrast at runtime, not here: the raw colour stays the truth.
- *
- *   node scripts/hero-colors.mjs
+ * Accent colour per hero artwork, written to `src/data/hero-colors.json` and keyed by artwork path (the
+ * page looks up the artwork it actually shows). The most present saturated hue, ignoring near-black and
+ * near-white so backgrounds do not win; contrast is clamped at runtime.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -49,11 +34,7 @@ export function rgbToHsl(r, g, b) {
 
 const hex = (n) => Math.round(n).toString(16).padStart(2, "0");
 
-/**
- * Dominant accent of raw RGB pixels (`[r, g, b, r, g, b, …]`): the hue bucket
- * with the most weight, then the weighted mean colour of its pixels. `null`
- * when the image is grey all over.
- */
+/** Heaviest hue bucket, then the weighted mean colour of its pixels; `null` when all grey. */
 export function dominantAccent(pixels, channels = 3) {
   const buckets = new Map();
   for (let i = 0; i + 2 < pixels.length; i += channels) {

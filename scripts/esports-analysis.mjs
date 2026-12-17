@@ -1,14 +1,6 @@
 /**
- * Reading Liquipedia tournament pages (Mobile Legends).
- *
- * Everything comes from the wikitext, read with `action=query`: drafts are
- * entered by hand, game by game (`{{Map|t1h1=…|t1b1=…}}`), while the rendered
- * standings and statistics are computed by Liquipedia at display time. Redoing
- * those computations here avoids `action=parse`, which the API terms limit to
- * one request every 30 seconds.
- *
- * Pure module: no request, so it can be tested on small excerpts. Network and
- * cache live in `esports.mjs`.
+ * Pure reading of Liquipedia tournament wikitext. Standings and stats are recomputed here to avoid
+ * `action=parse`, which the API terms limit to one request per 30 s.
  */
 import { removeComments, removeTags } from "./tags.mjs";
 
@@ -17,11 +9,8 @@ import { removeComments, removeTags } from "./tags.mjs";
 // ─────────────────────────────────────────────────────────────
 
 /**
- * A comment right before a bracket match (`<!-- Semifinals -->`) is often the
- * only place where the page names the round: the rendered name comes from the
- * bracket template, absent from the wikitext. It becomes a pseudo-parameter
- * before the other comments are dropped — including `prizepoolusd=…-->` left
- * commented out, which must not be read.
+ * A comment right before a bracket match (`<!-- Semifinals -->`) is often the only place naming the round:
+ * it becomes a pseudo-parameter before other comments (e.g. a commented-out `prizepoolusd=`) are dropped.
  */
 export function prepare(raw) {
   const marked = raw.replace(
@@ -88,10 +77,7 @@ function topLevelEquals(text) {
   return -1;
 }
 
-/**
- * Parameters of a template, in page order: named ones (lowercase key) and
- * positional ones. A `|` inside a nested template or link splits nothing.
- */
+/** Template parameters in page order; a `|` inside a nested template or link splits nothing. */
 export function params(body) {
   const parts = [];
   let depth = 0;
@@ -141,8 +127,6 @@ export function plainText(value) {
     t
       .replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1")
       .replace(/\[https?:\/\/\S+\s+([^\]]*)\]/g, "$1")
-      // A line break separates words: it becomes a space before the other
-      // tags go.
       .replace(/<br\s*\/?>/gi, " "),
   )
     .replace(/'{2,}/g, "")
@@ -204,11 +188,7 @@ export function readInfobox(text) {
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 
-/**
- * Offsets of the time zones written in match dates. An ambiguous abbreviation
- * (CST, IST, BST) is left out: the date then stays without a time rather than
- * being wrong.
- */
+/** Ambiguous abbreviations (CST, IST, BST) are left out: no time rather than a wrong one. */
 const TIME_ZONES = {
   UTC: 0, GMT: 0, CET: 1, CEST: 2, EET: 2, EEST: 3, MSK: 3, TRT: 3, AST: 3, GST: 4,
   MMT: 6.5, ICT: 7, WIB: 7, SGT: 8, MYT: 8, PHT: 8, PHST: 8, HKT: 8, WITA: 8, JST: 9, KST: 9,
@@ -230,11 +210,7 @@ export function readDate(value) {
   return new Date(ms).toISOString().replace(/\.000Z$/, "Z");
 }
 
-/**
- * A player named in a substitution: `Name`, or `{{Opponent|Name|link=Page}}`
- * / `{{OpponentPlayer|…}}`. `link` is the player's page when the shown name
- * differs from it.
- */
+/** `Name` or `{{Opponent|Name|link=Page}}`; `link` is set when the page differs from the shown name. */
 export function readPlayerRef(value) {
   if (!value) return null;
   const b = blocks(value)[0];
@@ -247,10 +223,7 @@ export function readPlayerRef(value) {
   return name ? { name, link: plainText(p.named.get("link") ?? "") || null } : null;
 }
 
-/**
- * Players swapped for one match: `{{Substitution|in=…|out=…|games=2}}`. The
- * games, when listed, are the only ones the swap applies to.
- */
+/** `{{Substitution|in=…|out=…|games=2}}`: listed games are the only ones the swap applies to. */
 function readSubstitutions(value) {
   return find(value ?? "", ["substitution"])
     .map((b) => {
@@ -308,11 +281,7 @@ const integer = (v) => {
   return Number.isFinite(n) ? n : null;
 };
 
-/**
- * One match: its two teams, its games and its winner. The score comes from
- * the games won; a hand-entered score (forfeit "W"/"FF") or an explicit
- * `winner` takes precedence.
- */
+/** A hand-entered score (forfeit "W"/"FF") or explicit `winner` takes precedence over games won. */
 export function readMatch(body) {
   const p = params(body).named;
   const opponents = [readOpponent(p.get("opponent1")), readOpponent(p.get("opponent2"))];
@@ -362,11 +331,7 @@ export function readMatch(body) {
 // Round, group and stage labels
 // ─────────────────────────────────────────────────────────────
 
-/**
- * An English label of the page ("Upper Bracket QFs", "Week 3", "Group A")
- * mapped to a translatable key. An unknown label returns `null`: the page then
- * shows the source text as is.
- */
+/** Page label ("Upper Bracket QFs", "Week 3") mapped to a translatable key, or null to show it as is. */
 export function sourceLabel(text) {
   if (!text) return null;
   let t = text.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
@@ -409,7 +374,6 @@ export function stageKey(name) {
   return STAGES.find(([, pattern]) => pattern.test(name.trim()))?.[0] ?? null;
 }
 
-/** Display order of the stages: the order they are played in. */
 export const STAGE_ORDER = STAGES.map(([key]) => key);
 
 // ─────────────────────────────────────────────────────────────
@@ -456,11 +420,8 @@ function readPerson(body) {
 }
 
 /**
- * Rosters of the `{{TeamParticipants}}` sections: every player of each team,
- * in page order, staff left out. Liquipedia lists the five starters first, in
- * lane order (EXP, jungle, mid, gold, roam): the order the drafts enter their
- * heroes in, `t1h1` to `t1h5`. A team listed in several sections (wildcard,
- * then main event) is merged.
+ * Team rosters from `{{TeamParticipants}}`, staff left out. Starters come first in lane order, the
+ * order drafts enter heroes (`t1h1`..`t1h5`). A team listed in several sections is merged.
  */
 export function readParticipants(text) {
   const teams = new Map();
@@ -520,10 +481,8 @@ function readContainer(block) {
     return { kind: "list", title, matches };
   }
   /*
-   * Bracket: the round name comes from an `RxMyheader` parameter (what the
-   * rendered page shows) or else from a comment. It applies to its match and
-   * to the following matches of the same round: `R1M5header` opens the lower
-   * bracket inside round 1.
+   * Round name from `RxMyheader` or else a comment; it carries over to the following matches of the
+   * round (`R1M5header` opens the lower bracket inside round 1).
    */
   const explicit = new Map();
   for (const [key, value] of p.order) {
@@ -551,10 +510,7 @@ function readContainer(block) {
   return { kind: block.name === "bracketgrouptoggle" ? "group" : "bracket", title, matches };
 }
 
-/**
- * Everything a page brings: infobox, standings tables and matches grouped by
- * container. Serializable result, cached per revision.
- */
+/** Infobox, standings and matches of a page; serializable, cached per revision. */
 export function analyzePage(raw) {
   const text = prepare(raw);
   return {
@@ -583,10 +539,8 @@ export const normalizeName = (name) =>
   name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
 
 /**
- * Name entered in a draft ("guin", "yss") → site slug. The alias first goes
- * through Liquipedia's own table, then the name is compared with ours without
- * punctuation ("Yi Sun-shin", "X.Borg"). An unknown name is counted apart, to
- * be reported rather than guessed.
+ * Draft name ("guin", "yss") → site slug, via Liquipedia's alias table then a punctuation-free
+ * comparison. Unknown names are counted to be reported, not guessed.
  */
 export function createHeroResolver(aliases, siteHeroes) {
   const byName = new Map(siteHeroes.map((h) => [normalizeName(h.name), h.slug]));
@@ -615,10 +569,8 @@ export const teamKey = (name) => name.toLowerCase().replace(/_/g, " ").replace(/
 // ─────────────────────────────────────────────────────────────
 
 /**
- * Standings of a table, recomputed from the page's results: series won, then
- * lost, then game differential when the page counts it. Two teams tied on all
- * of these share the rank; the head-to-head that Liquipedia applies next is
- * not redone.
+ * Standings recomputed from results (series won, lost, game diff). Liquipedia's head-to-head
+ * tiebreak is not redone: fully tied teams share the rank.
  */
 export function rankStandings(table, matches, teamName) {
   const rows = table.teams.map((t) => ({ team: teamName(t.name), teamZone: t.zone, series: [0, 0], games: [0, 0] }));
@@ -661,11 +613,7 @@ export function rankStandings(table, matches, teamName) {
 /** Played games whose draft is entered: the basis of every hero statistic. */
 export const hasDraft = (g) => g.winner !== null && g.picks[0].length + g.picks[1].length > 0;
 
-/**
- * Picks, bans, wins and losses per hero. A hero cannot be both picked and
- * banned in the same game, so presence (picks + bans over games) stays under
- * 100%.
- */
+/** A hero cannot be both picked and banned in one game, so presence stays under 100%. */
 export function heroCounts(matches, resolve) {
   const counts = new Map();
   const row = (slug) => {
@@ -746,10 +694,8 @@ export function bracketRounds(container, teamName) {
 }
 
 /**
- * Champion of a tournament: winner of the last match of the last bracket, when
- * it is a final (grand final, or a final outside a lower bracket). Nothing
- * otherwise — the final placements of the page are computed by Liquipedia, not
- * entered.
+ * Winner of the last match of the last bracket when it is a final; Liquipedia computes placements at
+ * render time, so nothing otherwise.
  */
 export function findChampion(stages) {
   const last = stages.at(-1);
@@ -764,11 +710,7 @@ export function findChampion(stages) {
   return null;
 }
 
-/**
- * A tournament from its analyzed pages: stages (standings and brackets), hero
- * counts, latest drafts. `stages`: subpages in playing order,
- * `{ title, key, page, analysis }`.
- */
+/** `stages`: subpages in playing order, `{ title, key, page, analysis }`. */
 export function buildTournament(stages, { resolve, lookup = resolve, teamName, drafts = 10 }) {
   const all = [];
   const out = [];
@@ -834,18 +776,9 @@ export function slugify(text) {
 }
 
 /**
- * Who played each game of a tournament.
- *
- * The drafts give heroes only: `t1h1` to `t1h5`, in the lane order of the
- * team's roster. Liquipedia links a hero to a player the same way: the five
- * starters of the `{{TeamParticipants}}` roster, in order, adjusted by the
- * substitutions the match lists (for every game, or the games it names). A
- * player brought in who is not on the roster takes the slot of the player
- * named `out`, or else of the starter of the same lane.
- *
- * `playerId` turns `{ name, link }` into a stable id (the page title, after
- * redirects). Returns the rosters (players with their id) and every played
- * match with its lineups: on the match, and on a game only when it differs.
+ * Who played each game. Drafts only give heroes in roster lane order; like Liquipedia, heroes map to the
+ * roster's five starters adjusted by the match's substitutions (an outside sub takes the `out` player's
+ * slot, else the same lane's). Lineups sit on the match, and on a game only when they differ.
  */
 export function buildLineups(stages, participants, { teamName, lookup, playerId }) {
   const rosters = new Map();
@@ -935,10 +868,8 @@ function slugger(fallback) {
 }
 
 /**
- * Players, teams and matches of every tournament, ids replaced by slugs.
- * `entries`: `{ tournament, rosters, matches }` from the oldest tournament to
- * the latest, so a player's shown name is the latest one. `pages`: player
- * page titles that exist on Liquipedia, to link to.
+ * `entries` go from oldest to latest tournament so a player's shown name is the latest one.
+ * `pages`: player pages that exist on Liquipedia.
  */
 export function assembleProData(entries, pages) {
   const playerSlug = slugger("player");

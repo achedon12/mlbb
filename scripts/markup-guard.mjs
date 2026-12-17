@@ -1,12 +1,6 @@
 /**
- * Wiki markup left in synced text.
- *
- * The cleanup in `wikitext.mjs` turns links, templates, headings and tables
- * into plain text. When the wiki starts using a template it does not know,
- * the raw markup reaches the pages: "wants name=Lunox|image=Lunox to join
- * him", "=== Duke of Shards ===" in the middle of a story, "Resource#Rage/
- * Indicator|None" as a hero's resource. This module finds such leftovers in
- * any data tree, so the sync reports them the day they appear.
+ * Finds raw wiki markup left in synced text (an unknown template, a stray heading) so the sync reports it
+ * the day it appears.
  */
 
 /** Each kind of leftover, with the pattern that betrays it. */
@@ -35,11 +29,7 @@ export function markupIn(text) {
 /** Fields that hold identifiers or addresses, never text shown to a reader. */
 const NOT_TEXT = new Set(["slug", "id", "image", "icon", "url", "href", "path", "file"]);
 
-/**
- * Every leftover in a data tree: `{ path, kinds, excerpt }`, the path written
- * like `.aamon.lore[1]`. Strings that are addresses (`https://…`, `/visuels/…`)
- * are skipped.
- */
+/** `{ path, kinds, excerpt }` per leftover, path like `.aamon.lore[1]`. URL-like strings are skipped. */
 export function findMarkup(tree, path = "") {
   const found = [];
   const walk = (value, at, key) => {
@@ -61,12 +51,7 @@ export function findMarkup(tree, path = "") {
   return found;
 }
 
-/**
- * Reports the leftovers of several datasets (`{ name: tree }`): a count per
- * dataset and its first examples. In GitHub Actions each dataset with
- * leftovers becomes a warning annotation on the run, visible without opening
- * the log. Returns the total, so a caller can decide to fail.
- */
+/** Count and examples per dataset; in GitHub Actions each becomes a warning annotation. Returns the total. */
 export function reportMarkup(datasets, { warn = console.warn, examples = 5, annotate = Boolean(process.env.GITHUB_ACTIONS) } = {}) {
   let total = 0;
   for (const [name, tree] of Object.entries(datasets)) {

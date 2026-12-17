@@ -1,14 +1,6 @@
 /**
- * Translation of a wiki HTML fragment, markup intact.
- *
- * Translation works on text runs (texts and inline tags: links, bold,
- * italic…) rather than node by node: a sentence split by a link would
- * translate into disconnected pieces. Inline tags are replaced with
- * markers the translator preserves, then put back in place. If the
- * markers come back incomplete or out of order, the run falls back to
- * text-by-text translation: less fluent, but the markup cannot be
- * broken. Numbers, attributes and structure never go through the
- * translator.
+ * Translates wiki HTML by text runs with inline tags as markers, so links do not split sentences. If
+ * markers come back wrong, falls back to text-by-text: less fluent, but markup cannot break.
  */
 import { parse } from "node-html-parser";
 
@@ -105,12 +97,7 @@ function process(nodes, t) {
   return html;
 }
 
-/**
- * Translates the text of an HTML fragment. `t` receives a text (markers included)
- * and returns its translation, or the text itself if it has none: the fragment
- * then comes out unchanged. Passing a `t` that collects its inputs yields the list
- * of texts to translate.
- */
+/** `t` returns the text itself when it has no translation; a collecting `t` lists the texts to translate. */
 export function translateHtml(html, t) {
   if (!html) return html;
   return process(parse(html, { comment: true }).childNodes, t);

@@ -1,13 +1,7 @@
 #!/usr/bin/env node
 /**
- * Smoke test of the live site: the key pages answer, render a full page, and
- * carry no error screen; a sample of the sitemap does too.
- *
- *   node scripts/smoke.mjs [base]      (default https://mlbbdex.com)
- *
- * Exits 1 with a "::error::" line per failure (GitHub then emails the owner),
- * 0 when everything answered. Read-only: GET requests only, a pause between
- * them, and nothing that needs a login.
+ * Smoke test of the live site: `node scripts/smoke.mjs [base]`. Read-only GETs, paced.
+ * Prints a "::error::" line per failure so GitHub emails the owner.
  */
 
 const BASE = (process.argv[2] ?? "https://mlbbdex.com").replace(/\/$/, "");

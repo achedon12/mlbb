@@ -1,27 +1,10 @@
 /**
- * Hero and item infoboxes from Liquipedia: base stats, item price and status.
- *
- * Liquipedia's editors update the `{{Infobox hero}}` attributes after each
- * patch, where the Fandom data module (`Module:Hero/data`) stopped following
- * them: in November 2026 the site applied 15 of the 117 attribute changes of
- * the 2026 patch notes, Liquipedia 93. Its item pages also say which items
- * left the game (`status=Removed`).
- *
- * Requests go through `liquipedia.mjs`, which follows the API terms
- * (identified User-Agent, one request every two seconds or more, gzip). Only
- * `action=query` is used: the revision ids of every page in batches of 50,
- * then the wikitext of the pages whose revision changed since the last run.
- * The cache keeps the parsed fields only, so a run where nothing changed
- * costs three or four requests.
+ * Hero and item infoboxes from Liquipedia, whose attributes are kept up to date unlike the Fandom module.
+ * Only `action=query` through `liquipedia.mjs`; only pages whose revision changed are re-read.
  */
 
 export const CACHE_VERSION = 1;
 
-/**
- * Top-level fields of the first `{{<name> ...}}` template, by counting braces
- * and brackets: values nest other templates (`{{Recipe ...}}`) and links whose
- * pipes are not field separators.
- */
 /** Removes wiki comments, again until none is left. */
 function withoutComments(text) {
   let prev;
@@ -33,6 +16,7 @@ function withoutComments(text) {
   return s;
 }
 
+/** Top-level fields of the first `{{<name> ...}}` template; braces counted since values nest templates. */
 export function infoboxFields(text, name) {
   const start = String(text ?? "").search(new RegExp(`\\{\\{\\s*${name}\\b`, "i"));
   if (start < 0) return null;
@@ -73,9 +57,7 @@ export function plainNumber(value) {
 }
 
 /**
- * Level-1 attributes of `{{Infobox hero}}`, under the field names of
- * `heroes.json` (those of the Fandom module). Liquipedia has no level-15
- * values: they are rebuilt from the growth (see `hero-stats.mjs`).
+ * Level-1 attributes under the `heroes.json` field names; level 15 is rebuilt from growth (`hero-stats.mjs`).
  */
 const HERO_FIELDS = {
   hp: "hp1",
@@ -109,12 +91,7 @@ export function itemFromInfobox(text) {
   };
 }
 
-/**
- * Parsed infoboxes of `titles`, through the cache. `kind` names the cache
- * section ("heroes", "items"), `parse` turns a wikitext into the stored value.
- * Returns a Map title → { title (as on the wiki), revid, data }, without the
- * pages Liquipedia does not have.
- */
+/** Map title → { title, revid, data } through the cache, without the pages Liquipedia does not have. */
 export async function liquipediaInfoboxes(client, titles, cache, kind, parse) {
   if (cache.version !== CACHE_VERSION) {
     for (const k of Object.keys(cache)) delete cache[k];

@@ -1,37 +1,14 @@
 /**
- * Checks the hand-written hero analyses (`src/data/heroes/`, in French)
- * against the official skills (`src/data/game/skills/en.json`, the wiki's
- * names and English descriptions).
- *
- * The hero page shows each written skill next to the official one of the same
- * slot: its description and figures win over the game's. A written skill out
- * of place, or an effect told on the wrong skill, then puts a false sentence
- * under a real name ("Thorned Rose marks the enemies hit", where Lancelot's
- * Puncture does). Reported here:
- *
- * - `name`: a written skill that is not in the hero's kit, or not in its slot;
- * - `figures`: a cooldown or cost the official sheet does not give;
- * - `effect`: an effect (mark, slow, stun, shield…) that a skill's written
- *   description, or a sentence naming that skill, gives to it while the
- *   official description gives it to another skill of the kit;
- * - `foreign`: a skill name of another hero cited in an analysis.
- *
- * The effects are read through keywords, French on one side and English on
- * the other: a hint, not a proof. A finding checked by hand and kept goes in
- * `REVIEWED`, with the reason. `node scripts/check-analyses.mjs` prints the
- * findings and fails when one is left; `tests/unit/check-analyses.test.mjs`
- * runs the same check.
+ * Checks the hand-written hero analyses against the official skills: misplaced skill names, unknown
+ * figures, effects attributed to the wrong skill, other heroes' skills. Keyword-based, so a hint, not a
+ * proof: reviewed findings go in `REVIEWED`.
  */
 import { readdir, readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
 const SLOTS = ["Passive", "Skill 1", "Skill 2", "Ultimate"];
 
-/**
- * Effects, as the analyses write them and as the official descriptions do.
- * Only effects a description names in so many words: damage, range or
- * "burst" are everywhere.
- */
+/** Only effects descriptions name explicitly: damage, range or "burst" are everywhere. */
 export const EFFECTS = {
   mark: { fr: /\bmarqu|\bmarque\b/i, en: /\bmark/i },
   slow: { fr: /ralenti/i, en: /\bslow|reduc\w*[^.]{0,30}movement speed|movement speed[^.]{0,30}reduc/i },
@@ -58,11 +35,7 @@ const SLOT_WORDS = [
   [/\bultime\b/i, 3],
 ];
 
-/**
- * Findings checked by hand and kept: `slug|kind|detail` → reason. The
- * keyword reading cannot tell, for instance, an ultimate that "boosts" a
- * skill from one that has the effect itself.
- */
+/** Hand-checked findings kept on purpose: `slug|kind|detail` → reason. */
 export const REVIEWED = new Map([
   ["selena|effect|Primal Darkness|stun", "The summary lists her two forms: the stun is the arrow's, named first."],
   ["selena|effect|Primal Darkness|mark", "The sentence says the abyssal form consumes the marks: the passive's own text."],
@@ -80,7 +53,6 @@ async function importTs(file) {
   return import(`data:text/javascript;base64,${Buffer.from(js).toString("base64")}`);
 }
 
-/** The hand-written analyses, every role. */
 export async function loadAnalyses(dir = "src/data/heroes") {
   const out = [];
   for (const file of (await readdir(dir)).filter((f) => f.endsWith(".ts") && f !== "index.ts").sort()) {
@@ -109,10 +81,7 @@ function slotsNamed(clause, kit) {
   return [...found];
 }
 
-/**
- * The findings for one analysis. `kit`: the hero's official skills, in slot
- * order. `others`: skill name → hero, for the other heroes.
- */
+/** `kit`: the hero's official skills in slot order. `others`: skill name → hero, for other heroes. */
 export function checkAnalysis(a, kit, others = new Map(), items = new Set()) {
   const findings = [];
   const push = (kind, detail, message) => {
@@ -168,7 +137,6 @@ export function checkAnalysis(a, kit, others = new Map(), items = new Set()) {
     }
   }
 
-  // Another hero's skill named in this analysis.
   const text = [...prose, ...a.builds.map((b) => b.context), ...a.skills.map((s) => s.description)].join("\n");
   for (const [name, hero] of others) {
     // "Malefic Gun" is Layla's skill and an item.
@@ -180,7 +148,6 @@ export function checkAnalysis(a, kit, others = new Map(), items = new Set()) {
   return findings;
 }
 
-/** Every finding, for every analysis. */
 export async function checkAll() {
   const analyses = await loadAnalyses();
   const skills = JSON.parse(await readFile("src/data/game/skills/en.json", "utf8"));
