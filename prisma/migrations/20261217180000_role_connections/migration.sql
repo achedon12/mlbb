@@ -8,3 +8,11 @@ CREATE TABLE "RoleConnection" (
 );
 
 CREATE INDEX "RoleConnection_updatedAt_idx" ON "RoleConnection"("updatedAt");
+
+-- The roles the bot keeps in the official server for them.
+CREATE TABLE "LinkedRoleSlot" (
+    "key" VARCHAR(32) NOT NULL,
+    "roleId" VARCHAR(20) NOT NULL,
+
+    CONSTRAINT "LinkedRoleSlot_pkey" PRIMARY KEY ("key")
+);

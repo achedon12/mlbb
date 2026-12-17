@@ -440,9 +440,7 @@
     },
     "setup": {
       "body": "Elige el idioma, los canales de anuncios y los juegos del día de este servidor en el panel.",
-      "button": "Abrir el panel",
-      "linkedRolesTitle": "Roles vinculados",
-      "linkedRoles": "Da roles según el rango, la línea o la tasa de victorias en MLBB de tus miembros: Ajustes del servidor → Roles → un rol → Vínculos → añade MLBBDex. Los miembros lo reclaman desde el menú del servidor → Roles vinculados."
+      "button": "Abrir el panel"
     },
     "help": {
       "title": "Comandos de MLBBDex",

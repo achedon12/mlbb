@@ -24,6 +24,7 @@ async function call<S extends z.ZodType>(
   path: string,
   schema: S,
   body?: unknown,
+  timeoutMs = TIMEOUT_MS,
 ): Promise<z.infer<S>> {
   const raw = body === undefined ? "" : JSON.stringify(body);
   let response: Response;
@@ -36,7 +37,7 @@ async function call<S extends z.ZodType>(
       },
       body: raw || undefined,
       cache: "no-store",
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (error) {
     throw new BotUnavailable(`bot unreachable: ${path.split("?")[0]}`, { cause: error });
@@ -282,3 +283,22 @@ export const publishRoleMenu = (config: BotConfig, guild: string, locale: string
 /** Deletes a deleted menu's message, best effort. */
 export const removeRoleMenuMessage = (config: BotConfig, guild: string, channelId: string, messageId: string) =>
   call(config, "POST", `/internal/guilds/${idOf(guild)}/role-menus/remove`, z.object({ ok: z.boolean() }), { channelId, messageId });
+
+const linkedRolesResult = z.object({
+  member: z.boolean(),
+  roles: z.record(z.string().max(32), snowflake),
+  added: z.number().int().min(0),
+  removed: z.number().int().min(0),
+});
+export type LinkedRolesResult = z.infer<typeof linkedRolesResult>;
+
+/**
+ * Linked roles in the official server (the bot's `SUPPORT_GUILD_ID`): is the
+ * user a member, and if so the bot gives them the `want` roles of its fixed
+ * set and takes the others, creating any missing one. `roles`: the ids the
+ * site remembers; the answer's are the ones to remember. A bot without an
+ * official server answers 404 (`BotUnavailable`). Longer than the other
+ * calls: the first one creates the roles.
+ */
+export const applyLinkedRoles = (config: BotConfig, input: { user: string; want: string[]; roles: Record<string, string> }) =>
+  call(config, "POST", "/internal/linked-roles", linkedRolesResult, input, 15_000);

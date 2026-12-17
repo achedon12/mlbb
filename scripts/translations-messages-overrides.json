@@ -9572,26 +9572,6 @@
       "fr": "héros",
       "text": "heroes"
     },
-    "pages.bot.linkedRolesTitle": {
-      "fr": "Rôles liés",
-      "text": "Linked roles"
-    },
-    "pages.bot.linkedRolesText": {
-      "fr": "Donnez des rôles automatiquement selon le compte de jeu de vos membres, par exemple « Mythique et plus » ou « Joueur Jungle ». Les valeurs viennent de la carte /profile reliée sur le site.",
-      "text": "Give roles automatically from your members' game account, for example \"Mythic and above\" or \"Jungle main\". The values come from the /profile card linked on the site."
-    },
-    "pages.bot.linkedRolesStep1": {
-      "fr": "Paramètres du serveur → Rôles : ouvrez ou créez un rôle, onglet Liens, et ajoutez l'exigence MLBBDex.",
-      "text": "Server Settings → Roles: open or create a role, Links tab, and add the MLBBDex requirement."
-    },
-    "pages.bot.linkedRolesStep2": {
-      "fr": "Choisissez les conditions : rang (1 Guerrier à 6 Légende, 7 Mythique, 8 Honneur, 9 Gloire, 10 Immortel), points mythiques, voie principale (1 Or, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), parties ou taux de victoire de la saison.",
-      "text": "Pick the conditions: rank (1 Warrior to 6 Legend, 7 Mythic, 8 Honor, 9 Glory, 10 Immortal), Mythic points, main lane (1 Gold, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), season matches or win rate."
-    },
-    "pages.bot.linkedRolesStep3": {
-      "fr": "Les membres réclament le rôle depuis le menu du serveur → Rôles liés. Il suit leurs statistiques à chaque mise à jour de leur carte.",
-      "text": "Members claim the role from the server menu → Linked Roles. It follows their stats every time their card updates."
-    },
     "pages.discordCard.linkedRole.ok": {
       "fr": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
       "text": "Done: your rank and stats are on your Discord profile. Go back to Discord to get the role."
@@ -9600,9 +9580,17 @@
       "fr": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
       "text": "One more step: sign in with your game account on this page and link your Discord profile card to it. Your linked roles follow as soon as it is linked."
     },
+    "pages.discordCard.linkedRole.outside": {
+      "fr": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+      "text": "MLBBDex linked roles are only offered on the official MLBBDex Discord server."
+    },
+    "pages.discordCard.linkedRole.join": {
+      "fr": "Rejoindre le serveur",
+      "text": "Join the server"
+    },
     "pages.discordCard.linkedRole.failed": {
-      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés de votre serveur.",
-      "text": "Linking with Discord did not work out. Try again from your server's Linked Roles menu."
+      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
+      "text": "Linking with Discord did not work out. Try again from the server's Linked Roles menu."
     }
   },
   "es": {
@@ -15242,26 +15230,6 @@
       "fr": "héros",
       "text": "héroes"
     },
-    "pages.bot.linkedRolesTitle": {
-      "fr": "Rôles liés",
-      "text": "Roles vinculados"
-    },
-    "pages.bot.linkedRolesText": {
-      "fr": "Donnez des rôles automatiquement selon le compte de jeu de vos membres, par exemple « Mythique et plus » ou « Joueur Jungle ». Les valeurs viennent de la carte /profile reliée sur le site.",
-      "text": "Da roles automáticamente según la cuenta de juego de tus miembros, por ejemplo «Mítico o más» o «Main Jungla». Los valores vienen de la tarjeta /profile vinculada en el sitio."
-    },
-    "pages.bot.linkedRolesStep1": {
-      "fr": "Paramètres du serveur → Rôles : ouvrez ou créez un rôle, onglet Liens, et ajoutez l'exigence MLBBDex.",
-      "text": "Ajustes del servidor → Roles: abre o crea un rol, pestaña Vínculos, y añade el requisito MLBBDex."
-    },
-    "pages.bot.linkedRolesStep2": {
-      "fr": "Choisissez les conditions : rang (1 Guerrier à 6 Légende, 7 Mythique, 8 Honneur, 9 Gloire, 10 Immortel), points mythiques, voie principale (1 Or, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), parties ou taux de victoire de la saison.",
-      "text": "Elige las condiciones: rango (1 Guerrero a 6 Leyenda, 7 Mítico, 8 Honor, 9 Gloria, 10 Inmortal), puntos míticos, línea principal (1 Oro, 2 EXP, 3 Medio, 4 Jungla, 5 Roam), partidas o tasa de victorias de la temporada."
-    },
-    "pages.bot.linkedRolesStep3": {
-      "fr": "Les membres réclament le rôle depuis le menu du serveur → Rôles liés. Il suit leurs statistiques à chaque mise à jour de leur carte.",
-      "text": "Los miembros reclaman el rol desde el menú del servidor → Roles vinculados. Sigue sus estadísticas cada vez que se actualiza su tarjeta."
-    },
     "pages.discordCard.linkedRole.ok": {
       "fr": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
       "text": "Listo: tu rango y tus estadísticas están en tu perfil de Discord. Vuelve a Discord para obtener el rol."
@@ -15270,9 +15238,17 @@
       "fr": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
       "text": "Un paso más: inicia sesión con tu cuenta de juego en esta página y vincúlale tu tarjeta de perfil de Discord. Tus roles vinculados se actualizarán en cuanto esté vinculada."
     },
+    "pages.discordCard.linkedRole.outside": {
+      "fr": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+      "text": "Los roles vinculados de MLBBDex solo se ofrecen en el servidor oficial de Discord de MLBBDex."
+    },
+    "pages.discordCard.linkedRole.join": {
+      "fr": "Rejoindre le serveur",
+      "text": "Unirse al servidor"
+    },
     "pages.discordCard.linkedRole.failed": {
-      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés de votre serveur.",
-      "text": "La vinculación con Discord no ha funcionado. Vuelve a intentarlo desde el menú Roles vinculados de tu servidor."
+      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
+      "text": "La vinculación con Discord no ha funcionado. Vuelve a intentarlo desde el menú Roles vinculados del servidor."
     }
   },
   "id": {
@@ -23036,26 +23012,6 @@
       "fr": "Voir le tournoi",
       "text": "Lihat turnamen"
     },
-    "pages.bot.linkedRolesTitle": {
-      "fr": "Rôles liés",
-      "text": "Peran Tertaut"
-    },
-    "pages.bot.linkedRolesText": {
-      "fr": "Donnez des rôles automatiquement selon le compte de jeu de vos membres, par exemple « Mythique et plus » ou « Joueur Jungle ». Les valeurs viennent de la carte /profile reliée sur le site.",
-      "text": "Berikan peran otomatis sesuai akun game anggota, misalnya \"Mythic ke atas\" atau \"Main Jungle\". Nilainya diambil dari kartu /profile yang ditautkan di situs."
-    },
-    "pages.bot.linkedRolesStep1": {
-      "fr": "Paramètres du serveur → Rôles : ouvrez ou créez un rôle, onglet Liens, et ajoutez l'exigence MLBBDex.",
-      "text": "Pengaturan Server → Peran: buka atau buat peran, tab Tautan, lalu tambahkan persyaratan MLBBDex."
-    },
-    "pages.bot.linkedRolesStep2": {
-      "fr": "Choisissez les conditions : rang (1 Guerrier à 6 Légende, 7 Mythique, 8 Honneur, 9 Gloire, 10 Immortel), points mythiques, voie principale (1 Or, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), parties ou taux de victoire de la saison.",
-      "text": "Pilih syaratnya: rank (1 Warrior sampai 6 Legend, 7 Mythic, 8 Honor, 9 Glory, 10 Immortal), poin Mythic, lane utama (1 Gold, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), jumlah pertandingan atau win rate musim ini."
-    },
-    "pages.bot.linkedRolesStep3": {
-      "fr": "Les membres réclament le rôle depuis le menu du serveur → Rôles liés. Il suit leurs statistiques à chaque mise à jour de leur carte.",
-      "text": "Anggota mengambil peran dari menu server → Peran Tertaut. Peran mengikuti statistik mereka setiap kali kartu diperbarui."
-    },
     "pages.discordCard.linkedRole.ok": {
       "fr": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
       "text": "Selesai: rank dan statistikmu sudah ada di profil Discord. Kembali ke Discord untuk mendapatkan perannya."
@@ -23064,9 +23020,17 @@
       "fr": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
       "text": "Satu langkah lagi: masuk dengan akun game di halaman ini lalu tautkan kartu profil Discord-mu. Peran tertautmu akan mengikuti begitu kartu ditautkan."
     },
+    "pages.discordCard.linkedRole.outside": {
+      "fr": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+      "text": "Peran tertaut MLBBDex hanya tersedia di server Discord resmi MLBBDex."
+    },
+    "pages.discordCard.linkedRole.join": {
+      "fr": "Rejoindre le serveur",
+      "text": "Gabung ke server"
+    },
     "pages.discordCard.linkedRole.failed": {
-      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés de votre serveur.",
-      "text": "Penautan dengan Discord gagal. Coba lagi dari menu Peran Tertaut di servermu."
+      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
+      "text": "Penautan dengan Discord gagal. Coba lagi dari menu Peran Tertaut di server."
     }
   },
   "it": {
@@ -28710,26 +28674,6 @@
       "fr": "héros",
       "text": "eroi"
     },
-    "pages.bot.linkedRolesTitle": {
-      "fr": "Rôles liés",
-      "text": "Ruoli collegati"
-    },
-    "pages.bot.linkedRolesText": {
-      "fr": "Donnez des rôles automatiquement selon le compte de jeu de vos membres, par exemple « Mythique et plus » ou « Joueur Jungle ». Les valeurs viennent de la carte /profile reliée sur le site.",
-      "text": "Assegna ruoli in automatico in base all'account di gioco dei membri, per esempio «Mythic e oltre» o «Main Jungle». I valori vengono dalla scheda /profile collegata sul sito."
-    },
-    "pages.bot.linkedRolesStep1": {
-      "fr": "Paramètres du serveur → Rôles : ouvrez ou créez un rôle, onglet Liens, et ajoutez l'exigence MLBBDex.",
-      "text": "Impostazioni server → Ruoli: apri o crea un ruolo, scheda Collegamenti, e aggiungi il requisito MLBBDex."
-    },
-    "pages.bot.linkedRolesStep2": {
-      "fr": "Choisissez les conditions : rang (1 Guerrier à 6 Légende, 7 Mythique, 8 Honneur, 9 Gloire, 10 Immortel), points mythiques, voie principale (1 Or, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), parties ou taux de victoire de la saison.",
-      "text": "Scegli le condizioni: rango (da 1 Warrior a 6 Legend, 7 Mythic, 8 Honor, 9 Glory, 10 Immortal), punti Mythic, corsia principale (1 Gold, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), partite o percentuale di vittorie della stagione."
-    },
-    "pages.bot.linkedRolesStep3": {
-      "fr": "Les membres réclament le rôle depuis le menu du serveur → Rôles liés. Il suit leurs statistiques à chaque mise à jour de leur carte.",
-      "text": "I membri ottengono il ruolo dal menu del server → Ruoli collegati. Segue le loro statistiche a ogni aggiornamento della scheda."
-    },
     "pages.discordCard.linkedRole.ok": {
       "fr": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
       "text": "Fatto: il tuo rango e le tue statistiche sono sul tuo profilo Discord. Torna su Discord per ottenere il ruolo."
@@ -28738,9 +28682,17 @@
       "fr": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
       "text": "Manca un passo: accedi con il tuo account di gioco in questa pagina e collegagli la tua scheda profilo Discord. I tuoi ruoli collegati si aggiorneranno appena sarà collegata."
     },
+    "pages.discordCard.linkedRole.outside": {
+      "fr": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+      "text": "I ruoli collegati di MLBBDex sono disponibili solo sul server Discord ufficiale di MLBBDex."
+    },
+    "pages.discordCard.linkedRole.join": {
+      "fr": "Rejoindre le serveur",
+      "text": "Entra nel server"
+    },
     "pages.discordCard.linkedRole.failed": {
-      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés de votre serveur.",
-      "text": "Il collegamento con Discord non è riuscito. Riprova dal menu Ruoli collegati del tuo server."
+      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
+      "text": "Il collegamento con Discord non è riuscito. Riprova dal menu Ruoli collegati del server."
     }
   },
   "fil": {
@@ -44740,26 +44692,6 @@
       "fr": "Voir le tournoi",
       "text": "Tingnan ang tournament"
     },
-    "pages.bot.linkedRolesTitle": {
-      "fr": "Rôles liés",
-      "text": "Linked Roles"
-    },
-    "pages.bot.linkedRolesText": {
-      "fr": "Donnez des rôles automatiquement selon le compte de jeu de vos membres, par exemple « Mythique et plus » ou « Joueur Jungle ». Les valeurs viennent de la carte /profile reliée sur le site.",
-      "text": "Awtomatikong magbigay ng roles ayon sa game account ng mga miyembro, halimbawa \"Mythic pataas\" o \"Jungle main\". Galing ang mga value sa /profile card na naka-link sa site."
-    },
-    "pages.bot.linkedRolesStep1": {
-      "fr": "Paramètres du serveur → Rôles : ouvrez ou créez un rôle, onglet Liens, et ajoutez l'exigence MLBBDex.",
-      "text": "Server Settings → Roles: buksan o gumawa ng role, Links tab, at idagdag ang MLBBDex requirement."
-    },
-    "pages.bot.linkedRolesStep2": {
-      "fr": "Choisissez les conditions : rang (1 Guerrier à 6 Légende, 7 Mythique, 8 Honneur, 9 Gloire, 10 Immortel), points mythiques, voie principale (1 Or, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), parties ou taux de victoire de la saison.",
-      "text": "Piliin ang mga kondisyon: rank (1 Warrior hanggang 6 Legend, 7 Mythic, 8 Honor, 9 Glory, 10 Immortal), Mythic points, main lane (1 Gold, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), matches o win rate ng season."
-    },
-    "pages.bot.linkedRolesStep3": {
-      "fr": "Les membres réclament le rôle depuis le menu du serveur → Rôles liés. Il suit leurs statistiques à chaque mise à jour de leur carte.",
-      "text": "Kinukuha ng mga miyembro ang role mula sa server menu → Linked Roles. Sinusundan nito ang stats nila tuwing nag-a-update ang card."
-    },
     "pages.discordCard.linkedRole.ok": {
       "fr": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
       "text": "Tapos na: nasa Discord profile mo na ang rank at stats mo. Bumalik sa Discord para makuha ang role."
@@ -44768,9 +44700,17 @@
       "fr": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
       "text": "Isa pang hakbang: mag-sign in gamit ang game account mo sa page na ito at i-link dito ang Discord profile card mo. Susunod ang linked roles mo kapag naka-link na ito."
     },
+    "pages.discordCard.linkedRole.outside": {
+      "fr": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+      "text": "Sa opisyal na MLBBDex Discord server lang available ang MLBBDex linked roles."
+    },
+    "pages.discordCard.linkedRole.join": {
+      "fr": "Rejoindre le serveur",
+      "text": "Sumali sa server"
+    },
     "pages.discordCard.linkedRole.failed": {
-      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés de votre serveur.",
-      "text": "Hindi natuloy ang pag-link sa Discord. Subukan ulit mula sa Linked Roles menu ng server mo."
+      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
+      "text": "Hindi natuloy ang pag-link sa Discord. Subukan ulit mula sa Linked Roles menu ng server."
     }
   },
   "th": {
@@ -59666,26 +59606,6 @@
       "fr": "{n} héros",
       "text": "ฮีโร่ {n} ตัว"
     },
-    "pages.bot.linkedRolesTitle": {
-      "fr": "Rôles liés",
-      "text": "บทบาทที่เชื่อมโยง"
-    },
-    "pages.bot.linkedRolesText": {
-      "fr": "Donnez des rôles automatiquement selon le compte de jeu de vos membres, par exemple « Mythique et plus » ou « Joueur Jungle ». Les valeurs viennent de la carte /profile reliée sur le site.",
-      "text": "มอบบทบาทอัตโนมัติตามบัญชีเกมของสมาชิก เช่น \"Mythic ขึ้นไป\" หรือ \"สายป่า\" ค่าต่าง ๆ มาจากการ์ด /profile ที่เชื่อมไว้บนเว็บไซต์"
-    },
-    "pages.bot.linkedRolesStep1": {
-      "fr": "Paramètres du serveur → Rôles : ouvrez ou créez un rôle, onglet Liens, et ajoutez l'exigence MLBBDex.",
-      "text": "การตั้งค่าเซิร์ฟเวอร์ → บทบาท: เปิดหรือสร้างบทบาท แท็บลิงก์ แล้วเพิ่มเงื่อนไข MLBBDex"
-    },
-    "pages.bot.linkedRolesStep2": {
-      "fr": "Choisissez les conditions : rang (1 Guerrier à 6 Légende, 7 Mythique, 8 Honneur, 9 Gloire, 10 Immortel), points mythiques, voie principale (1 Or, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), parties ou taux de victoire de la saison.",
-      "text": "เลือกเงื่อนไข: แรงก์ (1 Warrior ถึง 6 Legend, 7 Mythic, 8 Honor, 9 Glory, 10 Immortal), แต้ม Mythic, เลนหลัก (1 Gold, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), จำนวนแมตช์หรืออัตราชนะของซีซัน"
-    },
-    "pages.bot.linkedRolesStep3": {
-      "fr": "Les membres réclament le rôle depuis le menu du serveur → Rôles liés. Il suit leurs statistiques à chaque mise à jour de leur carte.",
-      "text": "สมาชิกรับบทบาทได้จากเมนูเซิร์ฟเวอร์ → บทบาทที่เชื่อมโยง บทบาทจะอัปเดตตามสถิติทุกครั้งที่การ์ดอัปเดต"
-    },
     "pages.discordCard.linkedRole.ok": {
       "fr": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
       "text": "เรียบร้อย: แรงก์และสถิติของคุณอยู่บนโปรไฟล์ Discord แล้ว กลับไปที่ Discord เพื่อรับบทบาท"
@@ -59694,8 +59614,16 @@
       "fr": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
       "text": "อีกขั้นเดียว: เข้าสู่ระบบด้วยบัญชีเกมในหน้านี้ แล้วเชื่อมการ์ดโปรไฟล์ Discord เข้ากับบัญชี บทบาทที่เชื่อมโยงจะอัปเดตทันทีที่เชื่อมแล้ว"
     },
+    "pages.discordCard.linkedRole.outside": {
+      "fr": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+      "text": "บทบาทที่เชื่อมโยงของ MLBBDex มีให้เฉพาะในเซิร์ฟเวอร์ Discord ทางการของ MLBBDex เท่านั้น"
+    },
+    "pages.discordCard.linkedRole.join": {
+      "fr": "Rejoindre le serveur",
+      "text": "เข้าร่วมเซิร์ฟเวอร์"
+    },
     "pages.discordCard.linkedRole.failed": {
-      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés de votre serveur.",
+      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
       "text": "เชื่อมกับ Discord ไม่สำเร็จ ลองอีกครั้งจากเมนูบทบาทที่เชื่อมโยงของเซิร์ฟเวอร์"
     }
   },
@@ -72588,26 +72516,6 @@
       "fr": "héros",
       "text": "heróis"
     },
-    "pages.bot.linkedRolesTitle": {
-      "fr": "Rôles liés",
-      "text": "Cargos vinculados"
-    },
-    "pages.bot.linkedRolesText": {
-      "fr": "Donnez des rôles automatiquement selon le compte de jeu de vos membres, par exemple « Mythique et plus » ou « Joueur Jungle ». Les valeurs viennent de la carte /profile reliée sur le site.",
-      "text": "Dê cargos automaticamente conforme a conta de jogo dos membros, por exemplo \"Mítico ou acima\" ou \"Main Jungle\". Os valores vêm do cartão /profile vinculado no site."
-    },
-    "pages.bot.linkedRolesStep1": {
-      "fr": "Paramètres du serveur → Rôles : ouvrez ou créez un rôle, onglet Liens, et ajoutez l'exigence MLBBDex.",
-      "text": "Configurações do servidor → Cargos: abra ou crie um cargo, aba Vínculos, e adicione o requisito MLBBDex."
-    },
-    "pages.bot.linkedRolesStep2": {
-      "fr": "Choisissez les conditions : rang (1 Guerrier à 6 Légende, 7 Mythique, 8 Honneur, 9 Gloire, 10 Immortel), points mythiques, voie principale (1 Or, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), parties ou taux de victoire de la saison.",
-      "text": "Escolha as condições: elo (1 Guerreiro a 6 Lenda, 7 Mítico, 8 Honra, 9 Glória, 10 Imortal), pontos míticos, rota principal (1 Ouro, 2 EXP, 3 Meio, 4 Jungle, 5 Roam), partidas ou taxa de vitória da temporada."
-    },
-    "pages.bot.linkedRolesStep3": {
-      "fr": "Les membres réclament le rôle depuis le menu du serveur → Rôles liés. Il suit leurs statistiques à chaque mise à jour de leur carte.",
-      "text": "Os membros pegam o cargo no menu do servidor → Cargos vinculados. Ele acompanha as estatísticas a cada atualização do cartão."
-    },
     "pages.discordCard.linkedRole.ok": {
       "fr": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
       "text": "Pronto: seu elo e suas estatísticas estão no seu perfil do Discord. Volte ao Discord para receber o cargo."
@@ -72616,9 +72524,17 @@
       "fr": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
       "text": "Falta um passo: entre com sua conta de jogo nesta página e vincule a ela seu cartão de perfil do Discord. Seus cargos vinculados acompanham assim que ele for vinculado."
     },
+    "pages.discordCard.linkedRole.outside": {
+      "fr": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+      "text": "Os cargos vinculados do MLBBDex só são oferecidos no servidor oficial do MLBBDex no Discord."
+    },
+    "pages.discordCard.linkedRole.join": {
+      "fr": "Rejoindre le serveur",
+      "text": "Entrar no servidor"
+    },
     "pages.discordCard.linkedRole.failed": {
-      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés de votre serveur.",
-      "text": "A vinculação com o Discord não deu certo. Tente de novo pelo menu Cargos vinculados do seu servidor."
+      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
+      "text": "A vinculação com o Discord não deu certo. Tente de novo pelo menu Cargos vinculados do servidor."
     }
   },
   "ru": {
@@ -86982,26 +86898,6 @@
       "fr": "héros",
       "text": "героев"
     },
-    "pages.bot.linkedRolesTitle": {
-      "fr": "Rôles liés",
-      "text": "Связанные роли"
-    },
-    "pages.bot.linkedRolesText": {
-      "fr": "Donnez des rôles automatiquement selon le compte de jeu de vos membres, par exemple « Mythique et plus » ou « Joueur Jungle ». Les valeurs viennent de la carte /profile reliée sur le site.",
-      "text": "Выдавайте роли автоматически по игровому аккаунту участников, например «Мифический и выше» или «Мейн лесник». Данные берутся из карточки /profile, привязанной на сайте."
-    },
-    "pages.bot.linkedRolesStep1": {
-      "fr": "Paramètres du serveur → Rôles : ouvrez ou créez un rôle, onglet Liens, et ajoutez l'exigence MLBBDex.",
-      "text": "Настройки сервера → Роли: откройте или создайте роль, вкладка «Ссылки», добавьте требование MLBBDex."
-    },
-    "pages.bot.linkedRolesStep2": {
-      "fr": "Choisissez les conditions : rang (1 Guerrier à 6 Légende, 7 Mythique, 8 Honneur, 9 Gloire, 10 Immortel), points mythiques, voie principale (1 Or, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), parties ou taux de victoire de la saison.",
-      "text": "Выберите условия: ранг (от 1 Воин до 6 Легенда, 7 Мифический, 8 Честь, 9 Слава, 10 Бессмертный), мифические очки, основная линия (1 Золото, 2 Опыт, 3 Мид, 4 Лес, 5 Роум), матчи или процент побед за сезон."
-    },
-    "pages.bot.linkedRolesStep3": {
-      "fr": "Les membres réclament le rôle depuis le menu du serveur → Rôles liés. Il suit leurs statistiques à chaque mise à jour de leur carte.",
-      "text": "Участники получают роль в меню сервера → «Связанные роли». Она следует за их статистикой при каждом обновлении карточки."
-    },
     "pages.discordCard.linkedRole.ok": {
       "fr": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
       "text": "Готово: ваш ранг и статистика в профиле Discord. Вернитесь в Discord, чтобы получить роль."
@@ -87010,9 +86906,17 @@
       "fr": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
       "text": "Ещё один шаг: войдите на этой странице с игровым аккаунтом и привяжите к нему карточку профиля Discord. Связанные роли обновятся, как только она будет привязана."
     },
+    "pages.discordCard.linkedRole.outside": {
+      "fr": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+      "text": "Связанные роли MLBBDex доступны только на официальном Discord-сервере MLBBDex."
+    },
+    "pages.discordCard.linkedRole.join": {
+      "fr": "Rejoindre le serveur",
+      "text": "Присоединиться к серверу"
+    },
     "pages.discordCard.linkedRole.failed": {
-      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés de votre serveur.",
-      "text": "Связать с Discord не удалось. Попробуйте снова из меню «Связанные роли» вашего сервера."
+      "fr": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur.",
+      "text": "Связать с Discord не удалось. Попробуйте снова из меню «Связанные роли» сервера."
     }
   }
 }

@@ -4089,11 +4089,6 @@
         "emojis": "Utiliser des émojis externes",
         "reactions": "Ajouter des réactions"
       },
-      "linkedRolesTitle": "Rôles liés",
-      "linkedRolesText": "Donnez des rôles automatiquement selon le compte de jeu de vos membres, par exemple « Mythique et plus » ou « Joueur Jungle ». Les valeurs viennent de la carte /profile reliée sur le site.",
-      "linkedRolesStep1": "Paramètres du serveur → Rôles : ouvrez ou créez un rôle, onglet Liens, et ajoutez l'exigence MLBBDex.",
-      "linkedRolesStep2": "Choisissez les conditions : rang (1 Guerrier à 6 Légende, 7 Mythique, 8 Honneur, 9 Gloire, 10 Immortel), points mythiques, voie principale (1 Or, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), parties ou taux de victoire de la saison.",
-      "linkedRolesStep3": "Les membres réclament le rôle depuis le menu du serveur → Rôles liés. Il suit leurs statistiques à chaque mise à jour de leur carte.",
       "faqTitle": "Questions fréquentes",
       "faq1q": "Le bot est-il gratuit ?",
       "faq1a": "Oui, entièrement : pas d'abonnement, pas de fonction réservée, pas de vote obligatoire, pas de publicité. Il est financé comme le site, par son auteur.",
@@ -5261,7 +5256,9 @@
       "linkedRole": {
         "ok": "C'est fait : votre rang et vos statistiques sont sur votre profil Discord. Retournez sur Discord pour obtenir le rôle.",
         "link": "Encore une étape : connectez votre compte de jeu sur cette page et reliez-y votre carte de profil Discord. Vos rôles liés suivront dès qu'elle sera reliée.",
-        "failed": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés de votre serveur."
+        "outside": "Les rôles liés MLBBDex ne sont proposés que sur le serveur Discord officiel de MLBBDex.",
+        "join": "Rejoindre le serveur",
+        "failed": "La liaison avec Discord n'a pas abouti. Réessayez depuis le menu Rôles liés du serveur."
       },
       "card": {
         "wins": "Victoires",

@@ -512,6 +512,14 @@ model RoleConnection {
   @@index([updatedAt])
 }
 
+/// The roles the bot keeps for the linked roles in the official server
+/// (bot/src/managers/linked-roles.ts): their ids, so a role an admin renamed
+/// is kept rather than created again. One row per role of the fixed set.
+model LinkedRoleSlot {
+  key    String @id @db.VarChar(32)
+  roleId String @db.VarChar(20)
+}
+
 /// A visitor's report of wrong data on a hero, item, emblem, spell or patch
 /// notes page. Anonymous: no account, no address, nothing but what was
 /// typed and where. Open while `resolvedAt` is null; the moderation page

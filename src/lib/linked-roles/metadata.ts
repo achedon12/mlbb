@@ -173,3 +173,28 @@ export function roleConnectionBody(card: ConnectionCard | null, laneOf: (slug: s
   if (card.public && fresh.name && fresh.name !== "?") body.platform_username = fresh.name.slice(0, 100);
   return body;
 }
+
+/**
+ * The official server's roles a member qualifies for (the bot's fixed set,
+ * `bot/src/managers/linked-roles.ts`), from the same values: their current
+ * rank from Epic up, and their main lane. Nothing without values: every
+ * role goes.
+ */
+const RANK_ROLES: Record<number, string> = {
+  5: "rank_epic",
+  6: "rank_legend",
+  7: "rank_mythic",
+  8: "rank_honor",
+  9: "rank_glory",
+  10: "rank_immortal",
+};
+const LANE_ROLES: Record<number, string> = { 1: "lane_gold", 2: "lane_exp", 3: "lane_mid", 4: "lane_jungle", 5: "lane_roam" };
+
+export function plannedRoleKeys(metadata: Partial<Record<MetadataKey, string>>): string[] {
+  const keys: string[] = [];
+  const rank = RANK_ROLES[Number(metadata.rank_tier)];
+  const lane = LANE_ROLES[Number(metadata.main_lane)];
+  if (rank) keys.push(rank);
+  if (lane) keys.push(lane);
+  return keys;
+}

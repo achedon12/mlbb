@@ -4089,11 +4089,6 @@
         "emojis": "Use External Emojis",
         "reactions": "Add Reactions"
       },
-      "linkedRolesTitle": "Linked Roles",
-      "linkedRolesText": "Awtomatikong magbigay ng roles ayon sa game account ng mga miyembro, halimbawa \"Mythic pataas\" o \"Jungle main\". Galing ang mga value sa /profile card na naka-link sa site.",
-      "linkedRolesStep1": "Server Settings → Roles: buksan o gumawa ng role, Links tab, at idagdag ang MLBBDex requirement.",
-      "linkedRolesStep2": "Piliin ang mga kondisyon: rank (1 Warrior hanggang 6 Legend, 7 Mythic, 8 Honor, 9 Glory, 10 Immortal), Mythic points, main lane (1 Gold, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), matches o win rate ng season.",
-      "linkedRolesStep3": "Kinukuha ng mga miyembro ang role mula sa server menu → Linked Roles. Sinusundan nito ang stats nila tuwing nag-a-update ang card.",
       "faqTitle": "Mga madalas itanong",
       "faq1q": "Libre ba ang bot?",
       "faq1a": "Oo, buong-buo: walang subscription, walang naka-lock na feature, walang vote lock, walang ads. Gaya ng site, ang gumawa nito ang nagbabayad para dito.",
@@ -5261,7 +5256,9 @@
       "linkedRole": {
         "ok": "Tapos na: nasa Discord profile mo na ang rank at stats mo. Bumalik sa Discord para makuha ang role.",
         "link": "Isa pang hakbang: mag-sign in gamit ang game account mo sa page na ito at i-link dito ang Discord profile card mo. Susunod ang linked roles mo kapag naka-link na ito.",
-        "failed": "Hindi natuloy ang pag-link sa Discord. Subukan ulit mula sa Linked Roles menu ng server mo."
+        "outside": "Sa opisyal na MLBBDex Discord server lang available ang MLBBDex linked roles.",
+        "join": "Sumali sa server",
+        "failed": "Hindi natuloy ang pag-link sa Discord. Subukan ulit mula sa Linked Roles menu ng server."
       },
       "card": {
         "wins": "Panalo",

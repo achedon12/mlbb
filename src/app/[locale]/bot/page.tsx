@@ -262,19 +262,6 @@ export default async function BotPage({ params }: Params) {
           </ul>
         </section>
 
-        <section aria-labelledby="linked-roles">
-          <h2 id="linked-roles" className={h2}>
-            {t("pages.bot.linkedRolesTitle")}
-          </h2>
-          <div aria-hidden className="eclat mt-3 h-[3px] w-24" />
-          <p className="mt-3 text-chalk-300">{t("pages.bot.linkedRolesText")}</p>
-          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-chalk-300 marker:text-gold-400">
-            {[1, 2, 3].map((n) => (
-              <li key={n}>{t(`pages.bot.linkedRolesStep${n}`)}</li>
-            ))}
-          </ol>
-        </section>
-
         <section aria-labelledby="faq">
           <h2 id="faq" className={h2}>
             {t("pages.bot.faqTitle")}

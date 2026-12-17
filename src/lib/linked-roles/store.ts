@@ -4,13 +4,23 @@ import { db } from "@/lib/db";
 import { cardByDiscord } from "@/lib/discord-profile/store";
 import { logError } from "@/lib/log";
 import type { Lane } from "@/lib/types";
-import { grantUsable, openGrant, putRoleConnection, renewGrant, sealGrant, type Grant } from "./discord";
-import { roleConnectionBody } from "./metadata";
+import { applyLinkedRoles } from "@/lib/bot/client";
+import { deleteRoleConnection, grantUser, grantUsable, openGrant, putRoleConnection, renewGrant, sealGrant, type Grant } from "./discord";
+import { plannedRoleKeys, roleConnectionBody } from "./metadata";
 
 /**
  * Storage of the linked role grants (`RoleConnection`) and the push of the
  * values to Discord. Every caller fires and forgets through `syncLinkedRole`
  * or `dropLinkedRole`: Discord being slow or down never fails a card save.
+ *
+ * Linked roles are for the official MLBBDex server only. Discord shows the
+ * app in every server's Linked Roles menu and cannot be told otherwise, so
+ * membership is checked here, by the bot (its token, `SUPPORT_GUILD_ID`),
+ * before anything is pushed: outside that server, the connection is removed
+ * and no value is kept on Discord. In that server, the bot also gives the
+ * member its own roles from the same values (Discord's API cannot set a
+ * role's Linked Roles requirements, so the server's roles do not depend on
+ * an admin setting them up).
  */
 
 /** First lane of a hero on the site's sheet. */
@@ -44,16 +54,47 @@ async function accessToken(config: BotConfig, discordKey: string): Promise<strin
   return renewed.access;
 }
 
+/** The ids of the bot's roles in the official server, as last answered by the bot. */
+async function roleSlots(): Promise<Record<string, string>> {
+  const rows = await db().linkedRoleSlot.findMany();
+  return Object.fromEntries(rows.map((r) => [r.key, r.roleId]));
+}
+
+async function keepRoleSlots(before: Record<string, string>, after: Record<string, string>): Promise<void> {
+  for (const [key, roleId] of Object.entries(after)) {
+    if (before[key] !== roleId) await db().linkedRoleSlot.upsert({ where: { key }, create: { key, roleId }, update: { roleId } });
+  }
+}
+
+/** The bot gives the member the roles in `want` and takes the others; null when it could not tell (down, no official server). */
+async function applyRoles(config: BotConfig, user: string, want: string[]): Promise<boolean | null> {
+  const before = await roleSlots();
+  const result = await applyLinkedRoles(config, { user, want, roles: before }).catch(() => null);
+  if (!result) return null;
+  await keepRoleSlots(before, result.roles);
+  return result.member;
+}
+
 /**
  * Pushes the current values of this Discord account's card: "ok", or
  * "empty" when there is no card to take them from (none, or too old: the
- * roles go). "none" without a grant: the player never went through the
- * linked role flow (or revoked it), nothing to do.
+ * roles go). "outside": not a member of the official server, the connection
+ * is removed. "none" without a grant: the player never went through the
+ * linked role flow (or revoked it), nothing to do. "failed": Discord or the
+ * bot did not answer, nothing changed.
  */
-export async function pushLinkedRole(config: BotConfig, discordKey: string): Promise<"ok" | "empty" | "none" | "failed"> {
+export async function pushLinkedRole(config: BotConfig, discordKey: string): Promise<"ok" | "empty" | "outside" | "none" | "failed"> {
   const access = await accessToken(config, discordKey);
   if (!access) return "none";
+  const user = await grantUser(access);
+  if (!user) return "failed";
   const body = roleConnectionBody(await cardByDiscord(discordKey), laneOf);
+  const member = await applyRoles(config, user.id, plannedRoleKeys(body.metadata));
+  if (member === null) return "failed";
+  if (!member) {
+    await deleteRoleConnection(config.clientId, access);
+    return "outside";
+  }
   const result = await putRoleConnection(config.clientId, access, body);
   if (result === "revoked") await forgetGrant(discordKey);
   if (result !== "ok") return result === "revoked" ? "none" : "failed";
@@ -87,15 +128,19 @@ export function syncLinkedRole(discordKey: string): Promise<void> {
 
 /**
  * The card is gone (unlinked, moved to another Discord account, purged):
- * the values are cleared on Discord, which takes the roles away, and the
- * grant is forgotten. Never throws.
+ * the bot takes its roles away in the official server, the connection is
+ * removed from Discord, and the grant is forgotten. Never throws.
  */
 export function dropLinkedRole(discordKey: string): Promise<void> {
   const config = botConfig();
   if (!config) return Promise.resolve();
   return serialized(discordKey, async () => {
     const access = await accessToken(config, discordKey);
-    if (access) await putRoleConnection(config.clientId, access, roleConnectionBody(null, laneOf));
+    if (access) {
+      const user = await grantUser(access).catch(() => null);
+      if (user) await applyRoles(config, user.id, []);
+      await deleteRoleConnection(config.clientId, access);
+    }
     await forgetGrant(discordKey);
   }).catch((error) => logError("linked role clear failed", error));
 }

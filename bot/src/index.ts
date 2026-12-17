@@ -14,6 +14,7 @@ import { ListingPoster, postCommandsToDbl } from "./managers/listing.js";
 import { COMMANDS } from "./commands/index.js";
 import { classifyError, errorLabel, restPoster } from "./managers/poster.js";
 import { messageRest, publishRoleMenu, removeRoleMenuMessage } from "./managers/role-menu-publisher.js";
+import { serializedLinkedRoles } from "./managers/linked-roles.js";
 import { statsAnswer } from "./managers/stats.js";
 import { SiteClient } from "./site/internal-api.js";
 import { BOT_VERSION } from "./version.js";
@@ -122,8 +123,11 @@ async function fullSync(): Promise<void> {
   }
 }
 
+const linkedRoles = serializedLinkedRoles(rest, config.SUPPORT_GUILD_ID);
+
 const api: InternalApi = {
   ready: () => ready,
+  linkedRoles,
   manageableGuilds: (userId) => fleet.manageable(userId),
   isManageable: (guildId, userId) => fleet.isManageable(guildId, userId),
   channels: (guildId) => fleet.channels(guildId),

@@ -275,6 +275,9 @@ Everything is free: no plans, no paywall, no payment code.
   `message` (the text being edited, or null), `member` `{id, username, avatar}`
   (the dashboard user), `guildName` and `memberCount` (from the site's
   database), it posts that message instead, pinging nobody.
+- `POST /internal/linked-roles` `{user, want, roles}` → `{member, roles,
+  added, removed}`: linked roles in the official server (`SUPPORT_GUILD_ID`,
+  404 without one); see "Linked roles".
 - `GET  /internal/stats` → shards, ping, guild count, uptime, memory.
 
 ## Commands
@@ -392,14 +395,39 @@ one, a button to fix it on the site.
 
 ## Linked roles
 
-Discord's **Linked Roles**: a server admin creates a role with a requirement
-"MLBBDex" (Server Settings → Roles → the role → Links) and conditions on the
-app's fields; a member opens the role in the server menu → Linked Roles,
-goes through the site, and Discord grants the role while their values meet
-the conditions. The values also show on the member's profile, under
-Connections ("MLBBDex", with the in-game name only when their card is public).
+Discord's **Linked Roles**, for the **official MLBBDex server only**
+(`SUPPORT_GUILD_ID`). A member opens a role in that server's menu → Linked
+Roles, goes through the site, and their values show on their profile under
+Connections ("MLBBDex", with the in-game name only when their card is
+public). Nothing is advertised to other servers (no bot page section, no
+`/setup` or `/help` text).
 
-**Fields** (`src/lib/linked-roles/schema.json`, at most five, integers):
+**Other servers.** Discord offers the app in every server's Linked Roles
+menu and cannot be told otherwise, so the site enforces it: before pushing
+anything, it asks the bot (`POST /internal/linked-roles`, the bot token,
+`GET /guilds/{SUPPORT_GUILD_ID}/members/{user}`). Not a member: nothing is
+pushed, the connection is removed (`DELETE /users/@me/applications/{id}/role-connection`),
+and the flow lands on `/account?linkedRole=outside` with the server's
+invite. The same check runs on every later push, so leaving the server
+clears the connection at the next refresh of the card.
+
+**The bot's own roles.** Discord's public API has no endpoint to set a
+role's Linked Roles requirements (the "Links" tab; roles only expose a
+read-only `guild_connections` tag), so the bot does not rely on an admin
+setting them up: in the official server it keeps a fixed set of roles
+(`bot/src/managers/linked-roles.ts`: Epic, Legend, Mythic, Mythical Honor,
+Mythical Glory, Mythical Immortal, Gold Lane, EXP Lane, Mid Lane, Jungler,
+Roamer; no permissions, not hoisted, not mentionable). It creates any that
+is missing, recreates one that was deleted, and the site remembers their
+ids (`LinkedRoleSlot`) so a role an admin renamed is kept, not duplicated.
+On every push the site sends the roles the member qualifies for
+(`plannedRoleKeys`: their current rank from Epic up, and their main lane)
+and the bot gives those and takes the other managed ones, leaving every
+other role alone. Requests run one at a time in the bot. Missing Manage
+Roles or a role above the bot's own: a warning, that change skipped.
+
+**Fields** (`src/lib/linked-roles/schema.json`, at most five, integers),
+for admins who also want requirement-based roles:
 
 | Key | Condition | Value |
 | --- | --- | --- |
@@ -413,11 +441,10 @@ All from the `/profile` card's snapshot (`roleMetadata` in
 `src/lib/linked-roles/metadata.ts`). A value the snapshot does not hold (no
 rank, all-seasons figures only, no hero the site knows) is left out, which
 Discord counts as unmet. No card, or figures older than 30 days: no values,
-every linked role goes. Discord has no string field, so the lane is one
-integer compared with "equal" (one field, one role per lane) rather than
-five booleans. The MLBBdle streak was left out: five fields is Discord's
-limit, and the streak lives in the browser-synced progress (`PlayerSync`, a
-JSON blob under the community's account key), not with the card.
+no role. Discord has no string field, so the lane is one integer compared
+with "equal" rather than five booleans. The MLBBdle streak was left out:
+five fields is Discord's limit, and the streak lives in the browser-synced
+progress (`PlayerSync`), not with the card.
 
 **Registering the fields**: once, and after any change to `schema.json`,
 with the bot token (`DISCORD_TOKEN`, `DISCORD_CLIENT_ID`; never printed):
@@ -428,16 +455,19 @@ without Node on the host:
 
 **Developer Portal**: General Information → Linked Roles Verification URL
 `https://mlbbdex.com/api/discord/linked-role`; OAuth2 → Redirects
-`https://mlbbdex.com/api/discord/linked-role/callback`.
+`https://mlbbdex.com/api/discord/linked-role/callback`. In the official
+server, the bot's role must sit above the roles it manages (it creates them
+under its own) and hold Manage Roles.
 
 **Flow**: `/api/discord/linked-role` seals a state and PKCE verifier in a
 ten-minute cookie scoped to its routes and sends the member to Discord for
 `identify role_connections.write`. The callback checks the state, trades the
 code, keeps the grant (access and refresh tokens) sealed with
 `BOT_SESSION_SECRET` (purpose `roleConnection`) in `RoleConnection`, keyed by
-the same hash of the Discord id as `ProfileCard`, pushes the values with
-`PUT /users/@me/applications/{id}/role-connection`, signs the member in with
-Discord on the site, and lands on `/account?linkedRole=ok|link|failed#discord-card`.
+the same hash of the Discord id as `ProfileCard` (the id itself is read from
+Discord with the grant when needed, never stored), applies the roles and
+pushes the values as above, signs the member in with Discord on the site,
+and lands on `/account?linkedRole=ok|link|outside|failed#discord-card`.
 Without a card (`link`), the account page is where they link it: the values
 follow as soon as they do.
 
@@ -446,9 +476,10 @@ page, `/profile` reading fresh figures) and every change of the "public"
 option pushes again, in the background; the access token is renewed with
 the refresh token when it expires (one push at a time per member, a refresh
 token being single use). Unlinking the card, or moving it to another Discord
-account, clears the values and drops the grant. A grant Discord no longer
-honours is dropped. The six-hourly chores clear and drop the grants left a
-week without a card (purged as stale, or never linked).
+account, takes the bot's roles away, removes the connection and drops the
+grant. A grant Discord no longer honours is dropped. The six-hourly chores
+do the same for grants left a week without a card (purged as stale, or
+never linked).
 
 ## Announcements
 

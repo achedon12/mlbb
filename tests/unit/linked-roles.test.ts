@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
@@ -20,6 +22,7 @@ Object.assign(process.env, {
 /** The `RoleConnection` and `ProfileCard` tables, in memory. */
 const tables = vi.hoisted(() => ({
   grants: new Map<string, string>(),
+  slots: new Map<string, string>(),
   cards: new Map<string, { discordKey: string; accountId: string; public: boolean; showId: boolean; snapshot: unknown; snapshotAt: Date }>(),
 }));
 vi.mock("@/lib/db", () => ({
@@ -35,6 +38,10 @@ vi.mock("@/lib/db", () => ({
     },
     profileCard: {
       findUnique: async ({ where }: { where: { discordKey: string } }) => tables.cards.get(where.discordKey) ?? null,
+    },
+    linkedRoleSlot: {
+      findMany: async () => [...tables.slots].map(([key, roleId]) => ({ key, roleId })),
+      upsert: async ({ where, create }: { where: { key: string }; create: { roleId: string } }) => tables.slots.set(where.key, create.roleId),
     },
   }),
 }));
@@ -58,6 +65,7 @@ import {
   METADATA_SCHEMA,
   METADATA_TYPE,
   mythicPoints,
+  plannedRoleKeys,
   PLATFORM_NAME,
   RANK_TIERS,
   rankTier,
@@ -160,6 +168,25 @@ describe("linked role values", () => {
   });
 });
 
+describe("official server roles", () => {
+  it("plans one rank role from Epic up and one lane role, from the same values", () => {
+    expect(plannedRoleKeys(roleMetadata(snapshot(), testLaneOf))).toEqual(["rank_honor", "lane_jungle"]);
+    expect(plannedRoleKeys({ rank_tier: "5", main_lane: "1" })).toEqual(["rank_epic", "lane_gold"]);
+    expect(plannedRoleKeys({ rank_tier: "10" })).toEqual(["rank_immortal"]);
+    // Below Epic, no rank role; no values, no role at all.
+    expect(plannedRoleKeys({ rank_tier: "4", main_lane: "5" })).toEqual(["lane_roam"]);
+    expect(plannedRoleKeys({})).toEqual([]);
+  });
+
+  it("only plans roles of the bot's fixed set", () => {
+    const source = readFileSync(join(process.cwd(), "bot/src/managers/linked-roles.ts"), "utf8");
+    const botKeys = new Set([...source.matchAll(/key: "([a-z_]+)"/g)].map((m) => m[1]));
+    const planned = new Set<string>();
+    for (let tier = 1; tier <= 10; tier++) for (let lane = 1; lane <= 5; lane++) plannedRoleKeys({ rank_tier: String(tier), main_lane: String(lane) }).forEach((k) => planned.add(k));
+    expect([...planned].sort()).toEqual([...botKeys].sort());
+  });
+});
+
 describe("registered fields", () => {
   it("stays within Discord's limits", () => {
     expect(METADATA_SCHEMA.length).toBeLessThanOrEqual(5);
@@ -218,6 +245,7 @@ describe("linked role grant and flow", () => {
     expect(linkedRoleTarget("fr", "ok")).toBe("/fr/account?linkedRole=ok#discord-card");
     expect(linkedRoleTarget("xx", "link")).toBe("/en/account?linkedRole=link#discord-card");
     expect(linkedRoleTarget(undefined, "failed")).toBe("/en/account?linkedRole=failed#discord-card");
+    expect(linkedRoleTarget("it", "outside")).toBe("/it/account?linkedRole=outside#discord-card");
   });
 
   it("never reads a login's exchange as this flow's", () => {
@@ -228,50 +256,84 @@ describe("linked role grant and flow", () => {
   });
 });
 
-describe("pushing to Discord", () => {
+describe("pushing to Discord, official server only", () => {
   const KEY = "k".repeat(24);
+  const USER_ID = "555555555555555555";
+  const ROLE = "666666666666666666";
   const config = botConfig() as BotConfig;
-  let calls: { url: string; method: string; auth: string | null; body: unknown }[];
-  let discord: { token: () => Response; put: () => Response };
+  type Call = { url: string; method: string; auth: string | null; body: unknown };
+  let calls: Call[];
+  let discord: { token: () => Response; put: () => Response; me: () => Response; bot: (body: { want: string[] }) => Response };
+  const to = (part: string) => calls.filter((c) => c.url.includes(part));
 
   beforeEach(() => {
     tables.grants.clear();
     tables.cards.clear();
+    tables.slots.clear();
     calls = [];
     discord = {
       token: () => Response.json({ access_token: "new-access", refresh_token: "new-refresh", expires_in: 604_800, scope: "role_connections.write identify" }),
       put: () => Response.json({}),
+      me: () => Response.json({ id: USER_ID, username: "leo" }),
+      bot: () => Response.json({ member: true, roles: { rank_honor: ROLE }, added: 1, removed: 0 }),
     };
-    vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+    vi.stubGlobal("fetch", async (url: string, init: RequestInit = {}) => {
       const body = typeof init.body === "string" ? JSON.parse(init.body) : init.body instanceof URLSearchParams ? Object.fromEntries(init.body) : null;
       calls.push({ url, method: init.method ?? "GET", auth: new Headers(init.headers).get("authorization"), body });
-      return url.endsWith("/oauth2/token") ? discord.token() : discord.put();
+      if (url.endsWith("/oauth2/token")) return discord.token();
+      if (url.endsWith("/users/@me")) return discord.me();
+      if (url.startsWith("http://bot:3100/internal/linked-roles")) return discord.bot(body);
+      return discord.put();
     });
   });
   afterEach(() => vi.unstubAllGlobals());
 
   const keep = (exp: number) => tables.grants.set(KEY, sealGrant(SESSION_SECRET, { access: "old-access", refresh: "old-refresh", exp }));
   const later = () => Math.floor(Date.now() / 1000) + 3600;
+  const linkCardHere = () =>
+    tables.cards.set(KEY, { discordKey: KEY, accountId: "12345678-2001", public: true, showId: true, snapshot: snapshot(), snapshotAt: new Date() });
 
   it("does nothing for a member who never went through the flow", async () => {
     expect(await pushLinkedRole(config, KEY)).toBe("none");
     expect(calls).toEqual([]);
   });
 
-  it("pushes the card's values with the kept access token", async () => {
+  it("has the bot set the official server's roles, then pushes the values", async () => {
     keep(later());
-    tables.cards.set(KEY, { discordKey: KEY, accountId: "12345678-2001", public: true, showId: true, snapshot: snapshot(), snapshotAt: new Date() });
+    linkCardHere();
     expect(await pushLinkedRole(config, KEY)).toBe("ok");
-    expect(calls).toHaveLength(1);
-    expect(calls[0]).toMatchObject({ url: `https://discord.com/api/v10/users/@me/applications/${CLIENT_ID}/role-connection`, method: "PUT", auth: "Bearer old-access" });
-    expect(calls[0].body).toMatchObject({ platform_name: "MLBBDex", platform_username: "Leo", metadata: { rank_tier: "8", main_lane: "4" } });
+    expect(to("/internal/linked-roles")[0].body).toEqual({ user: USER_ID, want: ["rank_honor", "lane_jungle"], roles: {} });
+    // The ids the bot answered are remembered for next time.
+    expect(tables.slots.get("rank_honor")).toBe(ROLE);
+    const put = to("/role-connection")[0];
+    expect(put).toMatchObject({ url: `https://discord.com/api/v10/users/@me/applications/${CLIENT_ID}/role-connection`, method: "PUT", auth: "Bearer old-access" });
+    expect(put.body).toMatchObject({ platform_name: "MLBBDex", platform_username: "Leo", metadata: { rank_tier: "8", main_lane: "4" } });
+  });
+
+  it("pushes nothing for someone outside the official server, and removes the connection", async () => {
+    keep(later());
+    linkCardHere();
+    discord.bot = () => Response.json({ member: false, roles: {}, added: 0, removed: 0 });
+    expect(await pushLinkedRole(config, KEY)).toBe("outside");
+    expect(to("/role-connection").map((c) => c.method)).toEqual(["DELETE"]);
+    // Kept: joining the server later, the next refresh pushes.
+    expect(tables.grants.has(KEY)).toBe(true);
+  });
+
+  it("changes nothing when the bot cannot tell (down, or no official server)", async () => {
+    keep(later());
+    linkCardHere();
+    discord.bot = () => Response.json({ error: "no_support_guild" }, { status: 404 });
+    expect(await pushLinkedRole(config, KEY)).toBe("failed");
+    expect(to("/role-connection")).toEqual([]);
   });
 
   it("renews an expired access token first, and keeps the new refresh token", async () => {
     keep(Math.floor(Date.now() / 1000) - 10);
     expect(await pushLinkedRole(config, KEY)).toBe("empty");
     expect(calls[0].body).toMatchObject({ grant_type: "refresh_token", refresh_token: "old-refresh", client_id: CLIENT_ID });
-    expect(calls[1]).toMatchObject({ auth: "Bearer new-access", body: { platform_name: "MLBBDex", metadata: {} } });
+    expect(to("/internal/linked-roles")[0].body).toMatchObject({ want: [] });
+    expect(to("/role-connection")[0]).toMatchObject({ auth: "Bearer new-access", body: { platform_name: "MLBBDex", metadata: {} } });
     expect(openGrant(SESSION_SECRET, tables.grants.get(KEY))?.refresh).toBe("new-refresh");
   });
 
@@ -287,10 +349,11 @@ describe("pushing to Discord", () => {
     expect(tables.grants.has(KEY)).toBe(false);
   });
 
-  it("clears the values and forgets the grant when the card goes", async () => {
+  it("takes the roles away, removes the connection and forgets the grant when the card goes", async () => {
     keep(later());
     await dropLinkedRole(KEY);
-    expect(calls[0]).toMatchObject({ method: "PUT", body: { platform_name: "MLBBDex", metadata: {} } });
+    expect(to("/internal/linked-roles")[0].body).toMatchObject({ user: USER_ID, want: [] });
+    expect(to("/role-connection").map((c) => c.method)).toEqual(["DELETE"]);
     expect(tables.grants.has(KEY)).toBe(false);
   });
 

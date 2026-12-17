@@ -4089,11 +4089,6 @@
         "emojis": "Gunakan emoji eksternal",
         "reactions": "Tambahkan reaksi"
       },
-      "linkedRolesTitle": "Peran Tertaut",
-      "linkedRolesText": "Berikan peran otomatis sesuai akun game anggota, misalnya \"Mythic ke atas\" atau \"Main Jungle\". Nilainya diambil dari kartu /profile yang ditautkan di situs.",
-      "linkedRolesStep1": "Pengaturan Server → Peran: buka atau buat peran, tab Tautan, lalu tambahkan persyaratan MLBBDex.",
-      "linkedRolesStep2": "Pilih syaratnya: rank (1 Warrior sampai 6 Legend, 7 Mythic, 8 Honor, 9 Glory, 10 Immortal), poin Mythic, lane utama (1 Gold, 2 EXP, 3 Mid, 4 Jungle, 5 Roam), jumlah pertandingan atau win rate musim ini.",
-      "linkedRolesStep3": "Anggota mengambil peran dari menu server → Peran Tertaut. Peran mengikuti statistik mereka setiap kali kartu diperbarui.",
       "faqTitle": "Pertanyaan umum",
       "faq1q": "Apakah bot ini gratis?",
       "faq1a": "Ya, sepenuhnya: tanpa langganan, tanpa fitur terkunci, tanpa wajib vote, tanpa iklan. Seperti situsnya, bot ini dibiayai oleh pembuatnya.",
@@ -5261,7 +5256,9 @@
       "linkedRole": {
         "ok": "Selesai: rank dan statistikmu sudah ada di profil Discord. Kembali ke Discord untuk mendapatkan perannya.",
         "link": "Satu langkah lagi: masuk dengan akun game di halaman ini lalu tautkan kartu profil Discord-mu. Peran tertautmu akan mengikuti begitu kartu ditautkan.",
-        "failed": "Penautan dengan Discord gagal. Coba lagi dari menu Peran Tertaut di servermu."
+        "outside": "Peran tertaut MLBBDex hanya tersedia di server Discord resmi MLBBDex.",
+        "join": "Gabung ke server",
+        "failed": "Penautan dengan Discord gagal. Coba lagi dari menu Peran Tertaut di server."
       },
       "card": {
         "wins": "Menang",

@@ -18,9 +18,13 @@ import { addressOf, limitByMinute } from "@/lib/push-server";
  * verifier, the grant is kept sealed for the Discord account it belongs to,
  * and the card's values are pushed to Discord at once.
  *
+ * Official MLBBDex server only: someone outside it gets nothing pushed
+ * (`pushLinkedRole` asks the bot) and lands on `?linkedRole=outside`, with
+ * the server's invite.
+ *
  * Lands on the account page, at the Discord card: `?linkedRole=ok` (values
  * pushed: back to Discord to get the role), `link` (no card yet: link it
- * there, the values follow by themselves), or `failed`. The member is also
+ * there, the values follow by themselves), `outside`, or `failed`. The member is also
  * signed in with Discord on the site, as with the login, so linking the card
  * only asks for the game account.
  */
@@ -59,7 +63,7 @@ export async function GET(request: Request) {
     const discordKey = profileDiscordKey(user.id);
     await saveGrant(config, discordKey, grant);
     const pushed = await pushLinkedRole(config, discordKey);
-    const response = land(pushed === "ok" ? "ok" : pushed === "empty" ? "link" : "failed");
+    const response = land(pushed === "ok" ? "ok" : pushed === "empty" ? "link" : pushed === "outside" ? "outside" : "failed");
     response.cookies.set(
       SESSION_COOKIE,
       sealSession(config, { id: user.id, name: (user.global_name || user.username).slice(0, 64), avatar: user.avatar ?? null }),

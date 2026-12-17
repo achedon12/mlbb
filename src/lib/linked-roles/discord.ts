@@ -34,8 +34,8 @@ export function linkedRoleAuthorizeUrl(o: { clientId: string; redirectUri: strin
   return url.toString();
 }
 
-/** What the flow ends on, shown by the account page (`?linkedRole=`). */
-export type LinkedRoleOutcome = "ok" | "link" | "failed";
+/** What the flow ends on, shown by the account page (`?linkedRole=`). `outside`: not in the official server. */
+export type LinkedRoleOutcome = "ok" | "link" | "outside" | "failed";
 
 /**
  * Where the flow lands: the account page, at the Discord card, in the
@@ -143,4 +143,15 @@ export async function putRoleConnection(clientId: string, access: string, body: 
   });
   if (response.ok) return "ok";
   return response.status === 401 || response.status === 403 ? "revoked" : "failed";
+}
+
+/** Removes the connection from the member's profile (and the linked roles that need it). */
+export async function deleteRoleConnection(clientId: string, access: string): Promise<boolean> {
+  const response = await fetch(`${DISCORD_API}/users/@me/applications/${clientId}/role-connection`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${access}` },
+    cache: "no-store",
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  return response.ok;
 }

@@ -33,6 +33,7 @@ import { discordAccountId } from "@/lib/community/identity";
 import type { Owner } from "@/lib/account-owner";
 import { databaseConfigured } from "@/lib/db";
 import { cn } from "@/lib/utils";
+import { communityInvite } from "@/lib/bot/public";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -58,7 +59,7 @@ const SECTION = "scroll-mt-36";
  * - nobody: the sign-in page. An expired game session asks for a new code.
  */
 /** How the Discord linked role flow ended (`/api/discord/linked-role/callback`). */
-const LINKED_ROLE = ["ok", "link", "failed"] as const;
+const LINKED_ROLE = ["ok", "link", "outside", "failed"] as const;
 type LinkedRole = (typeof LINKED_ROLE)[number];
 
 export default async function AccountPage({
@@ -429,17 +430,29 @@ function SummaryStatistics({ stats, locale }: { stats: StatsPlayer; locale: Loca
   );
 }
 
-/** The end of the Discord linked role flow: done, the card still to link, or failed. */
+/**
+ * The end of the Discord linked role flow: done, the card still to link,
+ * outside the official server (with its invite), or failed.
+ */
 function LinkedRoleNote({ t, outcome }: { t: T; outcome: LinkedRole }) {
+  const invite = outcome === "outside" ? communityInvite() : null;
   return (
     <p
       role="status"
       className={cn(
         "bevel-sm max-w-2xl border bg-night-900 p-3 text-sm leading-relaxed text-chalk-200",
-        outcome === "failed" ? "border-red-500/60" : "border-azure-400/60",
+        outcome === "failed" || outcome === "outside" ? "border-red-500/60" : "border-azure-400/60",
       )}
     >
       {t(`pages.discordCard.linkedRole.${outcome}`)}
+      {invite && (
+        <>
+          {" "}
+          <a href={invite} target="_blank" rel="noopener noreferrer" className="font-semibold text-azure-300 underline underline-offset-2">
+            {t("pages.discordCard.linkedRole.join")}
+          </a>
+        </>
+      )}
     </p>
   );
 }
