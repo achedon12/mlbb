@@ -15,9 +15,7 @@ export interface SiteRequester {
 
 /**
  * A server's community settings and open `/lfg` posts, on the site
- * (`/api/bot/guilds/:id/community`, `/api/bot/guilds/:id/lfg`). The bot
- * writes them (`/community`, the onboarding's roles, the posts) and so does
- * the dashboard, which asks the shard to forget its copy (`forget`).
+ * (`/api/bot/guilds/:id/community`, `/api/bot/guilds/:id/lfg`).
  */
 
 const ROLE_KEY = /^[a-z]{2,8}_[a-z0-9]{1,16}$/;

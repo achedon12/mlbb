@@ -1,11 +1,4 @@
-/**
- * Small in-memory cache with a time to live and a size cap.
- *
- * The bot runs one process per shard, each with its own copy: entries must
- * stay few and small (lists of a hundred heroes, a few settings), never one
- * per user. When a reload fails, the last value is served past its expiry:
- * a site that is down for a minute must not turn every command into an error.
- */
+/** Small in-memory cache with a time to live and a size cap. */
 export class TtlCache<V> {
   private readonly entries = new Map<string, { value: V; expires: number }>();
   private readonly inflight = new Map<string, Promise<V>>();

@@ -4,18 +4,7 @@ import { ConfigError, loadConfig, requireDiscord } from "./config.js";
 import { log } from "./log.js";
 import { postCommandsToDbl } from "./managers/listing.js";
 
-/**
- * Registers the slash commands with Discord: `npm run deploy-commands`.
- *
- * Global registration takes up to an hour to reach every client; with
- * DEV_GUILD_ID set, the commands go to that one server instead, where they
- * appear at once (for testing a change before deploying it everywhere).
- * Run it after adding, renaming or rewording a command, not at every start.
- *
- * A global registration then sends the same list to discordbotlist.com,
- * which shows it on the bot's page; that step is skipped without DBL_TOKEN,
- * and its failure leaves the Discord registration standing.
- */
+/** Registers the slash commands with Discord: `npm run deploy-commands`. */
 
 try {
   const config = loadConfig();

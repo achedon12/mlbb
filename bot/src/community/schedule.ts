@@ -1,8 +1,6 @@
 /**
  * When the official server's monthly tier list vote and weekly challenge
- * are due, in Paris time (the server's), pure. Each window is wide enough
- * for a bot that was down at the exact hour to catch up, and narrow enough
- * that a first start late in the period never posts something stale.
+ * are due, in Paris time (the server's), pure.
  */
 
 export const TIME_ZONE = "Europe/Paris";

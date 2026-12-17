@@ -8,15 +8,8 @@ import { classifyError, errorLabel } from "./poster.js";
 
 /**
  * The weekly recap, from the manager process over REST, in every server
- * that chose a channel with `/recap` (or the dashboard). Every minute it
- * checks whether a week's recap is due (Sunday 21:00 Paris, caught up until
- * Monday noon), then goes through the servers one by one.
- *
- * Each server's post is claimed on the site first (a community record, a
- * lease per server and week) and looked for among the channel's recent
- * messages before it is sent: a restart never posts twice. A missing
- * channel or permission is logged once an hour per server and skipped;
- * nothing here throws out of a round.
+ * that chose a channel with `/recap` (or the dashboard). Each post is
+ * claimed on the site first: a restart never posts twice.
  */
 
 const TICK_MS = 60_000;

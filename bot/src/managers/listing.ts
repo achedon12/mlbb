@@ -85,9 +85,8 @@ export async function postListings(
 
 /**
  * discordbotlist.com shows a bot's commands only once they were sent to it:
- * the very body registered with Discord, as a JSON array. Its documentation
- * asks for `Bot <token>` on this route (the stats route takes the bare
- * token); a token already written with the prefix is sent as it is.
+ * the very body registered with Discord, as a JSON array. This route wants
+ * `Bot <token>` (the stats route takes the bare token).
  */
 export function dblAuthorization(token: string): string {
   return /^Bot /i.test(token) ? token : `Bot ${token}`;

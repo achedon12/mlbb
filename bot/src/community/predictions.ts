@@ -11,13 +11,9 @@ import { LANGUAGE } from "../i18n/index.js";
 import type { BoardTask, MatchView, PredictionBoard, ResolveTask, Standing } from "../site/predictions.js";
 
 /**
- * Esports predictions in the official server, the Discord side: the custom
- * ids of the buttons and of the score menu, and every message (the "Who
- * wins?" post, closed, settled, the leaderboards, the Oracle). Pure: the
- * manager (`managers/community.ts`) and the handler (`commands/predictions.ts`)
- * send them.
- *
- * Points only, for fun: nothing is staked, nothing but a role is won.
+ * Esports predictions in the official server, the Discord side: the custom ids
+ * of the buttons and of the score menu, and every message (the "Who wins?"
+ * post, closed, settled, the leaderboards, the Oracle).
  */
 
 export const PREDICT_PREFIX = "predict";

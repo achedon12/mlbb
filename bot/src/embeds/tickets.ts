@@ -15,8 +15,7 @@ import { baseEmbed, clip, COLORS, plain, withDex, type View } from "./common.js"
 /**
  * The tickets' messages: the panel members open them from, the modal that
  * asks for the subject, the ticket's first message and its buttons, and the
- * notices of a ticket closed or reopened. Every text a member typed is
- * escaped (`plain`); mentions are decided by whoever sends.
+ * notices of a ticket closed or reopened.
  */
 
 export const TICKET_PREFIX = "ticket";

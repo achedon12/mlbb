@@ -7,16 +7,9 @@ import { applyChange, ONBOARDING_GROUPS, ONBOARDING_REASON, planGroupChange, spe
 import { errorLabel } from "../managers/poster.js";
 
 /**
- * Picks in the onboarding message (`onb:<server>:<group>`), in that server
- * or in a newcomer's direct messages (the server must be on the shard that
- * receives them: the first one, for a direct message). The values are role keys; the
- * roles of that group are created when missing (`OnboardingRoles`), then
- * the picks become exactly the member's roles of the group.
- *
- * The pick is acknowledged by re-sending the message's own components (the
- * same reset as the role menus), and the answer is private. Nothing past
- * the acknowledgement throws back to the dispatcher, whose error path would
- * edit the original message.
+ * Picks in the onboarding message (`onb:<server>:<group>`), in that server or in a
+ * newcomer's direct messages (the server must be on the shard that receives them:
+ * the first one, for a direct message).
  */
 export const onboardingPicker: ComponentHandler = {
   prefix: ONBOARDING_PREFIX,

@@ -8,13 +8,8 @@ import { runLimited } from "./delivery.js";
 import { classifyError, type Poster } from "./poster.js";
 
 /**
- * The daily posts (MLBBdle, quiz, and the games played on the site), at each server's chosen UTC hour.
- *
- * Checked every minute; the work runs once per hour, on the servers the
- * site lists for that hour (`GET /api/bot/daily/guilds?hour=`), not on
- * every server's settings. Before posting, the bot looks at its own recent
- * messages in the channel for today's Play button: a restart in the middle
- * of the hour never posts twice.
+ * The daily posts, at each server's chosen UTC hour. The bot looks for today's
+ * Play button among its recent messages first: a restart never posts twice.
  */
 
 const CHECK_INTERVAL_MS = 60 * 1000;
@@ -66,12 +61,7 @@ export class DailyPoster {
     this.timer = null;
   }
 
-  /**
-   * Runs the hour's posts once per UTC hour. A round that failed, entirely or
-   * for one channel, is run again every few minutes until the hour ends:
-   * posting is idempotent (each message carries its day's marker), so the
-   * channels already served are skipped.
-   */
+  /** Runs the hour's posts once per UTC hour. */
   async tick(): Promise<void> {
     const now = new Date(this.now());
     const hourKey = now.toISOString().slice(0, 13);

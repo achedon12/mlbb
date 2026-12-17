@@ -6,9 +6,8 @@ import type { Command, ComponentHandler, Context, Services } from "./types.js";
 
 /**
  * Interaction dispatch. Discord gives three seconds for a first answer: every
- * command is deferred before anything else, and
- * autocomplete, which cannot be deferred, gets a hard deadline instead.
- * Errors end as a short ephemeral sentence, never a stack trace.
+ * command is deferred before anything else, and autocomplete, which cannot be
+ * deferred, gets a hard deadline instead.
  */
 
 const AUTOCOMPLETE_DEADLINE_MS = 2500;

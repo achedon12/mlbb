@@ -28,11 +28,7 @@ import { createSupport, startSupport } from "./discord/support.js";
 
 /**
  * One shard: a gateway connection serving part of the servers, started by
- * the ShardingManager (`index.ts`). It answers interactions and reports
- * joins and leaves, posts the welcome and goodbye messages and gives the
- * auto-roles (member events reach the shard only), and runs the temporary
- * voice channels (voice events too); the other posting loops run in the
- * manager, over REST.
+ * the ShardingManager (`index.ts`).
  */
 
 const config = loadConfig();

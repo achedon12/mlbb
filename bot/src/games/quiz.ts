@@ -1,15 +1,6 @@
 import type { Daily, QuizRound } from "../site/schemas.js";
 
-/**
- * The daily quiz in Discord.
- *
- * The rounds are the site's (`challengeOfDay`), so every server plays the
- * same challenge as mlbbdex.com. What differs is the answer form: the site
- * has a search field with several attempts, Discord gets buttons. Each
- * guessing round offers the answer and three other heroes (or items), one
- * click; each duel pair is a choice between two heroes. Points follow the
- * site: one per round found, one per duel pair right.
- */
+/** The daily quiz in Discord. */
 
 /** 32-bit FNV-1a, the site's hash: the same draw everywhere, no dependency. */
 export function hash(text: string): number {

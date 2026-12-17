@@ -9,22 +9,8 @@ import type { BoardTask, GuildWork, PredictionsApi } from "../site/predictions.j
 import { classifyError, errorLabel } from "./poster.js";
 
 /**
- * Esports predictions and the week's champions, from the manager process
- * over REST, in every server that set their channel (`/community events`
- * or the dashboard):
- *
- * - esports predictions: every minute the site says, per server, which
- *   matches to post, close and settle, and which leaderboards are due; the
- *   bot does it and reports back. Each post is claimed on the site first
- *   and looked for among the channel's recent messages before it is sent,
- *   and every leaderboard is claimed too: a restart never posts twice;
- * - the week's champions, on Monday morning (Paris): each server's daily
- *   games leaderboard of last week, and its champions' role moved to the
- *   new podium.
- *
- * One loop for every server, one server after the other (discord.js queues
- * the REST calls under Discord's rate limits). A server whose channel the
- * bot cannot use waits an hour; nothing here throws out of a round.
+ * Esports predictions and the week's champions, over REST. Every post and
+ * leaderboard is claimed on the site first: a restart never posts twice.
  */
 
 const TICK_MS = 60_000;

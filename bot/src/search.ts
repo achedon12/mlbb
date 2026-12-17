@@ -1,10 +1,4 @@
-/**
- * Name matching for autocomplete and for free-typed options.
- *
- * Players type "chang e", "changé" or "Chang'e": accents, case and
- * punctuation are ignored. A name that starts with the query ranks before
- * one that only contains it, and Discord shows at most 25 suggestions.
- */
+/** Name matching for autocomplete and for free-typed options. */
 
 export const MAX_SUGGESTIONS = 25;
 
@@ -74,8 +68,7 @@ export function distance(a: string, b: string): number {
 /**
  * The "did you mean" names of a value that resolved to nothing: what the
  * autocomplete would have offered (an ambiguous "la" gives Lancelot and
- * Layla), else the names a few typos away ("lyla" gives Layla). Never more
- * than `limit`, never a name too far from what was typed to be a guess.
+ * Layla), else the names a few typos away ("lyla" gives Layla).
  */
 export function suggest<T extends Named>(list: readonly T[], value: string, limit = 3): T[] {
   const q = normalize(value);

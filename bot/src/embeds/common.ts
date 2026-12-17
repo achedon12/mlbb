@@ -69,10 +69,7 @@ export function clip(text: string, max = 1024): string {
  * Text a member typed (an option, a display name), shown back in one of the
  * bot's messages: every markdown construct is escaped, masked links,
  * headings and lists included, which `escapeMarkdown` leaves alone by
- * default. Otherwise `/item name:[Free Nitro](https://evil.example)` posts,
- * in the channel and in the bot's name, a link whose target is hidden
- * behind a trusted-looking label. Mentions are a separate matter: every
- * send path turns them off (`allowedMentions`).
+ * default, or a hidden link would post in the bot's name behind a trusted label.
  */
 export function plain(text: string): string {
   return escapeMarkdown(text, { maskedLink: true, heading: true, bulletedList: true, numberedList: true });
@@ -102,13 +99,7 @@ export function dexNote(view: View, text: string, pose: DexPose = "surpris"): Em
 /** The name shown next to Dex when he sits in the author line. */
 export const DEX_NAME = "Dex";
 
-/**
- * Dex, small, in the corner of a reply. He takes the thumbnail when it is
- * free; when it already shows a hero, an item or an avatar (pictures that
- * carry the answer), he moves to the author line's icon instead, keeping
- * the author text when there is one. `place: "author"` asks for the author
- * line in any case. Call it once the embed's own pictures are set.
- */
+/** Dex, small, in the corner of a reply. */
 export function withDex(view: View, embed: EmbedBuilder, pose: DexPose, place: "auto" | "author" = "auto"): EmbedBuilder {
   const url = view.dex(pose);
   const author = embed.data.author;

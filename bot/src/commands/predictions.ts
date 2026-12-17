@@ -9,9 +9,7 @@ import { predictionsApi } from "../site/predictions.js";
 /**
  * Esports predictions, in any server: `/predictions leaderboard` (the
  * server's own predictors) and the buttons and menu of the "Who wins?"
- * posts, which the servers with a predictions channel get. One prediction
- * per member and match, from whichever server; outside a server the bot
- * answers that they live there.
+ * posts, which the servers with a predictions channel get.
  */
 
 const K = "commands.predictions";

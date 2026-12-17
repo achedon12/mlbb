@@ -1,11 +1,7 @@
 /**
  * Structured logging: one JSON object per line on stdout, which `docker logs`
- * and any collector read as is.
- *
- * Nothing secret may end up here. Fields whose name looks like a credential
- * are replaced, and any string that looks like a Discord bot token is masked
- * wherever it appears (an error message from a library can quote a header).
- * Every other module logs through this one: ESLint forbids `console`.
+ * and any collector read as is. Credential-like fields and bot tokens are
+ * masked: a library error can quote a header.
  */
 
 export type Level = "debug" | "info" | "warn" | "error";

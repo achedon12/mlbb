@@ -7,17 +7,8 @@ import type { LevelChange, LevelsApi, LevelSync } from "../site/levels.js";
 import { errorLabel } from "./poster.js";
 
 /**
- * Activity levels and streak reminders, from the manager process over
- * REST, in every server that turned them on (its settings):
- *
- * - every five minutes the site hands over the members who reached a new
- *   milestone in a server, each claimed first; the bot moves the level role
- *   (created or adopted once per server, remembered by id), marks it done,
- *   then posts the level-up when the server has a channel for it. Done is
- *   recorded before the post: a restart never posts twice;
- * - in the Paris evening, once a day, members with a streak who have not
- *   played yet get one DM, claimed on the site first. Closed DMs are
- *   expected and logged quietly.
+ * Activity levels and streak reminders, over REST. Every milestone and DM is
+ * claimed on the site and marked done before posting: a restart never posts twice.
  */
 
 const LEVELS_MS = 5 * 60_000;

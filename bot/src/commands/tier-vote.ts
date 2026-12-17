@@ -4,12 +4,9 @@ import type { ComponentHandler, Context } from "../discord/types.js";
 import { communityEventsApi } from "../site/community-events.js";
 
 /**
- * The buttons and menus of the monthly tier list vote
- * (`community/tier-vote.ts`), in any server that has its post: a lane
- * button opens the member's own picker (ephemeral), its menus and its clear
- * button save at once. One vote per member and month, whatever server it
- * comes from; outside a server the bot answers that the vote lives there.
- * The site checks the month is still open and every hero belongs to the lane.
+ * The buttons and menus of the monthly tier list vote (`community/tier-vote.ts`), in any server that has its post: a lane button
+ * opens the member's own picker (ephemeral), its menus and its clear button
+ * save at once.
  */
 
 export const tierVoteHandler: ComponentHandler = {
