@@ -198,7 +198,12 @@ Everything is free: no plans, no paywall, no payment code.
   channels still to deliver (the site creates announcements from its own
   data: new patch in `patches.json`, new skins in `skins.json`, events,
   advance server, esports results — detected at site start and after each
-  data deploy, idempotent by (type, key)).
+  data deploy, idempotent by (type, key)). During an international
+  tournament (M-series, MSC), the site's live esports refresh
+  (`src/lib/esports-live/`) adds `esports` announcements of `kind`
+  `reminder` (a session of matches, about an hour ahead, `expiresAt` its
+  first start: never delivered late) and `results` (the series finished
+  since its last read), what was announced kept in `EsportsLive.announced`.
   A `botUpdates` announcement (what's new in the bot, written in
   `src/lib/bot/updates.ts`) targets every server that did not turn it off:
   `channelId` is null unless the owner picked one, and the bot posts in the

@@ -1,7 +1,8 @@
 import { advanceVersions } from "@/lib/advance-server";
 import { heroesBySlug } from "@/lib/data";
 import { db } from "@/lib/db";
-import { tournaments } from "@/lib/esports";
+import { tournaments, type Tournament } from "@/lib/esports";
+import { expired } from "@/lib/esports-live/plan";
 import { eventMonths } from "@/lib/events-server";
 import { recentPatches } from "@/lib/patch-tracking";
 import { releasedSkins } from "@/lib/skin-catalog-server";
@@ -16,7 +17,7 @@ import { BOT_UPDATE_NOTES } from "./updates";
  * files, the idempotent recording, and the pending list the bot delivers.
  */
 
-export function announcementSources(): Sources {
+export function announcementSources(list: Tournament[] = tournaments): Sources {
   return {
     patches: recentPatches.map((p) => ({
       version: p.version,
@@ -42,7 +43,7 @@ export function announcementSources(): Sources {
     })),
     advance: advanceVersions("en").map((v) => ({ version: v.version, title: v.title, date: v.date })),
     updates: BOT_UPDATE_NOTES,
-    tournaments: tournaments.map((t) => ({
+    tournaments: list.map((t) => ({
       slug: t.slug,
       name: t.name,
       champion: t.champion,
@@ -56,9 +57,12 @@ export function announcementSources(): Sources {
  * Records the announcements found in the data. Safe to run at every start
  * and as often as wanted: (type, key) is unique and existing pairs are
  * skipped. Returns how many new, deliverable announcements were created.
+ * `list`: the tournaments, the live esports reads included when they are
+ * known (`src/lib/esports-live/`), so a champion is announced the hour it is
+ * crowned rather than after the next data sync.
  */
-export async function recordAnnouncements(now = new Date()): Promise<number> {
-  const candidates = detect(announcementSources(), dayUtc(now));
+export async function recordAnnouncements(now = new Date(), list: Tournament[] = tournaments): Promise<number> {
+  const candidates = detect(announcementSources(list), dayUtc(now));
   const known = await db().announcement.findMany({ distinct: ["type"], select: { type: true } });
   const rows = plan(candidates, new Set(known.map((k) => k.type)));
   if (!rows.length) return 0;
@@ -92,12 +96,14 @@ const TARGET_COLUMNS = Object.fromEntries(
  */
 export async function pendingAnnouncements(now = new Date()) {
   const since = new Date(now.getTime() - PENDING_DAYS * 86_400_000);
-  const announcements = await db().announcement.findMany({
-    where: { silent: false, createdAt: { gte: since } },
-    orderBy: { createdAt: "asc" },
-    take: 50,
-    select: { id: true, type: true, key: true, payload: true, createdAt: true },
-  });
+  const announcements = (
+    await db().announcement.findMany({
+      where: { silent: false, createdAt: { gte: since } },
+      orderBy: { createdAt: "asc" },
+      take: 50,
+      select: { id: true, type: true, key: true, payload: true, createdAt: true },
+    })
+  ).filter((a) => !expired(a.payload, now)); // A match reminder once the match started: never posted.
   if (!announcements.length) return [];
   const types = [...new Set(announcements.map((a) => a.type))].filter((t): t is AnnouncementType =>
     (ANNOUNCEMENT_TYPES as readonly string[]).includes(t),
