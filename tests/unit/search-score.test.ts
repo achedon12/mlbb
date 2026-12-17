@@ -5,7 +5,7 @@ import visuals from "@/data/game/visuals.json";
 import { LOCALES } from "@/i18n/config";
 import type { EntrySearch } from "@/lib/search";
 import { HERO_ALIASES, ITEM_ALIASES, SPELL_ALIASES, heroAliases } from "@/lib/search-aliases";
-import { allowedEdits, closest, distance, normalize, prepare, score, searchIndex, TYPO } from "@/lib/search-score";
+import { allowedEdits, closest, distance, normalize, prepare, score, searchIndex, TYPO, typoOf } from "@/lib/search-score";
 
 /**
  * The global search's scorer and its aliases, on an index shaped like the
@@ -225,5 +225,19 @@ describe("aliases", () => {
     expect(heroAliases("layla", "ru")).toContain("Лейла");
     expect(heroAliases("layla", "fr")).not.toContain("Лейла");
     expect(heroAliases("unknown", "en")).toEqual([]);
+  });
+});
+
+describe("typoOf", () => {
+  it("finds a hero from a name typed with a slip", () => {
+    expect(typoOf("soyou", "Suyou")).toBe(true);
+    expect(typoOf("carmila", "Carmilla")).toBe(true);
+    expect(typoOf("lesly", "Lesley")).toBe(true);
+    expect(typoOf("sun", "Yi Sun-shin")).toBe(true);
+  });
+  it("does not stretch to unrelated names or one-letter queries", () => {
+    expect(typoOf("soyou", "Layla")).toBe(false);
+    expect(typoOf("b", "Balmond")).toBe(false);
+    expect(typoOf("tank", "Tigreal")).toBe(false);
   });
 });

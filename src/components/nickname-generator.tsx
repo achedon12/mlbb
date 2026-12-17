@@ -3,6 +3,7 @@
 import { DexNotice, Flash } from "@/components/dex-states";
 import { Check, Copy, Share2, Shuffle } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import Link from "@/components/link";
 import { Card } from "@/components/ui";
 import { LOCALE_INTL } from "@/i18n/config";
 import { useLocale, useT } from "@/i18n/provider";
@@ -297,6 +298,26 @@ export function NicknameGenerator() {
               <p className="mt-3 border-t border-night-800 pt-3 text-xs leading-relaxed text-chalk-500">
                 {t("pages.nicknameUI.rating")}
               </p>
+              {/* Nickname in hand, most visitors left: what else the site has, right where they look. */}
+              {copiedOnce && (
+                <nav aria-label={t("pages.nicknameUI.nextLabel")} className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-night-800 pt-3 text-sm">
+                  <span className="text-chalk-300">{t("pages.nicknameUI.nextLabel")}</span>
+                  <Link
+                    href="/games"
+                    onClick={() => trackEvent("Nickname", "Next step", "games")}
+                    className="inline-flex min-h-11 items-center font-semibold text-gold-400 hover:text-gold-500"
+                  >
+                    {t("pages.nicknameUI.nextGames")} →
+                  </Link>
+                  <Link
+                    href="/tier-list"
+                    onClick={() => trackEvent("Nickname", "Next step", "tier-list")}
+                    className="inline-flex min-h-11 items-center font-semibold text-gold-400 hover:text-gold-500"
+                  >
+                    {t("pages.nicknameUI.nextTierList")} →
+                  </Link>
+                </nav>
+              )}
             </Card>
           </div>
 

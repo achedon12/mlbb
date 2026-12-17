@@ -211,3 +211,21 @@ export function closest(query: string, index: Prepared[], count = 4): EntrySearc
     .slice(0, count)
     .map((r) => r.p.entry);
 }
+
+/**
+ * Is `query` a typo of `title`, by the global search's rule (a few edits
+ * against the title, one of its words, or the start of one)? For the
+ * catalogues' own search fields, tried only when nothing matches directly:
+ * "soyou" finds Suyou, "carmila" Carmilla.
+ */
+export function typoOf(query: string, title: string): boolean {
+  const q = normalize(query).replace(/ /g, "");
+  const max = allowedEdits(q.length);
+  if (max === 0) return false;
+  const t = normalize(title);
+  for (const key of [t.replace(/ /g, ""), ...t.split(" ")]) {
+    if (Math.abs(key.length - q.length) <= max && distance(q, key, max) <= max) return true;
+    if (key.length > q.length && distance(q, key.slice(0, q.length), max) <= max) return true;
+  }
+  return false;
+}

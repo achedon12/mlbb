@@ -63,6 +63,13 @@ test.describe("hero catalogue", () => {
     expect(rates).toEqual([...rates].sort((a, b) => b - a));
   });
 
+  test("a name typed with a slip still finds its hero", async ({ page }) => {
+    await page.goto("/fr/heroes");
+    await expect(cards(page).first().getByRole("heading")).toHaveText("Aamon");
+    await page.getByRole("searchbox", { name: /rechercher un h[ée]ros/i }).fill("carmila");
+    await expect(cards(page).first().getByRole("heading")).toHaveText("Carmilla");
+  });
+
   test("pagination leads to the next page and back", async ({ page }) => {
     await page.goto("/fr/heroes");
     const pager = page.getByRole("navigation", { name: /^pagination$/i });

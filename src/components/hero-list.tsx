@@ -9,6 +9,7 @@ import type { Lane, Role } from "@/lib/types";
 import { useT } from "@/i18n/provider";
 import { SearchField } from "@/components/search-field";
 import { useSearchReport } from "@/components/use-search-report";
+import { typoOf } from "@/lib/search-score";
 import { FilterGroup, Chip } from "@/components/chip";
 import { ChipActive, FilterBar, ResetFilters } from "@/components/filter-bar";
 import { imageLane, imageRole } from "@/lib/emblems";
@@ -97,8 +98,10 @@ export function HeroList({
 
   const results = useMemo(() => {
     const term = keySearch(search.trim());
-    const filters = heroes.filter((h) => {
-      if (term && !keySearch(h.name).includes(term)) return false;
+    // A name typed with a slip ("soyou", "carmila") still finds its hero, when nothing matches as typed.
+    const direct = term ? heroes.filter((h) => keySearch(h.name).includes(term)) : heroes;
+    const named = term && direct.length === 0 ? heroes.filter((h) => typoOf(search, h.name)) : direct;
+    const filters = named.filter((h) => {
       if (role && !h.roles.includes(role)) return false;
       if (lane && !h.lanes.includes(lane)) return false;
       return true;
