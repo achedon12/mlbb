@@ -1330,8 +1330,8 @@
         "metaDescription": "Mobile Legends: Bang Bang en {month} : {summary}"
       },
       "nickname": {
-        "title": "Pseudo stylé MLBB : générateur de noms Unicode",
-        "description": "Générateur de pseudo stylé pour Mobile Legends : votre nom en {n} styles Unicode (gras, gothique, cerclé…) et décorations ꧁ ꧂, 亗, ★, copiables d'un geste. Compteur de caractères, gratuit, sans inscription."
+        "title": "Pseudo stylé MLBB : polices et symboles à copier-coller",
+        "description": "Générateur de pseudo stylé pour Mobile Legends : votre nom en {n} styles Unicode (gras, gothique, petites capitales…), décorations ꧁ ꧂, 亗 et symboles, copié d'une touche, longueur vérifiée. Gratuit, sans inscription."
       },
       "drawCalculator": {
         "title": "Calculateur de tirages MLBB : diamants et chances",
@@ -2554,7 +2554,13 @@
       "drawLink": "Vous économisez des diamants pour une apparence d'événement ?",
       "drawLinkAction": "Calculez vos chances de tirage",
       "nextTitle": "Votre pseudo est prêt : à vous de jouer",
-      "nextLead": "Les trois meilleurs héros du moment, puis les jeux du jour."
+      "nextLead": "Les trois meilleurs héros du moment, puis les jeux du jour.",
+      "q4": "Comment changer de pseudo dans Mobile Legends ?",
+      "a4": "Copiez votre pseudo sur cette page, puis, dans le jeu, utilisez une carte de renommage (Rename Card, vendue dans la boutique) et collez-le comme nouveau nom. Si le jeu le refuse, revenez en essayer un autre : vos derniers pseudos copiés restent ici, dans votre navigateur.",
+      "q5": "Quels caractères fonctionnent dans un pseudo MLBB ?",
+      "a5": "Moonton ne publie pas de liste. Les styles de cette page n'utilisent que des caractères Unicode standard, et les décorations et symboles proposés évitent les emojis et les caractères invisibles. Un caractère absent de la police du jeu s'affiche en carré vide : dans ce cas, essayez un autre style.",
+      "q6": "Combien de caractères peut compter un pseudo MLBB ?",
+      "a6": "Aucune source officielle ne le dit ; un guide tiers indique de {min} à {max} caractères. Une lettre stylée peut compter double selon la façon de compter du jeu : chaque style indique donc si votre pseudo tient dans cette longueur."
     },
     "nicknameUI": {
       "example": "Ombre",
@@ -2635,7 +2641,31 @@
         "neon": "Néon",
         "warrior": "Guerrier",
         "mystic": "Mystique"
-      }
+      },
+      "symbols": "Symboles",
+      "symbolsLead": "Touchez un symbole : il s'ajoute au pseudo, là où se trouve le curseur (à la fin par défaut).",
+      "addSymbol": "Ajouter le symbole {symbol}",
+      "recentTitle": "Vos derniers pseudos",
+      "recentLead": "Gardés dans ce navigateur : touchez-en un pour le copier à nouveau.",
+      "recentClear": "Effacer",
+      "copyRecent": "Copier à nouveau {nickname}",
+      "stylesLead": "Touchez un style pour le copier. Les plus copiés en premier.",
+      "moreStyles": "Voir les {n} autres styles",
+      "fewerStyles": "Moins de styles",
+      "fit": {
+        "ok": "Longueur OK",
+        "unsure": "Peut-être trop long",
+        "long": "Trop long",
+        "short": "Trop court"
+      },
+      "fitText": {
+        "ok": "{n} caractères : dans les {min} à {max} qu'indique un guide, quelle que soit la façon de compter du jeu.",
+        "unsure": "{n} caractères, mais {u} en unités UTF-16 : plus que les {max} qu'indique un guide, si le jeu compte ainsi. Plus sûr : un nom plus court ou sans décoration.",
+        "long": "{n} caractères : plus que les {max} qu'indique un guide, le jeu pourrait le refuser.",
+        "short": "Moins des {min} caractères qu'indique un guide : le jeu pourrait le refuser."
+      },
+      "longTip": "Essayez un nom plus court ou sans décoration.",
+      "copyAnyway": "Copier quand même"
     },
     "drawCalculator": {
       "title": "Calculateur de tirages MLBB",
@@ -6282,7 +6312,8 @@
         "timer": "Partie en cours (le temps de l'onglet) et réglages du minuteur d'objectifs.",
         "retribution": "Meilleurs scores du test de Retribution.",
         "cache": "Pour fonctionner hors ligne, le site garde aussi dans le cache de votre navigateur (service worker) une copie des pages, images et données consultées : 250 pages et 800 images au plus, sur votre appareil uniquement. Les pages liées à une connexion (compte, connexion, tableau de bord et administration du bot, et toute page affichée pour un visiteur connecté) n'y sont jamais gardées, et la déconnexion efface celles qu'une version précédente du site aurait pu garder.",
-        "progress": "État de la synchronisation de votre progression avec votre compte (une empreinte de compte, jamais votre ID), et mémoire de l'invitation à vous connecter : fermée (pendant 60 jours) ou suivie."
+        "progress": "État de la synchronisation de votre progression avec votre compte (une empreinte de compte, jamais votre ID), et mémoire de l'invitation à vous connecter : fermée (pendant 60 jours) ou suivie.",
+        "nicknames": "Derniers pseudos copiés avec le générateur de pseudo (cinq au plus), pour les retrouver en revenant."
       },
       "audience": {
         "title": "Mesure d'audience",

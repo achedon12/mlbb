@@ -1330,8 +1330,8 @@
         "metaDescription": "Mobile Legends: Bang Bang a {month}: {summary}"
       },
       "nickname": {
-        "title": "Nickname stilosi MLBB: generatore di nomi Unicode",
-        "description": "Generatore di nickname stilosi per Mobile Legends: il tuo nome in {n} stili Unicode (grassetto, gotico, cerchiato…) con decorazioni ꧁ ꧂, 亗, ★, da copiare con un tocco. Contatore di caratteri, gratis, senza registrazione."
+        "title": "Nickname stilosi MLBB: font e simboli da copiare",
+        "description": "Generatore di nickname stilosi per Mobile Legends: il tuo nome in {n} stili Unicode (grassetto, gotico, maiuscoletto…), decorazioni ꧁ ꧂, 亗 e simboli, copiato con un tocco, lunghezza verificata. Gratis, senza registrazione."
       },
       "drawCalculator": {
         "title": "Calcolatore estrazioni MLBB: diamanti e probabilità",
@@ -2554,7 +2554,13 @@
       "drawLink": "Stai risparmiando diamanti per una skin evento?",
       "drawLinkAction": "Calcola le tue probabilità di estrazione",
       "nextTitle": "Nickname pronto? Ora si gioca",
-      "nextLead": "I tre migliori eroi del momento e i giochi di oggi."
+      "nextLead": "I tre migliori eroi del momento e i giochi di oggi.",
+      "q4": "Come si cambia nome in Mobile Legends?",
+      "a4": "Copia il nickname da questa pagina, poi nel gioco usa una carta di rinomina (Rename Card, venduta nel negozio) e incollalo come nuovo nome. Se il gioco lo rifiuta, torna e provane un altro: gli ultimi nickname copiati restano qui, nel tuo browser.",
+      "q5": "Quali caratteri funzionano in un nome MLBB?",
+      "a5": "Moonton non pubblica un elenco. Gli stili di questa pagina usano solo caratteri Unicode standard, e le decorazioni e i simboli proposti evitano emoji e caratteri invisibili. Un carattere assente dal font del gioco appare come un quadrato vuoto: in quel caso prova un altro stile.",
+      "q6": "Quanti caratteri può avere un nome MLBB?",
+      "a6": "Nessuna fonte ufficiale lo dice; una guida di terzi indica da {min} a {max} caratteri. A seconda di come conta il gioco, una lettera stilizzata può valere doppio: per questo ogni stile indica se il tuo nickname rientra in quella lunghezza."
     },
     "nicknameUI": {
       "example": "Ombra",
@@ -2635,7 +2641,31 @@
         "neon": "Neon",
         "warrior": "Warrior",
         "mystic": "Mistico"
-      }
+      },
+      "symbols": "Simboli",
+      "symbolsLead": "Tocca un simbolo per aggiungerlo al nickname dove si trova il cursore (alla fine, di base).",
+      "addSymbol": "Aggiungi il simbolo {symbol}",
+      "recentTitle": "I tuoi ultimi nickname",
+      "recentLead": "Salvati in questo browser: toccane uno per copiarlo di nuovo.",
+      "recentClear": "Cancella",
+      "copyRecent": "Copia di nuovo {nickname}",
+      "stylesLead": "Tocca uno stile per copiarlo. I più copiati per primi.",
+      "moreStyles": "Mostra altri {n} stili",
+      "fewerStyles": "Meno stili",
+      "fit": {
+        "ok": "Lunghezza OK",
+        "unsure": "Forse troppo lungo",
+        "long": "Troppo lungo",
+        "short": "Troppo corto"
+      },
+      "fitText": {
+        "ok": "{n} caratteri: entro i {min}–{max} indicati da una guida, comunque conti il gioco.",
+        "unsure": "{n} caratteri, ma {u} in unità UTF-16: più dei {max} indicati da una guida, se il gioco conta così. Più sicuro: un nome più corto o senza decorazione.",
+        "long": "{n} caratteri: più dei {max} indicati da una guida, il gioco potrebbe rifiutarlo.",
+        "short": "Meno dei {min} caratteri indicati da una guida: il gioco potrebbe rifiutarlo."
+      },
+      "longTip": "Prova un nome più corto o senza decorazione.",
+      "copyAnyway": "Copia comunque"
     },
     "drawCalculator": {
       "title": "Calcolatore di estrazioni MLBB",
@@ -6282,7 +6312,8 @@
         "timer": "Impostazioni del gioco corrente (tempo della scheda) e del timer dell'obiettivo.",
         "retribution": "Migliori punteggi del Test di Retribution.",
         "cache": "Per funzionare offline, il sito conserva anche una copia delle pagine, delle immagini e dei dati visualizzati nella cache del tuo browser (service work): 250 pagine e 800 immagini al massimo, solo sul tuo dispositivo. Le pagine collegate ad una connessione (account, login, amministrazione dashboard e bot, e qualsiasi pagina visualizzata per un visitatore loggato) non vengono mai conservate lì, e la disconnessione cancella quelle che una versione precedente del sito avrebbe potuto conservare.",
-        "progress": "Stato di sincronizzazione dei tuoi progressi con il tuo account (un'impronta digitale dell'account, mai il tuo ID) e memoria dell'invito a connetterti: chiuso (per 60 giorni) o seguito."
+        "progress": "Stato di sincronizzazione dei tuoi progressi con il tuo account (un'impronta digitale dell'account, mai il tuo ID) e memoria dell'invito a connetterti: chiuso (per 60 giorni) o seguito.",
+        "nicknames": "Ultimi nickname copiati con il generatore di nickname (al massimo cinque), per ritrovarli al ritorno."
       },
       "audience": {
         "title": "Misurazione del pubblico",

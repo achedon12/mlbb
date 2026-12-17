@@ -1,4 +1,4 @@
-import { test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 /**
  * Full-page screenshots of the main pages at three widths, kept as a CI
@@ -13,6 +13,7 @@ const WIDTHS = [
 const PAGES = [
   { name: "home", path: "/fr" },
   { name: "home-en", path: "/en" },
+  { name: "nickname-en", path: "/en/tools/nickname" },
 ];
 
 for (const { name: size, width, height } of WIDTHS) {
@@ -123,3 +124,33 @@ for (const scheme of ["light", "dark"] as const) {
     }
   }
 }
+
+/**
+ * The nickname generator once used, on a phone and a desktop, in English (most
+ * of its visitors): a long name copied, so the shot shows the length badges,
+ * the line and the next steps under the copied row, and the recent list.
+ */
+test.describe("nickname generator in use", () => {
+  test.use({ permissions: ["clipboard-read", "clipboard-write"] });
+  for (const width of [360, 1440]) {
+    test(`screenshot of the nickname generator after a copy at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: width < 640 ? 800 : 900 });
+      await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+      await page.goto("/en/tools/nickname");
+      const refuse = page.getByRole("button", { name: /refuser|decline|reject/i }).first();
+      if (await refuse.isVisible().catch(() => false)) await refuse.click();
+      const field = page.getByRole("textbox", { name: /your nickname/i });
+      const copy = page.getByRole("button", { name: /^copy the bold style$/i });
+      await expect(async () => {
+        await field.fill("ShadowFox");
+        await copy.click();
+        await expect(page.getByRole("navigation", { name: /what next/i }).first()).toBeVisible({ timeout: 1_000 });
+      }).toPass();
+      await page.reload();
+      await field.fill("ShadowFoxTheHunter");
+      await copy.click();
+      await page.waitForTimeout(1500);
+      await page.screenshot({ path: `test-results/visual/nickname-used-${width}.png`, fullPage: true });
+    });
+  }
+});
