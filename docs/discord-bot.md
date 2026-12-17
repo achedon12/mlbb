@@ -202,6 +202,15 @@ Everything is free: no plans, no paywall, no payment code.
 - `GET  /api/bot/guilds/:id/lfg` → `{posts: [...]}`, the open `/lfg` posts;
   `POST` `{post}` saves one as it now stands, `{closed: messageId}`
   forgets it. At most 200 open per server; a message id stays with its server.
+- `GET|POST /api/bot/guilds/:id/support` — the official server's support
+  settings `{ticketCategoryId, ticketStaffRoleId, ticketLogChannelId,
+  ticketDmTranscript, patchThreadChannelId, patchThreadsOff,
+  patchThreadVersion}`; POST changes only the fields sent (`/staff`, and
+  the patch threads' version). 404 for a server unknown (or left, on POST).
+- `GET  /api/bot/guilds/:id/tickets` → `{tickets: [...]}`, every ticket not
+  deleted; `POST {ticket}` saves one as it now stands, keyed by its channel.
+  409 for a second ticket of the same member and category, a channel id of
+  another server's ticket, or past 200 tickets.
 - `GET  /api/bot/announcements/pending` → announcements with the guilds and
   channels still to deliver (the site creates announcements from its own
   data: new patch in `patches.json`, new skins in `skins.json`, events,
@@ -735,6 +744,57 @@ another server is ignored (`bot/src/discord/community.ts`).
   roles, Manage Channels (and View Channel, Connect) on the voice category,
   View Channel, Send Messages and Embed Links in the LFG and welcome
   channels. A missing one is logged and that action skipped.
+
+## Official server: support tickets and patch threads
+
+Same gate as `/lfg` (`SUPPORT_GUILD_ID` and `BOT_API_SECRET`), same
+registration (`/staff` is in `SUPPORT_COMMANDS`), every click from another
+server refused (`bot/src/discord/support.ts`).
+
+- `/staff` (Manage Server): `tickets role category [log] [dm]` sets the
+  staff role, the category where ticket channels are created, the channel
+  receiving transcripts and whether the member gets theirs by DM (off by
+  default); `panel [categories]` posts the ticket panel here (a menu of
+  categories, on by default, and an "Open a ticket" button for "other");
+  `patch [channel] [off]` where patch threads open (unset: on the
+  announcement itself); `show`, with what the bot lacks. Stored on
+  `GuildSettings` (`ticket*`, `patchThread*`).
+- Tickets: a category picked (site bug, bot, account/profile, suggestion,
+  other) opens a modal (subject, one line, 100 characters; description,
+  1000), then a private text channel under the category: @everyone denied
+  View Channel, the member and the staff role allowed, the bot allowed to
+  manage it. Its first message pings the staff role (the only
+  mention allowed) with the subject and description escaped, and two
+  buttons: Close (member or staff) and Take charge (staff = the role or
+  Manage Server). Closing locks the member to read-only, posts the
+  transcript (`transcript-<channel>.txt`, messages oldest first,
+  attachments as links, 1000 messages at most) to the log channel and by
+  DM when on, and offers Reopen / Delete (staff); the channel is deleted 10
+  minutes later unless reopened. One ticket per member and category until
+  deleted, 3 openings per 10 minutes, 8 clicks per 30 s, one change at a
+  time per ticket. Tickets are saved on the site (`SupportTicket`): after a
+  restart, the open ones go on, due deletions happen, channels deleted by
+  hand are forgotten. Rules: `bot/src/managers/tickets.ts`.
+- Transcripts need the Message Content intent (developer portal, Bot >
+  Privileged Gateway Intents): without it Discord returns other members'
+  messages empty, and the transcript says so (the subject and description
+  are always there, in the bot's own first message).
+- Patch threads: when the patch announcement is delivered to the official
+  server (its announcement settings must include patches), the manager
+  opens a thread on that message, or in the configured channel with a link
+  to it, named "Patch X.Y.Z: buffed or nerfed?" in the server's language,
+  and posts a native poll on the patch's buffed heroes (from the site's
+  patch data, in the notes' order, 10 at most; none below 2) for 48 hours.
+  `patchThreadVersion` is written before the thread is made, so a restart
+  or a second delivery never opens another; a failure gives it back.
+  `bot/src/managers/patch-thread.ts`.
+- Permissions there: on the ticket category, View Channel, Manage Channels
+  and Manage Roles (Manage Permissions), plus Send Messages, Embed Links,
+  Attach Files, Read Message History; in the log channel, View Channel,
+  Send Messages, Embed Links, Attach Files; in the announcement (or patch
+  thread) channel, Create Public Threads, Send Messages in Threads, Create
+  Polls, Read Message History. A missing one is logged and that action
+  skipped.
 
 ## Site pages
 

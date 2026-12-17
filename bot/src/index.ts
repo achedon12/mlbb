@@ -17,6 +17,9 @@ import { messageRest, publishRoleMenu, removeRoleMenuMessage } from "./managers/
 import { serializedLinkedRoles } from "./managers/linked-roles.js";
 import { statsAnswer } from "./managers/stats.js";
 import { SiteClient } from "./site/internal-api.js";
+import { GameData } from "./site/game-data.js";
+import { SupportApi } from "./site/support.js";
+import { PatchThreads } from "./managers/patch-thread.js";
 import { BOT_VERSION } from "./version.js";
 
 /**
@@ -92,6 +95,18 @@ async function guildEmojis(guildId: string): Promise<Emoji[] | null> {
   });
 }
 
+// The official server only: a discussion thread and a poll on its patch announcement.
+const gameData = new GameData(config.SITE_URL);
+const patchThreads =
+  site && config.SUPPORT_GUILD_ID
+    ? new PatchThreads({
+        guildId: config.SUPPORT_GUILD_ID,
+        support: new SupportApi(site),
+        adjustments: async (version, locale) => (await gameData.patch(version, locale))?.adjustments ?? [],
+        rest,
+      })
+    : null;
+
 const delivery = site
   ? new DeliveryService({
       site,
@@ -100,6 +115,12 @@ const delivery = site
       ownsChannel,
       defaultChannel: async (guildId) => (await fleet.channels(guildId))?.defaultChannelId ?? null,
       chatChannel: async (guildId) => (await fleet.channels(guildId))?.chatChannelId ?? null,
+      onSent: (a, target, channelId, messageId) => {
+        if (!patchThreads || a.type !== "patches" || target.guildId !== config.SUPPORT_GUILD_ID) return;
+        const version = (a.payload as { version?: unknown }).version;
+        if (typeof version !== "string") return;
+        void patchThreads.announced({ guildId: target.guildId, channelId, messageId, version, locale: target.locale });
+      },
     })
   : null;
 const daily = site
