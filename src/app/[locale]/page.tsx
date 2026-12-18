@@ -1,4 +1,5 @@
 import { serializeJsonLd } from "@/lib/html";
+import { HomeBeginner } from "@/components/home/home-beginner";
 import { HomeCommunity } from "@/components/home/home-community";
 import { HomeDaily } from "@/components/home/home-daily";
 import { HomeEsportsStrip } from "@/components/home/home-esports-strip";
@@ -66,6 +67,8 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
       <MemberDay />
 
       <HomeHero locale={locale} />
+
+      <HomeBeginner locale={locale} />
 
       <SinceLastVisit digest={sinceDigest()} />
 

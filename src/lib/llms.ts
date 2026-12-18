@@ -2,6 +2,7 @@ import { counters, allHeroes, buildsPlayed, heroesBySlug, itemsFor } from "@/lib
 import { ranksByPair } from "@/lib/pairs";
 import { botPublished } from "@/lib/bot/public";
 import { guides } from "@/lib/guides";
+import { MIN_VOTES_RANKED } from "@/lib/skin-reviews/logic";
 import { site } from "@/lib/site";
 import { leaderOf, leadersOf, measure, rankingFull, RANKS_CLASSES, type RankedEntry } from "@/lib/tier-list";
 import { FILTERS_LANE, FILTERS_ROLE, filterRanking, pathFilter, type FilterTier } from "@/lib/tier-list-filters";
@@ -106,7 +107,7 @@ ${FILTERS_ROLE.map(filterLine).join("\n")}
 
 - [Items](${link("/items")}): stats, recipes and the heroes that build each item.
 - [Emblems](${link("/emblems")}) and [battle spells](${link("/spells")}).
-- [Skins](${link("/skins")}), [skin calendar](${link("/skins/calendar")}) and [lore](${link("/lore")}).
+- [Skins](${link("/skins")}), [best rated skins](${link("/skins/top-rated")}) (players' 1-5 ratings and "worth it?" votes, ranked from ${MIN_VOTES_RANKED} votes), [skin calendar](${link("/skins/calendar")}) and [lore](${link("/lore")}).
 - [Events](${link("/events")}): month by month, the StarLight skin, Collector skins and every other release. Pattern: /en/events/{YYYY-MM}.
 - [Patch notes](${link("/patch-notes")}): hero buffs, nerfs and adjustments per patch. Pattern: /en/patch-notes/{version}. [Advanced server](${link("/patch-notes/advance-server")}): changes being tested before release.
 - [Rank system](${link("/ranks")}), [game modes](${link("/game-modes")}) and [map](${link("/map")}).
@@ -125,6 +126,7 @@ ${FILTERS_ROLE.map(filterLine).join("\n")}
 ## Guides
 
 - [Guides](${link("/guides")}): long-form strategy guides (laning, jungle and objective timings, rotations and vision, teamfights, macro and split push, drafting, wave management, climbing ranked) and one guide per lane, whose recommended heroes and builds are read from the latest measurements.
+- [MLBB beginner guide](${link("/guides/beginner")}): five steps for new players (lanes, three easy heroes per lane by the game's difficulty rating, core items per lane, the map and objectives, battle spells and emblems).
 ${guides("en")
   .map((g) => `- [${g.title}](${link(`/guides/${g.slug}`)}): ${g.summary}`)
   .join("\n")}

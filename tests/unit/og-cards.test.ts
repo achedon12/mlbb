@@ -82,8 +82,8 @@ describe("community builds hub in the sitemap", () => {
 
   it("stays out while the hub is noindex, and joins it once indexable", () => {
     expect(listed(sitemapEntries())).toBe(false);
-    expect(listed(sitemapEntries({ buildsHub: false }))).toBe(false);
-    expect(listed(sitemapEntries({ buildsHub: true }))).toBe(true);
+    expect(listed(sitemapEntries({ buildsHub: false, skinRanking: false, skinRankingHeroes: [] }))).toBe(false);
+    expect(listed(sitemapEntries({ buildsHub: true, skinRanking: false, skinRankingHeroes: [] }))).toBe(true);
   });
 });
 

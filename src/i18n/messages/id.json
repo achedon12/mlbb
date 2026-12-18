@@ -291,6 +291,14 @@
     "games": {
       "label": "Game MLBB",
       "desc": "Lima game harian"
+    },
+    "skinsTopRated": {
+      "label": "Skin dengan rating terbaik",
+      "desc": "Skin diurutkan dari rating pemain"
+    },
+    "beginnerGuide": {
+      "label": "Panduan pemula",
+      "desc": "Mulai MLBB dalam 5 langkah"
     }
   },
   "account": {
@@ -5066,7 +5074,8 @@
           "thread": "Diskusi",
           "post": "Balasan",
           "card": "Kartu rekan tim",
-          "data": "Kesalahan pada file"
+          "data": "Kesalahan pada file",
+          "review": "Ulasan skin"
         },
         "banned": "penulis diblokir",
         "hidden": "disembunyikan",
@@ -6068,6 +6077,124 @@
         "readAt": "Dibaca dari Matomo pukul {time} UTC.",
         "partMissing": "Matomo tidak memberikan laporan ini."
       }
+    },
+    "beginner": {
+      "metaTitle": "Panduan pemula MLBB: mulai dalam 5 langkah",
+      "metaDescription": "Baru main Mobile Legends? 5 lane, 3 hero mudah per lane, item inti, peta dan objektif, battle spell dan emblem, langkah demi langkah.",
+      "keywords": "panduan pemula MLBB, panduan pemula Mobile Legends, tips MLBB pemula, hero mudah MLBB, cara main Mobile Legends",
+      "title": "Panduan pemula MLBB",
+      "short": "Panduan pemula",
+      "lead": "Lima langkah untuk memahami Mobile Legends: Bang Bang: role, hero yang mudah, item, peta, dan spell. Centang tiap langkah sambil membaca; progresmu tersimpan di perangkat ini.",
+      "hubLead": "Baru di game ini? Mulai dari sini: lima langkah singkat, dari role sampai build pertamamu.",
+      "hubCta": "Mulai jalur pemula",
+      "heroesLead": "Baru main MLBB?",
+      "heroesCta": "Tiga hero mudah per lane di panduan pemula",
+      "laneGuide": "Baca panduan {lane}",
+      "lanes": {
+        "Gold": "Marksman farming di Gold Lane: berkembang pelan, tetapi memberi damage terbesar di akhir game.",
+        "Jungle": "Jungler membersihkan monster di antara lane, membantu lane, dan mengambil Turtle serta Lord.",
+        "Mid": "Mage memegang lane tengah, cepat membersihkan minion, dan membantu lane samping.",
+        "Exp": "Fighter memegang EXP Lane sendirian, naik level lebih cepat, dan membuka pertarungan.",
+        "Roam": "Tank dan support melakukan roam: melindungi rekan, memberi vision, dan membuka pertarungan."
+      },
+      "difficulty": "Kesulitan {n}/10",
+      "allHeroes": "Semua hero",
+      "allItems": "Semua item",
+      "openMap": "Buka peta interaktif",
+      "spellLabel": "Battle spell:",
+      "emblemLabel": "Emblem:",
+      "allSpells": "Semua battle spell",
+      "allEmblems": "Semua emblem",
+      "stepOf": "Langkah {n} dari {total}",
+      "after": "Sudah paham dasarnya? Lanjutkan dengan panduan lengkap:",
+      "steps": {
+        "roles": {
+          "title": "5 role dan lane",
+          "body": "Satu match mempertemukan dua tim berisi lima pemain, dan tiap pemain mengambil satu lane atau posisi. Dengan mengenalnya, kamu tahu harus ke mana saat match dimulai dan apa yang diharapkan timmu."
+        },
+        "heroes": {
+          "title": "3 hero mudah per lane",
+          "body": "Mulailah dengan hero yang memaafkan kesalahan: skill sederhana dan sedikit kombo. Mainkan satu atau dua sampai benar-benar paham, lalu coba yang lain.",
+          "rule": "Untuk tiap lane, {n} hero dengan nilai kesulitan terendah di data game (dari 10); jika sama, ditentukan win rate saat ini. Satu hero hanya muncul di satu lane."
+        },
+        "items": {
+          "title": "Item inti dan cara membeli",
+          "body": "Gold didapat dari minion, monster jungle, kill, dan turret. Kamu bisa membuka toko dan membeli kapan saja, di mana saja di peta. Di awal, ikuti build rekomendasi dari toko.",
+          "tip1": "Beli sepatu lebih awal: setiap hero memakai satu.",
+          "tip2": "Selesaikan satu item sebelum mulai item lain: hanya item lengkap yang memberi pasifnya.",
+          "tip3": "Saat musuh unggul, item defense sering lebih membantu daripada tambahan damage.",
+          "rule": "Item di bawah adalah yang paling sering muncul di build paling banyak dimainkan dari tiap hero di lane itu, menurut statistik game."
+        },
+        "map": {
+          "title": "Peta dan objektif",
+          "body": "Peta punya tiga lane yang dipisahkan oleh jungle. Tujuannya menghancurkan base musuh; semua hal lain membantu untuk sampai ke sana.",
+          "turrets": "Turret menjaga tiap lane: hancurkan satu per satu untuk membuka jalan ke base.",
+          "turtle": "Turtle muncul di awal match: membunuhnya memberi gold dan EXP ke seluruh tim.",
+          "lord": "Lord muncul belakangan: setelah dibunuh, ia mendorong satu lane untuk timmu. Inilah objektif yang menutup game."
+        },
+        "spells": {
+          "title": "Battle spell dan emblem",
+          "body": "Sebelum tiap match kamu memilih battle spell, skill tambahan dengan cooldown panjang, dan emblem, kumpulan bonus stat dan talent. Ambil yang diambil kebanyakan pemain di lane-mu, lalu ganti nanti setelah kamu tahu alasannya.",
+          "jungle": "Jungler selalu memakai Retribution: lebih cepat membersihkan monster jungle dan mengamankan Turtle serta Lord.",
+          "rule": "Untuk tiap lane: battle spell dan emblem yang paling sering di build paling banyak dimainkan, menurut statistik game."
+        }
+      }
+    },
+    "beginnerUI": {
+      "progress": "{n} dari {total} langkah selesai",
+      "doneMark": "(selesai)",
+      "continue": "Lanjutkan: {step}",
+      "start": "Mulai dari langkah 1",
+      "complete": "Jalur selesai: kamu sudah paham dasarnya!",
+      "reset": "Mulai ulang",
+      "markDone": "Langkah ini sudah selesai",
+      "next": "Berikutnya: {step}",
+      "finishPath": "Selesai, kembali ke atas"
+    },
+    "skinReviews": {
+      "title": "Skin dengan rating terbaik",
+      "titleHero": "Skin {name} dengan rating terbaik",
+      "metaTitle": "Skin MLBB terbaik menurut pemain",
+      "metaTitleHero": "Skin {name} terbaik menurut pemain",
+      "metaDescription": "Skin MLBB dengan rating tertinggi dari pemain: rata-rata nilai, jumlah vote, dan berapa yang bilang layak dibeli. Masuk peringkat mulai {n} vote.",
+      "metaDescriptionHero": "Skin {name} diurutkan dari rating pemain: rata-rata, jumlah vote, dan berapa yang menilai layak dibeli. Masuk peringkat mulai {n} vote.",
+      "lead": "Rating dari pemain yang masuk akun, satu vote per akun dan skin. Skin masuk peringkat setelah mendapat {n} vote.",
+      "unavailable": "Rating tidak bisa dibaca saat ini. Coba lagi sebentar lagi.",
+      "empty": "Belum ada skin dengan {n} vote. Beri rating pada skin yang kamu kenal di galeri hero: vote-mu bisa membuka peringkat ini.",
+      "emptyCta": "Beri rating skin",
+      "emptyHeroCta": "Beri rating skin {name}",
+      "rule": "Rata-rata nilai dari 5, lalu jumlah vote. Minimal {n} vote.",
+      "ranking": "Peringkat",
+      "byHero": "Per hero",
+      "rateHero": "Beri rating skin {name}",
+      "rateAll": "Beri rating skin di galeri hero",
+      "price": "{n} diamond",
+      "galleryLead": "Pemain memberi rating tiap skin dan bilang apakah layak dibeli.",
+      "heroLink": "Skin {name} dengan rating terbaik",
+      "hubLead": "Skin mana yang layak dibeli? Pemain menilainya:"
+    },
+    "skinReviewsUI": {
+      "average": "{avg}/{max}",
+      "votes": {
+        "one": "{n} vote",
+        "other": "{n} vote"
+      },
+      "worthItShare": "{n}% bilang layak dibeli",
+      "title": "Rating pemain untuk {skin}",
+      "none": "Belum ada rating: jadilah yang pertama.",
+      "change": "Ubah rating saya",
+      "rate": "Beri rating skin ini",
+      "signIn": "Masuk untuk memberi rating",
+      "stars": "{n} dari {max}",
+      "yes": "Layak dibeli",
+      "no": "Tidak layak",
+      "incomplete": "Pilih nilai dan jawab \"layak dibeli?\".",
+      "commentInvalid": "Komentar maksimal {max} karakter, tanpa link.",
+      "ratingLabel": "Nilai kamu",
+      "worthItQuestion": "Layak dibeli?",
+      "commentLabel": "Komentar (opsional, maksimal {max} karakter)",
+      "send": "Simpan",
+      "remove": "Hapus vote saya"
     }
   },
   "modeSheet": {
@@ -6219,6 +6346,11 @@
     "artCaption": "Gambar: {skin}",
     "jump": {
       "title": "Jelajahi MLBBdex"
+    },
+    "beginner": {
+      "title": "Baru main Mobile Legends?",
+      "lead": "Lima langkah singkat: role, hero yang mudah, item, peta, dan spell.",
+      "cta": "Mulai panduan pemula"
     }
   },
   "categories": {

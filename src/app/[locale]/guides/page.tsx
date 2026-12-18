@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GuideCard } from "@/components/guide";
+import Link from "@/components/link";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { Dex } from "@/components/mascot";
 import { SectionTitle } from "@/components/ui";
@@ -62,6 +63,17 @@ export default async function GuidesPage({ params }: Params) {
         <div aria-hidden className="eclat-rule" />
       </div>
       <div className="page-wrap space-y-14 py-10 sm:space-y-20 sm:py-14">
+        <section aria-labelledby="guides-beginner" className="bevel flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border border-gold-500/40 bg-night-900/60 p-5 sm:p-7">
+          <div className="min-w-0 max-w-2xl">
+            <h2 id="guides-beginner" className="type-section text-chalk-100">
+              {t("pages.beginner.title")}
+            </h2>
+            <p className="mt-2 text-sm text-chalk-300 sm:text-base">{t("pages.beginner.hubLead")}</p>
+          </div>
+          <Link href="/guides/beginner" className="btn btn-primary">
+            {t("pages.beginner.hubCta")}
+          </Link>
+        </section>
         {GUIDE_KINDS.map((kind) => {
           const ofKind = list.filter((g) => g.kind === kind);
           if (ofKind.length === 0) return null;

@@ -110,7 +110,8 @@ export const PLAY_TIMES = ["morning", "afternoon", "evening", "night", "weekdays
 export const CARD_NOTE_MAX = 200;
 export const CARD_HEROES_MAX = 6;
 
-export const TARGET_KINDS = ["thread", "post", "card"] as const;
+/** `review`: a skin review's comment (`src/lib/skin-reviews/`). */
+export const TARGET_KINDS = ["thread", "post", "card", "review"] as const;
 export type TargetKind = (typeof TARGET_KINDS)[number];
 
 export const REPORT_REASONS = ["spam", "abuse", "offtopic", "personal", "other"] as const;
