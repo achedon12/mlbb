@@ -973,7 +973,8 @@
       "title": "Você está offline",
       "text": "Esta página ainda não foi aberta neste dispositivo, por isso não está disponível offline. As páginas que você já visitou e as principais seções do site continuam acessíveis.",
       "home": "Voltar ao início",
-      "dexLine": "Nenhuma rede no momento. As páginas já abertas permanecem legíveis."
+      "dexLine": "Nenhuma rede no momento. As páginas já abertas permanecem legíveis.",
+      "heroes": "Páginas de heróis disponíveis offline"
     },
     "notFound": {
       "title": "Página não encontrada",

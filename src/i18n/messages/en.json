@@ -973,7 +973,8 @@
       "title": "You're offline",
       "text": "This page hasn't been visited on this device yet, so it isn't available offline. Pages you've already visited, and the site's main sections, remain available.",
       "home": "Back to home",
-      "dexLine": "No network at the moment. Pages already opened remain readable."
+      "dexLine": "No network at the moment. Pages already opened remain readable.",
+      "heroes": "Hero pages you can read offline"
     },
     "notFound": {
       "title": "Page not found",
