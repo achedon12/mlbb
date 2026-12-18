@@ -17,7 +17,7 @@ import { HeroStory } from "@/components/hero-story";
 import { Breadcrumb } from "@/components/breadcrumb";
 
 import { TeammatesByRank, MeasuredCounters } from "@/components/measured-counters";
-import { RankProvider, RankPicker, ValueByRank } from "@/components/rank-picker";
+import { RankProvider, RankPicker, ValueByRank, type CitedHeroes } from "@/components/rank-picker";
 import { BuildItem } from "@/components/build-item";
 import { BuildsByRank } from "@/components/builds-by-rank";
 import { BuildPicker } from "@/components/build-picker";
@@ -72,7 +72,7 @@ import {
 import { emblems } from "@/data/emblems";
 import { rankingFull, statsByRank, rateBySlug, type StatsRank } from "@/lib/tier-list";
 import { MEASURED_RANKS, type MeasuredRank } from "@/lib/measured-ranks";
-import { pathRole } from "@/lib/tier-list-filters";
+import { pathRole, usualIcon } from "@/lib/tier-list-filters";
 import { site, absoluteUrl } from "@/lib/site";
 import type { Locale } from "@/i18n/config";
 import { createT, messagesPage } from "@/i18n/translations";
@@ -234,6 +234,12 @@ export default async function HeroPage({ params }: Params) {
   );
   const hasTeammates = Object.keys(teammatesShown).length > 0;
 
+  // The rank-driven client blocks get slugs; each cited hero is named once, here.
+  const citedHeroes: CitedHeroes = {};
+  for (const list of [...Object.values(countersShown).flatMap((c) => [c.strong, c.weak]), ...Object.values(teammatesShown)]) {
+    for (const c of list ?? []) citedHeroes[c.slug] = { name: c.name, ...(c.portrait === usualIcon(c.slug) ? {} : { icon: c.portrait }) };
+  }
+
   const reference = buildMain(h);
   const namesItems = new Map(itemsFor(locale).map((o) => [o.slug, o.name]));
   const gapOf = (b: { items: string[]; talent: string }) => {
@@ -345,9 +351,7 @@ export default async function HeroPage({ params }: Params) {
         ...valuesByRank((s) => percent.format(s.winRate)),
       }}
       tiers={{ ...(rankedEntry ? { all: rankedEntry.tier } : {}), ...mapValues(statsRanks, (s) => s.tier) }}
-      alliesByRank={mapValues(teammatesShown, (list) =>
-        (list ?? []).slice(0, 3).map((x) => ({ slug: x.slug, name: x.name, portrait: x.portrait })),
-      )}
+      alliesByRank={mapValues(teammatesShown, (list) => (list ?? []).slice(0, 3).map((x) => x.slug))}
       missing={notMeasured.length > 0 ? t("pages.heroDetail.glance.notMeasured", { list: listNames(locale, notMeasured) }) : null}
       build={
         reference && reference.items.length > 0
@@ -363,9 +367,7 @@ export default async function HeroPage({ params }: Params) {
             }
           : null
       }
-      countersByRank={mapValues(countersShown, (c) =>
-        c.weak.slice(0, 3).map((x) => ({ slug: x.slug, name: x.name, portrait: x.portrait })),
-      )}
+      countersByRank={mapValues(countersShown, (c) => c.weak.slice(0, 3).map((x) => x.slug))}
       jumps={glanceJumps}
     />
   );
@@ -439,7 +441,18 @@ export default async function HeroPage({ params }: Params) {
   };
 
   return (
-    <ExtendMessages messages={messagesPage(locale, ["pages.heroDetail"])}>
+    // Only the keys the client components read: the rest of `pages.heroDetail` is rendered here.
+    <ExtendMessages
+      messages={messagesPage(locale, [
+        "pages.heroDetail.statistics",
+        "pages.heroDetail.glance",
+        "pages.heroDetail.tier",
+        "pages.heroDetail.countersIntro",
+        "pages.heroDetail.countersRef",
+        "pages.heroDetail.teammates",
+        "pages.heroDetail.teammatesIntro",
+      ])}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
@@ -449,7 +462,7 @@ export default async function HeroPage({ params }: Params) {
       {/* One skin state for the whole page: picking a skin also updates the header portrait. */}
       <ShowcaseProvider skins={skinsFull} portraitDefault={h.images.portrait}>
       <div className="hero-accent" style={accentStyle(accent) as CSSProperties}>
-      <RankProvider ranks={ranksAvailable}>
+      <RankProvider ranks={ranksAvailable} heroes={citedHeroes}>
       {/* ── Poster: the art's frame has its height before the image arrives, so nothing shifts. ── */}
       <PosterParallax aria-labelledby="hero-name" className="scheme-dark relative isolate overflow-hidden bg-night-950">
         <div aria-hidden className="relative h-[17rem] overflow-hidden sm:h-[30rem] lg:h-[37rem] xl:h-[41rem]">
@@ -812,7 +825,7 @@ export default async function HeroPage({ params }: Params) {
                   <div className="space-y-8">
                     {hasCounters && (
                       <section>
-                        <MeasuredCounters name={h.name} byRank={countersShown} />
+                        <MeasuredCounters name={h.name} byRank={counters[h.slug] ?? {}} />
                         <Link
                           href={`/heroes/${h.slug}/counters`}
                           className="mt-4 inline-block font-heading text-base font-bold uppercase text-gold-400 hover:text-gold-300"
@@ -824,7 +837,7 @@ export default async function HeroPage({ params }: Params) {
 
                     {hasTeammates && (
                       <section>
-                        <TeammatesByRank name={h.name} byRank={teammatesShown} />
+                        <TeammatesByRank name={h.name} byRank={teammates[h.slug] ?? {}} />
                         {duos[h.slug] && (
                           <Link
                             href={`/heroes/${h.slug}/duos`}

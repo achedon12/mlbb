@@ -24,6 +24,7 @@ import {
   FILTERS_LANE,
   FILTERS_ROLE,
   usualIcon,
+  usualItemImage,
   type FilterTier,
 } from "@/lib/tier-list-filters";
 import { longDate, dateMeasure, listNames, monthYear, patchCurrent, percentage } from "@/lib/freshness";
@@ -51,7 +52,7 @@ import type { RowTier } from "./tier-lines";
 import { TierFold } from "./tier-fold";
 import { TierRows, type TierRow } from "./tier-rows";
 import { TierTiles } from "./tier-tiles";
-import type { LabelsPeek, PeekDict } from "./tier-peek";
+import { PeekProvider, type LabelsPeek, type PeekDict } from "./tier-peek";
 import { TierTrack } from "./tier-track";
 import { AlsoSee, PatchChanges, ShortAnswer, type ListNext, type PickNext } from "./tier-extras";
 import { SupportCard } from "@/components/support-links";
@@ -236,21 +237,23 @@ export function TierList({
     ban: labels.ban,
     pick: labels.pick,
   };
-  const dictOf = (rows: RowTier[]): PeekDict => {
-    const dict: PeekDict = { heroes: {}, items: {} };
-    for (const r of rows) {
-      for (const s of r.peek?.c ?? []) {
-        const h = heroesBySlug.get(s);
-        const icon = h?.images.icon ?? h?.images.portrait ?? null;
-        dict.heroes[s] = { name: h?.name ?? s, ...(icon === usualIcon(s) ? {} : { icon }) };
-      }
-      for (const s of r.peek?.i ?? []) dict.items[s] = { name: nameItem(s), image: imagesItems.get(s) ?? null };
-    }
-    return dict;
-  };
-
   const byTier = new Map<Tier, RankedEntry[]>();
   for (const e of ranking) byTier.set(e.tier, [...(byTier.get(e.tier) ?? []), e]);
+  const rowsByTier = new Map([...byTier].map(([tier, entries]) => [tier, entries.map(row)]));
+
+  // One dictionary for the whole page: the same counters and items recur from tier to tier.
+  const dict: PeekDict = { heroes: {}, items: {} };
+  for (const r of [...rowsByTier.values()].flat()) {
+    for (const s of r.peek?.c ?? []) {
+      const h = heroesBySlug.get(s);
+      const icon = h?.images.icon ?? h?.images.portrait ?? null;
+      dict.heroes[s] = { name: h?.name ?? s, ...(icon === usualIcon(s) ? {} : { icon }) };
+    }
+    for (const s of r.peek?.i ?? []) {
+      const image = imagesItems.get(s) ?? null;
+      dict.items[s] = { name: nameItem(s), ...(image === usualItemImage(s) ? {} : { image }) };
+    }
+  }
   const open = tiersOpen(new Map([...byTier].map(([tier, list]) => [tier, list.length])));
 
   const structuredData = heroListData(locale, {
@@ -488,12 +491,13 @@ export function TierList({
           version={patchCurrent?.version ?? null}
         />
 
+        <PeekProvider dict={dict} labels={peekLabels}>
         <div className="space-y-12 sm:space-y-14">
           {ORDER_TIERS.map((tier) => {
             const entries = byTier.get(tier) ?? [];
             if (entries.length === 0) return null;
             const unfolded = open.has(tier);
-            const rows = entries.map(row);
+            const rows = rowsByTier.get(tier) ?? [];
 
             return (
               <section key={tier} aria-labelledby={`tier-${tierId(tier)}`}>
@@ -532,8 +536,6 @@ export function TierList({
                     rows={rows}
                     labels={labels}
                     start={offsets.get(tier) ?? 0}
-                    dict={dictOf(rows)}
-                    peekLabels={peekLabels}
                   />
                 ) : (
                   // Closed, a tier holds only names and links (crawlers and page search read them); full rows mount on opening.
@@ -541,14 +543,13 @@ export function TierList({
                     label={t("pages.tierList.openTier", { n: entries.length, p: tier })}
                     rows={rows}
                     labels={labels}
-                    dict={dictOf(rows)}
-                    peekLabels={peekLabels}
                   />
                 )}
               </section>
             );
           })}
         </div>
+        </PeekProvider>
 
         <AlsoSee
           t={t}

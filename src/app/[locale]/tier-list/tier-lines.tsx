@@ -6,7 +6,7 @@ import { LightImage } from "@/components/light-image";
 import { usualIcon } from "@/lib/tier-list-filters";
 import { cn } from "@/lib/utils";
 import "@/components/meta/meta.css";
-import { PeekItem, type LabelsPeek, type PeekData, type PeekDict } from "./tier-peek";
+import { PeekItem, usePeekReady, type PeekData } from "./tier-peek";
 
 /** Client component for weight: server-rendered rows were sent twice (HTML and RSC data, 300 KB+). */
 export interface RowTier {
@@ -34,14 +34,11 @@ export interface LabelsTier {
 export function TierLines({
   rows,
   labels,
-  dict,
-  peekLabels,
 }: {
   rows: RowTier[];
   labels: LabelsTier;
-  dict?: PeekDict;
-  peekLabels?: LabelsPeek;
 }) {
+  const peekReady = usePeekReady();
   return (
     <ul className="tier-rows meta-lines mt-4 space-y-1.5">
       {rows.map((l) => {
@@ -77,15 +74,13 @@ export function TierLines({
               <ChevronRight aria-hidden className="tier-row-go" />
             </Link>
         );
-        return l.peek && dict && peekLabels ? (
+        return l.peek && peekReady ? (
           <PeekItem
             key={l.slug}
             slug={l.slug}
             name={l.name}
             rates={{ win: l.win, ban: l.ban, pick: l.pick }}
             peek={l.peek}
-            dict={dict}
-            labels={peekLabels}
             variant="line"
           >
             {line}

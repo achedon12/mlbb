@@ -35,8 +35,8 @@ const imports = (f: string) =>
     .filter((x): x is string => x !== null);
 const isClient = (f: string) => /^\s*["']use client["']/.test(read(f));
 
-/** Page sections referenced by the modules run in the browser, from `entry`. */
-function requiredSections(entry: string): Map<string, string> {
+/** Page keys (or key prefixes, for keys built at run time) referenced by the modules run in the browser, from `entry`. */
+function requiredKeys(entry: string): Map<string, string> {
   const needs = new Map<string, string>();
   const seen = new Set<string>();
   const stack: [string, boolean][] = [[entry, false]];
@@ -54,11 +54,12 @@ function requiredSections(entry: string): Map<string, string> {
         ...s.matchAll(/\bt\(\s*[^()]*?\?\s*["']([a-zA-Z0-9_.]+)["']\s*:\s*["']([a-zA-Z0-9_.]+)["']/g),
         ...s.matchAll(/`((?:pages|emblemData)\.[a-zA-Z0-9_.]*)\$\{/g),
       ].flatMap((m) => m.slice(1).filter(Boolean));
-      for (const key of keys) {
+      for (const found of keys) {
+        const key = found.replace(/\.$/, "");
         const [head, sub] = key.split(".");
         if (!PAGE_SECTIONS.includes(head)) continue;
         const section = head === "pages" && sub ? `pages.${sub}` : head;
-        if (!COMMON.includes(section)) needs.set(section, relative(ROOT, f));
+        if (!COMMON.includes(section)) needs.set(key, relative(ROOT, f));
       }
     }
     for (const next of imports(f)) stack.push([next, client]);
@@ -94,16 +95,17 @@ const pages = files(join(SRC, "app")).filter((f) => /\/(page|layout|not-found|er
 describe("client catalog per page", () => {
   it("the layout renders no client component that references a page section", () => {
     const layout = join(SRC, "app/[locale]/layout.tsx");
-    expect([...requiredSections(layout)]).toEqual([]);
+    expect([...requiredKeys(layout)]).toEqual([]);
   });
 
   // Reads the import graph of every page: several seconds on a busy machine.
-  it("each page provides the page sections of its client components", { timeout: 30_000 }, () => {
+  // A page may provide a whole section or only the keys its client components read.
+  it("each page provides the page keys of its client components", { timeout: 30_000 }, () => {
     const missing = pages.flatMap((page) => {
       const data = provided(page);
-      return [...requiredSections(page)]
-        .filter(([section]) => !data.some((d) => section === d || section.startsWith(`${d}.`)))
-        .map(([section, source]) => `${relative(ROOT, page)}: ${section} (referenced by ${source})`);
+      return [...requiredKeys(page)]
+        .filter(([key]) => !data.some((d) => key === d || key.startsWith(`${d}.`)))
+        .map(([key, source]) => `${relative(ROOT, page)}: ${key} (referenced by ${source})`);
     });
     expect(missing).toEqual([]);
   });

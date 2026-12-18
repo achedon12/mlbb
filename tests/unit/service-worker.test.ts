@@ -260,6 +260,24 @@ describe("hero pages", () => {
     }
   });
 
+  it("bounds the build-file cache, oldest first, keeping the files served since the worker started", async () => {
+    const file = (name: string) => `${ORIGIN}/_next/static/chunks/${name}.js`;
+    // Stored by an earlier life of the worker.
+    stores.set("statique-v2", new Map(Array.from({ length: 300 }, (_, i) => [file(`old-${i}`), new Response("js")])));
+    network = () => new Response("js", { status: 200 });
+    const load = (name: string) => dispatch("fetch", { request: new Request(file(name)) });
+    // The open page still uses the oldest file.
+    await load("old-0");
+    for (let i = 0; i < 5; i += 1) await load(`new-${i}`);
+    const kept = pages("statique-v2");
+    expect(kept).toHaveLength(300);
+    expect(kept).toContain("/_next/static/chunks/old-0.js");
+    expect(kept).not.toContain("/_next/static/chunks/old-1.js");
+    expect(kept).not.toContain("/_next/static/chunks/old-5.js");
+    expect(kept).toContain("/_next/static/chunks/old-6.js");
+    expect(kept).toContain("/_next/static/chunks/new-4.js");
+  });
+
   it("files the images a hero page asks for with that page", async () => {
     const image = (path: string, referrer: string) =>
       dispatch("fetch", { request: new Request(`${ORIGIN}${path}`, { referrer: `${ORIGIN}${referrer}` }) });
