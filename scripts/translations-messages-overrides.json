@@ -10535,6 +10535,10 @@
     "pages.heroDetail.statistics.weeklyNote": {
       "fr": "Période reconstituée en partie à partir de moyennes hebdomadaires.",
       "text": "Period partly rebuilt from weekly averages."
+    },
+    "pages.heroDetail.statistics.measureHistory": {
+      "fr": "Taux sur tout l'historique",
+      "text": "Rate over the whole history"
     }
   },
   "es": {
@@ -17149,6 +17153,10 @@
     "pages.heroDetail.statistics.weeklyNote": {
       "fr": "Période reconstituée en partie à partir de moyennes hebdomadaires.",
       "text": "Periodo reconstruido en parte a partir de medias semanales."
+    },
+    "pages.heroDetail.statistics.measureHistory": {
+      "fr": "Taux sur tout l'historique",
+      "text": "Tasa en todo el historial"
     }
   },
   "id": {
@@ -25899,6 +25907,10 @@
     "pages.heroDetail.statistics.weeklyNote": {
       "fr": "Période reconstituée en partie à partir de moyennes hebdomadaires.",
       "text": "Periode sebagian disusun ulang dari rata-rata mingguan."
+    },
+    "pages.heroDetail.statistics.measureHistory": {
+      "fr": "Taux sur tout l'historique",
+      "text": "Rate sepanjang riwayat"
     }
   },
   "it": {
@@ -32517,6 +32529,10 @@
     "pages.heroDetail.statistics.weeklyNote": {
       "fr": "Période reconstituée en partie à partir de moyennes hebdomadaires.",
       "text": "Periodo ricostruito in parte da medie settimanali."
+    },
+    "pages.heroDetail.statistics.measureHistory": {
+      "fr": "Taux sur tout l'historique",
+      "text": "Tasso su tutto lo storico"
     }
   },
   "fil": {
@@ -49491,6 +49507,10 @@
     "pages.heroDetail.statistics.weeklyNote": {
       "fr": "Période reconstituée en partie à partir de moyennes hebdomadaires.",
       "text": "Bahagyang binuo muli ang panahon mula sa lingguhang average."
+    },
+    "pages.heroDetail.statistics.measureHistory": {
+      "fr": "Taux sur tout l'historique",
+      "text": "Rate sa buong kasaysayan"
     }
   },
   "th": {
@@ -65353,6 +65373,10 @@
     "pages.heroDetail.statistics.weeklyNote": {
       "fr": "Période reconstituée en partie à partir de moyennes hebdomadaires.",
       "text": "ช่วงเวลานี้สร้างขึ้นใหม่บางส่วนจากค่าเฉลี่ยรายสัปดาห์"
+    },
+    "pages.heroDetail.statistics.measureHistory": {
+      "fr": "Taux sur tout l'historique",
+      "text": "อัตราตลอดประวัติ"
     }
   },
   "pt": {
@@ -79215,6 +79239,10 @@
     "pages.heroDetail.statistics.weeklyNote": {
       "fr": "Période reconstituée en partie à partir de moyennes hebdomadaires.",
       "text": "Período reconstruído em parte a partir de médias semanais."
+    },
+    "pages.heroDetail.statistics.measureHistory": {
+      "fr": "Taux sur tout l'historique",
+      "text": "Taxa em todo o histórico"
     }
   },
   "ru": {
@@ -94549,6 +94577,10 @@
     "pages.heroDetail.statistics.weeklyNote": {
       "fr": "Période reconstituée en partie à partir de moyennes hebdomadaires.",
       "text": "Период частично восстановлен по недельным средним."
+    },
+    "pages.heroDetail.statistics.measureHistory": {
+      "fr": "Taux sur tout l'historique",
+      "text": "Показатель за всю историю"
     }
   }
 }

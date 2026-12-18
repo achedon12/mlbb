@@ -432,6 +432,7 @@
         "trend": "Andamento su {n} giorni",
         "trendIntro": "Tassi giornalieri misurati sulle partite classificate, al rango scelto in cima alla scheda.",
         "measure": "Tasso",
+        "measureHistory": "Tasso su tutto lo storico",
         "measures": {
           "win": "Vittorie",
           "ban": "Ban",

@@ -432,6 +432,7 @@
         "trend": "Últimos {n} dias",
         "trendIntro": "Taxas diárias medidas em partidas ranqueadas, no elo escolhido no topo da página.",
         "measure": "Taxa",
+        "measureHistory": "Taxa em todo o histórico",
         "measures": {
           "win": "Vitória",
           "ban": "Ban",

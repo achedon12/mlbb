@@ -432,6 +432,7 @@
         "trend": "{n} วันล่าสุด",
         "trendIntro": "อัตรารายวันที่วัดจากเกม Ranked ตามแรงก์ที่เลือกไว้ด้านบนของหน้า",
         "measure": "อัตรา",
+        "measureHistory": "อัตราตลอดประวัติ",
         "measures": {
           "win": "Win",
           "ban": "Ban",

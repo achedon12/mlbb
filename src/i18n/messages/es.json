@@ -432,6 +432,7 @@
         "trend": "Evolución en {n} días",
         "trendIntro": "Tasas diarias medidas en partidas clasificatorias, en el rango elegido arriba de la ficha.",
         "measure": "Tasa",
+        "measureHistory": "Tasa en todo el historial",
         "measures": {
           "win": "Victoria",
           "ban": "Ban",
