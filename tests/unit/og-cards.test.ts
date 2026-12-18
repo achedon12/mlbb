@@ -110,6 +110,7 @@ describe("share images of the tier list variants, events, calendar, builds, hubs
     ["team analyzer", () => toolCard("fr", "/tools/team", "team")],
     ["build simulator", () => toolCard("ru", "/tools/build", "buildSimulator")],
     ["damage calculator", () => toolCard("es", "/tools/damage-calculator", "damageCalculator")],
+    ["counter build", () => toolCard("it", "/tools/counter-build", "counterBuild")],
     ["server time", () => toolCard("fr", "/tools/server-time", "serverTime")],
     ["lore hub", () => loreCard("fr")],
     ["lore region", () => loreCard("pt", regionsLore[0].key)],

@@ -24,6 +24,7 @@ import { EstimateBar, EstimateDetails } from "@/components/draft-estimate";
 import { matchupsBetween, type Side, type SimulationHero } from "@/lib/draft-simulation";
 import type { MeasuredRank } from "@/lib/measured-ranks";
 import { trackShare } from "@/lib/analytics";
+import { counterBuildPath } from "@/lib/counter-build";
 import { formatGap } from "@/lib/trends";
 import { cn } from "@/lib/utils";
 import { percentages, type Estimate } from "@/lib/win-estimate";
@@ -199,6 +200,43 @@ export function DraftSummary({
           ) : (
             <p className="mt-3 text-sm text-chalk-500">{t("pages.draftSimulatorUI.summary.noMatchup")}</p>
           )}
+        </div>
+      )}
+
+      {blue.length > 0 && red.length > 0 && (
+        <div>
+          <h3 className={heading3}>{t("pages.draftSimulatorUI.summary.counterBuild")}</h3>
+          <p className="mt-1 text-sm text-chalk-500">{t("pages.draftSimulatorUI.summary.counterBuildIntro")}</p>
+          <div className="mt-3 space-y-2">
+            {(
+              [
+                ["blue", blue, red],
+                ["red", red, blue],
+              ] as const
+            ).map(([side, mine, theirs]) => (
+              <ul key={side} aria-label={t(`pages.draftSimulatorUI.sides.${side}`)} className="flex flex-wrap gap-2">
+                {mine.map((slug) => {
+                  const h = bySlug.get(slug);
+                  if (!h) return null;
+                  return (
+                    <li key={slug}>
+                      <Link
+                        href={counterBuildPath({ hero: slug, enemies: [...theirs] })}
+                        prefetch={false}
+                        className={cn(
+                          "bevel-sm flex items-center gap-2 border bg-night-900/60 py-1 pl-1 pr-3 text-sm text-chalk-100 transition-colors hover:text-gold-400",
+                          side === "blue" ? "border-azure-500/40" : "border-blood-500/40",
+                        )}
+                      >
+                        <HeroThumb hero={h} small />
+                        {t("pages.draftSimulatorUI.summary.counterBuildHero", { name: h.name })}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            ))}
+          </div>
         </div>
       )}
 

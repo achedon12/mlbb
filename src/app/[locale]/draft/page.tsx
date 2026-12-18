@@ -125,6 +125,9 @@ export default async function DraftPage({ params }: { params: Promise<{ locale: 
             <Link href="/tools/team" className={actionClass}>
               {t("pages.draft.teamLink")} →
             </Link>
+            <Link href="/tools/counter-build" className={actionClass}>
+              {t("pages.draft.counterBuildLink")} →
+            </Link>
             <GuideLink guide={guide("drafting-basics", locale)} locale={locale} className={actionClass} />
           </>
         }

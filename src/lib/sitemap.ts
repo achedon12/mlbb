@@ -123,6 +123,7 @@ export function sitemapEntries(live: LiveSignals = OFFLINE): MetadataRoute.Sitem
     { path: "/tools/draw-calculator", changeFrequency: "yearly", priority: 0.5 },
     { path: "/tools/build", changeFrequency: "monthly", priority: 0.6, lastModified: synced },
     { path: "/tools/damage-calculator", changeFrequency: "monthly", priority: 0.6, lastModified: synced },
+    { path: "/tools/counter-build", changeFrequency: "monthly", priority: 0.6, lastModified: synced },
     // The builds hub says `noindex` until enough heroes have builds (`metaBuilds`).
     ...(live.buildsHub ? [{ path: "/builds", changeFrequency: "daily" as const, priority: 0.5 }] : []),
     // Community: the forum's hub and categories, the teammate finder. The

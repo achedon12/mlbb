@@ -349,3 +349,66 @@ export function moversWeek(
 ): MoversMeasure[] {
   return measures.map((measure) => ({ measure, ...movesWeek(entries, count, measure) }));
 }
+
+export interface PatchPeriod {
+  version: string;
+  /** First day of the patch, and the last day measured under it. */
+  from: string;
+  to: string;
+  /** Days with a win rate under the patch. */
+  days: number;
+  winRate: number;
+  pickRate: number | null;
+  banRate: number | null;
+  /** Part of the period comes from weekly averages, spread day by day. */
+  weekly: boolean;
+  type: AdjustmentType | null;
+  /** The patch changed the hero. */
+  adjusted: boolean;
+}
+
+/**
+ * Average rates of each patch the history covers, newest first. A patch runs from its date to the day before
+ * the next one; days with no measure are left out.
+ */
+export function patchPeriods(
+  history: Pick<SeriesRate, "start" | "winRate" | "pickRate" | "banRate" | "measuredSince"> | null | undefined,
+  patches: { version: string; date: string }[],
+  adjustments: { version: string; type: AdjustmentType | null }[] = [],
+): PatchPeriod[] {
+  if (!history || history.winRate.length === 0) return [];
+  const sorted = [...patches].sort((a, b) => a.date.localeCompare(b.date));
+  const last = history.winRate.length - 1;
+  const changed = new Map(adjustments.map((a) => [a.version, a.type]));
+  const periods: PatchPeriod[] = [];
+
+  sorted.forEach((p, k) => {
+    const next = sorted[k + 1];
+    const first = Math.max(0, daysBetween(history.start, p.date));
+    const end = Math.min(last, next ? daysBetween(history.start, next.date) - 1 : last);
+    if (end < first) return;
+    const days: number[] = [];
+    for (let i = first; i <= end; i++) if (measure(history.winRate[i])) days.push(i);
+    if (days.length === 0) return;
+    const mean = (series: (number | null)[] | undefined, decimals: number) => {
+      const values = days.map((i) => series?.[i]).filter(measure);
+      if (values.length === 0) return null;
+      const f = 10 ** decimals;
+      return Math.round(average(values) * f) / f;
+    };
+    const from = shiftDate(history.start, days[0]);
+    periods.push({
+      version: p.version,
+      from,
+      to: shiftDate(history.start, days.at(-1)!),
+      days: days.length,
+      winRate: mean(history.winRate, 1)!,
+      pickRate: mean(history.pickRate, 2),
+      banRate: mean(history.banRate, 1),
+      weekly: !!history.measuredSince && from < history.measuredSince,
+      type: changed.get(p.version) ?? null,
+      adjusted: changed.has(p.version),
+    });
+  });
+  return periods.reverse();
+}
