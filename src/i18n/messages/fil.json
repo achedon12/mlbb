@@ -432,6 +432,7 @@
         "trend": "Huling {n} araw",
         "trendIntro": "Mga daily rate na sinukat sa mga ranked game, sa rank na pinili sa itaas ng pahina.",
         "measure": "Rate",
+        "measureHistory": "Rate sa buong kasaysayan",
         "measures": {
           "win": "Win",
           "ban": "Ban",

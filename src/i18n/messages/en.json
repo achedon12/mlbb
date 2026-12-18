@@ -432,6 +432,7 @@
         "trend": "Last {n} days",
         "trendIntro": "Daily rates measured on ranked games, at the rank selected at the top of the page.",
         "measure": "Rate",
+        "measureHistory": "Rate over the whole history",
         "measures": {
           "win": "Win",
           "ban": "Ban",

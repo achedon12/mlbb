@@ -199,7 +199,7 @@ export function HeroStatistics({
               ),
             })}
           </p>
-          <FilterGroup legend={t("pages.heroDetail.statistics.measure")} widthLegend="" className="mt-4">
+          <FilterGroup legend={t("pages.heroDetail.statistics.measureHistory")} widthLegend="" className="mt-4">
             {MEASURES.map((m) => (
               <Chip key={m} dense active={m === measureLong} onClick={() => setMeasureLong(m)}>
                 {t(`pages.heroDetail.statistics.measures.${m}`)}

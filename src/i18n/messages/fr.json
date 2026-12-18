@@ -432,6 +432,7 @@
         "trend": "Évolution sur {n} jours",
         "trendIntro": "Taux quotidiens mesurés sur les parties classées, au rang choisi en haut de la fiche.",
         "measure": "Taux",
+        "measureHistory": "Taux sur tout l'historique",
         "measures": {
           "win": "Victoire",
           "ban": "Ban",

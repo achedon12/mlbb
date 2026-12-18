@@ -162,6 +162,13 @@ test("the stats tab switches the measured rate and the period", async ({ page })
   await expect(period.getByRole("button", { name: /^7 j$/i })).toHaveAttribute("aria-pressed", "true");
   await expect(chart).not.toHaveAccessibleName(thirty!);
   await expect(panel).not.toContainText(/NaN/);
+
+  // The long history has its own toggle, apart from the 30-day one.
+  const history = panel.getByRole("group", { name: /^taux sur tout l'historique$/i });
+  await history.getByRole("button", { name: /^ban$/i }).click();
+  await expect(history.getByRole("button", { name: /^ban$/i })).toHaveAttribute("aria-pressed", "true");
+  await expect(panel.getByRole("img", { name: /^ban sur tout l'historique$/i })).toBeVisible();
+  await expect(rate.getByRole("button", { name: /^ban$/i })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("choosing a skin in the showcase changes the header portrait", async ({ page }) => {
