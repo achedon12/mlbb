@@ -1121,8 +1121,8 @@
       "text": "Where do the builds, counters and tier list come from?"
     },
     "pages.bot.faq5a": {
-      "fr": "Non. Il ne demande que ce qu'il utilise pour répondre et publier, et ne lit jamais le contenu des messages.",
-      "text": "No. It only asks for what it uses to reply and post, and never reads message content."
+      "fr": "Non. Il ne demande que ce qu'il utilise pour répondre et publier. Il ne lit le contenu des messages qu'à deux endroits : un ticket au moment de sa fermeture, pour la transcription, et le fil du défi de la semaine, pour repérer les images publiées.",
+      "text": "No. It only asks for what it uses to reply and post. It reads message content in two places only: a ticket when it closes, for the transcript, and the weekly challenge thread, to spot the images posted there."
     },
     "pages.bot.faq5q": {
       "fr": "Le bot a-t-il besoin de la permission Administrateur ?",
@@ -1153,8 +1153,8 @@
       "text": "No Administrator permission"
     },
     "pages.bot.permissionsText": {
-      "fr": "Le strict nécessaire pour répondre et publier : jamais Administrateur, et aucun accès au contenu des messages. L'intent « Server Members » sert seulement aux messages de bienvenue et de départ : rien n'est conservé sur les membres.",
-      "text": "Only what replying and posting need: never Administrator, and no access to message content. The Server Members intent only serves the welcome and goodbye messages: nothing about members is stored."
+      "fr": "Le strict nécessaire pour répondre et publier, jamais Administrateur. Deux intents privilégiés : « Server Members », pour les arrivées et départs (messages de bienvenue et de départ, rôles automatiques, accueil des nouveaux), et « Message Content », pour la transcription d'un ticket à sa fermeture et les images du fil du défi de la semaine. « Guild Voice States » sert aux salons vocaux temporaires. Le bot ne reçoit pas les messages des salons.",
+      "text": "Only what replying and posting need, never Administrator. Two privileged intents: Server Members, for joins and leaves (welcome and goodbye messages, auto-roles, newcomer onboarding), and Message Content, for a ticket's transcript when it closes and the images in the weekly challenge thread. Guild Voice States serves the temporary voice channels. The bot does not receive the messages posted in channels."
     },
     "pages.bot.showcase.buildsAlt": {
       "fr": "La réponse de /counter dans Discord : les contres de Ling",
@@ -1333,16 +1333,16 @@
       "text": "Automatic roles: if the server has chosen some, the bot gives these roles to members who join, with the Manage Roles permission the server's administrators grant it; a member who still has to accept the server's rules is only kept (their id, in memory, for 24 hours at most) until they accept them, and nothing is stored."
     },
     "pages.botPrivacy.notStored": {
-      "fr": "Le bot ne lit pas le contenu des messages et ne télécharge pas la liste des membres. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement à publier le message de bienvenue ou de départ, si le serveur l'a activé, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé : la connexion au tableau de bord sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
-      "text": "The bot does not read message content and does not download the member list. When someone joins or leaves a server, Discord tells the bot (the Server Members intent): that event is only used to post the welcome or goodbye message, if the server turned it on, and nothing about that member is stored. No Discord token is kept: logging in to the dashboard only reads your id, then the token is dropped."
+      "fr": "Le bot ne reçoit pas les messages des salons et ne télécharge pas la liste des membres. Il ne lit les messages des membres (intent « Message Content ») qu'à deux endroits, décrits plus bas : un ticket au moment de sa fermeture et le fil du défi de la semaine. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement au message de bienvenue ou de départ, aux rôles automatiques et à l'accueil des nouveaux, si le serveur les a activés, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé pour le tableau de bord : la connexion sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
+      "text": "The bot does not receive the messages posted in channels and does not download the member list. It reads members' messages (the Message Content intent) in two places only, described below: a ticket when it closes and the weekly challenge thread. When someone joins or leaves a server, Discord tells the bot (the Server Members intent): that event is only used for the welcome or goodbye message, the auto-roles and newcomer onboarding, if the server turned them on, and nothing about that member is stored. No Discord token is kept for the dashboard: logging in only reads your id, then the token is dropped."
     },
     "pages.botPrivacy.pseudonymous": {
-      "fr": "Sur le site, le forum et la collection ne gardent pas votre identifiant Discord ni votre ID de jeu en clair, mais une empreinte (SHA-256, sans sel). C'est une donnée pseudonyme, pas anonyme : quiconque connaît l'identifiant peut recalculer l'empreinte, et elle reste donc une donnée personnelle, protégée comme telle. Le bot, lui, conserve les identifiants Discord en clair (résultats, votes, menus de rôles).",
-      "text": "On the site, the forum and the collection do not keep your Discord ID or your game ID in plain text, but a hash of it (SHA-256, unsalted). This is pseudonymous data, not anonymous: anyone who knows the ID can compute the hash again, so it remains personal data and is protected as such. The bot itself keeps Discord IDs in plain text (results, votes, role menus)."
+      "fr": "Sur le site, le forum et la collection ne gardent pas votre identifiant Discord ni votre ID de jeu en clair, mais une empreinte (SHA-256, sans sel). C'est une donnée pseudonyme, pas anonyme : quiconque connaît l'identifiant peut recalculer l'empreinte, et elle reste donc une donnée personnelle, protégée comme telle. Le bot, lui, conserve les identifiants Discord en clair (résultats, pronostics, votes, niveaux, tickets, menus de rôles).",
+      "text": "On the site, the forum and the collection do not keep your Discord ID or your game ID in plain text, but a hash of it (SHA-256, unsalted). This is pseudonymous data, not anonymous: anyone who knows the ID can compute the hash again, so it remains personal data and is protected as such. The bot itself keeps Discord IDs in plain text (results, predictions, votes, levels, tickets, role menus)."
     },
     "pages.botPrivacy.retention": {
-      "fr": "Quand le bot quitte un serveur, ses données sont supprimées 30 jours plus tard, avec les résultats de ses joueurs (un retour du bot dans ce délai retrouve les réglages). Tant que le bot reste sur le serveur, les résultats des jeux du jour sont conservés sans limite de durée, pour les classements, sauf demande de suppression. Les votes pour le bot sont conservés sans limite de durée, sauf demande de suppression. Les statistiques de commandes sont supprimées après 90 jours.",
-      "text": "When the bot leaves a server, its data is deleted 30 days later, along with its players' results (if the bot comes back within that time, the settings are restored). While the bot stays on the server, daily game results are kept with no time limit, for the leaderboards, unless you ask for their deletion. Votes for the bot are kept with no time limit, unless you ask for their deletion. Command statistics are deleted after 90 days."
+      "fr": "Quand le bot quitte un serveur, ses données sont supprimées 30 jours plus tard : réglages, annonces publiées, menus de rôles, salons vocaux, groupes /lfg, tickets, résultats des jeux du jour, niveaux, crédits /lfg, défis et champions de la semaine, récaps, publications des pronostics et du vote de tier list (un retour du bot dans ce délai retrouve tout). Tant que le bot reste sur le serveur, elles sont conservées sans limite de durée, sauf demande de suppression. Les pronostics, les votes de tier list, les rappels de série et les votes pour le bot ne dépendent d'aucun serveur : ils sont conservés sans limite de durée, sauf demande de suppression ; un pronostic fait depuis un serveur supprimé perd seulement son lien avec ce serveur. Les statistiques de commandes sont supprimées après 90 jours.",
+      "text": "When the bot leaves a server, its data is deleted 30 days later: settings, posted announcements, role menus, voice channels, /lfg groups, tickets, daily game results, levels, /lfg credits, weekly challenges and champions, recaps, prediction and tier list vote posts (if the bot comes back within that time, everything is restored). While the bot stays on the server, it is kept with no time limit, unless you ask for its deletion. Predictions, tier list votes, streak reminders and votes for the bot do not depend on any server: they are kept with no time limit, unless you ask for their deletion; a prediction made from a deleted server only loses its link to that server. Command statistics are deleted after 90 days."
     },
     "pages.botPrivacy.roleMenus": {
       "fr": "Menus de rôles : le serveur enregistre pour chaque menu son salon, son titre, son texte, ses rôles avec leurs libellés et emojis, l'identifiant du message publié et l'identifiant Discord du gestionnaire qui l'a configuré. Quand un membre s'en sert, le bot lui donne ou retire le rôle et ne conserve rien sur lui, hormis un compteur en mémoire de quelques secondes qui limite les changements trop rapprochés.",
@@ -4301,8 +4301,8 @@
       "text": "Mobile Legends tools"
     },
     "prose.bot.members": {
-      "fr": "Rien n'est conservé sur les membres d'un serveur : leurs arrivées et départs, que Discord signale au bot, servent seulement à publier les messages de bienvenue et de départ que le serveur a activés.",
-      "text": "Nothing is kept about a server's members: their joins and leaves, which Discord reports to the bot, are only used to post the welcome and goodbye messages the server turned on."
+      "fr": "Sur les membres d'un serveur, le bot ne garde que ce que décrit sa page de confidentialité (résultats, pronostics, votes, niveaux, tickets…). Il ne télécharge pas la liste des membres, et leurs arrivées et départs, que Discord lui signale, servent seulement aux messages de bienvenue et de départ, aux rôles automatiques et à l'accueil des nouveaux que le serveur a activés.",
+      "text": "About a server's members, the bot only keeps what its privacy page describes (results, predictions, votes, levels, tickets…). It does not download the member list, and their joins and leaves, which Discord reports to the bot, are only used for the welcome and goodbye messages, auto-roles and newcomer onboarding the server turned on."
     },
     "prose.collection.data": {
       "fr": "la même empreinte de compte que la communauté (jamais votre ID de jeu), la liste des héros et des apparences cochés, et la date du dernier enregistrement ; rien d'autre, et rien n'est montré à personne.",
@@ -4425,16 +4425,16 @@
       "text": "Recipients and service providers"
     },
     "prose.gdpr.retention.bot": {
-      "fr": "Pour le bot Discord : les réglages d'un serveur, et les résultats des jeux du jour qui y ont été joués, jusqu'à 30 jours après le départ du bot ; le journal des commandes slash utilisées, sans identifiant de membre, 90 jours ; les votes pour le bot, jusqu'à demande de suppression.",
-      "text": "For the Discord bot: a server's settings, and the results of the daily games played there, until 30 days after the bot leaves; the log of slash commands used, with no member ID, 90 days; votes for the bot, until you ask for their deletion."
+      "fr": "Pour le bot Discord : les réglages d'un serveur et ce qui y a été fait (résultats des jeux du jour, niveaux, tickets, défis de la semaine…), jusqu'à 30 jours après le départ du bot ; le journal des commandes slash utilisées, sans identifiant de membre, 90 jours ; les pronostics, les votes de tier list, les rappels de série et les votes pour le bot, jusqu'à demande de suppression ; les rôles liés, jusqu'à ce que vous déliiez votre carte /profile, et au plus 30 jours après sa dernière mise à jour.",
+      "text": "For the Discord bot: a server's settings and what was done there (daily game results, levels, tickets, weekly challenges…), until 30 days after the bot leaves; the log of slash commands used, with no member ID, 90 days; predictions, tier list votes, streak reminders and votes for the bot, until you ask for their deletion; linked roles, until you unlink your /profile card, and 30 days after its last update at most."
     },
     "prose.gdpr.retention.collection": {
       "fr": "Collection synchronisée : jusqu'à ce que vous la vidiez, ou sur demande.",
       "text": "Synced collection: until you empty it, or on request."
     },
     "prose.gdpr.retention.community": {
-      "fr": "Communauté : votre compte, vos messages, vos votes, vos signalements et le journal de modération sont conservés tant que la communauté existe, sauf demande d'effacement ; un signalement garde une copie du texte signalé. Une carte de coéquipier est effacée sept jours après son dernier enregistrement.",
-      "text": "Community: your account, posts, votes, reports and the moderation log are kept for as long as the community exists, unless you ask for them to be erased; a report keeps a copy of the reported text. A teammate card is deleted seven days after it was last saved."
+      "fr": "Communauté : votre compte, vos messages, vos votes, vos avis sur les skins, vos signalements et le journal de modération sont conservés tant que la communauté existe, sauf demande d'effacement ; un signalement garde une copie du texte signalé. Une carte de coéquipier est effacée sept jours après son dernier enregistrement.",
+      "text": "Community: your account, posts, votes, skin reviews, reports and the moderation log are kept for as long as the community exists, unless you ask for them to be erased; a report keeps a copy of the reported text. A teammate card is deleted seven days after it was last saved."
     },
     "prose.gdpr.retention.logs": {
       "fr": "Journaux techniques : les erreurs du serveur et celles rencontrées par le navigateur (message, page, version du site, type de navigateur, sans adresse IP ni compte) sont gardées 30 jours pour le diagnostic. Les événements de sécurité et de modération (requêtes refusées, actions des modérateurs et des administrateurs) sont gardés 6 mois. Ils sont ensuite effacés automatiquement.",
@@ -10543,6 +10543,58 @@
     "pages.offline.heroes": {
       "fr": "Fiches héros lisibles hors ligne",
       "text": "Hero pages you can read offline"
+    },
+    "pages.botPrivacy.communityTitle": {
+      "fr": "Fonctions communautaires",
+      "text": "Community features"
+    },
+    "pages.botPrivacy.lfg": {
+      "fr": "Groupes /lfg : tant qu'un groupe est ouvert (une heure au plus), le bot conserve son message et son salon, l'identifiant Discord de son auteur et de ceux qui l'ont rejoint (avec le rôle de rang ou de poste affiché à côté d'eux), le mode, le rang, le poste, le nombre de places, la note de l'auteur et son salon vocal ; tout cela est supprimé à la fermeture du groupe. Le salon vocal d'un groupe est traité comme un salon vocal temporaire. Quand un joueur déjà actif rejoint un groupe, un crédit est gardé pour les niveaux : l'identifiant du message, du serveur et de l'auteur, et la date.",
+      "text": "/lfg groups: while a group is open (one hour at most), the bot keeps its message and channel, the Discord ids of its author and of those who joined (with the rank or lane role shown next to them), the mode, rank, lane, number of slots, the author's note and its voice channel; all of it is deleted when the group closes. A group's voice channel is handled like a temporary voice channel. When an already active player joins a group, a credit is kept for the levels: the ids of the message, the server and the author, and the date."
+    },
+    "pages.botPrivacy.tickets": {
+      "fr": "Tickets : pour chaque ticket, le serveur garde l'identifiant de son salon, l'identifiant Discord de la personne qui l'a ouvert, de celle qui l'a pris en charge et de celle qui l'a fermé, sa catégorie, son sujet, son état et ses dates. Le texte de la demande est publié dans le ticket et n'est pas enregistré ailleurs. Le salon du ticket est supprimé dix minutes après sa fermeture, si personne ne le rouvre. À la fermeture, le bot lit les messages du ticket (1 000 au plus) pour en faire une transcription : auteurs, dates, texte et liens des pièces jointes. Elle est envoyée dans le salon de journal choisi par le serveur et, s'il l'a activé, en message privé à la personne qui a ouvert le ticket ; le bot n'en garde aucune copie.",
+      "text": "Tickets: for each ticket, the server keeps the id of its channel, the Discord ids of the person who opened it, of the one who claimed it and of the one who closed it, its category, subject, status and dates. The text of the request is posted in the ticket and stored nowhere else. The ticket's channel is deleted ten minutes after it closes, unless someone reopens it. When it closes, the bot reads the ticket's messages (1,000 at most) to make a transcript: authors, dates, text and attachment links. It is sent to the log channel the server chose and, if the server turned it on, as a direct message to the person who opened the ticket; the bot keeps no copy."
+    },
+    "pages.botPrivacy.onboarding": {
+      "fr": "Accueil des nouveaux : le serveur enregistre son salon d'accueil (ou l'envoi en message privé) et les identifiants des rôles de langue, de poste et de rang qu'il propose. Quand un membre choisit ses rôles, le bot les lui donne et ne conserve rien sur lui.",
+      "text": "Newcomer onboarding: the server stores its welcome channel (or sending by direct message) and the ids of the language, lane and rank roles it offers. When a member picks their roles, the bot gives them and stores nothing about them."
+    },
+    "pages.botPrivacy.levels": {
+      "fr": "Niveaux d'activité, si le serveur les active : l'expérience n'est pas enregistrée, elle est recalculée à partir des jeux du jour, des pronostics, des groupes /lfg et du défi de la semaine, jamais des messages. Pour chaque membre qui atteint un palier, le serveur garde son identifiant Discord, le dernier palier traité (rôle donné, annonce publiée) et sa date.",
+      "text": "Activity levels, if the server turns them on: XP is not stored, it is computed again from the daily games, predictions, /lfg groups and the weekly challenge, never from messages. For each member who reaches a milestone, the server keeps their Discord id, the last milestone handled (role given, announcement posted) and its date."
+    },
+    "pages.botPrivacy.streakReminders": {
+      "fr": "Rappels de série, si le serveur les active : un membre qui a joué aux jeux du jour la veille, mais pas encore ce jour-là, reçoit au plus un message privé par jour. Le bot conserve son identifiant Discord, le jour du dernier rappel et, s'il les refuse, son choix de ne plus en recevoir.",
+      "text": "Streak reminders, if the server turns them on: a member who played the daily games the day before, but not yet that day, gets one direct message a day at most. The bot keeps their Discord id, the day of the last reminder and, if they turn reminders off, that choice."
+    },
+    "pages.botPrivacy.predictions": {
+      "fr": "Pronostics esport : pour chaque match, l'identifiant et le pseudo Discord du membre, l'équipe choisie, le score prévu s'il l'a donné, la date et le serveur d'où il a pronostiqué en dernier, pour les classements du tournoi et du serveur. Pour chaque serveur, le bot garde aussi l'identifiant du salon et du message de chaque match publié. Les pronostics ne rapportent que des points : rien n'est misé.",
+      "text": "Esports predictions: for each match, the member's Discord id and name, the team picked, the predicted score if given, the date and the server they last predicted from, for the tournament's and the server's leaderboards. For each server, the bot also keeps the channel and message ids of each match posted. Predictions only earn points: nothing is staked."
+    },
+    "pages.botPrivacy.tierVote": {
+      "fr": "Vote de tier list de la communauté : pour chaque mois et chaque poste, l'identifiant et le pseudo Discord du membre et les héros choisis (cinq au plus). Les votes et les résultats sont communs à tous les serveurs ; chaque serveur garde seulement l'identifiant de ses messages de vote et de résultats.",
+      "text": "Community tier list vote: for each month and lane, the member's Discord id and name and the heroes picked (five at most). Votes and results are shared by every server; each server only keeps the ids of its vote and results messages."
+    },
+    "pages.botPrivacy.weeklyChallenge": {
+      "fr": "Défi de la semaine : le bot lit les messages du fil du défi pour repérer la première image publiée par chaque membre. Il en garde l'identifiant et le pseudo Discord de l'auteur, l'identifiant du message, sa date et, à la fin de la semaine, son nombre de votes ; le texte des messages n'est pas utilisé et l'image n'est pas téléchargée. Pour chaque semaine, le serveur garde aussi le salon, le fil, l'identifiant du gagnant et celui du membre qui a le rôle de la semaine.",
+      "text": "Weekly challenge: the bot reads the messages of the challenge thread to spot each member's first image post. It keeps the author's Discord id and name, the message id, its date and, at the end of the week, its number of votes; the text of the messages is not used and the image is not downloaded. For each week, the server also keeps the channel, the thread, the winner's id and the id of the member holding the week's role."
+    },
+    "pages.botPrivacy.weeklyChampions": {
+      "fr": "Champions de la semaine : désignés à partir des résultats des jeux du jour du serveur. Le bot garde, pour chaque semaine, l'identifiant Discord des champions, ainsi que l'identifiant du rôle de champion et de ceux qui l'ont, pour le leur retirer la semaine suivante.",
+      "text": "Weekly champions: chosen from the server's daily game results. For each week, the bot keeps the champions' Discord ids, and the id of the champion role and of those who hold it, to take it back the following week."
+    },
+    "pages.botPrivacy.weeklyRecap": {
+      "fr": "Récap de la semaine : composé à partir des données décrites sur cette page. Le bot garde seulement l'identifiant du message publié et le nombre de membres du serveur ce jour-là, pour le comparer la semaine suivante.",
+      "text": "Weekly recap: built from the data described on this page. The bot only keeps the id of the posted message and the server's member count that day, to compare it the following week."
+    },
+    "pages.botPrivacy.linkedRoles": {
+      "fr": "Rôles liés et « rejoindre avec mes rôles », seulement si vous les activez : le site garde une empreinte de votre identifiant Discord, l'identifiant lui-même et l'autorisation que vous donnez sur Discord (`role_connections.write`, plus `guilds.join` pour rejoindre le serveur officiel), chiffrée (AES-256-GCM). Elle sert à transmettre à Discord le rang, les points Mythique, le poste principal, les parties et le taux de victoire de la saison de votre carte /profile et, dans le serveur officiel MLBBDex, à vous y ajouter et à vous donner les rôles de rang et de poste correspondants. Quand vous déliez votre carte, ou qu'elle est supprimée (30 jours sans mise à jour), le bot retire ces rôles, puis l'autorisation est supprimée ; une autorisation jamais suivie d'une carte l'est au bout de 7 jours.",
+      "text": "Linked roles and \"join with my roles\", only if you turn them on: the site keeps a hash of your Discord id, the id itself and the authorization you give on Discord (`role_connections.write`, plus `guilds.join` to join the official server), encrypted (AES-256-GCM). It is used to send Discord the rank, Mythic points, main lane, matches and win rate of the season from your /profile card and, in the official MLBBDex server, to add you to it and give you the matching rank and lane roles. When you unlink your card, or when it is deleted (30 days without an update), the bot takes those roles away, then the authorization is deleted; an authorization never followed by a card is deleted after 7 days."
+    },
+    "prose.community.reviews": {
+      "fr": "vos avis sur les skins : la note, votre réponse à « ça vaut le coup ? » et votre commentaire s'il y en a un, avec votre pseudo et la date ; ils sont publics, et vous pouvez les supprimer à tout moment, sauf un avis dont un modérateur a masqué le commentaire ;",
+      "text": "your skin reviews: the rating, your answer to \"worth it?\" and your comment if you wrote one, with your name and the date; they are public, and you can delete them at any time, except a review whose comment a moderator hid;"
     }
   },
   "es": {
@@ -10871,20 +10923,20 @@
       "text": "Para cada servidor: su id, nombre, icono, número de miembros, ajustes (canales, roles, hora de los juegos del día, textos de los mensajes de bienvenida y despedida) y la lista de anuncios ya publicados."
     },
     "pages.botPrivacy.notStored": {
-      "fr": "Le bot ne lit pas le contenu des messages et ne télécharge pas la liste des membres. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement à publier le message de bienvenue ou de départ, si le serveur l'a activé, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé : la connexion au tableau de bord sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
-      "text": "El bot no lee el contenido de los mensajes y no descarga la lista de miembros. Cuando alguien entra en un servidor o sale de él, Discord se lo comunica al bot (el intent Server Members): ese evento solo sirve para publicar el mensaje de bienvenida o de despedida, si el servidor lo activó, y no se guarda nada de ese miembro. No se guarda ningún token de Discord: iniciar sesión en el panel solo lee tu id, y luego el token se descarta."
+      "fr": "Le bot ne reçoit pas les messages des salons et ne télécharge pas la liste des membres. Il ne lit les messages des membres (intent « Message Content ») qu'à deux endroits, décrits plus bas : un ticket au moment de sa fermeture et le fil du défi de la semaine. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement au message de bienvenue ou de départ, aux rôles automatiques et à l'accueil des nouveaux, si le serveur les a activés, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé pour le tableau de bord : la connexion sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
+      "text": "El bot no recibe los mensajes de los canales y no descarga la lista de miembros. Solo lee los mensajes de los miembros (el intent Message Content) en dos sitios, descritos más abajo: un ticket al cerrarlo y el hilo del reto semanal. Cuando alguien entra en un servidor o sale de él, Discord se lo comunica al bot (el intent Server Members): ese evento solo sirve para el mensaje de bienvenida o de despedida, los roles automáticos y la acogida de los nuevos, si el servidor los activó, y no se guarda nada sobre ese miembro. No se guarda ningún token de Discord para el panel: el inicio de sesión solo sirve para leer tu identificador y luego el token se descarta."
     },
     "pages.botTerms.p6": {
       "fr": "Les messages de bienvenue et de départ sont rédigés par les gestionnaires du serveur, qui répondent de leur contenu ; le bot y neutralise les mentions de masse et de rôles. Les arrivées et départs de membres ne servent qu'à publier ces messages.",
       "text": "Los mensajes de bienvenida y despedida los escriben los gestores del servidor, que responden de su contenido; el bot neutraliza en ellos las menciones masivas y de roles. Las entradas y salidas de miembros solo sirven para publicar estos mensajes."
     },
     "pages.bot.permissionsText": {
-      "fr": "Le strict nécessaire pour répondre et publier : jamais Administrateur, et aucun accès au contenu des messages. L'intent « Server Members » sert seulement aux messages de bienvenue et de départ : rien n'est conservé sur les membres.",
-      "text": "Solo lo necesario para responder y publicar: nunca Administrador, y ningún acceso al contenido de los mensajes. El intent Server Members solo sirve para los mensajes de bienvenida y despedida: no se guarda nada de los miembros."
+      "fr": "Le strict nécessaire pour répondre et publier, jamais Administrateur. Deux intents privilégiés : « Server Members », pour les arrivées et départs (messages de bienvenue et de départ, rôles automatiques, accueil des nouveaux), et « Message Content », pour la transcription d'un ticket à sa fermeture et les images du fil du défi de la semaine. « Guild Voice States » sert aux salons vocaux temporaires. Le bot ne reçoit pas les messages des salons.",
+      "text": "Solo lo necesario para responder y publicar, nunca Administrador. Dos intents privilegiados: Server Members, para las entradas y salidas (mensajes de bienvenida y despedida, roles automáticos, acogida de los nuevos), y Message Content, para la transcripción de un ticket al cerrarlo y las imágenes del hilo del reto semanal. Guild Voice States sirve para los canales de voz temporales. El bot no recibe los mensajes de los canales."
     },
     "prose.bot.members": {
-      "fr": "Rien n'est conservé sur les membres d'un serveur : leurs arrivées et départs, que Discord signale au bot, servent seulement à publier les messages de bienvenue et de départ que le serveur a activés.",
-      "text": "No se guarda nada de los miembros de un servidor: sus entradas y salidas, que Discord comunica al bot, solo sirven para publicar los mensajes de bienvenida y despedida que el servidor activó."
+      "fr": "Sur les membres d'un serveur, le bot ne garde que ce que décrit sa page de confidentialité (résultats, pronostics, votes, niveaux, tickets…). Il ne télécharge pas la liste des membres, et leurs arrivées et départs, que Discord lui signale, servent seulement aux messages de bienvenue et de départ, aux rôles automatiques et à l'accueil des nouveaux que le serveur a activés.",
+      "text": "Sobre los miembros de un servidor, el bot solo guarda lo que describe su página de privacidad (resultados, predicciones, votos, niveles, tickets…). No descarga la lista de miembros, y sus entradas y salidas, que Discord le comunica, solo sirven para los mensajes de bienvenida y de despedida, los roles automáticos y la acogida de los nuevos que el servidor activó."
     },
     "pages.bot.title": {
       "fr": "Dex MLBB — le bot Discord Mobile Legends",
@@ -11191,8 +11243,8 @@
       "text": "¿El bot necesita el permiso de Administrador?"
     },
     "pages.bot.faq5a": {
-      "fr": "Non. Il ne demande que ce qu'il utilise pour répondre et publier, et ne lit jamais le contenu des messages.",
-      "text": "No. Solo pide lo que usa para responder y publicar, y nunca lee el contenido de los mensajes."
+      "fr": "Non. Il ne demande que ce qu'il utilise pour répondre et publier. Il ne lit le contenu des messages qu'à deux endroits : un ticket au moment de sa fermeture, pour la transcription, et le fil du défi de la semaine, pour repérer les images publiées.",
+      "text": "No. Solo pide lo que usa para responder y publicar. Lee el contenido de los mensajes en dos sitios solamente: un ticket al cerrarlo, para la transcripción, y el hilo del reto semanal, para detectar las imágenes publicadas."
     },
     "pages.bot.faq6q": {
       "fr": "Dans quelles langues répond-il ?",
@@ -17165,6 +17217,74 @@
     "pages.offline.heroes": {
       "fr": "Fiches héros lisibles hors ligne",
       "text": "Fichas de héroes disponibles sin conexión"
+    },
+    "pages.botPrivacy.retention": {
+      "fr": "Quand le bot quitte un serveur, ses données sont supprimées 30 jours plus tard : réglages, annonces publiées, menus de rôles, salons vocaux, groupes /lfg, tickets, résultats des jeux du jour, niveaux, crédits /lfg, défis et champions de la semaine, récaps, publications des pronostics et du vote de tier list (un retour du bot dans ce délai retrouve tout). Tant que le bot reste sur le serveur, elles sont conservées sans limite de durée, sauf demande de suppression. Les pronostics, les votes de tier list, les rappels de série et les votes pour le bot ne dépendent d'aucun serveur : ils sont conservés sans limite de durée, sauf demande de suppression ; un pronostic fait depuis un serveur supprimé perd seulement son lien avec ce serveur. Les statistiques de commandes sont supprimées après 90 jours.",
+      "text": "Cuando el bot abandona un servidor, sus datos se eliminan 30 días después: ajustes, anuncios publicados, menús de roles, canales de voz, grupos /lfg, tickets, resultados de los juegos del día, niveles, créditos /lfg, retos y campeones semanales, resúmenes, publicaciones de las predicciones y de la votación de la tier list (si el bot vuelve en ese plazo, lo recupera todo). Mientras el bot siga en el servidor, se conservan sin límite de tiempo, salvo que pidas su eliminación. Las predicciones, los votos de la tier list, los recordatorios de racha y los votos por el bot no dependen de ningún servidor: se conservan sin límite de tiempo, salvo que pidas su eliminación; una predicción hecha desde un servidor eliminado solo pierde su vínculo con ese servidor. Las estadísticas de comandos se eliminan a los 90 días."
+    },
+    "pages.botPrivacy.pseudonymous": {
+      "fr": "Sur le site, le forum et la collection ne gardent pas votre identifiant Discord ni votre ID de jeu en clair, mais une empreinte (SHA-256, sans sel). C'est une donnée pseudonyme, pas anonyme : quiconque connaît l'identifiant peut recalculer l'empreinte, et elle reste donc une donnée personnelle, protégée comme telle. Le bot, lui, conserve les identifiants Discord en clair (résultats, pronostics, votes, niveaux, tickets, menus de rôles).",
+      "text": "En el sitio, el foro y la colección no guardan tu identificador de Discord ni tu ID de juego en claro, sino una huella (SHA-256, sin sal). Es un dato seudónimo, no anónimo: cualquiera que conozca el identificador puede volver a calcular la huella, así que sigue siendo un dato personal, protegido como tal. El bot, en cambio, guarda los identificadores de Discord en claro (resultados, predicciones, votos, niveles, tickets, menús de roles)."
+    },
+    "pages.botPrivacy.communityTitle": {
+      "fr": "Fonctions communautaires",
+      "text": "Funciones de comunidad"
+    },
+    "pages.botPrivacy.lfg": {
+      "fr": "Groupes /lfg : tant qu'un groupe est ouvert (une heure au plus), le bot conserve son message et son salon, l'identifiant Discord de son auteur et de ceux qui l'ont rejoint (avec le rôle de rang ou de poste affiché à côté d'eux), le mode, le rang, le poste, le nombre de places, la note de l'auteur et son salon vocal ; tout cela est supprimé à la fermeture du groupe. Le salon vocal d'un groupe est traité comme un salon vocal temporaire. Quand un joueur déjà actif rejoint un groupe, un crédit est gardé pour les niveaux : l'identifiant du message, du serveur et de l'auteur, et la date.",
+      "text": "Grupos /lfg: mientras un grupo está abierto (una hora como máximo), el bot guarda su mensaje y su canal, el identificador de Discord de su autor y de quienes se unieron (con el rol de rango o de línea mostrado junto a ellos), el modo, el rango, la línea, el número de plazas, la nota del autor y su canal de voz; todo se elimina al cerrarse el grupo. El canal de voz de un grupo se trata como un canal de voz temporal. Cuando un jugador ya activo se une a un grupo, se guarda un crédito para los niveles: los identificadores del mensaje, del servidor y del autor, y la fecha."
+    },
+    "pages.botPrivacy.tickets": {
+      "fr": "Tickets : pour chaque ticket, le serveur garde l'identifiant de son salon, l'identifiant Discord de la personne qui l'a ouvert, de celle qui l'a pris en charge et de celle qui l'a fermé, sa catégorie, son sujet, son état et ses dates. Le texte de la demande est publié dans le ticket et n'est pas enregistré ailleurs. Le salon du ticket est supprimé dix minutes après sa fermeture, si personne ne le rouvre. À la fermeture, le bot lit les messages du ticket (1 000 au plus) pour en faire une transcription : auteurs, dates, texte et liens des pièces jointes. Elle est envoyée dans le salon de journal choisi par le serveur et, s'il l'a activé, en message privé à la personne qui a ouvert le ticket ; le bot n'en garde aucune copie.",
+      "text": "Tickets: de cada ticket, el servidor guarda el identificador de su canal, los identificadores de Discord de quien lo abrió, de quien lo atendió y de quien lo cerró, su categoría, su asunto, su estado y sus fechas. El texto de la solicitud se publica en el ticket y no se guarda en ningún otro sitio. El canal del ticket se elimina diez minutos después de cerrarse, si nadie lo reabre. Al cerrarlo, el bot lee los mensajes del ticket (1000 como máximo) para hacer una transcripción: autores, fechas, texto y enlaces de los archivos adjuntos. Se envía al canal de registro elegido por el servidor y, si lo activó, por mensaje privado a quien abrió el ticket; el bot no guarda ninguna copia."
+    },
+    "pages.botPrivacy.onboarding": {
+      "fr": "Accueil des nouveaux : le serveur enregistre son salon d'accueil (ou l'envoi en message privé) et les identifiants des rôles de langue, de poste et de rang qu'il propose. Quand un membre choisit ses rôles, le bot les lui donne et ne conserve rien sur lui.",
+      "text": "Acogida de los nuevos: el servidor guarda su canal de bienvenida (o el envío por mensaje privado) y los identificadores de los roles de idioma, línea y rango que ofrece. Cuando un miembro elige sus roles, el bot se los da y no guarda nada sobre él."
+    },
+    "pages.botPrivacy.levels": {
+      "fr": "Niveaux d'activité, si le serveur les active : l'expérience n'est pas enregistrée, elle est recalculée à partir des jeux du jour, des pronostics, des groupes /lfg et du défi de la semaine, jamais des messages. Pour chaque membre qui atteint un palier, le serveur garde son identifiant Discord, le dernier palier traité (rôle donné, annonce publiée) et sa date.",
+      "text": "Niveles de actividad, si el servidor los activa: la experiencia no se guarda, se recalcula a partir de los juegos del día, las predicciones, los grupos /lfg y el reto semanal, nunca de los mensajes. De cada miembro que alcanza un hito, el servidor guarda su identificador de Discord, el último hito tratado (rol dado, anuncio publicado) y su fecha."
+    },
+    "pages.botPrivacy.streakReminders": {
+      "fr": "Rappels de série, si le serveur les active : un membre qui a joué aux jeux du jour la veille, mais pas encore ce jour-là, reçoit au plus un message privé par jour. Le bot conserve son identifiant Discord, le jour du dernier rappel et, s'il les refuse, son choix de ne plus en recevoir.",
+      "text": "Recordatorios de racha, si el servidor los activa: un miembro que jugó a los juegos del día la víspera, pero aún no ese día, recibe como máximo un mensaje privado al día. El bot guarda su identificador de Discord, el día del último recordatorio y, si los rechaza, su decisión de no recibir más."
+    },
+    "pages.botPrivacy.predictions": {
+      "fr": "Pronostics esport : pour chaque match, l'identifiant et le pseudo Discord du membre, l'équipe choisie, le score prévu s'il l'a donné, la date et le serveur d'où il a pronostiqué en dernier, pour les classements du tournoi et du serveur. Pour chaque serveur, le bot garde aussi l'identifiant du salon et du message de chaque match publié. Les pronostics ne rapportent que des points : rien n'est misé.",
+      "text": "Predicciones de esports: para cada partido, el identificador y el nombre de Discord del miembro, el equipo elegido, el marcador previsto si lo dio, la fecha y el último servidor desde el que predijo, para las clasificaciones del torneo y del servidor. De cada servidor, el bot guarda también el identificador del canal y del mensaje de cada partido publicado. Las predicciones solo dan puntos: no se apuesta nada."
+    },
+    "pages.botPrivacy.tierVote": {
+      "fr": "Vote de tier list de la communauté : pour chaque mois et chaque poste, l'identifiant et le pseudo Discord du membre et les héros choisis (cinq au plus). Les votes et les résultats sont communs à tous les serveurs ; chaque serveur garde seulement l'identifiant de ses messages de vote et de résultats.",
+      "text": "Votación de la tier list de la comunidad: para cada mes y cada línea, el identificador y el nombre de Discord del miembro y los héroes elegidos (cinco como máximo). Los votos y los resultados son comunes a todos los servidores; cada servidor solo guarda el identificador de sus mensajes de votación y de resultados."
+    },
+    "pages.botPrivacy.weeklyChallenge": {
+      "fr": "Défi de la semaine : le bot lit les messages du fil du défi pour repérer la première image publiée par chaque membre. Il en garde l'identifiant et le pseudo Discord de l'auteur, l'identifiant du message, sa date et, à la fin de la semaine, son nombre de votes ; le texte des messages n'est pas utilisé et l'image n'est pas téléchargée. Pour chaque semaine, le serveur garde aussi le salon, le fil, l'identifiant du gagnant et celui du membre qui a le rôle de la semaine.",
+      "text": "Reto semanal: el bot lee los mensajes del hilo del reto para detectar la primera imagen publicada por cada miembro. Guarda el identificador y el nombre de Discord del autor, el identificador del mensaje, su fecha y, al final de la semana, su número de votos; el texto de los mensajes no se usa y la imagen no se descarga. De cada semana, el servidor guarda también el canal, el hilo, el identificador del ganador y el del miembro que tiene el rol de la semana."
+    },
+    "pages.botPrivacy.weeklyChampions": {
+      "fr": "Champions de la semaine : désignés à partir des résultats des jeux du jour du serveur. Le bot garde, pour chaque semaine, l'identifiant Discord des champions, ainsi que l'identifiant du rôle de champion et de ceux qui l'ont, pour le leur retirer la semaine suivante.",
+      "text": "Campeones de la semana: elegidos a partir de los resultados de los juegos del día del servidor. De cada semana, el bot guarda los identificadores de Discord de los campeones, así como el identificador del rol de campeón y de quienes lo tienen, para quitárselo la semana siguiente."
+    },
+    "pages.botPrivacy.weeklyRecap": {
+      "fr": "Récap de la semaine : composé à partir des données décrites sur cette page. Le bot garde seulement l'identifiant du message publié et le nombre de membres du serveur ce jour-là, pour le comparer la semaine suivante.",
+      "text": "Resumen semanal: se compone con los datos descritos en esta página. El bot solo guarda el identificador del mensaje publicado y el número de miembros del servidor ese día, para compararlo la semana siguiente."
+    },
+    "pages.botPrivacy.linkedRoles": {
+      "fr": "Rôles liés et « rejoindre avec mes rôles », seulement si vous les activez : le site garde une empreinte de votre identifiant Discord, l'identifiant lui-même et l'autorisation que vous donnez sur Discord (`role_connections.write`, plus `guilds.join` pour rejoindre le serveur officiel), chiffrée (AES-256-GCM). Elle sert à transmettre à Discord le rang, les points Mythique, le poste principal, les parties et le taux de victoire de la saison de votre carte /profile et, dans le serveur officiel MLBBDex, à vous y ajouter et à vous donner les rôles de rang et de poste correspondants. Quand vous déliez votre carte, ou qu'elle est supprimée (30 jours sans mise à jour), le bot retire ces rôles, puis l'autorisation est supprimée ; une autorisation jamais suivie d'une carte l'est au bout de 7 jours.",
+      "text": "Roles vinculados y «unirme con mis roles», solo si los activas: el sitio guarda una huella de tu identificador de Discord, el propio identificador y la autorización que das en Discord (`role_connections.write`, más `guilds.join` para unirte al servidor oficial), cifrada (AES-256-GCM). Sirve para enviar a Discord el rango, los puntos Mythic, la línea principal, las partidas y la tasa de victorias de la temporada de tu tarjeta /profile y, en el servidor oficial de MLBBDex, para añadirte a él y darte los roles de rango y de línea correspondientes. Cuando desvinculas tu tarjeta, o cuando se elimina (30 días sin actualización), el bot quita esos roles y luego se elimina la autorización; una autorización nunca seguida de una tarjeta se elimina a los 7 días."
+    },
+    "prose.gdpr.retention.bot": {
+      "fr": "Pour le bot Discord : les réglages d'un serveur et ce qui y a été fait (résultats des jeux du jour, niveaux, tickets, défis de la semaine…), jusqu'à 30 jours après le départ du bot ; le journal des commandes slash utilisées, sans identifiant de membre, 90 jours ; les pronostics, les votes de tier list, les rappels de série et les votes pour le bot, jusqu'à demande de suppression ; les rôles liés, jusqu'à ce que vous déliiez votre carte /profile, et au plus 30 jours après sa dernière mise à jour.",
+      "text": "Para el bot de Discord: los ajustes de un servidor y lo que se hizo en él (resultados de los juegos del día, niveles, tickets, retos semanales…), hasta 30 días después de la salida del bot; el registro de los comandos slash usados, sin identificador de miembro, 90 días; las predicciones, los votos de la tier list, los recordatorios de racha y los votos por el bot, hasta que pidas su eliminación; los roles vinculados, hasta que desvincules tu tarjeta /profile, y como máximo 30 días después de su última actualización."
+    },
+    "prose.gdpr.retention.community": {
+      "fr": "Communauté : votre compte, vos messages, vos votes, vos avis sur les skins, vos signalements et le journal de modération sont conservés tant que la communauté existe, sauf demande d'effacement ; un signalement garde une copie du texte signalé. Une carte de coéquipier est effacée sept jours après son dernier enregistrement.",
+      "text": "Comunidad: tu cuenta, tus mensajes, tus votos, tus opiniones sobre skins, tus reportes y el registro de moderación se conservan mientras exista la comunidad, salvo que pidas su borrado; un reporte guarda una copia del texto reportado. Una tarjeta de compañeros se borra siete días después de su último guardado."
+    },
+    "prose.community.reviews": {
+      "fr": "vos avis sur les skins : la note, votre réponse à « ça vaut le coup ? » et votre commentaire s'il y en a un, avec votre pseudo et la date ; ils sont publics, et vous pouvez les supprimer à tout moment, sauf un avis dont un modérateur a masqué le commentaire ;",
+      "text": "tus opiniones sobre skins: la nota, tu respuesta a «¿vale la pena?» y tu comentario si escribiste uno, con tu nombre y la fecha; son públicas, y puedes eliminarlas cuando quieras, salvo una opinión cuyo comentario ocultó un moderador;"
     }
   },
   "id": {
@@ -19365,20 +19485,20 @@
       "text": "Untuk setiap server: id, nama, ikon, jumlah anggota, pengaturan (saluran, peran, jam game harian, teks pesan sambutan dan perpisahan) dan daftar pengumuman yang sudah diposting."
     },
     "pages.botPrivacy.notStored": {
-      "fr": "Le bot ne lit pas le contenu des messages et ne télécharge pas la liste des membres. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement à publier le message de bienvenue ou de départ, si le serveur l'a activé, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé : la connexion au tableau de bord sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
-      "text": "Bot tidak membaca isi pesan dan tidak mengunduh daftar anggota. Saat seseorang bergabung atau keluar dari server, Discord memberi tahu bot (intent Server Members): peristiwa itu hanya dipakai untuk memposting pesan sambutan atau perpisahan, jika server mengaktifkannya, dan tidak ada data anggota tersebut yang disimpan. Tidak ada token Discord yang disimpan: masuk ke dasbor hanya membaca id-mu, lalu token dibuang."
+      "fr": "Le bot ne reçoit pas les messages des salons et ne télécharge pas la liste des membres. Il ne lit les messages des membres (intent « Message Content ») qu'à deux endroits, décrits plus bas : un ticket au moment de sa fermeture et le fil du défi de la semaine. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement au message de bienvenue ou de départ, aux rôles automatiques et à l'accueil des nouveaux, si le serveur les a activés, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé pour le tableau de bord : la connexion sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
+      "text": "Bot tidak menerima pesan yang diposting di channel dan tidak mengunduh daftar anggota. Bot hanya membaca pesan anggota (intent Message Content) di dua tempat, dijelaskan di bawah: tiket saat ditutup dan thread tantangan mingguan. Saat seseorang bergabung atau keluar dari server, Discord memberi tahu bot (intent Server Members): peristiwa itu hanya dipakai untuk pesan sambutan atau perpisahan, peran otomatis, dan penyambutan anggota baru, jika server mengaktifkannya, dan tidak ada yang disimpan tentang anggota tersebut. Tidak ada token Discord yang disimpan untuk dasbor: login hanya dipakai untuk membaca ID-mu, lalu tokennya dibuang."
     },
     "pages.botTerms.p6": {
       "fr": "Les messages de bienvenue et de départ sont rédigés par les gestionnaires du serveur, qui répondent de leur contenu ; le bot y neutralise les mentions de masse et de rôles. Les arrivées et départs de membres ne servent qu'à publier ces messages.",
       "text": "Pesan sambutan dan perpisahan ditulis oleh pengelola server, yang bertanggung jawab atas isinya; bot menetralkan mention massal dan mention peran di dalamnya. Anggota yang bergabung dan keluar hanya dipakai untuk memposting pesan-pesan ini."
     },
     "pages.bot.permissionsText": {
-      "fr": "Le strict nécessaire pour répondre et publier : jamais Administrateur, et aucun accès au contenu des messages. L'intent « Server Members » sert seulement aux messages de bienvenue et de départ : rien n'est conservé sur les membres.",
-      "text": "Hanya yang dibutuhkan untuk membalas dan memposting: tidak pernah Administrator, dan tanpa akses ke isi pesan. Intent Server Members hanya dipakai untuk pesan sambutan dan perpisahan: tidak ada data anggota yang disimpan."
+      "fr": "Le strict nécessaire pour répondre et publier, jamais Administrateur. Deux intents privilégiés : « Server Members », pour les arrivées et départs (messages de bienvenue et de départ, rôles automatiques, accueil des nouveaux), et « Message Content », pour la transcription d'un ticket à sa fermeture et les images du fil du défi de la semaine. « Guild Voice States » sert aux salons vocaux temporaires. Le bot ne reçoit pas les messages des salons.",
+      "text": "Hanya yang dibutuhkan untuk membalas dan memposting, tidak pernah Administrator. Dua intent istimewa: Server Members, untuk anggota yang bergabung dan keluar (pesan sambutan dan perpisahan, peran otomatis, penyambutan anggota baru), dan Message Content, untuk transkrip tiket saat ditutup dan gambar di thread tantangan mingguan. Guild Voice States dipakai untuk channel suara sementara. Bot tidak menerima pesan yang diposting di channel."
     },
     "prose.bot.members": {
-      "fr": "Rien n'est conservé sur les membres d'un serveur : leurs arrivées et départs, que Discord signale au bot, servent seulement à publier les messages de bienvenue et de départ que le serveur a activés.",
-      "text": "Tidak ada data anggota server yang disimpan: bergabung dan keluarnya mereka, yang diberitahukan Discord ke bot, hanya dipakai untuk memposting pesan sambutan dan perpisahan yang diaktifkan server."
+      "fr": "Sur les membres d'un serveur, le bot ne garde que ce que décrit sa page de confidentialité (résultats, pronostics, votes, niveaux, tickets…). Il ne télécharge pas la liste des membres, et leurs arrivées et départs, que Discord lui signale, servent seulement aux messages de bienvenue et de départ, aux rôles automatiques et à l'accueil des nouveaux que le serveur a activés.",
+      "text": "Tentang anggota server, bot hanya menyimpan apa yang dijelaskan di halaman privasinya (hasil, prediksi, vote, level, tiket…). Bot tidak mengunduh daftar anggota, dan saat mereka bergabung atau keluar, yang diberitahukan Discord kepada bot, informasi itu hanya dipakai untuk pesan sambutan dan perpisahan, peran otomatis, dan penyambutan anggota baru yang diaktifkan server."
     },
     "pages.bot.title": {
       "fr": "Dex MLBB — le bot Discord Mobile Legends",
@@ -19685,8 +19805,8 @@
       "text": "Apakah bot ini perlu izin Administrator?"
     },
     "pages.bot.faq5a": {
-      "fr": "Non. Il ne demande que ce qu'il utilise pour répondre et publier, et ne lit jamais le contenu des messages.",
-      "text": "Tidak. Bot hanya meminta izin yang dipakainya untuk membalas dan memposting, dan tidak pernah membaca isi pesan."
+      "fr": "Non. Il ne demande que ce qu'il utilise pour répondre et publier. Il ne lit le contenu des messages qu'à deux endroits : un ticket au moment de sa fermeture, pour la transcription, et le fil du défi de la semaine, pour repérer les images publiées.",
+      "text": "Tidak. Bot hanya meminta apa yang dipakainya untuk membalas dan memposting. Bot membaca isi pesan di dua tempat saja: tiket saat ditutup, untuk transkrip, dan thread tantangan mingguan, untuk menemukan gambar yang diposting."
     },
     "pages.bot.faq6q": {
       "fr": "Dans quelles langues répond-il ?",
@@ -25923,6 +26043,74 @@
     "pages.heroDetail.statistics.measureHistory": {
       "fr": "Taux sur tout l'historique",
       "text": "Rate sepanjang riwayat"
+    },
+    "pages.botPrivacy.retention": {
+      "fr": "Quand le bot quitte un serveur, ses données sont supprimées 30 jours plus tard : réglages, annonces publiées, menus de rôles, salons vocaux, groupes /lfg, tickets, résultats des jeux du jour, niveaux, crédits /lfg, défis et champions de la semaine, récaps, publications des pronostics et du vote de tier list (un retour du bot dans ce délai retrouve tout). Tant que le bot reste sur le serveur, elles sont conservées sans limite de durée, sauf demande de suppression. Les pronostics, les votes de tier list, les rappels de série et les votes pour le bot ne dépendent d'aucun serveur : ils sont conservés sans limite de durée, sauf demande de suppression ; un pronostic fait depuis un serveur supprimé perd seulement son lien avec ce serveur. Les statistiques de commandes sont supprimées après 90 jours.",
+      "text": "Saat bot meninggalkan server, datanya dihapus 30 hari kemudian: pengaturan, pengumuman yang diposting, menu peran, channel suara, grup /lfg, tiket, hasil game harian, level, kredit /lfg, tantangan dan juara mingguan, rekap, postingan prediksi dan voting tier list (jika bot kembali dalam waktu itu, semuanya dipulihkan). Selama bot tetap di server, data itu disimpan tanpa batas waktu, kecuali kamu meminta penghapusannya. Prediksi, vote tier list, pengingat streak, dan vote untuk bot tidak bergantung pada server mana pun: semuanya disimpan tanpa batas waktu, kecuali kamu meminta penghapusannya; prediksi yang dibuat dari server yang dihapus hanya kehilangan tautannya ke server itu. Statistik perintah dihapus setelah 90 hari."
+    },
+    "pages.botPrivacy.pseudonymous": {
+      "fr": "Sur le site, le forum et la collection ne gardent pas votre identifiant Discord ni votre ID de jeu en clair, mais une empreinte (SHA-256, sans sel). C'est une donnée pseudonyme, pas anonyme : quiconque connaît l'identifiant peut recalculer l'empreinte, et elle reste donc une donnée personnelle, protégée comme telle. Le bot, lui, conserve les identifiants Discord en clair (résultats, pronostics, votes, niveaux, tickets, menus de rôles).",
+      "text": "Di situs, forum dan koleksi tidak menyimpan ID Discord atau ID game-mu dalam teks biasa, melainkan sidik (SHA-256, tanpa salt). Ini data pseudonim, bukan anonim: siapa pun yang mengetahui ID tersebut dapat menghitung ulang sidiknya, jadi data ini tetap data pribadi dan dilindungi sebagaimana mestinya. Sementara itu, bot menyimpan ID Discord dalam teks biasa (hasil, prediksi, vote, level, tiket, menu peran)."
+    },
+    "pages.botPrivacy.communityTitle": {
+      "fr": "Fonctions communautaires",
+      "text": "Fitur komunitas"
+    },
+    "pages.botPrivacy.lfg": {
+      "fr": "Groupes /lfg : tant qu'un groupe est ouvert (une heure au plus), le bot conserve son message et son salon, l'identifiant Discord de son auteur et de ceux qui l'ont rejoint (avec le rôle de rang ou de poste affiché à côté d'eux), le mode, le rang, le poste, le nombre de places, la note de l'auteur et son salon vocal ; tout cela est supprimé à la fermeture du groupe. Le salon vocal d'un groupe est traité comme un salon vocal temporaire. Quand un joueur déjà actif rejoint un groupe, un crédit est gardé pour les niveaux : l'identifiant du message, du serveur et de l'auteur, et la date.",
+      "text": "Grup /lfg: selama grup terbuka (paling lama satu jam), bot menyimpan pesan dan channel-nya, ID Discord pembuatnya dan orang yang bergabung (dengan peran rank atau lane yang ditampilkan di samping mereka), mode, rank, lane, jumlah slot, catatan pembuat, dan channel suaranya; semuanya dihapus saat grup ditutup. Channel suara grup diperlakukan seperti channel suara sementara. Saat pemain yang sudah aktif bergabung ke grup, satu kredit disimpan untuk level: ID pesan, server, dan pembuat, serta tanggalnya."
+    },
+    "pages.botPrivacy.tickets": {
+      "fr": "Tickets : pour chaque ticket, le serveur garde l'identifiant de son salon, l'identifiant Discord de la personne qui l'a ouvert, de celle qui l'a pris en charge et de celle qui l'a fermé, sa catégorie, son sujet, son état et ses dates. Le texte de la demande est publié dans le ticket et n'est pas enregistré ailleurs. Le salon du ticket est supprimé dix minutes après sa fermeture, si personne ne le rouvre. À la fermeture, le bot lit les messages du ticket (1 000 au plus) pour en faire une transcription : auteurs, dates, texte et liens des pièces jointes. Elle est envoyée dans le salon de journal choisi par le serveur et, s'il l'a activé, en message privé à la personne qui a ouvert le ticket ; le bot n'en garde aucune copie.",
+      "text": "Tiket: untuk setiap tiket, server menyimpan ID channel-nya, ID Discord orang yang membukanya, yang menanganinya, dan yang menutupnya, kategori, subjek, status, dan tanggalnya. Teks permintaan diposting di tiket dan tidak disimpan di tempat lain. Channel tiket dihapus sepuluh menit setelah ditutup, kecuali ada yang membukanya kembali. Saat ditutup, bot membaca pesan-pesan tiket (paling banyak 1.000) untuk membuat transkrip: penulis, tanggal, teks, dan tautan lampiran. Transkrip dikirim ke channel log yang dipilih server dan, jika diaktifkan, lewat pesan langsung ke orang yang membuka tiket; bot tidak menyimpan salinannya."
+    },
+    "pages.botPrivacy.onboarding": {
+      "fr": "Accueil des nouveaux : le serveur enregistre son salon d'accueil (ou l'envoi en message privé) et les identifiants des rôles de langue, de poste et de rang qu'il propose. Quand un membre choisit ses rôles, le bot les lui donne et ne conserve rien sur lui.",
+      "text": "Penyambutan anggota baru: server menyimpan channel sambutannya (atau pengiriman lewat pesan langsung) dan ID peran bahasa, lane, dan rank yang ditawarkannya. Saat anggota memilih perannya, bot memberikannya dan tidak menyimpan apa pun tentang anggota itu."
+    },
+    "pages.botPrivacy.levels": {
+      "fr": "Niveaux d'activité, si le serveur les active : l'expérience n'est pas enregistrée, elle est recalculée à partir des jeux du jour, des pronostics, des groupes /lfg et du défi de la semaine, jamais des messages. Pour chaque membre qui atteint un palier, le serveur garde son identifiant Discord, le dernier palier traité (rôle donné, annonce publiée) et sa date.",
+      "text": "Level aktivitas, jika server mengaktifkannya: XP tidak disimpan, melainkan dihitung ulang dari game harian, prediksi, grup /lfg, dan tantangan mingguan, tidak pernah dari pesan. Untuk setiap anggota yang mencapai tonggak, server menyimpan ID Discord-nya, tonggak terakhir yang ditangani (peran diberikan, pengumuman diposting), dan tanggalnya."
+    },
+    "pages.botPrivacy.streakReminders": {
+      "fr": "Rappels de série, si le serveur les active : un membre qui a joué aux jeux du jour la veille, mais pas encore ce jour-là, reçoit au plus un message privé par jour. Le bot conserve son identifiant Discord, le jour du dernier rappel et, s'il les refuse, son choix de ne plus en recevoir.",
+      "text": "Pengingat streak, jika server mengaktifkannya: anggota yang memainkan game harian kemarin, tetapi belum hari itu, menerima paling banyak satu pesan langsung per hari. Bot menyimpan ID Discord-nya, hari pengingat terakhir, dan, jika ia menolaknya, pilihannya untuk tidak menerimanya lagi."
+    },
+    "pages.botPrivacy.predictions": {
+      "fr": "Pronostics esport : pour chaque match, l'identifiant et le pseudo Discord du membre, l'équipe choisie, le score prévu s'il l'a donné, la date et le serveur d'où il a pronostiqué en dernier, pour les classements du tournoi et du serveur. Pour chaque serveur, le bot garde aussi l'identifiant du salon et du message de chaque match publié. Les pronostics ne rapportent que des points : rien n'est misé.",
+      "text": "Prediksi esports: untuk setiap pertandingan, ID dan nama Discord anggota, tim yang dipilih, skor yang diprediksi jika diisi, tanggal, dan server terakhir tempat ia memprediksi, untuk papan peringkat turnamen dan server. Untuk setiap server, bot juga menyimpan ID channel dan pesan setiap pertandingan yang diposting. Prediksi hanya memberi poin: tidak ada yang dipertaruhkan."
+    },
+    "pages.botPrivacy.tierVote": {
+      "fr": "Vote de tier list de la communauté : pour chaque mois et chaque poste, l'identifiant et le pseudo Discord du membre et les héros choisis (cinq au plus). Les votes et les résultats sont communs à tous les serveurs ; chaque serveur garde seulement l'identifiant de ses messages de vote et de résultats.",
+      "text": "Voting tier list komunitas: untuk setiap bulan dan setiap lane, ID dan nama Discord anggota serta hero yang dipilih (paling banyak lima). Vote dan hasilnya dipakai bersama oleh semua server; setiap server hanya menyimpan ID pesan voting dan pesan hasilnya."
+    },
+    "pages.botPrivacy.weeklyChallenge": {
+      "fr": "Défi de la semaine : le bot lit les messages du fil du défi pour repérer la première image publiée par chaque membre. Il en garde l'identifiant et le pseudo Discord de l'auteur, l'identifiant du message, sa date et, à la fin de la semaine, son nombre de votes ; le texte des messages n'est pas utilisé et l'image n'est pas téléchargée. Pour chaque semaine, le serveur garde aussi le salon, le fil, l'identifiant du gagnant et celui du membre qui a le rôle de la semaine.",
+      "text": "Tantangan mingguan: bot membaca pesan di thread tantangan untuk menemukan gambar pertama yang diposting setiap anggota. Bot menyimpan ID dan nama Discord penulisnya, ID pesan, tanggalnya, dan, di akhir minggu, jumlah vote-nya; teks pesan tidak dipakai dan gambarnya tidak diunduh. Untuk setiap minggu, server juga menyimpan channel, thread, ID pemenang, dan ID anggota yang memegang peran minggu itu."
+    },
+    "pages.botPrivacy.weeklyChampions": {
+      "fr": "Champions de la semaine : désignés à partir des résultats des jeux du jour du serveur. Le bot garde, pour chaque semaine, l'identifiant Discord des champions, ainsi que l'identifiant du rôle de champion et de ceux qui l'ont, pour le leur retirer la semaine suivante.",
+      "text": "Juara mingguan: dipilih dari hasil game harian server. Untuk setiap minggu, bot menyimpan ID Discord para juara, serta ID peran juara dan orang yang memegangnya, untuk mencabutnya minggu berikutnya."
+    },
+    "pages.botPrivacy.weeklyRecap": {
+      "fr": "Récap de la semaine : composé à partir des données décrites sur cette page. Le bot garde seulement l'identifiant du message publié et le nombre de membres du serveur ce jour-là, pour le comparer la semaine suivante.",
+      "text": "Rekap mingguan: disusun dari data yang dijelaskan di halaman ini. Bot hanya menyimpan ID pesan yang diposting dan jumlah anggota server pada hari itu, untuk dibandingkan minggu berikutnya."
+    },
+    "pages.botPrivacy.linkedRoles": {
+      "fr": "Rôles liés et « rejoindre avec mes rôles », seulement si vous les activez : le site garde une empreinte de votre identifiant Discord, l'identifiant lui-même et l'autorisation que vous donnez sur Discord (`role_connections.write`, plus `guilds.join` pour rejoindre le serveur officiel), chiffrée (AES-256-GCM). Elle sert à transmettre à Discord le rang, les points Mythique, le poste principal, les parties et le taux de victoire de la saison de votre carte /profile et, dans le serveur officiel MLBBDex, à vous y ajouter et à vous donner les rôles de rang et de poste correspondants. Quand vous déliez votre carte, ou qu'elle est supprimée (30 jours sans mise à jour), le bot retire ces rôles, puis l'autorisation est supprimée ; une autorisation jamais suivie d'une carte l'est au bout de 7 jours.",
+      "text": "Peran tertaut dan \"gabung dengan peranku\", hanya jika kamu mengaktifkannya: situs menyimpan sidik ID Discord-mu, ID itu sendiri, dan otorisasi yang kamu berikan di Discord (`role_connections.write`, ditambah `guilds.join` untuk bergabung ke server resmi), terenkripsi (AES-256-GCM). Otorisasi ini dipakai untuk mengirim ke Discord rank, poin Mythic, lane utama, jumlah match, dan win rate musim ini dari kartu /profile-mu dan, di server resmi MLBBDex, untuk menambahkanmu ke sana dan memberimu peran rank dan lane yang sesuai. Saat kamu melepas tautan kartumu, atau saat kartu dihapus (30 hari tanpa pembaruan), bot mencabut peran tersebut, lalu otorisasinya dihapus; otorisasi yang tidak pernah diikuti kartu dihapus setelah 7 hari."
+    },
+    "prose.gdpr.retention.bot": {
+      "fr": "Pour le bot Discord : les réglages d'un serveur et ce qui y a été fait (résultats des jeux du jour, niveaux, tickets, défis de la semaine…), jusqu'à 30 jours après le départ du bot ; le journal des commandes slash utilisées, sans identifiant de membre, 90 jours ; les pronostics, les votes de tier list, les rappels de série et les votes pour le bot, jusqu'à demande de suppression ; les rôles liés, jusqu'à ce que vous déliiez votre carte /profile, et au plus 30 jours après sa dernière mise à jour.",
+      "text": "Untuk bot Discord: pengaturan server dan apa yang dilakukan di sana (hasil game harian, level, tiket, tantangan mingguan…), hingga 30 hari setelah bot keluar; log perintah slash yang dipakai, tanpa ID anggota, 90 hari; prediksi, vote tier list, pengingat streak, dan vote untuk bot, hingga kamu meminta penghapusannya; peran tertaut, hingga kamu melepas tautan kartu /profile-mu, dan paling lama 30 hari setelah pembaruan terakhirnya."
+    },
+    "prose.gdpr.retention.community": {
+      "fr": "Communauté : votre compte, vos messages, vos votes, vos avis sur les skins, vos signalements et le journal de modération sont conservés tant que la communauté existe, sauf demande d'effacement ; un signalement garde une copie du texte signalé. Une carte de coéquipier est effacée sept jours après son dernier enregistrement.",
+      "text": "Komunitas: akun, postingan, vote, ulasan skin, laporan, dan log moderasi disimpan selama komunitas masih ada, kecuali kamu meminta penghapusannya; laporan menyimpan salinan teks yang dilaporkan. Kartu pencarian rekan tim dihapus tujuh hari setelah terakhir disimpan."
+    },
+    "prose.community.reviews": {
+      "fr": "vos avis sur les skins : la note, votre réponse à « ça vaut le coup ? » et votre commentaire s'il y en a un, avec votre pseudo et la date ; ils sont publics, et vous pouvez les supprimer à tout moment, sauf un avis dont un modérateur a masqué le commentaire ;",
+      "text": "ulasan skin-mu: nilai, jawabanmu untuk \"worth it?\", dan komentarmu jika kamu menulisnya, beserta namamu dan tanggalnya; ulasan ini publik, dan kamu bisa menghapusnya kapan saja, kecuali ulasan yang komentarnya disembunyikan moderator;"
     }
   },
   "it": {
@@ -26303,20 +26491,20 @@
       "text": "Per ogni server: il suo id, nome, icona, numero di membri, impostazioni (canali, ruoli, ora dei giochi del giorno, testi dei messaggi di benvenuto e di addio) e l'elenco degli annunci già pubblicati."
     },
     "pages.botPrivacy.notStored": {
-      "fr": "Le bot ne lit pas le contenu des messages et ne télécharge pas la liste des membres. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement à publier le message de bienvenue ou de départ, si le serveur l'a activé, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé : la connexion au tableau de bord sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
-      "text": "Il bot non legge il contenuto dei messaggi e non scarica l'elenco dei membri. Quando qualcuno entra in un server o lo lascia, Discord lo comunica al bot (l'intent Server Members): l'evento serve solo a pubblicare il messaggio di benvenuto o di addio, se il server l'ha attivato, e nulla di quel membro viene conservato. Nessun token Discord viene conservato: l'accesso alla dashboard legge solo il tuo id, poi il token viene scartato."
+      "fr": "Le bot ne reçoit pas les messages des salons et ne télécharge pas la liste des membres. Il ne lit les messages des membres (intent « Message Content ») qu'à deux endroits, décrits plus bas : un ticket au moment de sa fermeture et le fil du défi de la semaine. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement au message de bienvenue ou de départ, aux rôles automatiques et à l'accueil des nouveaux, si le serveur les a activés, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé pour le tableau de bord : la connexion sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
+      "text": "Il bot non riceve i messaggi dei canali e non scarica l'elenco dei membri. Legge i messaggi dei membri (l'intent Message Content) solo in due punti, descritti più sotto: un ticket alla chiusura e il thread della sfida settimanale. Quando qualcuno entra in un server o lo lascia, Discord lo comunica al bot (l'intent Server Members): l'evento serve solo al messaggio di benvenuto o di addio, ai ruoli automatici e all'accoglienza dei nuovi, se il server li ha attivati, e nulla viene conservato su quel membro. Nessun token Discord viene conservato per la dashboard: l'accesso serve solo a leggere il tuo identificativo, poi il token viene scartato."
     },
     "pages.botTerms.p6": {
       "fr": "Les messages de bienvenue et de départ sont rédigés par les gestionnaires du serveur, qui répondent de leur contenu ; le bot y neutralise les mentions de masse et de rôles. Les arrivées et départs de membres ne servent qu'à publier ces messages.",
       "text": "I messaggi di benvenuto e di addio sono scritti dai gestori del server, che rispondono del loro contenuto; il bot vi neutralizza le menzioni di massa e dei ruoli. Gli ingressi e le uscite dei membri servono solo a pubblicare questi messaggi."
     },
     "pages.bot.permissionsText": {
-      "fr": "Le strict nécessaire pour répondre et publier : jamais Administrateur, et aucun accès au contenu des messages. L'intent « Server Members » sert seulement aux messages de bienvenue et de départ : rien n'est conservé sur les membres.",
-      "text": "Solo ciò che serve per rispondere e pubblicare: mai Amministratore, e nessun accesso al contenuto dei messaggi. L'intent Server Members serve solo ai messaggi di benvenuto e di addio: nulla dei membri viene conservato."
+      "fr": "Le strict nécessaire pour répondre et publier, jamais Administrateur. Deux intents privilégiés : « Server Members », pour les arrivées et départs (messages de bienvenue et de départ, rôles automatiques, accueil des nouveaux), et « Message Content », pour la transcription d'un ticket à sa fermeture et les images du fil du défi de la semaine. « Guild Voice States » sert aux salons vocaux temporaires. Le bot ne reçoit pas les messages des salons.",
+      "text": "Solo il necessario per rispondere e pubblicare, mai Amministratore. Due intent privilegiati: Server Members, per gli ingressi e le uscite (messaggi di benvenuto e di addio, ruoli automatici, accoglienza dei nuovi), e Message Content, per la trascrizione di un ticket alla chiusura e le immagini del thread della sfida settimanale. Guild Voice States serve ai canali vocali temporanei. Il bot non riceve i messaggi dei canali."
     },
     "prose.bot.members": {
-      "fr": "Rien n'est conservé sur les membres d'un serveur : leurs arrivées et départs, que Discord signale au bot, servent seulement à publier les messages de bienvenue et de départ que le serveur a activés.",
-      "text": "Nulla viene conservato sui membri di un server: i loro ingressi e uscite, che Discord comunica al bot, servono solo a pubblicare i messaggi di benvenuto e di addio attivati dal server."
+      "fr": "Sur les membres d'un serveur, le bot ne garde que ce que décrit sa page de confidentialité (résultats, pronostics, votes, niveaux, tickets…). Il ne télécharge pas la liste des membres, et leurs arrivées et départs, que Discord lui signale, servent seulement aux messages de bienvenue et de départ, aux rôles automatiques et à l'accueil des nouveaux que le serveur a activés.",
+      "text": "Sui membri di un server, il bot conserva solo ciò che descrive la sua pagina sulla privacy (risultati, pronostici, voti, livelli, ticket…). Non scarica l'elenco dei membri, e i loro ingressi e uscite, che Discord gli comunica, servono solo ai messaggi di benvenuto e di addio, ai ruoli automatici e all'accoglienza dei nuovi attivati dal server."
     },
     "pages.bot.title": {
       "fr": "Dex MLBB — le bot Discord Mobile Legends",
@@ -26623,8 +26811,8 @@
       "text": "Il bot ha bisogno del permesso di Amministratore?"
     },
     "pages.bot.faq5a": {
-      "fr": "Non. Il ne demande que ce qu'il utilise pour répondre et publier, et ne lit jamais le contenu des messages.",
-      "text": "No. Chiede solo ciò che usa per rispondere e pubblicare, e non legge mai il contenuto dei messaggi."
+      "fr": "Non. Il ne demande que ce qu'il utilise pour répondre et publier. Il ne lit le contenu des messages qu'à deux endroits : un ticket au moment de sa fermeture, pour la transcription, et le fil du défi de la semaine, pour repérer les images publiées.",
+      "text": "No. Chiede solo ciò che usa per rispondere e pubblicare. Legge il contenuto dei messaggi solo in due punti: un ticket alla chiusura, per la trascrizione, e il thread della sfida settimanale, per individuare le immagini pubblicate."
     },
     "pages.bot.faq6q": {
       "fr": "Dans quelles langues répond-il ?",
@@ -32549,6 +32737,74 @@
     "pages.offline.heroes": {
       "fr": "Fiches héros lisibles hors ligne",
       "text": "Schede eroe leggibili offline"
+    },
+    "pages.botPrivacy.retention": {
+      "fr": "Quand le bot quitte un serveur, ses données sont supprimées 30 jours plus tard : réglages, annonces publiées, menus de rôles, salons vocaux, groupes /lfg, tickets, résultats des jeux du jour, niveaux, crédits /lfg, défis et champions de la semaine, récaps, publications des pronostics et du vote de tier list (un retour du bot dans ce délai retrouve tout). Tant que le bot reste sur le serveur, elles sont conservées sans limite de durée, sauf demande de suppression. Les pronostics, les votes de tier list, les rappels de série et les votes pour le bot ne dépendent d'aucun serveur : ils sont conservés sans limite de durée, sauf demande de suppression ; un pronostic fait depuis un serveur supprimé perd seulement son lien avec ce serveur. Les statistiques de commandes sont supprimées après 90 jours.",
+      "text": "Quando il bot lascia un server, i suoi dati vengono cancellati 30 giorni dopo: impostazioni, annunci pubblicati, menu dei ruoli, canali vocali, gruppi /lfg, ticket, risultati dei giochi del giorno, livelli, crediti /lfg, sfide e campioni della settimana, riepiloghi, post dei pronostici e del voto della tier list (se il bot torna entro questo periodo, ritrova tutto). Finché il bot resta sul server, sono conservati senza limiti di tempo, salvo richiesta di cancellazione. I pronostici, i voti della tier list, i promemoria di serie e i voti per il bot non dipendono da alcun server: sono conservati senza limiti di tempo, salvo richiesta di cancellazione; un pronostico fatto da un server cancellato perde solo il legame con quel server. Le statistiche dei comandi vengono cancellate dopo 90 giorni."
+    },
+    "pages.botPrivacy.pseudonymous": {
+      "fr": "Sur le site, le forum et la collection ne gardent pas votre identifiant Discord ni votre ID de jeu en clair, mais une empreinte (SHA-256, sans sel). C'est une donnée pseudonyme, pas anonyme : quiconque connaît l'identifiant peut recalculer l'empreinte, et elle reste donc une donnée personnelle, protégée comme telle. Le bot, lui, conserve les identifiants Discord en clair (résultats, pronostics, votes, niveaux, tickets, menus de rôles).",
+      "text": "Sul sito, il forum e la collezione non conservano in chiaro il tuo identificativo Discord né il tuo ID di gioco, ma un'impronta (SHA-256, senza sale). È un dato pseudonimo, non anonimo: chiunque conosca l'identificativo può ricalcolare l'impronta, che resta quindi un dato personale, protetto come tale. Il bot, invece, conserva gli identificativi Discord in chiaro (risultati, pronostici, voti, livelli, ticket, menu dei ruoli)."
+    },
+    "pages.botPrivacy.communityTitle": {
+      "fr": "Fonctions communautaires",
+      "text": "Funzioni della community"
+    },
+    "pages.botPrivacy.lfg": {
+      "fr": "Groupes /lfg : tant qu'un groupe est ouvert (une heure au plus), le bot conserve son message et son salon, l'identifiant Discord de son auteur et de ceux qui l'ont rejoint (avec le rôle de rang ou de poste affiché à côté d'eux), le mode, le rang, le poste, le nombre de places, la note de l'auteur et son salon vocal ; tout cela est supprimé à la fermeture du groupe. Le salon vocal d'un groupe est traité comme un salon vocal temporaire. Quand un joueur déjà actif rejoint un groupe, un crédit est gardé pour les niveaux : l'identifiant du message, du serveur et de l'auteur, et la date.",
+      "text": "Gruppi /lfg: finché un gruppo è aperto (un'ora al massimo), il bot conserva il suo messaggio e il suo canale, l'identificativo Discord dell'autore e di chi si è unito (con il ruolo di rango o di corsia mostrato accanto), la modalità, il rango, la corsia, il numero di posti, la nota dell'autore e il suo canale vocale; tutto viene cancellato alla chiusura del gruppo. Il canale vocale di un gruppo è trattato come un canale vocale temporaneo. Quando un giocatore già attivo si unisce a un gruppo, viene conservato un credito per i livelli: gli identificativi del messaggio, del server e dell'autore, e la data."
+    },
+    "pages.botPrivacy.tickets": {
+      "fr": "Tickets : pour chaque ticket, le serveur garde l'identifiant de son salon, l'identifiant Discord de la personne qui l'a ouvert, de celle qui l'a pris en charge et de celle qui l'a fermé, sa catégorie, son sujet, son état et ses dates. Le texte de la demande est publié dans le ticket et n'est pas enregistré ailleurs. Le salon du ticket est supprimé dix minutes après sa fermeture, si personne ne le rouvre. À la fermeture, le bot lit les messages du ticket (1 000 au plus) pour en faire une transcription : auteurs, dates, texte et liens des pièces jointes. Elle est envoyée dans le salon de journal choisi par le serveur et, s'il l'a activé, en message privé à la personne qui a ouvert le ticket ; le bot n'en garde aucune copie.",
+      "text": "Ticket: per ogni ticket, il server conserva l'identificativo del suo canale, gli identificativi Discord di chi l'ha aperto, di chi l'ha preso in carico e di chi l'ha chiuso, la categoria, l'oggetto, lo stato e le date. Il testo della richiesta è pubblicato nel ticket e non viene salvato altrove. Il canale del ticket viene cancellato dieci minuti dopo la chiusura, se nessuno lo riapre. Alla chiusura, il bot legge i messaggi del ticket (1000 al massimo) per farne una trascrizione: autori, date, testo e link degli allegati. Viene inviata nel canale di log scelto dal server e, se attivato, in messaggio privato a chi ha aperto il ticket; il bot non ne conserva alcuna copia."
+    },
+    "pages.botPrivacy.onboarding": {
+      "fr": "Accueil des nouveaux : le serveur enregistre son salon d'accueil (ou l'envoi en message privé) et les identifiants des rôles de langue, de poste et de rang qu'il propose. Quand un membre choisit ses rôles, le bot les lui donne et ne conserve rien sur lui.",
+      "text": "Accoglienza dei nuovi: il server salva il suo canale di benvenuto (o l'invio in messaggio privato) e gli identificativi dei ruoli di lingua, corsia e rango che propone. Quando un membro sceglie i suoi ruoli, il bot glieli assegna e non conserva nulla su di lui."
+    },
+    "pages.botPrivacy.levels": {
+      "fr": "Niveaux d'activité, si le serveur les active : l'expérience n'est pas enregistrée, elle est recalculée à partir des jeux du jour, des pronostics, des groupes /lfg et du défi de la semaine, jamais des messages. Pour chaque membre qui atteint un palier, le serveur garde son identifiant Discord, le dernier palier traité (rôle donné, annonce publiée) et sa date.",
+      "text": "Livelli di attività, se il server li attiva: l'esperienza non viene salvata, viene ricalcolata dai giochi del giorno, dai pronostici, dai gruppi /lfg e dalla sfida settimanale, mai dai messaggi. Per ogni membro che raggiunge una soglia, il server conserva il suo identificativo Discord, l'ultima soglia gestita (ruolo assegnato, annuncio pubblicato) e la sua data."
+    },
+    "pages.botPrivacy.streakReminders": {
+      "fr": "Rappels de série, si le serveur les active : un membre qui a joué aux jeux du jour la veille, mais pas encore ce jour-là, reçoit au plus un message privé par jour. Le bot conserve son identifiant Discord, le jour du dernier rappel et, s'il les refuse, son choix de ne plus en recevoir.",
+      "text": "Promemoria di serie, se il server li attiva: un membro che ha giocato ai giochi del giorno il giorno prima, ma non ancora quel giorno, riceve al massimo un messaggio privato al giorno. Il bot conserva il suo identificativo Discord, il giorno dell'ultimo promemoria e, se li rifiuta, la sua scelta di non riceverne più."
+    },
+    "pages.botPrivacy.predictions": {
+      "fr": "Pronostics esport : pour chaque match, l'identifiant et le pseudo Discord du membre, l'équipe choisie, le score prévu s'il l'a donné, la date et le serveur d'où il a pronostiqué en dernier, pour les classements du tournoi et du serveur. Pour chaque serveur, le bot garde aussi l'identifiant du salon et du message de chaque match publié. Les pronostics ne rapportent que des points : rien n'est misé.",
+      "text": "Pronostici esport: per ogni partita, l'identificativo e il nome Discord del membro, la squadra scelta, il punteggio previsto se indicato, la data e l'ultimo server da cui ha pronosticato, per le classifiche del torneo e del server. Per ogni server, il bot conserva anche l'identificativo del canale e del messaggio di ogni partita pubblicata. I pronostici danno solo punti: non si scommette nulla."
+    },
+    "pages.botPrivacy.tierVote": {
+      "fr": "Vote de tier list de la communauté : pour chaque mois et chaque poste, l'identifiant et le pseudo Discord du membre et les héros choisis (cinq au plus). Les votes et les résultats sont communs à tous les serveurs ; chaque serveur garde seulement l'identifiant de ses messages de vote et de résultats.",
+      "text": "Voto della tier list della community: per ogni mese e ogni corsia, l'identificativo e il nome Discord del membro e gli eroi scelti (cinque al massimo). I voti e i risultati sono comuni a tutti i server; ogni server conserva solo l'identificativo dei suoi messaggi di voto e di risultati."
+    },
+    "pages.botPrivacy.weeklyChallenge": {
+      "fr": "Défi de la semaine : le bot lit les messages du fil du défi pour repérer la première image publiée par chaque membre. Il en garde l'identifiant et le pseudo Discord de l'auteur, l'identifiant du message, sa date et, à la fin de la semaine, son nombre de votes ; le texte des messages n'est pas utilisé et l'image n'est pas téléchargée. Pour chaque semaine, le serveur garde aussi le salon, le fil, l'identifiant du gagnant et celui du membre qui a le rôle de la semaine.",
+      "text": "Sfida settimanale: il bot legge i messaggi del thread della sfida per individuare la prima immagine pubblicata da ogni membro. Ne conserva l'identificativo e il nome Discord dell'autore, l'identificativo del messaggio, la data e, a fine settimana, il numero di voti; il testo dei messaggi non viene usato e l'immagine non viene scaricata. Per ogni settimana, il server conserva anche il canale, il thread, l'identificativo del vincitore e quello del membro che ha il ruolo della settimana."
+    },
+    "pages.botPrivacy.weeklyChampions": {
+      "fr": "Champions de la semaine : désignés à partir des résultats des jeux du jour du serveur. Le bot garde, pour chaque semaine, l'identifiant Discord des champions, ainsi que l'identifiant du rôle de champion et de ceux qui l'ont, pour le leur retirer la semaine suivante.",
+      "text": "Campioni della settimana: scelti in base ai risultati dei giochi del giorno del server. Per ogni settimana, il bot conserva gli identificativi Discord dei campioni, oltre all'identificativo del ruolo di campione e di chi lo possiede, per toglierglielo la settimana successiva."
+    },
+    "pages.botPrivacy.weeklyRecap": {
+      "fr": "Récap de la semaine : composé à partir des données décrites sur cette page. Le bot garde seulement l'identifiant du message publié et le nombre de membres du serveur ce jour-là, pour le comparer la semaine suivante.",
+      "text": "Riepilogo settimanale: composto con i dati descritti in questa pagina. Il bot conserva solo l'identificativo del messaggio pubblicato e il numero di membri del server quel giorno, per confrontarlo la settimana successiva."
+    },
+    "pages.botPrivacy.linkedRoles": {
+      "fr": "Rôles liés et « rejoindre avec mes rôles », seulement si vous les activez : le site garde une empreinte de votre identifiant Discord, l'identifiant lui-même et l'autorisation que vous donnez sur Discord (`role_connections.write`, plus `guilds.join` pour rejoindre le serveur officiel), chiffrée (AES-256-GCM). Elle sert à transmettre à Discord le rang, les points Mythique, le poste principal, les parties et le taux de victoire de la saison de votre carte /profile et, dans le serveur officiel MLBBDex, à vous y ajouter et à vous donner les rôles de rang et de poste correspondants. Quand vous déliez votre carte, ou qu'elle est supprimée (30 jours sans mise à jour), le bot retire ces rôles, puis l'autorisation est supprimée ; une autorisation jamais suivie d'une carte l'est au bout de 7 jours.",
+      "text": "Ruoli collegati e «entra con i miei ruoli», solo se li attivi: il sito conserva un'impronta del tuo identificativo Discord, l'identificativo stesso e l'autorizzazione che dai su Discord (`role_connections.write`, più `guilds.join` per entrare nel server ufficiale), cifrata (AES-256-GCM). Serve a inviare a Discord il rango, i punti Mythic, la corsia principale, le partite e la percentuale di vittorie della stagione della tua scheda /profile e, nel server ufficiale MLBBDex, ad aggiungerti e ad assegnarti i ruoli di rango e di corsia corrispondenti. Quando scolleghi la scheda, o quando viene cancellata (30 giorni senza aggiornamenti), il bot toglie quei ruoli, poi l'autorizzazione viene cancellata; un'autorizzazione mai seguita da una scheda viene cancellata dopo 7 giorni."
+    },
+    "prose.gdpr.retention.bot": {
+      "fr": "Pour le bot Discord : les réglages d'un serveur et ce qui y a été fait (résultats des jeux du jour, niveaux, tickets, défis de la semaine…), jusqu'à 30 jours après le départ du bot ; le journal des commandes slash utilisées, sans identifiant de membre, 90 jours ; les pronostics, les votes de tier list, les rappels de série et les votes pour le bot, jusqu'à demande de suppression ; les rôles liés, jusqu'à ce que vous déliiez votre carte /profile, et au plus 30 jours après sa dernière mise à jour.",
+      "text": "Per il bot Discord: le impostazioni di un server e ciò che vi è stato fatto (risultati dei giochi del giorno, livelli, ticket, sfide settimanali…), fino a 30 giorni dopo l'uscita del bot; il registro dei comandi slash usati, senza identificativo del membro, 90 giorni; i pronostici, i voti della tier list, i promemoria di serie e i voti per il bot, fino a richiesta di cancellazione; i ruoli collegati, finché non scolleghi la tua scheda /profile, e al massimo 30 giorni dopo il suo ultimo aggiornamento."
+    },
+    "prose.gdpr.retention.community": {
+      "fr": "Communauté : votre compte, vos messages, vos votes, vos avis sur les skins, vos signalements et le journal de modération sont conservés tant que la communauté existe, sauf demande d'effacement ; un signalement garde une copie du texte signalé. Une carte de coéquipier est effacée sept jours après son dernier enregistrement.",
+      "text": "Community: il tuo account, i tuoi messaggi, i tuoi voti, le tue recensioni delle skin, le tue segnalazioni e il registro di moderazione sono conservati finché la community esiste, salvo richiesta di cancellazione; una segnalazione conserva una copia del testo segnalato. Una scheda compagni viene cancellata sette giorni dopo l'ultimo salvataggio."
+    },
+    "prose.community.reviews": {
+      "fr": "vos avis sur les skins : la note, votre réponse à « ça vaut le coup ? » et votre commentaire s'il y en a un, avec votre pseudo et la date ; ils sont publics, et vous pouvez les supprimer à tout moment, sauf un avis dont un modérateur a masqué le commentaire ;",
+      "text": "le tue recensioni delle skin: il voto, la tua risposta a «ne vale la pena?» e il tuo commento se ne hai scritto uno, con il tuo nome e la data; sono pubbliche, e puoi cancellarle in qualsiasi momento, tranne una recensione il cui commento è stato nascosto da un moderatore;"
     }
   },
   "fil": {
@@ -35569,8 +35825,8 @@
       "text": "Mula sa parehong mga source ng site: statistics ng mga ranked match para sa mga rate, build at counter, at ang Mobile Legends wiki para sa mga hero, item at patch. Ina-update sila araw-araw."
     },
     "pages.bot.faq5a": {
-      "fr": "Non. Il ne demande que ce qu'il utilise pour répondre et publier, et ne lit jamais le contenu des messages.",
-      "text": "Hindi. Hinihingi lang nito ang ginagamit nito para sumagot at mag-post, at hindi kailanman binabasa ang nilalaman ng mga mensahe."
+      "fr": "Non. Il ne demande que ce qu'il utilise pour répondre et publier. Il ne lit le contenu des messages qu'à deux endroits : un ticket au moment de sa fermeture, pour la transcription, et le fil du défi de la semaine, pour repérer les images publiées.",
+      "text": "Hindi. Hinihingi lang nito ang ginagamit nito para sumagot at mag-post. Binabasa lang nito ang nilalaman ng mga mensahe sa dalawang lugar: sa ticket kapag isinara ito, para sa transcript, at sa thread ng lingguhang challenge, para makita ang mga larawang ipinost."
     },
     "pages.bot.faq5q": {
       "fr": "Le bot a-t-il besoin de la permission Administrateur ?",
@@ -35649,8 +35905,8 @@
       "text": "View Channels"
     },
     "pages.bot.permissionsText": {
-      "fr": "Le strict nécessaire pour répondre et publier : jamais Administrateur, et aucun accès au contenu des messages. L'intent « Server Members » sert seulement aux messages de bienvenue et de départ : rien n'est conservé sur les membres.",
-      "text": "Ang kailangan lang para sumagot at mag-post: hindi kailanman Administrator, at walang access sa nilalaman ng mga mensahe. Ginagamit lang ang Server Members intent para sa mga welcome at goodbye message: walang iniimbak tungkol sa mga member."
+      "fr": "Le strict nécessaire pour répondre et publier, jamais Administrateur. Deux intents privilégiés : « Server Members », pour les arrivées et départs (messages de bienvenue et de départ, rôles automatiques, accueil des nouveaux), et « Message Content », pour la transcription d'un ticket à sa fermeture et les images du fil du défi de la semaine. « Guild Voice States » sert aux salons vocaux temporaires. Le bot ne reçoit pas les messages des salons.",
+      "text": "Ang kailangan lang para sumagot at mag-post, hindi kailanman Administrator. Dalawang privileged intent: Server Members, para sa pagsali at pag-alis (welcome at goodbye message, auto-role, pagsalubong sa mga bago), at Message Content, para sa transcript ng ticket kapag isinara ito at sa mga larawan sa thread ng lingguhang challenge. Ang Guild Voice States ay para sa mga pansamantalang voice channel. Hindi tinatanggap ng bot ang mga mensaheng ipinopost sa mga channel."
     },
     "pages.bot.permissionsTitle": {
       "fr": "Permissions demandées",
@@ -36069,8 +36325,8 @@
       "text": "Kung ano ang iniimbak ng Dex MLBB Discord bot, bakit, gaano katagal, at kung paano ito ipabura."
     },
     "pages.botPrivacy.notStored": {
-      "fr": "Le bot ne lit pas le contenu des messages et ne télécharge pas la liste des membres. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement à publier le message de bienvenue ou de départ, si le serveur l'a activé, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé : la connexion au tableau de bord sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
-      "text": "Hindi binabasa ng bot ang nilalaman ng mga mensahe at hindi nito dina-download ang listahan ng mga member. Kapag may sumali o umalis sa isang server, ipinapaalam ito ng Discord sa bot (ang Server Members intent): ginagamit lang ang event na ito para i-post ang welcome o goodbye message, kung in-on ito ng server, at walang iniimbak tungkol sa member na iyon. Walang Discord token na itinatago: ang pag-log in sa dashboard ay nagbabasa lang ng iyong ID, pagkatapos ay itinatapon ang token."
+      "fr": "Le bot ne reçoit pas les messages des salons et ne télécharge pas la liste des membres. Il ne lit les messages des membres (intent « Message Content ») qu'à deux endroits, décrits plus bas : un ticket au moment de sa fermeture et le fil du défi de la semaine. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement au message de bienvenue ou de départ, aux rôles automatiques et à l'accueil des nouveaux, si le serveur les a activés, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé pour le tableau de bord : la connexion sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
+      "text": "Hindi tinatanggap ng bot ang mga mensaheng ipinopost sa mga channel at hindi nito dina-download ang listahan ng mga member. Binabasa lang nito ang mga mensahe ng mga member (ang Message Content intent) sa dalawang lugar, na inilalarawan sa ibaba: sa ticket kapag isinara ito at sa thread ng lingguhang challenge. Kapag may sumali o umalis sa isang server, ipinapaalam ito ng Discord sa bot (ang Server Members intent): ginagamit lang ang event na iyon para sa welcome o goodbye message, sa mga auto-role at sa pagsalubong sa mga bago, kung in-on ito ng server, at walang itinatabi tungkol sa member na iyon. Walang Discord token na itinatabi para sa dashboard: ginagamit lang ang pag-log in para basahin ang iyong ID, pagkatapos ay itinatapon ang token."
     },
     "pages.botPrivacy.notStoredTitle": {
       "fr": "Ce qui n'est pas conservé",
@@ -45677,8 +45933,8 @@
       "text": "Kung ginagamit mo ang Dex MLBB Discord bot o ang dashboard nito, itinatago rin ng server ng site ang:"
     },
     "prose.bot.members": {
-      "fr": "Rien n'est conservé sur les membres d'un serveur : leurs arrivées et départs, que Discord signale au bot, servent seulement à publier les messages de bienvenue et de départ que le serveur a activés.",
-      "text": "Walang iniimbak tungkol sa mga member ng server: ang kanilang pagsali at pag-alis, na ipinapaalam ng Discord sa bot, ay ginagamit lang para i-post ang mga welcome at goodbye message na in-on ng server."
+      "fr": "Sur les membres d'un serveur, le bot ne garde que ce que décrit sa page de confidentialité (résultats, pronostics, votes, niveaux, tickets…). Il ne télécharge pas la liste des membres, et leurs arrivées et départs, que Discord lui signale, servent seulement aux messages de bienvenue et de départ, aux rôles automatiques et à l'accueil des nouveaux que le serveur a activés.",
+      "text": "Tungkol sa mga member ng isang server, ang inilalarawan lang ng privacy page ng bot ang itinatabi nito (mga resulta, prediksyon, boto, level, ticket…). Hindi nito dina-download ang listahan ng mga member, at ang kanilang pagsali at pag-alis, na ipinapaalam ng Discord sa bot, ay ginagamit lang para sa mga welcome at goodbye message, auto-role at pagsalubong sa mga bago na in-on ng server."
     },
     "prose.bot.results": {
       "fr": "pour les classements des jeux du jour joués dans Discord : l'identifiant et le pseudo Discord des joueurs et leurs scores.",
@@ -49531,6 +49787,74 @@
     "pages.heroDetail.statistics.measureHistory": {
       "fr": "Taux sur tout l'historique",
       "text": "Rate sa buong kasaysayan"
+    },
+    "pages.botPrivacy.retention": {
+      "fr": "Quand le bot quitte un serveur, ses données sont supprimées 30 jours plus tard : réglages, annonces publiées, menus de rôles, salons vocaux, groupes /lfg, tickets, résultats des jeux du jour, niveaux, crédits /lfg, défis et champions de la semaine, récaps, publications des pronostics et du vote de tier list (un retour du bot dans ce délai retrouve tout). Tant que le bot reste sur le serveur, elles sont conservées sans limite de durée, sauf demande de suppression. Les pronostics, les votes de tier list, les rappels de série et les votes pour le bot ne dépendent d'aucun serveur : ils sont conservés sans limite de durée, sauf demande de suppression ; un pronostic fait depuis un serveur supprimé perd seulement son lien avec ce serveur. Les statistiques de commandes sont supprimées après 90 jours.",
+      "text": "Kapag umalis ang bot sa isang server, binubura ang data nito pagkalipas ng 30 araw: mga setting, mga ipinost na anunsyo, mga role menu, mga voice channel, mga grupo ng /lfg, mga ticket, mga resulta ng mga daily game, mga level, mga /lfg credit, mga lingguhang challenge at champion, mga recap, at ang mga post ng prediksyon at ng botohan sa tier list (kung bumalik ang bot sa loob ng panahong iyon, babalik ang lahat). Habang nasa server ang bot, itinatabi ang mga ito nang walang takdang panahon, maliban kung hilingin mong burahin. Ang mga prediksyon, mga boto sa tier list, mga streak reminder at mga boto para sa bot ay hindi nakadepende sa anumang server: itinatabi ang mga ito nang walang takdang panahon, maliban kung hilingin mong burahin; ang prediksyong ginawa mula sa isang binurang server ay nawawalan lang ng link sa server na iyon. Binubura ang mga istatistika ng command pagkalipas ng 90 araw."
+    },
+    "pages.botPrivacy.pseudonymous": {
+      "fr": "Sur le site, le forum et la collection ne gardent pas votre identifiant Discord ni votre ID de jeu en clair, mais une empreinte (SHA-256, sans sel). C'est une donnée pseudonyme, pas anonyme : quiconque connaît l'identifiant peut recalculer l'empreinte, et elle reste donc une donnée personnelle, protégée comme telle. Le bot, lui, conserve les identifiants Discord en clair (résultats, pronostics, votes, niveaux, tickets, menus de rôles).",
+      "text": "Sa site, hindi itinatabi ng forum at ng koleksyon ang iyong Discord ID o game ID nang malinaw, kundi isang hash nito (SHA-256, walang salt). Pseudonymous na data ito, hindi anonymous: sinumang nakakaalam ng ID ay puwedeng kalkulahin ulit ang hash, kaya personal na data pa rin ito at pinoprotektahan bilang ganoon. Ang bot naman ay nagtatabi ng mga Discord ID nang malinaw (mga resulta, prediksyon, boto, level, ticket, role menu)."
+    },
+    "pages.botPrivacy.communityTitle": {
+      "fr": "Fonctions communautaires",
+      "text": "Mga feature ng komunidad"
+    },
+    "pages.botPrivacy.lfg": {
+      "fr": "Groupes /lfg : tant qu'un groupe est ouvert (une heure au plus), le bot conserve son message et son salon, l'identifiant Discord de son auteur et de ceux qui l'ont rejoint (avec le rôle de rang ou de poste affiché à côté d'eux), le mode, le rang, le poste, le nombre de places, la note de l'auteur et son salon vocal ; tout cela est supprimé à la fermeture du groupe. Le salon vocal d'un groupe est traité comme un salon vocal temporaire. Quand un joueur déjà actif rejoint un groupe, un crédit est gardé pour les niveaux : l'identifiant du message, du serveur et de l'auteur, et la date.",
+      "text": "Mga grupo ng /lfg: habang bukas ang isang grupo (isang oras ang pinakamatagal), itinatabi ng bot ang mensahe at channel nito, ang Discord ID ng gumawa at ng mga sumali (kasama ang rank o lane role na ipinapakita sa tabi nila), ang mode, rank, lane, bilang ng puwesto, ang note ng gumawa at ang voice channel nito; binubura ang lahat ng ito kapag nagsara ang grupo. Itinuturing na pansamantalang voice channel ang voice channel ng grupo. Kapag may aktibo nang player na sumali sa grupo, nagtatabi ng isang credit para sa mga level: ang ID ng mensahe, ng server at ng gumawa, at ang petsa."
+    },
+    "pages.botPrivacy.tickets": {
+      "fr": "Tickets : pour chaque ticket, le serveur garde l'identifiant de son salon, l'identifiant Discord de la personne qui l'a ouvert, de celle qui l'a pris en charge et de celle qui l'a fermé, sa catégorie, son sujet, son état et ses dates. Le texte de la demande est publié dans le ticket et n'est pas enregistré ailleurs. Le salon du ticket est supprimé dix minutes après sa fermeture, si personne ne le rouvre. À la fermeture, le bot lit les messages du ticket (1 000 au plus) pour en faire une transcription : auteurs, dates, texte et liens des pièces jointes. Elle est envoyée dans le salon de journal choisi par le serveur et, s'il l'a activé, en message privé à la personne qui a ouvert le ticket ; le bot n'en garde aucune copie.",
+      "text": "Mga ticket: para sa bawat ticket, itinatabi ng server ang ID ng channel nito, ang mga Discord ID ng nagbukas, ng humawak at ng nagsara nito, ang kategorya, paksa, status at mga petsa nito. Ipinopost sa ticket ang teksto ng kahilingan at hindi ito itinatabi saanman. Binubura ang channel ng ticket sampung minuto matapos itong isara, kung walang magbubukas ulit nito. Kapag isinara, binabasa ng bot ang mga mensahe ng ticket (hanggang 1,000) para gumawa ng transcript: mga sumulat, petsa, teksto at link ng mga attachment. Ipinapadala ito sa log channel na pinili ng server at, kung in-on ito, bilang direct message sa nagbukas ng ticket; walang itinatabing kopya ang bot."
+    },
+    "pages.botPrivacy.onboarding": {
+      "fr": "Accueil des nouveaux : le serveur enregistre son salon d'accueil (ou l'envoi en message privé) et les identifiants des rôles de langue, de poste et de rang qu'il propose. Quand un membre choisit ses rôles, le bot les lui donne et ne conserve rien sur lui.",
+      "text": "Pagsalubong sa mga bago: itinatabi ng server ang welcome channel nito (o ang pagpapadala sa direct message) at ang mga ID ng mga role ng wika, lane at rank na iniaalok nito. Kapag pumili ang isang member ng mga role niya, ibinibigay ito ng bot at walang itinatabi tungkol sa kanya."
+    },
+    "pages.botPrivacy.levels": {
+      "fr": "Niveaux d'activité, si le serveur les active : l'expérience n'est pas enregistrée, elle est recalculée à partir des jeux du jour, des pronostics, des groupes /lfg et du défi de la semaine, jamais des messages. Pour chaque membre qui atteint un palier, le serveur garde son identifiant Discord, le dernier palier traité (rôle donné, annonce publiée) et sa date.",
+      "text": "Mga activity level, kung in-on ng server: hindi itinatabi ang XP, kinakalkula ito ulit mula sa mga daily game, prediksyon, grupo ng /lfg at lingguhang challenge, hindi kailanman mula sa mga mensahe. Para sa bawat member na umabot sa isang milestone, itinatabi ng server ang Discord ID niya, ang huling milestone na naasikaso (ibinigay na role, ipinost na anunsyo) at ang petsa nito."
+    },
+    "pages.botPrivacy.streakReminders": {
+      "fr": "Rappels de série, si le serveur les active : un membre qui a joué aux jeux du jour la veille, mais pas encore ce jour-là, reçoit au plus un message privé par jour. Le bot conserve son identifiant Discord, le jour du dernier rappel et, s'il les refuse, son choix de ne plus en recevoir.",
+      "text": "Mga streak reminder, kung in-on ng server: ang member na naglaro ng mga daily game kahapon, pero hindi pa sa araw na iyon, ay tumatanggap ng hindi hihigit sa isang direct message bawat araw. Itinatabi ng bot ang Discord ID niya, ang araw ng huling reminder at, kung tumanggi siya, ang pasya niyang hindi na tumanggap."
+    },
+    "pages.botPrivacy.predictions": {
+      "fr": "Pronostics esport : pour chaque match, l'identifiant et le pseudo Discord du membre, l'équipe choisie, le score prévu s'il l'a donné, la date et le serveur d'où il a pronostiqué en dernier, pour les classements du tournoi et du serveur. Pour chaque serveur, le bot garde aussi l'identifiant du salon et du message de chaque match publié. Les pronostics ne rapportent que des points : rien n'est misé.",
+      "text": "Mga prediksyon sa esports: para sa bawat laban, ang Discord ID at pangalan ng member, ang napiling team, ang hinulaang score kung ibinigay, ang petsa at ang huling server kung saan siya nag-predict, para sa mga leaderboard ng torneo at ng server. Para sa bawat server, itinatabi rin ng bot ang ID ng channel at ng mensahe ng bawat laban na ipinost. Puntos lang ang nakukuha sa prediksyon: walang itinataya."
+    },
+    "pages.botPrivacy.tierVote": {
+      "fr": "Vote de tier list de la communauté : pour chaque mois et chaque poste, l'identifiant et le pseudo Discord du membre et les héros choisis (cinq au plus). Les votes et les résultats sont communs à tous les serveurs ; chaque serveur garde seulement l'identifiant de ses messages de vote et de résultats.",
+      "text": "Botohan sa tier list ng komunidad: para sa bawat buwan at bawat lane, ang Discord ID at pangalan ng member at ang mga napiling hero (hanggang lima). Pareho ang mga boto at resulta para sa lahat ng server; ang ID lang ng mga mensahe ng botohan at ng resulta ang itinatabi ng bawat server."
+    },
+    "pages.botPrivacy.weeklyChallenge": {
+      "fr": "Défi de la semaine : le bot lit les messages du fil du défi pour repérer la première image publiée par chaque membre. Il en garde l'identifiant et le pseudo Discord de l'auteur, l'identifiant du message, sa date et, à la fin de la semaine, son nombre de votes ; le texte des messages n'est pas utilisé et l'image n'est pas téléchargée. Pour chaque semaine, le serveur garde aussi le salon, le fil, l'identifiant du gagnant et celui du membre qui a le rôle de la semaine.",
+      "text": "Lingguhang challenge: binabasa ng bot ang mga mensahe sa thread ng challenge para makita ang unang larawang ipinost ng bawat member. Itinatabi nito ang Discord ID at pangalan ng sumulat, ang ID ng mensahe, ang petsa nito at, sa katapusan ng linggo, ang bilang ng boto nito; hindi ginagamit ang teksto ng mga mensahe at hindi dina-download ang larawan. Para sa bawat linggo, itinatabi rin ng server ang channel, ang thread, ang ID ng nanalo at ang ID ng member na may role ng linggo."
+    },
+    "pages.botPrivacy.weeklyChampions": {
+      "fr": "Champions de la semaine : désignés à partir des résultats des jeux du jour du serveur. Le bot garde, pour chaque semaine, l'identifiant Discord des champions, ainsi que l'identifiant du rôle de champion et de ceux qui l'ont, pour le leur retirer la semaine suivante.",
+      "text": "Mga champion ng linggo: pinipili mula sa mga resulta ng mga daily game ng server. Para sa bawat linggo, itinatabi ng bot ang mga Discord ID ng mga champion, pati ang ID ng champion role at ng mga may hawak nito, para bawiin ito sa susunod na linggo."
+    },
+    "pages.botPrivacy.weeklyRecap": {
+      "fr": "Récap de la semaine : composé à partir des données décrites sur cette page. Le bot garde seulement l'identifiant du message publié et le nombre de membres du serveur ce jour-là, pour le comparer la semaine suivante.",
+      "text": "Lingguhang recap: binubuo mula sa data na inilalarawan sa page na ito. Ang ID lang ng ipinost na mensahe at ang bilang ng member ng server sa araw na iyon ang itinatabi ng bot, para ihambing sa susunod na linggo."
+    },
+    "pages.botPrivacy.linkedRoles": {
+      "fr": "Rôles liés et « rejoindre avec mes rôles », seulement si vous les activez : le site garde une empreinte de votre identifiant Discord, l'identifiant lui-même et l'autorisation que vous donnez sur Discord (`role_connections.write`, plus `guilds.join` pour rejoindre le serveur officiel), chiffrée (AES-256-GCM). Elle sert à transmettre à Discord le rang, les points Mythique, le poste principal, les parties et le taux de victoire de la saison de votre carte /profile et, dans le serveur officiel MLBBDex, à vous y ajouter et à vous donner les rôles de rang et de poste correspondants. Quand vous déliez votre carte, ou qu'elle est supprimée (30 jours sans mise à jour), le bot retire ces rôles, puis l'autorisation est supprimée ; une autorisation jamais suivie d'une carte l'est au bout de 7 jours.",
+      "text": "Mga linked role at \"sumali gamit ang aking mga role\", kung in-on mo lang: itinatabi ng site ang isang hash ng iyong Discord ID, ang ID mismo at ang awtorisasyong ibinibigay mo sa Discord (`role_connections.write`, at `guilds.join` para sumali sa opisyal na server), naka-encrypt (AES-256-GCM). Ginagamit ito para ipadala sa Discord ang rank, Mythic points, pangunahing lane, mga laban at win rate ng season mula sa iyong /profile card at, sa opisyal na server ng MLBBDex, para idagdag ka roon at bigyan ka ng katumbas na rank at lane role. Kapag in-unlink mo ang card mo, o kapag binura ito (30 araw nang walang update), binabawi ng bot ang mga role na iyon, pagkatapos ay binubura ang awtorisasyon; ang awtorisasyong hindi kailanman nasundan ng card ay binubura pagkalipas ng 7 araw."
+    },
+    "prose.gdpr.retention.bot": {
+      "fr": "Pour le bot Discord : les réglages d'un serveur et ce qui y a été fait (résultats des jeux du jour, niveaux, tickets, défis de la semaine…), jusqu'à 30 jours après le départ du bot ; le journal des commandes slash utilisées, sans identifiant de membre, 90 jours ; les pronostics, les votes de tier list, les rappels de série et les votes pour le bot, jusqu'à demande de suppression ; les rôles liés, jusqu'à ce que vous déliiez votre carte /profile, et au plus 30 jours après sa dernière mise à jour.",
+      "text": "Para sa Discord bot: ang mga setting ng isang server at ang mga ginawa roon (mga resulta ng daily game, level, ticket, lingguhang challenge…), hanggang 30 araw matapos umalis ang bot; ang log ng mga slash command na ginamit, walang member ID, 90 araw; ang mga prediksyon, boto sa tier list, streak reminder at boto para sa bot, hanggang hilingin mong burahin; ang mga linked role, hanggang i-unlink mo ang iyong /profile card, at hindi hihigit sa 30 araw matapos ang huling update nito."
+    },
+    "prose.gdpr.retention.community": {
+      "fr": "Communauté : votre compte, vos messages, vos votes, vos avis sur les skins, vos signalements et le journal de modération sont conservés tant que la communauté existe, sauf demande d'effacement ; un signalement garde une copie du texte signalé. Une carte de coéquipier est effacée sept jours après son dernier enregistrement.",
+      "text": "Komunidad: ang iyong account, mga post, boto, review ng skin, report at ang moderation log ay itinatabi habang umiiral ang komunidad, maliban kung hilingin mong burahin; ang isang report ay nagtatabi ng kopya ng ini-report na teksto. Binubura ang teammate card pitong araw matapos itong huling i-save."
+    },
+    "prose.community.reviews": {
+      "fr": "vos avis sur les skins : la note, votre réponse à « ça vaut le coup ? » et votre commentaire s'il y en a un, avec votre pseudo et la date ; ils sont publics, et vous pouvez les supprimer à tout moment, sauf un avis dont un modérateur a masqué le commentaire ;",
+      "text": "ang iyong mga review ng skin: ang rating, ang sagot mo sa \"sulit ba?\" at ang komento mo kung sumulat ka, kasama ang pangalan mo at ang petsa; public ang mga ito, at puwede mo itong burahin anumang oras, maliban sa review na itinago ng moderator ang komento;"
     }
   },
   "th": {
@@ -52343,8 +52667,8 @@
       "text": "จากแหล่งเดียวกับเว็บไซต์: สถิติเกม Ranked สำหรับอัตราต่างๆ บิลด์และเคาน์เตอร์ และวิกิ Mobile Legends สำหรับฮีโร่ ไอเทม และแพตช์ ข้อมูลอัปเดตทุกวัน"
     },
     "pages.bot.faq5a": {
-      "fr": "Non. Il ne demande que ce qu'il utilise pour répondre et publier, et ne lit jamais le contenu des messages.",
-      "text": "ไม่ บอทขอเฉพาะสิทธิ์ที่ใช้ในการตอบและโพสต์ และไม่อ่านเนื้อหาข้อความเลย"
+      "fr": "Non. Il ne demande que ce qu'il utilise pour répondre et publier. Il ne lit le contenu des messages qu'à deux endroits : un ticket au moment de sa fermeture, pour la transcription, et le fil du défi de la semaine, pour repérer les images publiées.",
+      "text": "ไม่ บอทขอเฉพาะสิ่งที่ใช้ในการตอบและโพสต์ บอทอ่านเนื้อหาข้อความเพียงสองที่: ทิกเก็ตตอนที่ถูกปิด เพื่อทำบันทึกสนทนา และเธรดชาเลนจ์ประจำสัปดาห์ เพื่อหารูปภาพที่โพสต์"
     },
     "pages.bot.faq5q": {
       "fr": "Le bot a-t-il besoin de la permission Administrateur ?",
@@ -52403,8 +52727,8 @@
       "text": "ดูช่อง"
     },
     "pages.bot.permissionsText": {
-      "fr": "Le strict nécessaire pour répondre et publier : jamais Administrateur, et aucun accès au contenu des messages. L'intent « Server Members » sert seulement aux messages de bienvenue et de départ : rien n'est conservé sur les membres.",
-      "text": "ขอเฉพาะสิ่งที่จำเป็นต่อการตอบและโพสต์: ไม่ขอสิทธิ์ Administrator และไม่เข้าถึงเนื้อหาข้อความ Intent “Server Members” ใช้เฉพาะสำหรับข้อความต้อนรับและอำลา: ไม่มีการเก็บข้อมูลใดๆ เกี่ยวกับสมาชิก"
+      "fr": "Le strict nécessaire pour répondre et publier, jamais Administrateur. Deux intents privilégiés : « Server Members », pour les arrivées et départs (messages de bienvenue et de départ, rôles automatiques, accueil des nouveaux), et « Message Content », pour la transcription d'un ticket à sa fermeture et les images du fil du défi de la semaine. « Guild Voice States » sert aux salons vocaux temporaires. Le bot ne reçoit pas les messages des salons.",
+      "text": "ขอเฉพาะสิ่งที่จำเป็นต่อการตอบและโพสต์ ไม่เคยขอสิทธิ์ผู้ดูแลระบบ (Administrator) ใช้ intent พิเศษสองตัว: “Server Members” สำหรับการเข้าและออกจากเซิร์ฟเวอร์ (ข้อความต้อนรับและอำลา บทบาทอัตโนมัติ การต้อนรับสมาชิกใหม่) และ “Message Content” สำหรับบันทึกสนทนาของทิกเก็ตตอนปิด และรูปภาพในเธรดชาเลนจ์ประจำสัปดาห์ ส่วน “Guild Voice States” ใช้กับช่องเสียงชั่วคราว บอทไม่ได้รับข้อความที่โพสต์ในช่องต่างๆ"
     },
     "pages.bot.permissionsTitle": {
       "fr": "Permissions demandées",
@@ -52791,8 +53115,8 @@
       "text": "ข้อมูลที่บอท Discord Dex MLBB จัดเก็บ เหตุผล ระยะเวลา และวิธีขอให้ลบ"
     },
     "pages.botPrivacy.notStored": {
-      "fr": "Le bot ne lit pas le contenu des messages et ne télécharge pas la liste des membres. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement à publier le message de bienvenue ou de départ, si le serveur l'a activé, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé : la connexion au tableau de bord sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
-      "text": "บอทไม่อ่านเนื้อหาข้อความและไม่ดาวน์โหลดรายชื่อสมาชิก เมื่อมีผู้เข้าร่วมหรือออกจากเซิร์ฟเวอร์ Discord จะแจ้งบอท (Intent “Server Members”): เหตุการณ์ดังกล่าวใช้เพื่อโพสต์ข้อความต้อนรับหรืออำลาเท่านั้น หากเซิร์ฟเวอร์เปิดใช้งาน และไม่มีการจัดเก็บข้อมูลใดๆ เกี่ยวกับสมาชิกรายนั้น ไม่มีการเก็บโทเค็น Discord: การเข้าสู่ระบบแดชบอร์ดอ่านเพียง ID ของคุณ จากนั้นโทเค็นจะถูกทิ้ง"
+      "fr": "Le bot ne reçoit pas les messages des salons et ne télécharge pas la liste des membres. Il ne lit les messages des membres (intent « Message Content ») qu'à deux endroits, décrits plus bas : un ticket au moment de sa fermeture et le fil du défi de la semaine. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement au message de bienvenue ou de départ, aux rôles automatiques et à l'accueil des nouveaux, si le serveur les a activés, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé pour le tableau de bord : la connexion sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
+      "text": "บอทไม่ได้รับข้อความที่โพสต์ในช่องต่างๆ และไม่ดาวน์โหลดรายชื่อสมาชิก บอทอ่านข้อความของสมาชิก (intent “Message Content”) เพียงสองที่ ซึ่งอธิบายไว้ด้านล่าง: ทิกเก็ตตอนที่ถูกปิด และเธรดชาเลนจ์ประจำสัปดาห์ เมื่อมีผู้เข้าร่วมหรือออกจากเซิร์ฟเวอร์ Discord จะแจ้งบอท (intent “Server Members”): เหตุการณ์นี้ใช้เฉพาะกับข้อความต้อนรับหรืออำลา บทบาทอัตโนมัติ และการต้อนรับสมาชิกใหม่ หากเซิร์ฟเวอร์เปิดใช้งาน และไม่มีการเก็บข้อมูลใดๆ เกี่ยวกับสมาชิกรายนั้น ไม่มีการเก็บโทเค็น Discord สำหรับแดชบอร์ด: การเข้าสู่ระบบใช้อ่าน ID ของคุณเท่านั้น จากนั้นโทเค็นจะถูกทิ้ง"
     },
     "pages.botPrivacy.notStoredTitle": {
       "fr": "Ce qui n'est pas conservé",
@@ -61775,8 +62099,8 @@
       "text": "หากคุณใช้บอท Discord Dex MLBB หรือแดชบอร์ดของบอท เซิร์ฟเวอร์ของเว็บไซต์จะเก็บข้อมูลต่อไปนี้ด้วย:"
     },
     "prose.bot.members": {
-      "fr": "Rien n'est conservé sur les membres d'un serveur : leurs arrivées et départs, que Discord signale au bot, servent seulement à publier les messages de bienvenue et de départ que le serveur a activés.",
-      "text": "ไม่มีการเก็บข้อมูลใดๆ เกี่ยวกับสมาชิกของเซิร์ฟเวอร์: การเข้าร่วมและการออกของสมาชิก ซึ่ง Discord แจ้งให้บอททราบ ใช้เพื่อโพสต์ข้อความต้อนรับและอำลาที่เซิร์ฟเวอร์เปิดใช้งานเท่านั้น"
+      "fr": "Sur les membres d'un serveur, le bot ne garde que ce que décrit sa page de confidentialité (résultats, pronostics, votes, niveaux, tickets…). Il ne télécharge pas la liste des membres, et leurs arrivées et départs, que Discord lui signale, servent seulement aux messages de bienvenue et de départ, aux rôles automatiques et à l'accueil des nouveaux que le serveur a activés.",
+      "text": "เกี่ยวกับสมาชิกของเซิร์ฟเวอร์ บอทเก็บเฉพาะสิ่งที่อธิบายไว้ในหน้าความเป็นส่วนตัวของบอท (ผลเกม การทายผล โหวต เลเวล ทิกเก็ต…) บอทไม่ดาวน์โหลดรายชื่อสมาชิก และการเข้าและออกของสมาชิก ซึ่ง Discord แจ้งบอท ใช้เฉพาะกับข้อความต้อนรับและอำลา บทบาทอัตโนมัติ และการต้อนรับสมาชิกใหม่ที่เซิร์ฟเวอร์เปิดใช้งาน"
     },
     "prose.bot.results": {
       "fr": "pour les classements des jeux du jour joués dans Discord : l'identifiant et le pseudo Discord des joueurs et leurs scores.",
@@ -65401,6 +65725,74 @@
     "pages.heroDetail.statistics.measureHistory": {
       "fr": "Taux sur tout l'historique",
       "text": "อัตราตลอดประวัติ"
+    },
+    "pages.botPrivacy.retention": {
+      "fr": "Quand le bot quitte un serveur, ses données sont supprimées 30 jours plus tard : réglages, annonces publiées, menus de rôles, salons vocaux, groupes /lfg, tickets, résultats des jeux du jour, niveaux, crédits /lfg, défis et champions de la semaine, récaps, publications des pronostics et du vote de tier list (un retour du bot dans ce délai retrouve tout). Tant que le bot reste sur le serveur, elles sont conservées sans limite de durée, sauf demande de suppression. Les pronostics, les votes de tier list, les rappels de série et les votes pour le bot ne dépendent d'aucun serveur : ils sont conservés sans limite de durée, sauf demande de suppression ; un pronostic fait depuis un serveur supprimé perd seulement son lien avec ce serveur. Les statistiques de commandes sont supprimées après 90 jours.",
+      "text": "เมื่อบอทออกจากเซิร์ฟเวอร์ ข้อมูลของเซิร์ฟเวอร์จะถูกลบใน 30 วันต่อมา: การตั้งค่า ประกาศที่โพสต์แล้ว เมนูบทบาท ช่องเสียง กลุ่ม /lfg ทิกเก็ต ผลเกมประจำวัน เลเวล เครดิต /lfg ชาเลนจ์และแชมป์ประจำสัปดาห์ สรุปประจำสัปดาห์ โพสต์การทายผลและการโหวตเทียร์ลิสต์ (หากบอทกลับมาภายในระยะเวลานี้ ทุกอย่างจะกลับมา) ตราบใดที่บอทยังอยู่ในเซิร์ฟเวอร์ ข้อมูลเหล่านี้จะถูกเก็บไว้โดยไม่มีกำหนด เว้นแต่คุณขอให้ลบ การทายผล โหวตเทียร์ลิสต์ การแจ้งเตือนสตรีค และโหวตให้บอท ไม่ขึ้นกับเซิร์ฟเวอร์ใด: ถูกเก็บไว้โดยไม่มีกำหนด เว้นแต่คุณขอให้ลบ การทายผลที่ทำจากเซิร์ฟเวอร์ที่ถูกลบแล้วจะเสียเพียงความเชื่อมโยงกับเซิร์ฟเวอร์นั้น สถิติคำสั่งจะถูกลบหลังจาก 90 วัน"
+    },
+    "pages.botPrivacy.pseudonymous": {
+      "fr": "Sur le site, le forum et la collection ne gardent pas votre identifiant Discord ni votre ID de jeu en clair, mais une empreinte (SHA-256, sans sel). C'est une donnée pseudonyme, pas anonyme : quiconque connaît l'identifiant peut recalculer l'empreinte, et elle reste donc une donnée personnelle, protégée comme telle. Le bot, lui, conserve les identifiants Discord en clair (résultats, pronostics, votes, niveaux, tickets, menus de rôles).",
+      "text": "บนเว็บไซต์ ฟอรัมและคอลเลกชันไม่เก็บ ID Discord หรือ ID เกมของคุณเป็นข้อความธรรมดา แต่เก็บเป็นค่าแฮช (SHA-256 ไม่มี salt) ข้อมูลนี้เป็นข้อมูลแฝง ไม่ใช่ข้อมูลนิรนาม: ใครก็ตามที่รู้ ID สามารถคำนวณค่าแฮชซ้ำได้ จึงยังคงเป็นข้อมูลส่วนบุคคลและได้รับการคุ้มครองเช่นนั้น ส่วนบอทเก็บ ID Discord เป็นข้อความธรรมดา (ผลเกม การทายผล โหวต เลเวล ทิกเก็ต เมนูบทบาท)"
+    },
+    "pages.botPrivacy.communityTitle": {
+      "fr": "Fonctions communautaires",
+      "text": "ฟีเจอร์ชุมชน"
+    },
+    "pages.botPrivacy.lfg": {
+      "fr": "Groupes /lfg : tant qu'un groupe est ouvert (une heure au plus), le bot conserve son message et son salon, l'identifiant Discord de son auteur et de ceux qui l'ont rejoint (avec le rôle de rang ou de poste affiché à côté d'eux), le mode, le rang, le poste, le nombre de places, la note de l'auteur et son salon vocal ; tout cela est supprimé à la fermeture du groupe. Le salon vocal d'un groupe est traité comme un salon vocal temporaire. Quand un joueur déjà actif rejoint un groupe, un crédit est gardé pour les niveaux : l'identifiant du message, du serveur et de l'auteur, et la date.",
+      "text": "กลุ่ม /lfg: ระหว่างที่กลุ่มเปิดอยู่ (ไม่เกินหนึ่งชั่วโมง) บอทจะเก็บข้อความและช่องของกลุ่ม ID Discord ของผู้สร้างและผู้ที่เข้าร่วม (พร้อมบทบาทแรงก์หรือเลนที่แสดงข้างชื่อ) โหมด แรงก์ เลน จำนวนที่ว่าง หมายเหตุของผู้สร้าง และช่องเสียงของกลุ่ม ทั้งหมดจะถูกลบเมื่อกลุ่มปิด ช่องเสียงของกลุ่มจะถูกจัดการเหมือนช่องเสียงชั่วคราว เมื่อผู้เล่นที่มีกิจกรรมอยู่แล้วเข้าร่วมกลุ่ม จะมีการเก็บเครดิตสำหรับเลเวล: ID ของข้อความ เซิร์ฟเวอร์ และผู้สร้าง พร้อมวันที่"
+    },
+    "pages.botPrivacy.tickets": {
+      "fr": "Tickets : pour chaque ticket, le serveur garde l'identifiant de son salon, l'identifiant Discord de la personne qui l'a ouvert, de celle qui l'a pris en charge et de celle qui l'a fermé, sa catégorie, son sujet, son état et ses dates. Le texte de la demande est publié dans le ticket et n'est pas enregistré ailleurs. Le salon du ticket est supprimé dix minutes après sa fermeture, si personne ne le rouvre. À la fermeture, le bot lit les messages du ticket (1 000 au plus) pour en faire une transcription : auteurs, dates, texte et liens des pièces jointes. Elle est envoyée dans le salon de journal choisi par le serveur et, s'il l'a activé, en message privé à la personne qui a ouvert le ticket ; le bot n'en garde aucune copie.",
+      "text": "ทิกเก็ต: สำหรับแต่ละทิกเก็ต เซิร์ฟเวอร์จะเก็บ ID ของช่องทิกเก็ต ID Discord ของผู้เปิด ผู้รับเรื่อง และผู้ปิด หมวดหมู่ หัวข้อ สถานะ และวันที่ ข้อความคำร้องจะถูกโพสต์ในทิกเก็ตและไม่ถูกบันทึกไว้ที่อื่น ช่องของทิกเก็ตจะถูกลบสิบนาทีหลังปิด หากไม่มีใครเปิดใหม่ เมื่อปิด บอทจะอ่านข้อความในทิกเก็ต (ไม่เกิน 1,000 ข้อความ) เพื่อทำบันทึกสนทนา: ผู้เขียน วันที่ ข้อความ และลิงก์ไฟล์แนบ บันทึกนี้จะถูกส่งไปยังช่องบันทึกที่เซิร์ฟเวอร์เลือก และหากเปิดใช้งาน จะส่งเป็นข้อความส่วนตัวถึงผู้เปิดทิกเก็ต บอทไม่เก็บสำเนาใดๆ"
+    },
+    "pages.botPrivacy.onboarding": {
+      "fr": "Accueil des nouveaux : le serveur enregistre son salon d'accueil (ou l'envoi en message privé) et les identifiants des rôles de langue, de poste et de rang qu'il propose. Quand un membre choisit ses rôles, le bot les lui donne et ne conserve rien sur lui.",
+      "text": "การต้อนรับสมาชิกใหม่: เซิร์ฟเวอร์จะบันทึกช่องต้อนรับ (หรือการส่งทางข้อความส่วนตัว) และ ID ของบทบาทภาษา เลน และแรงก์ที่เสนอให้ เมื่อสมาชิกเลือกบทบาท บอทจะมอบบทบาทให้และไม่เก็บข้อมูลใดๆ เกี่ยวกับสมาชิกรายนั้น"
+    },
+    "pages.botPrivacy.levels": {
+      "fr": "Niveaux d'activité, si le serveur les active : l'expérience n'est pas enregistrée, elle est recalculée à partir des jeux du jour, des pronostics, des groupes /lfg et du défi de la semaine, jamais des messages. Pour chaque membre qui atteint un palier, le serveur garde son identifiant Discord, le dernier palier traité (rôle donné, annonce publiée) et sa date.",
+      "text": "เลเวลกิจกรรม หากเซิร์ฟเวอร์เปิดใช้งาน: ค่าประสบการณ์ไม่ถูกบันทึก แต่คำนวณใหม่จากเกมประจำวัน การทายผล กลุ่ม /lfg และชาเลนจ์ประจำสัปดาห์ ไม่เคยคำนวณจากข้อความ สำหรับสมาชิกแต่ละคนที่ถึงขั้นสำคัญ เซิร์ฟเวอร์จะเก็บ ID Discord ขั้นสำคัญล่าสุดที่จัดการแล้ว (มอบบทบาท โพสต์ประกาศ) และวันที่"
+    },
+    "pages.botPrivacy.streakReminders": {
+      "fr": "Rappels de série, si le serveur les active : un membre qui a joué aux jeux du jour la veille, mais pas encore ce jour-là, reçoit au plus un message privé par jour. Le bot conserve son identifiant Discord, le jour du dernier rappel et, s'il les refuse, son choix de ne plus en recevoir.",
+      "text": "การแจ้งเตือนสตรีค หากเซิร์ฟเวอร์เปิดใช้งาน: สมาชิกที่เล่นเกมประจำวันเมื่อวาน แต่ยังไม่ได้เล่นในวันนั้น จะได้รับข้อความส่วนตัวไม่เกินวันละหนึ่งข้อความ บอทจะเก็บ ID Discord วันที่แจ้งเตือนล่าสุด และหากปฏิเสธ จะเก็บการเลือกไม่รับการแจ้งเตือนอีก"
+    },
+    "pages.botPrivacy.predictions": {
+      "fr": "Pronostics esport : pour chaque match, l'identifiant et le pseudo Discord du membre, l'équipe choisie, le score prévu s'il l'a donné, la date et le serveur d'où il a pronostiqué en dernier, pour les classements du tournoi et du serveur. Pour chaque serveur, le bot garde aussi l'identifiant du salon et du message de chaque match publié. Les pronostics ne rapportent que des points : rien n'est misé.",
+      "text": "การทายผลอีสปอร์ต: สำหรับแต่ละแมตช์ จะเก็บ ID และชื่อ Discord ของสมาชิก ทีมที่เลือก สกอร์ที่ทายหากระบุ วันที่ และเซิร์ฟเวอร์ล่าสุดที่ใช้ทายผล สำหรับตารางอันดับของทัวร์นาเมนต์และของเซิร์ฟเวอร์ สำหรับแต่ละเซิร์ฟเวอร์ บอทยังเก็บ ID ของช่องและข้อความของแต่ละแมตช์ที่โพสต์ การทายผลให้เพียงคะแนน: ไม่มีการเดิมพันใดๆ"
+    },
+    "pages.botPrivacy.tierVote": {
+      "fr": "Vote de tier list de la communauté : pour chaque mois et chaque poste, l'identifiant et le pseudo Discord du membre et les héros choisis (cinq au plus). Les votes et les résultats sont communs à tous les serveurs ; chaque serveur garde seulement l'identifiant de ses messages de vote et de résultats.",
+      "text": "การโหวตเทียร์ลิสต์ของชุมชน: สำหรับแต่ละเดือนและแต่ละเลน จะเก็บ ID และชื่อ Discord ของสมาชิก และฮีโร่ที่เลือก (ไม่เกินห้าตัว) โหวตและผลลัพธ์ใช้ร่วมกันทุกเซิร์ฟเวอร์ แต่ละเซิร์ฟเวอร์เก็บเพียง ID ของข้อความโหวตและข้อความผลลัพธ์ของตน"
+    },
+    "pages.botPrivacy.weeklyChallenge": {
+      "fr": "Défi de la semaine : le bot lit les messages du fil du défi pour repérer la première image publiée par chaque membre. Il en garde l'identifiant et le pseudo Discord de l'auteur, l'identifiant du message, sa date et, à la fin de la semaine, son nombre de votes ; le texte des messages n'est pas utilisé et l'image n'est pas téléchargée. Pour chaque semaine, le serveur garde aussi le salon, le fil, l'identifiant du gagnant et celui du membre qui a le rôle de la semaine.",
+      "text": "ชาเลนจ์ประจำสัปดาห์: บอทอ่านข้อความในเธรดชาเลนจ์เพื่อหารูปภาพแรกที่สมาชิกแต่ละคนโพสต์ บอทจะเก็บ ID และชื่อ Discord ของผู้โพสต์ ID ข้อความ วันที่ และเมื่อสิ้นสัปดาห์ จะเก็บจำนวนโหวต ไม่มีการใช้ข้อความในโพสต์และไม่ดาวน์โหลดรูปภาพ สำหรับแต่ละสัปดาห์ เซิร์ฟเวอร์ยังเก็บช่อง เธรด ID ของผู้ชนะ และ ID ของสมาชิกที่ถือบทบาทประจำสัปดาห์"
+    },
+    "pages.botPrivacy.weeklyChampions": {
+      "fr": "Champions de la semaine : désignés à partir des résultats des jeux du jour du serveur. Le bot garde, pour chaque semaine, l'identifiant Discord des champions, ainsi que l'identifiant du rôle de champion et de ceux qui l'ont, pour le leur retirer la semaine suivante.",
+      "text": "แชมป์ประจำสัปดาห์: คัดเลือกจากผลเกมประจำวันของเซิร์ฟเวอร์ สำหรับแต่ละสัปดาห์ บอทจะเก็บ ID Discord ของแชมป์ รวมถึง ID ของบทบาทแชมป์และผู้ที่ถือบทบาทนั้น เพื่อถอนบทบาทออกในสัปดาห์ถัดไป"
+    },
+    "pages.botPrivacy.weeklyRecap": {
+      "fr": "Récap de la semaine : composé à partir des données décrites sur cette page. Le bot garde seulement l'identifiant du message publié et le nombre de membres du serveur ce jour-là, pour le comparer la semaine suivante.",
+      "text": "สรุปประจำสัปดาห์: สร้างจากข้อมูลที่อธิบายไว้ในหน้านี้ บอทเก็บเพียง ID ของข้อความที่โพสต์ และจำนวนสมาชิกของเซิร์ฟเวอร์ในวันนั้น เพื่อเปรียบเทียบในสัปดาห์ถัดไป"
+    },
+    "pages.botPrivacy.linkedRoles": {
+      "fr": "Rôles liés et « rejoindre avec mes rôles », seulement si vous les activez : le site garde une empreinte de votre identifiant Discord, l'identifiant lui-même et l'autorisation que vous donnez sur Discord (`role_connections.write`, plus `guilds.join` pour rejoindre le serveur officiel), chiffrée (AES-256-GCM). Elle sert à transmettre à Discord le rang, les points Mythique, le poste principal, les parties et le taux de victoire de la saison de votre carte /profile et, dans le serveur officiel MLBBDex, à vous y ajouter et à vous donner les rôles de rang et de poste correspondants. Quand vous déliez votre carte, ou qu'elle est supprimée (30 jours sans mise à jour), le bot retire ces rôles, puis l'autorisation est supprimée ; une autorisation jamais suivie d'une carte l'est au bout de 7 jours.",
+      "text": "บทบาทที่เชื่อมโยง และ “เข้าร่วมพร้อมบทบาทของฉัน” เฉพาะเมื่อคุณเปิดใช้งาน: เว็บไซต์จะเก็บค่าแฮชของ ID Discord ของคุณ ตัว ID เอง และการอนุญาตที่คุณให้บน Discord (`role_connections.write` และ `guilds.join` สำหรับเข้าร่วมเซิร์ฟเวอร์ทางการ) แบบเข้ารหัส (AES-256-GCM) การอนุญาตนี้ใช้เพื่อส่งแรงก์ คะแนน Mythic เลนหลัก จำนวนแมตช์ และอัตราชนะของซีซันจากการ์ด /profile ของคุณไปยัง Discord และในเซิร์ฟเวอร์ทางการของ MLBBDex ใช้เพื่อเพิ่มคุณเข้าเซิร์ฟเวอร์และมอบบทบาทแรงก์และเลนที่ตรงกัน เมื่อคุณยกเลิกการเชื่อมโยงการ์ด หรือเมื่อการ์ดถูกลบ (30 วันโดยไม่มีการอัปเดต) บอทจะถอนบทบาทเหล่านั้น จากนั้นการอนุญาตจะถูกลบ การอนุญาตที่ไม่เคยมีการ์ดตามมาจะถูกลบหลังจาก 7 วัน"
+    },
+    "prose.gdpr.retention.bot": {
+      "fr": "Pour le bot Discord : les réglages d'un serveur et ce qui y a été fait (résultats des jeux du jour, niveaux, tickets, défis de la semaine…), jusqu'à 30 jours après le départ du bot ; le journal des commandes slash utilisées, sans identifiant de membre, 90 jours ; les pronostics, les votes de tier list, les rappels de série et les votes pour le bot, jusqu'à demande de suppression ; les rôles liés, jusqu'à ce que vous déliiez votre carte /profile, et au plus 30 jours après sa dernière mise à jour.",
+      "text": "สำหรับบอท Discord: การตั้งค่าของเซิร์ฟเวอร์และสิ่งที่เกิดขึ้นในเซิร์ฟเวอร์ (ผลเกมประจำวัน เลเวล ทิกเก็ต ชาเลนจ์ประจำสัปดาห์…) จนถึง 30 วันหลังบอทออกจากเซิร์ฟเวอร์ บันทึกคำสั่ง slash ที่ใช้ โดยไม่มี ID สมาชิก 90 วัน การทายผล โหวตเทียร์ลิสต์ การแจ้งเตือนสตรีค และโหวตให้บอท จนกว่าคุณจะขอให้ลบ บทบาทที่เชื่อมโยง จนกว่าคุณจะยกเลิกการเชื่อมโยงการ์ด /profile และไม่เกิน 30 วันหลังการอัปเดตครั้งล่าสุด"
+    },
+    "prose.gdpr.retention.community": {
+      "fr": "Communauté : votre compte, vos messages, vos votes, vos avis sur les skins, vos signalements et le journal de modération sont conservés tant que la communauté existe, sauf demande d'effacement ; un signalement garde une copie du texte signalé. Une carte de coéquipier est effacée sept jours après son dernier enregistrement.",
+      "text": "ชุมชน: บัญชี โพสต์ โหวต รีวิวสกิน รายงาน และบันทึกการกลั่นกรองของคุณจะถูกเก็บไว้ตราบที่ชุมชนยังมีอยู่ เว้นแต่คุณขอให้ลบ รายงานจะเก็บสำเนาของข้อความที่ถูกรายงาน การ์ดหาเพื่อนร่วมทีมจะถูกลบเจ็ดวันหลังการบันทึกครั้งล่าสุด"
+    },
+    "prose.community.reviews": {
+      "fr": "vos avis sur les skins : la note, votre réponse à « ça vaut le coup ? » et votre commentaire s'il y en a un, avec votre pseudo et la date ; ils sont publics, et vous pouvez les supprimer à tout moment, sauf un avis dont un modérateur a masqué le commentaire ;",
+      "text": "รีวิวสกินของคุณ: คะแนน คำตอบของคุณต่อคำถาม “คุ้มไหม?” และความคิดเห็นหากคุณเขียนไว้ พร้อมชื่อและวันที่ รีวิวเป็นสาธารณะ และคุณลบได้ทุกเมื่อ ยกเว้นรีวิวที่ผู้ดูแลซ่อนความคิดเห็นไว้;"
     }
   },
   "pt": {
@@ -67749,8 +68141,8 @@
       "text": "Das mesmas fontes do site: as estatísticas das partidas ranqueadas para as taxas, as builds e os counters, e a wiki do Mobile Legends para heróis, itens e patches. Elas são atualizadas todos os dias."
     },
     "pages.bot.faq5a": {
-      "fr": "Non. Il ne demande que ce qu'il utilise pour répondre et publier, et ne lit jamais le contenu des messages.",
-      "text": "Não. Ele só pede o que usa para responder e publicar, e nunca lê o conteúdo das mensagens."
+      "fr": "Non. Il ne demande que ce qu'il utilise pour répondre et publier. Il ne lit le contenu des messages qu'à deux endroits : un ticket au moment de sa fermeture, pour la transcription, et le fil du défi de la semaine, pour repérer les images publiées.",
+      "text": "Não. Ele só pede o que usa para responder e publicar. Lê o conteúdo das mensagens em apenas dois lugares: um ticket ao ser fechado, para a transcrição, e o tópico do desafio semanal, para identificar as imagens publicadas."
     },
     "pages.bot.faq5q": {
       "fr": "Le bot a-t-il besoin de la permission Administrateur ?",
@@ -67813,8 +68205,8 @@
       "text": "Ver canais"
     },
     "pages.bot.permissionsText": {
-      "fr": "Le strict nécessaire pour répondre et publier : jamais Administrateur, et aucun accès au contenu des messages. L'intent « Server Members » sert seulement aux messages de bienvenue et de départ : rien n'est conservé sur les membres.",
-      "text": "Apenas o necessário para responder e publicar: nunca Administrador, e nenhum acesso ao conteúdo das mensagens. O intent “Server Members” serve só para as mensagens de boas-vindas e despedida: nada sobre os membros é guardado."
+      "fr": "Le strict nécessaire pour répondre et publier, jamais Administrateur. Deux intents privilégiés : « Server Members », pour les arrivées et départs (messages de bienvenue et de départ, rôles automatiques, accueil des nouveaux), et « Message Content », pour la transcription d'un ticket à sa fermeture et les images du fil du défi de la semaine. « Guild Voice States » sert aux salons vocaux temporaires. Le bot ne reçoit pas les messages des salons.",
+      "text": "Só o necessário para responder e publicar, nunca Administrador. Dois intents privilegiados: Server Members, para as entradas e saídas (mensagens de boas-vindas e de despedida, cargos automáticos, acolhida dos novatos), e Message Content, para a transcrição de um ticket ao fechá-lo e as imagens do tópico do desafio semanal. Guild Voice States serve aos canais de voz temporários. O bot não recebe as mensagens dos canais."
     },
     "pages.bot.servers": {
       "fr": "Présent sur {count} serveurs",
@@ -68137,8 +68529,8 @@
       "text": "O que o bot de Discord Dex MLBB armazena, por quê, por quanto tempo e como solicitar a exclusão."
     },
     "pages.botPrivacy.notStored": {
-      "fr": "Le bot ne lit pas le contenu des messages et ne télécharge pas la liste des membres. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement à publier le message de bienvenue ou de départ, si le serveur l'a activé, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé : la connexion au tableau de bord sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
-      "text": "O bot não lê o conteúdo das mensagens e não baixa a lista de membros. Quando alguém entra em um servidor ou sai dele, o Discord avisa o bot (intent “Server Members”): esse evento é usado apenas para publicar a mensagem de boas-vindas ou de despedida, se o servidor a tiver ativado, e nada é armazenado sobre esse membro. Nenhum token do Discord é guardado: o login no painel serve apenas para ler o seu ID, e em seguida o token é descartado."
+      "fr": "Le bot ne reçoit pas les messages des salons et ne télécharge pas la liste des membres. Il ne lit les messages des membres (intent « Message Content ») qu'à deux endroits, décrits plus bas : un ticket au moment de sa fermeture et le fil du défi de la semaine. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement au message de bienvenue ou de départ, aux rôles automatiques et à l'accueil des nouveaux, si le serveur les a activés, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé pour le tableau de bord : la connexion sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
+      "text": "O bot não recebe as mensagens dos canais e não baixa a lista de membros. Ele só lê as mensagens dos membros (intent “Message Content”) em dois lugares, descritos abaixo: um ticket ao ser fechado e o tópico do desafio semanal. Quando alguém entra em um servidor ou sai dele, o Discord avisa o bot (intent “Server Members”): esse evento serve apenas para a mensagem de boas-vindas ou de despedida, os cargos automáticos e a acolhida dos novatos, se o servidor os ativou, e nada é guardado sobre esse membro. Nenhum token do Discord é guardado para o painel: o login serve apenas para ler seu identificador, depois o token é descartado."
     },
     "pages.botPrivacy.notStoredTitle": {
       "fr": "Ce qui n'est pas conservé",
@@ -75701,8 +76093,8 @@
       "text": "Se você usa o bot de Discord Dex MLBB ou o painel dele, o servidor do site também guarda:"
     },
     "prose.bot.members": {
-      "fr": "Rien n'est conservé sur les membres d'un serveur : leurs arrivées et départs, que Discord signale au bot, servent seulement à publier les messages de bienvenue et de départ que le serveur a activés.",
-      "text": "Nada é guardado sobre os membros de um servidor: as entradas e saídas deles, que o Discord informa ao bot, servem apenas para publicar as mensagens de boas-vindas e de despedida que o servidor ativou."
+      "fr": "Sur les membres d'un serveur, le bot ne garde que ce que décrit sa page de confidentialité (résultats, pronostics, votes, niveaux, tickets…). Il ne télécharge pas la liste des membres, et leurs arrivées et départs, que Discord lui signale, servent seulement aux messages de bienvenue et de départ, aux rôles automatiques et à l'accueil des nouveaux que le serveur a activés.",
+      "text": "Sobre os membros de um servidor, o bot guarda apenas o que a página de privacidade dele descreve (resultados, palpites, votos, níveis, tickets…). Ele não baixa a lista de membros, e as entradas e saídas deles, que o Discord avisa ao bot, servem apenas para as mensagens de boas-vindas e de despedida, os cargos automáticos e a acolhida dos novatos que o servidor ativou."
     },
     "prose.bot.results": {
       "fr": "pour les classements des jeux du jour joués dans Discord : l'identifiant et le pseudo Discord des joueurs et leurs scores.",
@@ -79271,6 +79663,74 @@
     "pages.heroDetail.statistics.measureHistory": {
       "fr": "Taux sur tout l'historique",
       "text": "Taxa em todo o histórico"
+    },
+    "pages.botPrivacy.retention": {
+      "fr": "Quand le bot quitte un serveur, ses données sont supprimées 30 jours plus tard : réglages, annonces publiées, menus de rôles, salons vocaux, groupes /lfg, tickets, résultats des jeux du jour, niveaux, crédits /lfg, défis et champions de la semaine, récaps, publications des pronostics et du vote de tier list (un retour du bot dans ce délai retrouve tout). Tant que le bot reste sur le serveur, elles sont conservées sans limite de durée, sauf demande de suppression. Les pronostics, les votes de tier list, les rappels de série et les votes pour le bot ne dépendent d'aucun serveur : ils sont conservés sans limite de durée, sauf demande de suppression ; un pronostic fait depuis un serveur supprimé perd seulement son lien avec ce serveur. Les statistiques de commandes sont supprimées après 90 jours.",
+      "text": "Quando o bot sai de um servidor, seus dados são deletados 30 dias depois: configurações, anúncios publicados, menus de cargos, canais de voz, grupos /lfg, tickets, resultados dos jogos do dia, níveis, créditos /lfg, desafios e campeões da semana, resumos, publicações dos palpites e da votação da tier list (se o bot voltar nesse prazo, recupera tudo). Enquanto o bot continuar no servidor, eles são guardados sem limite de tempo, salvo pedido de exclusão. Os palpites, os votos da tier list, os lembretes de sequência e os votos no bot não dependem de nenhum servidor: são guardados sem limite de tempo, salvo pedido de exclusão; um palpite feito a partir de um servidor deletado perde apenas o vínculo com esse servidor. As estatísticas de comandos são deletadas após 90 dias."
+    },
+    "pages.botPrivacy.pseudonymous": {
+      "fr": "Sur le site, le forum et la collection ne gardent pas votre identifiant Discord ni votre ID de jeu en clair, mais une empreinte (SHA-256, sans sel). C'est une donnée pseudonyme, pas anonyme : quiconque connaît l'identifiant peut recalculer l'empreinte, et elle reste donc une donnée personnelle, protégée comme telle. Le bot, lui, conserve les identifiants Discord en clair (résultats, pronostics, votes, niveaux, tickets, menus de rôles).",
+      "text": "No site, o fórum e a coleção não guardam seu identificador do Discord nem seu ID de jogo em texto claro, mas uma impressão (SHA-256, sem sal). É um dado pseudônimo, não anônimo: quem conhece o identificador pode recalcular a impressão, que continua sendo um dado pessoal, protegido como tal. Já o bot guarda os identificadores do Discord em texto claro (resultados, palpites, votos, níveis, tickets, menus de cargos)."
+    },
+    "pages.botPrivacy.communityTitle": {
+      "fr": "Fonctions communautaires",
+      "text": "Recursos da comunidade"
+    },
+    "pages.botPrivacy.lfg": {
+      "fr": "Groupes /lfg : tant qu'un groupe est ouvert (une heure au plus), le bot conserve son message et son salon, l'identifiant Discord de son auteur et de ceux qui l'ont rejoint (avec le rôle de rang ou de poste affiché à côté d'eux), le mode, le rang, le poste, le nombre de places, la note de l'auteur et son salon vocal ; tout cela est supprimé à la fermeture du groupe. Le salon vocal d'un groupe est traité comme un salon vocal temporaire. Quand un joueur déjà actif rejoint un groupe, un crédit est gardé pour les niveaux : l'identifiant du message, du serveur et de l'auteur, et la date.",
+      "text": "Grupos /lfg: enquanto um grupo está aberto (uma hora no máximo), o bot guarda a mensagem e o canal dele, o identificador do Discord do autor e de quem entrou (com o cargo de rank ou de lane exibido ao lado), o modo, o rank, a lane, o número de vagas, a nota do autor e o canal de voz; tudo é deletado quando o grupo fecha. O canal de voz de um grupo é tratado como um canal de voz temporário. Quando um jogador já ativo entra em um grupo, um crédito é guardado para os níveis: os identificadores da mensagem, do servidor e do autor, e a data."
+    },
+    "pages.botPrivacy.tickets": {
+      "fr": "Tickets : pour chaque ticket, le serveur garde l'identifiant de son salon, l'identifiant Discord de la personne qui l'a ouvert, de celle qui l'a pris en charge et de celle qui l'a fermé, sa catégorie, son sujet, son état et ses dates. Le texte de la demande est publié dans le ticket et n'est pas enregistré ailleurs. Le salon du ticket est supprimé dix minutes après sa fermeture, si personne ne le rouvre. À la fermeture, le bot lit les messages du ticket (1 000 au plus) pour en faire une transcription : auteurs, dates, texte et liens des pièces jointes. Elle est envoyée dans le salon de journal choisi par le serveur et, s'il l'a activé, en message privé à la personne qui a ouvert le ticket ; le bot n'en garde aucune copie.",
+      "text": "Tickets: para cada ticket, o servidor guarda o identificador do canal, os identificadores do Discord de quem o abriu, de quem o assumiu e de quem o fechou, a categoria, o assunto, o status e as datas. O texto do pedido é publicado no ticket e não é salvo em nenhum outro lugar. O canal do ticket é deletado dez minutos após o fechamento, se ninguém o reabrir. Ao fechar, o bot lê as mensagens do ticket (1.000 no máximo) para fazer uma transcrição: autores, datas, texto e links dos anexos. Ela é enviada ao canal de registro escolhido pelo servidor e, se ativado, por mensagem privada a quem abriu o ticket; o bot não guarda nenhuma cópia."
+    },
+    "pages.botPrivacy.onboarding": {
+      "fr": "Accueil des nouveaux : le serveur enregistre son salon d'accueil (ou l'envoi en message privé) et les identifiants des rôles de langue, de poste et de rang qu'il propose. Quand un membre choisit ses rôles, le bot les lui donne et ne conserve rien sur lui.",
+      "text": "Acolhida dos novatos: o servidor salva o canal de boas-vindas (ou o envio por mensagem privada) e os identificadores dos cargos de idioma, lane e rank que oferece. Quando um membro escolhe seus cargos, o bot os dá e não guarda nada sobre ele."
+    },
+    "pages.botPrivacy.levels": {
+      "fr": "Niveaux d'activité, si le serveur les active : l'expérience n'est pas enregistrée, elle est recalculée à partir des jeux du jour, des pronostics, des groupes /lfg et du défi de la semaine, jamais des messages. Pour chaque membre qui atteint un palier, le serveur garde son identifiant Discord, le dernier palier traité (rôle donné, annonce publiée) et sa date.",
+      "text": "Níveis de atividade, se o servidor os ativar: a experiência não é salva, é recalculada a partir dos jogos do dia, dos palpites, dos grupos /lfg e do desafio semanal, nunca das mensagens. Para cada membro que alcança um marco, o servidor guarda o identificador do Discord dele, o último marco tratado (cargo dado, anúncio publicado) e a data."
+    },
+    "pages.botPrivacy.streakReminders": {
+      "fr": "Rappels de série, si le serveur les active : un membre qui a joué aux jeux du jour la veille, mais pas encore ce jour-là, reçoit au plus un message privé par jour. Le bot conserve son identifiant Discord, le jour du dernier rappel et, s'il les refuse, son choix de ne plus en recevoir.",
+      "text": "Lembretes de sequência, se o servidor os ativar: um membro que jogou os jogos do dia na véspera, mas ainda não naquele dia, recebe no máximo uma mensagem privada por dia. O bot guarda o identificador do Discord dele, o dia do último lembrete e, se ele os recusar, a escolha de não receber mais."
+    },
+    "pages.botPrivacy.predictions": {
+      "fr": "Pronostics esport : pour chaque match, l'identifiant et le pseudo Discord du membre, l'équipe choisie, le score prévu s'il l'a donné, la date et le serveur d'où il a pronostiqué en dernier, pour les classements du tournoi et du serveur. Pour chaque serveur, le bot garde aussi l'identifiant du salon et du message de chaque match publié. Les pronostics ne rapportent que des points : rien n'est misé.",
+      "text": "Palpites de esports: para cada partida, o identificador e o nome do Discord do membro, o time escolhido, o placar previsto se informado, a data e o último servidor de onde ele palpitou, para os rankings do torneio e do servidor. Para cada servidor, o bot também guarda o identificador do canal e da mensagem de cada partida publicada. Os palpites só valem pontos: nada é apostado."
+    },
+    "pages.botPrivacy.tierVote": {
+      "fr": "Vote de tier list de la communauté : pour chaque mois et chaque poste, l'identifiant et le pseudo Discord du membre et les héros choisis (cinq au plus). Les votes et les résultats sont communs à tous les serveurs ; chaque serveur garde seulement l'identifiant de ses messages de vote et de résultats.",
+      "text": "Votação da tier list da comunidade: para cada mês e cada lane, o identificador e o nome do Discord do membro e os heróis escolhidos (cinco no máximo). Os votos e os resultados são comuns a todos os servidores; cada servidor guarda apenas o identificador das suas mensagens de votação e de resultados."
+    },
+    "pages.botPrivacy.weeklyChallenge": {
+      "fr": "Défi de la semaine : le bot lit les messages du fil du défi pour repérer la première image publiée par chaque membre. Il en garde l'identifiant et le pseudo Discord de l'auteur, l'identifiant du message, sa date et, à la fin de la semaine, son nombre de votes ; le texte des messages n'est pas utilisé et l'image n'est pas téléchargée. Pour chaque semaine, le serveur garde aussi le salon, le fil, l'identifiant du gagnant et celui du membre qui a le rôle de la semaine.",
+      "text": "Desafio semanal: o bot lê as mensagens do tópico do desafio para identificar a primeira imagem publicada por cada membro. Guarda o identificador e o nome do Discord do autor, o identificador da mensagem, a data e, no fim da semana, o número de votos; o texto das mensagens não é usado e a imagem não é baixada. Para cada semana, o servidor também guarda o canal, o tópico, o identificador do vencedor e o do membro que tem o cargo da semana."
+    },
+    "pages.botPrivacy.weeklyChampions": {
+      "fr": "Champions de la semaine : désignés à partir des résultats des jeux du jour du serveur. Le bot garde, pour chaque semaine, l'identifiant Discord des champions, ainsi que l'identifiant du rôle de champion et de ceux qui l'ont, pour le leur retirer la semaine suivante.",
+      "text": "Campeões da semana: escolhidos a partir dos resultados dos jogos do dia do servidor. Para cada semana, o bot guarda os identificadores do Discord dos campeões, além do identificador do cargo de campeão e de quem o tem, para retirá-lo na semana seguinte."
+    },
+    "pages.botPrivacy.weeklyRecap": {
+      "fr": "Récap de la semaine : composé à partir des données décrites sur cette page. Le bot garde seulement l'identifiant du message publié et le nombre de membres du serveur ce jour-là, pour le comparer la semaine suivante.",
+      "text": "Resumo semanal: montado com os dados descritos nesta página. O bot guarda apenas o identificador da mensagem publicada e o número de membros do servidor naquele dia, para comparar na semana seguinte."
+    },
+    "pages.botPrivacy.linkedRoles": {
+      "fr": "Rôles liés et « rejoindre avec mes rôles », seulement si vous les activez : le site garde une empreinte de votre identifiant Discord, l'identifiant lui-même et l'autorisation que vous donnez sur Discord (`role_connections.write`, plus `guilds.join` pour rejoindre le serveur officiel), chiffrée (AES-256-GCM). Elle sert à transmettre à Discord le rang, les points Mythique, le poste principal, les parties et le taux de victoire de la saison de votre carte /profile et, dans le serveur officiel MLBBDex, à vous y ajouter et à vous donner les rôles de rang et de poste correspondants. Quand vous déliez votre carte, ou qu'elle est supprimée (30 jours sans mise à jour), le bot retire ces rôles, puis l'autorisation est supprimée ; une autorisation jamais suivie d'une carte l'est au bout de 7 jours.",
+      "text": "Cargos vinculados e “entrar com meus cargos”, só se você os ativar: o site guarda uma impressão do seu identificador do Discord, o próprio identificador e a autorização que você dá no Discord (`role_connections.write`, mais `guilds.join` para entrar no servidor oficial), criptografada (AES-256-GCM). Ela serve para enviar ao Discord o rank, os pontos Mythic, a lane principal, as partidas e a taxa de vitória da temporada do seu cartão /profile e, no servidor oficial do MLBBDex, para adicionar você e dar os cargos de rank e de lane correspondentes. Quando você desvincula o cartão, ou quando ele é deletado (30 dias sem atualização), o bot retira esses cargos e depois a autorização é deletada; uma autorização nunca seguida de um cartão é deletada após 7 dias."
+    },
+    "prose.gdpr.retention.bot": {
+      "fr": "Pour le bot Discord : les réglages d'un serveur et ce qui y a été fait (résultats des jeux du jour, niveaux, tickets, défis de la semaine…), jusqu'à 30 jours après le départ du bot ; le journal des commandes slash utilisées, sans identifiant de membre, 90 jours ; les pronostics, les votes de tier list, les rappels de série et les votes pour le bot, jusqu'à demande de suppression ; les rôles liés, jusqu'à ce que vous déliiez votre carte /profile, et au plus 30 jours après sa dernière mise à jour.",
+      "text": "Para o bot do Discord: as configurações de um servidor e o que foi feito nele (resultados dos jogos do dia, níveis, tickets, desafios semanais…), até 30 dias após a saída do bot; o registro dos comandos slash usados, sem identificador de membro, 90 dias; os palpites, os votos da tier list, os lembretes de sequência e os votos no bot, até você pedir a exclusão; os cargos vinculados, até você desvincular seu cartão /profile, e no máximo 30 dias após a última atualização dele."
+    },
+    "prose.gdpr.retention.community": {
+      "fr": "Communauté : votre compte, vos messages, vos votes, vos avis sur les skins, vos signalements et le journal de modération sont conservés tant que la communauté existe, sauf demande d'effacement ; un signalement garde une copie du texte signalé. Une carte de coéquipier est effacée sept jours après son dernier enregistrement.",
+      "text": "Comunidade: sua conta, suas mensagens, seus votos, suas avaliações de skins, suas denúncias e o registro de moderação são guardados enquanto a comunidade existir, salvo pedido de exclusão; uma denúncia guarda uma cópia do texto denunciado. Um cartão de busca de parceiros é apagado sete dias após o último salvamento."
+    },
+    "prose.community.reviews": {
+      "fr": "vos avis sur les skins : la note, votre réponse à « ça vaut le coup ? » et votre commentaire s'il y en a un, avec votre pseudo et la date ; ils sont publics, et vous pouvez les supprimer à tout moment, sauf un avis dont un modérateur a masqué le commentaire ;",
+      "text": "suas avaliações de skins: a nota, sua resposta a “vale a pena?” e seu comentário, se escreveu um, com seu nome e a data; elas são públicas, e você pode excluí-las a qualquer momento, exceto uma avaliação cujo comentário um moderador ocultou;"
     }
   },
   "ru": {
@@ -81931,8 +82391,8 @@
       "text": "Откуда берутся билды, контрпики и тир-лист?"
     },
     "pages.bot.faq5a": {
-      "fr": "Non. Il ne demande que ce qu'il utilise pour répondre et publier, et ne lit jamais le contenu des messages.",
-      "text": "Нет. Он запрашивает только то, что использует для ответов и публикаций, и никогда не читает содержимое сообщений."
+      "fr": "Non. Il ne demande que ce qu'il utilise pour répondre et publier. Il ne lit le contenu des messages qu'à deux endroits : un ticket au moment de sa fermeture, pour la transcription, et le fil du défi de la semaine, pour repérer les images publiées.",
+      "text": "Нет. Он запрашивает только то, что использует для ответов и публикаций. Содержимое сообщений он читает всего в двух местах: в тикете при его закрытии — для расшифровки, и в ветке недельного челленджа — чтобы найти опубликованные изображения."
     },
     "pages.bot.faq5q": {
       "fr": "Le bot a-t-il besoin de la permission Administrateur ?",
@@ -82003,8 +82463,8 @@
       "text": "Просматривать каналы"
     },
     "pages.bot.permissionsText": {
-      "fr": "Le strict nécessaire pour répondre et publier : jamais Administrateur, et aucun accès au contenu des messages. L'intent « Server Members » sert seulement aux messages de bienvenue et de départ : rien n'est conservé sur les membres.",
-      "text": "Только то, что нужно для ответов и публикаций: никогда не «Администратор» и никакого доступа к содержимому сообщений. Привилегия Server Members используется только для приветственных и прощальных сообщений: об участниках ничего не хранится."
+      "fr": "Le strict nécessaire pour répondre et publier, jamais Administrateur. Deux intents privilégiés : « Server Members », pour les arrivées et départs (messages de bienvenue et de départ, rôles automatiques, accueil des nouveaux), et « Message Content », pour la transcription d'un ticket à sa fermeture et les images du fil du défi de la semaine. « Guild Voice States » sert aux salons vocaux temporaires. Le bot ne reçoit pas les messages des salons.",
+      "text": "Только то, что нужно для ответов и публикаций, никогда права администратора. Две привилегии: Server Members — для входа и выхода участников (приветствия и прощания, автороли, встреча новичков), и Message Content — для расшифровки тикета при закрытии и изображений в ветке недельного челленджа. Guild Voice States нужна для временных голосовых каналов. Бот не получает сообщения, публикуемые в каналах."
     },
     "pages.bot.privacy": {
       "fr": "Confidentialité du bot",
@@ -82351,8 +82811,8 @@
       "text": "Что хранит Discord-бот Dex MLBB, зачем, как долго и как добиться удаления данных."
     },
     "pages.botPrivacy.notStored": {
-      "fr": "Le bot ne lit pas le contenu des messages et ne télécharge pas la liste des membres. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement à publier le message de bienvenue ou de départ, si le serveur l'a activé, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé : la connexion au tableau de bord sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
-      "text": "Бот не читает содержимое сообщений и не загружает список участников. Когда кто-то вступает на сервер или покидает его, Discord сообщает об этом боту (привилегия Server Members): это событие используется только для публикации приветственного или прощального сообщения, если сервер его включил, и об этом участнике ничего не сохраняется. Токены Discord не хранятся: вход в панель управления служит только для получения вашего идентификатора, после чего токен удаляется."
+      "fr": "Le bot ne reçoit pas les messages des salons et ne télécharge pas la liste des membres. Il ne lit les messages des membres (intent « Message Content ») qu'à deux endroits, décrits plus bas : un ticket au moment de sa fermeture et le fil du défi de la semaine. Quand quelqu'un rejoint ou quitte un serveur, Discord le signale au bot (intent « Server Members ») : cet événement sert uniquement au message de bienvenue ou de départ, aux rôles automatiques et à l'accueil des nouveaux, si le serveur les a activés, et rien n'est conservé sur ce membre. Aucun jeton Discord n'est conservé pour le tableau de bord : la connexion sert uniquement à lire votre identifiant, puis le jeton est abandonné.",
+      "text": "Бот не получает сообщения, публикуемые в каналах, и не загружает список участников. Сообщения участников (привилегия Message Content) он читает только в двух местах, описанных ниже: в тикете при его закрытии и в ветке недельного челленджа. Когда кто-то вступает на сервер или покидает его, Discord сообщает об этом боту (привилегия Server Members): это событие используется только для приветствия или прощания, авторолей и встречи новичков, если сервер их включил, и ничего об этом участнике не сохраняется. Токены Discord для панели управления не хранятся: вход нужен только для чтения вашего ID, после чего токен удаляется."
     },
     "pages.botPrivacy.notStoredTitle": {
       "fr": "Ce qui n'est pas conservé",
@@ -90763,8 +91223,8 @@
       "text": "Если вы пользуетесь Discord-ботом Dex MLBB или его панелью управления, сервер сайта также хранит:"
     },
     "prose.bot.members": {
-      "fr": "Rien n'est conservé sur les membres d'un serveur : leurs arrivées et départs, que Discord signale au bot, servent seulement à publier les messages de bienvenue et de départ que le serveur a activés.",
-      "text": "Об участниках сервера ничего не хранится: их вступление и выход, о которых Discord сообщает боту, используются только для публикации приветственных и прощальных сообщений, включённых сервером."
+      "fr": "Sur les membres d'un serveur, le bot ne garde que ce que décrit sa page de confidentialité (résultats, pronostics, votes, niveaux, tickets…). Il ne télécharge pas la liste des membres, et leurs arrivées et départs, que Discord lui signale, servent seulement aux messages de bienvenue et de départ, aux rôles automatiques et à l'accueil des nouveaux que le serveur a activés.",
+      "text": "Об участниках сервера бот хранит только то, что описано на его странице конфиденциальности (результаты, прогнозы, голоса, уровни, тикеты…). Он не загружает список участников, а их вход и выход, о которых Discord сообщает боту, используются только для приветствий и прощаний, авторолей и встречи новичков, включённых сервером."
     },
     "prose.bot.results": {
       "fr": "pour les classements des jeux du jour joués dans Discord : l'identifiant et le pseudo Discord des joueurs et leurs scores.",
@@ -94613,6 +95073,74 @@
     "pages.heroDetail.statistics.measureHistory": {
       "fr": "Taux sur tout l'historique",
       "text": "Показатель за всю историю"
+    },
+    "pages.botPrivacy.retention": {
+      "fr": "Quand le bot quitte un serveur, ses données sont supprimées 30 jours plus tard : réglages, annonces publiées, menus de rôles, salons vocaux, groupes /lfg, tickets, résultats des jeux du jour, niveaux, crédits /lfg, défis et champions de la semaine, récaps, publications des pronostics et du vote de tier list (un retour du bot dans ce délai retrouve tout). Tant que le bot reste sur le serveur, elles sont conservées sans limite de durée, sauf demande de suppression. Les pronostics, les votes de tier list, les rappels de série et les votes pour le bot ne dépendent d'aucun serveur : ils sont conservés sans limite de durée, sauf demande de suppression ; un pronostic fait depuis un serveur supprimé perd seulement son lien avec ce serveur. Les statistiques de commandes sont supprimées après 90 jours.",
+      "text": "Когда бот покидает сервер, его данные удаляются через 30 дней: настройки, опубликованные объявления, меню ролей, голосовые каналы, группы /lfg, тикеты, результаты ежедневных игр, уровни, кредиты /lfg, недельные челленджи и чемпионы, итоги недели, публикации прогнозов и голосования за тир-лист (если бот вернётся в этот срок, всё восстановится). Пока бот остаётся на сервере, они хранятся без ограничения срока, если вы не попросите их удалить. Прогнозы, голоса за тир-лист, напоминания о серии и голоса за бота не привязаны к серверу: они хранятся без ограничения срока, если вы не попросите их удалить; прогноз, сделанный с удалённого сервера, теряет лишь связь с этим сервером. Статистика команд удаляется через 90 дней."
+    },
+    "pages.botPrivacy.pseudonymous": {
+      "fr": "Sur le site, le forum et la collection ne gardent pas votre identifiant Discord ni votre ID de jeu en clair, mais une empreinte (SHA-256, sans sel). C'est une donnée pseudonyme, pas anonyme : quiconque connaît l'identifiant peut recalculer l'empreinte, et elle reste donc une donnée personnelle, protégée comme telle. Le bot, lui, conserve les identifiants Discord en clair (résultats, pronostics, votes, niveaux, tickets, menus de rôles).",
+      "text": "На сайте форум и коллекция хранят не ваш Discord ID и не игровой ID в открытом виде, а их отпечаток (SHA-256, без соли). Это псевдонимизированные, а не анонимные данные: любой, кто знает ID, может заново вычислить отпечаток, поэтому это по-прежнему персональные данные, защищённые как таковые. Бот же хранит Discord ID в открытом виде (результаты, прогнозы, голоса, уровни, тикеты, меню ролей)."
+    },
+    "pages.botPrivacy.communityTitle": {
+      "fr": "Fonctions communautaires",
+      "text": "Функции сообщества"
+    },
+    "pages.botPrivacy.lfg": {
+      "fr": "Groupes /lfg : tant qu'un groupe est ouvert (une heure au plus), le bot conserve son message et son salon, l'identifiant Discord de son auteur et de ceux qui l'ont rejoint (avec le rôle de rang ou de poste affiché à côté d'eux), le mode, le rang, le poste, le nombre de places, la note de l'auteur et son salon vocal ; tout cela est supprimé à la fermeture du groupe. Le salon vocal d'un groupe est traité comme un salon vocal temporaire. Quand un joueur déjà actif rejoint un groupe, un crédit est gardé pour les niveaux : l'identifiant du message, du serveur et de l'auteur, et la date.",
+      "text": "Группы /lfg: пока группа открыта (не дольше часа), бот хранит её сообщение и канал, Discord ID автора и присоединившихся (с ролью ранга или линии, показанной рядом с ними), режим, ранг, линию, число мест, заметку автора и голосовой канал группы; всё это удаляется при закрытии группы. Голосовой канал группы обрабатывается как временный голосовой канал. Когда к группе присоединяется уже активный игрок, для уровней сохраняется кредит: ID сообщения, сервера и автора и дата."
+    },
+    "pages.botPrivacy.tickets": {
+      "fr": "Tickets : pour chaque ticket, le serveur garde l'identifiant de son salon, l'identifiant Discord de la personne qui l'a ouvert, de celle qui l'a pris en charge et de celle qui l'a fermé, sa catégorie, son sujet, son état et ses dates. Le texte de la demande est publié dans le ticket et n'est pas enregistré ailleurs. Le salon du ticket est supprimé dix minutes après sa fermeture, si personne ne le rouvre. À la fermeture, le bot lit les messages du ticket (1 000 au plus) pour en faire une transcription : auteurs, dates, texte et liens des pièces jointes. Elle est envoyée dans le salon de journal choisi par le serveur et, s'il l'a activé, en message privé à la personne qui a ouvert le ticket ; le bot n'en garde aucune copie.",
+      "text": "Тикеты: для каждого тикета сервер хранит ID его канала, Discord ID того, кто его открыл, взял в работу и закрыл, категорию, тему, статус и даты. Текст запроса публикуется в тикете и больше нигде не сохраняется. Канал тикета удаляется через десять минут после закрытия, если никто не откроет его снова. При закрытии бот читает сообщения тикета (не более 1000), чтобы составить расшифровку: авторы, даты, текст и ссылки на вложения. Она отправляется в канал журнала, выбранный сервером, и, если это включено, в личные сообщения тому, кто открыл тикет; бот не хранит её копию."
+    },
+    "pages.botPrivacy.onboarding": {
+      "fr": "Accueil des nouveaux : le serveur enregistre son salon d'accueil (ou l'envoi en message privé) et les identifiants des rôles de langue, de poste et de rang qu'il propose. Quand un membre choisit ses rôles, le bot les lui donne et ne conserve rien sur lui.",
+      "text": "Встреча новичков: сервер сохраняет свой канал приветствия (или отправку в личные сообщения) и ID предлагаемых ролей языка, линии и ранга. Когда участник выбирает роли, бот выдаёт их и ничего о нём не сохраняет."
+    },
+    "pages.botPrivacy.levels": {
+      "fr": "Niveaux d'activité, si le serveur les active : l'expérience n'est pas enregistrée, elle est recalculée à partir des jeux du jour, des pronostics, des groupes /lfg et du défi de la semaine, jamais des messages. Pour chaque membre qui atteint un palier, le serveur garde son identifiant Discord, le dernier palier traité (rôle donné, annonce publiée) et sa date.",
+      "text": "Уровни активности, если сервер их включил: опыт не сохраняется, он пересчитывается по ежедневным играм, прогнозам, группам /lfg и недельному челленджу, но никогда по сообщениям. Для каждого участника, достигшего рубежа, сервер хранит его Discord ID, последний обработанный рубеж (выданная роль, опубликованное объявление) и его дату."
+    },
+    "pages.botPrivacy.streakReminders": {
+      "fr": "Rappels de série, si le serveur les active : un membre qui a joué aux jeux du jour la veille, mais pas encore ce jour-là, reçoit au plus un message privé par jour. Le bot conserve son identifiant Discord, le jour du dernier rappel et, s'il les refuse, son choix de ne plus en recevoir.",
+      "text": "Напоминания о серии, если сервер их включил: участник, игравший в ежедневные игры накануне, но ещё не в этот день, получает не больше одного личного сообщения в день. Бот хранит его Discord ID, день последнего напоминания и, если он от них отказался, этот выбор."
+    },
+    "pages.botPrivacy.predictions": {
+      "fr": "Pronostics esport : pour chaque match, l'identifiant et le pseudo Discord du membre, l'équipe choisie, le score prévu s'il l'a donné, la date et le serveur d'où il a pronostiqué en dernier, pour les classements du tournoi et du serveur. Pour chaque serveur, le bot garde aussi l'identifiant du salon et du message de chaque match publié. Les pronostics ne rapportent que des points : rien n'est misé.",
+      "text": "Прогнозы на киберспорт: для каждого матча — Discord ID и имя участника, выбранная команда, прогноз счёта, если он указан, дата и последний сервер, с которого был сделан прогноз, для таблиц турнира и сервера. Для каждого сервера бот также хранит ID канала и сообщения каждого опубликованного матча. Прогнозы приносят только очки: ничего не ставится."
+    },
+    "pages.botPrivacy.tierVote": {
+      "fr": "Vote de tier list de la communauté : pour chaque mois et chaque poste, l'identifiant et le pseudo Discord du membre et les héros choisis (cinq au plus). Les votes et les résultats sont communs à tous les serveurs ; chaque serveur garde seulement l'identifiant de ses messages de vote et de résultats.",
+      "text": "Голосование сообщества за тир-лист: для каждого месяца и каждой линии — Discord ID и имя участника и выбранные герои (не более пяти). Голоса и результаты общие для всех серверов; каждый сервер хранит только ID своих сообщений с голосованием и результатами."
+    },
+    "pages.botPrivacy.weeklyChallenge": {
+      "fr": "Défi de la semaine : le bot lit les messages du fil du défi pour repérer la première image publiée par chaque membre. Il en garde l'identifiant et le pseudo Discord de l'auteur, l'identifiant du message, sa date et, à la fin de la semaine, son nombre de votes ; le texte des messages n'est pas utilisé et l'image n'est pas téléchargée. Pour chaque semaine, le serveur garde aussi le salon, le fil, l'identifiant du gagnant et celui du membre qui a le rôle de la semaine.",
+      "text": "Недельный челлендж: бот читает сообщения в ветке челленджа, чтобы найти первое изображение, опубликованное каждым участником. Он хранит Discord ID и имя автора, ID сообщения, его дату и, в конце недели, число голосов; текст сообщений не используется, а изображение не загружается. Для каждой недели сервер также хранит канал, ветку, ID победителя и ID участника с ролью недели."
+    },
+    "pages.botPrivacy.weeklyChampions": {
+      "fr": "Champions de la semaine : désignés à partir des résultats des jeux du jour du serveur. Le bot garde, pour chaque semaine, l'identifiant Discord des champions, ainsi que l'identifiant du rôle de champion et de ceux qui l'ont, pour le leur retirer la semaine suivante.",
+      "text": "Чемпионы недели: определяются по результатам ежедневных игр сервера. Для каждой недели бот хранит Discord ID чемпионов, а также ID роли чемпиона и тех, у кого она есть, чтобы снять её на следующей неделе."
+    },
+    "pages.botPrivacy.weeklyRecap": {
+      "fr": "Récap de la semaine : composé à partir des données décrites sur cette page. Le bot garde seulement l'identifiant du message publié et le nombre de membres du serveur ce jour-là, pour le comparer la semaine suivante.",
+      "text": "Итоги недели: составляются из данных, описанных на этой странице. Бот хранит только ID опубликованного сообщения и число участников сервера в тот день, чтобы сравнить его на следующей неделе."
+    },
+    "pages.botPrivacy.linkedRoles": {
+      "fr": "Rôles liés et « rejoindre avec mes rôles », seulement si vous les activez : le site garde une empreinte de votre identifiant Discord, l'identifiant lui-même et l'autorisation que vous donnez sur Discord (`role_connections.write`, plus `guilds.join` pour rejoindre le serveur officiel), chiffrée (AES-256-GCM). Elle sert à transmettre à Discord le rang, les points Mythique, le poste principal, les parties et le taux de victoire de la saison de votre carte /profile et, dans le serveur officiel MLBBDex, à vous y ajouter et à vous donner les rôles de rang et de poste correspondants. Quand vous déliez votre carte, ou qu'elle est supprimée (30 jours sans mise à jour), le bot retire ces rôles, puis l'autorisation est supprimée ; une autorisation jamais suivie d'une carte l'est au bout de 7 jours.",
+      "text": "Связанные роли и «вступить с моими ролями», только если вы их включили: сайт хранит отпечаток вашего Discord ID, сам ID и разрешение, которое вы даёте в Discord (`role_connections.write`, а также `guilds.join` для вступления на официальный сервер), в зашифрованном виде (AES-256-GCM). Оно нужно, чтобы передавать в Discord ранг, очки Mythic, основную линию, матчи и процент побед за сезон из вашей карточки /profile, а на официальном сервере MLBBDex — чтобы добавить вас туда и выдать соответствующие роли ранга и линии. Когда вы отвязываете карточку или она удаляется (30 дней без обновления), бот снимает эти роли, затем разрешение удаляется; разрешение, за которым так и не последовала карточка, удаляется через 7 дней."
+    },
+    "prose.gdpr.retention.bot": {
+      "fr": "Pour le bot Discord : les réglages d'un serveur et ce qui y a été fait (résultats des jeux du jour, niveaux, tickets, défis de la semaine…), jusqu'à 30 jours après le départ du bot ; le journal des commandes slash utilisées, sans identifiant de membre, 90 jours ; les pronostics, les votes de tier list, les rappels de série et les votes pour le bot, jusqu'à demande de suppression ; les rôles liés, jusqu'à ce que vous déliiez votre carte /profile, et au plus 30 jours après sa dernière mise à jour.",
+      "text": "Для бота Discord: настройки сервера и то, что на нём происходило (результаты ежедневных игр, уровни, тикеты, недельные челленджи…), — до 30 дней после ухода бота; журнал использованных слэш-команд, без ID участников, — 90 дней; прогнозы, голоса за тир-лист, напоминания о серии и голоса за бота — пока вы не попросите их удалить; связанные роли — пока вы не отвяжете карточку /profile, и не дольше 30 дней после её последнего обновления."
+    },
+    "prose.gdpr.retention.community": {
+      "fr": "Communauté : votre compte, vos messages, vos votes, vos avis sur les skins, vos signalements et le journal de modération sont conservés tant que la communauté existe, sauf demande d'effacement ; un signalement garde une copie du texte signalé. Une carte de coéquipier est effacée sept jours après son dernier enregistrement.",
+      "text": "Сообщество: ваш аккаунт, сообщения, голоса, отзывы о скинах, жалобы и журнал модерации хранятся, пока существует сообщество, если вы не попросите их удалить; жалоба сохраняет копию текста, на который она подана. Карточка поиска напарников удаляется через семь дней после последнего сохранения."
+    },
+    "prose.community.reviews": {
+      "fr": "vos avis sur les skins : la note, votre réponse à « ça vaut le coup ? » et votre commentaire s'il y en a un, avec votre pseudo et la date ; ils sont publics, et vous pouvez les supprimer à tout moment, sauf un avis dont un modérateur a masqué le commentaire ;",
+      "text": "ваши отзывы о скинах: оценка, ваш ответ на вопрос «стоит ли?» и комментарий, если вы его написали, с вашим именем и датой; они публичны, и вы можете удалить их в любой момент, кроме отзыва, комментарий к которому скрыл модератор;"
     }
   }
 }

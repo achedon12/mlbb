@@ -66,7 +66,15 @@ export async function leaveGuild(id: string): Promise<void> {
   await db().guild.updateMany({ where: { id, leftAt: null }, data: { leftAt: new Date() } });
 }
 
-/** Cascades to settings and deliveries. */
+/**
+ * A server left over `RETENTION_DAYS` ago goes with everything kept for it. Its settings, deliveries, role
+ * menus, voice hubs and channels, LFG posts and tickets cascade from `Guild`; the community tables keyed by
+ * the server without a foreign key (one may be written before the server's first sync) are removed here: the
+ * daily results, activity levels, LFG credits, weekly challenge weeks and entries, prediction and tier list
+ * vote posts, and the one-off records naming the server (weekly champions and their role holders, recaps,
+ * prediction boards). A member's prediction is the tournament's, shared by every server: it stays, only its
+ * link to the server is dropped.
+ */
 export async function purgeExpired(now = new Date()): Promise<{ guilds: number; logs: number }> {
   const gone = await db().guild.findMany({
     where: { leftAt: { lt: new Date(now.getTime() - RETENTION_DAYS * 86_400_000) } },
@@ -74,12 +82,22 @@ export async function purgeExpired(now = new Date()): Promise<{ guilds: number; 
     take: 1_000,
   });
   const ids = gone.map((g) => g.id);
-  // Daily results have no foreign key to the server (one may arrive before its first sync): removed explicitly.
-  const [, guilds, logs] = await db().$transaction([
-    db().dailyResult.deleteMany({ where: { guildId: { in: ids } } }),
+  const ofGuild = { where: { guildId: { in: ids } } };
+  const results = await db().$transaction([
+    db().dailyResult.deleteMany(ofGuild),
+    db().communityLevel.deleteMany(ofGuild),
+    db().lfgCredit.deleteMany(ofGuild),
+    db().weeklyChallengeEntry.deleteMany(ofGuild),
+    db().weeklyChallenge.deleteMany(ofGuild),
+    db().predictionPost.deleteMany(ofGuild),
+    db().communityTierPost.deleteMany(ofGuild),
+    db().prediction.updateMany({ ...ofGuild, data: { guildId: null } }),
+    // Keys like `weekly:<server>:<week>` or `role:weekly:<server>`: the server is one of the segments.
+    db().$executeRaw`DELETE FROM "CommunityRecord" WHERE string_to_array("key", ':') && ${ids}::text[]`,
     db().guild.deleteMany({ where: { id: { in: ids } } }),
     db().commandLog.deleteMany({ where: { createdAt: { lt: new Date(now.getTime() - COMMAND_LOG_DAYS * 86_400_000) } } }),
   ]);
+  const [guilds, logs] = results.slice(-2) as { count: number }[];
   return { guilds: guilds.count, logs: logs.count };
 }
 

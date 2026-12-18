@@ -104,7 +104,10 @@ Everything is free: no plans, no paywall, no payment code.
   `guildMemberUpdate`, for a member passing membership screening). The
   bot never lists or fetches members
   with it and stores nothing about them; the member cache stays empty.
-  Never `MessageContent`, never presences. It needs **Server Members
+  No message events, never presences. The application's **Message
+  Content** switch is on (since 2026-12-18) for two REST reads only: a
+  ticket's messages when it closes (the transcript) and the weekly
+  challenge thread (its image posts); see those sections. It needs **Server Members
   Intent** switched on in the developer portal (Bot > Privileged Gateway
   Intents; Discord's review once the bot is past 100 servers). Each shard
   reads the application's flags before connecting: without the switch it

@@ -18,20 +18,38 @@ const fake = vi.hoisted(() => {
     transactions: [] as unknown[][],
     settingsQuery: null as unknown,
     settingsRows: [] as unknown[],
+    leftIds: [] as string[],
   };
   const raw = (strings: TemplateStringsArray) => {
     const text = strings.join("?").trim().split(/\s+/).slice(0, 3).join(" ");
     state.statements.push(text);
     return text;
   };
+  const write = (model: string) => ({
+    deleteMany: (args: unknown) => ({ model, deleteMany: args }),
+    updateMany: (args: unknown) => ({ model, updateMany: args }),
+  });
   const client = {
-    $executeRaw: raw,
+    $executeRaw: (strings: TemplateStringsArray, ...values: unknown[]) => ({ sql: raw(strings), full: strings.join("?"), values }),
     $transaction: async (ops: unknown[]) => {
       state.transactions.push(ops);
-      return ops.map(() => 7);
+      // Raw statements report a row count, model writes `{ count }`.
+      return ops.map((op) => (op && typeof op === "object" && "model" in op ? { count: 7 } : 7));
     },
     announcement: { findMany: async () => [{ id: 1, type: "patches" }] },
-    guild: { findMany: async ({ where }: { where: { id: { in: string[] } } }) => where.id.in.map((id) => ({ id })) },
+    guild: {
+      findMany: async ({ where }: { where: { id?: { in: string[] } } }) => (where.id ? where.id.in : state.leftIds).map((id) => ({ id })),
+      deleteMany: (args: unknown) => ({ model: "guild", deleteMany: args }),
+    },
+    dailyResult: write("dailyResult"),
+    communityLevel: write("communityLevel"),
+    lfgCredit: write("lfgCredit"),
+    weeklyChallengeEntry: write("weeklyChallengeEntry"),
+    weeklyChallenge: write("weeklyChallenge"),
+    predictionPost: write("predictionPost"),
+    communityTierPost: write("communityTierPost"),
+    prediction: write("prediction"),
+    commandLog: write("commandLog"),
     guildSettings: {
       updateMany: (args: unknown) => ({ updateMany: args }),
       findMany: async (args: unknown) => {
@@ -44,7 +62,7 @@ const fake = vi.hoisted(() => {
 });
 vi.mock("@/lib/db", () => ({ databaseConfigured: () => true, db: () => fake.client }));
 
-const { syncGuilds, dailyGuilds, DAILY_PAGE, SYNC_CHUNK } = await import("@/lib/bot/guild-store");
+const { syncGuilds, dailyGuilds, purgeExpired, DAILY_PAGE, SYNC_CHUNK } = await import("@/lib/bot/guild-store");
 const { recordDeliveries } = await import("@/lib/bot/delivery-store");
 const { deliveriesBody } = await import("@/app/api/bot/deliveries/route");
 const { GET: dailyGuildsRoute } = await import("@/app/api/bot/daily/guilds/route");
@@ -56,6 +74,7 @@ beforeEach(() => {
   fake.state.statements = [];
   fake.state.transactions = [];
   fake.state.settingsRows = [];
+  fake.state.leftIds = [];
 });
 
 describe("guild sync", () => {
@@ -71,6 +90,30 @@ describe("guild sync", () => {
   it("marks nobody as left on a partial sync", async () => {
     await syncGuilds(false, [{ id: id(1), name: "x", icon: null, memberCount: 1 }]);
     expect(fake.state.statements).toEqual([expect.stringMatching(/^INSERT INTO/)]);
+  });
+});
+
+describe("data of a server the bot left", () => {
+  it("removes, in one transaction, every table kept for the server, the community ones included", async () => {
+    fake.state.leftIds = [id(1), id(2)];
+    const result = await purgeExpired(new Date("2026-12-18T00:00:00Z"));
+    expect(result).toEqual({ guilds: 7, logs: 7 });
+    expect(fake.state.transactions).toHaveLength(1);
+    const ops = fake.state.transactions[0] as Record<string, unknown>[];
+    const byGuild = { where: { guildId: { in: [id(1), id(2)] } } };
+    for (const model of ["dailyResult", "communityLevel", "lfgCredit", "weeklyChallengeEntry", "weeklyChallenge", "predictionPost", "communityTierPost"]) {
+      expect(ops).toContainEqual({ model, deleteMany: byGuild });
+    }
+    // A prediction is the tournament's: kept, without its server.
+    expect(ops).toContainEqual({ model: "prediction", updateMany: { ...byGuild, data: { guildId: null } } });
+    expect(ops).not.toContainEqual(expect.objectContaining({ model: "prediction", deleteMany: expect.anything() }));
+    // The one-off records naming the server (`weekly:<id>:<week>`, `role:weekly:<id>`, `recap:<id>:<week>`).
+    const records = ops.find((op) => typeof op.full === "string" && op.full.includes('"CommunityRecord"'));
+    expect(records).toMatchObject({ values: [[id(1), id(2)]] });
+    expect(records?.full).toMatch(/string_to_array\("key", ':'\) &&/);
+    // The server itself last but one (its cascades), the command log's own 90 days last.
+    expect(ops.at(-2)).toEqual({ model: "guild", deleteMany: { where: { id: { in: [id(1), id(2)] } } } });
+    expect(ops.at(-1)).toMatchObject({ model: "commandLog" });
   });
 });
 

@@ -23,7 +23,7 @@ describe.skipIf(!url)("bot database paths", async () => {
     DISCORD_CLIENT_SECRET: "c".repeat(32),
   });
   const { db } = await import("@/lib/db");
-  const { syncGuilds, dailyGuilds, DAILY_PAGE } = await import("@/lib/bot/guild-store");
+  const { syncGuilds, dailyGuilds, purgeExpired, DAILY_PAGE } = await import("@/lib/bot/guild-store");
   const { recordDeliveries } = await import("@/lib/bot/delivery-store");
   const { pendingAnnouncements } = await import("@/lib/bot/announcement-store");
   const { adminStats, percentile } = await import("@/lib/bot/stats");
@@ -339,6 +339,58 @@ describe.skipIf(!url)("bot database paths", async () => {
     await db().guild.delete({ where: { id } });
     expect(await db().roleMenu.count({ where: { guildId: id } })).toBe(0);
     expect(await db().roleMenu.count({ where: { guildId: other } })).toBe(1);
+  });
+
+  it("deletes a left server's community data 30 days on, and nothing of the servers still there", async () => {
+    const left = g(981);
+    const kept = g(982);
+    const member = g(650);
+    const old = new Date(Date.now() - 31 * 86_400_000);
+    const both = { guildId: { in: [left, kept] } };
+    await db().$transaction([
+      db().communityLevel.deleteMany({ where: both }),
+      db().lfgCredit.deleteMany({ where: both }),
+      db().weeklyChallengeEntry.deleteMany({ where: both }),
+      db().weeklyChallenge.deleteMany({ where: both }),
+      db().communityTierPost.deleteMany({ where: both }),
+      db().predictionMatch.deleteMany({ where: { slug: "purge-test" } }),
+      db().communityRecord.deleteMany({ where: { OR: [{ key: { contains: left } }, { key: { contains: kept } }] } }),
+    ]);
+    await db().guild.upsert({ where: { id: left }, create: { ...entry(981), leftAt: old }, update: { leftAt: old } });
+    await db().guild.upsert({ where: { id: kept }, create: entry(982), update: { leftAt: null } });
+    const match = await db().predictionMatch.create({ data: { slug: "purge-test", key: `m-${Date.now()}`, teamA: "A", teamB: "B", startsAt: old, bestOf: 3 } });
+    for (const guildId of [left, kept]) {
+      await db().communityLevel.create({ data: { guildId, discordUserId: member, milestone: 5 } });
+      await db().lfgCredit.create({ data: { messageId: `${guildId}7`, guildId, authorId: member } });
+      await db().weeklyChallenge.create({ data: { guildId, week: "2026-11-02", winnerId: member } });
+      await db().weeklyChallengeEntry.create({ data: { guildId, week: "2026-11-02", discordUserId: member, discordUserName: "Player", messageId: `${guildId}8`, postedAt: old } });
+      await db().predictionPost.create({ data: { matchId: match.id, guildId } });
+      await db().communityTierPost.create({ data: { month: "2026-11", guildId } });
+      await db().communityRecord.createMany({
+        data: [`weekly:${guildId}:2026-11-02`, `role:weekly:${guildId}`, `recap:${guildId}:2026-11-02`].map((key) => ({ key, status: "done" })),
+      });
+    }
+    await db().prediction.create({ data: { matchId: match.id, discordUserId: member, discordUserName: "Player", pick: 1, guildId: left } });
+
+    await purgeExpired();
+
+    expect(await db().guild.count({ where: { id: left } })).toBe(0);
+    for (const count of [
+      (where: { guildId: string }) => db().communityLevel.count({ where }),
+      (where: { guildId: string }) => db().lfgCredit.count({ where }),
+      (where: { guildId: string }) => db().weeklyChallenge.count({ where }),
+      (where: { guildId: string }) => db().weeklyChallengeEntry.count({ where }),
+      (where: { guildId: string }) => db().predictionPost.count({ where }),
+      (where: { guildId: string }) => db().communityTierPost.count({ where }),
+    ]) {
+      expect(await count({ guildId: left })).toBe(0);
+      expect(await count({ guildId: kept })).toBe(1);
+    }
+    expect(await db().communityRecord.count({ where: { key: { contains: left } } })).toBe(0);
+    expect(await db().communityRecord.count({ where: { key: { contains: kept } } })).toBe(3);
+    // The prediction stays for the tournament, without the server.
+    expect(await db().prediction.findUniqueOrThrow({ where: { matchId_discordUserId: { matchId: match.id, discordUserId: member } } })).toMatchObject({ guildId: null });
+    await db().predictionMatch.delete({ where: { id: match.id } });
   });
 
   it("computes the admin figures in the database, p95 by nearest rank", async () => {
