@@ -12,7 +12,9 @@ import {
   GAMES_EPOCH,
   gameNumber,
   goldGap,
-  goldRow,
+  GOLD_ATTEMPTS,
+  goldRight,
+  goldRows,
   pickBanRows,
   pickBanScore,
   PRACTICE_PUZZLES,
@@ -116,7 +118,7 @@ describe("playing", () => {
     expect(spyRows(p, [wrong, p.answer])).toEqual(["🟩🟩🟥🟩🟩", "🟩🟩🟩🟩🟩"]);
   });
 
-  it("tells the gold over or short", () => {
+  it("tells the gold over or short, and how many items are right", () => {
     const p: ExactGoldPuzzle = {
       theme: "all",
       budget: 60,
@@ -125,7 +127,11 @@ describe("playing", () => {
     };
     expect(goldGap(p, ["i20", "i30", "i40"])).toBe(30);
     expect(goldGap(p, ["i10", "i20"])).toBe(-30);
-    expect(goldRow(p, [["i20", "i30", "i40"], ["i10", "i20"], p.answer])).toBe("🔺🔻🟩");
+    expect(goldRight(p, ["i20", "i30", "i40"])).toBe(2);
+    expect(goldRight(p, [...p.answer].reverse())).toBe(3);
+    expect(goldRows(p, [["i20", "i30", "i40"], ["i40", "i10", "i20"], p.answer])).toEqual(["🟩🟩⬛ 🔺", "🟩🟩⬛ 🔺", "🟩🟩🟩"]);
+    expect(goldRows(p, [["i10", "i20"]])).toEqual(["🟩🟩⬛ 🔻"]);
+    expect(GOLD_ATTEMPTS).toBe(5);
   });
 
   it("draws a practice puzzle that was not just played", () => {

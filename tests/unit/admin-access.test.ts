@@ -39,6 +39,7 @@ const SITE: Record<string, () => Promise<unknown>> = {
   "/account/admin/events": () => import("@/app/[locale]/account/admin/events/page"),
   "/account/admin/api": () => import("@/app/[locale]/account/admin/api/page"),
   "/account/admin/community": () => import("@/app/[locale]/account/admin/community/page"),
+  "/account/admin/reports": () => import("@/app/[locale]/account/admin/reports/page"),
 };
 const BOT: Record<string, () => Promise<unknown>> = {
   "/bot/admin": () => import("@/app/[locale]/bot/admin/page"),

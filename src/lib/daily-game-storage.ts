@@ -1,4 +1,5 @@
 import type { DailyGameId, SavedGame } from "./daily-games";
+import type { Run } from "./member-day";
 import { STATS_EMPTY, type StatsQuiz } from "./quiz";
 
 /** Browser only, not part of the account sync. Storage may be missing: every access fails silently. */
@@ -38,6 +39,19 @@ export function readDailyGame<S>(id: DailyGameId, day: string): SavedGame<S> | n
 
 export function writeDailyGame<S>(id: DailyGameId, game: SavedGame<S>) {
   write(gameKey(id), game);
+}
+
+const RUN_KEY = "daily_any_streak";
+
+export function readDailyRun(): Run {
+  const r = read<Run>(RUN_KEY);
+  return r && typeof r.serie === "number" && typeof r.meilleure === "number" && (r.dernier === null || /^\d{4}-\d{2}-\d{2}$/.test(String(r.dernier)))
+    ? r
+    : { serie: 0, meilleure: 0, dernier: null };
+}
+
+export function writeDailyRun(run: Run) {
+  write(RUN_KEY, run);
 }
 
 /** `key`: a day, or `practice-<n>`. */

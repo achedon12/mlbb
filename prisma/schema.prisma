@@ -812,3 +812,21 @@ model StreakReminder {
   lastDay       String?  @db.VarChar(10)
   updatedAt     DateTime @default(now())
 }
+
+// ── The weekly stats report (src/lib/admin/weekly-report*) ──
+
+/// The site's weekly stats report to a Discord webhook: one row, `id`
+/// "weekly". `webhook` is the URL sealed with the session secret, never
+/// shown; `webhookTail` its last characters, the only part an admin sees.
+/// `lastWeek` (the week's Monday, Paris) is claimed before the send, so two
+/// app slots never both send the same week.
+model WeeklyReport {
+  id          String    @id @db.VarChar(16)
+  webhook     String?
+  webhookTail String?   @db.VarChar(8)
+  enabled     Boolean   @default(false)
+  lastWeek    String?   @db.VarChar(10)
+  lastSentAt  DateTime?
+  lastError   String?   @db.VarChar(300)
+  updatedAt   DateTime  @default(now())
+}

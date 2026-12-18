@@ -773,7 +773,7 @@
       "exact-gold": {
         "title": "Exact Gold #{number} is out",
         "body": "Three of these items cost exactly today's gold. Which ones?",
-        "rules": "Pick three items whose total lands exactly on the budget. You have four tries, and each one tells how much gold you are over or short. Please keep the answer out of this channel until tomorrow!"
+        "rules": "Pick three items whose total lands exactly on the budget. You have five tries, and each one tells how much gold you are over or short and how many items are right. Please keep the answer out of this channel until tomorrow!"
       }
     },
     "community": {

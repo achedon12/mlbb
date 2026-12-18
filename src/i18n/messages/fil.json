@@ -1418,7 +1418,7 @@
       },
       "exactGold": {
         "title": "Exact Gold: hulaan ang presyo ng Mobile Legends items",
-        "description": "Hanapin ang tatlong MLBB item na sakto sa gold ng araw, nakatago ang presyo, apat na subok. Isang minuto araw-araw para matandaan ang presyo ng items."
+        "description": "Hanapin ang tatlong MLBB item na sakto sa gold ng araw, nakatago ang presyo, limang subok. Isang minuto araw-araw para matandaan ang presyo ng items."
       },
       "games": {
         "title": "Mobile Legends games: 5 libreng laro araw-araw",
@@ -5816,9 +5816,9 @@
     "exactGold": {
       "lead": "Pumili ng tatlong item na sakto sa gold ng araw. Nakatago ang presyo: alalahanin, o hulaan sa pamamagitan ng lohika.",
       "rule1": "I-tap ang tatlong item, saka magbayad: dapat saktong-sakto ang kabuuan sa budget.",
-      "rule2": "Pagkatapos ng bawat subok, sinasabi ng laro kung ilang gold ang sobra o kulang.",
-      "rule3": "May apat na subok ka, at iisang trio lang ang tama.",
-      "rule4": "Presyo sa shop ng laro ang gamit; ipinapakita ito sa dulo.",
+      "rule2": "Pagkatapos ng bawat subok, sinasabi ng laro kung ilang gold ang sobra o kulang, at ilan sa tatlong item ang tama.",
+      "rule3": "May limang subok ka, at iisang trio lang ang tama.",
+      "rule4": "Presyo sa shop ng laro ang gamit. Lumalabas sa counter ang presyo ng item na nabayaran mo na; lahat ay ipinapakita sa dulo.",
       "q1": "Saan galing ang presyo ng mga item?",
       "a1": "Sa item database ng MLBBDex na sinusuri linggo-linggo. Hindi nagbabago ang presyo sa laro ng araw kahit may lumabas na patch.",
       "q2": "May tip ba para mas kaunti ang subok?",
@@ -5834,6 +5834,7 @@
       "over": "Sobra ng {n} gold",
       "under": "Kulang ng {n} gold",
       "exact": "Saktong halaga",
+      "right": "Tamang item: {n} sa {max}",
       "attempts": "Mga subok mo",
       "won": "Saktong halaga!",
       "lost": "Ubos na ang subok"
@@ -5850,7 +5851,42 @@
       "backingUp": "Nagba-backup…",
       "backedUp": "Kumpleto ang backup.",
       "backupBusy": "May backup nang tumatakbo.",
-      "backupFailed": "Nabigo ang backup: tingnan ang log."
+      "backupFailed": "Nabigo ang backup: tingnan ang log.",
+      "report": {
+        "title": "Lingguhang ulat sa Discord",
+        "lead": "Tuwing Lunes bandang 8 am (oras sa Paris), ipinapadala sa napiling Discord webhook ang mga numero ng nakaraang linggo, kumpara sa linggo bago nito: audience, mga page, daily game, mga click papunta sa Discord at mga server ng bot. Nakasulat sa French ang ulat.",
+        "saved": "Naka-save na webhook: …{tail}",
+        "none": "Walang naka-save na webhook.",
+        "url": "Address ng Discord webhook",
+        "replace": "Bagong webhook (walang laman: mananatili ang kasalukuyan)",
+        "help": "Ang address na ibinibigay ng Discord (settings ng channel, Integrations, Webhooks). Naka-encrypt ito at hindi na muling ipapakita nang buo.",
+        "enabled": "Ipadala ang ulat tuwing Lunes",
+        "save": "I-save",
+        "test": "Magpadala ng test",
+        "send": "Ipadala ang ulat ngayon",
+        "clear": "Alisin ang webhook",
+        "busy": {
+          "save": "Sine-save…",
+          "clear": "Inaalis…",
+          "test": "Ipinapadala ang test…",
+          "send": "Ipinapadala ang ulat…"
+        },
+        "done": {
+          "save": "Na-save ang settings.",
+          "clear": "Naalis ang webhook.",
+          "test": "Naipadala ang test message.",
+          "send": "Naipadala ang ulat."
+        },
+        "errors": {
+          "invalid": "Hindi Discord webhook ang address na ito.",
+          "missing": "Mag-save muna ng webhook.",
+          "running": "May ipinapadala na.",
+          "failed": "Pumalya ang pagpapadala: lalabas sa itaas ang huling error pagkatapos mag-reload."
+        },
+        "lastWeek": "Huling linggong naipadala (Lunes)",
+        "lastSent": "Huling pagpapadala",
+        "lastError": "Huling error"
+      }
     },
     "admin": {
       "title": "Pangangasiwa ng site",
@@ -5868,7 +5904,8 @@
           "pages": "Mga pahina",
           "events": "Mga event",
           "api": "Pampublikong API",
-          "community": "Community"
+          "community": "Community",
+          "reports": "Lingguhang ulat"
         },
         "bot": {
           "overview": "Pangkalahatang-ideya",
@@ -7798,8 +7835,23 @@
     "mlbbdleOne": "Isa na namang MLBBdle bugtong ngayon",
     "allDone": "Ang lahat ng mga laro ng araw ay tapos na. See you bukas!",
     "streak": "{n} araw na magkakasunod sa mga laro ngayon",
+    "streak1": "Nagsimula ang streak: bumalik bukas para ituloy ito",
     "game": "{game}: hindi pa nalalaro ngayon",
     "play": "Maglaro"
+  },
+  "dailySummary": {
+    "title": "Mga laro mo ngayong araw",
+    "count": "{n} sa {max} daily game ang tapos",
+    "streak": "Sunod-sunod na araw: {n}",
+    "best": "Rekord: {n}",
+    "noStreak": "Walang kasalukuyang streak",
+    "hint": "Tumataas ang streak sa bawat araw na matapos mo ang kahit isa sa mga daily game, alinman dito.",
+    "share": "Ibahagi ang araw ko",
+    "copied": "Nakopya ang buod: i-paste ito kahit saan.",
+    "shared": "Naibahagi ang buod.",
+    "error": "Hindi ko nakopya ang buod.",
+    "done": "tapos na",
+    "todo": "hindi pa nalalaro"
   },
   "comeback": {
     "title": "Mula noong huli mong pagbisita, {date}",

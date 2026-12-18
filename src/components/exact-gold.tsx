@@ -5,7 +5,7 @@ import { DailyGameFrame, DailyGameLabel, DailyGameResult, primaryButton, type Da
 import { LightImage } from "@/components/light-image";
 import { LOCALE_INTL } from "@/i18n/config";
 import { useLocale, useT } from "@/i18n/provider";
-import { GOLD_ATTEMPTS, GOLD_PICKS, goldGap, goldRow, type ExactGoldPuzzle } from "@/lib/daily-games";
+import { GOLD_ATTEMPTS, GOLD_PICKS, goldGap, goldRight, goldRows, type ExactGoldPuzzle } from "@/lib/daily-games";
 import { cn } from "@/lib/utils";
 
 export interface ExactGoldProps {
@@ -36,6 +36,8 @@ function Board({ game, items }: { game: DailyGame<ExactGoldPuzzle, GoldState> } 
   const full = picks.length === GOLD_PICKS;
   const tried = attempts.some((a) => key(a) === key(picks));
   const won = attempts.length > 0 && goldGap(puzzle, attempts.at(-1)!) === 0;
+  // A price once paid is no secret: shown on the counter so the next attempts can be worked out.
+  const paid = new Set(attempts.flat());
 
   const toggle = (slug: string) =>
     picks.includes(slug)
@@ -54,6 +56,7 @@ function Board({ game, items }: { game: DailyGame<ExactGoldPuzzle, GoldState> } 
     if (gap === 0) return t("pages.exactGold.exact");
     return t(gap > 0 ? "pages.exactGold.over" : "pages.exactGold.under", { n: format.format(Math.abs(gap)) });
   };
+  const right = (attempt: string[]) => t("pages.exactGold.right", { n: goldRight(puzzle, attempt), max: GOLD_PICKS });
 
   return (
     <div>
@@ -93,7 +96,7 @@ function Board({ game, items }: { game: DailyGame<ExactGoldPuzzle, GoldState> } 
               >
                 {item?.icon && <LightImage src={item.icon} alt="" width={56} height={56} className="size-12 rounded-full sm:size-14" />}
                 <span className="text-xs font-semibold leading-tight text-chalk-100 sm:text-sm">{item?.name ?? slug}</span>
-                {done && <span className="text-xs tabular-nums text-gold-400">{format.format(price)}</span>}
+                {(done || paid.has(slug)) && <span className="text-xs tabular-nums text-gold-400">{format.format(price)}</span>}
               </button>
             </li>
           );
@@ -110,7 +113,7 @@ function Board({ game, items }: { game: DailyGame<ExactGoldPuzzle, GoldState> } 
       )}
 
       <p aria-live="polite" className="sr-only">
-        {attempts.length > 0 && verdict(attempts.at(-1)!)}
+        {attempts.length > 0 && `${verdict(attempts.at(-1)!)} · ${right(attempts.at(-1)!)}`}
       </p>
       {attempts.length > 0 && (
         <ol aria-label={t("pages.exactGold.attempts")} className="mt-5 max-w-xl space-y-2">
@@ -125,8 +128,11 @@ function Board({ game, items }: { game: DailyGame<ExactGoldPuzzle, GoldState> } 
                     ) : null,
                   )}
                 </span>
-                <span className={cn("text-sm font-semibold tabular-nums", gap === 0 ? "text-emerald-400" : gap > 0 ? "text-red-400" : "text-azure-400")}>
-                  {verdict(attempt)}
+                <span className="min-w-0">
+                  <span className={cn("block text-sm font-semibold tabular-nums", gap === 0 ? "text-emerald-400" : gap > 0 ? "text-red-400" : "text-azure-400")}>
+                    {verdict(attempt)}
+                  </span>
+                  {gap !== 0 && <span className="block text-xs tabular-nums text-chalk-400">{right(attempt)}</span>}
                 </span>
               </li>
             );
@@ -140,7 +146,7 @@ function Board({ game, items }: { game: DailyGame<ExactGoldPuzzle, GoldState> } 
           won={won}
           title={t(won ? "pages.exactGold.won" : "pages.exactGold.lost")}
           shareTitle={`${won ? attempts.length : "X"}/${GOLD_ATTEMPTS}`}
-          rows={[goldRow(puzzle, attempts)]}
+          rows={goldRows(puzzle, attempts)}
         />
       )}
     </div>

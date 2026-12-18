@@ -5,7 +5,7 @@ import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from "node:cr
  * own expiry.
  */
 
-export type Purpose = "session" | "oauth" | "gameToken" | "roleConnection";
+export type Purpose = "session" | "oauth" | "gameToken" | "roleConnection" | "webhook";
 
 const keyOf = (secret: string, purpose: Purpose) =>
   Buffer.from(hkdfSync("sha256", secret, "mlbbdex-bot", `cookie:${purpose}`, 32));
