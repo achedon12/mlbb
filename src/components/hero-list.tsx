@@ -147,8 +147,9 @@ export function HeroList({
                 key={`${role}-${lane}-${sort}-${view.page}`}
                 className="grid grid-cols-2 gap-2.5 motion-safe:animate-[rise-in_0.35s_ease-out_both] min-[560px]:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
               >
-                {slice.map((h, i) => (
-                  <HeroCard key={h.slug} hero={h} priority={i < 6} />
+                {/* No preload: on a phone the grid sits below the poster, whose art is the LCP. */}
+                {slice.map((h) => (
+                  <HeroCard key={h.slug} hero={h} />
                 ))}
               </div>
             ) : (

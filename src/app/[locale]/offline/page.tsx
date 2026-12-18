@@ -3,6 +3,7 @@ import { metaLocales } from "@/i18n/seo";
 import Link from "@/components/link";
 import { WifiOff } from "lucide-react";
 import { DexScreen } from "@/components/dex-screen";
+import { OfflineHeroes } from "@/components/offline-heroes";
 import type { Locale } from "@/i18n/config";
 import { createT } from "@/i18n/translations";
 
@@ -29,6 +30,8 @@ export default async function OfflinePage({ params }: { params: Promise<{ locale
           {t("pages.offline.home")}
         </Link>
       }
-    />
+    >
+      <OfflineHeroes locale={locale} label={t("pages.offline.heroes")} />
+    </DexScreen>
   );
 }

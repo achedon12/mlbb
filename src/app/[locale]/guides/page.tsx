@@ -58,7 +58,7 @@ export default async function GuidesPage({ params }: Params) {
               <span className="sr-only">{t("pages.guides.nGuides", { n: list.length })}</span>
             </p>
           </div>
-          <Dex pose="carte" height={210} priority className="mx-auto hidden sm:inline-block lg:mx-0" />
+          <Dex pose="carte" height={210} className="mx-auto hidden sm:inline-block lg:mx-0" />
         </div>
         <div aria-hidden className="eclat-rule" />
       </div>
