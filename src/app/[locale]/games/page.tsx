@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArcadeCard } from "@/components/arcade-card";
+import { DailySummary } from "@/components/daily-summary";
 import { DiscordInvite } from "@/components/discord-invite";
 import { ToolHeader } from "@/components/tool-header";
 import type { Locale } from "@/i18n/config";
@@ -65,6 +66,9 @@ export default async function GamesPage({ params }: Params) {
             ))}
           </ul>
         </section>
+
+        {/* Below the list: filled in after loading, it would push the games down. */}
+        <DailySummary />
 
         <section aria-labelledby="games-rules" className="max-w-3xl">
           <h2 id="games-rules" className={h2}>
