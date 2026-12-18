@@ -1418,7 +1418,7 @@
       },
       "exactGold": {
         "title": "Bourse pleine : devinez le prix des objets Mobile Legends",
-        "description": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets."
+        "description": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en cinq essais. Un jeu d'une minute pour retenir le prix des objets."
       },
       "games": {
         "title": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
@@ -5816,9 +5816,9 @@
     "exactGold": {
       "lead": "Choisissez trois objets qui coûtent exactement l'or du jour. Les prix sont cachés : à vous de vous en souvenir, ou de les déduire.",
       "rule1": "Touchez trois objets, puis payez : leur total doit tomber pile sur le budget.",
-      "rule2": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
-      "rule3": "Vous avez quatre essais, et un seul trio est juste.",
-      "rule4": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
+      "rule2": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins, et combien des trois objets sont justes.",
+      "rule3": "Vous avez cinq essais, et un seul trio est juste.",
+      "rule4": "Les prix sont ceux de la boutique du jeu. Le prix d'un objet déjà payé s'affiche sur le comptoir ; tous s'affichent à la fin.",
       "q1": "D'où viennent les prix des objets ?",
       "a1": "De la base d'objets de MLBBDex, relue chaque semaine. La partie du jour garde ses prix même si un patch sort entre-temps.",
       "q2": "Une astuce pour trouver en moins d'essais ?",
@@ -5834,6 +5834,7 @@
       "over": "{n} or de trop",
       "under": "Il manque {n} or",
       "exact": "Compte exact",
+      "right": "Objets justes : {n} sur {max}",
       "attempts": "Vos essais",
       "won": "Compte exact !",
       "lost": "Bourse vide"
@@ -5850,7 +5851,42 @@
       "backingUp": "Sauvegarde en cours…",
       "backedUp": "Sauvegarde terminée.",
       "backupBusy": "Une sauvegarde est déjà en cours.",
-      "backupFailed": "La sauvegarde a échoué : voir le journal."
+      "backupFailed": "La sauvegarde a échoué : voir le journal.",
+      "report": {
+        "title": "Rapport hebdomadaire sur Discord",
+        "lead": "Chaque lundi vers 8 h (heure de Paris), les chiffres de la semaine passée, comparés à ceux de la semaine d'avant, partent vers le webhook Discord choisi : audience, pages, jeux du jour, clics vers le Discord et serveurs du bot. Le rapport est rédigé en français.",
+        "saved": "Webhook enregistré : …{tail}",
+        "none": "Aucun webhook enregistré.",
+        "url": "Adresse du webhook Discord",
+        "replace": "Nouveau webhook (vide : on garde l'actuel)",
+        "help": "L'adresse donnée par Discord (paramètres du salon, Intégrations, Webhooks). Elle est chiffrée et ne s'affiche plus jamais en entier.",
+        "enabled": "Envoyer le rapport chaque lundi",
+        "save": "Enregistrer",
+        "test": "Envoyer un test",
+        "send": "Envoyer le rapport maintenant",
+        "clear": "Supprimer le webhook",
+        "busy": {
+          "save": "Enregistrement…",
+          "clear": "Suppression…",
+          "test": "Envoi du test…",
+          "send": "Envoi du rapport…"
+        },
+        "done": {
+          "save": "Réglages enregistrés.",
+          "clear": "Webhook supprimé.",
+          "test": "Message de test envoyé.",
+          "send": "Rapport envoyé."
+        },
+        "errors": {
+          "invalid": "Cette adresse n'est pas un webhook Discord.",
+          "missing": "Enregistrez d'abord un webhook.",
+          "running": "Un envoi est déjà en cours.",
+          "failed": "L'envoi a échoué : la dernière erreur s'affiche au-dessus après rechargement."
+        },
+        "lastWeek": "Dernière semaine envoyée (lundi)",
+        "lastSent": "Dernier envoi",
+        "lastError": "Dernière erreur"
+      }
     },
     "admin": {
       "title": "Administration du site",
@@ -5868,7 +5904,8 @@
           "pages": "Pages",
           "events": "Événements",
           "api": "API publique",
-          "community": "Communauté"
+          "community": "Communauté",
+          "reports": "Rapport hebdo"
         },
         "bot": {
           "overview": "Vue d'ensemble",
@@ -7798,8 +7835,23 @@
     "mlbbdleOne": "Encore une énigme MLBBdle aujourd'hui",
     "allDone": "Tous les jeux du jour sont faits. À demain !",
     "streak": "{n} jours d'affilée sur les jeux du jour",
+    "streak1": "Série lancée : revenez demain pour la prolonger",
     "game": "{game} : pas encore joué aujourd'hui",
     "play": "Jouer"
+  },
+  "dailySummary": {
+    "title": "Votre journée de jeux",
+    "count": "{n} sur {max} jeux du jour faits",
+    "streak": "Jours d'affilée : {n}",
+    "best": "Record : {n}",
+    "noStreak": "Pas de série en cours",
+    "hint": "La série avance chaque jour où vous finissez au moins un des jeux du jour, n'importe lequel.",
+    "share": "Partager ma journée",
+    "copied": "Résumé copié : collez-le où vous voulez.",
+    "shared": "Résumé partagé.",
+    "error": "Je n'ai pas pu copier le résumé.",
+    "done": "fait",
+    "todo": "pas encore joué"
   },
   "comeback": {
     "title": "Depuis votre dernière visite, le {date}",

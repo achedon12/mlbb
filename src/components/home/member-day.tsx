@@ -8,7 +8,7 @@ import { RankBadge } from "@/components/rank-badge";
 import { useT } from "@/i18n/provider";
 import { celestialLevel } from "@/lib/account-level";
 import { trackEvent } from "@/lib/analytics";
-import { DAILY_NAV_KEY, dayState, leftToday, readDayStats, type DayState } from "@/lib/member-day";
+import { DAILY_NAV_KEY, leftToday, readDay, type DayState } from "@/lib/member-day";
 import { SYNCED_EVENT } from "@/lib/progress-signal";
 import { dayUtc } from "@/lib/quiz";
 import { readableRank } from "@/lib/ranks";
@@ -28,7 +28,7 @@ export function MemberDay() {
     void readSession().then((s) => {
       if (live && signedIn(s)) setSession(s);
     });
-    const update = () => setToday(dayState(readDayStats(), dayUtc(new Date())));
+    const update = () => setToday(readDay(dayUtc(new Date())));
     const first = setTimeout(update, 0);
     // The account may bring a game played on another device.
     window.addEventListener(SYNCED_EVENT, update);

@@ -7813,8 +7813,8 @@
       "text": "Exact Gold: the Mobile Legends item price game"
     },
     "pages.seo.exactGold.description": {
-      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets.",
-      "text": "Find the three MLBB items that cost exactly the day's gold, prices hidden, in four tries. A one-minute daily game to learn Mobile Legends item prices."
+      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en cinq essais. Un jeu d'une minute pour retenir le prix des objets.",
+      "text": "Find the three MLBB items that cost exactly the day's gold, prices hidden, in five tries. A one-minute daily game to learn Mobile Legends item prices."
     },
     "pages.seo.games.title": {
       "fr": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
@@ -8125,16 +8125,16 @@
       "text": "Tap three items, then pay: their total must land exactly on the budget."
     },
     "pages.exactGold.rule2": {
-      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
-      "text": "After each try, the game tells how much gold you are over or short."
+      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins, et combien des trois objets sont justes.",
+      "text": "After each try, the game tells how much gold you are over or short, and how many of the three items are right."
     },
     "pages.exactGold.rule3": {
-      "fr": "Vous avez quatre essais, et un seul trio est juste.",
-      "text": "You have four tries, and only one trio is right."
+      "fr": "Vous avez cinq essais, et un seul trio est juste.",
+      "text": "You have five tries, and only one trio is right."
     },
     "pages.exactGold.rule4": {
-      "fr": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
-      "text": "Prices are those of the in-game shop; they are shown at the end."
+      "fr": "Les prix sont ceux de la boutique du jeu. Le prix d'un objet déjà payé s'affiche sur le comptoir ; tous s'affichent à la fin.",
+      "text": "Prices are those of the in-game shop. An item's price shows on the counter once you have paid for it; all of them show at the end."
     },
     "pages.exactGold.q1": {
       "fr": "D'où viennent les prix des objets ?",
@@ -9671,6 +9671,174 @@
     "pages.discordCard.linkedRole.joinFailed": {
       "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
       "text": "We could not add you to the MLBBDex Discord server. Try again in a moment, or join it with the invite."
+    },
+    "pages.exactGold.right": {
+      "fr": "Objets justes : {n} sur {max}",
+      "text": "Right items: {n} of {max}"
+    },
+    "dailyNext.streak1": {
+      "fr": "Série lancée : revenez demain pour la prolonger",
+      "text": "Streak started: come back tomorrow to keep it going"
+    },
+    "dailySummary.title": {
+      "fr": "Votre journée de jeux",
+      "text": "Your games today"
+    },
+    "dailySummary.count": {
+      "fr": "{n} sur {max} jeux du jour faits",
+      "text": "{n} of {max} daily games done"
+    },
+    "dailySummary.streak": {
+      "fr": "Jours d'affilée : {n}",
+      "text": "Day streak: {n}"
+    },
+    "dailySummary.best": {
+      "fr": "Record : {n}",
+      "text": "Best: {n}"
+    },
+    "dailySummary.noStreak": {
+      "fr": "Pas de série en cours",
+      "text": "No streak going"
+    },
+    "dailySummary.hint": {
+      "fr": "La série avance chaque jour où vous finissez au moins un des jeux du jour, n'importe lequel.",
+      "text": "The streak grows on every day you finish at least one of the daily games, any of them."
+    },
+    "dailySummary.share": {
+      "fr": "Partager ma journée",
+      "text": "Share my day"
+    },
+    "dailySummary.copied": {
+      "fr": "Résumé copié : collez-le où vous voulez.",
+      "text": "Summary copied: paste it wherever you like."
+    },
+    "dailySummary.shared": {
+      "fr": "Résumé partagé.",
+      "text": "Summary shared."
+    },
+    "dailySummary.error": {
+      "fr": "Je n'ai pas pu copier le résumé.",
+      "text": "I couldn't copy the summary."
+    },
+    "dailySummary.done": {
+      "fr": "fait",
+      "text": "done"
+    },
+    "dailySummary.todo": {
+      "fr": "pas encore joué",
+      "text": "not played yet"
+    },
+    "pages.admin.nav.site.reports": {
+      "fr": "Rapport hebdo",
+      "text": "Weekly report"
+    },
+    "pages.adminUI.report.title": {
+      "fr": "Rapport hebdomadaire sur Discord",
+      "text": "Weekly report on Discord"
+    },
+    "pages.adminUI.report.lead": {
+      "fr": "Chaque lundi vers 8 h (heure de Paris), les chiffres de la semaine passée, comparés à ceux de la semaine d'avant, partent vers le webhook Discord choisi : audience, pages, jeux du jour, clics vers le Discord et serveurs du bot. Le rapport est rédigé en français.",
+      "text": "Every Monday around 8 am (Paris time), last week's figures, compared with the week before, go to the chosen Discord webhook: audience, pages, daily games, clicks to the Discord and the bot's servers. The report is written in French."
+    },
+    "pages.adminUI.report.saved": {
+      "fr": "Webhook enregistré : …{tail}",
+      "text": "Saved webhook: …{tail}"
+    },
+    "pages.adminUI.report.none": {
+      "fr": "Aucun webhook enregistré.",
+      "text": "No webhook saved."
+    },
+    "pages.adminUI.report.url": {
+      "fr": "Adresse du webhook Discord",
+      "text": "Discord webhook address"
+    },
+    "pages.adminUI.report.replace": {
+      "fr": "Nouveau webhook (vide : on garde l'actuel)",
+      "text": "New webhook (empty: the current one is kept)"
+    },
+    "pages.adminUI.report.help": {
+      "fr": "L'adresse donnée par Discord (paramètres du salon, Intégrations, Webhooks). Elle est chiffrée et ne s'affiche plus jamais en entier.",
+      "text": "The address Discord gives (channel settings, Integrations, Webhooks). It is encrypted and never shown in full again."
+    },
+    "pages.adminUI.report.enabled": {
+      "fr": "Envoyer le rapport chaque lundi",
+      "text": "Send the report every Monday"
+    },
+    "pages.adminUI.report.save": {
+      "fr": "Enregistrer",
+      "text": "Save"
+    },
+    "pages.adminUI.report.test": {
+      "fr": "Envoyer un test",
+      "text": "Send a test"
+    },
+    "pages.adminUI.report.send": {
+      "fr": "Envoyer le rapport maintenant",
+      "text": "Send the report now"
+    },
+    "pages.adminUI.report.clear": {
+      "fr": "Supprimer le webhook",
+      "text": "Remove the webhook"
+    },
+    "pages.adminUI.report.busy.save": {
+      "fr": "Enregistrement…",
+      "text": "Saving…"
+    },
+    "pages.adminUI.report.busy.clear": {
+      "fr": "Suppression…",
+      "text": "Removing…"
+    },
+    "pages.adminUI.report.busy.test": {
+      "fr": "Envoi du test…",
+      "text": "Sending the test…"
+    },
+    "pages.adminUI.report.busy.send": {
+      "fr": "Envoi du rapport…",
+      "text": "Sending the report…"
+    },
+    "pages.adminUI.report.done.save": {
+      "fr": "Réglages enregistrés.",
+      "text": "Settings saved."
+    },
+    "pages.adminUI.report.done.clear": {
+      "fr": "Webhook supprimé.",
+      "text": "Webhook removed."
+    },
+    "pages.adminUI.report.done.test": {
+      "fr": "Message de test envoyé.",
+      "text": "Test message sent."
+    },
+    "pages.adminUI.report.done.send": {
+      "fr": "Rapport envoyé.",
+      "text": "Report sent."
+    },
+    "pages.adminUI.report.errors.invalid": {
+      "fr": "Cette adresse n'est pas un webhook Discord.",
+      "text": "This address is not a Discord webhook."
+    },
+    "pages.adminUI.report.errors.missing": {
+      "fr": "Enregistrez d'abord un webhook.",
+      "text": "Save a webhook first."
+    },
+    "pages.adminUI.report.errors.running": {
+      "fr": "Un envoi est déjà en cours.",
+      "text": "A send is already in progress."
+    },
+    "pages.adminUI.report.errors.failed": {
+      "fr": "L'envoi a échoué : la dernière erreur s'affiche au-dessus après rechargement.",
+      "text": "The send failed: the last error shows above after a reload."
+    },
+    "pages.adminUI.report.lastWeek": {
+      "fr": "Dernière semaine envoyée (lundi)",
+      "text": "Last week sent (Monday)"
+    },
+    "pages.adminUI.report.lastSent": {
+      "fr": "Dernier envoi",
+      "text": "Last sent"
+    },
+    "pages.adminUI.report.lastError": {
+      "fr": "Dernière erreur",
+      "text": "Last error"
     }
   },
   "es": {
@@ -14475,8 +14643,8 @@
       "text": "Exact Gold: adivina el precio de los objetos de Mobile Legends"
     },
     "pages.seo.exactGold.description": {
-      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets.",
-      "text": "Encuentra los tres objetos de MLBB que cuestan justo el oro del día, con precios ocultos y cuatro intentos. Un minuto al día para aprender los precios."
+      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en cinq essais. Un jeu d'une minute pour retenir le prix des objets.",
+      "text": "Encuentra los tres objetos de MLBB que cuestan justo el oro del día, con precios ocultos y cinco intentos. Un minuto al día para aprender los precios."
     },
     "pages.seo.games.title": {
       "fr": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
@@ -14787,16 +14955,16 @@
       "text": "Toca tres objetos y paga: el total debe coincidir con el presupuesto."
     },
     "pages.exactGold.rule2": {
-      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
-      "text": "Tras cada intento, el juego indica cuánto oro sobra o falta."
+      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins, et combien des trois objets sont justes.",
+      "text": "Tras cada intento, el juego indica cuánto oro sobra o falta, y cuántos de los tres objetos son correctos."
     },
     "pages.exactGold.rule3": {
-      "fr": "Vous avez quatre essais, et un seul trio est juste.",
-      "text": "Tienes cuatro intentos y solo un trío es correcto."
+      "fr": "Vous avez cinq essais, et un seul trio est juste.",
+      "text": "Tienes cinco intentos y solo un trío es correcto."
     },
     "pages.exactGold.rule4": {
-      "fr": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
-      "text": "Los precios son los de la tienda del juego; se muestran al final."
+      "fr": "Les prix sont ceux de la boutique du jeu. Le prix d'un objet déjà payé s'affiche sur le comptoir ; tous s'affichent à la fin.",
+      "text": "Los precios son los de la tienda del juego. El precio de un objeto ya pagado aparece en el mostrador; todos se muestran al final."
     },
     "pages.exactGold.q1": {
       "fr": "D'où viennent les prix des objets ?",
@@ -15421,6 +15589,174 @@
     "pages.discordCard.linkedRole.joinFailed": {
       "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
       "text": "No pudimos añadirte al servidor de Discord de MLBBDex. Vuelve a intentarlo en un momento o únete con la invitación."
+    },
+    "pages.exactGold.right": {
+      "fr": "Objets justes : {n} sur {max}",
+      "text": "Objetos correctos: {n} de {max}"
+    },
+    "dailyNext.streak1": {
+      "fr": "Série lancée : revenez demain pour la prolonger",
+      "text": "Racha iniciada: vuelve mañana para mantenerla"
+    },
+    "dailySummary.title": {
+      "fr": "Votre journée de jeux",
+      "text": "Tus juegos de hoy"
+    },
+    "dailySummary.count": {
+      "fr": "{n} sur {max} jeux du jour faits",
+      "text": "{n} de {max} juegos del día hechos"
+    },
+    "dailySummary.streak": {
+      "fr": "Jours d'affilée : {n}",
+      "text": "Días seguidos: {n}"
+    },
+    "dailySummary.best": {
+      "fr": "Record : {n}",
+      "text": "Récord: {n}"
+    },
+    "dailySummary.noStreak": {
+      "fr": "Pas de série en cours",
+      "text": "Sin racha en curso"
+    },
+    "dailySummary.hint": {
+      "fr": "La série avance chaque jour où vous finissez au moins un des jeux du jour, n'importe lequel.",
+      "text": "La racha avanza cada día en que terminas al menos uno de los juegos del día, el que sea."
+    },
+    "dailySummary.share": {
+      "fr": "Partager ma journée",
+      "text": "Compartir mi día"
+    },
+    "dailySummary.copied": {
+      "fr": "Résumé copié : collez-le où vous voulez.",
+      "text": "Resumen copiado: pégalo donde quieras."
+    },
+    "dailySummary.shared": {
+      "fr": "Résumé partagé.",
+      "text": "Resumen compartido."
+    },
+    "dailySummary.error": {
+      "fr": "Je n'ai pas pu copier le résumé.",
+      "text": "No he podido copiar el resumen."
+    },
+    "dailySummary.done": {
+      "fr": "fait",
+      "text": "hecho"
+    },
+    "dailySummary.todo": {
+      "fr": "pas encore joué",
+      "text": "aún sin jugar"
+    },
+    "pages.admin.nav.site.reports": {
+      "fr": "Rapport hebdo",
+      "text": "Informe semanal"
+    },
+    "pages.adminUI.report.title": {
+      "fr": "Rapport hebdomadaire sur Discord",
+      "text": "Informe semanal en Discord"
+    },
+    "pages.adminUI.report.lead": {
+      "fr": "Chaque lundi vers 8 h (heure de Paris), les chiffres de la semaine passée, comparés à ceux de la semaine d'avant, partent vers le webhook Discord choisi : audience, pages, jeux du jour, clics vers le Discord et serveurs du bot. Le rapport est rédigé en français.",
+      "text": "Cada lunes hacia las 8 h (hora de París), las cifras de la semana pasada, comparadas con la anterior, se envían al webhook de Discord elegido: audiencia, páginas, juegos del día, clics hacia el Discord y servidores del bot. El informe está en francés."
+    },
+    "pages.adminUI.report.saved": {
+      "fr": "Webhook enregistré : …{tail}",
+      "text": "Webhook guardado: …{tail}"
+    },
+    "pages.adminUI.report.none": {
+      "fr": "Aucun webhook enregistré.",
+      "text": "Ningún webhook guardado."
+    },
+    "pages.adminUI.report.url": {
+      "fr": "Adresse du webhook Discord",
+      "text": "Dirección del webhook de Discord"
+    },
+    "pages.adminUI.report.replace": {
+      "fr": "Nouveau webhook (vide : on garde l'actuel)",
+      "text": "Nuevo webhook (vacío: se mantiene el actual)"
+    },
+    "pages.adminUI.report.help": {
+      "fr": "L'adresse donnée par Discord (paramètres du salon, Intégrations, Webhooks). Elle est chiffrée et ne s'affiche plus jamais en entier.",
+      "text": "La dirección que da Discord (ajustes del canal, Integraciones, Webhooks). Se cifra y nunca vuelve a mostrarse entera."
+    },
+    "pages.adminUI.report.enabled": {
+      "fr": "Envoyer le rapport chaque lundi",
+      "text": "Enviar el informe cada lunes"
+    },
+    "pages.adminUI.report.save": {
+      "fr": "Enregistrer",
+      "text": "Guardar"
+    },
+    "pages.adminUI.report.test": {
+      "fr": "Envoyer un test",
+      "text": "Enviar una prueba"
+    },
+    "pages.adminUI.report.send": {
+      "fr": "Envoyer le rapport maintenant",
+      "text": "Enviar el informe ahora"
+    },
+    "pages.adminUI.report.clear": {
+      "fr": "Supprimer le webhook",
+      "text": "Eliminar el webhook"
+    },
+    "pages.adminUI.report.busy.save": {
+      "fr": "Enregistrement…",
+      "text": "Guardando…"
+    },
+    "pages.adminUI.report.busy.clear": {
+      "fr": "Suppression…",
+      "text": "Eliminando…"
+    },
+    "pages.adminUI.report.busy.test": {
+      "fr": "Envoi du test…",
+      "text": "Enviando la prueba…"
+    },
+    "pages.adminUI.report.busy.send": {
+      "fr": "Envoi du rapport…",
+      "text": "Enviando el informe…"
+    },
+    "pages.adminUI.report.done.save": {
+      "fr": "Réglages enregistrés.",
+      "text": "Ajustes guardados."
+    },
+    "pages.adminUI.report.done.clear": {
+      "fr": "Webhook supprimé.",
+      "text": "Webhook eliminado."
+    },
+    "pages.adminUI.report.done.test": {
+      "fr": "Message de test envoyé.",
+      "text": "Mensaje de prueba enviado."
+    },
+    "pages.adminUI.report.done.send": {
+      "fr": "Rapport envoyé.",
+      "text": "Informe enviado."
+    },
+    "pages.adminUI.report.errors.invalid": {
+      "fr": "Cette adresse n'est pas un webhook Discord.",
+      "text": "Esta dirección no es un webhook de Discord."
+    },
+    "pages.adminUI.report.errors.missing": {
+      "fr": "Enregistrez d'abord un webhook.",
+      "text": "Guarda primero un webhook."
+    },
+    "pages.adminUI.report.errors.running": {
+      "fr": "Un envoi est déjà en cours.",
+      "text": "Ya hay un envío en curso."
+    },
+    "pages.adminUI.report.errors.failed": {
+      "fr": "L'envoi a échoué : la dernière erreur s'affiche au-dessus après rechargement.",
+      "text": "El envío ha fallado: el último error aparece arriba tras recargar."
+    },
+    "pages.adminUI.report.lastWeek": {
+      "fr": "Dernière semaine envoyée (lundi)",
+      "text": "Última semana enviada (lunes)"
+    },
+    "pages.adminUI.report.lastSent": {
+      "fr": "Dernier envoi",
+      "text": "Último envío"
+    },
+    "pages.adminUI.report.lastError": {
+      "fr": "Dernière erreur",
+      "text": "Último error"
     }
   },
   "id": {
@@ -22345,8 +22681,8 @@
       "text": "Exact Gold: tebak harga item Mobile Legends"
     },
     "pages.seo.exactGold.description": {
-      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets.",
-      "text": "Temukan tiga item MLBB yang harganya pas dengan gold hari ini, harga disembunyikan, empat percobaan. Satu menit sehari untuk hafal harga item."
+      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en cinq essais. Un jeu d'une minute pour retenir le prix des objets.",
+      "text": "Temukan tiga item MLBB yang harganya pas dengan gold hari ini, harga disembunyikan, lima percobaan. Satu menit sehari untuk hafal harga item."
     },
     "pages.seo.games.title": {
       "fr": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
@@ -22657,16 +22993,16 @@
       "text": "Ketuk tiga item, lalu bayar: totalnya harus tepat sama dengan anggaran."
     },
     "pages.exactGold.rule2": {
-      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
-      "text": "Setelah setiap percobaan, game memberi tahu kelebihan atau kekurangan gold."
+      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins, et combien des trois objets sont justes.",
+      "text": "Setelah setiap percobaan, game memberi tahu kelebihan atau kekurangan gold, dan berapa dari tiga item yang benar."
     },
     "pages.exactGold.rule3": {
-      "fr": "Vous avez quatre essais, et un seul trio est juste.",
-      "text": "Kamu punya empat percobaan, dan hanya satu trio yang benar."
+      "fr": "Vous avez cinq essais, et un seul trio est juste.",
+      "text": "Kamu punya lima percobaan, dan hanya satu trio yang benar."
     },
     "pages.exactGold.rule4": {
-      "fr": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
-      "text": "Harga mengikuti toko di dalam game; ditampilkan di akhir."
+      "fr": "Les prix sont ceux de la boutique du jeu. Le prix d'un objet déjà payé s'affiche sur le comptoir ; tous s'affichent à la fin.",
+      "text": "Harga mengikuti toko di dalam game. Harga item yang sudah dibayar muncul di etalase; semuanya ditampilkan di akhir."
     },
     "pages.exactGold.q1": {
       "fr": "D'où viennent les prix des objets ?",
@@ -23307,6 +23643,174 @@
     "pages.discordCard.linkedRole.joinFailed": {
       "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
       "text": "Kami tidak bisa menambahkanmu ke server Discord MLBBDex. Coba lagi sebentar lagi, atau gabung lewat undangan."
+    },
+    "pages.exactGold.right": {
+      "fr": "Objets justes : {n} sur {max}",
+      "text": "Item benar: {n} dari {max}"
+    },
+    "dailyNext.streak1": {
+      "fr": "Série lancée : revenez demain pour la prolonger",
+      "text": "Streak dimulai: kembali besok untuk melanjutkannya"
+    },
+    "dailySummary.title": {
+      "fr": "Votre journée de jeux",
+      "text": "Game kamu hari ini"
+    },
+    "dailySummary.count": {
+      "fr": "{n} sur {max} jeux du jour faits",
+      "text": "{n} dari {max} game harian selesai"
+    },
+    "dailySummary.streak": {
+      "fr": "Jours d'affilée : {n}",
+      "text": "Hari beruntun: {n}"
+    },
+    "dailySummary.best": {
+      "fr": "Record : {n}",
+      "text": "Rekor: {n}"
+    },
+    "dailySummary.noStreak": {
+      "fr": "Pas de série en cours",
+      "text": "Belum ada streak berjalan"
+    },
+    "dailySummary.hint": {
+      "fr": "La série avance chaque jour où vous finissez au moins un des jeux du jour, n'importe lequel.",
+      "text": "Streak bertambah setiap hari kamu menyelesaikan setidaknya satu game harian, yang mana saja."
+    },
+    "dailySummary.share": {
+      "fr": "Partager ma journée",
+      "text": "Bagikan hariku"
+    },
+    "dailySummary.copied": {
+      "fr": "Résumé copié : collez-le où vous voulez.",
+      "text": "Ringkasan disalin: tempel di mana saja."
+    },
+    "dailySummary.shared": {
+      "fr": "Résumé partagé.",
+      "text": "Ringkasan dibagikan."
+    },
+    "dailySummary.error": {
+      "fr": "Je n'ai pas pu copier le résumé.",
+      "text": "Ringkasan tidak bisa disalin."
+    },
+    "dailySummary.done": {
+      "fr": "fait",
+      "text": "selesai"
+    },
+    "dailySummary.todo": {
+      "fr": "pas encore joué",
+      "text": "belum dimainkan"
+    },
+    "pages.admin.nav.site.reports": {
+      "fr": "Rapport hebdo",
+      "text": "Laporan mingguan"
+    },
+    "pages.adminUI.report.title": {
+      "fr": "Rapport hebdomadaire sur Discord",
+      "text": "Laporan mingguan di Discord"
+    },
+    "pages.adminUI.report.lead": {
+      "fr": "Chaque lundi vers 8 h (heure de Paris), les chiffres de la semaine passée, comparés à ceux de la semaine d'avant, partent vers le webhook Discord choisi : audience, pages, jeux du jour, clics vers le Discord et serveurs du bot. Le rapport est rédigé en français.",
+      "text": "Setiap Senin sekitar pukul 08.00 (waktu Paris), angka minggu lalu, dibandingkan dengan minggu sebelumnya, dikirim ke webhook Discord yang dipilih: audiens, halaman, game harian, klik ke Discord, dan server bot. Laporan ditulis dalam bahasa Prancis."
+    },
+    "pages.adminUI.report.saved": {
+      "fr": "Webhook enregistré : …{tail}",
+      "text": "Webhook tersimpan: …{tail}"
+    },
+    "pages.adminUI.report.none": {
+      "fr": "Aucun webhook enregistré.",
+      "text": "Belum ada webhook tersimpan."
+    },
+    "pages.adminUI.report.url": {
+      "fr": "Adresse du webhook Discord",
+      "text": "Alamat webhook Discord"
+    },
+    "pages.adminUI.report.replace": {
+      "fr": "Nouveau webhook (vide : on garde l'actuel)",
+      "text": "Webhook baru (kosong: yang sekarang tetap dipakai)"
+    },
+    "pages.adminUI.report.help": {
+      "fr": "L'adresse donnée par Discord (paramètres du salon, Intégrations, Webhooks). Elle est chiffrée et ne s'affiche plus jamais en entier.",
+      "text": "Alamat dari Discord (pengaturan channel, Integrasi, Webhook). Alamat ini dienkripsi dan tidak pernah ditampilkan utuh lagi."
+    },
+    "pages.adminUI.report.enabled": {
+      "fr": "Envoyer le rapport chaque lundi",
+      "text": "Kirim laporan setiap Senin"
+    },
+    "pages.adminUI.report.save": {
+      "fr": "Enregistrer",
+      "text": "Simpan"
+    },
+    "pages.adminUI.report.test": {
+      "fr": "Envoyer un test",
+      "text": "Kirim tes"
+    },
+    "pages.adminUI.report.send": {
+      "fr": "Envoyer le rapport maintenant",
+      "text": "Kirim laporan sekarang"
+    },
+    "pages.adminUI.report.clear": {
+      "fr": "Supprimer le webhook",
+      "text": "Hapus webhook"
+    },
+    "pages.adminUI.report.busy.save": {
+      "fr": "Enregistrement…",
+      "text": "Menyimpan…"
+    },
+    "pages.adminUI.report.busy.clear": {
+      "fr": "Suppression…",
+      "text": "Menghapus…"
+    },
+    "pages.adminUI.report.busy.test": {
+      "fr": "Envoi du test…",
+      "text": "Mengirim tes…"
+    },
+    "pages.adminUI.report.busy.send": {
+      "fr": "Envoi du rapport…",
+      "text": "Mengirim laporan…"
+    },
+    "pages.adminUI.report.done.save": {
+      "fr": "Réglages enregistrés.",
+      "text": "Pengaturan disimpan."
+    },
+    "pages.adminUI.report.done.clear": {
+      "fr": "Webhook supprimé.",
+      "text": "Webhook dihapus."
+    },
+    "pages.adminUI.report.done.test": {
+      "fr": "Message de test envoyé.",
+      "text": "Pesan tes terkirim."
+    },
+    "pages.adminUI.report.done.send": {
+      "fr": "Rapport envoyé.",
+      "text": "Laporan terkirim."
+    },
+    "pages.adminUI.report.errors.invalid": {
+      "fr": "Cette adresse n'est pas un webhook Discord.",
+      "text": "Alamat ini bukan webhook Discord."
+    },
+    "pages.adminUI.report.errors.missing": {
+      "fr": "Enregistrez d'abord un webhook.",
+      "text": "Simpan webhook terlebih dahulu."
+    },
+    "pages.adminUI.report.errors.running": {
+      "fr": "Un envoi est déjà en cours.",
+      "text": "Pengiriman sedang berlangsung."
+    },
+    "pages.adminUI.report.errors.failed": {
+      "fr": "L'envoi a échoué : la dernière erreur s'affiche au-dessus après rechargement.",
+      "text": "Pengiriman gagal: error terakhir muncul di atas setelah dimuat ulang."
+    },
+    "pages.adminUI.report.lastWeek": {
+      "fr": "Dernière semaine envoyée (lundi)",
+      "text": "Minggu terakhir terkirim (Senin)"
+    },
+    "pages.adminUI.report.lastSent": {
+      "fr": "Dernier envoi",
+      "text": "Terakhir dikirim"
+    },
+    "pages.adminUI.report.lastError": {
+      "fr": "Dernière erreur",
+      "text": "Error terakhir"
     }
   },
   "it": {
@@ -28115,8 +28619,8 @@
       "text": "Exact Gold: indovina i prezzi degli oggetti di Mobile Legends"
     },
     "pages.seo.exactGold.description": {
-      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets.",
-      "text": "Trova i tre oggetti MLBB che costano esattamente l'oro del giorno, prezzi nascosti, in quattro tentativi. Un minuto al giorno per imparare i prezzi."
+      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en cinq essais. Un jeu d'une minute pour retenir le prix des objets.",
+      "text": "Trova i tre oggetti MLBB che costano esattamente l'oro del giorno, prezzi nascosti, in cinque tentativi. Un minuto al giorno per imparare i prezzi."
     },
     "pages.seo.games.title": {
       "fr": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
@@ -28427,16 +28931,16 @@
       "text": "Tocca tre oggetti, poi paga: il totale deve coincidere con il budget."
     },
     "pages.exactGold.rule2": {
-      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
-      "text": "Dopo ogni tentativo il gioco dice quanto oro avanza o manca."
+      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins, et combien des trois objets sont justes.",
+      "text": "Dopo ogni tentativo il gioco dice quanto oro avanza o manca, e quanti dei tre oggetti sono giusti."
     },
     "pages.exactGold.rule3": {
-      "fr": "Vous avez quatre essais, et un seul trio est juste.",
-      "text": "Hai quattro tentativi e un solo trio è giusto."
+      "fr": "Vous avez cinq essais, et un seul trio est juste.",
+      "text": "Hai cinque tentativi e un solo trio è giusto."
     },
     "pages.exactGold.rule4": {
-      "fr": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
-      "text": "I prezzi sono quelli del negozio del gioco; compaiono alla fine."
+      "fr": "Les prix sont ceux de la boutique du jeu. Le prix d'un objet déjà payé s'affiche sur le comptoir ; tous s'affichent à la fin.",
+      "text": "I prezzi sono quelli del negozio del gioco. Il prezzo di un oggetto già pagato compare sul bancone; tutti compaiono alla fine."
     },
     "pages.exactGold.q1": {
       "fr": "D'où viennent les prix des objets ?",
@@ -29061,6 +29565,174 @@
     "pages.discordCard.linkedRole.joinFailed": {
       "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
       "text": "Non è stato possibile aggiungerti al server Discord di MLBBDex. Riprova tra poco, oppure entra con l'invito."
+    },
+    "pages.exactGold.right": {
+      "fr": "Objets justes : {n} sur {max}",
+      "text": "Oggetti giusti: {n} su {max}"
+    },
+    "dailyNext.streak1": {
+      "fr": "Série lancée : revenez demain pour la prolonger",
+      "text": "Serie avviata: torna domani per continuarla"
+    },
+    "dailySummary.title": {
+      "fr": "Votre journée de jeux",
+      "text": "La tua giornata di giochi"
+    },
+    "dailySummary.count": {
+      "fr": "{n} sur {max} jeux du jour faits",
+      "text": "{n} su {max} giochi del giorno fatti"
+    },
+    "dailySummary.streak": {
+      "fr": "Jours d'affilée : {n}",
+      "text": "Giorni di fila: {n}"
+    },
+    "dailySummary.best": {
+      "fr": "Record : {n}",
+      "text": "Record: {n}"
+    },
+    "dailySummary.noStreak": {
+      "fr": "Pas de série en cours",
+      "text": "Nessuna serie in corso"
+    },
+    "dailySummary.hint": {
+      "fr": "La série avance chaque jour où vous finissez au moins un des jeux du jour, n'importe lequel.",
+      "text": "La serie avanza ogni giorno in cui finisci almeno uno dei giochi del giorno, uno qualsiasi."
+    },
+    "dailySummary.share": {
+      "fr": "Partager ma journée",
+      "text": "Condividi la mia giornata"
+    },
+    "dailySummary.copied": {
+      "fr": "Résumé copié : collez-le où vous voulez.",
+      "text": "Riepilogo copiato: incollalo dove vuoi."
+    },
+    "dailySummary.shared": {
+      "fr": "Résumé partagé.",
+      "text": "Riepilogo condiviso."
+    },
+    "dailySummary.error": {
+      "fr": "Je n'ai pas pu copier le résumé.",
+      "text": "Non sono riuscito a copiare il riepilogo."
+    },
+    "dailySummary.done": {
+      "fr": "fait",
+      "text": "fatto"
+    },
+    "dailySummary.todo": {
+      "fr": "pas encore joué",
+      "text": "non ancora giocato"
+    },
+    "pages.admin.nav.site.reports": {
+      "fr": "Rapport hebdo",
+      "text": "Report settimanale"
+    },
+    "pages.adminUI.report.title": {
+      "fr": "Rapport hebdomadaire sur Discord",
+      "text": "Report settimanale su Discord"
+    },
+    "pages.adminUI.report.lead": {
+      "fr": "Chaque lundi vers 8 h (heure de Paris), les chiffres de la semaine passée, comparés à ceux de la semaine d'avant, partent vers le webhook Discord choisi : audience, pages, jeux du jour, clics vers le Discord et serveurs du bot. Le rapport est rédigé en français.",
+      "text": "Ogni lunedì verso le 8 (ora di Parigi), i numeri della settimana passata, confrontati con quella prima, partono verso il webhook Discord scelto: pubblico, pagine, giochi del giorno, clic verso il Discord e server del bot. Il report è scritto in francese."
+    },
+    "pages.adminUI.report.saved": {
+      "fr": "Webhook enregistré : …{tail}",
+      "text": "Webhook salvato: …{tail}"
+    },
+    "pages.adminUI.report.none": {
+      "fr": "Aucun webhook enregistré.",
+      "text": "Nessun webhook salvato."
+    },
+    "pages.adminUI.report.url": {
+      "fr": "Adresse du webhook Discord",
+      "text": "Indirizzo del webhook Discord"
+    },
+    "pages.adminUI.report.replace": {
+      "fr": "Nouveau webhook (vide : on garde l'actuel)",
+      "text": "Nuovo webhook (vuoto: si tiene quello attuale)"
+    },
+    "pages.adminUI.report.help": {
+      "fr": "L'adresse donnée par Discord (paramètres du salon, Intégrations, Webhooks). Elle est chiffrée et ne s'affiche plus jamais en entier.",
+      "text": "L'indirizzo fornito da Discord (impostazioni del canale, Integrazioni, Webhook). Viene cifrato e non viene mai più mostrato per intero."
+    },
+    "pages.adminUI.report.enabled": {
+      "fr": "Envoyer le rapport chaque lundi",
+      "text": "Invia il report ogni lunedì"
+    },
+    "pages.adminUI.report.save": {
+      "fr": "Enregistrer",
+      "text": "Salva"
+    },
+    "pages.adminUI.report.test": {
+      "fr": "Envoyer un test",
+      "text": "Invia un test"
+    },
+    "pages.adminUI.report.send": {
+      "fr": "Envoyer le rapport maintenant",
+      "text": "Invia il report ora"
+    },
+    "pages.adminUI.report.clear": {
+      "fr": "Supprimer le webhook",
+      "text": "Rimuovi il webhook"
+    },
+    "pages.adminUI.report.busy.save": {
+      "fr": "Enregistrement…",
+      "text": "Salvataggio…"
+    },
+    "pages.adminUI.report.busy.clear": {
+      "fr": "Suppression…",
+      "text": "Rimozione…"
+    },
+    "pages.adminUI.report.busy.test": {
+      "fr": "Envoi du test…",
+      "text": "Invio del test…"
+    },
+    "pages.adminUI.report.busy.send": {
+      "fr": "Envoi du rapport…",
+      "text": "Invio del report…"
+    },
+    "pages.adminUI.report.done.save": {
+      "fr": "Réglages enregistrés.",
+      "text": "Impostazioni salvate."
+    },
+    "pages.adminUI.report.done.clear": {
+      "fr": "Webhook supprimé.",
+      "text": "Webhook rimosso."
+    },
+    "pages.adminUI.report.done.test": {
+      "fr": "Message de test envoyé.",
+      "text": "Messaggio di test inviato."
+    },
+    "pages.adminUI.report.done.send": {
+      "fr": "Rapport envoyé.",
+      "text": "Report inviato."
+    },
+    "pages.adminUI.report.errors.invalid": {
+      "fr": "Cette adresse n'est pas un webhook Discord.",
+      "text": "Questo indirizzo non è un webhook Discord."
+    },
+    "pages.adminUI.report.errors.missing": {
+      "fr": "Enregistrez d'abord un webhook.",
+      "text": "Salva prima un webhook."
+    },
+    "pages.adminUI.report.errors.running": {
+      "fr": "Un envoi est déjà en cours.",
+      "text": "Un invio è già in corso."
+    },
+    "pages.adminUI.report.errors.failed": {
+      "fr": "L'envoi a échoué : la dernière erreur s'affiche au-dessus après rechargement.",
+      "text": "L'invio non è riuscito: l'ultimo errore compare sopra dopo il ricaricamento."
+    },
+    "pages.adminUI.report.lastWeek": {
+      "fr": "Dernière semaine envoyée (lundi)",
+      "text": "Ultima settimana inviata (lunedì)"
+    },
+    "pages.adminUI.report.lastSent": {
+      "fr": "Dernier envoi",
+      "text": "Ultimo invio"
+    },
+    "pages.adminUI.report.lastError": {
+      "fr": "Dernière erreur",
+      "text": "Ultimo errore"
     }
   },
   "fil": {
@@ -44241,8 +44913,8 @@
       "text": "Exact Gold: hulaan ang presyo ng Mobile Legends items"
     },
     "pages.seo.exactGold.description": {
-      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets.",
-      "text": "Hanapin ang tatlong MLBB item na sakto sa gold ng araw, nakatago ang presyo, apat na subok. Isang minuto araw-araw para matandaan ang presyo ng items."
+      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en cinq essais. Un jeu d'une minute pour retenir le prix des objets.",
+      "text": "Hanapin ang tatlong MLBB item na sakto sa gold ng araw, nakatago ang presyo, limang subok. Isang minuto araw-araw para matandaan ang presyo ng items."
     },
     "pages.seo.games.title": {
       "fr": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
@@ -44553,16 +45225,16 @@
       "text": "I-tap ang tatlong item, saka magbayad: dapat saktong-sakto ang kabuuan sa budget."
     },
     "pages.exactGold.rule2": {
-      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
-      "text": "Pagkatapos ng bawat subok, sinasabi ng laro kung ilang gold ang sobra o kulang."
+      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins, et combien des trois objets sont justes.",
+      "text": "Pagkatapos ng bawat subok, sinasabi ng laro kung ilang gold ang sobra o kulang, at ilan sa tatlong item ang tama."
     },
     "pages.exactGold.rule3": {
-      "fr": "Vous avez quatre essais, et un seul trio est juste.",
-      "text": "May apat na subok ka, at iisang trio lang ang tama."
+      "fr": "Vous avez cinq essais, et un seul trio est juste.",
+      "text": "May limang subok ka, at iisang trio lang ang tama."
     },
     "pages.exactGold.rule4": {
-      "fr": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
-      "text": "Presyo sa shop ng laro ang gamit; ipinapakita ito sa dulo."
+      "fr": "Les prix sont ceux de la boutique du jeu. Le prix d'un objet déjà payé s'affiche sur le comptoir ; tous s'affichent à la fin.",
+      "text": "Presyo sa shop ng laro ang gamit. Lumalabas sa counter ang presyo ng item na nabayaran mo na; lahat ay ipinapakita sa dulo."
     },
     "pages.exactGold.q1": {
       "fr": "D'où viennent les prix des objets ?",
@@ -45171,6 +45843,174 @@
     "pages.discordCard.linkedRole.joinFailed": {
       "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
       "text": "Hindi ka namin naidagdag sa MLBBDex Discord server. Subukan ulit mamaya, o sumali gamit ang invite."
+    },
+    "pages.exactGold.right": {
+      "fr": "Objets justes : {n} sur {max}",
+      "text": "Tamang item: {n} sa {max}"
+    },
+    "dailyNext.streak1": {
+      "fr": "Série lancée : revenez demain pour la prolonger",
+      "text": "Nagsimula ang streak: bumalik bukas para ituloy ito"
+    },
+    "dailySummary.title": {
+      "fr": "Votre journée de jeux",
+      "text": "Mga laro mo ngayong araw"
+    },
+    "dailySummary.count": {
+      "fr": "{n} sur {max} jeux du jour faits",
+      "text": "{n} sa {max} daily game ang tapos"
+    },
+    "dailySummary.streak": {
+      "fr": "Jours d'affilée : {n}",
+      "text": "Sunod-sunod na araw: {n}"
+    },
+    "dailySummary.best": {
+      "fr": "Record : {n}",
+      "text": "Rekord: {n}"
+    },
+    "dailySummary.noStreak": {
+      "fr": "Pas de série en cours",
+      "text": "Walang kasalukuyang streak"
+    },
+    "dailySummary.hint": {
+      "fr": "La série avance chaque jour où vous finissez au moins un des jeux du jour, n'importe lequel.",
+      "text": "Tumataas ang streak sa bawat araw na matapos mo ang kahit isa sa mga daily game, alinman dito."
+    },
+    "dailySummary.share": {
+      "fr": "Partager ma journée",
+      "text": "Ibahagi ang araw ko"
+    },
+    "dailySummary.copied": {
+      "fr": "Résumé copié : collez-le où vous voulez.",
+      "text": "Nakopya ang buod: i-paste ito kahit saan."
+    },
+    "dailySummary.shared": {
+      "fr": "Résumé partagé.",
+      "text": "Naibahagi ang buod."
+    },
+    "dailySummary.error": {
+      "fr": "Je n'ai pas pu copier le résumé.",
+      "text": "Hindi ko nakopya ang buod."
+    },
+    "dailySummary.done": {
+      "fr": "fait",
+      "text": "tapos na"
+    },
+    "dailySummary.todo": {
+      "fr": "pas encore joué",
+      "text": "hindi pa nalalaro"
+    },
+    "pages.admin.nav.site.reports": {
+      "fr": "Rapport hebdo",
+      "text": "Lingguhang ulat"
+    },
+    "pages.adminUI.report.title": {
+      "fr": "Rapport hebdomadaire sur Discord",
+      "text": "Lingguhang ulat sa Discord"
+    },
+    "pages.adminUI.report.lead": {
+      "fr": "Chaque lundi vers 8 h (heure de Paris), les chiffres de la semaine passée, comparés à ceux de la semaine d'avant, partent vers le webhook Discord choisi : audience, pages, jeux du jour, clics vers le Discord et serveurs du bot. Le rapport est rédigé en français.",
+      "text": "Tuwing Lunes bandang 8 am (oras sa Paris), ipinapadala sa napiling Discord webhook ang mga numero ng nakaraang linggo, kumpara sa linggo bago nito: audience, mga page, daily game, mga click papunta sa Discord at mga server ng bot. Nakasulat sa French ang ulat."
+    },
+    "pages.adminUI.report.saved": {
+      "fr": "Webhook enregistré : …{tail}",
+      "text": "Naka-save na webhook: …{tail}"
+    },
+    "pages.adminUI.report.none": {
+      "fr": "Aucun webhook enregistré.",
+      "text": "Walang naka-save na webhook."
+    },
+    "pages.adminUI.report.url": {
+      "fr": "Adresse du webhook Discord",
+      "text": "Address ng Discord webhook"
+    },
+    "pages.adminUI.report.replace": {
+      "fr": "Nouveau webhook (vide : on garde l'actuel)",
+      "text": "Bagong webhook (walang laman: mananatili ang kasalukuyan)"
+    },
+    "pages.adminUI.report.help": {
+      "fr": "L'adresse donnée par Discord (paramètres du salon, Intégrations, Webhooks). Elle est chiffrée et ne s'affiche plus jamais en entier.",
+      "text": "Ang address na ibinibigay ng Discord (settings ng channel, Integrations, Webhooks). Naka-encrypt ito at hindi na muling ipapakita nang buo."
+    },
+    "pages.adminUI.report.enabled": {
+      "fr": "Envoyer le rapport chaque lundi",
+      "text": "Ipadala ang ulat tuwing Lunes"
+    },
+    "pages.adminUI.report.save": {
+      "fr": "Enregistrer",
+      "text": "I-save"
+    },
+    "pages.adminUI.report.test": {
+      "fr": "Envoyer un test",
+      "text": "Magpadala ng test"
+    },
+    "pages.adminUI.report.send": {
+      "fr": "Envoyer le rapport maintenant",
+      "text": "Ipadala ang ulat ngayon"
+    },
+    "pages.adminUI.report.clear": {
+      "fr": "Supprimer le webhook",
+      "text": "Alisin ang webhook"
+    },
+    "pages.adminUI.report.busy.save": {
+      "fr": "Enregistrement…",
+      "text": "Sine-save…"
+    },
+    "pages.adminUI.report.busy.clear": {
+      "fr": "Suppression…",
+      "text": "Inaalis…"
+    },
+    "pages.adminUI.report.busy.test": {
+      "fr": "Envoi du test…",
+      "text": "Ipinapadala ang test…"
+    },
+    "pages.adminUI.report.busy.send": {
+      "fr": "Envoi du rapport…",
+      "text": "Ipinapadala ang ulat…"
+    },
+    "pages.adminUI.report.done.save": {
+      "fr": "Réglages enregistrés.",
+      "text": "Na-save ang settings."
+    },
+    "pages.adminUI.report.done.clear": {
+      "fr": "Webhook supprimé.",
+      "text": "Naalis ang webhook."
+    },
+    "pages.adminUI.report.done.test": {
+      "fr": "Message de test envoyé.",
+      "text": "Naipadala ang test message."
+    },
+    "pages.adminUI.report.done.send": {
+      "fr": "Rapport envoyé.",
+      "text": "Naipadala ang ulat."
+    },
+    "pages.adminUI.report.errors.invalid": {
+      "fr": "Cette adresse n'est pas un webhook Discord.",
+      "text": "Hindi Discord webhook ang address na ito."
+    },
+    "pages.adminUI.report.errors.missing": {
+      "fr": "Enregistrez d'abord un webhook.",
+      "text": "Mag-save muna ng webhook."
+    },
+    "pages.adminUI.report.errors.running": {
+      "fr": "Un envoi est déjà en cours.",
+      "text": "May ipinapadala na."
+    },
+    "pages.adminUI.report.errors.failed": {
+      "fr": "L'envoi a échoué : la dernière erreur s'affiche au-dessus après rechargement.",
+      "text": "Pumalya ang pagpapadala: lalabas sa itaas ang huling error pagkatapos mag-reload."
+    },
+    "pages.adminUI.report.lastWeek": {
+      "fr": "Dernière semaine envoyée (lundi)",
+      "text": "Huling linggong naipadala (Lunes)"
+    },
+    "pages.adminUI.report.lastSent": {
+      "fr": "Dernier envoi",
+      "text": "Huling pagpapadala"
+    },
+    "pages.adminUI.report.lastError": {
+      "fr": "Dernière erreur",
+      "text": "Huling error"
     }
   },
   "th": {
@@ -59235,8 +60075,8 @@
       "text": "Exact Gold: เกมทายราคาไอเทม Mobile Legends"
     },
     "pages.seo.exactGold.description": {
-      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets.",
-      "text": "หาไอเทม MLBB สามชิ้นที่ราคารวมเท่ากับทองของวันพอดี โดยซ่อนราคาไว้ มีสี่ครั้ง เกมหนึ่งนาทีต่อวันที่ช่วยให้จำราคาไอเทมได้"
+      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en cinq essais. Un jeu d'une minute pour retenir le prix des objets.",
+      "text": "หาไอเทม MLBB สามชิ้นที่ราคารวมเท่ากับทองของวันพอดี โดยซ่อนราคาไว้ มีห้าครั้ง เกมหนึ่งนาทีต่อวันที่ช่วยให้จำราคาไอเทมได้"
     },
     "pages.seo.games.title": {
       "fr": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
@@ -59547,16 +60387,16 @@
       "text": "แตะไอเทมสามชิ้นแล้วจ่ายเงิน ยอดรวมต้องเท่ากับงบพอดี"
     },
     "pages.exactGold.rule2": {
-      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
-      "text": "หลังแต่ละครั้ง เกมจะบอกว่าทองเกินหรือขาดเท่าไร"
+      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins, et combien des trois objets sont justes.",
+      "text": "หลังแต่ละครั้ง เกมจะบอกว่าทองเกินหรือขาดเท่าไร และไอเทมสามชิ้นนั้นถูกกี่ชิ้น"
     },
     "pages.exactGold.rule3": {
-      "fr": "Vous avez quatre essais, et un seul trio est juste.",
-      "text": "คุณมีสี่ครั้ง และมีเพียงชุดเดียวที่ถูก"
+      "fr": "Vous avez cinq essais, et un seul trio est juste.",
+      "text": "คุณมีห้าครั้ง และมีเพียงชุดเดียวที่ถูก"
     },
     "pages.exactGold.rule4": {
-      "fr": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
-      "text": "ราคาเป็นราคาในร้านค้าของเกม และจะแสดงเมื่อจบ"
+      "fr": "Les prix sont ceux de la boutique du jeu. Le prix d'un objet déjà payé s'affiche sur le comptoir ; tous s'affichent à la fin.",
+      "text": "ราคาเป็นราคาในร้านค้าของเกม ไอเทมที่จ่ายไปแล้วจะแสดงราคาบนเคาน์เตอร์ และทุกราคาจะแสดงเมื่อจบ"
     },
     "pages.exactGold.q1": {
       "fr": "D'où viennent les prix des objets ?",
@@ -60169,6 +61009,174 @@
     "pages.discordCard.linkedRole.joinFailed": {
       "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
       "text": "ไม่สามารถเพิ่มคุณเข้าเซิร์ฟเวอร์ Discord ของ MLBBDex ได้ ลองอีกครั้งในอีกสักครู่ หรือเข้าร่วมด้วยคำเชิญ"
+    },
+    "pages.exactGold.right": {
+      "fr": "Objets justes : {n} sur {max}",
+      "text": "ไอเทมที่ถูก: {n} จาก {max}"
+    },
+    "dailyNext.streak1": {
+      "fr": "Série lancée : revenez demain pour la prolonger",
+      "text": "เริ่มสถิติต่อเนื่องแล้ว กลับมาพรุ่งนี้เพื่อเล่นต่อ"
+    },
+    "dailySummary.title": {
+      "fr": "Votre journée de jeux",
+      "text": "เกมของคุณวันนี้"
+    },
+    "dailySummary.count": {
+      "fr": "{n} sur {max} jeux du jour faits",
+      "text": "เล่นเกมประจำวันแล้ว {n} จาก {max}"
+    },
+    "dailySummary.streak": {
+      "fr": "Jours d'affilée : {n}",
+      "text": "วันติดต่อกัน: {n}"
+    },
+    "dailySummary.best": {
+      "fr": "Record : {n}",
+      "text": "สถิติสูงสุด: {n}"
+    },
+    "dailySummary.noStreak": {
+      "fr": "Pas de série en cours",
+      "text": "ยังไม่มีสถิติต่อเนื่อง"
+    },
+    "dailySummary.hint": {
+      "fr": "La série avance chaque jour où vous finissez au moins un des jeux du jour, n'importe lequel.",
+      "text": "สถิติจะเพิ่มขึ้นทุกวันที่คุณเล่นเกมประจำวันจบอย่างน้อยหนึ่งเกม เกมไหนก็ได้"
+    },
+    "dailySummary.share": {
+      "fr": "Partager ma journée",
+      "text": "แชร์วันนี้ของฉัน"
+    },
+    "dailySummary.copied": {
+      "fr": "Résumé copié : collez-le où vous voulez.",
+      "text": "คัดลอกสรุปแล้ว วางได้ทุกที่ที่ต้องการ"
+    },
+    "dailySummary.shared": {
+      "fr": "Résumé partagé.",
+      "text": "แชร์สรุปแล้ว"
+    },
+    "dailySummary.error": {
+      "fr": "Je n'ai pas pu copier le résumé.",
+      "text": "คัดลอกสรุปไม่สำเร็จ"
+    },
+    "dailySummary.done": {
+      "fr": "fait",
+      "text": "เล่นแล้ว"
+    },
+    "dailySummary.todo": {
+      "fr": "pas encore joué",
+      "text": "ยังไม่ได้เล่น"
+    },
+    "pages.admin.nav.site.reports": {
+      "fr": "Rapport hebdo",
+      "text": "รายงานประจำสัปดาห์"
+    },
+    "pages.adminUI.report.title": {
+      "fr": "Rapport hebdomadaire sur Discord",
+      "text": "รายงานประจำสัปดาห์บน Discord"
+    },
+    "pages.adminUI.report.lead": {
+      "fr": "Chaque lundi vers 8 h (heure de Paris), les chiffres de la semaine passée, comparés à ceux de la semaine d'avant, partent vers le webhook Discord choisi : audience, pages, jeux du jour, clics vers le Discord et serveurs du bot. Le rapport est rédigé en français.",
+      "text": "ทุกวันจันทร์ราว 8 โมงเช้า (เวลาปารีส) ตัวเลขของสัปดาห์ที่แล้วเทียบกับสัปดาห์ก่อนหน้าจะถูกส่งไปยัง webhook ของ Discord ที่เลือก: ผู้เข้าชม หน้าเว็บ เกมประจำวัน คลิกไปยัง Discord และเซิร์ฟเวอร์ของบอท รายงานเขียนเป็นภาษาฝรั่งเศส"
+    },
+    "pages.adminUI.report.saved": {
+      "fr": "Webhook enregistré : …{tail}",
+      "text": "webhook ที่บันทึกไว้: …{tail}"
+    },
+    "pages.adminUI.report.none": {
+      "fr": "Aucun webhook enregistré.",
+      "text": "ยังไม่ได้บันทึก webhook"
+    },
+    "pages.adminUI.report.url": {
+      "fr": "Adresse du webhook Discord",
+      "text": "ที่อยู่ webhook ของ Discord"
+    },
+    "pages.adminUI.report.replace": {
+      "fr": "Nouveau webhook (vide : on garde l'actuel)",
+      "text": "webhook ใหม่ (เว้นว่าง: ใช้อันเดิม)"
+    },
+    "pages.adminUI.report.help": {
+      "fr": "L'adresse donnée par Discord (paramètres du salon, Intégrations, Webhooks). Elle est chiffrée et ne s'affiche plus jamais en entier.",
+      "text": "ที่อยู่ที่ Discord ให้มา (การตั้งค่าช่อง, การผสานรวม, Webhooks) จะถูกเข้ารหัสและไม่แสดงแบบเต็มอีก"
+    },
+    "pages.adminUI.report.enabled": {
+      "fr": "Envoyer le rapport chaque lundi",
+      "text": "ส่งรายงานทุกวันจันทร์"
+    },
+    "pages.adminUI.report.save": {
+      "fr": "Enregistrer",
+      "text": "บันทึก"
+    },
+    "pages.adminUI.report.test": {
+      "fr": "Envoyer un test",
+      "text": "ส่งข้อความทดสอบ"
+    },
+    "pages.adminUI.report.send": {
+      "fr": "Envoyer le rapport maintenant",
+      "text": "ส่งรายงานตอนนี้"
+    },
+    "pages.adminUI.report.clear": {
+      "fr": "Supprimer le webhook",
+      "text": "ลบ webhook"
+    },
+    "pages.adminUI.report.busy.save": {
+      "fr": "Enregistrement…",
+      "text": "กำลังบันทึก…"
+    },
+    "pages.adminUI.report.busy.clear": {
+      "fr": "Suppression…",
+      "text": "กำลังลบ…"
+    },
+    "pages.adminUI.report.busy.test": {
+      "fr": "Envoi du test…",
+      "text": "กำลังส่งข้อความทดสอบ…"
+    },
+    "pages.adminUI.report.busy.send": {
+      "fr": "Envoi du rapport…",
+      "text": "กำลังส่งรายงาน…"
+    },
+    "pages.adminUI.report.done.save": {
+      "fr": "Réglages enregistrés.",
+      "text": "บันทึกการตั้งค่าแล้ว"
+    },
+    "pages.adminUI.report.done.clear": {
+      "fr": "Webhook supprimé.",
+      "text": "ลบ webhook แล้ว"
+    },
+    "pages.adminUI.report.done.test": {
+      "fr": "Message de test envoyé.",
+      "text": "ส่งข้อความทดสอบแล้ว"
+    },
+    "pages.adminUI.report.done.send": {
+      "fr": "Rapport envoyé.",
+      "text": "ส่งรายงานแล้ว"
+    },
+    "pages.adminUI.report.errors.invalid": {
+      "fr": "Cette adresse n'est pas un webhook Discord.",
+      "text": "ที่อยู่นี้ไม่ใช่ webhook ของ Discord"
+    },
+    "pages.adminUI.report.errors.missing": {
+      "fr": "Enregistrez d'abord un webhook.",
+      "text": "บันทึก webhook ก่อน"
+    },
+    "pages.adminUI.report.errors.running": {
+      "fr": "Un envoi est déjà en cours.",
+      "text": "กำลังส่งอยู่แล้ว"
+    },
+    "pages.adminUI.report.errors.failed": {
+      "fr": "L'envoi a échoué : la dernière erreur s'affiche au-dessus après rechargement.",
+      "text": "ส่งไม่สำเร็จ ข้อผิดพลาดล่าสุดจะแสดงด้านบนหลังโหลดหน้าใหม่"
+    },
+    "pages.adminUI.report.lastWeek": {
+      "fr": "Dernière semaine envoyée (lundi)",
+      "text": "สัปดาห์ล่าสุดที่ส่ง (วันจันทร์)"
+    },
+    "pages.adminUI.report.lastSent": {
+      "fr": "Dernier envoi",
+      "text": "ส่งล่าสุด"
+    },
+    "pages.adminUI.report.lastError": {
+      "fr": "Dernière erreur",
+      "text": "ข้อผิดพลาดล่าสุด"
     }
   },
   "pt": {
@@ -72233,8 +73241,8 @@
       "text": "Exact Gold: adivinhe o preço dos itens de Mobile Legends"
     },
     "pages.seo.exactGold.description": {
-      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets.",
-      "text": "Ache os três itens de MLBB que custam exatamente o ouro do dia, com preços ocultos e quatro tentativas. Um minuto por dia para decorar os preços."
+      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en cinq essais. Un jeu d'une minute pour retenir le prix des objets.",
+      "text": "Ache os três itens de MLBB que custam exatamente o ouro do dia, com preços ocultos e cinco tentativas. Um minuto por dia para decorar os preços."
     },
     "pages.seo.games.title": {
       "fr": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
@@ -72545,16 +73553,16 @@
       "text": "Toque em três itens e pague: o total precisa bater com o orçamento."
     },
     "pages.exactGold.rule2": {
-      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
-      "text": "Depois de cada tentativa, o jogo diz quanto ouro sobra ou falta."
+      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins, et combien des trois objets sont justes.",
+      "text": "Depois de cada tentativa, o jogo diz quanto ouro sobra ou falta, e quantos dos três itens estão certos."
     },
     "pages.exactGold.rule3": {
-      "fr": "Vous avez quatre essais, et un seul trio est juste.",
-      "text": "Você tem quatro tentativas e só um trio está certo."
+      "fr": "Vous avez cinq essais, et un seul trio est juste.",
+      "text": "Você tem cinco tentativas e só um trio está certo."
     },
     "pages.exactGold.rule4": {
-      "fr": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
-      "text": "Os preços são os da loja do jogo; eles aparecem no fim."
+      "fr": "Les prix sont ceux de la boutique du jeu. Le prix d'un objet déjà payé s'affiche sur le comptoir ; tous s'affichent à la fin.",
+      "text": "Os preços são os da loja do jogo. O preço de um item já pago aparece no balcão; todos aparecem no fim."
     },
     "pages.exactGold.q1": {
       "fr": "D'où viennent les prix des objets ?",
@@ -73167,6 +74175,174 @@
     "pages.discordCard.linkedRole.joinFailed": {
       "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
       "text": "Não foi possível adicionar você ao servidor do MLBBDex no Discord. Tente de novo daqui a pouco ou entre pelo convite."
+    },
+    "pages.exactGold.right": {
+      "fr": "Objets justes : {n} sur {max}",
+      "text": "Itens certos: {n} de {max}"
+    },
+    "dailyNext.streak1": {
+      "fr": "Série lancée : revenez demain pour la prolonger",
+      "text": "Sequência iniciada: volte amanhã para mantê-la"
+    },
+    "dailySummary.title": {
+      "fr": "Votre journée de jeux",
+      "text": "Seus jogos de hoje"
+    },
+    "dailySummary.count": {
+      "fr": "{n} sur {max} jeux du jour faits",
+      "text": "{n} de {max} jogos do dia feitos"
+    },
+    "dailySummary.streak": {
+      "fr": "Jours d'affilée : {n}",
+      "text": "Dias seguidos: {n}"
+    },
+    "dailySummary.best": {
+      "fr": "Record : {n}",
+      "text": "Recorde: {n}"
+    },
+    "dailySummary.noStreak": {
+      "fr": "Pas de série en cours",
+      "text": "Nenhuma sequência em andamento"
+    },
+    "dailySummary.hint": {
+      "fr": "La série avance chaque jour où vous finissez au moins un des jeux du jour, n'importe lequel.",
+      "text": "A sequência avança em cada dia em que você termina pelo menos um dos jogos do dia, qualquer um."
+    },
+    "dailySummary.share": {
+      "fr": "Partager ma journée",
+      "text": "Compartilhar meu dia"
+    },
+    "dailySummary.copied": {
+      "fr": "Résumé copié : collez-le où vous voulez.",
+      "text": "Resumo copiado: cole onde quiser."
+    },
+    "dailySummary.shared": {
+      "fr": "Résumé partagé.",
+      "text": "Resumo compartilhado."
+    },
+    "dailySummary.error": {
+      "fr": "Je n'ai pas pu copier le résumé.",
+      "text": "Não consegui copiar o resumo."
+    },
+    "dailySummary.done": {
+      "fr": "fait",
+      "text": "feito"
+    },
+    "dailySummary.todo": {
+      "fr": "pas encore joué",
+      "text": "ainda não jogado"
+    },
+    "pages.admin.nav.site.reports": {
+      "fr": "Rapport hebdo",
+      "text": "Relatório semanal"
+    },
+    "pages.adminUI.report.title": {
+      "fr": "Rapport hebdomadaire sur Discord",
+      "text": "Relatório semanal no Discord"
+    },
+    "pages.adminUI.report.lead": {
+      "fr": "Chaque lundi vers 8 h (heure de Paris), les chiffres de la semaine passée, comparés à ceux de la semaine d'avant, partent vers le webhook Discord choisi : audience, pages, jeux du jour, clics vers le Discord et serveurs du bot. Le rapport est rédigé en français.",
+      "text": "Toda segunda-feira por volta das 8h (horário de Paris), os números da semana passada, comparados com os da semana anterior, vão para o webhook do Discord escolhido: audiência, páginas, jogos do dia, cliques para o Discord e servidores do bot. O relatório é escrito em francês."
+    },
+    "pages.adminUI.report.saved": {
+      "fr": "Webhook enregistré : …{tail}",
+      "text": "Webhook salvo: …{tail}"
+    },
+    "pages.adminUI.report.none": {
+      "fr": "Aucun webhook enregistré.",
+      "text": "Nenhum webhook salvo."
+    },
+    "pages.adminUI.report.url": {
+      "fr": "Adresse du webhook Discord",
+      "text": "Endereço do webhook do Discord"
+    },
+    "pages.adminUI.report.replace": {
+      "fr": "Nouveau webhook (vide : on garde l'actuel)",
+      "text": "Novo webhook (vazio: mantém o atual)"
+    },
+    "pages.adminUI.report.help": {
+      "fr": "L'adresse donnée par Discord (paramètres du salon, Intégrations, Webhooks). Elle est chiffrée et ne s'affiche plus jamais en entier.",
+      "text": "O endereço que o Discord fornece (configurações do canal, Integrações, Webhooks). Ele é criptografado e nunca mais aparece por inteiro."
+    },
+    "pages.adminUI.report.enabled": {
+      "fr": "Envoyer le rapport chaque lundi",
+      "text": "Enviar o relatório toda segunda-feira"
+    },
+    "pages.adminUI.report.save": {
+      "fr": "Enregistrer",
+      "text": "Salvar"
+    },
+    "pages.adminUI.report.test": {
+      "fr": "Envoyer un test",
+      "text": "Enviar um teste"
+    },
+    "pages.adminUI.report.send": {
+      "fr": "Envoyer le rapport maintenant",
+      "text": "Enviar o relatório agora"
+    },
+    "pages.adminUI.report.clear": {
+      "fr": "Supprimer le webhook",
+      "text": "Remover o webhook"
+    },
+    "pages.adminUI.report.busy.save": {
+      "fr": "Enregistrement…",
+      "text": "Salvando…"
+    },
+    "pages.adminUI.report.busy.clear": {
+      "fr": "Suppression…",
+      "text": "Removendo…"
+    },
+    "pages.adminUI.report.busy.test": {
+      "fr": "Envoi du test…",
+      "text": "Enviando o teste…"
+    },
+    "pages.adminUI.report.busy.send": {
+      "fr": "Envoi du rapport…",
+      "text": "Enviando o relatório…"
+    },
+    "pages.adminUI.report.done.save": {
+      "fr": "Réglages enregistrés.",
+      "text": "Configurações salvas."
+    },
+    "pages.adminUI.report.done.clear": {
+      "fr": "Webhook supprimé.",
+      "text": "Webhook removido."
+    },
+    "pages.adminUI.report.done.test": {
+      "fr": "Message de test envoyé.",
+      "text": "Mensagem de teste enviada."
+    },
+    "pages.adminUI.report.done.send": {
+      "fr": "Rapport envoyé.",
+      "text": "Relatório enviado."
+    },
+    "pages.adminUI.report.errors.invalid": {
+      "fr": "Cette adresse n'est pas un webhook Discord.",
+      "text": "Este endereço não é um webhook do Discord."
+    },
+    "pages.adminUI.report.errors.missing": {
+      "fr": "Enregistrez d'abord un webhook.",
+      "text": "Salve um webhook primeiro."
+    },
+    "pages.adminUI.report.errors.running": {
+      "fr": "Un envoi est déjà en cours.",
+      "text": "Já há um envio em andamento."
+    },
+    "pages.adminUI.report.errors.failed": {
+      "fr": "L'envoi a échoué : la dernière erreur s'affiche au-dessus après rechargement.",
+      "text": "O envio falhou: o último erro aparece acima depois de recarregar."
+    },
+    "pages.adminUI.report.lastWeek": {
+      "fr": "Dernière semaine envoyée (lundi)",
+      "text": "Última semana enviada (segunda-feira)"
+    },
+    "pages.adminUI.report.lastSent": {
+      "fr": "Dernier envoi",
+      "text": "Último envio"
+    },
+    "pages.adminUI.report.lastError": {
+      "fr": "Dernière erreur",
+      "text": "Último erro"
     }
   },
   "ru": {
@@ -86703,8 +87879,8 @@
       "text": "Exact Gold: угадайте цены предметов Mobile Legends"
     },
     "pages.seo.exactGold.description": {
-      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en quatre essais. Un jeu d'une minute pour retenir le prix des objets.",
-      "text": "Найдите три предмета MLBB, которые стоят ровно золото дня: цены скрыты, попыток четыре. Минута в день, чтобы запомнить цены предметов."
+      "fr": "Trouvez les trois objets MLBB qui coûtent exactement l'or du jour, prix cachés, en cinq essais. Un jeu d'une minute pour retenir le prix des objets.",
+      "text": "Найдите три предмета MLBB, которые стоят ровно золото дня: цены скрыты, попыток пять. Минута в день, чтобы запомнить цены предметов."
     },
     "pages.seo.games.title": {
       "fr": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
@@ -87015,16 +88191,16 @@
       "text": "Нажмите на три предмета и заплатите: сумма должна точно совпасть с бюджетом."
     },
     "pages.exactGold.rule2": {
-      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins.",
-      "text": "После каждой попытки игра сообщает, сколько золота лишнее или не хватает."
+      "fr": "Après chaque essai, le jeu donne l'écart en or, en trop ou en moins, et combien des trois objets sont justes.",
+      "text": "После каждой попытки игра сообщает, сколько золота лишнее или не хватает, и сколько из трёх предметов угаданы верно."
     },
     "pages.exactGold.rule3": {
-      "fr": "Vous avez quatre essais, et un seul trio est juste.",
-      "text": "У вас четыре попытки, и верна только одна тройка."
+      "fr": "Vous avez cinq essais, et un seul trio est juste.",
+      "text": "У вас пять попыток, и верна только одна тройка."
     },
     "pages.exactGold.rule4": {
-      "fr": "Les prix sont ceux de la boutique du jeu ; ils s'affichent à la fin.",
-      "text": "Цены взяты из магазина игры; они показываются в конце."
+      "fr": "Les prix sont ceux de la boutique du jeu. Le prix d'un objet déjà payé s'affiche sur le comptoir ; tous s'affichent à la fin.",
+      "text": "Цены взяты из магазина игры. Цена уже оплаченного предмета видна на прилавке; все цены показываются в конце."
     },
     "pages.exactGold.q1": {
       "fr": "D'où viennent les prix des objets ?",
@@ -87637,6 +88813,174 @@
     "pages.discordCard.linkedRole.joinFailed": {
       "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
       "text": "Не удалось добавить вас на Discord-сервер MLBBDex. Попробуйте ещё раз чуть позже или вступите по приглашению."
+    },
+    "pages.exactGold.right": {
+      "fr": "Objets justes : {n} sur {max}",
+      "text": "Верных предметов: {n} из {max}"
+    },
+    "dailyNext.streak1": {
+      "fr": "Série lancée : revenez demain pour la prolonger",
+      "text": "Серия начата: возвращайтесь завтра, чтобы продолжить её"
+    },
+    "dailySummary.title": {
+      "fr": "Votre journée de jeux",
+      "text": "Ваши игры сегодня"
+    },
+    "dailySummary.count": {
+      "fr": "{n} sur {max} jeux du jour faits",
+      "text": "Сыграно {n} из {max} ежедневных игр"
+    },
+    "dailySummary.streak": {
+      "fr": "Jours d'affilée : {n}",
+      "text": "Дней подряд: {n}"
+    },
+    "dailySummary.best": {
+      "fr": "Record : {n}",
+      "text": "Рекорд: {n}"
+    },
+    "dailySummary.noStreak": {
+      "fr": "Pas de série en cours",
+      "text": "Серии пока нет"
+    },
+    "dailySummary.hint": {
+      "fr": "La série avance chaque jour où vous finissez au moins un des jeux du jour, n'importe lequel.",
+      "text": "Серия растёт каждый день, когда вы заканчиваете хотя бы одну из ежедневных игр, любую."
+    },
+    "dailySummary.share": {
+      "fr": "Partager ma journée",
+      "text": "Поделиться моим днём"
+    },
+    "dailySummary.copied": {
+      "fr": "Résumé copié : collez-le où vous voulez.",
+      "text": "Итог скопирован: вставьте его куда угодно."
+    },
+    "dailySummary.shared": {
+      "fr": "Résumé partagé.",
+      "text": "Итог отправлен."
+    },
+    "dailySummary.error": {
+      "fr": "Je n'ai pas pu copier le résumé.",
+      "text": "Не удалось скопировать итог."
+    },
+    "dailySummary.done": {
+      "fr": "fait",
+      "text": "сыграно"
+    },
+    "dailySummary.todo": {
+      "fr": "pas encore joué",
+      "text": "ещё не сыграно"
+    },
+    "pages.admin.nav.site.reports": {
+      "fr": "Rapport hebdo",
+      "text": "Еженедельный отчёт"
+    },
+    "pages.adminUI.report.title": {
+      "fr": "Rapport hebdomadaire sur Discord",
+      "text": "Еженедельный отчёт в Discord"
+    },
+    "pages.adminUI.report.lead": {
+      "fr": "Chaque lundi vers 8 h (heure de Paris), les chiffres de la semaine passée, comparés à ceux de la semaine d'avant, partent vers le webhook Discord choisi : audience, pages, jeux du jour, clics vers le Discord et serveurs du bot. Le rapport est rédigé en français.",
+      "text": "Каждый понедельник около 8:00 (по Парижу) цифры прошедшей недели в сравнении с предыдущей отправляются в выбранный вебхук Discord: аудитория, страницы, ежедневные игры, переходы в Discord и серверы бота. Отчёт составлен на французском."
+    },
+    "pages.adminUI.report.saved": {
+      "fr": "Webhook enregistré : …{tail}",
+      "text": "Сохранённый вебхук: …{tail}"
+    },
+    "pages.adminUI.report.none": {
+      "fr": "Aucun webhook enregistré.",
+      "text": "Вебхук не сохранён."
+    },
+    "pages.adminUI.report.url": {
+      "fr": "Adresse du webhook Discord",
+      "text": "Адрес вебхука Discord"
+    },
+    "pages.adminUI.report.replace": {
+      "fr": "Nouveau webhook (vide : on garde l'actuel)",
+      "text": "Новый вебхук (пусто: остаётся текущий)"
+    },
+    "pages.adminUI.report.help": {
+      "fr": "L'adresse donnée par Discord (paramètres du salon, Intégrations, Webhooks). Elle est chiffrée et ne s'affiche plus jamais en entier.",
+      "text": "Адрес, который выдаёт Discord (настройки канала, Интеграция, Вебхуки). Он шифруется и больше никогда не показывается целиком."
+    },
+    "pages.adminUI.report.enabled": {
+      "fr": "Envoyer le rapport chaque lundi",
+      "text": "Отправлять отчёт каждый понедельник"
+    },
+    "pages.adminUI.report.save": {
+      "fr": "Enregistrer",
+      "text": "Сохранить"
+    },
+    "pages.adminUI.report.test": {
+      "fr": "Envoyer un test",
+      "text": "Отправить тест"
+    },
+    "pages.adminUI.report.send": {
+      "fr": "Envoyer le rapport maintenant",
+      "text": "Отправить отчёт сейчас"
+    },
+    "pages.adminUI.report.clear": {
+      "fr": "Supprimer le webhook",
+      "text": "Удалить вебхук"
+    },
+    "pages.adminUI.report.busy.save": {
+      "fr": "Enregistrement…",
+      "text": "Сохранение…"
+    },
+    "pages.adminUI.report.busy.clear": {
+      "fr": "Suppression…",
+      "text": "Удаление…"
+    },
+    "pages.adminUI.report.busy.test": {
+      "fr": "Envoi du test…",
+      "text": "Отправка теста…"
+    },
+    "pages.adminUI.report.busy.send": {
+      "fr": "Envoi du rapport…",
+      "text": "Отправка отчёта…"
+    },
+    "pages.adminUI.report.done.save": {
+      "fr": "Réglages enregistrés.",
+      "text": "Настройки сохранены."
+    },
+    "pages.adminUI.report.done.clear": {
+      "fr": "Webhook supprimé.",
+      "text": "Вебхук удалён."
+    },
+    "pages.adminUI.report.done.test": {
+      "fr": "Message de test envoyé.",
+      "text": "Тестовое сообщение отправлено."
+    },
+    "pages.adminUI.report.done.send": {
+      "fr": "Rapport envoyé.",
+      "text": "Отчёт отправлен."
+    },
+    "pages.adminUI.report.errors.invalid": {
+      "fr": "Cette adresse n'est pas un webhook Discord.",
+      "text": "Этот адрес не является вебхуком Discord."
+    },
+    "pages.adminUI.report.errors.missing": {
+      "fr": "Enregistrez d'abord un webhook.",
+      "text": "Сначала сохраните вебхук."
+    },
+    "pages.adminUI.report.errors.running": {
+      "fr": "Un envoi est déjà en cours.",
+      "text": "Отправка уже идёт."
+    },
+    "pages.adminUI.report.errors.failed": {
+      "fr": "L'envoi a échoué : la dernière erreur s'affiche au-dessus après rechargement.",
+      "text": "Отправка не удалась: последняя ошибка появится выше после перезагрузки."
+    },
+    "pages.adminUI.report.lastWeek": {
+      "fr": "Dernière semaine envoyée (lundi)",
+      "text": "Последняя отправленная неделя (понедельник)"
+    },
+    "pages.adminUI.report.lastSent": {
+      "fr": "Dernier envoi",
+      "text": "Последняя отправка"
+    },
+    "pages.adminUI.report.lastError": {
+      "fr": "Dernière erreur",
+      "text": "Последняя ошибка"
     }
   }
 }

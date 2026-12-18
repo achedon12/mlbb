@@ -65,6 +65,7 @@ const NOT_IN_MENUS: Record<string, string> = {
   "/account/admin/events": "the site's admin panel",
   "/account/admin/api": "the site's admin panel",
   "/account/admin/community": "the site's admin panel",
+  "/account/admin/reports": "the site's admin panel",
   "/bot/dashboard": "the bot page, once signed in with Discord",
   "/bot/privacy": "the bot page",
   "/bot/terms": "the bot page",

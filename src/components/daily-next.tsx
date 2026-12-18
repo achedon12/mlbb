@@ -1,33 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Flame } from "lucide-react";
+import { SummaryShare, useDailyDay } from "@/components/daily-summary";
 import Link from "@/components/link";
 import { useT } from "@/i18n/provider";
 import { trackEvent } from "@/lib/analytics";
-import { DAILY_NAV_KEY as KEY, DAILY_ORDER as ORDER, dayState, readDayStats, type DailyGame as Game, type DayState as Today } from "@/lib/member-day";
-import { SYNCED_EVENT } from "@/lib/progress-signal";
+import { DAILY_NAV_KEY as KEY, DAILY_ORDER as ORDER, type DailyGame as Game } from "@/lib/member-day";
 import { cn } from "@/lib/utils";
 
 /**
- * The next daily game still to play and the longest running streak, read from
- * browser storage. Renders nothing before mounting.
+ * The next daily game still to play, the daily streak and today's summary, read from browser storage. Renders
+ * nothing before mounting.
  */
 
 export function DailyNext({ from, day, className }: { from: Game; day: string; className?: string }) {
   const t = useT();
-  const [today, setToday] = useState<Today | null>(null);
-
-  useEffect(() => {
-    const update = () => setToday(dayState(readDayStats(), day));
-    const first = setTimeout(update, 0);
-    // Signed in, the account may bring a game played on another device.
-    window.addEventListener(SYNCED_EVENT, update);
-    return () => {
-      clearTimeout(first);
-      window.removeEventListener(SYNCED_EVENT, update);
-    };
-  }, [day]);
+  const today = useDailyDay(day);
 
   if (!today) return null;
 
@@ -42,7 +30,7 @@ export function DailyNext({ from, day, className }: { from: Game; day: string; c
     : today.played.size === ORDER.length
       ? t("dailyNext.allDone")
       : null;
-  const streak = today.streak >= 2 ? t("dailyNext.streak", { n: today.streak }) : null;
+  const streak = today.streak >= 2 ? t("dailyNext.streak", { n: today.streak }) : today.streak === 1 ? t("dailyNext.streak1") : null;
   if (!headline && !streak) return null;
 
   return (
@@ -72,6 +60,7 @@ export function DailyNext({ from, day, className }: { from: Game; day: string; c
           <span className="sr-only"> : {name}</span> →
         </Link>
       )}
+      {today.played.size > 0 && <SummaryShare state={today} day={day} className="basis-full" />}
     </section>
   );
 }
