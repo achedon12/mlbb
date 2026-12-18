@@ -36,6 +36,7 @@ export const accountLimits = {
   collection: limitByMinute(20),
   progress: limitByMinute(20),
   profile: limitByMinute(6),
+  review: limitByMinute(10),
 } as const;
 export type LimitKind = keyof typeof accountLimits;
 

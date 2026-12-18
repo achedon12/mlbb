@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ExtendMessages } from "@/i18n/provider";
+import Link from "@/components/link";
 import { serializeJsonLd } from "@/lib/html";
 import { FreeRotationTeaser } from "@/components/free-rotation-teaser";
 import { HeroList } from "@/components/hero-list";
@@ -107,6 +108,12 @@ export function Heroes({ locale, page = 1 }: { locale: Locale; page?: number }) 
         }
       >
         <FreeRotationTeaser locale={locale} className="mt-5 max-w-md" />
+        <p className="mt-4 text-sm text-chalk-300">
+          {t("pages.beginner.heroesLead")}{" "}
+          <Link href="/guides/beginner" className="font-semibold text-gold-400 hover:text-gold-300">
+            {t("pages.beginner.heroesCta")}
+          </Link>
+        </p>
       </PosterHeader>
       <div className="page-wrap pb-12 pt-6">
         <HeroList heroes={previews} page={page} roleArt={roleArt} />

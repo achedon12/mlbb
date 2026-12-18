@@ -170,6 +170,12 @@ export function Skins({ locale, page = 1 }: { locale: Locale; page?: number }) {
             })}
           </ul>
           <UpcomingReminder locale={locale} className="mt-6" />
+          <p className="mt-6 text-sm text-chalk-400">
+            {t("pages.skinReviews.hubLead")}{" "}
+            <Link href="/skins/top-rated" className="font-semibold text-gold-400 hover:text-gold-300">
+              {t("pages.skinReviews.title")}
+            </Link>
+          </p>
         </section>
 
         <section aria-labelledby="skins-gallery">

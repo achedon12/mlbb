@@ -7,7 +7,7 @@ import { ENTRANCE, PosterHeader } from "@/components/poster-header";
 import { RarityBlade, RarityGem } from "@/components/skins/skin-tile";
 import { LOCALE_HTML, LOCALE_INTL, type Locale } from "@/i18n/config";
 import { metaPage, notFoundMetadata } from "@/i18n/seo";
-import { createT, type T } from "@/i18n/translations";
+import { createT, messagesPage, type T } from "@/i18n/translations";
 import { heroesBySlug, sync } from "@/lib/data";
 import { serializeJsonLd } from "@/lib/html";
 import { rarity, presentRarities } from "@/lib/rarities";
@@ -26,6 +26,8 @@ import { monthByKey } from "@/lib/events-server";
 import { monthYear } from "@/lib/freshness";
 import { normalizeNameSkin } from "@/lib/utils";
 import { inkStyle } from "@/lib/theme";
+import { ExtendMessages } from "@/i18n/provider";
+import { SkinRating, SkinReviewsProvider } from "@/components/skins/skin-reviews";
 
 type Params = { params: Promise<{ locale: Locale; slug: string }> };
 
@@ -198,94 +200,105 @@ export default async function HeroSkinsPage({ params }: Params) {
       </PosterHeader>
 
       <HeroSubLayout slug={slug} locale={locale} current={`/heroes/${slug}/skins`} className="py-10">
-        <ol className={`grid gap-x-6 gap-y-8 md:grid-cols-2 ${ENTRANCE}`}>
-          {g.skins.map((s, i) => {
-            const r = rarity(s.rarity);
-            const origin = !s.rarity;
-            const priceText = price(s);
-            return (
-              <li key={anchors[i]} id={anchors[i]} className="scroll-mt-24">
-                <SkinCard
-                  name={s.name}
-                  illustration={s.illustration}
-                  portrait={s.portrait}
-                  color={r.color}
-                  first={i === 0}
-                  altIllustration={altIllustration(s.name)}
-                  altPortrait={altPortrait(s.name)}
-                >
-                  <p
-                    className={`font-heading text-sm font-bold uppercase ${origin ? "text-chalk-500" : "ink"}`}
-                    style={origin ? undefined : inkStyle(r.color)}
-                  >
-                    {tr("skinRarity", r.key)}
-                  </p>
-                  <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-                    {s.release && (
-                      <Info label={t("skinsUI.release")}>
-                        {DATE_ISO.test(s.release) ? (
-                          <time dateTime={s.release}>{formatRelease(s.release, LOCALE_INTL[locale])}</time>
-                        ) : (
-                          s.release
+        <p className="mb-6 text-sm text-chalk-400">
+          {t("pages.skinReviews.galleryLead")}{" "}
+          <Link href={`/skins/top-rated/${h.slug}`} className="font-semibold text-gold-400 hover:text-gold-300">
+            {t("pages.skinReviews.heroLink", { name: h.name })}
+          </Link>
+        </p>
+        <ExtendMessages messages={messagesPage(locale, ["pages.skinReviewsUI", "pages.communityUI"])}>
+          <SkinReviewsProvider hero={h.slug}>
+            <ol className={`grid gap-x-6 gap-y-8 md:grid-cols-2 ${ENTRANCE}`}>
+              {g.skins.map((s, i) => {
+                const r = rarity(s.rarity);
+                const origin = !s.rarity;
+                const priceText = price(s);
+                return (
+                  <li key={anchors[i]} id={anchors[i]} className="scroll-mt-24">
+                    <SkinCard
+                      name={s.name}
+                      illustration={s.illustration}
+                      portrait={s.portrait}
+                      color={r.color}
+                      first={i === 0}
+                      altIllustration={altIllustration(s.name)}
+                      altPortrait={altPortrait(s.name)}
+                    >
+                      <p
+                        className={`font-heading text-sm font-bold uppercase ${origin ? "text-chalk-500" : "ink"}`}
+                        style={origin ? undefined : inkStyle(r.color)}
+                      >
+                        {tr("skinRarity", r.key)}
+                      </p>
+                      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                        {s.release && (
+                          <Info label={t("skinsUI.release")}>
+                            {DATE_ISO.test(s.release) ? (
+                              <time dateTime={s.release}>{formatRelease(s.release, LOCALE_INTL[locale])}</time>
+                            ) : (
+                              s.release
+                            )}
+                          </Info>
                         )}
-                      </Info>
-                    )}
-                    {s.availability && (
-                      <Info label={t("skinsUI.availability")}>{tr("skinAvailability", s.availability)}</Info>
-                    )}
-                    {s.label && <Info label={t("skinsUI.obtained")}>{tr("skinLabel", s.label)}</Info>}
-                    {priceText && <Info label={t("pages.heroSkins.price")}>{priceText}</Info>}
-                  </dl>
-                  {collaborationOf(s) && (
-                    <p className="mt-3 text-xs text-chalk-500">
-                      {t("pages.heroSkins.collaboration", { franchise: collaborationOf(s)! })}
+                        {s.availability && (
+                          <Info label={t("skinsUI.availability")}>{tr("skinAvailability", s.availability)}</Info>
+                        )}
+                        {s.label && <Info label={t("skinsUI.obtained")}>{tr("skinLabel", s.label)}</Info>}
+                        {priceText && <Info label={t("pages.heroSkins.price")}>{priceText}</Info>}
+                      </dl>
+                      {collaborationOf(s) && (
+                        <p className="mt-3 text-xs text-chalk-500">
+                          {t("pages.heroSkins.collaboration", { franchise: collaborationOf(s)! })}
+                        </p>
+                      )}
+                      {upcoming.get(normalizeNameSkin(s.name)) && (
+                        <RemindButton
+                          month={upcoming.get(normalizeNameSkin(s.name))!}
+                          label={`${s.name} · ${monthYear(locale, `${upcoming.get(normalizeNameSkin(s.name))}-01`)}`}
+                          className="mt-3"
+                        />
+                      )}
+                      <SkinRating skinId={s.id} skinName={s.name} />
+                    </SkinCard>
+                  </li>
+                );
+              })}
+              {g.others.map((a, k) => (
+                <li key={anchors[g.skins.length + k]} id={anchors[g.skins.length + k]} className="scroll-mt-24">
+                  <SkinCard
+                    name={a.name}
+                    illustration={a.illustration}
+                    portrait={null}
+                    color={rarity(null).color}
+                    first={g.skins.length === 0 && k === 0}
+                    altIllustration={altIllustration(a.name)}
+                    altPortrait=""
+                    badge={
+                      a.provisional ? (
+                        <ProvisionalBadge
+                          label={t("visualStatus.provisional")}
+                          hint={t("visualStatus.provisionalHint")}
+                          className="absolute left-3 top-3"
+                        />
+                      ) : null
+                    }
+                  >
+                    <p className="mt-2 text-sm text-chalk-500">
+                      {t(a.provisional ? "visualStatus.provisionalNote" : "pages.heroSkins.illustrationOnly")}
                     </p>
-                  )}
-                  {upcoming.get(normalizeNameSkin(s.name)) && (
-                    <RemindButton
-                      month={upcoming.get(normalizeNameSkin(s.name))!}
-                      label={`${s.name} · ${monthYear(locale, `${upcoming.get(normalizeNameSkin(s.name))}-01`)}`}
-                      className="mt-3"
-                    />
-                  )}
-                </SkinCard>
-              </li>
-            );
-          })}
-          {g.others.map((a, k) => (
-            <li key={anchors[g.skins.length + k]} id={anchors[g.skins.length + k]} className="scroll-mt-24">
-              <SkinCard
-                name={a.name}
-                illustration={a.illustration}
-                portrait={null}
-                color={rarity(null).color}
-                first={g.skins.length === 0 && k === 0}
-                altIllustration={altIllustration(a.name)}
-                altPortrait=""
-                badge={
-                  a.provisional ? (
-                    <ProvisionalBadge
-                      label={t("visualStatus.provisional")}
-                      hint={t("visualStatus.provisionalHint")}
-                      className="absolute left-3 top-3"
-                    />
-                  ) : null
-                }
-              >
-                <p className="mt-2 text-sm text-chalk-500">
-                  {t(a.provisional ? "visualStatus.provisionalNote" : "pages.heroSkins.illustrationOnly")}
-                </p>
-                {upcoming.get(normalizeNameSkin(a.name)) && (
-                  <RemindButton
-                    month={upcoming.get(normalizeNameSkin(a.name))!}
-                    label={`${a.name} · ${monthYear(locale, `${upcoming.get(normalizeNameSkin(a.name))}-01`)}`}
-                    className="mt-3"
-                  />
-                )}
-              </SkinCard>
-            </li>
-          ))}
-        </ol>
+                    {upcoming.get(normalizeNameSkin(a.name)) && (
+                      <RemindButton
+                        month={upcoming.get(normalizeNameSkin(a.name))!}
+                        label={`${a.name} · ${monthYear(locale, `${upcoming.get(normalizeNameSkin(a.name))}-01`)}`}
+                        className="mt-3"
+                      />
+                    )}
+                  </SkinCard>
+                </li>
+              ))}
+            </ol>
+          </SkinReviewsProvider>
+        </ExtendMessages>
 
         {popular.length > 0 && (
           <section aria-labelledby="popular-skins" className="mt-12">
@@ -327,9 +340,14 @@ export default async function HeroSkinsPage({ params }: Params) {
           <Link href={`/heroes/${previous.slug}/skins`} className="text-chalk-300 hover:text-gold-400">
             ← {titleGallery(t, locale, previous.name)}
           </Link>
-          <Link href="/skins" className="font-semibold text-gold-400 hover:text-gold-500">
-            {t("pages.skins.title")}
-          </Link>
+          <span className="flex flex-wrap gap-x-5">
+            <Link href="/skins" className="font-semibold text-gold-400 hover:text-gold-500">
+              {t("pages.skins.title")}
+            </Link>
+            <Link href="/skins/top-rated" className="font-semibold text-gold-400 hover:text-gold-500">
+              {t("pages.skinReviews.title")}
+            </Link>
+          </span>
           <Link href={`/heroes/${next.slug}/skins`} className="text-chalk-300 hover:text-gold-400">
             {titleGallery(t, locale, next.name)} →
           </Link>

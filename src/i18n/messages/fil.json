@@ -291,6 +291,14 @@
     "games": {
       "label": "Mga larong MLBB",
       "desc": "Limang larong araw-araw"
+    },
+    "skinsTopRated": {
+      "label": "Mga skin na pinakamataas ang rating",
+      "desc": "Mga skin ayon sa rating ng mga player"
+    },
+    "beginnerGuide": {
+      "label": "Gabay para sa baguhan",
+      "desc": "Simulan ang MLBB sa 5 hakbang"
     }
   },
   "account": {
@@ -5066,7 +5074,8 @@
           "thread": "Thread",
           "post": "Reply",
           "card": "Card ng teammate",
-          "data": "Error sa isang file"
+          "data": "Error sa isang file",
+          "review": "Review ng skin"
         },
         "banned": "naka-ban ang gumawa",
         "hidden": "nakatago",
@@ -6031,6 +6040,124 @@
         "readAt": "Binasa mula sa Matomo noong {time} UTC.",
         "partMissing": "Hindi ibinigay ni Matomo ang ulat na ito."
       }
+    },
+    "beginner": {
+      "metaTitle": "MLBB gabay para sa baguhan: simulan sa 5 hakbang",
+      "metaDescription": "Bago sa Mobile Legends? Ang 5 lane, 3 madaling hero bawat lane, core item, ang mapa at mga objective, battle spell at emblem, hakbang-hakbang.",
+      "keywords": "MLBB beginner guide, gabay sa Mobile Legends para sa baguhan, MLBB tips, madaling hero MLBB, paano maglaro ng Mobile Legends",
+      "title": "MLBB gabay para sa baguhan",
+      "short": "Gabay para sa baguhan",
+      "lead": "Limang hakbang para maintindihan ang Mobile Legends: Bang Bang: ang mga role, madadaling hero, item, ang mapa at mga spell. I-check ang bawat hakbang habang nagbabasa; nasa device na ito lang ang progress mo.",
+      "hubLead": "Bago sa laro? Dito magsimula: limang maikling hakbang, mula sa mga role hanggang sa unang build mo.",
+      "hubCta": "Simulan ang beginner path",
+      "heroesLead": "Bago sa MLBB?",
+      "heroesCta": "Tatlong madaling hero bawat lane sa gabay para sa baguhan",
+      "laneGuide": "Basahin ang gabay sa {lane}",
+      "lanes": {
+        "Gold": "Nagfa-farm ang mga marksman sa Gold Lane: mabagal lumakas pero sila ang may pinakamalaking damage sa late game.",
+        "Jungle": "Nililinis ng jungler ang mga monster sa pagitan ng mga lane, tumutulong sa mga lane at kinukuha ang Turtle at Lord.",
+        "Mid": "Hawak ng mga mage ang gitnang lane, mabilis maglinis ng minion at tumutulong sa mga gilid na lane.",
+        "Exp": "Mag-isang hawak ng mga fighter ang EXP Lane, mas mabilis mag-level up at sila ang nagsisimula ng laban.",
+        "Roam": "Nagro-roam ang mga tank at support: pinoprotektahan ang kakampi, nagbibigay ng vision at nagsisimula ng laban."
+      },
+      "difficulty": "Hirap {n}/10",
+      "allHeroes": "Lahat ng hero",
+      "allItems": "Lahat ng item",
+      "openMap": "Buksan ang interactive na mapa",
+      "spellLabel": "Battle spell:",
+      "emblemLabel": "Emblem:",
+      "allSpells": "Lahat ng battle spell",
+      "allEmblems": "Lahat ng emblem",
+      "stepOf": "Hakbang {n} sa {total}",
+      "after": "Alam mo na ang basics? Lumalim pa gamit ang buong mga gabay:",
+      "steps": {
+        "roles": {
+          "title": "Ang 5 role at lane",
+          "body": "Lima laban sa lima ang isang match, at bawat player ay may hawak na isang lane o posisyon. Kapag kilala mo ang mga ito, alam mo kung saan pupunta sa simula at ano ang inaasahan ng team mo."
+        },
+        "heroes": {
+          "title": "3 madaling hero bawat lane",
+          "body": "Magsimula sa mga hero na mapagpatawad sa pagkakamali: simpleng skill at kaunting combo. Laruin ang isa o dalawa hanggang makabisado, saka sumubok ng iba.",
+          "rule": "Sa bawat lane, ang {n} hero na may pinakamababang difficulty rating sa data ng laro (sa 10); kapag tabla, ang kasalukuyang win rate ang nagpapasya. Isang lane lang ang kinalalagyan ng bawat hero."
+        },
+        "items": {
+          "title": "Mga core item at paano bumili",
+          "body": "Galing ang gold sa minion, jungle monster, kill at turret. Puwede mong buksan ang shop at bumili anumang oras, kahit saan sa mapa. Sa simula, sundin ang recommended build ng shop.",
+          "tip1": "Bumili ng sapatos nang maaga: bawat hero ay may isa.",
+          "tip2": "Tapusin ang isang item bago magsimula ng iba: buong item lang ang nagbibigay ng passive nito.",
+          "tip3": "Kapag lamang ang kalaban, mas madalas nakakatulong ang defensive item kaysa dagdag na damage.",
+          "rule": "Ang mga item sa ibaba ang pinakamadalas makita sa pinakamaraming nilalarong build ng bawat hero sa lane na iyon, ayon sa statistics ng laro."
+        },
+        "map": {
+          "title": "Ang mapa at mga objective",
+          "body": "May tatlong lane ang mapa na pinaghihiwalay ng jungle. Ang layunin ay sirain ang base ng kalaban; lahat ng iba ay tumutulong para makarating doon.",
+          "turrets": "May mga turret na nagbabantay sa bawat lane: sirain ang mga ito isa-isa para mabuksan ang daan papunta sa base.",
+          "turtle": "Maagang lumalabas ang Turtle sa match: kapag napatay, may gold at EXP ang buong team mo.",
+          "lord": "Mas huling lumalabas ang Lord: kapag napatay, itinutulak nito ang isang lane para sa team mo. Ito ang objective na nagtatapos ng laro."
+        },
+        "spells": {
+          "title": "Battle spell at emblem",
+          "body": "Bago ang bawat match, pipili ka ng battle spell, dagdag na skill na mahaba ang cooldown, at ng emblem, isang set ng bonus stat at talent. Kunin ang kinukuha ng karamihan sa lane mo, at palitan mamaya kapag alam mo na kung bakit.",
+          "jungle": "Laging Retribution ang dala ng jungler: mas mabilis nitong napapatay ang jungle monster at nasisiguro ang Turtle at Lord.",
+          "rule": "Para sa bawat lane: ang battle spell at emblem na pinakamadalas sa mga pinakanilalarong build, ayon sa statistics ng laro."
+        }
+      }
+    },
+    "beginnerUI": {
+      "progress": "{n} sa {total} hakbang ang tapos",
+      "doneMark": "(tapos)",
+      "continue": "Ituloy: {step}",
+      "start": "Magsimula sa hakbang 1",
+      "complete": "Tapos na ang path: alam mo na ang basics!",
+      "reset": "Magsimula ulit",
+      "markDone": "Tapos ko na ang hakbang na ito",
+      "next": "Susunod: {step}",
+      "finishPath": "Tapos na, bumalik sa itaas"
+    },
+    "skinReviews": {
+      "title": "Mga skin na may pinakamataas na rating",
+      "titleHero": "Mga skin ni {name} na may pinakamataas na rating",
+      "metaTitle": "Pinakamahusay na MLBB skin ayon sa mga player",
+      "metaTitleHero": "Pinakamahusay na skin ni {name} ayon sa mga player",
+      "metaDescription": "Ang mga MLBB skin na pinakamataas ang rating ng mga player: average, bilang ng boto at ilan ang nagsabing sulit. Kasama sa ranking mula {n} boto.",
+      "metaDescriptionHero": "Ang mga skin ni {name} ayon sa rating ng mga player: average, bilang ng boto at ilan ang nagsabing sulit. Kasama sa ranking mula {n} boto.",
+      "lead": "Rating mula sa mga naka-sign in na player, isang boto bawat account at skin. Pumapasok sa ranking ang isang skin kapag may {n} boto na.",
+      "unavailable": "Hindi mabasa ang mga rating ngayon. Subukan ulit mamaya.",
+      "empty": "Wala pang skin na may {n} boto. I-rate ang mga skin na kilala mo sa mga gallery ng hero: baka boto mo ang magbubukas ng ranking.",
+      "emptyCta": "Mag-rate ng mga skin",
+      "emptyHeroCta": "I-rate ang mga skin ni {name}",
+      "rule": "Average na rating sa 5, saka bilang ng boto. Hindi bababa sa {n} boto.",
+      "ranking": "Ranking",
+      "byHero": "Ayon sa hero",
+      "rateHero": "I-rate ang mga skin ni {name}",
+      "rateAll": "I-rate ang mga skin sa mga gallery ng hero",
+      "price": "{n} diamond",
+      "galleryLead": "Nire-rate ng mga player ang bawat skin at sinasabi kung sulit ito.",
+      "heroLink": "Mga skin ni {name} na may pinakamataas na rating",
+      "hubLead": "Aling mga skin ang sulit bilhin? Nire-rate ito ng mga player:"
+    },
+    "skinReviewsUI": {
+      "average": "{avg}/{max}",
+      "votes": {
+        "one": "{n} boto",
+        "other": "{n} boto"
+      },
+      "worthItShare": "{n}% ang nagsabing sulit",
+      "title": "Rating ng mga player para sa {skin}",
+      "none": "Wala pang rating: ikaw na ang mauna.",
+      "change": "Baguhin ang rating ko",
+      "rate": "I-rate ang skin na ito",
+      "signIn": "Mag-sign in para mag-rate",
+      "stars": "{n} sa {max}",
+      "yes": "Sulit",
+      "no": "Hindi sulit",
+      "incomplete": "Pumili ng rating at sagutin ang \"sulit ba?\".",
+      "commentInvalid": "Hanggang {max} character lang ang komento, walang link.",
+      "ratingLabel": "Ang rating mo",
+      "worthItQuestion": "Sulit ba?",
+      "commentLabel": "Komento (opsyonal, hanggang {max} character)",
+      "send": "I-save",
+      "remove": "Alisin ang boto ko"
     }
   },
   "modeSheet": {
@@ -6182,6 +6309,11 @@
     "artCaption": "Larawan: {skin}",
     "jump": {
       "title": "I-explore ang MLBBEx"
+    },
+    "beginner": {
+      "title": "Bago sa Mobile Legends?",
+      "lead": "Limang maikling hakbang: ang mga role, madadaling hero, item, ang mapa at mga spell.",
+      "cta": "Simulan ang gabay para sa baguhan"
     }
   },
   "categories": {

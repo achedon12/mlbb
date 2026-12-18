@@ -101,6 +101,7 @@ function fakeClient() {
     teammateCard: table(),
     moderationLog: table(),
     skinCollection: table(),
+    skinReview: table(),
     $transaction: async <T,>(work: (tx: unknown) => Promise<T>) => work(client),
   };
   return client;
@@ -134,6 +135,9 @@ describe("linkAccounts", () => {
     fake.moderationLog.insert({ action: "dismiss", kind: "thread", targetId: 7, accountId: "o".repeat(24) });
     fake.teammateCard.insert({ accountId: DISCORD.id });
     fake.skinCollection.insert({ accountId: DISCORD.id });
+    fake.skinReview.insert({ skinId: "1", accountId: DISCORD.id, rating: 5 });
+    fake.skinReview.insert({ skinId: "2", accountId: DISCORD.id, rating: 1 });
+    fake.skinReview.insert({ skinId: "2", accountId: GAME.id, rating: 4 });
     fake.communityReport.insert({ kind: "post", targetId: 4, reporterId: "o".repeat(24), authorId: DISCORD.id });
 
     expect(await linkAccounts(GAME, DISCORD, NOW)).toBe("ok");
@@ -144,7 +148,12 @@ describe("linkAccounts", () => {
     expect(fake.teammateCard.rows[0].accountId).toBe(GAME.id);
     expect(fake.skinCollection.rows[0].accountId).toBe(GAME.id);
     expect(fake.communityReport.rows[0].authorId).toBe(GAME.id);
-    for (const t of [fake.forumThread, fake.forumPost, fake.forumVote, fake.communityReport, fake.teammateCard, fake.moderationLog, fake.skinCollection]) {
+    // One review per account and skin: the game account's own review of a skin wins.
+    expect(fake.skinReview.rows.map((r) => [r.skinId, r.accountId, r.rating])).toEqual([
+      ["1", GAME.id, 5],
+      ["2", GAME.id, 4],
+    ]);
+    for (const t of [fake.forumThread, fake.forumPost, fake.forumVote, fake.communityReport, fake.teammateCard, fake.moderationLog, fake.skinCollection, fake.skinReview]) {
       expect(JSON.stringify(t.rows)).not.toContain(DISCORD.id);
     }
     expect(member(DISCORD.id).linkedTo).toBe(GAME.id);

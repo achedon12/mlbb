@@ -9671,6 +9671,414 @@
     "pages.discordCard.linkedRole.joinFailed": {
       "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
       "text": "We could not add you to the MLBBDex Discord server. Try again in a moment, or join it with the invite."
+    },
+    "home.beginner.title": {
+      "fr": "Nouveau sur Mobile Legends ?",
+      "text": "New to Mobile Legends?"
+    },
+    "home.beginner.lead": {
+      "fr": "Cinq étapes courtes : les rôles, des héros faciles, les objets, la carte et les sorts.",
+      "text": "Five short steps: the roles, easy heroes, items, the map and spells."
+    },
+    "home.beginner.cta": {
+      "fr": "Commencer le guide débutant",
+      "text": "Start the beginner guide"
+    },
+    "pages.beginner.metaTitle": {
+      "fr": "Guide débutant MLBB : bien commencer en 5 étapes",
+      "text": "MLBB beginner guide: start in 5 steps"
+    },
+    "pages.beginner.metaDescription": {
+      "fr": "Nouveau sur Mobile Legends ? Les 5 lanes, 3 héros faciles par lane, les objets clés, la carte et les objectifs, sorts de combat et emblèmes, pas à pas.",
+      "text": "New to Mobile Legends? The 5 lanes, 3 easy heroes per lane, core items, the map and objectives, battle spells and emblems, step by step."
+    },
+    "pages.beginner.keywords": {
+      "fr": "guide débutant MLBB, guide débutant Mobile Legends, conseils MLBB débutant, héros faciles MLBB, comment jouer à Mobile Legends",
+      "text": "MLBB beginner guide, Mobile Legends beginner guide, MLBB tips for beginners, easy MLBB heroes, how to play Mobile Legends"
+    },
+    "pages.beginner.title": {
+      "fr": "Guide débutant MLBB",
+      "text": "MLBB beginner guide"
+    },
+    "pages.beginner.short": {
+      "fr": "Guide débutant",
+      "text": "Beginner guide"
+    },
+    "pages.beginner.lead": {
+      "fr": "Cinq étapes pour comprendre Mobile Legends: Bang Bang : les rôles, des héros faciles, les objets, la carte et les sorts. Cochez chaque étape au fil de la lecture ; votre progression reste sur cet appareil.",
+      "text": "Five steps to understand Mobile Legends: Bang Bang: the roles, easy heroes, items, the map and spells. Tick each step as you go; your progress stays on this device."
+    },
+    "pages.beginner.hubLead": {
+      "fr": "Nouveau dans le jeu ? Commencez ici : cinq étapes courtes, des rôles à votre premier build.",
+      "text": "New to the game? Start here: five short steps, from the roles to your first build."
+    },
+    "pages.beginner.hubCta": {
+      "fr": "Commencer le parcours débutant",
+      "text": "Start the beginner path"
+    },
+    "pages.beginner.heroesLead": {
+      "fr": "Nouveau sur MLBB ?",
+      "text": "New to MLBB?"
+    },
+    "pages.beginner.heroesCta": {
+      "fr": "Trois héros faciles par lane dans le guide débutant",
+      "text": "Three easy heroes per lane in the beginner guide"
+    },
+    "pages.beginner.laneGuide": {
+      "fr": "Lire le guide {lane}",
+      "text": "Read the {lane} guide"
+    },
+    "pages.beginner.lanes.Gold": {
+      "fr": "Les tireurs farment la Gold lane : ils montent lentement mais font le plus de dégâts en fin de partie.",
+      "text": "Marksmen farm the Gold lane: they grow slowly but deal the most damage late in the game."
+    },
+    "pages.beginner.lanes.Jungle": {
+      "fr": "Le jungler tue les monstres entre les lanes, aide les lanes et prend la Tortue et le Seigneur.",
+      "text": "The jungler clears the monsters between the lanes, helps the lanes and takes the Turtle and the Lord."
+    },
+    "pages.beginner.lanes.Mid": {
+      "fr": "Les mages tiennent la lane du milieu, nettoient vite les sbires et aident les lanes de côté.",
+      "text": "Mages hold the middle lane, clear minions fast and help the side lanes."
+    },
+    "pages.beginner.lanes.Exp": {
+      "fr": "Les combattants tiennent seuls l'EXP lane, montent de niveau plus vite et lancent les combats.",
+      "text": "Fighters hold the EXP lane alone, level up faster and start fights."
+    },
+    "pages.beginner.lanes.Roam": {
+      "fr": "Tanks et supports roament : ils protègent leurs alliés, donnent la vision et engagent les combats.",
+      "text": "Tanks and supports roam: they protect their allies, give vision and start fights."
+    },
+    "pages.beginner.difficulty": {
+      "fr": "Difficulté {n}/10",
+      "text": "Difficulty {n}/10"
+    },
+    "pages.beginner.allHeroes": {
+      "fr": "Tous les héros",
+      "text": "All heroes"
+    },
+    "pages.beginner.allItems": {
+      "fr": "Tous les objets",
+      "text": "All items"
+    },
+    "pages.beginner.openMap": {
+      "fr": "Ouvrir la carte interactive",
+      "text": "Open the interactive map"
+    },
+    "pages.beginner.spellLabel": {
+      "fr": "Sort de combat :",
+      "text": "Battle spell:"
+    },
+    "pages.beginner.emblemLabel": {
+      "fr": "Emblème :",
+      "text": "Emblem:"
+    },
+    "pages.beginner.allSpells": {
+      "fr": "Tous les sorts de combat",
+      "text": "All battle spells"
+    },
+    "pages.beginner.allEmblems": {
+      "fr": "Tous les emblèmes",
+      "text": "All emblems"
+    },
+    "pages.beginner.stepOf": {
+      "fr": "Étape {n} sur {total}",
+      "text": "Step {n} of {total}"
+    },
+    "pages.beginner.after": {
+      "fr": "Les bases sont acquises ? Allez plus loin avec les guides complets :",
+      "text": "Done with the basics? Go further with the full guides:"
+    },
+    "pages.beginner.steps.roles.title": {
+      "fr": "Les 5 rôles et lanes",
+      "text": "The 5 roles and lanes"
+    },
+    "pages.beginner.steps.roles.body": {
+      "fr": "Une partie oppose deux équipes de cinq, et chaque joueur prend une lane ou un poste. Les connaître vous dit où aller au début de la partie et ce que votre équipe attend de vous.",
+      "text": "A match is five against five, and each player takes one lane or position. Knowing them tells you where to go when the match starts and what your team expects from you."
+    },
+    "pages.beginner.steps.heroes.title": {
+      "fr": "3 héros faciles par lane",
+      "text": "3 easy heroes per lane"
+    },
+    "pages.beginner.steps.heroes.body": {
+      "fr": "Commencez par des héros qui pardonnent les erreurs : des compétences simples et peu de combos. Jouez-en un ou deux jusqu'à bien les connaître, puis essayez-en d'autres.",
+      "text": "Start with heroes that forgive mistakes: simple skills and few combos. Play one or two until you know them well, then try others."
+    },
+    "pages.beginner.steps.heroes.rule": {
+      "fr": "Pour chaque lane, les {n} héros à la note de difficulté la plus basse dans les données du jeu (sur 10), à égalité départagés par le taux de victoire actuel. Un héros n'apparaît que dans une lane.",
+      "text": "For each lane, the {n} heroes with the lowest difficulty rating in the game data (out of 10), ties broken by the current win rate. A hero appears in one lane only."
+    },
+    "pages.beginner.steps.items.title": {
+      "fr": "Les objets clés et comment acheter",
+      "text": "Core items and how to buy"
+    },
+    "pages.beginner.steps.items.body": {
+      "fr": "L'or vient des sbires, des monstres de la jungle, des éliminations et des tourelles. Vous pouvez ouvrir la boutique et acheter à tout moment, partout sur la carte. Au début, suivez le build recommandé que propose la boutique.",
+      "text": "Gold comes from minions, jungle monsters, kills and turrets. You can open the shop and buy at any moment, anywhere on the map. At first, follow the recommended build the shop suggests."
+    },
+    "pages.beginner.steps.items.tip1": {
+      "fr": "Achetez une paire de bottes tôt : tous les héros en prennent une.",
+      "text": "Buy one pair of boots early: every hero takes one."
+    },
+    "pages.beginner.steps.items.tip2": {
+      "fr": "Terminez un objet avant d'en commencer un autre : seul un objet complet donne son passif.",
+      "text": "Finish one item before starting the next: only a complete item gives its passive."
+    },
+    "pages.beginner.steps.items.tip3": {
+      "fr": "Quand l'adversaire a de l'avance, un objet défensif aide souvent plus que des dégâts en plus.",
+      "text": "When the enemy is ahead, a defensive item often helps more than more damage."
+    },
+    "pages.beginner.steps.items.rule": {
+      "fr": "Les objets ci-dessous sont ceux qu'on trouve le plus souvent dans le build le plus joué de chaque héros de la lane, d'après les statistiques du jeu.",
+      "text": "The items below are those found most often in the most played build of each hero in that lane, from the game's statistics."
+    },
+    "pages.beginner.steps.map.title": {
+      "fr": "La carte et les objectifs",
+      "text": "The map and objectives"
+    },
+    "pages.beginner.steps.map.body": {
+      "fr": "La carte compte trois lanes séparées par la jungle. Le but est de détruire la base adverse ; tout le reste aide à y arriver.",
+      "text": "The map has three lanes separated by the jungle. The goal is to destroy the enemy base; everything else helps you get there."
+    },
+    "pages.beginner.steps.map.turrets": {
+      "fr": "Des tourelles gardent chaque lane : détruisez-les une à une pour ouvrir le chemin de la base.",
+      "text": "Turrets guard each lane: destroy them one by one to open the way to the base."
+    },
+    "pages.beginner.steps.map.turtle": {
+      "fr": "La Tortue apparaît tôt dans la partie : la tuer donne de l'or et de l'expérience à toute votre équipe.",
+      "text": "The Turtle appears early in the match: killing it gives gold and experience to your whole team."
+    },
+    "pages.beginner.steps.map.lord": {
+      "fr": "Le Seigneur apparaît plus tard : une fois tué, il pousse une lane pour votre équipe. C'est l'objectif qui termine les parties.",
+      "text": "The Lord appears later: once killed, it pushes a lane for your team. It is the objective that ends games."
+    },
+    "pages.beginner.steps.spells.title": {
+      "fr": "Sorts de combat et emblèmes",
+      "text": "Battle spells and emblems"
+    },
+    "pages.beginner.steps.spells.body": {
+      "fr": "Avant chaque partie, vous choisissez un sort de combat, une compétence de plus au long temps de recharge, et un emblème, un ensemble de bonus et de talents. Prenez ce que prennent la plupart des joueurs de votre lane, et changez plus tard quand vous saurez pourquoi.",
+      "text": "Before each match you choose a battle spell, an extra skill with a long cooldown, and an emblem, a set of bonus stats and talents. Take what most players of your lane take, and change later once you know why."
+    },
+    "pages.beginner.steps.spells.jungle": {
+      "fr": "Le jungler prend toujours Retribution : il tue plus vite les monstres de la jungle et sécurise la Tortue et le Seigneur.",
+      "text": "The jungler always takes Retribution: it clears jungle monsters faster and secures the Turtle and the Lord."
+    },
+    "pages.beginner.steps.spells.rule": {
+      "fr": "Indiqués pour chaque lane : le sort de combat et l'emblème les plus fréquents dans les builds les plus joués, d'après les statistiques du jeu.",
+      "text": "Shown for each lane: the battle spell and emblem found most often in the most played builds, from the game's statistics."
+    },
+    "pages.beginnerUI.progress": {
+      "fr": "{n} étape(s) sur {total} faite(s)",
+      "text": "{n} of {total} steps done"
+    },
+    "pages.beginnerUI.doneMark": {
+      "fr": "(faite)",
+      "text": "(done)"
+    },
+    "pages.beginnerUI.continue": {
+      "fr": "Continuer : {step}",
+      "text": "Continue: {step}"
+    },
+    "pages.beginnerUI.start": {
+      "fr": "Commencer par l'étape 1",
+      "text": "Start with step 1"
+    },
+    "pages.beginnerUI.complete": {
+      "fr": "Parcours terminé : vous connaissez les bases !",
+      "text": "Path complete: you know the basics!"
+    },
+    "pages.beginnerUI.reset": {
+      "fr": "Recommencer",
+      "text": "Start over"
+    },
+    "pages.beginnerUI.markDone": {
+      "fr": "J'ai fait cette étape",
+      "text": "I've done this step"
+    },
+    "pages.beginnerUI.next": {
+      "fr": "Suivante : {step}",
+      "text": "Next: {step}"
+    },
+    "pages.beginnerUI.finishPath": {
+      "fr": "Terminé, retour en haut",
+      "text": "Done, back to the top"
+    },
+    "pages.skinReviews.title": {
+      "fr": "Skins les mieux notés",
+      "text": "Best rated skins"
+    },
+    "pages.skinReviews.titleHero": {
+      "fr": "Skins les mieux notés de {name}",
+      "text": "Best rated {name} skins"
+    },
+    "pages.skinReviews.metaTitle": {
+      "fr": "Meilleurs skins MLBB selon les joueurs",
+      "text": "Best rated MLBB skins by players"
+    },
+    "pages.skinReviews.metaTitleHero": {
+      "fr": "Meilleurs skins de {name} selon les joueurs",
+      "text": "Best {name} skins by player rating"
+    },
+    "pages.skinReviews.metaDescription": {
+      "fr": "Les skins MLBB les mieux notés par les joueurs : note moyenne, nombre de votes et part qui les trouve rentables. Classés à partir de {n} votes.",
+      "text": "The MLBB skins players rate highest: average rating, number of votes and share who say they are worth it. Ranked from {n} votes."
+    },
+    "pages.skinReviews.metaDescriptionHero": {
+      "fr": "Les skins de {name} classés par la note des joueurs : moyenne, nombre de votes et part qui les trouve rentables. Classés à partir de {n} votes.",
+      "text": "{name}'s skins ranked by player rating: average, number of votes and share who find them worth it. Ranked from {n} votes."
+    },
+    "pages.skinReviews.lead": {
+      "fr": "Les notes des joueurs connectés, un vote par compte et par skin. Un skin entre au classement à partir de {n} votes.",
+      "text": "Ratings from signed-in players, one vote per account and skin. A skin enters the ranking once it has {n} votes."
+    },
+    "pages.skinReviews.unavailable": {
+      "fr": "Les notes ne peuvent pas être lues pour le moment. Réessayez dans un instant.",
+      "text": "The ratings cannot be read right now. Try again in a moment."
+    },
+    "pages.skinReviews.empty": {
+      "fr": "Aucun skin n'a encore {n} votes. Notez les skins que vous connaissez dans les galeries des héros : votre vote ouvrira peut-être le classement.",
+      "text": "No skin has {n} votes yet. Rate the skins you know in the hero galleries: yours may be the vote that opens the ranking."
+    },
+    "pages.skinReviews.emptyCta": {
+      "fr": "Noter des skins",
+      "text": "Rate skins"
+    },
+    "pages.skinReviews.emptyHeroCta": {
+      "fr": "Noter les skins de {name}",
+      "text": "Rate {name}'s skins"
+    },
+    "pages.skinReviews.rule": {
+      "fr": "Note moyenne sur 5, puis nombre de votes. Au moins {n} votes.",
+      "text": "Average rating out of 5, then number of votes. At least {n} votes."
+    },
+    "pages.skinReviews.ranking": {
+      "fr": "Classement",
+      "text": "Ranking"
+    },
+    "pages.skinReviews.byHero": {
+      "fr": "Par héros",
+      "text": "By hero"
+    },
+    "pages.skinReviews.rateHero": {
+      "fr": "Noter les skins de {name}",
+      "text": "Rate {name}'s skins"
+    },
+    "pages.skinReviews.rateAll": {
+      "fr": "Noter les skins dans les galeries des héros",
+      "text": "Rate the skins in the hero galleries"
+    },
+    "pages.skinReviews.price": {
+      "fr": "{n} diamants",
+      "text": "{n} diamonds"
+    },
+    "pages.skinReviews.galleryLead": {
+      "fr": "Les joueurs notent chaque skin et disent s'il vaut son prix.",
+      "text": "Players rate each skin and say whether it is worth it."
+    },
+    "pages.skinReviews.heroLink": {
+      "fr": "Skins les mieux notés de {name}",
+      "text": "Best rated {name} skins"
+    },
+    "pages.skinReviews.hubLead": {
+      "fr": "Quels skins valent leur prix ? Les joueurs les notent :",
+      "text": "Which skins are worth buying? Players rate them:"
+    },
+    "pages.skinReviewsUI.average": {
+      "fr": "{avg}/{max}",
+      "text": "{avg}/{max}"
+    },
+    "pages.skinReviewsUI.votes.one": {
+      "fr": "{n} vote",
+      "text": "{n} vote"
+    },
+    "pages.skinReviewsUI.votes.other": {
+      "fr": "{n} votes",
+      "text": "{n} votes"
+    },
+    "pages.skinReviewsUI.worthItShare": {
+      "fr": "{n} % le trouvent rentable",
+      "text": "{n}% say it's worth it"
+    },
+    "pages.skinReviewsUI.title": {
+      "fr": "Notes des joueurs pour {skin}",
+      "text": "Player ratings of {skin}"
+    },
+    "pages.skinReviewsUI.none": {
+      "fr": "Pas encore de note : soyez le premier.",
+      "text": "No ratings yet: be the first."
+    },
+    "pages.skinReviewsUI.change": {
+      "fr": "Modifier ma note",
+      "text": "Change my rating"
+    },
+    "pages.skinReviewsUI.rate": {
+      "fr": "Noter ce skin",
+      "text": "Rate this skin"
+    },
+    "pages.skinReviewsUI.signIn": {
+      "fr": "Connectez-vous pour noter",
+      "text": "Sign in to rate"
+    },
+    "pages.skinReviewsUI.stars": {
+      "fr": "{n} sur {max}",
+      "text": "{n} out of {max}"
+    },
+    "pages.skinReviewsUI.yes": {
+      "fr": "Rentable",
+      "text": "Worth it"
+    },
+    "pages.skinReviewsUI.no": {
+      "fr": "Pas rentable",
+      "text": "Not worth it"
+    },
+    "pages.skinReviewsUI.incomplete": {
+      "fr": "Choisissez une note et répondez à « ça vaut le coup ? ».",
+      "text": "Choose a rating and answer \"worth it?\"."
+    },
+    "pages.skinReviewsUI.commentInvalid": {
+      "fr": "Le commentaire doit tenir en {max} caractères, sans lien.",
+      "text": "The comment must stay under {max} characters, with no links."
+    },
+    "pages.skinReviewsUI.ratingLabel": {
+      "fr": "Votre note",
+      "text": "Your rating"
+    },
+    "pages.skinReviewsUI.worthItQuestion": {
+      "fr": "Ça vaut le coup ?",
+      "text": "Worth it?"
+    },
+    "pages.skinReviewsUI.commentLabel": {
+      "fr": "Commentaire (facultatif, {max} caractères au plus)",
+      "text": "Comment (optional, {max} characters max)"
+    },
+    "pages.skinReviewsUI.send": {
+      "fr": "Enregistrer",
+      "text": "Save"
+    },
+    "pages.skinReviewsUI.remove": {
+      "fr": "Retirer mon vote",
+      "text": "Remove my vote"
+    },
+    "pages.community.moderation.kinds.review": {
+      "fr": "Avis sur un skin",
+      "text": "Skin review"
+    },
+    "nav.skinsTopRated.label": {
+      "fr": "Skins les mieux notés",
+      "text": "Best rated skins"
+    },
+    "nav.skinsTopRated.desc": {
+      "fr": "Les skins classés par la note des joueurs",
+      "text": "Skins ranked by players' ratings"
+    },
+    "nav.beginnerGuide.label": {
+      "fr": "Guide débutant",
+      "text": "Beginner guide"
+    },
+    "nav.beginnerGuide.desc": {
+      "fr": "Bien débuter sur MLBB en 5 étapes",
+      "text": "Start MLBB in 5 steps"
     }
   },
   "es": {
@@ -15421,6 +15829,414 @@
     "pages.discordCard.linkedRole.joinFailed": {
       "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
       "text": "No pudimos añadirte al servidor de Discord de MLBBDex. Vuelve a intentarlo en un momento o únete con la invitación."
+    },
+    "home.beginner.title": {
+      "fr": "Nouveau sur Mobile Legends ?",
+      "text": "¿Nuevo en Mobile Legends?"
+    },
+    "home.beginner.lead": {
+      "fr": "Cinq étapes courtes : les rôles, des héros faciles, les objets, la carte et les sorts.",
+      "text": "Cinco pasos cortos: los roles, héroes fáciles, objetos, el mapa y los hechizos."
+    },
+    "home.beginner.cta": {
+      "fr": "Commencer le guide débutant",
+      "text": "Empezar la guía para principiantes"
+    },
+    "pages.beginner.metaTitle": {
+      "fr": "Guide débutant MLBB : bien commencer en 5 étapes",
+      "text": "Guía MLBB para principiantes: empieza en 5 pasos"
+    },
+    "pages.beginner.metaDescription": {
+      "fr": "Nouveau sur Mobile Legends ? Les 5 lanes, 3 héros faciles par lane, les objets clés, la carte et les objectifs, sorts de combat et emblèmes, pas à pas.",
+      "text": "¿Nuevo en Mobile Legends? Las 5 líneas, 3 héroes fáciles por línea, objetos clave, el mapa y los objetivos, hechizos de batalla y emblemas, paso a paso."
+    },
+    "pages.beginner.keywords": {
+      "fr": "guide débutant MLBB, guide débutant Mobile Legends, conseils MLBB débutant, héros faciles MLBB, comment jouer à Mobile Legends",
+      "text": "guía MLBB principiantes, guía Mobile Legends principiantes, consejos MLBB, héroes fáciles MLBB, cómo jugar Mobile Legends"
+    },
+    "pages.beginner.title": {
+      "fr": "Guide débutant MLBB",
+      "text": "Guía MLBB para principiantes"
+    },
+    "pages.beginner.short": {
+      "fr": "Guide débutant",
+      "text": "Guía para principiantes"
+    },
+    "pages.beginner.lead": {
+      "fr": "Cinq étapes pour comprendre Mobile Legends: Bang Bang : les rôles, des héros faciles, les objets, la carte et les sorts. Cochez chaque étape au fil de la lecture ; votre progression reste sur cet appareil.",
+      "text": "Cinco pasos para entender Mobile Legends: Bang Bang: los roles, héroes fáciles, objetos, el mapa y los hechizos. Marca cada paso al avanzar; tu progreso se guarda en este dispositivo."
+    },
+    "pages.beginner.hubLead": {
+      "fr": "Nouveau dans le jeu ? Commencez ici : cinq étapes courtes, des rôles à votre premier build.",
+      "text": "¿Nuevo en el juego? Empieza aquí: cinco pasos cortos, de los roles a tu primera build."
+    },
+    "pages.beginner.hubCta": {
+      "fr": "Commencer le parcours débutant",
+      "text": "Empezar el recorrido para principiantes"
+    },
+    "pages.beginner.heroesLead": {
+      "fr": "Nouveau sur MLBB ?",
+      "text": "¿Nuevo en MLBB?"
+    },
+    "pages.beginner.heroesCta": {
+      "fr": "Trois héros faciles par lane dans le guide débutant",
+      "text": "Tres héroes fáciles por línea en la guía para principiantes"
+    },
+    "pages.beginner.laneGuide": {
+      "fr": "Lire le guide {lane}",
+      "text": "Leer la guía de {lane}"
+    },
+    "pages.beginner.lanes.Gold": {
+      "fr": "Les tireurs farment la Gold lane : ils montent lentement mais font le plus de dégâts en fin de partie.",
+      "text": "Los tiradores farmean la Gold Lane: crecen despacio pero hacen el mayor daño al final de la partida."
+    },
+    "pages.beginner.lanes.Jungle": {
+      "fr": "Le jungler tue les monstres entre les lanes, aide les lanes et prend la Tortue et le Seigneur.",
+      "text": "El jungla limpia los monstruos entre las líneas, ayuda a las líneas y se lleva la Tortuga y el Lord."
+    },
+    "pages.beginner.lanes.Mid": {
+      "fr": "Les mages tiennent la lane du milieu, nettoient vite les sbires et aident les lanes de côté.",
+      "text": "Los magos ocupan la línea central, limpian súbditos rápido y ayudan a las líneas laterales."
+    },
+    "pages.beginner.lanes.Exp": {
+      "fr": "Les combattants tiennent seuls l'EXP lane, montent de niveau plus vite et lancent les combats.",
+      "text": "Los luchadores mantienen solos la EXP Lane, suben de nivel más rápido e inician las peleas."
+    },
+    "pages.beginner.lanes.Roam": {
+      "fr": "Tanks et supports roament : ils protègent leurs alliés, donnent la vision et engagent les combats.",
+      "text": "Tanques y soportes rotan: protegen a sus aliados, dan visión e inician las peleas."
+    },
+    "pages.beginner.difficulty": {
+      "fr": "Difficulté {n}/10",
+      "text": "Dificultad {n}/10"
+    },
+    "pages.beginner.allHeroes": {
+      "fr": "Tous les héros",
+      "text": "Todos los héroes"
+    },
+    "pages.beginner.allItems": {
+      "fr": "Tous les objets",
+      "text": "Todos los objetos"
+    },
+    "pages.beginner.openMap": {
+      "fr": "Ouvrir la carte interactive",
+      "text": "Abrir el mapa interactivo"
+    },
+    "pages.beginner.spellLabel": {
+      "fr": "Sort de combat :",
+      "text": "Hechizo de batalla:"
+    },
+    "pages.beginner.emblemLabel": {
+      "fr": "Emblème :",
+      "text": "Emblema:"
+    },
+    "pages.beginner.allSpells": {
+      "fr": "Tous les sorts de combat",
+      "text": "Todos los hechizos de batalla"
+    },
+    "pages.beginner.allEmblems": {
+      "fr": "Tous les emblèmes",
+      "text": "Todos los emblemas"
+    },
+    "pages.beginner.stepOf": {
+      "fr": "Étape {n} sur {total}",
+      "text": "Paso {n} de {total}"
+    },
+    "pages.beginner.after": {
+      "fr": "Les bases sont acquises ? Allez plus loin avec les guides complets :",
+      "text": "¿Ya tienes las bases? Ve más lejos con las guías completas:"
+    },
+    "pages.beginner.steps.roles.title": {
+      "fr": "Les 5 rôles et lanes",
+      "text": "Los 5 roles y líneas"
+    },
+    "pages.beginner.steps.roles.body": {
+      "fr": "Une partie oppose deux équipes de cinq, et chaque joueur prend une lane ou un poste. Les connaître vous dit où aller au début de la partie et ce que votre équipe attend de vous.",
+      "text": "Una partida enfrenta a dos equipos de cinco, y cada jugador ocupa una línea o posición. Conocerlas te dice adónde ir al empezar y qué espera tu equipo de ti."
+    },
+    "pages.beginner.steps.heroes.title": {
+      "fr": "3 héros faciles par lane",
+      "text": "3 héroes fáciles por línea"
+    },
+    "pages.beginner.steps.heroes.body": {
+      "fr": "Commencez par des héros qui pardonnent les erreurs : des compétences simples et peu de combos. Jouez-en un ou deux jusqu'à bien les connaître, puis essayez-en d'autres.",
+      "text": "Empieza con héroes que perdonan errores: habilidades simples y pocos combos. Juega uno o dos hasta conocerlos bien y luego prueba otros."
+    },
+    "pages.beginner.steps.heroes.rule": {
+      "fr": "Pour chaque lane, les {n} héros à la note de difficulté la plus basse dans les données du jeu (sur 10), à égalité départagés par le taux de victoire actuel. Un héros n'apparaît que dans une lane.",
+      "text": "Para cada línea, los {n} héroes con la dificultad más baja en los datos del juego (sobre 10); en caso de empate, decide la tasa de victoria actual. Un héroe aparece en una sola línea."
+    },
+    "pages.beginner.steps.items.title": {
+      "fr": "Les objets clés et comment acheter",
+      "text": "Objetos clave y cómo comprar"
+    },
+    "pages.beginner.steps.items.body": {
+      "fr": "L'or vient des sbires, des monstres de la jungle, des éliminations et des tourelles. Vous pouvez ouvrir la boutique et acheter à tout moment, partout sur la carte. Au début, suivez le build recommandé que propose la boutique.",
+      "text": "El oro viene de los súbditos, los monstruos de la jungla, las eliminaciones y las torretas. Puedes abrir la tienda y comprar en cualquier momento y en cualquier parte del mapa. Al principio, sigue la build recomendada que propone la tienda."
+    },
+    "pages.beginner.steps.items.tip1": {
+      "fr": "Achetez une paire de bottes tôt : tous les héros en prennent une.",
+      "text": "Compra unas botas pronto: todos los héroes llevan unas."
+    },
+    "pages.beginner.steps.items.tip2": {
+      "fr": "Terminez un objet avant d'en commencer un autre : seul un objet complet donne son passif.",
+      "text": "Termina un objeto antes de empezar otro: solo un objeto completo da su pasiva."
+    },
+    "pages.beginner.steps.items.tip3": {
+      "fr": "Quand l'adversaire a de l'avance, un objet défensif aide souvent plus que des dégâts en plus.",
+      "text": "Si el rival va por delante, un objeto defensivo suele ayudar más que más daño."
+    },
+    "pages.beginner.steps.items.rule": {
+      "fr": "Les objets ci-dessous sont ceux qu'on trouve le plus souvent dans le build le plus joué de chaque héros de la lane, d'après les statistiques du jeu.",
+      "text": "Los objetos de abajo son los que más aparecen en la build más jugada de cada héroe de esa línea, según las estadísticas del juego."
+    },
+    "pages.beginner.steps.map.title": {
+      "fr": "La carte et les objectifs",
+      "text": "El mapa y los objetivos"
+    },
+    "pages.beginner.steps.map.body": {
+      "fr": "La carte compte trois lanes séparées par la jungle. Le but est de détruire la base adverse ; tout le reste aide à y arriver.",
+      "text": "El mapa tiene tres líneas separadas por la jungla. El objetivo es destruir la base enemiga; todo lo demás te ayuda a llegar."
+    },
+    "pages.beginner.steps.map.turrets": {
+      "fr": "Des tourelles gardent chaque lane : détruisez-les une à une pour ouvrir le chemin de la base.",
+      "text": "Las torretas protegen cada línea: destrúyelas una a una para abrir el camino a la base."
+    },
+    "pages.beginner.steps.map.turtle": {
+      "fr": "La Tortue apparaît tôt dans la partie : la tuer donne de l'or et de l'expérience à toute votre équipe.",
+      "text": "La Tortuga aparece al principio de la partida: matarla da oro y experiencia a todo tu equipo."
+    },
+    "pages.beginner.steps.map.lord": {
+      "fr": "Le Seigneur apparaît plus tard : une fois tué, il pousse une lane pour votre équipe. C'est l'objectif qui termine les parties.",
+      "text": "El Lord aparece más tarde: una vez muerto, empuja una línea para tu equipo. Es el objetivo que cierra las partidas."
+    },
+    "pages.beginner.steps.spells.title": {
+      "fr": "Sorts de combat et emblèmes",
+      "text": "Hechizos de batalla y emblemas"
+    },
+    "pages.beginner.steps.spells.body": {
+      "fr": "Avant chaque partie, vous choisissez un sort de combat, une compétence de plus au long temps de recharge, et un emblème, un ensemble de bonus et de talents. Prenez ce que prennent la plupart des joueurs de votre lane, et changez plus tard quand vous saurez pourquoi.",
+      "text": "Antes de cada partida eliges un hechizo de batalla, una habilidad extra con un enfriamiento largo, y un emblema, un conjunto de bonificaciones y talentos. Toma lo que toman la mayoría de jugadores de tu línea y cambia más adelante cuando sepas por qué."
+    },
+    "pages.beginner.steps.spells.jungle": {
+      "fr": "Le jungler prend toujours Retribution : il tue plus vite les monstres de la jungle et sécurise la Tortue et le Seigneur.",
+      "text": "El jungla siempre lleva Retribution: mata más rápido a los monstruos de la jungla y asegura la Tortuga y el Lord."
+    },
+    "pages.beginner.steps.spells.rule": {
+      "fr": "Indiqués pour chaque lane : le sort de combat et l'emblème les plus fréquents dans les builds les plus joués, d'après les statistiques du jeu.",
+      "text": "Para cada línea: el hechizo de batalla y el emblema más frecuentes en las builds más jugadas, según las estadísticas del juego."
+    },
+    "pages.beginnerUI.progress": {
+      "fr": "{n} étape(s) sur {total} faite(s)",
+      "text": "{n} de {total} pasos hechos"
+    },
+    "pages.beginnerUI.doneMark": {
+      "fr": "(faite)",
+      "text": "(hecho)"
+    },
+    "pages.beginnerUI.continue": {
+      "fr": "Continuer : {step}",
+      "text": "Continuar: {step}"
+    },
+    "pages.beginnerUI.start": {
+      "fr": "Commencer par l'étape 1",
+      "text": "Empezar por el paso 1"
+    },
+    "pages.beginnerUI.complete": {
+      "fr": "Parcours terminé : vous connaissez les bases !",
+      "text": "Recorrido terminado: ¡ya conoces las bases!"
+    },
+    "pages.beginnerUI.reset": {
+      "fr": "Recommencer",
+      "text": "Volver a empezar"
+    },
+    "pages.beginnerUI.markDone": {
+      "fr": "J'ai fait cette étape",
+      "text": "He hecho este paso"
+    },
+    "pages.beginnerUI.next": {
+      "fr": "Suivante : {step}",
+      "text": "Siguiente: {step}"
+    },
+    "pages.beginnerUI.finishPath": {
+      "fr": "Terminé, retour en haut",
+      "text": "Hecho, volver arriba"
+    },
+    "pages.skinReviews.title": {
+      "fr": "Skins les mieux notés",
+      "text": "Skins mejor valoradas"
+    },
+    "pages.skinReviews.titleHero": {
+      "fr": "Skins les mieux notés de {name}",
+      "text": "Skins mejor valoradas de {name}"
+    },
+    "pages.skinReviews.metaTitle": {
+      "fr": "Meilleurs skins MLBB selon les joueurs",
+      "text": "Mejores skins de MLBB según los jugadores"
+    },
+    "pages.skinReviews.metaTitleHero": {
+      "fr": "Meilleurs skins de {name} selon les joueurs",
+      "text": "Mejores skins de {name} según los jugadores"
+    },
+    "pages.skinReviews.metaDescription": {
+      "fr": "Les skins MLBB les mieux notés par les joueurs : note moyenne, nombre de votes et part qui les trouve rentables. Classés à partir de {n} votes.",
+      "text": "Las skins de MLBB mejor valoradas por los jugadores: nota media, número de votos y cuántos dicen que valen la pena. Clasificadas desde {n} votos."
+    },
+    "pages.skinReviews.metaDescriptionHero": {
+      "fr": "Les skins de {name} classés par la note des joueurs : moyenne, nombre de votes et part qui les trouve rentables. Classés à partir de {n} votes.",
+      "text": "Las skins de {name} según la nota de los jugadores: media, número de votos y cuántos creen que valen la pena. Clasificadas desde {n} votos."
+    },
+    "pages.skinReviews.lead": {
+      "fr": "Les notes des joueurs connectés, un vote par compte et par skin. Un skin entre au classement à partir de {n} votes.",
+      "text": "Notas de jugadores conectados, un voto por cuenta y skin. Una skin entra en la clasificación al llegar a {n} votos."
+    },
+    "pages.skinReviews.unavailable": {
+      "fr": "Les notes ne peuvent pas être lues pour le moment. Réessayez dans un instant.",
+      "text": "Las notas no se pueden leer ahora mismo. Inténtalo de nuevo en un momento."
+    },
+    "pages.skinReviews.empty": {
+      "fr": "Aucun skin n'a encore {n} votes. Notez les skins que vous connaissez dans les galeries des héros : votre vote ouvrira peut-être le classement.",
+      "text": "Ninguna skin tiene aún {n} votos. Valora las skins que conoces en las galerías de los héroes: tu voto puede abrir la clasificación."
+    },
+    "pages.skinReviews.emptyCta": {
+      "fr": "Noter des skins",
+      "text": "Valorar skins"
+    },
+    "pages.skinReviews.emptyHeroCta": {
+      "fr": "Noter les skins de {name}",
+      "text": "Valorar las skins de {name}"
+    },
+    "pages.skinReviews.rule": {
+      "fr": "Note moyenne sur 5, puis nombre de votes. Au moins {n} votes.",
+      "text": "Nota media sobre 5 y luego número de votos. Mínimo {n} votos."
+    },
+    "pages.skinReviews.ranking": {
+      "fr": "Classement",
+      "text": "Clasificación"
+    },
+    "pages.skinReviews.byHero": {
+      "fr": "Par héros",
+      "text": "Por héroe"
+    },
+    "pages.skinReviews.rateHero": {
+      "fr": "Noter les skins de {name}",
+      "text": "Valorar las skins de {name}"
+    },
+    "pages.skinReviews.rateAll": {
+      "fr": "Noter les skins dans les galeries des héros",
+      "text": "Valorar las skins en las galerías de los héroes"
+    },
+    "pages.skinReviews.price": {
+      "fr": "{n} diamants",
+      "text": "{n} diamantes"
+    },
+    "pages.skinReviews.galleryLead": {
+      "fr": "Les joueurs notent chaque skin et disent s'il vaut son prix.",
+      "text": "Los jugadores valoran cada skin y dicen si vale la pena."
+    },
+    "pages.skinReviews.heroLink": {
+      "fr": "Skins les mieux notés de {name}",
+      "text": "Skins mejor valoradas de {name}"
+    },
+    "pages.skinReviews.hubLead": {
+      "fr": "Quels skins valent leur prix ? Les joueurs les notent :",
+      "text": "¿Qué skins valen la pena? Los jugadores las valoran:"
+    },
+    "pages.skinReviewsUI.average": {
+      "fr": "{avg}/{max}",
+      "text": "{avg}/{max}"
+    },
+    "pages.skinReviewsUI.votes.one": {
+      "fr": "{n} vote",
+      "text": "{n} voto"
+    },
+    "pages.skinReviewsUI.votes.other": {
+      "fr": "{n} votes",
+      "text": "{n} votos"
+    },
+    "pages.skinReviewsUI.worthItShare": {
+      "fr": "{n} % le trouvent rentable",
+      "text": "{n} % dice que vale la pena"
+    },
+    "pages.skinReviewsUI.title": {
+      "fr": "Notes des joueurs pour {skin}",
+      "text": "Notas de los jugadores para {skin}"
+    },
+    "pages.skinReviewsUI.none": {
+      "fr": "Pas encore de note : soyez le premier.",
+      "text": "Aún no hay notas: sé el primero."
+    },
+    "pages.skinReviewsUI.change": {
+      "fr": "Modifier ma note",
+      "text": "Cambiar mi nota"
+    },
+    "pages.skinReviewsUI.rate": {
+      "fr": "Noter ce skin",
+      "text": "Valorar esta skin"
+    },
+    "pages.skinReviewsUI.signIn": {
+      "fr": "Connectez-vous pour noter",
+      "text": "Inicia sesión para valorar"
+    },
+    "pages.skinReviewsUI.stars": {
+      "fr": "{n} sur {max}",
+      "text": "{n} de {max}"
+    },
+    "pages.skinReviewsUI.yes": {
+      "fr": "Rentable",
+      "text": "Vale la pena"
+    },
+    "pages.skinReviewsUI.no": {
+      "fr": "Pas rentable",
+      "text": "No vale la pena"
+    },
+    "pages.skinReviewsUI.incomplete": {
+      "fr": "Choisissez une note et répondez à « ça vaut le coup ? ».",
+      "text": "Elige una nota y responde a «¿vale la pena?»."
+    },
+    "pages.skinReviewsUI.commentInvalid": {
+      "fr": "Le commentaire doit tenir en {max} caractères, sans lien.",
+      "text": "El comentario debe tener como máximo {max} caracteres y ningún enlace."
+    },
+    "pages.skinReviewsUI.ratingLabel": {
+      "fr": "Votre note",
+      "text": "Tu nota"
+    },
+    "pages.skinReviewsUI.worthItQuestion": {
+      "fr": "Ça vaut le coup ?",
+      "text": "¿Vale la pena?"
+    },
+    "pages.skinReviewsUI.commentLabel": {
+      "fr": "Commentaire (facultatif, {max} caractères au plus)",
+      "text": "Comentario (opcional, {max} caracteres como máximo)"
+    },
+    "pages.skinReviewsUI.send": {
+      "fr": "Enregistrer",
+      "text": "Guardar"
+    },
+    "pages.skinReviewsUI.remove": {
+      "fr": "Retirer mon vote",
+      "text": "Quitar mi voto"
+    },
+    "pages.community.moderation.kinds.review": {
+      "fr": "Avis sur un skin",
+      "text": "Reseña de skin"
+    },
+    "nav.skinsTopRated.label": {
+      "fr": "Skins les mieux notés",
+      "text": "Skins mejor valoradas"
+    },
+    "nav.skinsTopRated.desc": {
+      "fr": "Les skins classés par la note des joueurs",
+      "text": "Skins clasificadas por la nota de los jugadores"
+    },
+    "nav.beginnerGuide.label": {
+      "fr": "Guide débutant",
+      "text": "Guía para principiantes"
+    },
+    "nav.beginnerGuide.desc": {
+      "fr": "Bien débuter sur MLBB en 5 étapes",
+      "text": "Empieza en MLBB en 5 pasos"
     }
   },
   "id": {
@@ -23307,6 +24123,414 @@
     "pages.discordCard.linkedRole.joinFailed": {
       "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
       "text": "Kami tidak bisa menambahkanmu ke server Discord MLBBDex. Coba lagi sebentar lagi, atau gabung lewat undangan."
+    },
+    "home.beginner.title": {
+      "fr": "Nouveau sur Mobile Legends ?",
+      "text": "Baru main Mobile Legends?"
+    },
+    "home.beginner.lead": {
+      "fr": "Cinq étapes courtes : les rôles, des héros faciles, les objets, la carte et les sorts.",
+      "text": "Lima langkah singkat: role, hero yang mudah, item, peta, dan spell."
+    },
+    "home.beginner.cta": {
+      "fr": "Commencer le guide débutant",
+      "text": "Mulai panduan pemula"
+    },
+    "pages.beginner.metaTitle": {
+      "fr": "Guide débutant MLBB : bien commencer en 5 étapes",
+      "text": "Panduan pemula MLBB: mulai dalam 5 langkah"
+    },
+    "pages.beginner.metaDescription": {
+      "fr": "Nouveau sur Mobile Legends ? Les 5 lanes, 3 héros faciles par lane, les objets clés, la carte et les objectifs, sorts de combat et emblèmes, pas à pas.",
+      "text": "Baru main Mobile Legends? 5 lane, 3 hero mudah per lane, item inti, peta dan objektif, battle spell dan emblem, langkah demi langkah."
+    },
+    "pages.beginner.keywords": {
+      "fr": "guide débutant MLBB, guide débutant Mobile Legends, conseils MLBB débutant, héros faciles MLBB, comment jouer à Mobile Legends",
+      "text": "panduan pemula MLBB, panduan pemula Mobile Legends, tips MLBB pemula, hero mudah MLBB, cara main Mobile Legends"
+    },
+    "pages.beginner.title": {
+      "fr": "Guide débutant MLBB",
+      "text": "Panduan pemula MLBB"
+    },
+    "pages.beginner.short": {
+      "fr": "Guide débutant",
+      "text": "Panduan pemula"
+    },
+    "pages.beginner.lead": {
+      "fr": "Cinq étapes pour comprendre Mobile Legends: Bang Bang : les rôles, des héros faciles, les objets, la carte et les sorts. Cochez chaque étape au fil de la lecture ; votre progression reste sur cet appareil.",
+      "text": "Lima langkah untuk memahami Mobile Legends: Bang Bang: role, hero yang mudah, item, peta, dan spell. Centang tiap langkah sambil membaca; progresmu tersimpan di perangkat ini."
+    },
+    "pages.beginner.hubLead": {
+      "fr": "Nouveau dans le jeu ? Commencez ici : cinq étapes courtes, des rôles à votre premier build.",
+      "text": "Baru di game ini? Mulai dari sini: lima langkah singkat, dari role sampai build pertamamu."
+    },
+    "pages.beginner.hubCta": {
+      "fr": "Commencer le parcours débutant",
+      "text": "Mulai jalur pemula"
+    },
+    "pages.beginner.heroesLead": {
+      "fr": "Nouveau sur MLBB ?",
+      "text": "Baru main MLBB?"
+    },
+    "pages.beginner.heroesCta": {
+      "fr": "Trois héros faciles par lane dans le guide débutant",
+      "text": "Tiga hero mudah per lane di panduan pemula"
+    },
+    "pages.beginner.laneGuide": {
+      "fr": "Lire le guide {lane}",
+      "text": "Baca panduan {lane}"
+    },
+    "pages.beginner.lanes.Gold": {
+      "fr": "Les tireurs farment la Gold lane : ils montent lentement mais font le plus de dégâts en fin de partie.",
+      "text": "Marksman farming di Gold Lane: berkembang pelan, tetapi memberi damage terbesar di akhir game."
+    },
+    "pages.beginner.lanes.Jungle": {
+      "fr": "Le jungler tue les monstres entre les lanes, aide les lanes et prend la Tortue et le Seigneur.",
+      "text": "Jungler membersihkan monster di antara lane, membantu lane, dan mengambil Turtle serta Lord."
+    },
+    "pages.beginner.lanes.Mid": {
+      "fr": "Les mages tiennent la lane du milieu, nettoient vite les sbires et aident les lanes de côté.",
+      "text": "Mage memegang lane tengah, cepat membersihkan minion, dan membantu lane samping."
+    },
+    "pages.beginner.lanes.Exp": {
+      "fr": "Les combattants tiennent seuls l'EXP lane, montent de niveau plus vite et lancent les combats.",
+      "text": "Fighter memegang EXP Lane sendirian, naik level lebih cepat, dan membuka pertarungan."
+    },
+    "pages.beginner.lanes.Roam": {
+      "fr": "Tanks et supports roament : ils protègent leurs alliés, donnent la vision et engagent les combats.",
+      "text": "Tank dan support melakukan roam: melindungi rekan, memberi vision, dan membuka pertarungan."
+    },
+    "pages.beginner.difficulty": {
+      "fr": "Difficulté {n}/10",
+      "text": "Kesulitan {n}/10"
+    },
+    "pages.beginner.allHeroes": {
+      "fr": "Tous les héros",
+      "text": "Semua hero"
+    },
+    "pages.beginner.allItems": {
+      "fr": "Tous les objets",
+      "text": "Semua item"
+    },
+    "pages.beginner.openMap": {
+      "fr": "Ouvrir la carte interactive",
+      "text": "Buka peta interaktif"
+    },
+    "pages.beginner.spellLabel": {
+      "fr": "Sort de combat :",
+      "text": "Battle spell:"
+    },
+    "pages.beginner.emblemLabel": {
+      "fr": "Emblème :",
+      "text": "Emblem:"
+    },
+    "pages.beginner.allSpells": {
+      "fr": "Tous les sorts de combat",
+      "text": "Semua battle spell"
+    },
+    "pages.beginner.allEmblems": {
+      "fr": "Tous les emblèmes",
+      "text": "Semua emblem"
+    },
+    "pages.beginner.stepOf": {
+      "fr": "Étape {n} sur {total}",
+      "text": "Langkah {n} dari {total}"
+    },
+    "pages.beginner.after": {
+      "fr": "Les bases sont acquises ? Allez plus loin avec les guides complets :",
+      "text": "Sudah paham dasarnya? Lanjutkan dengan panduan lengkap:"
+    },
+    "pages.beginner.steps.roles.title": {
+      "fr": "Les 5 rôles et lanes",
+      "text": "5 role dan lane"
+    },
+    "pages.beginner.steps.roles.body": {
+      "fr": "Une partie oppose deux équipes de cinq, et chaque joueur prend une lane ou un poste. Les connaître vous dit où aller au début de la partie et ce que votre équipe attend de vous.",
+      "text": "Satu match mempertemukan dua tim berisi lima pemain, dan tiap pemain mengambil satu lane atau posisi. Dengan mengenalnya, kamu tahu harus ke mana saat match dimulai dan apa yang diharapkan timmu."
+    },
+    "pages.beginner.steps.heroes.title": {
+      "fr": "3 héros faciles par lane",
+      "text": "3 hero mudah per lane"
+    },
+    "pages.beginner.steps.heroes.body": {
+      "fr": "Commencez par des héros qui pardonnent les erreurs : des compétences simples et peu de combos. Jouez-en un ou deux jusqu'à bien les connaître, puis essayez-en d'autres.",
+      "text": "Mulailah dengan hero yang memaafkan kesalahan: skill sederhana dan sedikit kombo. Mainkan satu atau dua sampai benar-benar paham, lalu coba yang lain."
+    },
+    "pages.beginner.steps.heroes.rule": {
+      "fr": "Pour chaque lane, les {n} héros à la note de difficulté la plus basse dans les données du jeu (sur 10), à égalité départagés par le taux de victoire actuel. Un héros n'apparaît que dans une lane.",
+      "text": "Untuk tiap lane, {n} hero dengan nilai kesulitan terendah di data game (dari 10); jika sama, ditentukan win rate saat ini. Satu hero hanya muncul di satu lane."
+    },
+    "pages.beginner.steps.items.title": {
+      "fr": "Les objets clés et comment acheter",
+      "text": "Item inti dan cara membeli"
+    },
+    "pages.beginner.steps.items.body": {
+      "fr": "L'or vient des sbires, des monstres de la jungle, des éliminations et des tourelles. Vous pouvez ouvrir la boutique et acheter à tout moment, partout sur la carte. Au début, suivez le build recommandé que propose la boutique.",
+      "text": "Gold didapat dari minion, monster jungle, kill, dan turret. Kamu bisa membuka toko dan membeli kapan saja, di mana saja di peta. Di awal, ikuti build rekomendasi dari toko."
+    },
+    "pages.beginner.steps.items.tip1": {
+      "fr": "Achetez une paire de bottes tôt : tous les héros en prennent une.",
+      "text": "Beli sepatu lebih awal: setiap hero memakai satu."
+    },
+    "pages.beginner.steps.items.tip2": {
+      "fr": "Terminez un objet avant d'en commencer un autre : seul un objet complet donne son passif.",
+      "text": "Selesaikan satu item sebelum mulai item lain: hanya item lengkap yang memberi pasifnya."
+    },
+    "pages.beginner.steps.items.tip3": {
+      "fr": "Quand l'adversaire a de l'avance, un objet défensif aide souvent plus que des dégâts en plus.",
+      "text": "Saat musuh unggul, item defense sering lebih membantu daripada tambahan damage."
+    },
+    "pages.beginner.steps.items.rule": {
+      "fr": "Les objets ci-dessous sont ceux qu'on trouve le plus souvent dans le build le plus joué de chaque héros de la lane, d'après les statistiques du jeu.",
+      "text": "Item di bawah adalah yang paling sering muncul di build paling banyak dimainkan dari tiap hero di lane itu, menurut statistik game."
+    },
+    "pages.beginner.steps.map.title": {
+      "fr": "La carte et les objectifs",
+      "text": "Peta dan objektif"
+    },
+    "pages.beginner.steps.map.body": {
+      "fr": "La carte compte trois lanes séparées par la jungle. Le but est de détruire la base adverse ; tout le reste aide à y arriver.",
+      "text": "Peta punya tiga lane yang dipisahkan oleh jungle. Tujuannya menghancurkan base musuh; semua hal lain membantu untuk sampai ke sana."
+    },
+    "pages.beginner.steps.map.turrets": {
+      "fr": "Des tourelles gardent chaque lane : détruisez-les une à une pour ouvrir le chemin de la base.",
+      "text": "Turret menjaga tiap lane: hancurkan satu per satu untuk membuka jalan ke base."
+    },
+    "pages.beginner.steps.map.turtle": {
+      "fr": "La Tortue apparaît tôt dans la partie : la tuer donne de l'or et de l'expérience à toute votre équipe.",
+      "text": "Turtle muncul di awal match: membunuhnya memberi gold dan EXP ke seluruh tim."
+    },
+    "pages.beginner.steps.map.lord": {
+      "fr": "Le Seigneur apparaît plus tard : une fois tué, il pousse une lane pour votre équipe. C'est l'objectif qui termine les parties.",
+      "text": "Lord muncul belakangan: setelah dibunuh, ia mendorong satu lane untuk timmu. Inilah objektif yang menutup game."
+    },
+    "pages.beginner.steps.spells.title": {
+      "fr": "Sorts de combat et emblèmes",
+      "text": "Battle spell dan emblem"
+    },
+    "pages.beginner.steps.spells.body": {
+      "fr": "Avant chaque partie, vous choisissez un sort de combat, une compétence de plus au long temps de recharge, et un emblème, un ensemble de bonus et de talents. Prenez ce que prennent la plupart des joueurs de votre lane, et changez plus tard quand vous saurez pourquoi.",
+      "text": "Sebelum tiap match kamu memilih battle spell, skill tambahan dengan cooldown panjang, dan emblem, kumpulan bonus stat dan talent. Ambil yang diambil kebanyakan pemain di lane-mu, lalu ganti nanti setelah kamu tahu alasannya."
+    },
+    "pages.beginner.steps.spells.jungle": {
+      "fr": "Le jungler prend toujours Retribution : il tue plus vite les monstres de la jungle et sécurise la Tortue et le Seigneur.",
+      "text": "Jungler selalu memakai Retribution: lebih cepat membersihkan monster jungle dan mengamankan Turtle serta Lord."
+    },
+    "pages.beginner.steps.spells.rule": {
+      "fr": "Indiqués pour chaque lane : le sort de combat et l'emblème les plus fréquents dans les builds les plus joués, d'après les statistiques du jeu.",
+      "text": "Untuk tiap lane: battle spell dan emblem yang paling sering di build paling banyak dimainkan, menurut statistik game."
+    },
+    "pages.beginnerUI.progress": {
+      "fr": "{n} étape(s) sur {total} faite(s)",
+      "text": "{n} dari {total} langkah selesai"
+    },
+    "pages.beginnerUI.doneMark": {
+      "fr": "(faite)",
+      "text": "(selesai)"
+    },
+    "pages.beginnerUI.continue": {
+      "fr": "Continuer : {step}",
+      "text": "Lanjutkan: {step}"
+    },
+    "pages.beginnerUI.start": {
+      "fr": "Commencer par l'étape 1",
+      "text": "Mulai dari langkah 1"
+    },
+    "pages.beginnerUI.complete": {
+      "fr": "Parcours terminé : vous connaissez les bases !",
+      "text": "Jalur selesai: kamu sudah paham dasarnya!"
+    },
+    "pages.beginnerUI.reset": {
+      "fr": "Recommencer",
+      "text": "Mulai ulang"
+    },
+    "pages.beginnerUI.markDone": {
+      "fr": "J'ai fait cette étape",
+      "text": "Langkah ini sudah selesai"
+    },
+    "pages.beginnerUI.next": {
+      "fr": "Suivante : {step}",
+      "text": "Berikutnya: {step}"
+    },
+    "pages.beginnerUI.finishPath": {
+      "fr": "Terminé, retour en haut",
+      "text": "Selesai, kembali ke atas"
+    },
+    "pages.skinReviews.title": {
+      "fr": "Skins les mieux notés",
+      "text": "Skin dengan rating terbaik"
+    },
+    "pages.skinReviews.titleHero": {
+      "fr": "Skins les mieux notés de {name}",
+      "text": "Skin {name} dengan rating terbaik"
+    },
+    "pages.skinReviews.metaTitle": {
+      "fr": "Meilleurs skins MLBB selon les joueurs",
+      "text": "Skin MLBB terbaik menurut pemain"
+    },
+    "pages.skinReviews.metaTitleHero": {
+      "fr": "Meilleurs skins de {name} selon les joueurs",
+      "text": "Skin {name} terbaik menurut pemain"
+    },
+    "pages.skinReviews.metaDescription": {
+      "fr": "Les skins MLBB les mieux notés par les joueurs : note moyenne, nombre de votes et part qui les trouve rentables. Classés à partir de {n} votes.",
+      "text": "Skin MLBB dengan rating tertinggi dari pemain: rata-rata nilai, jumlah vote, dan berapa yang bilang layak dibeli. Masuk peringkat mulai {n} vote."
+    },
+    "pages.skinReviews.metaDescriptionHero": {
+      "fr": "Les skins de {name} classés par la note des joueurs : moyenne, nombre de votes et part qui les trouve rentables. Classés à partir de {n} votes.",
+      "text": "Skin {name} diurutkan dari rating pemain: rata-rata, jumlah vote, dan berapa yang menilai layak dibeli. Masuk peringkat mulai {n} vote."
+    },
+    "pages.skinReviews.lead": {
+      "fr": "Les notes des joueurs connectés, un vote par compte et par skin. Un skin entre au classement à partir de {n} votes.",
+      "text": "Rating dari pemain yang masuk akun, satu vote per akun dan skin. Skin masuk peringkat setelah mendapat {n} vote."
+    },
+    "pages.skinReviews.unavailable": {
+      "fr": "Les notes ne peuvent pas être lues pour le moment. Réessayez dans un instant.",
+      "text": "Rating tidak bisa dibaca saat ini. Coba lagi sebentar lagi."
+    },
+    "pages.skinReviews.empty": {
+      "fr": "Aucun skin n'a encore {n} votes. Notez les skins que vous connaissez dans les galeries des héros : votre vote ouvrira peut-être le classement.",
+      "text": "Belum ada skin dengan {n} vote. Beri rating pada skin yang kamu kenal di galeri hero: vote-mu bisa membuka peringkat ini."
+    },
+    "pages.skinReviews.emptyCta": {
+      "fr": "Noter des skins",
+      "text": "Beri rating skin"
+    },
+    "pages.skinReviews.emptyHeroCta": {
+      "fr": "Noter les skins de {name}",
+      "text": "Beri rating skin {name}"
+    },
+    "pages.skinReviews.rule": {
+      "fr": "Note moyenne sur 5, puis nombre de votes. Au moins {n} votes.",
+      "text": "Rata-rata nilai dari 5, lalu jumlah vote. Minimal {n} vote."
+    },
+    "pages.skinReviews.ranking": {
+      "fr": "Classement",
+      "text": "Peringkat"
+    },
+    "pages.skinReviews.byHero": {
+      "fr": "Par héros",
+      "text": "Per hero"
+    },
+    "pages.skinReviews.rateHero": {
+      "fr": "Noter les skins de {name}",
+      "text": "Beri rating skin {name}"
+    },
+    "pages.skinReviews.rateAll": {
+      "fr": "Noter les skins dans les galeries des héros",
+      "text": "Beri rating skin di galeri hero"
+    },
+    "pages.skinReviews.price": {
+      "fr": "{n} diamants",
+      "text": "{n} diamond"
+    },
+    "pages.skinReviews.galleryLead": {
+      "fr": "Les joueurs notent chaque skin et disent s'il vaut son prix.",
+      "text": "Pemain memberi rating tiap skin dan bilang apakah layak dibeli."
+    },
+    "pages.skinReviews.heroLink": {
+      "fr": "Skins les mieux notés de {name}",
+      "text": "Skin {name} dengan rating terbaik"
+    },
+    "pages.skinReviews.hubLead": {
+      "fr": "Quels skins valent leur prix ? Les joueurs les notent :",
+      "text": "Skin mana yang layak dibeli? Pemain menilainya:"
+    },
+    "pages.skinReviewsUI.average": {
+      "fr": "{avg}/{max}",
+      "text": "{avg}/{max}"
+    },
+    "pages.skinReviewsUI.votes.one": {
+      "fr": "{n} vote",
+      "text": "{n} vote"
+    },
+    "pages.skinReviewsUI.votes.other": {
+      "fr": "{n} votes",
+      "text": "{n} vote"
+    },
+    "pages.skinReviewsUI.worthItShare": {
+      "fr": "{n} % le trouvent rentable",
+      "text": "{n}% bilang layak dibeli"
+    },
+    "pages.skinReviewsUI.title": {
+      "fr": "Notes des joueurs pour {skin}",
+      "text": "Rating pemain untuk {skin}"
+    },
+    "pages.skinReviewsUI.none": {
+      "fr": "Pas encore de note : soyez le premier.",
+      "text": "Belum ada rating: jadilah yang pertama."
+    },
+    "pages.skinReviewsUI.change": {
+      "fr": "Modifier ma note",
+      "text": "Ubah rating saya"
+    },
+    "pages.skinReviewsUI.rate": {
+      "fr": "Noter ce skin",
+      "text": "Beri rating skin ini"
+    },
+    "pages.skinReviewsUI.signIn": {
+      "fr": "Connectez-vous pour noter",
+      "text": "Masuk untuk memberi rating"
+    },
+    "pages.skinReviewsUI.stars": {
+      "fr": "{n} sur {max}",
+      "text": "{n} dari {max}"
+    },
+    "pages.skinReviewsUI.yes": {
+      "fr": "Rentable",
+      "text": "Layak dibeli"
+    },
+    "pages.skinReviewsUI.no": {
+      "fr": "Pas rentable",
+      "text": "Tidak layak"
+    },
+    "pages.skinReviewsUI.incomplete": {
+      "fr": "Choisissez une note et répondez à « ça vaut le coup ? ».",
+      "text": "Pilih nilai dan jawab \"layak dibeli?\"."
+    },
+    "pages.skinReviewsUI.commentInvalid": {
+      "fr": "Le commentaire doit tenir en {max} caractères, sans lien.",
+      "text": "Komentar maksimal {max} karakter, tanpa link."
+    },
+    "pages.skinReviewsUI.ratingLabel": {
+      "fr": "Votre note",
+      "text": "Nilai kamu"
+    },
+    "pages.skinReviewsUI.worthItQuestion": {
+      "fr": "Ça vaut le coup ?",
+      "text": "Layak dibeli?"
+    },
+    "pages.skinReviewsUI.commentLabel": {
+      "fr": "Commentaire (facultatif, {max} caractères au plus)",
+      "text": "Komentar (opsional, maksimal {max} karakter)"
+    },
+    "pages.skinReviewsUI.send": {
+      "fr": "Enregistrer",
+      "text": "Simpan"
+    },
+    "pages.skinReviewsUI.remove": {
+      "fr": "Retirer mon vote",
+      "text": "Hapus vote saya"
+    },
+    "pages.community.moderation.kinds.review": {
+      "fr": "Avis sur un skin",
+      "text": "Ulasan skin"
+    },
+    "nav.skinsTopRated.label": {
+      "fr": "Skins les mieux notés",
+      "text": "Skin dengan rating terbaik"
+    },
+    "nav.skinsTopRated.desc": {
+      "fr": "Les skins classés par la note des joueurs",
+      "text": "Skin diurutkan dari rating pemain"
+    },
+    "nav.beginnerGuide.label": {
+      "fr": "Guide débutant",
+      "text": "Panduan pemula"
+    },
+    "nav.beginnerGuide.desc": {
+      "fr": "Bien débuter sur MLBB en 5 étapes",
+      "text": "Mulai MLBB dalam 5 langkah"
     }
   },
   "it": {
@@ -29061,6 +30285,414 @@
     "pages.discordCard.linkedRole.joinFailed": {
       "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
       "text": "Non è stato possibile aggiungerti al server Discord di MLBBDex. Riprova tra poco, oppure entra con l'invito."
+    },
+    "home.beginner.title": {
+      "fr": "Nouveau sur Mobile Legends ?",
+      "text": "Nuovo su Mobile Legends?"
+    },
+    "home.beginner.lead": {
+      "fr": "Cinq étapes courtes : les rôles, des héros faciles, les objets, la carte et les sorts.",
+      "text": "Cinque passi brevi: i ruoli, eroi facili, oggetti, la mappa e gli incantesimi."
+    },
+    "home.beginner.cta": {
+      "fr": "Commencer le guide débutant",
+      "text": "Inizia la guida per principianti"
+    },
+    "pages.beginner.metaTitle": {
+      "fr": "Guide débutant MLBB : bien commencer en 5 étapes",
+      "text": "Guida MLBB per principianti: inizia in 5 passi"
+    },
+    "pages.beginner.metaDescription": {
+      "fr": "Nouveau sur Mobile Legends ? Les 5 lanes, 3 héros faciles par lane, les objets clés, la carte et les objectifs, sorts de combat et emblèmes, pas à pas.",
+      "text": "Nuovo su Mobile Legends? Le 5 lane, 3 eroi facili per lane, gli oggetti chiave, la mappa e gli obiettivi, incantesimi di battaglia ed emblemi, passo per passo."
+    },
+    "pages.beginner.keywords": {
+      "fr": "guide débutant MLBB, guide débutant Mobile Legends, conseils MLBB débutant, héros faciles MLBB, comment jouer à Mobile Legends",
+      "text": "guida MLBB principianti, guida Mobile Legends principianti, consigli MLBB, eroi facili MLBB, come giocare a Mobile Legends"
+    },
+    "pages.beginner.title": {
+      "fr": "Guide débutant MLBB",
+      "text": "Guida MLBB per principianti"
+    },
+    "pages.beginner.short": {
+      "fr": "Guide débutant",
+      "text": "Guida per principianti"
+    },
+    "pages.beginner.lead": {
+      "fr": "Cinq étapes pour comprendre Mobile Legends: Bang Bang : les rôles, des héros faciles, les objets, la carte et les sorts. Cochez chaque étape au fil de la lecture ; votre progression reste sur cet appareil.",
+      "text": "Cinque passi per capire Mobile Legends: Bang Bang: i ruoli, eroi facili, gli oggetti, la mappa e gli incantesimi. Spunta ogni passo man mano; i tuoi progressi restano su questo dispositivo."
+    },
+    "pages.beginner.hubLead": {
+      "fr": "Nouveau dans le jeu ? Commencez ici : cinq étapes courtes, des rôles à votre premier build.",
+      "text": "Nuovo nel gioco? Inizia qui: cinque passi brevi, dai ruoli alla tua prima build."
+    },
+    "pages.beginner.hubCta": {
+      "fr": "Commencer le parcours débutant",
+      "text": "Inizia il percorso per principianti"
+    },
+    "pages.beginner.heroesLead": {
+      "fr": "Nouveau sur MLBB ?",
+      "text": "Nuovo su MLBB?"
+    },
+    "pages.beginner.heroesCta": {
+      "fr": "Trois héros faciles par lane dans le guide débutant",
+      "text": "Tre eroi facili per lane nella guida per principianti"
+    },
+    "pages.beginner.laneGuide": {
+      "fr": "Lire le guide {lane}",
+      "text": "Leggi la guida {lane}"
+    },
+    "pages.beginner.lanes.Gold": {
+      "fr": "Les tireurs farment la Gold lane : ils montent lentement mais font le plus de dégâts en fin de partie.",
+      "text": "I tiratori farmano la Gold Lane: crescono lentamente ma fanno più danni a fine partita."
+    },
+    "pages.beginner.lanes.Jungle": {
+      "fr": "Le jungler tue les monstres entre les lanes, aide les lanes et prend la Tortue et le Seigneur.",
+      "text": "Il jungler ripulisce i mostri tra le lane, aiuta le lane e prende la Tartaruga e il Lord."
+    },
+    "pages.beginner.lanes.Mid": {
+      "fr": "Les mages tiennent la lane du milieu, nettoient vite les sbires et aident les lanes de côté.",
+      "text": "I maghi tengono la lane centrale, ripuliscono in fretta i minion e aiutano le lane laterali."
+    },
+    "pages.beginner.lanes.Exp": {
+      "fr": "Les combattants tiennent seuls l'EXP lane, montent de niveau plus vite et lancent les combats.",
+      "text": "I combattenti tengono da soli la EXP Lane, salgono di livello più in fretta e aprono gli scontri."
+    },
+    "pages.beginner.lanes.Roam": {
+      "fr": "Tanks et supports roament : ils protègent leurs alliés, donnent la vision et engagent les combats.",
+      "text": "Tank e supporti girano la mappa: proteggono gli alleati, danno visione e aprono gli scontri."
+    },
+    "pages.beginner.difficulty": {
+      "fr": "Difficulté {n}/10",
+      "text": "Difficoltà {n}/10"
+    },
+    "pages.beginner.allHeroes": {
+      "fr": "Tous les héros",
+      "text": "Tutti gli eroi"
+    },
+    "pages.beginner.allItems": {
+      "fr": "Tous les objets",
+      "text": "Tutti gli oggetti"
+    },
+    "pages.beginner.openMap": {
+      "fr": "Ouvrir la carte interactive",
+      "text": "Apri la mappa interattiva"
+    },
+    "pages.beginner.spellLabel": {
+      "fr": "Sort de combat :",
+      "text": "Incantesimo di battaglia:"
+    },
+    "pages.beginner.emblemLabel": {
+      "fr": "Emblème :",
+      "text": "Emblema:"
+    },
+    "pages.beginner.allSpells": {
+      "fr": "Tous les sorts de combat",
+      "text": "Tutti gli incantesimi di battaglia"
+    },
+    "pages.beginner.allEmblems": {
+      "fr": "Tous les emblèmes",
+      "text": "Tutti gli emblemi"
+    },
+    "pages.beginner.stepOf": {
+      "fr": "Étape {n} sur {total}",
+      "text": "Passo {n} di {total}"
+    },
+    "pages.beginner.after": {
+      "fr": "Les bases sont acquises ? Allez plus loin avec les guides complets :",
+      "text": "Hai le basi? Vai oltre con le guide complete:"
+    },
+    "pages.beginner.steps.roles.title": {
+      "fr": "Les 5 rôles et lanes",
+      "text": "I 5 ruoli e le lane"
+    },
+    "pages.beginner.steps.roles.body": {
+      "fr": "Une partie oppose deux équipes de cinq, et chaque joueur prend une lane ou un poste. Les connaître vous dit où aller au début de la partie et ce que votre équipe attend de vous.",
+      "text": "Una partita è cinque contro cinque, e ogni giocatore prende una lane o una posizione. Conoscerle ti dice dove andare all'inizio e cosa si aspetta da te la squadra."
+    },
+    "pages.beginner.steps.heroes.title": {
+      "fr": "3 héros faciles par lane",
+      "text": "3 eroi facili per lane"
+    },
+    "pages.beginner.steps.heroes.body": {
+      "fr": "Commencez par des héros qui pardonnent les erreurs : des compétences simples et peu de combos. Jouez-en un ou deux jusqu'à bien les connaître, puis essayez-en d'autres.",
+      "text": "Inizia con eroi che perdonano gli errori: abilità semplici e poche combo. Giocane uno o due finché non li conosci bene, poi provane altri."
+    },
+    "pages.beginner.steps.heroes.rule": {
+      "fr": "Pour chaque lane, les {n} héros à la note de difficulté la plus basse dans les données du jeu (sur 10), à égalité départagés par le taux de victoire actuel. Un héros n'apparaît que dans une lane.",
+      "text": "Per ogni lane, i {n} eroi con la difficoltà più bassa nei dati del gioco (su 10); a parità decide il tasso di vittoria attuale. Un eroe compare in una sola lane."
+    },
+    "pages.beginner.steps.items.title": {
+      "fr": "Les objets clés et comment acheter",
+      "text": "Oggetti chiave e come comprare"
+    },
+    "pages.beginner.steps.items.body": {
+      "fr": "L'or vient des sbires, des monstres de la jungle, des éliminations et des tourelles. Vous pouvez ouvrir la boutique et acheter à tout moment, partout sur la carte. Au début, suivez le build recommandé que propose la boutique.",
+      "text": "L'oro arriva da minion, mostri della giungla, uccisioni e torrette. Puoi aprire il negozio e comprare in qualsiasi momento, ovunque sulla mappa. All'inizio segui la build consigliata dal negozio."
+    },
+    "pages.beginner.steps.items.tip1": {
+      "fr": "Achetez une paire de bottes tôt : tous les héros en prennent une.",
+      "text": "Compra presto un paio di stivali: ogni eroe ne prende uno."
+    },
+    "pages.beginner.steps.items.tip2": {
+      "fr": "Terminez un objet avant d'en commencer un autre : seul un objet complet donne son passif.",
+      "text": "Completa un oggetto prima di iniziarne un altro: solo un oggetto completo dà la sua passiva."
+    },
+    "pages.beginner.steps.items.tip3": {
+      "fr": "Quand l'adversaire a de l'avance, un objet défensif aide souvent plus que des dégâts en plus.",
+      "text": "Quando l'avversario è avanti, un oggetto difensivo spesso aiuta più di altri danni."
+    },
+    "pages.beginner.steps.items.rule": {
+      "fr": "Les objets ci-dessous sont ceux qu'on trouve le plus souvent dans le build le plus joué de chaque héros de la lane, d'après les statistiques du jeu.",
+      "text": "Gli oggetti qui sotto sono quelli più frequenti nella build più giocata di ogni eroe di quella lane, secondo le statistiche del gioco."
+    },
+    "pages.beginner.steps.map.title": {
+      "fr": "La carte et les objectifs",
+      "text": "La mappa e gli obiettivi"
+    },
+    "pages.beginner.steps.map.body": {
+      "fr": "La carte compte trois lanes séparées par la jungle. Le but est de détruire la base adverse ; tout le reste aide à y arriver.",
+      "text": "La mappa ha tre lane separate dalla giungla. Lo scopo è distruggere la base nemica; tutto il resto aiuta ad arrivarci."
+    },
+    "pages.beginner.steps.map.turrets": {
+      "fr": "Des tourelles gardent chaque lane : détruisez-les une à une pour ouvrir le chemin de la base.",
+      "text": "Le torrette difendono ogni lane: distruggile una alla volta per aprire la strada verso la base."
+    },
+    "pages.beginner.steps.map.turtle": {
+      "fr": "La Tortue apparaît tôt dans la partie : la tuer donne de l'or et de l'expérience à toute votre équipe.",
+      "text": "La Tartaruga compare presto nella partita: ucciderla dà oro ed esperienza a tutta la squadra."
+    },
+    "pages.beginner.steps.map.lord": {
+      "fr": "Le Seigneur apparaît plus tard : une fois tué, il pousse une lane pour votre équipe. C'est l'objectif qui termine les parties.",
+      "text": "Il Lord compare più tardi: una volta ucciso, spinge una lane per la tua squadra. È l'obiettivo che chiude le partite."
+    },
+    "pages.beginner.steps.spells.title": {
+      "fr": "Sorts de combat et emblèmes",
+      "text": "Incantesimi di battaglia ed emblemi"
+    },
+    "pages.beginner.steps.spells.body": {
+      "fr": "Avant chaque partie, vous choisissez un sort de combat, une compétence de plus au long temps de recharge, et un emblème, un ensemble de bonus et de talents. Prenez ce que prennent la plupart des joueurs de votre lane, et changez plus tard quand vous saurez pourquoi.",
+      "text": "Prima di ogni partita scegli un incantesimo di battaglia, un'abilità in più con una lunga ricarica, e un emblema, un insieme di bonus e talenti. Prendi quello che prende la maggior parte dei giocatori della tua lane e cambia più avanti quando saprai perché."
+    },
+    "pages.beginner.steps.spells.jungle": {
+      "fr": "Le jungler prend toujours Retribution : il tue plus vite les monstres de la jungle et sécurise la Tortue et le Seigneur.",
+      "text": "Il jungler prende sempre Retribution: ripulisce più in fretta i mostri della giungla e si assicura la Tartaruga e il Lord."
+    },
+    "pages.beginner.steps.spells.rule": {
+      "fr": "Indiqués pour chaque lane : le sort de combat et l'emblème les plus fréquents dans les builds les plus joués, d'après les statistiques du jeu.",
+      "text": "Per ogni lane: l'incantesimo di battaglia e l'emblema più frequenti nelle build più giocate, secondo le statistiche del gioco."
+    },
+    "pages.beginnerUI.progress": {
+      "fr": "{n} étape(s) sur {total} faite(s)",
+      "text": "{n} passi su {total} fatti"
+    },
+    "pages.beginnerUI.doneMark": {
+      "fr": "(faite)",
+      "text": "(fatto)"
+    },
+    "pages.beginnerUI.continue": {
+      "fr": "Continuer : {step}",
+      "text": "Continua: {step}"
+    },
+    "pages.beginnerUI.start": {
+      "fr": "Commencer par l'étape 1",
+      "text": "Inizia dal passo 1"
+    },
+    "pages.beginnerUI.complete": {
+      "fr": "Parcours terminé : vous connaissez les bases !",
+      "text": "Percorso completato: conosci le basi!"
+    },
+    "pages.beginnerUI.reset": {
+      "fr": "Recommencer",
+      "text": "Ricomincia"
+    },
+    "pages.beginnerUI.markDone": {
+      "fr": "J'ai fait cette étape",
+      "text": "Ho fatto questo passo"
+    },
+    "pages.beginnerUI.next": {
+      "fr": "Suivante : {step}",
+      "text": "Prossimo: {step}"
+    },
+    "pages.beginnerUI.finishPath": {
+      "fr": "Terminé, retour en haut",
+      "text": "Fatto, torna in alto"
+    },
+    "pages.skinReviews.title": {
+      "fr": "Skins les mieux notés",
+      "text": "Skin più votate"
+    },
+    "pages.skinReviews.titleHero": {
+      "fr": "Skins les mieux notés de {name}",
+      "text": "Skin più votate di {name}"
+    },
+    "pages.skinReviews.metaTitle": {
+      "fr": "Meilleurs skins MLBB selon les joueurs",
+      "text": "Migliori skin MLBB secondo i giocatori"
+    },
+    "pages.skinReviews.metaTitleHero": {
+      "fr": "Meilleurs skins de {name} selon les joueurs",
+      "text": "Migliori skin di {name} secondo i giocatori"
+    },
+    "pages.skinReviews.metaDescription": {
+      "fr": "Les skins MLBB les mieux notés par les joueurs : note moyenne, nombre de votes et part qui les trouve rentables. Classés à partir de {n} votes.",
+      "text": "Le skin MLBB più apprezzate dai giocatori: voto medio, numero di voti e quanti dicono che valgono la spesa. In classifica da {n} voti."
+    },
+    "pages.skinReviews.metaDescriptionHero": {
+      "fr": "Les skins de {name} classés par la note des joueurs : moyenne, nombre de votes et part qui les trouve rentables. Classés à partir de {n} votes.",
+      "text": "Le skin di {name} in base al voto dei giocatori: media, numero di voti e quanti pensano che valgano la spesa. In classifica da {n} voti."
+    },
+    "pages.skinReviews.lead": {
+      "fr": "Les notes des joueurs connectés, un vote par compte et par skin. Un skin entre au classement à partir de {n} votes.",
+      "text": "Voti dei giocatori connessi, un voto per account e per skin. Una skin entra in classifica quando raggiunge {n} voti."
+    },
+    "pages.skinReviews.unavailable": {
+      "fr": "Les notes ne peuvent pas être lues pour le moment. Réessayez dans un instant.",
+      "text": "I voti non si possono leggere in questo momento. Riprova tra poco."
+    },
+    "pages.skinReviews.empty": {
+      "fr": "Aucun skin n'a encore {n} votes. Notez les skins que vous connaissez dans les galeries des héros : votre vote ouvrira peut-être le classement.",
+      "text": "Nessuna skin ha ancora {n} voti. Vota le skin che conosci nelle gallerie degli eroi: il tuo voto potrebbe aprire la classifica."
+    },
+    "pages.skinReviews.emptyCta": {
+      "fr": "Noter des skins",
+      "text": "Vota le skin"
+    },
+    "pages.skinReviews.emptyHeroCta": {
+      "fr": "Noter les skins de {name}",
+      "text": "Vota le skin di {name}"
+    },
+    "pages.skinReviews.rule": {
+      "fr": "Note moyenne sur 5, puis nombre de votes. Au moins {n} votes.",
+      "text": "Voto medio su 5, poi numero di voti. Almeno {n} voti."
+    },
+    "pages.skinReviews.ranking": {
+      "fr": "Classement",
+      "text": "Classifica"
+    },
+    "pages.skinReviews.byHero": {
+      "fr": "Par héros",
+      "text": "Per eroe"
+    },
+    "pages.skinReviews.rateHero": {
+      "fr": "Noter les skins de {name}",
+      "text": "Vota le skin di {name}"
+    },
+    "pages.skinReviews.rateAll": {
+      "fr": "Noter les skins dans les galeries des héros",
+      "text": "Vota le skin nelle gallerie degli eroi"
+    },
+    "pages.skinReviews.price": {
+      "fr": "{n} diamants",
+      "text": "{n} diamanti"
+    },
+    "pages.skinReviews.galleryLead": {
+      "fr": "Les joueurs notent chaque skin et disent s'il vaut son prix.",
+      "text": "I giocatori votano ogni skin e dicono se vale la spesa."
+    },
+    "pages.skinReviews.heroLink": {
+      "fr": "Skins les mieux notés de {name}",
+      "text": "Skin più votate di {name}"
+    },
+    "pages.skinReviews.hubLead": {
+      "fr": "Quels skins valent leur prix ? Les joueurs les notent :",
+      "text": "Quali skin valgono la spesa? Le votano i giocatori:"
+    },
+    "pages.skinReviewsUI.average": {
+      "fr": "{avg}/{max}",
+      "text": "{avg}/{max}"
+    },
+    "pages.skinReviewsUI.votes.one": {
+      "fr": "{n} vote",
+      "text": "{n} voto"
+    },
+    "pages.skinReviewsUI.votes.other": {
+      "fr": "{n} votes",
+      "text": "{n} voti"
+    },
+    "pages.skinReviewsUI.worthItShare": {
+      "fr": "{n} % le trouvent rentable",
+      "text": "{n}% dice che vale la spesa"
+    },
+    "pages.skinReviewsUI.title": {
+      "fr": "Notes des joueurs pour {skin}",
+      "text": "Voti dei giocatori per {skin}"
+    },
+    "pages.skinReviewsUI.none": {
+      "fr": "Pas encore de note : soyez le premier.",
+      "text": "Ancora nessun voto: sii il primo."
+    },
+    "pages.skinReviewsUI.change": {
+      "fr": "Modifier ma note",
+      "text": "Cambia il mio voto"
+    },
+    "pages.skinReviewsUI.rate": {
+      "fr": "Noter ce skin",
+      "text": "Vota questa skin"
+    },
+    "pages.skinReviewsUI.signIn": {
+      "fr": "Connectez-vous pour noter",
+      "text": "Accedi per votare"
+    },
+    "pages.skinReviewsUI.stars": {
+      "fr": "{n} sur {max}",
+      "text": "{n} su {max}"
+    },
+    "pages.skinReviewsUI.yes": {
+      "fr": "Rentable",
+      "text": "Vale la spesa"
+    },
+    "pages.skinReviewsUI.no": {
+      "fr": "Pas rentable",
+      "text": "Non vale la spesa"
+    },
+    "pages.skinReviewsUI.incomplete": {
+      "fr": "Choisissez une note et répondez à « ça vaut le coup ? ».",
+      "text": "Scegli un voto e rispondi a «vale la spesa?»."
+    },
+    "pages.skinReviewsUI.commentInvalid": {
+      "fr": "Le commentaire doit tenir en {max} caractères, sans lien.",
+      "text": "Il commento deve stare entro {max} caratteri, senza link."
+    },
+    "pages.skinReviewsUI.ratingLabel": {
+      "fr": "Votre note",
+      "text": "Il tuo voto"
+    },
+    "pages.skinReviewsUI.worthItQuestion": {
+      "fr": "Ça vaut le coup ?",
+      "text": "Vale la spesa?"
+    },
+    "pages.skinReviewsUI.commentLabel": {
+      "fr": "Commentaire (facultatif, {max} caractères au plus)",
+      "text": "Commento (facoltativo, al massimo {max} caratteri)"
+    },
+    "pages.skinReviewsUI.send": {
+      "fr": "Enregistrer",
+      "text": "Salva"
+    },
+    "pages.skinReviewsUI.remove": {
+      "fr": "Retirer mon vote",
+      "text": "Rimuovi il mio voto"
+    },
+    "pages.community.moderation.kinds.review": {
+      "fr": "Avis sur un skin",
+      "text": "Recensione di una skin"
+    },
+    "nav.skinsTopRated.label": {
+      "fr": "Skins les mieux notés",
+      "text": "Skin più votate"
+    },
+    "nav.skinsTopRated.desc": {
+      "fr": "Les skins classés par la note des joueurs",
+      "text": "Skin in classifica secondo il voto dei giocatori"
+    },
+    "nav.beginnerGuide.label": {
+      "fr": "Guide débutant",
+      "text": "Guida per principianti"
+    },
+    "nav.beginnerGuide.desc": {
+      "fr": "Bien débuter sur MLBB en 5 étapes",
+      "text": "Inizia su MLBB in 5 passi"
     }
   },
   "fil": {
@@ -45171,6 +46803,414 @@
     "pages.discordCard.linkedRole.joinFailed": {
       "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
       "text": "Hindi ka namin naidagdag sa MLBBDex Discord server. Subukan ulit mamaya, o sumali gamit ang invite."
+    },
+    "home.beginner.title": {
+      "fr": "Nouveau sur Mobile Legends ?",
+      "text": "Bago sa Mobile Legends?"
+    },
+    "home.beginner.lead": {
+      "fr": "Cinq étapes courtes : les rôles, des héros faciles, les objets, la carte et les sorts.",
+      "text": "Limang maikling hakbang: ang mga role, madadaling hero, item, ang mapa at mga spell."
+    },
+    "home.beginner.cta": {
+      "fr": "Commencer le guide débutant",
+      "text": "Simulan ang gabay para sa baguhan"
+    },
+    "pages.beginner.metaTitle": {
+      "fr": "Guide débutant MLBB : bien commencer en 5 étapes",
+      "text": "MLBB gabay para sa baguhan: simulan sa 5 hakbang"
+    },
+    "pages.beginner.metaDescription": {
+      "fr": "Nouveau sur Mobile Legends ? Les 5 lanes, 3 héros faciles par lane, les objets clés, la carte et les objectifs, sorts de combat et emblèmes, pas à pas.",
+      "text": "Bago sa Mobile Legends? Ang 5 lane, 3 madaling hero bawat lane, core item, ang mapa at mga objective, battle spell at emblem, hakbang-hakbang."
+    },
+    "pages.beginner.keywords": {
+      "fr": "guide débutant MLBB, guide débutant Mobile Legends, conseils MLBB débutant, héros faciles MLBB, comment jouer à Mobile Legends",
+      "text": "MLBB beginner guide, gabay sa Mobile Legends para sa baguhan, MLBB tips, madaling hero MLBB, paano maglaro ng Mobile Legends"
+    },
+    "pages.beginner.title": {
+      "fr": "Guide débutant MLBB",
+      "text": "MLBB gabay para sa baguhan"
+    },
+    "pages.beginner.short": {
+      "fr": "Guide débutant",
+      "text": "Gabay para sa baguhan"
+    },
+    "pages.beginner.lead": {
+      "fr": "Cinq étapes pour comprendre Mobile Legends: Bang Bang : les rôles, des héros faciles, les objets, la carte et les sorts. Cochez chaque étape au fil de la lecture ; votre progression reste sur cet appareil.",
+      "text": "Limang hakbang para maintindihan ang Mobile Legends: Bang Bang: ang mga role, madadaling hero, item, ang mapa at mga spell. I-check ang bawat hakbang habang nagbabasa; nasa device na ito lang ang progress mo."
+    },
+    "pages.beginner.hubLead": {
+      "fr": "Nouveau dans le jeu ? Commencez ici : cinq étapes courtes, des rôles à votre premier build.",
+      "text": "Bago sa laro? Dito magsimula: limang maikling hakbang, mula sa mga role hanggang sa unang build mo."
+    },
+    "pages.beginner.hubCta": {
+      "fr": "Commencer le parcours débutant",
+      "text": "Simulan ang beginner path"
+    },
+    "pages.beginner.heroesLead": {
+      "fr": "Nouveau sur MLBB ?",
+      "text": "Bago sa MLBB?"
+    },
+    "pages.beginner.heroesCta": {
+      "fr": "Trois héros faciles par lane dans le guide débutant",
+      "text": "Tatlong madaling hero bawat lane sa gabay para sa baguhan"
+    },
+    "pages.beginner.laneGuide": {
+      "fr": "Lire le guide {lane}",
+      "text": "Basahin ang gabay sa {lane}"
+    },
+    "pages.beginner.lanes.Gold": {
+      "fr": "Les tireurs farment la Gold lane : ils montent lentement mais font le plus de dégâts en fin de partie.",
+      "text": "Nagfa-farm ang mga marksman sa Gold Lane: mabagal lumakas pero sila ang may pinakamalaking damage sa late game."
+    },
+    "pages.beginner.lanes.Jungle": {
+      "fr": "Le jungler tue les monstres entre les lanes, aide les lanes et prend la Tortue et le Seigneur.",
+      "text": "Nililinis ng jungler ang mga monster sa pagitan ng mga lane, tumutulong sa mga lane at kinukuha ang Turtle at Lord."
+    },
+    "pages.beginner.lanes.Mid": {
+      "fr": "Les mages tiennent la lane du milieu, nettoient vite les sbires et aident les lanes de côté.",
+      "text": "Hawak ng mga mage ang gitnang lane, mabilis maglinis ng minion at tumutulong sa mga gilid na lane."
+    },
+    "pages.beginner.lanes.Exp": {
+      "fr": "Les combattants tiennent seuls l'EXP lane, montent de niveau plus vite et lancent les combats.",
+      "text": "Mag-isang hawak ng mga fighter ang EXP Lane, mas mabilis mag-level up at sila ang nagsisimula ng laban."
+    },
+    "pages.beginner.lanes.Roam": {
+      "fr": "Tanks et supports roament : ils protègent leurs alliés, donnent la vision et engagent les combats.",
+      "text": "Nagro-roam ang mga tank at support: pinoprotektahan ang kakampi, nagbibigay ng vision at nagsisimula ng laban."
+    },
+    "pages.beginner.difficulty": {
+      "fr": "Difficulté {n}/10",
+      "text": "Hirap {n}/10"
+    },
+    "pages.beginner.allHeroes": {
+      "fr": "Tous les héros",
+      "text": "Lahat ng hero"
+    },
+    "pages.beginner.allItems": {
+      "fr": "Tous les objets",
+      "text": "Lahat ng item"
+    },
+    "pages.beginner.openMap": {
+      "fr": "Ouvrir la carte interactive",
+      "text": "Buksan ang interactive na mapa"
+    },
+    "pages.beginner.spellLabel": {
+      "fr": "Sort de combat :",
+      "text": "Battle spell:"
+    },
+    "pages.beginner.emblemLabel": {
+      "fr": "Emblème :",
+      "text": "Emblem:"
+    },
+    "pages.beginner.allSpells": {
+      "fr": "Tous les sorts de combat",
+      "text": "Lahat ng battle spell"
+    },
+    "pages.beginner.allEmblems": {
+      "fr": "Tous les emblèmes",
+      "text": "Lahat ng emblem"
+    },
+    "pages.beginner.stepOf": {
+      "fr": "Étape {n} sur {total}",
+      "text": "Hakbang {n} sa {total}"
+    },
+    "pages.beginner.after": {
+      "fr": "Les bases sont acquises ? Allez plus loin avec les guides complets :",
+      "text": "Alam mo na ang basics? Lumalim pa gamit ang buong mga gabay:"
+    },
+    "pages.beginner.steps.roles.title": {
+      "fr": "Les 5 rôles et lanes",
+      "text": "Ang 5 role at lane"
+    },
+    "pages.beginner.steps.roles.body": {
+      "fr": "Une partie oppose deux équipes de cinq, et chaque joueur prend une lane ou un poste. Les connaître vous dit où aller au début de la partie et ce que votre équipe attend de vous.",
+      "text": "Lima laban sa lima ang isang match, at bawat player ay may hawak na isang lane o posisyon. Kapag kilala mo ang mga ito, alam mo kung saan pupunta sa simula at ano ang inaasahan ng team mo."
+    },
+    "pages.beginner.steps.heroes.title": {
+      "fr": "3 héros faciles par lane",
+      "text": "3 madaling hero bawat lane"
+    },
+    "pages.beginner.steps.heroes.body": {
+      "fr": "Commencez par des héros qui pardonnent les erreurs : des compétences simples et peu de combos. Jouez-en un ou deux jusqu'à bien les connaître, puis essayez-en d'autres.",
+      "text": "Magsimula sa mga hero na mapagpatawad sa pagkakamali: simpleng skill at kaunting combo. Laruin ang isa o dalawa hanggang makabisado, saka sumubok ng iba."
+    },
+    "pages.beginner.steps.heroes.rule": {
+      "fr": "Pour chaque lane, les {n} héros à la note de difficulté la plus basse dans les données du jeu (sur 10), à égalité départagés par le taux de victoire actuel. Un héros n'apparaît que dans une lane.",
+      "text": "Sa bawat lane, ang {n} hero na may pinakamababang difficulty rating sa data ng laro (sa 10); kapag tabla, ang kasalukuyang win rate ang nagpapasya. Isang lane lang ang kinalalagyan ng bawat hero."
+    },
+    "pages.beginner.steps.items.title": {
+      "fr": "Les objets clés et comment acheter",
+      "text": "Mga core item at paano bumili"
+    },
+    "pages.beginner.steps.items.body": {
+      "fr": "L'or vient des sbires, des monstres de la jungle, des éliminations et des tourelles. Vous pouvez ouvrir la boutique et acheter à tout moment, partout sur la carte. Au début, suivez le build recommandé que propose la boutique.",
+      "text": "Galing ang gold sa minion, jungle monster, kill at turret. Puwede mong buksan ang shop at bumili anumang oras, kahit saan sa mapa. Sa simula, sundin ang recommended build ng shop."
+    },
+    "pages.beginner.steps.items.tip1": {
+      "fr": "Achetez une paire de bottes tôt : tous les héros en prennent une.",
+      "text": "Bumili ng sapatos nang maaga: bawat hero ay may isa."
+    },
+    "pages.beginner.steps.items.tip2": {
+      "fr": "Terminez un objet avant d'en commencer un autre : seul un objet complet donne son passif.",
+      "text": "Tapusin ang isang item bago magsimula ng iba: buong item lang ang nagbibigay ng passive nito."
+    },
+    "pages.beginner.steps.items.tip3": {
+      "fr": "Quand l'adversaire a de l'avance, un objet défensif aide souvent plus que des dégâts en plus.",
+      "text": "Kapag lamang ang kalaban, mas madalas nakakatulong ang defensive item kaysa dagdag na damage."
+    },
+    "pages.beginner.steps.items.rule": {
+      "fr": "Les objets ci-dessous sont ceux qu'on trouve le plus souvent dans le build le plus joué de chaque héros de la lane, d'après les statistiques du jeu.",
+      "text": "Ang mga item sa ibaba ang pinakamadalas makita sa pinakamaraming nilalarong build ng bawat hero sa lane na iyon, ayon sa statistics ng laro."
+    },
+    "pages.beginner.steps.map.title": {
+      "fr": "La carte et les objectifs",
+      "text": "Ang mapa at mga objective"
+    },
+    "pages.beginner.steps.map.body": {
+      "fr": "La carte compte trois lanes séparées par la jungle. Le but est de détruire la base adverse ; tout le reste aide à y arriver.",
+      "text": "May tatlong lane ang mapa na pinaghihiwalay ng jungle. Ang layunin ay sirain ang base ng kalaban; lahat ng iba ay tumutulong para makarating doon."
+    },
+    "pages.beginner.steps.map.turrets": {
+      "fr": "Des tourelles gardent chaque lane : détruisez-les une à une pour ouvrir le chemin de la base.",
+      "text": "May mga turret na nagbabantay sa bawat lane: sirain ang mga ito isa-isa para mabuksan ang daan papunta sa base."
+    },
+    "pages.beginner.steps.map.turtle": {
+      "fr": "La Tortue apparaît tôt dans la partie : la tuer donne de l'or et de l'expérience à toute votre équipe.",
+      "text": "Maagang lumalabas ang Turtle sa match: kapag napatay, may gold at EXP ang buong team mo."
+    },
+    "pages.beginner.steps.map.lord": {
+      "fr": "Le Seigneur apparaît plus tard : une fois tué, il pousse une lane pour votre équipe. C'est l'objectif qui termine les parties.",
+      "text": "Mas huling lumalabas ang Lord: kapag napatay, itinutulak nito ang isang lane para sa team mo. Ito ang objective na nagtatapos ng laro."
+    },
+    "pages.beginner.steps.spells.title": {
+      "fr": "Sorts de combat et emblèmes",
+      "text": "Battle spell at emblem"
+    },
+    "pages.beginner.steps.spells.body": {
+      "fr": "Avant chaque partie, vous choisissez un sort de combat, une compétence de plus au long temps de recharge, et un emblème, un ensemble de bonus et de talents. Prenez ce que prennent la plupart des joueurs de votre lane, et changez plus tard quand vous saurez pourquoi.",
+      "text": "Bago ang bawat match, pipili ka ng battle spell, dagdag na skill na mahaba ang cooldown, at ng emblem, isang set ng bonus stat at talent. Kunin ang kinukuha ng karamihan sa lane mo, at palitan mamaya kapag alam mo na kung bakit."
+    },
+    "pages.beginner.steps.spells.jungle": {
+      "fr": "Le jungler prend toujours Retribution : il tue plus vite les monstres de la jungle et sécurise la Tortue et le Seigneur.",
+      "text": "Laging Retribution ang dala ng jungler: mas mabilis nitong napapatay ang jungle monster at nasisiguro ang Turtle at Lord."
+    },
+    "pages.beginner.steps.spells.rule": {
+      "fr": "Indiqués pour chaque lane : le sort de combat et l'emblème les plus fréquents dans les builds les plus joués, d'après les statistiques du jeu.",
+      "text": "Para sa bawat lane: ang battle spell at emblem na pinakamadalas sa mga pinakanilalarong build, ayon sa statistics ng laro."
+    },
+    "pages.beginnerUI.progress": {
+      "fr": "{n} étape(s) sur {total} faite(s)",
+      "text": "{n} sa {total} hakbang ang tapos"
+    },
+    "pages.beginnerUI.doneMark": {
+      "fr": "(faite)",
+      "text": "(tapos)"
+    },
+    "pages.beginnerUI.continue": {
+      "fr": "Continuer : {step}",
+      "text": "Ituloy: {step}"
+    },
+    "pages.beginnerUI.start": {
+      "fr": "Commencer par l'étape 1",
+      "text": "Magsimula sa hakbang 1"
+    },
+    "pages.beginnerUI.complete": {
+      "fr": "Parcours terminé : vous connaissez les bases !",
+      "text": "Tapos na ang path: alam mo na ang basics!"
+    },
+    "pages.beginnerUI.reset": {
+      "fr": "Recommencer",
+      "text": "Magsimula ulit"
+    },
+    "pages.beginnerUI.markDone": {
+      "fr": "J'ai fait cette étape",
+      "text": "Tapos ko na ang hakbang na ito"
+    },
+    "pages.beginnerUI.next": {
+      "fr": "Suivante : {step}",
+      "text": "Susunod: {step}"
+    },
+    "pages.beginnerUI.finishPath": {
+      "fr": "Terminé, retour en haut",
+      "text": "Tapos na, bumalik sa itaas"
+    },
+    "pages.skinReviews.title": {
+      "fr": "Skins les mieux notés",
+      "text": "Mga skin na may pinakamataas na rating"
+    },
+    "pages.skinReviews.titleHero": {
+      "fr": "Skins les mieux notés de {name}",
+      "text": "Mga skin ni {name} na may pinakamataas na rating"
+    },
+    "pages.skinReviews.metaTitle": {
+      "fr": "Meilleurs skins MLBB selon les joueurs",
+      "text": "Pinakamahusay na MLBB skin ayon sa mga player"
+    },
+    "pages.skinReviews.metaTitleHero": {
+      "fr": "Meilleurs skins de {name} selon les joueurs",
+      "text": "Pinakamahusay na skin ni {name} ayon sa mga player"
+    },
+    "pages.skinReviews.metaDescription": {
+      "fr": "Les skins MLBB les mieux notés par les joueurs : note moyenne, nombre de votes et part qui les trouve rentables. Classés à partir de {n} votes.",
+      "text": "Ang mga MLBB skin na pinakamataas ang rating ng mga player: average, bilang ng boto at ilan ang nagsabing sulit. Kasama sa ranking mula {n} boto."
+    },
+    "pages.skinReviews.metaDescriptionHero": {
+      "fr": "Les skins de {name} classés par la note des joueurs : moyenne, nombre de votes et part qui les trouve rentables. Classés à partir de {n} votes.",
+      "text": "Ang mga skin ni {name} ayon sa rating ng mga player: average, bilang ng boto at ilan ang nagsabing sulit. Kasama sa ranking mula {n} boto."
+    },
+    "pages.skinReviews.lead": {
+      "fr": "Les notes des joueurs connectés, un vote par compte et par skin. Un skin entre au classement à partir de {n} votes.",
+      "text": "Rating mula sa mga naka-sign in na player, isang boto bawat account at skin. Pumapasok sa ranking ang isang skin kapag may {n} boto na."
+    },
+    "pages.skinReviews.unavailable": {
+      "fr": "Les notes ne peuvent pas être lues pour le moment. Réessayez dans un instant.",
+      "text": "Hindi mabasa ang mga rating ngayon. Subukan ulit mamaya."
+    },
+    "pages.skinReviews.empty": {
+      "fr": "Aucun skin n'a encore {n} votes. Notez les skins que vous connaissez dans les galeries des héros : votre vote ouvrira peut-être le classement.",
+      "text": "Wala pang skin na may {n} boto. I-rate ang mga skin na kilala mo sa mga gallery ng hero: baka boto mo ang magbubukas ng ranking."
+    },
+    "pages.skinReviews.emptyCta": {
+      "fr": "Noter des skins",
+      "text": "Mag-rate ng mga skin"
+    },
+    "pages.skinReviews.emptyHeroCta": {
+      "fr": "Noter les skins de {name}",
+      "text": "I-rate ang mga skin ni {name}"
+    },
+    "pages.skinReviews.rule": {
+      "fr": "Note moyenne sur 5, puis nombre de votes. Au moins {n} votes.",
+      "text": "Average na rating sa 5, saka bilang ng boto. Hindi bababa sa {n} boto."
+    },
+    "pages.skinReviews.ranking": {
+      "fr": "Classement",
+      "text": "Ranking"
+    },
+    "pages.skinReviews.byHero": {
+      "fr": "Par héros",
+      "text": "Ayon sa hero"
+    },
+    "pages.skinReviews.rateHero": {
+      "fr": "Noter les skins de {name}",
+      "text": "I-rate ang mga skin ni {name}"
+    },
+    "pages.skinReviews.rateAll": {
+      "fr": "Noter les skins dans les galeries des héros",
+      "text": "I-rate ang mga skin sa mga gallery ng hero"
+    },
+    "pages.skinReviews.price": {
+      "fr": "{n} diamants",
+      "text": "{n} diamond"
+    },
+    "pages.skinReviews.galleryLead": {
+      "fr": "Les joueurs notent chaque skin et disent s'il vaut son prix.",
+      "text": "Nire-rate ng mga player ang bawat skin at sinasabi kung sulit ito."
+    },
+    "pages.skinReviews.heroLink": {
+      "fr": "Skins les mieux notés de {name}",
+      "text": "Mga skin ni {name} na may pinakamataas na rating"
+    },
+    "pages.skinReviews.hubLead": {
+      "fr": "Quels skins valent leur prix ? Les joueurs les notent :",
+      "text": "Aling mga skin ang sulit bilhin? Nire-rate ito ng mga player:"
+    },
+    "pages.skinReviewsUI.average": {
+      "fr": "{avg}/{max}",
+      "text": "{avg}/{max}"
+    },
+    "pages.skinReviewsUI.votes.one": {
+      "fr": "{n} vote",
+      "text": "{n} boto"
+    },
+    "pages.skinReviewsUI.votes.other": {
+      "fr": "{n} votes",
+      "text": "{n} boto"
+    },
+    "pages.skinReviewsUI.worthItShare": {
+      "fr": "{n} % le trouvent rentable",
+      "text": "{n}% ang nagsabing sulit"
+    },
+    "pages.skinReviewsUI.title": {
+      "fr": "Notes des joueurs pour {skin}",
+      "text": "Rating ng mga player para sa {skin}"
+    },
+    "pages.skinReviewsUI.none": {
+      "fr": "Pas encore de note : soyez le premier.",
+      "text": "Wala pang rating: ikaw na ang mauna."
+    },
+    "pages.skinReviewsUI.change": {
+      "fr": "Modifier ma note",
+      "text": "Baguhin ang rating ko"
+    },
+    "pages.skinReviewsUI.rate": {
+      "fr": "Noter ce skin",
+      "text": "I-rate ang skin na ito"
+    },
+    "pages.skinReviewsUI.signIn": {
+      "fr": "Connectez-vous pour noter",
+      "text": "Mag-sign in para mag-rate"
+    },
+    "pages.skinReviewsUI.stars": {
+      "fr": "{n} sur {max}",
+      "text": "{n} sa {max}"
+    },
+    "pages.skinReviewsUI.yes": {
+      "fr": "Rentable",
+      "text": "Sulit"
+    },
+    "pages.skinReviewsUI.no": {
+      "fr": "Pas rentable",
+      "text": "Hindi sulit"
+    },
+    "pages.skinReviewsUI.incomplete": {
+      "fr": "Choisissez une note et répondez à « ça vaut le coup ? ».",
+      "text": "Pumili ng rating at sagutin ang \"sulit ba?\"."
+    },
+    "pages.skinReviewsUI.commentInvalid": {
+      "fr": "Le commentaire doit tenir en {max} caractères, sans lien.",
+      "text": "Hanggang {max} character lang ang komento, walang link."
+    },
+    "pages.skinReviewsUI.ratingLabel": {
+      "fr": "Votre note",
+      "text": "Ang rating mo"
+    },
+    "pages.skinReviewsUI.worthItQuestion": {
+      "fr": "Ça vaut le coup ?",
+      "text": "Sulit ba?"
+    },
+    "pages.skinReviewsUI.commentLabel": {
+      "fr": "Commentaire (facultatif, {max} caractères au plus)",
+      "text": "Komento (opsyonal, hanggang {max} character)"
+    },
+    "pages.skinReviewsUI.send": {
+      "fr": "Enregistrer",
+      "text": "I-save"
+    },
+    "pages.skinReviewsUI.remove": {
+      "fr": "Retirer mon vote",
+      "text": "Alisin ang boto ko"
+    },
+    "pages.community.moderation.kinds.review": {
+      "fr": "Avis sur un skin",
+      "text": "Review ng skin"
+    },
+    "nav.skinsTopRated.label": {
+      "fr": "Skins les mieux notés",
+      "text": "Mga skin na pinakamataas ang rating"
+    },
+    "nav.skinsTopRated.desc": {
+      "fr": "Les skins classés par la note des joueurs",
+      "text": "Mga skin ayon sa rating ng mga player"
+    },
+    "nav.beginnerGuide.label": {
+      "fr": "Guide débutant",
+      "text": "Gabay para sa baguhan"
+    },
+    "nav.beginnerGuide.desc": {
+      "fr": "Bien débuter sur MLBB en 5 étapes",
+      "text": "Simulan ang MLBB sa 5 hakbang"
     }
   },
   "th": {
@@ -60169,6 +62209,414 @@
     "pages.discordCard.linkedRole.joinFailed": {
       "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
       "text": "ไม่สามารถเพิ่มคุณเข้าเซิร์ฟเวอร์ Discord ของ MLBBDex ได้ ลองอีกครั้งในอีกสักครู่ หรือเข้าร่วมด้วยคำเชิญ"
+    },
+    "home.beginner.title": {
+      "fr": "Nouveau sur Mobile Legends ?",
+      "text": "เพิ่งเริ่มเล่น Mobile Legends?"
+    },
+    "home.beginner.lead": {
+      "fr": "Cinq étapes courtes : les rôles, des héros faciles, les objets, la carte et les sorts.",
+      "text": "ห้าขั้นตอนสั้น ๆ: บทบาท ฮีโร่ที่เล่นง่าย ไอเทม แผนที่ และสเปล"
+    },
+    "home.beginner.cta": {
+      "fr": "Commencer le guide débutant",
+      "text": "เริ่มคู่มือมือใหม่"
+    },
+    "pages.beginner.metaTitle": {
+      "fr": "Guide débutant MLBB : bien commencer en 5 étapes",
+      "text": "คู่มือมือใหม่ MLBB: เริ่มต้นใน 5 ขั้นตอน"
+    },
+    "pages.beginner.metaDescription": {
+      "fr": "Nouveau sur Mobile Legends ? Les 5 lanes, 3 héros faciles par lane, les objets clés, la carte et les objectifs, sorts de combat et emblèmes, pas à pas.",
+      "text": "เพิ่งเริ่มเล่น Mobile Legends? 5 เลน ฮีโร่เล่นง่ายเลนละ 3 ตัว ไอเทมหลัก แผนที่และออบเจกทีฟ Battle Spell และ Emblem ทีละขั้นตอน"
+    },
+    "pages.beginner.keywords": {
+      "fr": "guide débutant MLBB, guide débutant Mobile Legends, conseils MLBB débutant, héros faciles MLBB, comment jouer à Mobile Legends",
+      "text": "คู่มือมือใหม่ MLBB, คู่มือมือใหม่ Mobile Legends, เทคนิค MLBB มือใหม่, ฮีโร่เล่นง่าย MLBB, วิธีเล่น Mobile Legends"
+    },
+    "pages.beginner.title": {
+      "fr": "Guide débutant MLBB",
+      "text": "คู่มือมือใหม่ MLBB"
+    },
+    "pages.beginner.short": {
+      "fr": "Guide débutant",
+      "text": "คู่มือมือใหม่"
+    },
+    "pages.beginner.lead": {
+      "fr": "Cinq étapes pour comprendre Mobile Legends: Bang Bang : les rôles, des héros faciles, les objets, la carte et les sorts. Cochez chaque étape au fil de la lecture ; votre progression reste sur cet appareil.",
+      "text": "ห้าขั้นตอนเพื่อเข้าใจ Mobile Legends: Bang Bang: บทบาท ฮีโร่ที่เล่นง่าย ไอเทม แผนที่ และสเปล ติ๊กแต่ละขั้นตอนระหว่างอ่าน ความคืบหน้าจะถูกเก็บไว้ในอุปกรณ์นี้"
+    },
+    "pages.beginner.hubLead": {
+      "fr": "Nouveau dans le jeu ? Commencez ici : cinq étapes courtes, des rôles à votre premier build.",
+      "text": "เพิ่งเริ่มเล่น? เริ่มที่นี่: ห้าขั้นตอนสั้น ๆ ตั้งแต่บทบาทจนถึงบิลด์แรกของคุณ"
+    },
+    "pages.beginner.hubCta": {
+      "fr": "Commencer le parcours débutant",
+      "text": "เริ่มเส้นทางมือใหม่"
+    },
+    "pages.beginner.heroesLead": {
+      "fr": "Nouveau sur MLBB ?",
+      "text": "เพิ่งเริ่มเล่น MLBB?"
+    },
+    "pages.beginner.heroesCta": {
+      "fr": "Trois héros faciles par lane dans le guide débutant",
+      "text": "ฮีโร่เล่นง่ายเลนละ 3 ตัวในคู่มือมือใหม่"
+    },
+    "pages.beginner.laneGuide": {
+      "fr": "Lire le guide {lane}",
+      "text": "อ่านคู่มือ {lane}"
+    },
+    "pages.beginner.lanes.Gold": {
+      "fr": "Les tireurs farment la Gold lane : ils montent lentement mais font le plus de dégâts en fin de partie.",
+      "text": "Marksman ฟาร์มที่ Gold Lane: โตช้า แต่ทำดาเมจได้มากที่สุดช่วงท้ายเกม"
+    },
+    "pages.beginner.lanes.Jungle": {
+      "fr": "Le jungler tue les monstres entre les lanes, aide les lanes et prend la Tortue et le Seigneur.",
+      "text": "จังเกิลเคลียร์มอนสเตอร์ระหว่างเลน ช่วยเลนต่าง ๆ และเก็บเต่ากับลอร์ด"
+    },
+    "pages.beginner.lanes.Mid": {
+      "fr": "Les mages tiennent la lane du milieu, nettoient vite les sbires et aident les lanes de côté.",
+      "text": "Mage ยืนเลนกลาง เคลียร์มินเนียนได้เร็ว และช่วยเลนข้าง"
+    },
+    "pages.beginner.lanes.Exp": {
+      "fr": "Les combattants tiennent seuls l'EXP lane, montent de niveau plus vite et lancent les combats.",
+      "text": "Fighter ยืน EXP Lane คนเดียว เลเวลขึ้นเร็วกว่า และเปิดไฟต์"
+    },
+    "pages.beginner.lanes.Roam": {
+      "fr": "Tanks et supports roament : ils protègent leurs alliés, donnent la vision et engagent les combats.",
+      "text": "Tank และ Support โรมมิ่ง: ปกป้องเพื่อนร่วมทีม ให้วิชั่น และเปิดไฟต์"
+    },
+    "pages.beginner.difficulty": {
+      "fr": "Difficulté {n}/10",
+      "text": "ความยาก {n}/10"
+    },
+    "pages.beginner.allHeroes": {
+      "fr": "Tous les héros",
+      "text": "ฮีโร่ทั้งหมด"
+    },
+    "pages.beginner.allItems": {
+      "fr": "Tous les objets",
+      "text": "ไอเทมทั้งหมด"
+    },
+    "pages.beginner.openMap": {
+      "fr": "Ouvrir la carte interactive",
+      "text": "เปิดแผนที่แบบโต้ตอบ"
+    },
+    "pages.beginner.spellLabel": {
+      "fr": "Sort de combat :",
+      "text": "Battle Spell:"
+    },
+    "pages.beginner.emblemLabel": {
+      "fr": "Emblème :",
+      "text": "Emblem:"
+    },
+    "pages.beginner.allSpells": {
+      "fr": "Tous les sorts de combat",
+      "text": "Battle Spell ทั้งหมด"
+    },
+    "pages.beginner.allEmblems": {
+      "fr": "Tous les emblèmes",
+      "text": "Emblem ทั้งหมด"
+    },
+    "pages.beginner.stepOf": {
+      "fr": "Étape {n} sur {total}",
+      "text": "ขั้นตอนที่ {n} จาก {total}"
+    },
+    "pages.beginner.after": {
+      "fr": "Les bases sont acquises ? Allez plus loin avec les guides complets :",
+      "text": "เข้าใจพื้นฐานแล้ว? ไปต่อกับคู่มือฉบับเต็ม:"
+    },
+    "pages.beginner.steps.roles.title": {
+      "fr": "Les 5 rôles et lanes",
+      "text": "5 บทบาทและเลน"
+    },
+    "pages.beginner.steps.roles.body": {
+      "fr": "Une partie oppose deux équipes de cinq, et chaque joueur prend une lane ou un poste. Les connaître vous dit où aller au début de la partie et ce que votre équipe attend de vous.",
+      "text": "หนึ่งแมตช์คือห้าต่อห้า และผู้เล่นแต่ละคนรับหนึ่งเลนหรือหนึ่งตำแหน่ง การรู้จักสิ่งเหล่านี้ทำให้รู้ว่าต้องไปที่ไหนตอนเริ่มเกมและทีมคาดหวังอะไรจากคุณ"
+    },
+    "pages.beginner.steps.heroes.title": {
+      "fr": "3 héros faciles par lane",
+      "text": "ฮีโร่เล่นง่ายเลนละ 3 ตัว"
+    },
+    "pages.beginner.steps.heroes.body": {
+      "fr": "Commencez par des héros qui pardonnent les erreurs : des compétences simples et peu de combos. Jouez-en un ou deux jusqu'à bien les connaître, puis essayez-en d'autres.",
+      "text": "เริ่มจากฮีโร่ที่ให้อภัยความผิดพลาด: สกิลเรียบง่ายและคอมโบน้อย เล่นสักหนึ่งหรือสองตัวจนคล่อง แล้วค่อยลองตัวอื่น"
+    },
+    "pages.beginner.steps.heroes.rule": {
+      "fr": "Pour chaque lane, les {n} héros à la note de difficulté la plus basse dans les données du jeu (sur 10), à égalité départagés par le taux de victoire actuel. Un héros n'apparaît que dans une lane.",
+      "text": "สำหรับแต่ละเลน คือฮีโร่ {n} ตัวที่มีค่าความยากต่ำที่สุดในข้อมูลของเกม (เต็ม 10) หากเท่ากันจะตัดสินด้วยอัตราชนะปัจจุบัน ฮีโร่แต่ละตัวอยู่ในเลนเดียวเท่านั้น"
+    },
+    "pages.beginner.steps.items.title": {
+      "fr": "Les objets clés et comment acheter",
+      "text": "ไอเทมหลักและวิธีซื้อ"
+    },
+    "pages.beginner.steps.items.body": {
+      "fr": "L'or vient des sbires, des monstres de la jungle, des éliminations et des tourelles. Vous pouvez ouvrir la boutique et acheter à tout moment, partout sur la carte. Au début, suivez le build recommandé que propose la boutique.",
+      "text": "โกลด์ได้จากมินเนียน มอนสเตอร์ในป่า การฆ่า และป้อม คุณเปิดร้านและซื้อของได้ทุกเมื่อ ทุกที่บนแผนที่ ช่วงแรกให้ซื้อตามบิลด์แนะนำของร้าน"
+    },
+    "pages.beginner.steps.items.tip1": {
+      "fr": "Achetez une paire de bottes tôt : tous les héros en prennent une.",
+      "text": "ซื้อรองเท้าตั้งแต่เนิ่น ๆ: ฮีโร่ทุกตัวใช้หนึ่งคู่"
+    },
+    "pages.beginner.steps.items.tip2": {
+      "fr": "Terminez un objet avant d'en commencer un autre : seul un objet complet donne son passif.",
+      "text": "ทำไอเทมให้เสร็จก่อนเริ่มชิ้นใหม่: เฉพาะไอเทมที่สมบูรณ์เท่านั้นที่ให้พาสซีฟ"
+    },
+    "pages.beginner.steps.items.tip3": {
+      "fr": "Quand l'adversaire a de l'avance, un objet défensif aide souvent plus que des dégâts en plus.",
+      "text": "เมื่อฝ่ายตรงข้ามนำ ไอเทมป้องกันมักช่วยได้มากกว่าดาเมจที่เพิ่มขึ้น"
+    },
+    "pages.beginner.steps.items.rule": {
+      "fr": "Les objets ci-dessous sont ceux qu'on trouve le plus souvent dans le build le plus joué de chaque héros de la lane, d'après les statistiques du jeu.",
+      "text": "ไอเทมด้านล่างคือไอเทมที่พบบ่อยที่สุดในบิลด์ที่ถูกเล่นมากที่สุดของฮีโร่แต่ละตัวในเลนนั้น ตามสถิติของเกม"
+    },
+    "pages.beginner.steps.map.title": {
+      "fr": "La carte et les objectifs",
+      "text": "แผนที่และออบเจกทีฟ"
+    },
+    "pages.beginner.steps.map.body": {
+      "fr": "La carte compte trois lanes séparées par la jungle. Le but est de détruire la base adverse ; tout le reste aide à y arriver.",
+      "text": "แผนที่มีสามเลนที่คั่นด้วยป่า เป้าหมายคือทำลายฐานของศัตรู ทุกอย่างที่เหลือช่วยให้ไปถึงตรงนั้น"
+    },
+    "pages.beginner.steps.map.turrets": {
+      "fr": "Des tourelles gardent chaque lane : détruisez-les une à une pour ouvrir le chemin de la base.",
+      "text": "ป้อมเฝ้าแต่ละเลน: ทำลายทีละป้อมเพื่อเปิดทางไปยังฐาน"
+    },
+    "pages.beginner.steps.map.turtle": {
+      "fr": "La Tortue apparaît tôt dans la partie : la tuer donne de l'or et de l'expérience à toute votre équipe.",
+      "text": "เต่าเกิดตั้งแต่ช่วงต้นเกม: การฆ่าเต่าให้โกลด์และ EXP แก่ทั้งทีม"
+    },
+    "pages.beginner.steps.map.lord": {
+      "fr": "Le Seigneur apparaît plus tard : une fois tué, il pousse une lane pour votre équipe. C'est l'objectif qui termine les parties.",
+      "text": "ลอร์ดเกิดทีหลัง: เมื่อถูกฆ่าแล้วจะดันเลนให้ทีมของคุณ เป็นออบเจกทีฟที่ปิดเกม"
+    },
+    "pages.beginner.steps.spells.title": {
+      "fr": "Sorts de combat et emblèmes",
+      "text": "Battle Spell และ Emblem"
+    },
+    "pages.beginner.steps.spells.body": {
+      "fr": "Avant chaque partie, vous choisissez un sort de combat, une compétence de plus au long temps de recharge, et un emblème, un ensemble de bonus et de talents. Prenez ce que prennent la plupart des joueurs de votre lane, et changez plus tard quand vous saurez pourquoi.",
+      "text": "ก่อนแต่ละแมตช์ คุณเลือก Battle Spell ซึ่งเป็นสกิลเพิ่มเติมที่คูลดาวน์นาน และ Emblem ซึ่งเป็นชุดโบนัสสเตตัสและทาเลนต์ เลือกตามที่ผู้เล่นส่วนใหญ่ในเลนของคุณใช้ แล้วค่อยเปลี่ยนเมื่อรู้เหตุผล"
+    },
+    "pages.beginner.steps.spells.jungle": {
+      "fr": "Le jungler prend toujours Retribution : il tue plus vite les monstres de la jungle et sécurise la Tortue et le Seigneur.",
+      "text": "จังเกิลใช้ Retribution เสมอ: เคลียร์มอนสเตอร์ในป่าได้เร็วขึ้นและช่วยเก็บเต่ากับลอร์ด"
+    },
+    "pages.beginner.steps.spells.rule": {
+      "fr": "Indiqués pour chaque lane : le sort de combat et l'emblème les plus fréquents dans les builds les plus joués, d'après les statistiques du jeu.",
+      "text": "สำหรับแต่ละเลน: Battle Spell และ Emblem ที่พบบ่อยที่สุดในบิลด์ที่ถูกเล่นมากที่สุด ตามสถิติของเกม"
+    },
+    "pages.beginnerUI.progress": {
+      "fr": "{n} étape(s) sur {total} faite(s)",
+      "text": "ทำแล้ว {n} จาก {total} ขั้นตอน"
+    },
+    "pages.beginnerUI.doneMark": {
+      "fr": "(faite)",
+      "text": "(เสร็จแล้ว)"
+    },
+    "pages.beginnerUI.continue": {
+      "fr": "Continuer : {step}",
+      "text": "ทำต่อ: {step}"
+    },
+    "pages.beginnerUI.start": {
+      "fr": "Commencer par l'étape 1",
+      "text": "เริ่มที่ขั้นตอนที่ 1"
+    },
+    "pages.beginnerUI.complete": {
+      "fr": "Parcours terminé : vous connaissez les bases !",
+      "text": "จบเส้นทางแล้ว: คุณรู้พื้นฐานแล้ว!"
+    },
+    "pages.beginnerUI.reset": {
+      "fr": "Recommencer",
+      "text": "เริ่มใหม่"
+    },
+    "pages.beginnerUI.markDone": {
+      "fr": "J'ai fait cette étape",
+      "text": "ทำขั้นตอนนี้แล้ว"
+    },
+    "pages.beginnerUI.next": {
+      "fr": "Suivante : {step}",
+      "text": "ถัดไป: {step}"
+    },
+    "pages.beginnerUI.finishPath": {
+      "fr": "Terminé, retour en haut",
+      "text": "เสร็จแล้ว กลับขึ้นด้านบน"
+    },
+    "pages.skinReviews.title": {
+      "fr": "Skins les mieux notés",
+      "text": "สกินที่ได้คะแนนสูงสุด"
+    },
+    "pages.skinReviews.titleHero": {
+      "fr": "Skins les mieux notés de {name}",
+      "text": "สกิน {name} ที่ได้คะแนนสูงสุด"
+    },
+    "pages.skinReviews.metaTitle": {
+      "fr": "Meilleurs skins MLBB selon les joueurs",
+      "text": "สกิน MLBB ที่ดีที่สุดตามคะแนนผู้เล่น"
+    },
+    "pages.skinReviews.metaTitleHero": {
+      "fr": "Meilleurs skins de {name} selon les joueurs",
+      "text": "สกิน {name} ที่ดีที่สุดตามคะแนนผู้เล่น"
+    },
+    "pages.skinReviews.metaDescription": {
+      "fr": "Les skins MLBB les mieux notés par les joueurs : note moyenne, nombre de votes et part qui les trouve rentables. Classés à partir de {n} votes.",
+      "text": "สกิน MLBB ที่ผู้เล่นให้คะแนนสูงสุด: คะแนนเฉลี่ย จำนวนโหวต และสัดส่วนที่บอกว่าคุ้มค่า จัดอันดับเมื่อมีตั้งแต่ {n} โหวต"
+    },
+    "pages.skinReviews.metaDescriptionHero": {
+      "fr": "Les skins de {name} classés par la note des joueurs : moyenne, nombre de votes et part qui les trouve rentables. Classés à partir de {n} votes.",
+      "text": "สกินของ {name} เรียงตามคะแนนผู้เล่น: ค่าเฉลี่ย จำนวนโหวต และสัดส่วนที่คิดว่าคุ้มค่า จัดอันดับเมื่อมีตั้งแต่ {n} โหวต"
+    },
+    "pages.skinReviews.lead": {
+      "fr": "Les notes des joueurs connectés, un vote par compte et par skin. Un skin entre au classement à partir de {n} votes.",
+      "text": "คะแนนจากผู้เล่นที่ลงชื่อเข้าใช้ หนึ่งโหวตต่อบัญชีต่อสกิน สกินจะเข้าอันดับเมื่อมีครบ {n} โหวต"
+    },
+    "pages.skinReviews.unavailable": {
+      "fr": "Les notes ne peuvent pas être lues pour le moment. Réessayez dans un instant.",
+      "text": "ยังอ่านคะแนนไม่ได้ในขณะนี้ ลองใหม่อีกครั้งในอีกสักครู่"
+    },
+    "pages.skinReviews.empty": {
+      "fr": "Aucun skin n'a encore {n} votes. Notez les skins que vous connaissez dans les galeries des héros : votre vote ouvrira peut-être le classement.",
+      "text": "ยังไม่มีสกินใดที่มีครบ {n} โหวต ให้คะแนนสกินที่คุณรู้จักในแกลเลอรีของฮีโร่: โหวตของคุณอาจเป็นโหวตที่เปิดอันดับนี้"
+    },
+    "pages.skinReviews.emptyCta": {
+      "fr": "Noter des skins",
+      "text": "ให้คะแนนสกิน"
+    },
+    "pages.skinReviews.emptyHeroCta": {
+      "fr": "Noter les skins de {name}",
+      "text": "ให้คะแนนสกินของ {name}"
+    },
+    "pages.skinReviews.rule": {
+      "fr": "Note moyenne sur 5, puis nombre de votes. Au moins {n} votes.",
+      "text": "คะแนนเฉลี่ยเต็ม 5 แล้วตามด้วยจำนวนโหวต อย่างน้อย {n} โหวต"
+    },
+    "pages.skinReviews.ranking": {
+      "fr": "Classement",
+      "text": "อันดับ"
+    },
+    "pages.skinReviews.byHero": {
+      "fr": "Par héros",
+      "text": "ตามฮีโร่"
+    },
+    "pages.skinReviews.rateHero": {
+      "fr": "Noter les skins de {name}",
+      "text": "ให้คะแนนสกินของ {name}"
+    },
+    "pages.skinReviews.rateAll": {
+      "fr": "Noter les skins dans les galeries des héros",
+      "text": "ให้คะแนนสกินในแกลเลอรีของฮีโร่"
+    },
+    "pages.skinReviews.price": {
+      "fr": "{n} diamants",
+      "text": "{n} เพชร"
+    },
+    "pages.skinReviews.galleryLead": {
+      "fr": "Les joueurs notent chaque skin et disent s'il vaut son prix.",
+      "text": "ผู้เล่นให้คะแนนแต่ละสกินและบอกว่าคุ้มค่าหรือไม่"
+    },
+    "pages.skinReviews.heroLink": {
+      "fr": "Skins les mieux notés de {name}",
+      "text": "สกิน {name} ที่ได้คะแนนสูงสุด"
+    },
+    "pages.skinReviews.hubLead": {
+      "fr": "Quels skins valent leur prix ? Les joueurs les notent :",
+      "text": "สกินไหนคุ้มค่าน่าซื้อ? ผู้เล่นให้คะแนนไว้:"
+    },
+    "pages.skinReviewsUI.average": {
+      "fr": "{avg}/{max}",
+      "text": "{avg}/{max}"
+    },
+    "pages.skinReviewsUI.votes.one": {
+      "fr": "{n} vote",
+      "text": "{n} โหวต"
+    },
+    "pages.skinReviewsUI.votes.other": {
+      "fr": "{n} votes",
+      "text": "{n} โหวต"
+    },
+    "pages.skinReviewsUI.worthItShare": {
+      "fr": "{n} % le trouvent rentable",
+      "text": "{n}% บอกว่าคุ้มค่า"
+    },
+    "pages.skinReviewsUI.title": {
+      "fr": "Notes des joueurs pour {skin}",
+      "text": "คะแนนจากผู้เล่นสำหรับ {skin}"
+    },
+    "pages.skinReviewsUI.none": {
+      "fr": "Pas encore de note : soyez le premier.",
+      "text": "ยังไม่มีคะแนน: มาเป็นคนแรกกัน"
+    },
+    "pages.skinReviewsUI.change": {
+      "fr": "Modifier ma note",
+      "text": "เปลี่ยนคะแนนของฉัน"
+    },
+    "pages.skinReviewsUI.rate": {
+      "fr": "Noter ce skin",
+      "text": "ให้คะแนนสกินนี้"
+    },
+    "pages.skinReviewsUI.signIn": {
+      "fr": "Connectez-vous pour noter",
+      "text": "ลงชื่อเข้าใช้เพื่อให้คะแนน"
+    },
+    "pages.skinReviewsUI.stars": {
+      "fr": "{n} sur {max}",
+      "text": "{n} จาก {max}"
+    },
+    "pages.skinReviewsUI.yes": {
+      "fr": "Rentable",
+      "text": "คุ้มค่า"
+    },
+    "pages.skinReviewsUI.no": {
+      "fr": "Pas rentable",
+      "text": "ไม่คุ้มค่า"
+    },
+    "pages.skinReviewsUI.incomplete": {
+      "fr": "Choisissez une note et répondez à « ça vaut le coup ? ».",
+      "text": "เลือกคะแนนและตอบว่า \"คุ้มค่าไหม?\""
+    },
+    "pages.skinReviewsUI.commentInvalid": {
+      "fr": "Le commentaire doit tenir en {max} caractères, sans lien.",
+      "text": "ความคิดเห็นต้องไม่เกิน {max} ตัวอักษรและไม่มีลิงก์"
+    },
+    "pages.skinReviewsUI.ratingLabel": {
+      "fr": "Votre note",
+      "text": "คะแนนของคุณ"
+    },
+    "pages.skinReviewsUI.worthItQuestion": {
+      "fr": "Ça vaut le coup ?",
+      "text": "คุ้มค่าไหม?"
+    },
+    "pages.skinReviewsUI.commentLabel": {
+      "fr": "Commentaire (facultatif, {max} caractères au plus)",
+      "text": "ความคิดเห็น (ไม่บังคับ ไม่เกิน {max} ตัวอักษร)"
+    },
+    "pages.skinReviewsUI.send": {
+      "fr": "Enregistrer",
+      "text": "บันทึก"
+    },
+    "pages.skinReviewsUI.remove": {
+      "fr": "Retirer mon vote",
+      "text": "ลบโหวตของฉัน"
+    },
+    "pages.community.moderation.kinds.review": {
+      "fr": "Avis sur un skin",
+      "text": "รีวิวสกิน"
+    },
+    "nav.skinsTopRated.label": {
+      "fr": "Skins les mieux notés",
+      "text": "สกินที่ได้คะแนนสูงสุด"
+    },
+    "nav.skinsTopRated.desc": {
+      "fr": "Les skins classés par la note des joueurs",
+      "text": "สกินเรียงตามคะแนนของผู้เล่น"
+    },
+    "nav.beginnerGuide.label": {
+      "fr": "Guide débutant",
+      "text": "คู่มือมือใหม่"
+    },
+    "nav.beginnerGuide.desc": {
+      "fr": "Bien débuter sur MLBB en 5 étapes",
+      "text": "เริ่มเล่น MLBB ใน 5 ขั้นตอน"
     }
   },
   "pt": {
@@ -73167,6 +75615,414 @@
     "pages.discordCard.linkedRole.joinFailed": {
       "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
       "text": "Não foi possível adicionar você ao servidor do MLBBDex no Discord. Tente de novo daqui a pouco ou entre pelo convite."
+    },
+    "home.beginner.title": {
+      "fr": "Nouveau sur Mobile Legends ?",
+      "text": "Novo no Mobile Legends?"
+    },
+    "home.beginner.lead": {
+      "fr": "Cinq étapes courtes : les rôles, des héros faciles, les objets, la carte et les sorts.",
+      "text": "Cinco passos curtos: as funções, heróis fáceis, itens, o mapa e os feitiços."
+    },
+    "home.beginner.cta": {
+      "fr": "Commencer le guide débutant",
+      "text": "Começar o guia para iniciantes"
+    },
+    "pages.beginner.metaTitle": {
+      "fr": "Guide débutant MLBB : bien commencer en 5 étapes",
+      "text": "Guia MLBB para iniciantes: comece em 5 passos"
+    },
+    "pages.beginner.metaDescription": {
+      "fr": "Nouveau sur Mobile Legends ? Les 5 lanes, 3 héros faciles par lane, les objets clés, la carte et les objectifs, sorts de combat et emblèmes, pas à pas.",
+      "text": "Novo no Mobile Legends? As 5 lanes, 3 heróis fáceis por lane, itens principais, o mapa e os objetivos, feitiços de batalha e emblemas, passo a passo."
+    },
+    "pages.beginner.keywords": {
+      "fr": "guide débutant MLBB, guide débutant Mobile Legends, conseils MLBB débutant, héros faciles MLBB, comment jouer à Mobile Legends",
+      "text": "guia MLBB iniciantes, guia Mobile Legends iniciantes, dicas MLBB, heróis fáceis MLBB, como jogar Mobile Legends"
+    },
+    "pages.beginner.title": {
+      "fr": "Guide débutant MLBB",
+      "text": "Guia MLBB para iniciantes"
+    },
+    "pages.beginner.short": {
+      "fr": "Guide débutant",
+      "text": "Guia para iniciantes"
+    },
+    "pages.beginner.lead": {
+      "fr": "Cinq étapes pour comprendre Mobile Legends: Bang Bang : les rôles, des héros faciles, les objets, la carte et les sorts. Cochez chaque étape au fil de la lecture ; votre progression reste sur cet appareil.",
+      "text": "Cinco passos para entender Mobile Legends: Bang Bang: as funções, heróis fáceis, itens, o mapa e os feitiços. Marque cada passo conforme avança; seu progresso fica neste aparelho."
+    },
+    "pages.beginner.hubLead": {
+      "fr": "Nouveau dans le jeu ? Commencez ici : cinq étapes courtes, des rôles à votre premier build.",
+      "text": "Novo no jogo? Comece aqui: cinco passos curtos, das funções à sua primeira build."
+    },
+    "pages.beginner.hubCta": {
+      "fr": "Commencer le parcours débutant",
+      "text": "Começar a trilha para iniciantes"
+    },
+    "pages.beginner.heroesLead": {
+      "fr": "Nouveau sur MLBB ?",
+      "text": "Novo no MLBB?"
+    },
+    "pages.beginner.heroesCta": {
+      "fr": "Trois héros faciles par lane dans le guide débutant",
+      "text": "Três heróis fáceis por lane no guia para iniciantes"
+    },
+    "pages.beginner.laneGuide": {
+      "fr": "Lire le guide {lane}",
+      "text": "Ler o guia da {lane}"
+    },
+    "pages.beginner.lanes.Gold": {
+      "fr": "Les tireurs farment la Gold lane : ils montent lentement mais font le plus de dégâts en fin de partie.",
+      "text": "Os atiradores farmam a Gold Lane: crescem devagar, mas causam o maior dano no fim da partida."
+    },
+    "pages.beginner.lanes.Jungle": {
+      "fr": "Le jungler tue les monstres entre les lanes, aide les lanes et prend la Tortue et le Seigneur.",
+      "text": "O jungler limpa os monstros entre as lanes, ajuda as lanes e pega a Tartaruga e o Lorde."
+    },
+    "pages.beginner.lanes.Mid": {
+      "fr": "Les mages tiennent la lane du milieu, nettoient vite les sbires et aident les lanes de côté.",
+      "text": "Os magos ficam na lane do meio, limpam os minions rápido e ajudam as lanes laterais."
+    },
+    "pages.beginner.lanes.Exp": {
+      "fr": "Les combattants tiennent seuls l'EXP lane, montent de niveau plus vite et lancent les combats.",
+      "text": "Os lutadores seguram sozinhos a EXP Lane, sobem de nível mais rápido e iniciam as lutas."
+    },
+    "pages.beginner.lanes.Roam": {
+      "fr": "Tanks et supports roament : ils protègent leurs alliés, donnent la vision et engagent les combats.",
+      "text": "Tanques e suportes fazem roam: protegem os aliados, dão visão e iniciam as lutas."
+    },
+    "pages.beginner.difficulty": {
+      "fr": "Difficulté {n}/10",
+      "text": "Dificuldade {n}/10"
+    },
+    "pages.beginner.allHeroes": {
+      "fr": "Tous les héros",
+      "text": "Todos os heróis"
+    },
+    "pages.beginner.allItems": {
+      "fr": "Tous les objets",
+      "text": "Todos os itens"
+    },
+    "pages.beginner.openMap": {
+      "fr": "Ouvrir la carte interactive",
+      "text": "Abrir o mapa interativo"
+    },
+    "pages.beginner.spellLabel": {
+      "fr": "Sort de combat :",
+      "text": "Feitiço de batalha:"
+    },
+    "pages.beginner.emblemLabel": {
+      "fr": "Emblème :",
+      "text": "Emblema:"
+    },
+    "pages.beginner.allSpells": {
+      "fr": "Tous les sorts de combat",
+      "text": "Todos os feitiços de batalha"
+    },
+    "pages.beginner.allEmblems": {
+      "fr": "Tous les emblèmes",
+      "text": "Todos os emblemas"
+    },
+    "pages.beginner.stepOf": {
+      "fr": "Étape {n} sur {total}",
+      "text": "Passo {n} de {total}"
+    },
+    "pages.beginner.after": {
+      "fr": "Les bases sont acquises ? Allez plus loin avec les guides complets :",
+      "text": "Já tem o básico? Vá além com os guias completos:"
+    },
+    "pages.beginner.steps.roles.title": {
+      "fr": "Les 5 rôles et lanes",
+      "text": "As 5 funções e lanes"
+    },
+    "pages.beginner.steps.roles.body": {
+      "fr": "Une partie oppose deux équipes de cinq, et chaque joueur prend une lane ou un poste. Les connaître vous dit où aller au début de la partie et ce que votre équipe attend de vous.",
+      "text": "Uma partida é cinco contra cinco, e cada jogador fica com uma lane ou posição. Conhecê-las diz para onde ir no início e o que seu time espera de você."
+    },
+    "pages.beginner.steps.heroes.title": {
+      "fr": "3 héros faciles par lane",
+      "text": "3 heróis fáceis por lane"
+    },
+    "pages.beginner.steps.heroes.body": {
+      "fr": "Commencez par des héros qui pardonnent les erreurs : des compétences simples et peu de combos. Jouez-en un ou deux jusqu'à bien les connaître, puis essayez-en d'autres.",
+      "text": "Comece com heróis que perdoam erros: habilidades simples e poucos combos. Jogue um ou dois até conhecê-los bem, depois experimente outros."
+    },
+    "pages.beginner.steps.heroes.rule": {
+      "fr": "Pour chaque lane, les {n} héros à la note de difficulté la plus basse dans les données du jeu (sur 10), à égalité départagés par le taux de victoire actuel. Un héros n'apparaît que dans une lane.",
+      "text": "Para cada lane, os {n} heróis com a menor dificuldade nos dados do jogo (de 10); em caso de empate, decide a taxa de vitória atual. Um herói aparece em uma única lane."
+    },
+    "pages.beginner.steps.items.title": {
+      "fr": "Les objets clés et comment acheter",
+      "text": "Itens principais e como comprar"
+    },
+    "pages.beginner.steps.items.body": {
+      "fr": "L'or vient des sbires, des monstres de la jungle, des éliminations et des tourelles. Vous pouvez ouvrir la boutique et acheter à tout moment, partout sur la carte. Au début, suivez le build recommandé que propose la boutique.",
+      "text": "O ouro vem dos minions, dos monstros da jungle, dos abates e das torres. Você pode abrir a loja e comprar a qualquer momento, em qualquer lugar do mapa. No começo, siga a build recomendada pela loja."
+    },
+    "pages.beginner.steps.items.tip1": {
+      "fr": "Achetez une paire de bottes tôt : tous les héros en prennent une.",
+      "text": "Compre um par de botas cedo: todo herói usa um."
+    },
+    "pages.beginner.steps.items.tip2": {
+      "fr": "Terminez un objet avant d'en commencer un autre : seul un objet complet donne son passif.",
+      "text": "Termine um item antes de começar outro: só um item completo dá sua passiva."
+    },
+    "pages.beginner.steps.items.tip3": {
+      "fr": "Quand l'adversaire a de l'avance, un objet défensif aide souvent plus que des dégâts en plus.",
+      "text": "Quando o inimigo está na frente, um item defensivo costuma ajudar mais do que mais dano."
+    },
+    "pages.beginner.steps.items.rule": {
+      "fr": "Les objets ci-dessous sont ceux qu'on trouve le plus souvent dans le build le plus joué de chaque héros de la lane, d'après les statistiques du jeu.",
+      "text": "Os itens abaixo são os que mais aparecem na build mais jogada de cada herói daquela lane, segundo as estatísticas do jogo."
+    },
+    "pages.beginner.steps.map.title": {
+      "fr": "La carte et les objectifs",
+      "text": "O mapa e os objetivos"
+    },
+    "pages.beginner.steps.map.body": {
+      "fr": "La carte compte trois lanes séparées par la jungle. Le but est de détruire la base adverse ; tout le reste aide à y arriver.",
+      "text": "O mapa tem três lanes separadas pela jungle. O objetivo é destruir a base inimiga; todo o resto ajuda a chegar lá."
+    },
+    "pages.beginner.steps.map.turrets": {
+      "fr": "Des tourelles gardent chaque lane : détruisez-les une à une pour ouvrir le chemin de la base.",
+      "text": "Torres protegem cada lane: destrua-as uma a uma para abrir o caminho até a base."
+    },
+    "pages.beginner.steps.map.turtle": {
+      "fr": "La Tortue apparaît tôt dans la partie : la tuer donne de l'or et de l'expérience à toute votre équipe.",
+      "text": "A Tartaruga aparece cedo na partida: matá-la dá ouro e experiência para todo o seu time."
+    },
+    "pages.beginner.steps.map.lord": {
+      "fr": "Le Seigneur apparaît plus tard : une fois tué, il pousse une lane pour votre équipe. C'est l'objectif qui termine les parties.",
+      "text": "O Lorde aparece mais tarde: depois de morto, ele empurra uma lane para o seu time. É o objetivo que fecha as partidas."
+    },
+    "pages.beginner.steps.spells.title": {
+      "fr": "Sorts de combat et emblèmes",
+      "text": "Feitiços de batalha e emblemas"
+    },
+    "pages.beginner.steps.spells.body": {
+      "fr": "Avant chaque partie, vous choisissez un sort de combat, une compétence de plus au long temps de recharge, et un emblème, un ensemble de bonus et de talents. Prenez ce que prennent la plupart des joueurs de votre lane, et changez plus tard quand vous saurez pourquoi.",
+      "text": "Antes de cada partida você escolhe um feitiço de batalha, uma habilidade extra com recarga longa, e um emblema, um conjunto de bônus e talentos. Pegue o que a maioria dos jogadores da sua lane pega e mude depois, quando souber por quê."
+    },
+    "pages.beginner.steps.spells.jungle": {
+      "fr": "Le jungler prend toujours Retribution : il tue plus vite les monstres de la jungle et sécurise la Tortue et le Seigneur.",
+      "text": "O jungler sempre leva Retribution: ele limpa os monstros da jungle mais rápido e garante a Tartaruga e o Lorde."
+    },
+    "pages.beginner.steps.spells.rule": {
+      "fr": "Indiqués pour chaque lane : le sort de combat et l'emblème les plus fréquents dans les builds les plus joués, d'après les statistiques du jeu.",
+      "text": "Para cada lane: o feitiço de batalha e o emblema mais frequentes nas builds mais jogadas, segundo as estatísticas do jogo."
+    },
+    "pages.beginnerUI.progress": {
+      "fr": "{n} étape(s) sur {total} faite(s)",
+      "text": "{n} de {total} passos feitos"
+    },
+    "pages.beginnerUI.doneMark": {
+      "fr": "(faite)",
+      "text": "(feito)"
+    },
+    "pages.beginnerUI.continue": {
+      "fr": "Continuer : {step}",
+      "text": "Continuar: {step}"
+    },
+    "pages.beginnerUI.start": {
+      "fr": "Commencer par l'étape 1",
+      "text": "Começar pelo passo 1"
+    },
+    "pages.beginnerUI.complete": {
+      "fr": "Parcours terminé : vous connaissez les bases !",
+      "text": "Trilha concluída: você já sabe o básico!"
+    },
+    "pages.beginnerUI.reset": {
+      "fr": "Recommencer",
+      "text": "Recomeçar"
+    },
+    "pages.beginnerUI.markDone": {
+      "fr": "J'ai fait cette étape",
+      "text": "Fiz este passo"
+    },
+    "pages.beginnerUI.next": {
+      "fr": "Suivante : {step}",
+      "text": "Próximo: {step}"
+    },
+    "pages.beginnerUI.finishPath": {
+      "fr": "Terminé, retour en haut",
+      "text": "Pronto, voltar ao topo"
+    },
+    "pages.skinReviews.title": {
+      "fr": "Skins les mieux notés",
+      "text": "Skins mais bem avaliadas"
+    },
+    "pages.skinReviews.titleHero": {
+      "fr": "Skins les mieux notés de {name}",
+      "text": "Skins mais bem avaliadas de {name}"
+    },
+    "pages.skinReviews.metaTitle": {
+      "fr": "Meilleurs skins MLBB selon les joueurs",
+      "text": "Melhores skins do MLBB segundo os jogadores"
+    },
+    "pages.skinReviews.metaTitleHero": {
+      "fr": "Meilleurs skins de {name} selon les joueurs",
+      "text": "Melhores skins de {name} segundo os jogadores"
+    },
+    "pages.skinReviews.metaDescription": {
+      "fr": "Les skins MLBB les mieux notés par les joueurs : note moyenne, nombre de votes et part qui les trouve rentables. Classés à partir de {n} votes.",
+      "text": "As skins do MLBB mais bem avaliadas pelos jogadores: nota média, número de votos e quantos dizem que valem a pena. No ranking a partir de {n} votos."
+    },
+    "pages.skinReviews.metaDescriptionHero": {
+      "fr": "Les skins de {name} classés par la note des joueurs : moyenne, nombre de votes et part qui les trouve rentables. Classés à partir de {n} votes.",
+      "text": "As skins de {name} pela nota dos jogadores: média, número de votos e quantos acham que valem a pena. No ranking a partir de {n} votos."
+    },
+    "pages.skinReviews.lead": {
+      "fr": "Les notes des joueurs connectés, un vote par compte et par skin. Un skin entre au classement à partir de {n} votes.",
+      "text": "Notas de jogadores conectados, um voto por conta e por skin. Uma skin entra no ranking ao chegar a {n} votos."
+    },
+    "pages.skinReviews.unavailable": {
+      "fr": "Les notes ne peuvent pas être lues pour le moment. Réessayez dans un instant.",
+      "text": "As notas não podem ser lidas agora. Tente de novo em instantes."
+    },
+    "pages.skinReviews.empty": {
+      "fr": "Aucun skin n'a encore {n} votes. Notez les skins que vous connaissez dans les galeries des héros : votre vote ouvrira peut-être le classement.",
+      "text": "Nenhuma skin tem {n} votos ainda. Avalie as skins que você conhece nas galerias dos heróis: seu voto pode abrir o ranking."
+    },
+    "pages.skinReviews.emptyCta": {
+      "fr": "Noter des skins",
+      "text": "Avaliar skins"
+    },
+    "pages.skinReviews.emptyHeroCta": {
+      "fr": "Noter les skins de {name}",
+      "text": "Avaliar as skins de {name}"
+    },
+    "pages.skinReviews.rule": {
+      "fr": "Note moyenne sur 5, puis nombre de votes. Au moins {n} votes.",
+      "text": "Nota média de 5, depois número de votos. Mínimo de {n} votos."
+    },
+    "pages.skinReviews.ranking": {
+      "fr": "Classement",
+      "text": "Ranking"
+    },
+    "pages.skinReviews.byHero": {
+      "fr": "Par héros",
+      "text": "Por herói"
+    },
+    "pages.skinReviews.rateHero": {
+      "fr": "Noter les skins de {name}",
+      "text": "Avaliar as skins de {name}"
+    },
+    "pages.skinReviews.rateAll": {
+      "fr": "Noter les skins dans les galeries des héros",
+      "text": "Avaliar as skins nas galerias dos heróis"
+    },
+    "pages.skinReviews.price": {
+      "fr": "{n} diamants",
+      "text": "{n} diamantes"
+    },
+    "pages.skinReviews.galleryLead": {
+      "fr": "Les joueurs notent chaque skin et disent s'il vaut son prix.",
+      "text": "Os jogadores avaliam cada skin e dizem se ela vale a pena."
+    },
+    "pages.skinReviews.heroLink": {
+      "fr": "Skins les mieux notés de {name}",
+      "text": "Skins mais bem avaliadas de {name}"
+    },
+    "pages.skinReviews.hubLead": {
+      "fr": "Quels skins valent leur prix ? Les joueurs les notent :",
+      "text": "Quais skins valem a pena? Os jogadores avaliam:"
+    },
+    "pages.skinReviewsUI.average": {
+      "fr": "{avg}/{max}",
+      "text": "{avg}/{max}"
+    },
+    "pages.skinReviewsUI.votes.one": {
+      "fr": "{n} vote",
+      "text": "{n} voto"
+    },
+    "pages.skinReviewsUI.votes.other": {
+      "fr": "{n} votes",
+      "text": "{n} votos"
+    },
+    "pages.skinReviewsUI.worthItShare": {
+      "fr": "{n} % le trouvent rentable",
+      "text": "{n}% dizem que vale a pena"
+    },
+    "pages.skinReviewsUI.title": {
+      "fr": "Notes des joueurs pour {skin}",
+      "text": "Notas dos jogadores para {skin}"
+    },
+    "pages.skinReviewsUI.none": {
+      "fr": "Pas encore de note : soyez le premier.",
+      "text": "Ainda sem notas: seja o primeiro."
+    },
+    "pages.skinReviewsUI.change": {
+      "fr": "Modifier ma note",
+      "text": "Mudar minha nota"
+    },
+    "pages.skinReviewsUI.rate": {
+      "fr": "Noter ce skin",
+      "text": "Avaliar esta skin"
+    },
+    "pages.skinReviewsUI.signIn": {
+      "fr": "Connectez-vous pour noter",
+      "text": "Entre para avaliar"
+    },
+    "pages.skinReviewsUI.stars": {
+      "fr": "{n} sur {max}",
+      "text": "{n} de {max}"
+    },
+    "pages.skinReviewsUI.yes": {
+      "fr": "Rentable",
+      "text": "Vale a pena"
+    },
+    "pages.skinReviewsUI.no": {
+      "fr": "Pas rentable",
+      "text": "Não vale a pena"
+    },
+    "pages.skinReviewsUI.incomplete": {
+      "fr": "Choisissez une note et répondez à « ça vaut le coup ? ».",
+      "text": "Escolha uma nota e responda a \"vale a pena?\"."
+    },
+    "pages.skinReviewsUI.commentInvalid": {
+      "fr": "Le commentaire doit tenir en {max} caractères, sans lien.",
+      "text": "O comentário deve ter no máximo {max} caracteres, sem links."
+    },
+    "pages.skinReviewsUI.ratingLabel": {
+      "fr": "Votre note",
+      "text": "Sua nota"
+    },
+    "pages.skinReviewsUI.worthItQuestion": {
+      "fr": "Ça vaut le coup ?",
+      "text": "Vale a pena?"
+    },
+    "pages.skinReviewsUI.commentLabel": {
+      "fr": "Commentaire (facultatif, {max} caractères au plus)",
+      "text": "Comentário (opcional, até {max} caracteres)"
+    },
+    "pages.skinReviewsUI.send": {
+      "fr": "Enregistrer",
+      "text": "Salvar"
+    },
+    "pages.skinReviewsUI.remove": {
+      "fr": "Retirer mon vote",
+      "text": "Remover meu voto"
+    },
+    "pages.community.moderation.kinds.review": {
+      "fr": "Avis sur un skin",
+      "text": "Avaliação de skin"
+    },
+    "nav.skinsTopRated.label": {
+      "fr": "Skins les mieux notés",
+      "text": "Skins mais bem avaliadas"
+    },
+    "nav.skinsTopRated.desc": {
+      "fr": "Les skins classés par la note des joueurs",
+      "text": "Skins ranqueadas pela nota dos jogadores"
+    },
+    "nav.beginnerGuide.label": {
+      "fr": "Guide débutant",
+      "text": "Guia para iniciantes"
+    },
+    "nav.beginnerGuide.desc": {
+      "fr": "Bien débuter sur MLBB en 5 étapes",
+      "text": "Comece no MLBB em 5 passos"
     }
   },
   "ru": {
@@ -87637,6 +90493,414 @@
     "pages.discordCard.linkedRole.joinFailed": {
       "fr": "Impossible de vous ajouter au serveur Discord MLBBDex. Réessayez dans un moment, ou rejoignez-le avec l'invitation.",
       "text": "Не удалось добавить вас на Discord-сервер MLBBDex. Попробуйте ещё раз чуть позже или вступите по приглашению."
+    },
+    "home.beginner.title": {
+      "fr": "Nouveau sur Mobile Legends ?",
+      "text": "Только начинаете в Mobile Legends?"
+    },
+    "home.beginner.lead": {
+      "fr": "Cinq étapes courtes : les rôles, des héros faciles, les objets, la carte et les sorts.",
+      "text": "Пять коротких шагов: роли, простые герои, предметы, карта и заклинания."
+    },
+    "home.beginner.cta": {
+      "fr": "Commencer le guide débutant",
+      "text": "Открыть гайд для новичков"
+    },
+    "pages.beginner.metaTitle": {
+      "fr": "Guide débutant MLBB : bien commencer en 5 étapes",
+      "text": "Гайд MLBB для новичков: старт за 5 шагов"
+    },
+    "pages.beginner.metaDescription": {
+      "fr": "Nouveau sur Mobile Legends ? Les 5 lanes, 3 héros faciles par lane, les objets clés, la carte et les objectifs, sorts de combat et emblèmes, pas à pas.",
+      "text": "Новичок в Mobile Legends? 5 линий, по 3 простых героя на линию, ключевые предметы, карта и цели, боевые заклинания и эмблемы, шаг за шагом."
+    },
+    "pages.beginner.keywords": {
+      "fr": "guide débutant MLBB, guide débutant Mobile Legends, conseils MLBB débutant, héros faciles MLBB, comment jouer à Mobile Legends",
+      "text": "гайд MLBB для новичков, гайд Mobile Legends для новичков, советы MLBB, простые герои MLBB, как играть в Mobile Legends"
+    },
+    "pages.beginner.title": {
+      "fr": "Guide débutant MLBB",
+      "text": "Гайд MLBB для новичков"
+    },
+    "pages.beginner.short": {
+      "fr": "Guide débutant",
+      "text": "Гайд для новичков"
+    },
+    "pages.beginner.lead": {
+      "fr": "Cinq étapes pour comprendre Mobile Legends: Bang Bang : les rôles, des héros faciles, les objets, la carte et les sorts. Cochez chaque étape au fil de la lecture ; votre progression reste sur cet appareil.",
+      "text": "Пять шагов, чтобы понять Mobile Legends: Bang Bang: роли, простые герои, предметы, карта и заклинания. Отмечайте каждый шаг по ходу чтения; прогресс хранится на этом устройстве."
+    },
+    "pages.beginner.hubLead": {
+      "fr": "Nouveau dans le jeu ? Commencez ici : cinq étapes courtes, des rôles à votre premier build.",
+      "text": "Только начинаете? Начните здесь: пять коротких шагов, от ролей до вашей первой сборки."
+    },
+    "pages.beginner.hubCta": {
+      "fr": "Commencer le parcours débutant",
+      "text": "Начать путь новичка"
+    },
+    "pages.beginner.heroesLead": {
+      "fr": "Nouveau sur MLBB ?",
+      "text": "Новичок в MLBB?"
+    },
+    "pages.beginner.heroesCta": {
+      "fr": "Trois héros faciles par lane dans le guide débutant",
+      "text": "По три простых героя на линию в гайде для новичков"
+    },
+    "pages.beginner.laneGuide": {
+      "fr": "Lire le guide {lane}",
+      "text": "Гайд: {lane}"
+    },
+    "pages.beginner.lanes.Gold": {
+      "fr": "Les tireurs farment la Gold lane : ils montent lentement mais font le plus de dégâts en fin de partie.",
+      "text": "Стрелки фармят на Gold Lane: растут медленно, но к концу матча наносят больше всех урона."
+    },
+    "pages.beginner.lanes.Jungle": {
+      "fr": "Le jungler tue les monstres entre les lanes, aide les lanes et prend la Tortue et le Seigneur.",
+      "text": "Лесник зачищает монстров между линиями, помогает линиям и забирает Черепаху и Лорда."
+    },
+    "pages.beginner.lanes.Mid": {
+      "fr": "Les mages tiennent la lane du milieu, nettoient vite les sbires et aident les lanes de côté.",
+      "text": "Маги стоят на центральной линии, быстро чистят миньонов и помогают боковым линиям."
+    },
+    "pages.beginner.lanes.Exp": {
+      "fr": "Les combattants tiennent seuls l'EXP lane, montent de niveau plus vite et lancent les combats.",
+      "text": "Бойцы в одиночку держат EXP Lane, быстрее набирают уровни и начинают драки."
+    },
+    "pages.beginner.lanes.Roam": {
+      "fr": "Tanks et supports roament : ils protègent leurs alliés, donnent la vision et engagent les combats.",
+      "text": "Танки и поддержка роумят: защищают союзников, дают обзор и начинают драки."
+    },
+    "pages.beginner.difficulty": {
+      "fr": "Difficulté {n}/10",
+      "text": "Сложность {n}/10"
+    },
+    "pages.beginner.allHeroes": {
+      "fr": "Tous les héros",
+      "text": "Все герои"
+    },
+    "pages.beginner.allItems": {
+      "fr": "Tous les objets",
+      "text": "Все предметы"
+    },
+    "pages.beginner.openMap": {
+      "fr": "Ouvrir la carte interactive",
+      "text": "Открыть интерактивную карту"
+    },
+    "pages.beginner.spellLabel": {
+      "fr": "Sort de combat :",
+      "text": "Боевое заклинание:"
+    },
+    "pages.beginner.emblemLabel": {
+      "fr": "Emblème :",
+      "text": "Эмблема:"
+    },
+    "pages.beginner.allSpells": {
+      "fr": "Tous les sorts de combat",
+      "text": "Все боевые заклинания"
+    },
+    "pages.beginner.allEmblems": {
+      "fr": "Tous les emblèmes",
+      "text": "Все эмблемы"
+    },
+    "pages.beginner.stepOf": {
+      "fr": "Étape {n} sur {total}",
+      "text": "Шаг {n} из {total}"
+    },
+    "pages.beginner.after": {
+      "fr": "Les bases sont acquises ? Allez plus loin avec les guides complets :",
+      "text": "Основы освоены? Идите дальше с полными гайдами:"
+    },
+    "pages.beginner.steps.roles.title": {
+      "fr": "Les 5 rôles et lanes",
+      "text": "5 ролей и линий"
+    },
+    "pages.beginner.steps.roles.body": {
+      "fr": "Une partie oppose deux équipes de cinq, et chaque joueur prend une lane ou un poste. Les connaître vous dit où aller au début de la partie et ce que votre équipe attend de vous.",
+      "text": "Матч идёт пять на пять, и каждый игрок занимает одну линию или позицию. Зная их, вы понимаете, куда идти в начале и чего от вас ждёт команда."
+    },
+    "pages.beginner.steps.heroes.title": {
+      "fr": "3 héros faciles par lane",
+      "text": "По 3 простых героя на линию"
+    },
+    "pages.beginner.steps.heroes.body": {
+      "fr": "Commencez par des héros qui pardonnent les erreurs : des compétences simples et peu de combos. Jouez-en un ou deux jusqu'à bien les connaître, puis essayez-en d'autres.",
+      "text": "Начните с героев, которые прощают ошибки: простые навыки и мало комбо. Играйте одним-двумя, пока не освоите их, затем пробуйте других."
+    },
+    "pages.beginner.steps.heroes.rule": {
+      "fr": "Pour chaque lane, les {n} héros à la note de difficulté la plus basse dans les données du jeu (sur 10), à égalité départagés par le taux de victoire actuel. Un héros n'apparaît que dans une lane.",
+      "text": "Для каждой линии: {n} героя с самой низкой сложностью в данных игры (из 10); при равенстве решает текущий процент побед. Каждый герой указан только на одной линии."
+    },
+    "pages.beginner.steps.items.title": {
+      "fr": "Les objets clés et comment acheter",
+      "text": "Ключевые предметы и как их покупать"
+    },
+    "pages.beginner.steps.items.body": {
+      "fr": "L'or vient des sbires, des monstres de la jungle, des éliminations et des tourelles. Vous pouvez ouvrir la boutique et acheter à tout moment, partout sur la carte. Au début, suivez le build recommandé que propose la boutique.",
+      "text": "Золото дают миньоны, лесные монстры, убийства и турели. Магазин можно открыть и покупать в любой момент, в любом месте карты. Поначалу следуйте рекомендованной сборке, которую предлагает магазин."
+    },
+    "pages.beginner.steps.items.tip1": {
+      "fr": "Achetez une paire de bottes tôt : tous les héros en prennent une.",
+      "text": "Купите ботинки пораньше: их берёт каждый герой."
+    },
+    "pages.beginner.steps.items.tip2": {
+      "fr": "Terminez un objet avant d'en commencer un autre : seul un objet complet donne son passif.",
+      "text": "Доделайте один предмет, прежде чем начинать следующий: пассивку даёт только готовый предмет."
+    },
+    "pages.beginner.steps.items.tip3": {
+      "fr": "Quand l'adversaire a de l'avance, un objet défensif aide souvent plus que des dégâts en plus.",
+      "text": "Когда противник впереди, защитный предмет часто полезнее дополнительного урона."
+    },
+    "pages.beginner.steps.items.rule": {
+      "fr": "Les objets ci-dessous sont ceux qu'on trouve le plus souvent dans le build le plus joué de chaque héros de la lane, d'après les statistiques du jeu.",
+      "text": "Ниже указаны предметы, которые чаще всего встречаются в самой популярной сборке каждого героя этой линии, по статистике игры."
+    },
+    "pages.beginner.steps.map.title": {
+      "fr": "La carte et les objectifs",
+      "text": "Карта и цели"
+    },
+    "pages.beginner.steps.map.body": {
+      "fr": "La carte compte trois lanes séparées par la jungle. Le but est de détruire la base adverse ; tout le reste aide à y arriver.",
+      "text": "На карте три линии, разделённые лесом. Цель — разрушить вражескую базу; всё остальное помогает до неё добраться."
+    },
+    "pages.beginner.steps.map.turrets": {
+      "fr": "Des tourelles gardent chaque lane : détruisez-les une à une pour ouvrir le chemin de la base.",
+      "text": "Турели охраняют каждую линию: разрушайте их по одной, чтобы открыть путь к базе."
+    },
+    "pages.beginner.steps.map.turtle": {
+      "fr": "La Tortue apparaît tôt dans la partie : la tuer donne de l'or et de l'expérience à toute votre équipe.",
+      "text": "Черепаха появляется в начале матча: её убийство даёт золото и опыт всей команде."
+    },
+    "pages.beginner.steps.map.lord": {
+      "fr": "Le Seigneur apparaît plus tard : une fois tué, il pousse une lane pour votre équipe. C'est l'objectif qui termine les parties.",
+      "text": "Лорд появляется позже: после убийства он толкает линию за вашу команду. Именно эта цель завершает матчи."
+    },
+    "pages.beginner.steps.spells.title": {
+      "fr": "Sorts de combat et emblèmes",
+      "text": "Боевые заклинания и эмблемы"
+    },
+    "pages.beginner.steps.spells.body": {
+      "fr": "Avant chaque partie, vous choisissez un sort de combat, une compétence de plus au long temps de recharge, et un emblème, un ensemble de bonus et de talents. Prenez ce que prennent la plupart des joueurs de votre lane, et changez plus tard quand vous saurez pourquoi.",
+      "text": "Перед каждым матчем вы выбираете боевое заклинание — дополнительный навык с долгой перезарядкой — и эмблему — набор бонусов и талантов. Берите то, что берёт большинство игроков вашей линии, и меняйте позже, когда поймёте зачем."
+    },
+    "pages.beginner.steps.spells.jungle": {
+      "fr": "Le jungler prend toujours Retribution : il tue plus vite les monstres de la jungle et sécurise la Tortue et le Seigneur.",
+      "text": "Лесник всегда берёт Retribution: так он быстрее зачищает лесных монстров и забирает Черепаху и Лорда."
+    },
+    "pages.beginner.steps.spells.rule": {
+      "fr": "Indiqués pour chaque lane : le sort de combat et l'emblème les plus fréquents dans les builds les plus joués, d'après les statistiques du jeu.",
+      "text": "Для каждой линии: боевое заклинание и эмблема, чаще всего встречающиеся в самых популярных сборках, по статистике игры."
+    },
+    "pages.beginnerUI.progress": {
+      "fr": "{n} étape(s) sur {total} faite(s)",
+      "text": "Пройдено шагов: {n} из {total}"
+    },
+    "pages.beginnerUI.doneMark": {
+      "fr": "(faite)",
+      "text": "(готово)"
+    },
+    "pages.beginnerUI.continue": {
+      "fr": "Continuer : {step}",
+      "text": "Продолжить: {step}"
+    },
+    "pages.beginnerUI.start": {
+      "fr": "Commencer par l'étape 1",
+      "text": "Начать с шага 1"
+    },
+    "pages.beginnerUI.complete": {
+      "fr": "Parcours terminé : vous connaissez les bases !",
+      "text": "Путь пройден: основы вы знаете!"
+    },
+    "pages.beginnerUI.reset": {
+      "fr": "Recommencer",
+      "text": "Начать заново"
+    },
+    "pages.beginnerUI.markDone": {
+      "fr": "J'ai fait cette étape",
+      "text": "Я прошёл этот шаг"
+    },
+    "pages.beginnerUI.next": {
+      "fr": "Suivante : {step}",
+      "text": "Дальше: {step}"
+    },
+    "pages.beginnerUI.finishPath": {
+      "fr": "Terminé, retour en haut",
+      "text": "Готово, вернуться наверх"
+    },
+    "pages.skinReviews.title": {
+      "fr": "Skins les mieux notés",
+      "text": "Скины с лучшими оценками"
+    },
+    "pages.skinReviews.titleHero": {
+      "fr": "Skins les mieux notés de {name}",
+      "text": "Скины {name} с лучшими оценками"
+    },
+    "pages.skinReviews.metaTitle": {
+      "fr": "Meilleurs skins MLBB selon les joueurs",
+      "text": "Лучшие скины MLBB по оценкам игроков"
+    },
+    "pages.skinReviews.metaTitleHero": {
+      "fr": "Meilleurs skins de {name} selon les joueurs",
+      "text": "Лучшие скины {name} по оценкам игроков"
+    },
+    "pages.skinReviews.metaDescription": {
+      "fr": "Les skins MLBB les mieux notés par les joueurs : note moyenne, nombre de votes et part qui les trouve rentables. Classés à partir de {n} votes.",
+      "text": "Скины MLBB с самыми высокими оценками игроков: средняя оценка, число голосов и доля тех, кто считает их стоящими. В рейтинге от {n} голосов."
+    },
+    "pages.skinReviews.metaDescriptionHero": {
+      "fr": "Les skins de {name} classés par la note des joueurs : moyenne, nombre de votes et part qui les trouve rentables. Classés à partir de {n} votes.",
+      "text": "Скины {name} по оценкам игроков: средняя, число голосов и доля тех, кто считает их стоящими. В рейтинге от {n} голосов."
+    },
+    "pages.skinReviews.lead": {
+      "fr": "Les notes des joueurs connectés, un vote par compte et par skin. Un skin entre au classement à partir de {n} votes.",
+      "text": "Оценки вошедших в аккаунт игроков, один голос на аккаунт и скин. Скин попадает в рейтинг, набрав {n} голосов."
+    },
+    "pages.skinReviews.unavailable": {
+      "fr": "Les notes ne peuvent pas être lues pour le moment. Réessayez dans un instant.",
+      "text": "Оценки сейчас не удаётся прочитать. Попробуйте чуть позже."
+    },
+    "pages.skinReviews.empty": {
+      "fr": "Aucun skin n'a encore {n} votes. Notez les skins que vous connaissez dans les galeries des héros : votre vote ouvrira peut-être le classement.",
+      "text": "Пока ни у одного скина нет {n} голосов. Оцените знакомые скины в галереях героев: возможно, именно ваш голос откроет рейтинг."
+    },
+    "pages.skinReviews.emptyCta": {
+      "fr": "Noter des skins",
+      "text": "Оценить скины"
+    },
+    "pages.skinReviews.emptyHeroCta": {
+      "fr": "Noter les skins de {name}",
+      "text": "Оценить скины {name}"
+    },
+    "pages.skinReviews.rule": {
+      "fr": "Note moyenne sur 5, puis nombre de votes. Au moins {n} votes.",
+      "text": "Средняя оценка из 5, затем число голосов. Минимум {n} голосов."
+    },
+    "pages.skinReviews.ranking": {
+      "fr": "Classement",
+      "text": "Рейтинг"
+    },
+    "pages.skinReviews.byHero": {
+      "fr": "Par héros",
+      "text": "По героям"
+    },
+    "pages.skinReviews.rateHero": {
+      "fr": "Noter les skins de {name}",
+      "text": "Оценить скины {name}"
+    },
+    "pages.skinReviews.rateAll": {
+      "fr": "Noter les skins dans les galeries des héros",
+      "text": "Оценить скины в галереях героев"
+    },
+    "pages.skinReviews.price": {
+      "fr": "{n} diamants",
+      "text": "Алмазов: {n}"
+    },
+    "pages.skinReviews.galleryLead": {
+      "fr": "Les joueurs notent chaque skin et disent s'il vaut son prix.",
+      "text": "Игроки оценивают каждый скин и говорят, стоит ли он своих денег."
+    },
+    "pages.skinReviews.heroLink": {
+      "fr": "Skins les mieux notés de {name}",
+      "text": "Скины {name} с лучшими оценками"
+    },
+    "pages.skinReviews.hubLead": {
+      "fr": "Quels skins valent leur prix ? Les joueurs les notent :",
+      "text": "Какие скины стоят своих денег? Их оценивают игроки:"
+    },
+    "pages.skinReviewsUI.average": {
+      "fr": "{avg}/{max}",
+      "text": "{avg}/{max}"
+    },
+    "pages.skinReviewsUI.votes.one": {
+      "fr": "{n} vote",
+      "text": "Голосов: {n}"
+    },
+    "pages.skinReviewsUI.votes.other": {
+      "fr": "{n} votes",
+      "text": "Голосов: {n}"
+    },
+    "pages.skinReviewsUI.worthItShare": {
+      "fr": "{n} % le trouvent rentable",
+      "text": "Стоит своих денег: {n}%"
+    },
+    "pages.skinReviewsUI.title": {
+      "fr": "Notes des joueurs pour {skin}",
+      "text": "Оценки игроков для {skin}"
+    },
+    "pages.skinReviewsUI.none": {
+      "fr": "Pas encore de note : soyez le premier.",
+      "text": "Оценок пока нет: будьте первым."
+    },
+    "pages.skinReviewsUI.change": {
+      "fr": "Modifier ma note",
+      "text": "Изменить мою оценку"
+    },
+    "pages.skinReviewsUI.rate": {
+      "fr": "Noter ce skin",
+      "text": "Оценить этот скин"
+    },
+    "pages.skinReviewsUI.signIn": {
+      "fr": "Connectez-vous pour noter",
+      "text": "Войдите, чтобы оценить"
+    },
+    "pages.skinReviewsUI.stars": {
+      "fr": "{n} sur {max}",
+      "text": "{n} из {max}"
+    },
+    "pages.skinReviewsUI.yes": {
+      "fr": "Rentable",
+      "text": "Стоит того"
+    },
+    "pages.skinReviewsUI.no": {
+      "fr": "Pas rentable",
+      "text": "Не стоит"
+    },
+    "pages.skinReviewsUI.incomplete": {
+      "fr": "Choisissez une note et répondez à « ça vaut le coup ? ».",
+      "text": "Выберите оценку и ответьте на вопрос «стоит того?»."
+    },
+    "pages.skinReviewsUI.commentInvalid": {
+      "fr": "Le commentaire doit tenir en {max} caractères, sans lien.",
+      "text": "Комментарий — не длиннее {max} символов и без ссылок."
+    },
+    "pages.skinReviewsUI.ratingLabel": {
+      "fr": "Votre note",
+      "text": "Ваша оценка"
+    },
+    "pages.skinReviewsUI.worthItQuestion": {
+      "fr": "Ça vaut le coup ?",
+      "text": "Стоит того?"
+    },
+    "pages.skinReviewsUI.commentLabel": {
+      "fr": "Commentaire (facultatif, {max} caractères au plus)",
+      "text": "Комментарий (по желанию, не более {max} символов)"
+    },
+    "pages.skinReviewsUI.send": {
+      "fr": "Enregistrer",
+      "text": "Сохранить"
+    },
+    "pages.skinReviewsUI.remove": {
+      "fr": "Retirer mon vote",
+      "text": "Убрать мой голос"
+    },
+    "pages.community.moderation.kinds.review": {
+      "fr": "Avis sur un skin",
+      "text": "Отзыв о скине"
+    },
+    "nav.skinsTopRated.label": {
+      "fr": "Skins les mieux notés",
+      "text": "Скины с лучшими оценками"
+    },
+    "nav.skinsTopRated.desc": {
+      "fr": "Les skins classés par la note des joueurs",
+      "text": "Скины по оценкам игроков"
+    },
+    "nav.beginnerGuide.label": {
+      "fr": "Guide débutant",
+      "text": "Гайд для новичков"
+    },
+    "nav.beginnerGuide.desc": {
+      "fr": "Bien débuter sur MLBB en 5 étapes",
+      "text": "Начните играть в MLBB за 5 шагов"
     }
   }
 }
