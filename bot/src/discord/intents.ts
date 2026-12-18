@@ -3,8 +3,11 @@ import { log } from "../log.js";
 
 /**
  * Gateway intents. `GuildMembers` (privileged) is only for the join/leave
- * events of the welcome messages: members are never listed or stored.
- * Never MessageContent, never presences.
+ * events (welcome messages, auto-roles, onboarding): members are never
+ * listed. No message events and never presences. The Message Content switch
+ * of the application is read apart (`support.ts`, `tier-vote-challenge.ts`):
+ * it fills in the text and attachments of the messages fetched over REST, a
+ * ticket's at closing and the weekly challenge thread's, and nothing else.
  */
 
 const BASE = [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates];
