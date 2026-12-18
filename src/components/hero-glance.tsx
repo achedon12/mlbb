@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { HeroPortrait } from "@/components/hero-portrait";
-import { useRank } from "@/components/rank-picker";
+import { useCitedHero, useRank, type CitedHero } from "@/components/rank-picker";
 import { BadgeTier } from "@/components/ui";
 import { useT } from "@/i18n/provider";
 import { trackEvent } from "@/lib/analytics";
@@ -14,12 +14,6 @@ import { cn } from "@/lib/utils";
  * The few lines a search comes for, fitting a phone's first screen. Links are
  * plain anchors: the tabs (or mobile sections) listen to the hash.
  */
-export interface GlanceHero {
-  slug: string;
-  name: string;
-  portrait: string | null;
-}
-
 export interface GlanceBuild {
   items: { name: string; image: string | null }[];
   emblem: { name: string; image: string | null } | null;
@@ -48,10 +42,10 @@ export function HeroGlance({
   /** The tier, rank by rank. */
   tiers: Partial<Record<MeasuredRank, Tier>>;
   build: GlanceBuild | null;
-  /** The heroes that trouble this one most, rank by rank (three at most). */
-  countersByRank: Partial<Record<MeasuredRank, GlanceHero[]>>;
-  /** The allies this one wins most with, rank by rank (three at most). */
-  alliesByRank: Partial<Record<MeasuredRank, GlanceHero[]>>;
+  /** Slugs of the heroes that trouble this one most, rank by rank (three at most), named by the `RankProvider`. */
+  countersByRank: Partial<Record<MeasuredRank, string[]>>;
+  /** Slugs of the allies this one wins most with, rank by rank (three at most). */
+  alliesByRank: Partial<Record<MeasuredRank, string[]>>;
   /** What is not measured yet, as a sentence; null when everything is. */
   missing: string | null;
   /** Sections the quick links lead to, in page order. */
@@ -59,10 +53,11 @@ export function HeroGlance({
 }) {
   const t = useT();
   const rank = useRank();
+  const cited = useCitedHero();
   const winRate = winRates[rank] ?? winRates.all;
   const tier = tiers[rank] ?? tiers.all;
-  const counters = atRank(countersByRank, rank).slice(0, 3);
-  const allies = atRank(alliesByRank, rank).slice(0, 3);
+  const counters = atRank(countersByRank, rank).slice(0, 3).map(cited);
+  const allies = atRank(alliesByRank, rank).slice(0, 3).map(cited);
   const has = (id: string) => jumps.some((j) => j.id === id);
   const hasWin = !!winRate && has("stats");
   const hasBuild = !!build && build.items.length > 0 && has("builds");
@@ -188,7 +183,7 @@ function GlanceHeroes({
   to: string;
   action?: string;
   label: string;
-  heroes: GlanceHero[];
+  heroes: CitedHero[];
   tone: string;
 }) {
   return (

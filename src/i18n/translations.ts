@@ -26,7 +26,7 @@ export type { Tree, T };
 /** Server-only sections. A section cited in a client component, even as an argument (`tr("skinRarity", …)`), must stay out. */
 const SERVER_ONLY = [
   "modeSheet", "story", "home", "prose", "newHero", "articleUI", "articleCategory",
-  "heroData", "pushNotif", "why", "editorial", "shareCard",
+  "heroData", "pushNotif", "why", "editorial", "shareCard", "og", "socialKit",
 ];
 
 const isTree = (x: unknown): x is Tree => typeof x === "object" && x !== null && !Array.isArray(x);

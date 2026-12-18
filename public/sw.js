@@ -11,7 +11,9 @@
  *   once afterwards (`keep`). On a network too slow to answer within a few
  *   seconds, a copy from the last hours is shown and refreshed behind it.
  * - Build files (/_next/static): cache first. Their name carries a hash: a
- *   cached file cannot be stale.
+ *   cached file cannot be stale. Each deploy brings new names, so the cache
+ *   is capped, oldest first, never dropping a file served since the worker
+ *   started (the open pages' CSS and scripts).
  * - Images and fonts: cache first, with a capped number of entries.
  * - API and React navigation data (RSC): never cached. When an internal
  *   navigation fails for lack of network, Next falls back to a regular page
@@ -47,6 +49,9 @@ const LOCALES = ["fr", "en", "it", "es", "id", "fil", "th", "pt", "ru"];
 const MAX_PAGES = 250;
 const MAX_IMAGES = 800;
 const MAX_DATA = 300;
+// About one and a half builds (~200 files): a page cached a few deploys ago
+// may lose its files, a page of the current build keeps them.
+const MAX_STATIC = 300;
 // A visit through the locale-less address stores two entries: about 40 heroes.
 const MAX_HERO_PAGES = 80;
 const MAX_HERO_IMAGES = 1500;
@@ -91,6 +96,9 @@ const OFFLINE_TEXT = {
  * way of hot reloading. In production, the address is "/sw.js".
  */
 const CACHE_ENABLED = new URL(self.location.href).searchParams.get("cache") !== "0";
+
+/** Build files served since this worker started: never trimmed. */
+const staticInUse = new Set();
 
 self.addEventListener("install", (event) => {
   if (!CACHE_ENABLED) {
@@ -145,7 +153,8 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     event.respondWith(page(event, url));
   } else if (url.pathname.startsWith("/_next/static/")) {
-    event.respondWith(cacheFirst(event, CACHE_STATIC));
+    staticInUse.add(url.href);
+    event.respondWith(cacheFirst(event, CACHE_STATIC, MAX_STATIC, staticInUse));
   } else if (
     url.pathname.startsWith("/visuels/") ||
     url.pathname.startsWith("/_next/image") ||
@@ -350,14 +359,14 @@ async function keep(address) {
   }
 }
 
-async function cacheFirst(event, name, max) {
+async function cacheFirst(event, name, max, keep) {
   const cache = await caches.open(name);
   const cached = await cache.match(event.request);
   if (cached) return cached;
   const response = await fetch(event.request);
   if (response.ok) {
     event.waitUntil(
-      cache.put(event.request, response.clone()).then(() => (max ? trim(cache, max) : undefined)),
+      cache.put(event.request, response.clone()).then(() => (max ? trim(cache, max, keep) : undefined)),
     );
   }
   return response;
@@ -414,10 +423,16 @@ async function forgetPrivate(signingOut) {
   }
 }
 
-/** The oldest entries go first: `keys()` follows insertion order. */
-async function trim(cache, max) {
+/** The oldest entries go first: `keys()` follows insertion order. Addresses in `keep` stay. */
+async function trim(cache, max, keep) {
   const keys = await cache.keys();
-  for (let i = 0; i < keys.length - max; i += 1) await cache.delete(keys[i]);
+  let excess = keys.length - max;
+  for (const key of keys) {
+    if (excess <= 0) break;
+    if (keep?.has(key.url)) continue;
+    await cache.delete(key);
+    excess -= 1;
+  }
 }
 
 async function prewarm(urls) {
