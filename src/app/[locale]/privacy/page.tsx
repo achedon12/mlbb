@@ -188,6 +188,7 @@ export default async function PrivacyPage({ params }: Params) {
           <li>{t("prose.community.account")}</li>
           <li>{inlineProse(t("prose.community.discord"))}</li>
           <li>{t("prose.community.posts")}</li>
+          <li>{t("prose.community.reviews")}</li>
           <li>{t("prose.community.card")}</li>
         </ul>
         <p>{t("prose.community.pseudonymous")}</p>

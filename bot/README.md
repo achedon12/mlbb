@@ -33,7 +33,8 @@ src/games/        MLBBdle comparison, quiz rounds, nicknames, server time
 - **Least privilege**: the `Guilds` intent, plus the privileged
   `GuildMembers` for one thing only, the join and leave events of the
   welcome and goodbye messages and the auto-roles (no member list
-  fetched, nothing about members stored; never message content), and the
+  fetched, nothing about members stored; message content only for ticket
+  transcripts and the weekly challenge thread, read over REST), and the
   invite asks for 8 permissions, no Administrator, no Manage Roles (a
   server using auto-roles or role menus grants it; see [LISTING.md](LISTING.md)).
   Role menus need no intent: they are interactions on the bot's message.

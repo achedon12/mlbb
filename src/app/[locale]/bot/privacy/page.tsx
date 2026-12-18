@@ -11,6 +11,21 @@ import { NotFoundPage } from "@/components/not-found-page";
 
 type Params = { params: Promise<{ locale: Locale }> };
 
+/** One paragraph per community feature: what it stores, why, and for how long. */
+const COMMUNITY = [
+  "lfg",
+  "tickets",
+  "onboarding",
+  "levels",
+  "streakReminders",
+  "predictions",
+  "tierVote",
+  "weeklyChallenge",
+  "weeklyChampions",
+  "weeklyRecap",
+  "linkedRoles",
+] as const;
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   if (!botClientId()) return notFoundMetadata(locale);
@@ -50,6 +65,10 @@ export default async function BotPrivacyPage({ params }: Params) {
         <p>{p("autoRoles")}</p>
         <p>{p("roleMenus")}</p>
         <p>{p("tempVoice")}</p>
+        <h2>{t("pages.botPrivacy.communityTitle")}</h2>
+        {COMMUNITY.map((key) => (
+          <p key={key}>{p(key)}</p>
+        ))}
         <h2>{t("pages.botPrivacy.cookieTitle")}</h2>
         <p>{p("cookie")}</p>
         <h2>{t("pages.botPrivacy.retentionTitle")}</h2>
