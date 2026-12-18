@@ -1912,7 +1912,7 @@
       {
         "anchor": "iii-system-adjustments",
         "title": "III. Системные настройки",
-        "html": "<h3 id=\"a-main-interface-featured-hero-update\"><span>A. Основной интерфейс — Обновление избранного героя</span></h3>\n<ul><li>На главном экране обновлен новый герой <span data-param><span data-width=\"20\"><span typeof=\"mw:Error mw:File\"><a href=\"https://mobilelegends.fandom.com/wiki/Special:Upload?wpDestFile=Hero1341-icon.png\" title=\"File:Hero1341-icon.png\" rel=\"noreferrer nofollow\" target=\"_blank\"><span data-width=\"20\">Dori</span></a></span></span>. <span><a href=\"https://mobilelegends.fandom.com/wiki/Dori\" title=\"Dori\" rel=\"noreferrer nofollow\" target=\"_blank\">Dori</a></span></span> с помощью новой функции отображения видео.</li></ul>\n<h3 id=\"b-main-interface-clarity-optimizations\"><span>B. Оптимизация ясности основного интерфейса</span></h3>\n<ul><li>Чтобы основной интерфейс был чистым и понятным, ярлык [Управление ресурсами] будет скрыт после загрузки всех дополнительных ресурсов. Страница по-прежнему будет доступна через «Настройки» &gt; «Управление ресурсами».</li></ul>\n<h3 id=\"c-hero-wallpapers\"><span>C. Обои героев</span></h3>\n<ul><li>Перейдите на фон дисплея любого героя. Нажмите [Обои] в левом нижнем углу, чтобы просмотреть изображения героев и скинов в высоком разрешении. Сохраните его на свое устройство одним касанием и установите любимого героя в качестве обоев телефона.</li></ul>\n<h3 id=\"d-battle-emote-favorites\"><span>D. Избранные боевые эмоции</span></h3>\n<ul><li>Добавлены избранные боевые эмоции. Теперь вы можете добавить боевые эмоции в избранное и закрепить их вверху списка в разделе «Подготовка» &gt; «Боевые эмоции» или в любом другом средстве выбора боевых эмоций.</li></ul>",
+        "html": "<h3 id=\"a-main-interface-featured-hero-update\"><span>A. Основной интерфейс — Обновление избранного героя</span></h3>\n<ul><li>На главном экране обновлен новый герой <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Dori\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Dori\" title=\"Dori\" rel=\"noreferrer nofollow\" target=\"_blank\">Dori</a></span></span> с использованием новой функции отображения видео.</li></ul>\n<h3 id=\"b-main-interface-clarity-optimizations\"><span>B. Оптимизация ясности основного интерфейса</span></h3>\n<ul><li>Чтобы основной интерфейс был чистым и понятным, ярлык [Управление ресурсами] будет скрыт после загрузки всех дополнительных ресурсов. Страница по-прежнему будет доступна через «Настройки» &gt; «Управление ресурсами».</li></ul>\n<h3 id=\"c-hero-wallpapers\"><span>C. Обои героев</span></h3>\n<ul><li>Перейдите на фон дисплея любого героя. Нажмите [Обои] в левом нижнем углу, чтобы просмотреть изображения героев и скинов в высоком разрешении. Сохраните его на свое устройство одним касанием и установите любимого героя в качестве обоев телефона.</li></ul>\n<h3 id=\"d-battle-emote-favorites\"><span>D. Избранные боевые эмоции</span></h3>\n<ul><li>Добавлены избранные боевые эмоции. Теперь вы можете добавить боевые эмоции в избранное и закрепить их вверху списка в разделе «Подготовка» &gt; «Боевые эмоции» или в любом другом средстве выбора боевых эмоций.</li></ul>",
         "role": null
       },
       {
@@ -3067,9 +3067,9 @@
       "nerf": 3,
       "adjust": 4
     },
-    "date": "2026-11-11",
+    "date": "2026-11-26",
     "source": "fandom",
-    "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.23"
+    "liquipedia": null
   },
   "2.2.16a": {
     "version": "2.2.16a",
@@ -4574,9 +4574,9 @@
       "nerf": 6,
       "adjust": 5
     },
-    "date": "2026-09-16",
+    "date": "2026-10-03",
     "source": "fandom",
-    "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.16"
+    "liquipedia": null
   },
   "2.1.95a": {
     "version": "2.1.95a",
@@ -5050,344 +5050,15 @@
       }
     ],
     "newHeroes": [],
-    "adjustments": [
-      {
-        "name": "Akai",
-        "type": "nerf",
-        "intro": "Уменьшена скорость Akai в лесу, но в качестве компенсации увеличен его взрывной урон.",
-        "sections": [
-          {
-            "name": "Tai Chi",
-            "category": "Пассивный",
-            "type": "nerf",
-            "changes": [
-              {
-                "text": "Новый эффект: базовые атаки по отмеченным целям снимают метку."
-              },
-              {
-                "label": "Дополнительный урон",
-                "before": "25 (+ 5% Total HP)",
-                "after": "35 (+6% Total HP)"
-              }
-            ]
-          }
-        ],
-        "slug": "akai"
-      },
-      {
-        "name": "Argus",
-        "type": "nerf",
-        "intro": "Мы решили улучшить боевые возможности Argus в начале и середине игры и возможности игры на линии. Могущественный «Падший ангел» не должен ограничиваться поздней игрой.",
-        "sections": [
-          {
-            "name": "Warmonger",
-            "category": "Пассивный",
-            "type": "nerf",
-            "changes": [
-              {
-                "label": "Демонический рубящий урон",
-                "before": "80 (+50% Total Physical Attack)",
-                "after": "120 (+25% Total Physical Attack)"
-              },
-              {
-                "label": "Регенерация демонического удара",
-                "before": "100 (+10% Total Physical Attack)",
-                "after": "140"
-              }
-            ]
-          },
-          {
-            "name": "Meteoric Sword",
-            "category": "Навык 2",
-            "type": "buff",
-            "changes": [
-              {
-                "label": "Базовый урон",
-                "before": "60-180",
-                "after": "120-180"
-              }
-            ]
-          }
-        ],
-        "slug": "argus"
-      },
-      {
-        "name": "Aulus",
-        "type": "buff",
-        "intro": "Чтобы усилить его роль бойца, полагающегося на постоянные базовые атаки, мы улучшили устойчивость Aulus и его способность оставаться на цели, а также немного уменьшили его урон в середине и конце игры для баланса.",
-        "sections": [
-          {
-            "name": "Fighting Spirit",
-            "category": "Пассивный",
-            "type": "nerf",
-            "changes": [
-              {
-                "text": "Новый эффект: Улучшенная базовая атака снижает скорость передвижения цели на 15% на 1 секунду."
-              },
-              {
-                "label": "Базовый урон улучшенной базовой атаки",
-                "before": "135 (+ 20* Hero Level)",
-                "after": "135 (+ 15* Hero Level)"
-              }
-            ]
-          },
-          {
-            "name": "The Power of Axe",
-            "category": "Навык 2",
-            "type": "buff",
-            "changes": [
-              {
-                "text": "Новый эффект: первая фаза веерообразного урона дает 20% гибридного вампиризма на 2,5 секунды при ударе."
-              },
-              {
-                "text": "Удаленный эффект: первая фаза веерообразного урона снижает скорость передвижения цели при попадании."
-              },
-              {
-                "label": "Остывать",
-                "before": "5s",
-                "after": "7s"
-              }
-            ]
-          },
-          {
-            "name": "Cleaving Axe",
-            "category": "Окончательный",
-            "type": "buff",
-            "changes": [
-              {
-                "text": "Немного уменьшено время обратного хода."
-              }
-            ]
-          }
-        ],
-        "slug": "aulus"
-      },
-      {
-        "name": "Baxia",
-        "type": "buff",
-        "intro": "Уменьшен урон и скорость передвижения по лесу Baxia.",
-        "sections": [
-          {
-            "name": "Shield of Spirit",
-            "category": "Навык 2",
-            "type": "nerf",
-            "changes": [
-              {
-                "label": "Повреждать",
-                "before": "140-265 (+120% Magic Power) (+ 6% target's Max HP)",
-                "after": "120-220 (+100% Magic Power) (+ 5% target's Max HP)"
-              },
-              {
-                "label": "Новый эффект",
-                "before": "Max Damage to Creeps: 350-800",
-                "after": "250-575"
-              }
-            ]
-          }
-        ],
-        "slug": "baxia"
-      },
-      {
-        "name": "Esmeralda",
-        "type": "buff",
-        "intro": "Немного увеличена производительность Esmeralda в начале и середине игры.",
-        "sections": [
-          {
-            "name": "Атрибуты",
-            "category": null,
-            "type": "buff",
-            "changes": [
-              {
-                "label": "Базовое здоровье",
-                "before": "2464",
-                "after": "2660"
-              },
-              {
-                "label": "Базовая физическая защита",
-                "before": "21",
-                "after": "25"
-              }
-            ]
-          },
-          {
-            "name": "Frostmoon Shield",
-            "category": "Навык 1",
-            "type": "buff",
-            "changes": [
-              {
-                "label": "Остывать",
-                "before": "8.5s",
-                "after": "8s"
-              },
-              {
-                "label": "Базовый щит",
-                "before": "400-900",
-                "after": "500-1000"
-              }
-            ]
-          },
-          {
-            "name": "Stardust Dance",
-            "category": "Навык 2",
-            "type": "nerf",
-            "changes": [
-              {
-                "label": "Медленный эффект",
-                "before": "10%",
-                "after": "20%"
-              }
-            ]
-          }
-        ],
-        "slug": "esmeralda"
-      },
-      {
-        "name": "Eudora",
-        "type": "buff",
-        "intro": "Немного уменьшена стоимость маны героя.",
-        "sections": [
-          {
-            "name": "Forked Lightning",
-            "category": "Навык 1",
-            "type": "buff",
-            "changes": [
-              {
-                "label": "Стоимость маны",
-                "before": "60-90",
-                "after": "40-65"
-              }
-            ]
-          }
-        ],
-        "slug": "eudora"
-      },
-      {
-        "name": "Fredrinn",
-        "type": "nerf",
-        "intro": "Немного уменьшена скорость зачистки леса и долговечность Fredrinn в начале игры.",
-        "sections": [
-          {
-            "name": "Атрибуты",
-            "category": null,
-            "type": "nerf",
-            "changes": [
-              {
-                "label": "Базовое здоровье",
-                "before": "2600",
-                "after": "2500"
-              }
-            ]
-          },
-          {
-            "name": "Piercing Strike",
-            "category": "Навык 1",
-            "type": "nerf",
-            "changes": [
-              {
-                "label": "Увеличение урона против крипов",
-                "before": "200%",
-                "after": "170%"
-              }
-            ]
-          }
-        ],
-        "slug": "fredrinn"
-      },
-      {
-        "name": "Melissa",
-        "type": "buff",
-        "intro": "Немного уменьшена стоимость маны героя.",
-        "sections": [
-          {
-            "name": "Eyes on You!",
-            "category": "Навык 2",
-            "type": "buff",
-            "changes": [
-              {
-                "label": "Стоимость маны",
-                "before": "90",
-                "after": "70"
-              }
-            ]
-          }
-        ],
-        "slug": "melissa"
-      },
-      {
-        "name": "Minsitthar",
-        "type": "buff",
-        "intro": "Уменьшено время восстановления Ultimate в начале и середине игры и увеличен урон в поздней игре.",
-        "sections": [
-          {
-            "name": "King's Calling",
-            "category": "Окончательный",
-            "type": "buff",
-            "changes": [
-              {
-                "label": "Остывать",
-                "before": "55-45s",
-                "after": "45s at all levels"
-              },
-              {
-                "label": "Физический бонус Ultimate и коэффициент эффекта атаки",
-                "before": "40% at all levels",
-                "after": "30%-50%"
-              }
-            ]
-          }
-        ],
-        "slug": "minsitthar"
-      },
-      {
-        "name": "Nolan",
-        "type": "buff",
-        "intro": "Немного увеличена устойчивость Nolan.",
-        "sections": [
-          {
-            "name": "Dimensional Rift",
-            "category": "Пассивный",
-            "type": "buff",
-            "changes": [
-              {
-                "label": "Регенерация энергии при попадании по врагу через разлом",
-                "before": "20",
-                "after": "25"
-              }
-            ]
-          }
-        ],
-        "slug": "nolan"
-      },
-      {
-        "name": "Zhuxin",
-        "type": "nerf",
-        "intro": "Немного уменьшена дальность применения Навыка 2.",
-        "sections": [
-          {
-            "name": "Lantern Flare",
-            "category": "Навык 2",
-            "type": "nerf",
-            "changes": [
-              {
-                "label": "Дальность применения",
-                "before": "4.5",
-                "after": "4.2"
-              }
-            ]
-          }
-        ],
-        "slug": "zhuxin"
-      }
-    ],
+    "adjustments": [],
     "balance": {
-      "buff": 7,
-      "nerf": 4,
+      "buff": 0,
+      "nerf": 0,
       "adjust": 0
     },
-    "date": "2026-07-02",
+    "date": "2026-07-15",
     "source": "fandom",
-    "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.1.90",
-    "adjustmentsSource": "liquipedia"
+    "liquipedia": null
   },
   "2.1.88": {
     "version": "2.1.88",
@@ -7380,9 +7051,9 @@
       "nerf": 11,
       "adjust": 5
     },
-    "date": "2026-06-17",
+    "date": "2026-06-18",
     "source": "fandom",
-    "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.1.88"
+    "liquipedia": null
   },
   "2.1.67a": {
     "version": "2.1.67a",
