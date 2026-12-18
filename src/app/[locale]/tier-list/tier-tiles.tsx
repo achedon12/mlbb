@@ -6,22 +6,19 @@ import { LightImage } from "@/components/light-image";
 import { usualPortrait } from "@/components/meta/portraits";
 import "@/components/meta/meta.css";
 import type { LabelsTier, RowTier } from "./tier-lines";
-import { PeekItem, type LabelsPeek, type PeekDict } from "./tier-peek";
+import { PeekItem, usePeekReady } from "./tier-peek";
 
 /** Client component for the same weight reason as `TierLines`. */
 export function TierTiles({
   rows,
   labels,
   start = 0,
-  dict,
-  peekLabels,
 }: {
   rows: RowTier[];
   labels: LabelsTier;
   start?: number;
-  dict?: PeekDict;
-  peekLabels?: LabelsPeek;
 }) {
+  const peekReady = usePeekReady();
   return (
     <ul className="tt-grid">
       {rows.map((l, i) => {
@@ -80,15 +77,13 @@ export function TierTiles({
               <ChevronRight aria-hidden className="tt-go" />
             </Link>
         );
-        return l.peek && dict && peekLabels ? (
+        return l.peek && peekReady ? (
           <PeekItem
             key={l.slug}
             slug={l.slug}
             name={l.name}
             rates={{ win: l.win, ban: l.ban, pick: l.pick }}
             peek={l.peek}
-            dict={dict}
-            labels={peekLabels}
             variant="tile"
           >
             {card}

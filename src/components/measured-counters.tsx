@@ -3,24 +3,18 @@
 import Link from "@/components/link";
 import { HeroPortrait } from "@/components/hero-portrait";
 import { TrendingDown, TrendingUp, Users } from "lucide-react";
-import { useRank } from "@/components/rank-picker";
+import { useCitedHero, useRank, type CitedHero } from "@/components/rank-picker";
 import type { MeasuredRank } from "@/lib/measured-ranks";
 import { useT } from "@/i18n/provider";
 import { cn } from "@/lib/utils";
 
-/** Opponent resolved by the server: the browser does not have the catalogue. */
-export interface CounterShown {
+/**
+ * A hero by slug, with the win rate gap in points (positive = advantage). Names
+ * and portraits come from the `RankProvider`: the browser has no catalogue.
+ */
+interface Figure {
   slug: string;
-  name: string;
-  portrait: string | null;
-  /** Win rate gap, in points (positive = advantage). */
   advantage: number;
-}
-
-export interface CountersShown {
-  strong: CounterShown[];
-  weak: CounterShown[];
-  winRate: number | null;
 }
 
 /** All ranks ship with the page, so changing rank triggers no request. */
@@ -29,7 +23,7 @@ export function MeasuredCounters({
   byRank,
 }: {
   name: string;
-  byRank: Partial<Record<MeasuredRank, CountersShown>>;
+  byRank: Partial<Record<MeasuredRank, { strong: Figure[]; weak: Figure[]; winRate: number | null }>>;
 }) {
   const t = useT();
   const rank = useRank();
@@ -71,7 +65,7 @@ export function TeammatesByRank({
   byRank,
 }: {
   name: string;
-  byRank: Partial<Record<MeasuredRank, CounterShown[]>>;
+  byRank: Partial<Record<MeasuredRank, Figure[]>>;
 }) {
   const t = useT();
   const rank = useRank();
@@ -97,9 +91,11 @@ function Column({
   title: string;
   icon: React.ReactNode;
   tone: "good" | "bad";
-  entries: CounterShown[];
+  entries: Figure[];
 }) {
   const t = useT();
+  const cited = useCitedHero();
+  const shown: (CitedHero & Figure)[] = entries.map((e) => ({ ...cited(e.slug), advantage: e.advantage }));
   const color = tone === "good" ? "text-emerald-400" : "text-blood-500";
 
   return (
@@ -109,7 +105,7 @@ function Column({
         {title}
       </h3>
       <ul className="mt-3 space-y-1.5">
-        {entries.map((e) => (
+        {shown.map((e) => (
           <li key={e.slug}>
             <Link
               href={`/heroes/${e.slug}`}

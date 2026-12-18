@@ -1,25 +1,26 @@
 "use client";
 
-import { useId, useRef, type ReactNode } from "react";
+import { createContext, useContext, useId, useRef, type ReactNode } from "react";
 import { ChevronRight, Info, X } from "lucide-react";
 import Link from "@/components/link";
 import { LightImage } from "@/components/light-image";
 import { trackEvent } from "@/lib/analytics";
-import { usualIcon } from "@/lib/tier-list-filters";
+import { usualIcon, usualItemImage } from "@/lib/tier-list-filters";
 import { cn } from "@/lib/utils";
 import "@/components/meta/meta.css";
 
 export const CATEGORY = "Tier list";
 
-/** Slugs only: names and pictures come once from the tier's `PeekDict`. */
+/** Slugs only: names and pictures come once from the page's `PeekDict`. */
 export interface PeekData {
   c: string[];
   i: string[];
 }
 
+/** `icon` and `image` only when they are not at their usual address. */
 export interface PeekDict {
   heroes: Record<string, { name: string; icon?: string | null }>;
-  items: Record<string, { name: string; image: string | null }>;
+  items: Record<string, { name: string; image?: string | null }>;
 }
 
 export interface LabelsPeek {
@@ -39,14 +40,22 @@ const HOVER = "(hover: hover) and (pointer: fine)";
 const ROOM_BELOW = 300;
 const WIDTH = 320;
 
+const PeekContext = createContext<{ dict: PeekDict; labels: LabelsPeek } | null>(null);
+
+/** One dictionary and one set of labels for every tier of the page, rather than a copy per tier. */
+export function PeekProvider({ dict, labels, children }: { dict: PeekDict; labels: LabelsPeek; children: ReactNode }) {
+  return <PeekContext.Provider value={{ dict, labels }}>{children}</PeekContext.Provider>;
+}
+
+/** Whether the previews can be shown: false outside a `PeekProvider`. */
+export const usePeekReady = () => useContext(PeekContext) !== null;
+
 /** A tier list hero with a native-popover preview; the hero link stays the main target. */
 export function PeekItem({
   slug,
   name,
   rates,
   peek,
-  dict,
-  labels,
   variant,
   children,
 }: {
@@ -54,11 +63,10 @@ export function PeekItem({
   name: string;
   rates: { win: string; ban: string; pick: string };
   peek: PeekData;
-  dict: PeekDict;
-  labels: LabelsPeek;
   variant: "tile" | "line";
   children: ReactNode;
 }) {
+  const { dict, labels } = useContext(PeekContext)!;
   const id = useId();
   const item = useRef<HTMLLIElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -223,6 +231,7 @@ export function PeekItem({
             <ul className="mt-1.5 grid grid-cols-3 gap-2">
               {peek.i.map((s) => {
                 const o = dict.items[s];
+                const image = o && o.image === undefined ? usualItemImage(s) : o?.image;
                 return (
                   <li key={s}>
                     <Link
@@ -231,8 +240,8 @@ export function PeekItem({
                       data-track-name={s}
                       className="tl-peek-item-link"
                     >
-                      {o?.image ? (
-                        <LightImage src={o.image} alt="" width={40} height={40} className="size-10 object-contain" />
+                      {image ? (
+                        <LightImage src={image} alt="" width={40} height={40} className="size-10 object-contain" />
                       ) : (
                         <span aria-hidden className="size-10 bg-night-800" />
                       )}

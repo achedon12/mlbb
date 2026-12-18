@@ -46,6 +46,9 @@ export const FILTERS_ROLE: FilterTier[] = ROLES.map((value) => ({ type: "role", 
  */
 export const usualIcon = (slug: string) => `/visuels/heros/${slug}/icone.webp`;
 
+/** Same for an item's picture. */
+export const usualItemImage = (slug: string) => `/visuels/objets/${slug}.webp`;
+
 /** True when the hero plays the lane, or holds the role (main or secondary). */
 export function matches(h: { lanes: Lane[]; roles: Role[] }, f: FilterTier | null): boolean {
   if (!f) return true;
