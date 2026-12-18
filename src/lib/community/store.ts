@@ -480,8 +480,9 @@ async function targetOf(tx: Prisma.TransactionClient, kind: TargetKind, id: numb
     return p && { author: p.authorId, text: p.body };
   }
   if (kind === "review") {
+    // Found whenever the row exists, so a hide or delete never silently misses it; a report needs a comment.
     const r = await tx.skinReview.findUnique({ where: { id }, select: { accountId: true, comment: true } });
-    return r?.comment ? { author: r.accountId, text: r.comment } : null;
+    return r && { author: r.accountId, text: r.comment ?? "" };
   }
   const card = await tx.teammateCard.findUnique({ where: { id } });
   return card && { author: card.accountId, text: cardText(card) };
@@ -502,7 +503,7 @@ export function reportTarget(
 ): Promise<ReportResult> {
   return serial(async (tx) => {
     const target = await targetOf(tx, input.kind, input.id);
-    if (!target) return "unknown";
+    if (!target || (input.kind === "review" && !target.text)) return "unknown";
     if (target.author === reporter.id) return "own";
     const member = await tx.communityMember.upsert({
       where: { accountId: reporter.id },

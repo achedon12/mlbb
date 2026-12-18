@@ -74,6 +74,13 @@ export async function saveReview(input: ReviewInput, author: Author, now = Date.
   return { ok: true, summary };
 }
 
-export async function deleteReview(skinId: string, accountId: string): Promise<boolean> {
-  return (await db().skinReview.deleteMany({ where: { skinId, accountId } })).count > 0;
+/**
+ * A review whose comment a moderator hid stays: deleting it and posting again would bring the comment back
+ * unhidden. Its rating can still be changed (`saveReview` never clears `hiddenAt`).
+ */
+export async function deleteReview(skinId: string, accountId: string): Promise<"ok" | "unknown" | "hidden"> {
+  const removed = await db().skinReview.deleteMany({ where: { skinId, accountId, hiddenAt: null } });
+  if (removed.count > 0) return "ok";
+  const kept = await db().skinReview.findUnique({ where: { skinId_accountId: { skinId, accountId } }, select: { id: true } });
+  return kept ? "hidden" : "unknown";
 }

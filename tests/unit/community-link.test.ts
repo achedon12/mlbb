@@ -110,7 +110,7 @@ function fakeClient() {
 let fake = fakeClient();
 vi.mock("@/lib/db", () => ({ databaseConfigured: () => true, db: () => fake }));
 
-const { linkAccounts, moderate, unlinkAccounts } = await import("@/lib/community/store");
+const { linkAccounts, moderate, reportTarget, unlinkAccounts } = await import("@/lib/community/store");
 const { isBanned } = await import("@/lib/community/constants");
 
 const NOW = Date.UTC(2026, 10, 15, 12);
@@ -287,5 +287,18 @@ describe("unlinkAccounts", () => {
     expect(await moderate({ action: "unban", accountId: DISCORD.id }, MOD, NOW)).toBe("ok");
     expect(isBanned(member(DISCORD.id) as never, NOW)).toBe(false);
     expect(isBanned(member(GAME.id) as never, NOW)).toBe(true);
+  });
+});
+
+describe("skin review moderation", () => {
+  it("hides and deletes a review even once its comment is gone, and refuses reports on it", async () => {
+    const id = fake.skinReview.insert({ skinId: "1", accountId: DISCORD.id, rating: 3, comment: null, hiddenAt: null }).id as number;
+
+    expect(await moderate({ action: "hide", kind: "review", id }, MOD, NOW)).toBe("ok");
+    expect(fake.skinReview.rows[0].hiddenAt).toEqual(new Date(NOW));
+    expect(await reportTarget({ kind: "review", id, reason: "spam" }, GAME, NOW)).toBe("unknown");
+
+    expect(await moderate({ action: "delete", kind: "review", id }, MOD, NOW)).toBe("ok");
+    expect(fake.skinReview.rows).toHaveLength(0);
   });
 });

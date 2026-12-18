@@ -46,7 +46,8 @@ export async function DELETE(request: Request) {
   const skinId = new URL(request.url).searchParams.get("skinId") ?? "";
   if (!SKIN_ID.test(skinId)) return refused(400, "skinId");
   try {
-    return (await deleteReview(skinId, guarded.author.id)) ? new NextResponse(null, { status: 204, headers: { "Cache-Control": "private, no-store" } }) : refused(404, "unknown");
+    const result = await deleteReview(skinId, guarded.author.id);
+    return result === "ok" ? new NextResponse(null, { status: 204, headers: { "Cache-Control": "private, no-store" } }) : refusedFor(result);
   } catch (error) {
     return storageFailed("skin review delete", error, { skinId });
   }
