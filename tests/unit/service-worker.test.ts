@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 /** The offline cache never keeps a signed-in page. `public/sw.js` runs in a sandbox with a fake Cache Storage. */
 const ORIGIN = "https://mlbbdex.com";
@@ -30,8 +30,8 @@ function fakeCache(name: string) {
   };
 }
 
-function page(cacheControl = "s-maxage=3600") {
-  return new Response("<html></html>", { status: 200, headers: { "Cache-Control": cacheControl } });
+function page(cacheControl = "s-maxage=3600", body = "<html></html>", date = new Date().toUTCString()) {
+  return new Response(body, { status: 200, headers: { "Cache-Control": cacheControl, Date: date } });
 }
 
 /** Dispatches an event; resolves once every `respondWith` and `waitUntil` promise has. */
@@ -59,7 +59,13 @@ const navigate = (path: string, method = "GET") =>
     request: { url: `${ORIGIN}${path}`, method, mode: "navigate", headers: new Headers(), referrer: "" },
   });
 
-const pages = () => [...(stores.get("pages-v2")?.keys() ?? [])].map((u) => new URL(u).pathname);
+const pages = (name = "pages-v2") => [...(stores.get(name)?.keys() ?? [])].map((u) => new URL(u).pathname);
+
+const offline = () => {
+  network = () => {
+    throw new TypeError("offline");
+  };
+};
 
 beforeEach(() => {
   handlers = {};
@@ -80,6 +86,8 @@ beforeEach(() => {
       delete: async (name: string) => stores.delete(name),
     },
     fetch: async (r: Request | string) => network(typeof r === "string" ? r : r.url),
+    // Looked up at call time, so fake timers apply.
+    setTimeout: (run: () => void, ms: number, ...rest: unknown[]) => setTimeout(run, ms, ...rest),
     URL,
     Request,
     Response,
@@ -169,5 +177,99 @@ describe("signing out", () => {
     stores.get("pages-v2")!.set(`${ORIGIN}/fr/builds`, page("private, no-store"));
     await dispatch("activate", {});
     expect(pages()).toEqual(["/fr/heroes", "/fr/community", "/fr/community/general/42"]);
+  });
+});
+
+describe("hero pages", () => {
+  it("installs only the offline page of the browser's language", async () => {
+    await dispatch("install", {});
+    expect(pages()).toEqual(["/fr/offline"]);
+  });
+
+  it("keeps a hero page in its own cache, and serves it offline", async () => {
+    network = () => page("s-maxage=3600", "layla");
+    await navigate("/fr/heroes/layla");
+    expect(pages("heros-v2")).toEqual(["/fr/heroes/layla"]);
+    expect(pages()).toEqual([]);
+    offline();
+    expect(await (await navigate("/fr/heroes/layla"))!.text()).toBe("layla");
+    // An in-app link without the locale finds it too.
+    expect(await (await navigate("/heroes/layla"))!.text()).toBe("layla");
+  });
+
+  it("leaves the catalogue and the sub-pages in the ordinary cache", async () => {
+    for (const p of ["/fr/heroes", "/fr/heroes/page/2", "/fr/heroes/role/tank", "/fr/heroes/free-rotation", "/fr/heroes/layla/skins"]) {
+      await navigate(p);
+    }
+    expect(pages("heros-v2")).toEqual([]);
+    expect(pages()).toHaveLength(5);
+  });
+
+  it("bounds the hero cache, oldest first", async () => {
+    for (let i = 0; i < 85; i += 1) await navigate(`/fr/heroes/hero-${i}`);
+    const kept = pages("heros-v2");
+    expect(kept).toHaveLength(80);
+    expect(kept[0]).toBe("/fr/heroes/hero-5");
+  });
+
+  it("stores a hero page opened through an in-app link, once", async () => {
+    let calls = 0;
+    network = () => {
+      calls += 1;
+      return page();
+    };
+    await dispatch("message", { data: { type: "keep", url: "/fr/heroes/layla" } });
+    await dispatch("message", { data: { type: "keep", url: "/fr/heroes/layla" } });
+    expect(pages("heros-v2")).toEqual(["/fr/heroes/layla"]);
+    expect(calls).toBe(1);
+  });
+
+  it("refetches a kept copy that is no longer recent", async () => {
+    stores.set("heros-v2", new Map([[`${ORIGIN}/fr/heroes/layla`, page("s-maxage=3600", "old", new Date(Date.now() - 48 * 3600e3).toUTCString())]]));
+    network = () => page("s-maxage=3600", "new");
+    await dispatch("message", { data: { type: "keep", url: "/fr/heroes/layla" } });
+    expect(await stores.get("heros-v2")!.get(`${ORIGIN}/fr/heroes/layla`)!.text()).toBe("new");
+  });
+
+  it("keeps nothing but hero pages from a message, and nothing from elsewhere", async () => {
+    await dispatch("message", { data: { type: "keep", url: "/fr/account" } });
+    await dispatch("message", { data: { type: "keep", url: "https://example.com/fr/heroes/layla" } });
+    expect(pages("heros-v2")).toEqual([]);
+    expect(pages()).toEqual([]);
+  });
+
+  it("on a stalled network, shows a recent copy and refreshes it behind", async () => {
+    stores.set("heros-v2", new Map([[`${ORIGIN}/fr/heroes/layla`, page("s-maxage=3600", "cached")]]));
+    let answer!: (r: Response) => void;
+    network = () => new Promise<Response>((r) => (answer = r)) as unknown as Response;
+    vi.useFakeTimers();
+    try {
+      let response: Response | undefined;
+      handlers.fetch({
+        request: { url: `${ORIGIN}/fr/heroes/layla`, method: "GET", mode: "navigate", headers: new Headers(), referrer: "" },
+        respondWith: (p: Promise<Response>) => p.then((r) => (response = r)),
+        waitUntil: () => {},
+      });
+      await vi.advanceTimersByTimeAsync(4500);
+      expect(await response!.text()).toBe("cached");
+      answer(page("s-maxage=3600", "fresh"));
+      await vi.advanceTimersByTimeAsync(10);
+      expect(await stores.get("heros-v2")!.get(`${ORIGIN}/fr/heroes/layla`)!.text()).toBe("fresh");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("files the images a hero page asks for with that page", async () => {
+    const image = (path: string, referrer: string) =>
+      dispatch("fetch", { request: new Request(`${ORIGIN}${path}`, { referrer: `${ORIGIN}${referrer}` }) });
+    network = () => new Response("img", { status: 200 });
+    await image("/visuels/heros/layla/portrait.webp", "/fr/heroes/layla");
+    await image("/visuels/items/blade.webp", "/fr/items");
+    expect(pages("images-heros-v2")).toEqual(["/visuels/heros/layla/portrait.webp"]);
+    expect(pages("images-v2")).toEqual(["/visuels/items/blade.webp"]);
+    // Already in the shared cache: copied to the hero's.
+    await image("/visuels/items/blade.webp", "/fr/heroes/layla");
+    expect(pages("images-heros-v2")).toContain("/visuels/items/blade.webp");
   });
 });

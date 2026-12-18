@@ -10539,6 +10539,10 @@
     "pages.heroDetail.statistics.measureHistory": {
       "fr": "Taux sur tout l'historique",
       "text": "Rate over the whole history"
+    },
+    "pages.offline.heroes": {
+      "fr": "Fiches héros lisibles hors ligne",
+      "text": "Hero pages you can read offline"
     }
   },
   "es": {
@@ -17157,6 +17161,10 @@
     "pages.heroDetail.statistics.measureHistory": {
       "fr": "Taux sur tout l'historique",
       "text": "Tasa en todo el historial"
+    },
+    "pages.offline.heroes": {
+      "fr": "Fiches héros lisibles hors ligne",
+      "text": "Fichas de héroes disponibles sin conexión"
     }
   },
   "id": {
@@ -18391,6 +18399,10 @@
     "pages.offline.home": {
       "fr": "Revenir à l'accueil",
       "text": "Kembali ke beranda"
+    },
+    "pages.offline.heroes": {
+      "fr": "Fiches héros lisibles hors ligne",
+      "text": "Halaman hero yang bisa dibaca offline"
     },
     "pages.patchNotes.openAdjustments": {
       "fr": "Afficher le détail des {n} ajustements",
@@ -32533,6 +32545,10 @@
     "pages.heroDetail.statistics.measureHistory": {
       "fr": "Taux sur tout l'historique",
       "text": "Tasso su tutto lo storico"
+    },
+    "pages.offline.heroes": {
+      "fr": "Fiches héros lisibles hors ligne",
+      "text": "Schede eroe leggibili offline"
     }
   },
   "fil": {
@@ -42739,6 +42755,10 @@
     "pages.offline.text": {
       "fr": "Cette page n'a pas encore été consultée sur cet appareil : elle n'est donc pas disponible sans connexion. Les pages déjà visitées, et les principales rubriques du site, restent accessibles.",
       "text": "Hindi pa nabubuksan ang page na ito sa device na ito, kaya hindi ito available offline. Available pa rin ang mga page na nabisita mo na at ang mga pangunahing section ng site."
+    },
+    "pages.offline.heroes": {
+      "fr": "Fiches héros lisibles hors ligne",
+      "text": "Mga pahina ng hero na mababasa offline"
     },
     "pages.patchNotes.analyses": {
       "fr": "Analyses",
@@ -59042,6 +59062,10 @@
       "fr": "Cette page n'a pas encore été consultée sur cet appareil : elle n'est donc pas disponible sans connexion. Les pages déjà visitées, et les principales rubriques du site, restent accessibles.",
       "text": "หน้านี้ยังไม่เคยเปิดบนอุปกรณ์นี้ จึงใช้งานแบบออฟไลน์ไม่ได้ หน้าที่คุณเคยเปิดแล้วและส่วนหลักของเว็บไซต์ยังคงใช้งานได้"
     },
+    "pages.offline.heroes": {
+      "fr": "Fiches héros lisibles hors ligne",
+      "text": "หน้าฮีโร่ที่อ่านได้แบบออฟไลน์"
+    },
     "pages.patchNotes.all": {
       "fr": "Tous les patch notes",
       "text": "แพตช์โน้ตทั้งหมด"
@@ -73371,6 +73395,10 @@
     "pages.offline.title": {
       "fr": "Vous êtes hors ligne",
       "text": "Você está offline"
+    },
+    "pages.offline.heroes": {
+      "fr": "Fiches héros lisibles hors ligne",
+      "text": "Páginas de heróis disponíveis offline"
     },
     "pages.patchNotes.all": {
       "fr": "Tous les patch notes",
@@ -88113,6 +88141,10 @@
     "pages.offline.title": {
       "fr": "Vous êtes hors ligne",
       "text": "Нет подключения к сети"
+    },
+    "pages.offline.heroes": {
+      "fr": "Fiches héros lisibles hors ligne",
+      "text": "Страницы героев, доступные офлайн"
     },
     "pages.patchNotes.analyses": {
       "fr": "Analyses",

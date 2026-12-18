@@ -115,7 +115,7 @@ export async function CommunityBuilds({ locale, page = 1 }: { locale: Locale; pa
               label={t("pages.communityBuilds.buildCount", { n: top[1] })}
             />
           ) : (
-            <Dex pose="idee" height={220} priority className="max-lg:hidden lg:ml-auto" />
+            <Dex pose="idee" height={220} className="max-lg:hidden lg:ml-auto" />
           )
         }
       />

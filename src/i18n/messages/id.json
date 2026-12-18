@@ -973,7 +973,8 @@
       "title": "Anda sedang luring",
       "text": "Halaman ini belum dilihat pada perangkat ini, sehingga tidak tersedia secara offline. Halaman yang sudah dikunjungi, dan bagian utama situs, tetap dapat diakses.",
       "home": "Kembali ke beranda",
-      "dexLine": "Tidak ada jaringan saat ini. Halaman yang sudah dibuka tetap dapat dibaca."
+      "dexLine": "Tidak ada jaringan saat ini. Halaman yang sudah dibuka tetap dapat dibaca.",
+      "heroes": "Halaman hero yang bisa dibaca offline"
     },
     "notFound": {
       "title": "Halaman tidak ditemukan",

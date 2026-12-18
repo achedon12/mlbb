@@ -973,7 +973,8 @@
       "title": "Offline ka",
       "text": "Hindi pa nabubuksan ang page na ito sa device na ito, kaya hindi ito available offline. Available pa rin ang mga page na nabisita mo na at ang mga pangunahing section ng site.",
       "home": "Bumalik sa home",
-      "dexLine": "Walang network sa ngayon. Ang mga pahinang nabuksan na ay mananatiling nababasa."
+      "dexLine": "Walang network sa ngayon. Ang mga pahinang nabuksan na ay mananatiling nababasa.",
+      "heroes": "Mga pahina ng hero na mababasa offline"
     },
     "notFound": {
       "title": "Hindi nahanap ang page",

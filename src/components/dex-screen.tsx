@@ -50,8 +50,9 @@ export function DexScreen({
         </div>
         <div className="stage-dex dex-host order-1 flex flex-col items-center lg:order-none lg:items-end">
           <div className="dex-bubble mb-3 max-w-xs font-heading text-lg font-semibold leading-snug text-chalk-100 sm:text-xl">{line}</div>
+          {/* Only the phone size is preloaded: a preload ignores `display: none`. */}
           <span className="hidden sm:block">
-            <Dex pose={pose} height={340} priority />
+            <Dex pose={pose} height={340} />
           </span>
           <span className="block sm:hidden">
             <Dex pose={pose} height={190} priority />

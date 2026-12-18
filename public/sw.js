@@ -5,6 +5,11 @@
  * - Pages: network first, cache as fallback. Offline, a page already seen
  *   shows as it was on the last visit; a page never seen leads to the
  *   "offline" page of its locale.
+ * - Hero pages: their own bounded cache, so browsing other sections does not
+ *   push them out, and the images they showed in another. A hero page opened
+ *   through an in-app link (no page load for the worker to see) is fetched
+ *   once afterwards (`keep`). On a network too slow to answer within a few
+ *   seconds, a copy from the last hours is shown and refreshed behind it.
  * - Build files (/_next/static): cache first. Their name carries a hash: a
  *   cached file cannot be stale.
  * - Images and fonts: cache first, with a capped number of entries.
@@ -33,12 +38,24 @@ const CACHE_PAGES = `pages-${VERSION}`;
 const CACHE_STATIC = `statique-${VERSION}`;
 const CACHE_IMAGES = `images-${VERSION}`;
 const CACHE_DATA = `donnees-${VERSION}`;
-const CACHES = [CACHE_PAGES, CACHE_STATIC, CACHE_IMAGES, CACHE_DATA];
+// Same name as HERO_CACHE in src/lib/offline-heroes.ts (the offline page lists it).
+const CACHE_HEROES = `heros-${VERSION}`;
+const CACHE_HERO_IMAGES = `images-heros-${VERSION}`;
+const CACHES = [CACHE_PAGES, CACHE_STATIC, CACHE_IMAGES, CACHE_DATA, CACHE_HEROES, CACHE_HERO_IMAGES];
 // Same list as LOCALES in src/i18n/config.ts (a service worker cannot import it).
 const LOCALES = ["fr", "en", "it", "es", "id", "fil", "th", "pt", "ru"];
 const MAX_PAGES = 250;
 const MAX_IMAGES = 800;
 const MAX_DATA = 300;
+// A visit through the locale-less address stores two entries: about 40 heroes.
+const MAX_HERO_PAGES = 80;
+const MAX_HERO_IMAGES = 1500;
+/** Past this wait, a recent copy of a hero page is shown instead (`page`). */
+const SLOW_NETWORK_MS = 4000;
+const RECENT_MS = 12 * 60 * 60 * 1000;
+
+/** A hero's own page, not its sub-pages nor the catalogue's (`page/2`, `role/tank`, `free-rotation`). */
+const HERO_PATH = /^\/(?:[a-z]{2,3}\/)?heroes\/(?!free-rotation\/?$)[a-z0-9-]+\/?$/;
 
 /**
  * Pages that belong to a signed-in visitor, with or without the locale
@@ -80,11 +97,14 @@ self.addEventListener("install", (event) => {
     event.waitUntil(self.skipWaiting());
     return;
   }
-  // The "offline" page of each locale must exist before it is ever needed.
+  // The "offline" page must exist before it is ever needed. Only the browser's
+  // language: the nine of them cost a slow phone ~225 KB. The page asks for
+  // its own language's right after (`prewarm`).
   event.waitUntil(
     caches
       .open(CACHE_PAGES)
-      .then((cache) => Promise.allSettled(LOCALES.map((l) => cache.add(`/${l}/offline`))))
+      .then((cache) => cache.add(`/${browserLocale()}/offline`))
+      .catch(() => {})
       .then(() => self.skipWaiting()),
   );
 });
@@ -131,7 +151,7 @@ self.addEventListener("fetch", (event) => {
     url.pathname.startsWith("/_next/image") ||
     /\.(png|jpe?g|webp|avif|svg|ico|woff2?)$/.test(url.pathname)
   ) {
-    event.respondWith(cacheFirst(event, CACHE_IMAGES, MAX_IMAGES));
+    event.respondWith(image(event));
   } else if (
     /^\/(composition|matchups|trends|quiz|quiz\/day)\/[^/]+\.json$/.test(url.pathname) ||
     /^\/[a-z]{2,3}\/search\.json$/.test(url.pathname)
@@ -148,6 +168,10 @@ self.addEventListener("message", (event) => {
   if (!CACHE_ENABLED) return;
   if (event.data?.type === "forget-private") {
     event.waitUntil(forgetPrivate(true));
+    return;
+  }
+  if (event.data?.type === "keep" && typeof event.data.url === "string") {
+    event.waitUntil(keep(event.data.url));
     return;
   }
   if (event.data?.type !== "prewarm" || !Array.isArray(event.data.urls)) return;
@@ -203,14 +227,26 @@ async function focusOrOpen(address) {
 }
 
 async function page(event, url) {
-  const cache = await caches.open(CACHE_PAGES);
-  try {
-    const response = await fetch(event.request);
-    if (cacheable(url, response)) event.waitUntil(store(cache, url, response.clone()));
+  const hero = HERO_PATH.test(url.pathname);
+  const cache = await caches.open(hero ? CACHE_HEROES : CACHE_PAGES);
+  const network = fetch(event.request).then((response) => {
+    if (cacheable(url, response)) event.waitUntil(store(cache, url, response.clone(), hero ? MAX_HERO_PAGES : MAX_PAGES));
     return response;
+  });
+  // Handled below; this only keeps a failure seen late from being reported as unhandled.
+  network.catch(() => {});
+  try {
+    const recent = hero ? await cache.match(url.href) : undefined;
+    if (recent && isRecent(recent)) {
+      const late = new Promise((resolve) => setTimeout(resolve, SLOW_NETWORK_MS, null));
+      const first = await Promise.race([network, late]);
+      if (first) return first;
+      event.waitUntil(network.catch(() => {}));
+      return recent;
+    }
+    return await network;
   } catch {
-    const cached =
-      (await cache.match(url.href)) ?? (await cache.match(url.pathname, { ignoreSearch: true }));
+    const cached = (await cachedPage(url.href)) ?? (await cachedPage(url.pathname, { ignoreSearch: true }));
     if (cached) return cached;
 
     // Internal links have no locale prefix ("/heroes"): online, the proxy
@@ -227,13 +263,14 @@ async function page(event, url) {
     if (!prefixed) {
       for (const l of order) {
         const path = url.pathname === "/" ? `/${l}` : `/${l}${url.pathname}`;
-        const found = await cache.match(path, { ignoreSearch: true });
+        const found = await cachedPage(path, { ignoreSearch: true });
         if (found) return found;
       }
     }
     const locale = prefixed ?? order[0] ?? "fr";
     return (
-      (await cache.match(`/${locale}/offline`)) ??
+      (await cachedPage(`/${locale}/offline`)) ??
+      (await cachedPage(`/${browserLocale()}/offline`)) ??
       new Response(OFFLINE_TEXT[locale] ?? OFFLINE_TEXT.en, { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } })
     );
   }
@@ -244,13 +281,73 @@ async function page(event, url) {
  * serve a navigation: a clean copy is kept, under the requested address as
  * well as under the final one.
  */
-async function store(cache, url, response) {
+async function store(cache, url, response, max = MAX_PAGES) {
   const clean = response.redirected
     ? new Response(await response.blob(), { status: response.status, headers: response.headers })
     : response;
   await cache.put(url.href, clean.clone());
   if (response.redirected && response.url) await cache.put(response.url, clean);
-  await trim(cache, MAX_PAGES);
+  await trim(cache, max);
+}
+
+/** A stored page, hero pages first. */
+async function cachedPage(key, options) {
+  for (const name of [CACHE_HEROES, CACHE_PAGES]) {
+    const found = await (await caches.open(name)).match(key, options);
+    if (found) return found;
+  }
+  return undefined;
+}
+
+function browserLocale() {
+  return LOCALES.find((l) => (self.navigator.language || "").startsWith(l)) ?? "en";
+}
+
+/** Stored in the last hours, by its `Date` header: older, it may name build files since replaced. */
+function isRecent(response) {
+  const date = Date.parse(response.headers.get("Date") || "");
+  return Number.isFinite(date) && Date.now() - date < RECENT_MS;
+}
+
+/**
+ * Images, cache first. Those requested by a hero page go to that page's
+ * cache, so they are still there offline when the shared one has turned over.
+ */
+async function image(event) {
+  const { request } = event;
+  let forHero = false;
+  try {
+    forHero = !!request.referrer && HERO_PATH.test(new URL(request.referrer).pathname);
+  } catch {
+    /* unreadable referrer: shared cache */
+  }
+  const own = await caches.open(forHero ? CACHE_HERO_IMAGES : CACHE_IMAGES);
+  const max = forHero ? MAX_HERO_IMAGES : MAX_IMAGES;
+  const kept = await own.match(request);
+  if (kept) return kept;
+  const other = await (await caches.open(forHero ? CACHE_IMAGES : CACHE_HERO_IMAGES)).match(request);
+  if (other) {
+    if (forHero) event.waitUntil(own.put(request, other.clone()).then(() => trim(own, max)));
+    return other;
+  }
+  const response = await fetch(request);
+  if (response.ok) event.waitUntil(own.put(request, response.clone()).then(() => trim(own, max)));
+  return response;
+}
+
+/** A hero page opened through an in-app link: its HTML, fetched once, for offline reading. */
+async function keep(address) {
+  const url = new URL(address, self.location.origin);
+  if (url.origin !== self.location.origin || !HERO_PATH.test(url.pathname)) return;
+  const cache = await caches.open(CACHE_HEROES);
+  const cached = await cache.match(url.href);
+  if (cached && isRecent(cached)) return;
+  try {
+    const response = await fetch(url.href, { credentials: "same-origin" });
+    if (cacheable(url, response)) await store(cache, url, response, MAX_HERO_PAGES);
+  } catch {
+    /* offline: the visit's own copy, if any, stays */
+  }
 }
 
 async function cacheFirst(event, name, max) {
@@ -283,9 +380,9 @@ async function networkFirst(event, name, max) {
 
 async function offlinePage(pathname) {
   const locale = LOCALES.find((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`)) ?? "fr";
-  const cache = await caches.open(CACHE_PAGES);
   return (
-    (await cache.match(`/${locale}/offline`)) ??
+    (await cachedPage(`/${locale}/offline`)) ??
+    (await cachedPage(`/${browserLocale()}/offline`)) ??
     new Response(OFFLINE_TEXT[locale] ?? OFFLINE_TEXT.en, { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } })
   );
 }
@@ -327,7 +424,7 @@ async function prewarm(urls) {
   const cache = await caches.open(CACHE_PAGES);
   for (const u of urls) {
     const url = new URL(u, self.location.origin);
-    if (await cache.match(url.href)) continue;
+    if (await cachedPage(url.href)) continue;
     try {
       const response = await fetch(url.href, { credentials: "same-origin" });
       if (cacheable(url, response)) await store(cache, url, response);
