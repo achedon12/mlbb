@@ -34,6 +34,7 @@ import {
   Radar,
   Scale,
   ScrollText,
+  ShieldHalf,
   Sparkles,
   Star,
   Swords,
@@ -124,6 +125,7 @@ const TEAM = e("/tools/team", "team", UsersRound);
 const STRATEGY = e("/tools/strategy-planner", "strategyPlanner", PencilRuler);
 const BUILD = e("/tools/build", "buildSimulator", Hammer);
 const DAMAGE = e("/tools/damage-calculator", "damageCalculator", Crosshair);
+const COUNTER_BUILD = e("/tools/counter-build", "counterBuild", ShieldHalf);
 const TIER_MAKER = e("/tools/tier-list-maker", "tierListMaker", ListOrdered);
 const COLLECTION = e("/tools/collection", "collection", Coins);
 const ACCOUNT_VALUE = e("/tools/account-value", "accountValue", Wallet);
@@ -183,7 +185,7 @@ const ROW_EMBLEMS: ChipRow = {
  */
 export const TOOL_GROUPS: Column[] = [
   { key: "toolsDraft", entries: [DRAFT, TEAM, STRATEGY, MATCHUPS, COMPARE] },
-  { key: "toolsBuilds", entries: [BUILD, DAMAGE, TIER_MAKER] },
+  { key: "toolsBuilds", entries: [BUILD, COUNTER_BUILD, DAMAGE, TIER_MAKER] },
   { key: "toolsAccount", entries: [COLLECTION, ACCOUNT_VALUE, WIN_RATE, DRAW, NICKNAME] },
   // Fourth on purpose: the longest column stays in the panel's first row.
   { key: "toolsGames", entries: [GAMES, MLBBDLE, QUIZ, PICK_BAN, DRAFT_SPY, EXACT_GOLD] },

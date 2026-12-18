@@ -16,6 +16,7 @@ import {
   heroImpacts,
   DAYS_IMPACT,
   MEASURES_MIN_IMPACT,
+  patchPeriods,
   pointsOf as pointsDates,
   THRESHOLD_IMPACT,
 } from "@/lib/trends";
@@ -64,6 +65,7 @@ export function HeroStatistics({
   const rank = useRank();
   const [measure, setMeasure] = useState<Measure>("win");
   const [period, setPeriod] = useState(30);
+  const [measureLong, setMeasureLong] = useState<Measure>("win");
 
   const series = trends[rank] ?? trends.all;
   const buckets = duration[rank] ?? duration.all;
@@ -81,7 +83,7 @@ export function HeroStatistics({
   const values = measured(points);
   const start = values[0];
   const end = values.at(-1);
-  const long = history && history.winRate.length > 31 ? pointsOf(history, "win") : null;
+  const long = history && history.winRate.length > 31 ? pointsOf(history, measureLong) : null;
 
   return (
     <div className="space-y-12">
@@ -197,15 +199,27 @@ export function HeroStatistics({
               ),
             })}
           </p>
+          <FilterGroup legend={t("pages.heroDetail.statistics.measure")} widthLegend="" className="mt-4">
+            {MEASURES.map((m) => (
+              <Chip key={m} dense active={m === measureLong} onClick={() => setMeasureLong(m)}>
+                {t(`pages.heroDetail.statistics.measures.${m}`)}
+              </Chip>
+            ))}
+          </FilterGroup>
           <div className="bevel mt-4 border border-night-700/70 bg-night-900/60 p-3 sm:p-4">
             <RateCurve
               points={long}
               markers={markers}
-              label={t("pages.heroDetail.statistics.history")}
+              decimals={measureLong === "pick" ? 2 : 1}
+              label={t("pages.heroDetail.statistics.historyLabel", {
+                measure: t(`pages.heroDetail.statistics.measures.${measureLong}`),
+              })}
             />
           </div>
         </section>
       )}
+
+      <PatchPeriods name={name} history={history} patches={patches} adjustments={adjustments} />
 
       <EffectPatches name={name} history={history} adjustments={adjustments} patches={patches} count={count} />
     </div>
@@ -340,6 +354,76 @@ function Duration({
       </p>
 
       <DurationBars buckets={buckets} count={count} label={label} className="mt-4" />
+    </section>
+  );
+}
+
+/** Per-patch averages: the history's table, with the patches that changed the hero marked. */
+function PatchPeriods({
+  name,
+  history,
+  patches,
+  adjustments,
+}: {
+  name: string;
+  history: SeriesRate | null;
+  patches: { version: string; date: string }[];
+  adjustments: { version: string; type: AdjustmentType | null }[];
+}) {
+  const t = useT();
+  const locale = useLocale();
+  const periods = patchPeriods(history, patches, adjustments);
+  if (periods.length === 0) return null;
+  const number = (v: number | null, d: number) =>
+    v === null ? "—" : `${new Intl.NumberFormat(LOCALE_INTL[locale], { minimumFractionDigits: d, maximumFractionDigits: d }).format(v)} %`;
+  const day = new Intl.DateTimeFormat(LOCALE_INTL[locale], { day: "numeric", month: "short", timeZone: "UTC" });
+  const date = (s: string) => day.format(new Date(`${s}T00:00:00Z`));
+  const cell = "px-2 py-1.5 text-right tabular-nums";
+
+  return (
+    <section>
+      <h3 className="font-heading text-lg font-bold text-chalk-100">{t("pages.heroDetail.statistics.byPatch")}</h3>
+      <p className="mt-1 text-sm text-chalk-500">{t("pages.heroDetail.statistics.byPatchIntro", { name })}</p>
+      <div className="mt-4 overflow-x-auto">
+        <table className="w-full min-w-[32rem] border-collapse text-sm">
+          <caption className="sr-only">{t("pages.heroDetail.statistics.byPatchCaption", { name })}</caption>
+          <thead>
+            <tr className="border-b border-night-700 text-xs uppercase tracking-wide text-chalk-500">
+              <th scope="col" className="px-2 py-1.5 text-left font-normal">{t("pages.heroDetail.statistics.patch")}</th>
+              <th scope="col" className="px-2 py-1.5 text-left font-normal">{t("pages.heroDetail.statistics.dates")}</th>
+              <th scope="col" className={cn(cell, "font-normal")}>{t("pages.heroDetail.statistics.measures.win")}</th>
+              <th scope="col" className={cn(cell, "font-normal")}>{t("pages.heroDetail.statistics.measures.pick")}</th>
+              <th scope="col" className={cn(cell, "font-normal")}>{t("pages.heroDetail.statistics.measures.ban")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {periods.map((p) => (
+              <tr key={p.version} className="border-b border-night-800">
+                <th scope="row" className="px-2 py-1.5 text-left font-semibold text-chalk-100">
+                  <span className="flex flex-wrap items-center gap-2">
+                    {p.version}
+                    {p.adjusted && (
+                      <span className={cn("bevel-sm border px-1.5 py-0.5 text-[0.7rem] font-normal", p.type ? COLOR_TYPE[p.type] : "border-night-600 text-chalk-300")}>
+                        {p.type ? t(`patchHeroes.${p.type}`) : t("pages.heroDetail.statistics.changed")}
+                      </span>
+                    )}
+                  </span>
+                </th>
+                <td className="px-2 py-1.5 text-chalk-300">
+                  {date(p.from)} – {date(p.to)}
+                  {p.weekly && <span className="text-chalk-500"> *</span>}
+                </td>
+                <td className={cn(cell, "text-chalk-100")}>{number(p.winRate, 1)}</td>
+                <td className={cn(cell, "text-chalk-300")}>{number(p.pickRate, 2)}</td>
+                <td className={cn(cell, "text-chalk-300")}>{number(p.banRate, 1)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {periods.some((p) => p.weekly) && (
+        <p className="mt-2 text-xs text-chalk-500">* {t("pages.heroDetail.statistics.weeklyNote")}</p>
+      )}
     </section>
   );
 }

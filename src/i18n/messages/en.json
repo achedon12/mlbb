@@ -299,6 +299,10 @@
     "beginnerGuide": {
       "label": "Beginner guide",
       "desc": "Start MLBB in 5 steps"
+    },
+    "counterBuild": {
+      "label": "Counter build",
+      "desc": "Items to adapt to the enemy team"
     }
   },
   "account": {
@@ -473,7 +477,15 @@
           "empty": "Not enough hindsight yet: it takes at least {n} measured days on each side of a patch, and this site's history starts on {date}.",
           "emptyNoHistory": "No history yet to measure how patches affected {name}."
         },
-        "feed": "Follow via RSS"
+        "feed": "Follow via RSS",
+        "historyLabel": "{measure} over the whole history",
+        "byPatch": "Patch by patch",
+        "byPatchIntro": "{name}'s average rates under each patch the history covers; patches that changed the hero are marked.",
+        "byPatchCaption": "{name}'s average rates by patch",
+        "patch": "Patch",
+        "dates": "Period",
+        "changed": "Changed",
+        "weeklyNote": "Period partly rebuilt from weekly averages."
       },
       "teammates": "Best teammates",
       "teammatesIntro": "The allies {name} wins most with, in win rate points above their average.",
@@ -517,7 +529,9 @@
         "build": "The most played {name} build, all ranks combined: {items}.",
         "buildEmblem": "The most played {name} build, all ranks combined: {items}, with the {emblem} emblem."
       },
-      "nextTitle": "More on {name}"
+      "nextTitle": "More on {name}",
+      "counterBuild": "Facing healers, tanks or a lot of crowd control?",
+      "counterBuildLink": "Adapt {name}'s build to the enemy team"
     },
     "items": {
       "title": "Items",
@@ -593,7 +607,8 @@
         "sources": "Sources",
         "sourceRef": "Source: {site}, {page}"
       },
-      "methodTitle": "Method and sources"
+      "methodTitle": "Method and sources",
+      "counterBuildLink": "Counter build"
     },
     "compare": {
       "title": "Compare",
@@ -1431,6 +1446,10 @@
       "games": {
         "title": "Mobile Legends games: 5 free daily MLBB games",
         "description": "Five free MLBB browser games: MLBBdle, the daily quiz, the Pick & Ban grid, Draft Spy and Exact Gold. New challenges every day, no sign-up."
+      },
+      "counterBuild": {
+        "title": "MLBB counter build vs the enemy team: anti-heal, defense, penetration",
+        "description": "Pick your hero and up to 5 enemies: anti-heal, physical or magic defense, penetration, spells and talents to adapt, each tip explained. For all {n} Mobile Legends heroes."
       }
     },
     "sources": {
@@ -3169,7 +3188,14 @@
         "winRate": "Pro win rate",
         "ranked": "Ranked win rate",
         "rankedDetail": "ranked presence {value}",
-        "link": "Pro meta and tournaments"
+        "link": "Pro meta and tournaments",
+        "teams": "Teams that pick it",
+        "players": "Players",
+        "games": "Latest pro games",
+        "win": "Win",
+        "loss": "Loss",
+        "versus": "vs",
+        "noBuilds": "Liquipedia records no items, emblems or spells in Mobile Legends pro matches: only picks, bans and results are shown here."
       },
       "nav": {
         "label": "Tournament sections",
@@ -3418,7 +3444,10 @@
         "shareIntro": "The address holds the bans, picks and settings: the draft reopens exactly as it is.",
         "address": "Draft address",
         "newDraft": "New draft",
-        "lanes": "Lanes"
+        "lanes": "Lanes",
+        "counterBuild": "Adapt the builds",
+        "counterBuildIntro": "Items to adjust for each hero against the other team.",
+        "counterBuildHero": "{name} build"
       },
       "boardLabel": "Draft board",
       "explainToggle": "Choices explained ({n})",
@@ -6195,6 +6224,63 @@
       "commentLabel": "Comment (optional, {max} characters max)",
       "send": "Save",
       "remove": "Remove my vote"
+    },
+    "counterBuild": {
+      "title": "Counter build",
+      "lead": "Your hero, the enemy lineup, and the build adjustments that follow: anti-heal against healers, defense matching their damage, penetration against tanks. Every tip says why.",
+      "methodTitle": "How it works",
+      "method1": "Fixed rules, applied to the hero sheets synced from the wiki: damage type, roles, specialties, durability rating and skill texts. A tip only shows when the lineup calls for it:",
+      "ruleHeal": "at least {n} enemies who heal (Regen specialty, or healing in two skills): an anti-heal item matching your damage (Dominance Ice for a tank);",
+      "ruleDamage": "at least {n} enemies dealing physical, or magic, damage, tanks aside (a mixed-damage hero counts half on each side): a defense item and boots of the same kind;",
+      "ruleBasicAttack": "at least {n} marksmen: an item against basic attacks and critical hits;",
+      "ruleControl": "at least {n} crowd-control heroes (specialty, or hard control in two skills): boots that shorten control, and Purify if your role suits it;",
+      "ruleTanky": "at least {n} durable heroes (tanks, or a durability rating of 8 out of 10 or more): penetration, except for a tank;",
+      "ruleBurst": "at least {n} assassins or burst heroes: a survival item for a fragile hero, a defensive talent for a tank.",
+      "method2": "These are adjustments to slot into your usual build, not a full build: keep your hero's core items and swap a late item or the boots. An item taken out of the game is never offered.",
+      "dataOn": "Heroes and items as of {date}, patch {v}.",
+      "itemsLink": "All items",
+      "draftLink": "Draft assistant",
+      "matchupsLink": "Matchup matrix"
+    },
+    "counterBuildUI": {
+      "hero": "Your hero",
+      "heroDesc": "Their damage and role steer the item choice.",
+      "chooseHero": "Choose your hero",
+      "enemies": "Enemy team",
+      "enemiesDesc": "Up to {max} heroes ({n}/{max}).",
+      "addEnemy": "Add an enemy",
+      "copy": "Copy link",
+      "linkCopied": "Link copied",
+      "copyFailed": "Could not copy",
+      "lineup": "The enemy lineup",
+      "traits": {
+        "physical": "Physical damage",
+        "magic": "Magic damage",
+        "heals": "Healing",
+        "control": "Crowd control",
+        "durable": "Durable",
+        "burst": "Burst"
+      },
+      "adviceTitle": "Suggested adjustments",
+      "intro": "Choose your hero and at least one enemy: the adjustments show up here, each with its reason.",
+      "none": "Nothing special against this lineup: {name}'s usual build does the job.",
+      "kind": {
+        "item": "Item",
+        "spell": "Battle spell",
+        "talent": "Emblem talent"
+      },
+      "reason": {
+        "heal": "{n} enemies heal ({names})",
+        "physical": "{n} physical damage enemies ({names})",
+        "magic": "{n} magic damage enemies ({names})",
+        "mixed": "Mixed damage on their side ({names})",
+        "basicAttack": "{n} marksmen ({names})",
+        "control": "{n} crowd-control heroes ({names})",
+        "tanky": "{n} durable heroes ({names})",
+        "burst": "{n} burst heroes ({names})"
+      },
+      "heroBuilds": "{name} builds",
+      "simulator": "Try it in the build simulator"
     }
   },
   "modeSheet": {

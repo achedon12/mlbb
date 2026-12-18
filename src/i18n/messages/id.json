@@ -299,6 +299,10 @@
     "beginnerGuide": {
       "label": "Panduan pemula",
       "desc": "Mulai MLBB dalam 5 langkah"
+    },
+    "counterBuild": {
+      "label": "Build lawan tim musuh",
+      "desc": "Item yang disesuaikan dengan musuh"
     }
   },
   "account": {
@@ -473,7 +477,15 @@
           "empty": "Perspektifnya belum cukup: Anda memerlukan setidaknya {n} hari yang diukur di kedua sisi petak, dan sejarah situs ini dimulai pada {date}.",
           "emptyNoHistory": "Belum ada riwayat untuk mengukur efek patch pada {name}."
         },
-        "feed": "Ikuti di RSS"
+        "feed": "Ikuti di RSS",
+        "historyLabel": "{measure} sepanjang riwayat",
+        "byPatch": "Per patch",
+        "byPatchIntro": "Rata-rata rate {name} di tiap patch yang tercakup riwayat; patch yang mengubahnya ditandai.",
+        "byPatchCaption": "Rata-rata rate {name} per patch",
+        "patch": "Patch",
+        "dates": "Periode",
+        "changed": "Diubah",
+        "weeklyNote": "Periode sebagian disusun ulang dari rata-rata mingguan."
       },
       "teammates": "Rekan satu tim terbaik",
       "teammatesIntro": "Sekutu yang {name} menang paling banyak, dalam poin win rate di atas rata-rata.",
@@ -517,7 +529,9 @@
         "build": "Build yang paling banyak dimainkan di {name}, semua peringkat digabungkan: {items}.",
         "buildEmblem": "Build yang paling banyak dimainkan di {name}, semua peringkat digabungkan: {items}, dengan emblem {emblem}."
       },
-      "nextTitle": "Selengkapnya tentang {name}"
+      "nextTitle": "Selengkapnya tentang {name}",
+      "counterBuild": "Melawan healer, tank, atau banyak crowd control?",
+      "counterBuildLink": "Sesuaikan build {name} dengan tim musuh"
     },
     "items": {
       "title": "Item",
@@ -593,7 +607,8 @@
         "sources": "Sumber",
         "sourceRef": "Sumber: {site}, {page}"
       },
-      "methodTitle": "Metode dan sumber"
+      "methodTitle": "Metode dan sumber",
+      "counterBuildLink": "Build lawan tim musuh"
     },
     "compare": {
       "title": "Bandingkan",
@@ -1431,6 +1446,10 @@
       "games": {
         "title": "Game Mobile Legends: 5 game harian gratis",
         "description": "Lima game MLBB gratis di browser: MLBBdle, kuis harian, grid Pick & Ban, Draft Spy, dan Exact Gold. Tantangan baru setiap hari, tanpa daftar."
+      },
+      "counterBuild": {
+        "title": "Build MLBB lawan tim musuh: anti-heal, defense, penetrasi",
+        "description": "Pilih hero kamu dan hingga 5 musuh: item anti-heal, physical atau magic defense, penetrasi, spell dan talent yang perlu disesuaikan, tiap saran dijelaskan. Untuk {n} hero Mobile Legends."
       }
     },
     "sources": {
@@ -3169,7 +3188,14 @@
         "winRate": "Kemenangan profesional",
         "ranked": "Kemenangan berperingkat",
         "rankedDetail": "kehadiran di baris {value}",
-        "link": "Meta pro dan turnamen"
+        "link": "Meta pro dan turnamen",
+        "teams": "Tim yang memilihnya",
+        "players": "Pemain",
+        "games": "Game pro terbaru",
+        "win": "Menang",
+        "loss": "Kalah",
+        "versus": "vs",
+        "noBuilds": "Liquipedia tidak mencatat item, emblem, atau spell di pertandingan pro Mobile Legends: di sini hanya ditampilkan pick, ban, dan hasil."
       },
       "nav": {
         "label": "Bagian Turnamen",
@@ -3418,7 +3444,10 @@
         "shareIntro": "Alamatnya berisi ban, pilihan, dan pengaturan: draft dibuka kembali apa adanya.",
         "address": "Draft alamat",
         "newDraft": "Draft baru",
-        "lanes": "lane"
+        "lanes": "lane",
+        "counterBuild": "Sesuaikan build",
+        "counterBuildIntro": "Item yang perlu disesuaikan untuk tiap hero melawan tim lawan.",
+        "counterBuildHero": "Build {name}"
       },
       "boardLabel": "Papan draft",
       "explainToggle": "Pilihan dijelaskan ({n})",
@@ -6195,6 +6224,63 @@
       "commentLabel": "Komentar (opsional, maksimal {max} karakter)",
       "send": "Simpan",
       "remove": "Hapus vote saya"
+    },
+    "counterBuild": {
+      "title": "Build lawan tim musuh",
+      "lead": "Hero kamu, susunan musuh, dan penyesuaian build yang mengikutinya: anti-heal melawan healer, defense sesuai damage mereka, penetrasi melawan tank. Tiap saran menjelaskan alasannya.",
+      "methodTitle": "Cara menghitungnya",
+      "method1": "Aturan tetap, diterapkan pada data hero yang disinkronkan dari wiki: tipe damage, role, spesialisasi, nilai durability, dan teks skill. Saran hanya muncul jika susunan musuh memang memerlukannya:",
+      "ruleHeal": "minimal {n} musuh yang bisa heal (spesialisasi Regen, atau heal di dua skill): item anti-heal sesuai damage kamu (Dominance Ice untuk tank);",
+      "ruleDamage": "minimal {n} musuh ber-damage physical, atau magic, di luar tank (hero mixed damage dihitung setengah di tiap sisi): item defense dan sepatu dengan jenis yang sama;",
+      "ruleBasicAttack": "minimal {n} marksman: item melawan basic attack dan critical;",
+      "ruleControl": "minimal {n} hero crowd control (spesialisasi, atau hard CC di dua skill): sepatu yang memperpendek CC, dan Purify jika role kamu cocok;",
+      "ruleTanky": "minimal {n} hero tebal (tank, atau durability 8 dari 10 ke atas): penetrasi, kecuali untuk tank;",
+      "ruleBurst": "minimal {n} assassin atau hero burst: item bertahan untuk hero rapuh, talent defensif untuk tank.",
+      "method2": "Ini penyesuaian untuk build biasa kamu, bukan build lengkap: pertahankan item inti hero dan ganti item akhir atau sepatu. Item yang sudah dihapus dari game tidak pernah disarankan.",
+      "dataOn": "Data hero dan item per {date}, patch {v}.",
+      "itemsLink": "Semua item",
+      "draftLink": "Asisten draft",
+      "matchupsLink": "Matriks matchup"
+    },
+    "counterBuildUI": {
+      "hero": "Hero kamu",
+      "heroDesc": "Damage dan role-nya menentukan pilihan item.",
+      "chooseHero": "Pilih hero kamu",
+      "enemies": "Tim musuh",
+      "enemiesDesc": "Hingga {max} hero ({n}/{max}).",
+      "addEnemy": "Tambah musuh",
+      "copy": "Salin tautan",
+      "linkCopied": "Tautan disalin",
+      "copyFailed": "Gagal menyalin",
+      "lineup": "Susunan musuh",
+      "traits": {
+        "physical": "Physical damage",
+        "magic": "Magic damage",
+        "heals": "Heal",
+        "control": "Crowd control",
+        "durable": "Tebal",
+        "burst": "Burst"
+      },
+      "adviceTitle": "Penyesuaian yang disarankan",
+      "intro": "Pilih hero kamu dan minimal satu musuh: penyesuaian muncul di sini, masing-masing dengan alasannya.",
+      "none": "Tidak ada yang khusus melawan susunan ini: build biasa {name} sudah cukup.",
+      "kind": {
+        "item": "Item",
+        "spell": "Battle spell",
+        "talent": "Talent emblem"
+      },
+      "reason": {
+        "heal": "{n} musuh bisa heal ({names})",
+        "physical": "{n} musuh physical damage ({names})",
+        "magic": "{n} musuh magic damage ({names})",
+        "mixed": "Damage campuran di pihak musuh ({names})",
+        "basicAttack": "{n} marksman ({names})",
+        "control": "{n} hero crowd control ({names})",
+        "tanky": "{n} hero tebal ({names})",
+        "burst": "{n} hero burst ({names})"
+      },
+      "heroBuilds": "Build {name}",
+      "simulator": "Coba di simulator build"
     }
   },
   "modeSheet": {

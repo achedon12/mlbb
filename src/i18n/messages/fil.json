@@ -299,6 +299,10 @@
     "beginnerGuide": {
       "label": "Gabay para sa baguhan",
       "desc": "Simulan ang MLBB sa 5 hakbang"
+    },
+    "counterBuild": {
+      "label": "Build laban sa kalabang team",
+      "desc": "Mga item na iaangkop sa kalaban"
     }
   },
   "account": {
@@ -473,7 +477,15 @@
           "empty": "Kulang pa ang data: kailangan ng hindi bababa sa {n} araw na nasukat sa magkabilang panig ng isang patch, at nagsisimula ang history ng site na ito sa {date}.",
           "emptyNoHistory": "Wala pang history para masukat ang epekto ng mga patch kay {name}."
         },
-        "feed": "Sundan sa RSS"
+        "feed": "Sundan sa RSS",
+        "historyLabel": "{measure} sa buong kasaysayan",
+        "byPatch": "Bawat patch",
+        "byPatchIntro": "Average na rate ni {name} sa bawat patch na saklaw ng kasaysayan; may marka ang mga patch na nagbago sa kanya.",
+        "byPatchCaption": "Average na rate ni {name} bawat patch",
+        "patch": "Patch",
+        "dates": "Panahon",
+        "changed": "Binago",
+        "weeklyNote": "Bahagyang binuo muli ang panahon mula sa lingguhang average."
       },
       "teammates": "Pinakamahusay na teammate",
       "teammatesIntro": "Ang mga kakampi na pinakamadalas ipanalo ni {name}, sa win rate points na mas mataas sa average.",
@@ -517,7 +529,9 @@
         "build": "Ang pinakamaraming nilalaro na build sa {name}, pinagsama ang lahat ng ranggo: {items}.",
         "buildEmblem": "Ang pinakamaraming nilalaro na build sa {name}, pinagsama ang lahat ng ranggo: {items}, na may emblem na {emblem}."
       },
-      "nextTitle": "Higit pa tungkol kay {name}"
+      "nextTitle": "Higit pa tungkol kay {name}",
+      "counterBuild": "Kalaban ang mga healer, tank o maraming crowd control?",
+      "counterBuildLink": "Iangkop ang build ni {name} sa kalabang team"
     },
     "items": {
       "title": "Mga item",
@@ -593,7 +607,8 @@
         "sources": "Mga source",
         "sourceRef": "Source: {site}, {page}"
       },
-      "methodTitle": "Paraan at mga source"
+      "methodTitle": "Paraan at mga source",
+      "counterBuildLink": "Build laban sa kalabang team"
     },
     "compare": {
       "title": "Ikumpara",
@@ -1431,6 +1446,10 @@
       "games": {
         "title": "Mobile Legends games: 5 libreng laro araw-araw",
         "description": "Limang libreng MLBB game sa browser: MLBBdle, araw-araw na quiz, Pick & Ban grid, Draft Spy at Exact Gold. Bagong hamon araw-araw, walang sign-up."
+      },
+      "counterBuild": {
+        "title": "MLBB build laban sa kalabang team: anti-heal, depensa, penetration",
+        "description": "Piliin ang hero mo at hanggang 5 kalaban: anti-heal, physical o magic defense, penetration, spell at talent na iaangkop, bawat payo may paliwanag. Para sa {n} hero ng Mobile Legends."
       }
     },
     "sources": {
@@ -3169,7 +3188,14 @@
         "winRate": "Pro win rate",
         "ranked": "Ranked win rate",
         "rankedDetail": "ranked presence {value}",
-        "link": "Pro meta at mga tournament"
+        "link": "Pro meta at mga tournament",
+        "teams": "Mga team na pumipili nito",
+        "players": "Mga player",
+        "games": "Pinakabagong pro games",
+        "win": "Panalo",
+        "loss": "Talo",
+        "versus": "vs",
+        "noBuilds": "Walang naitatalang item, emblem o spell ang Liquipedia sa mga pro match ng Mobile Legends: pick, ban at resulta lang ang makikita rito."
       },
       "nav": {
         "label": "Mga section ng tournament",
@@ -3418,7 +3444,10 @@
         "shareIntro": "Nasa address ang mga ban, pick at setting: bubukas ulit ang draft nang eksakto gaya ngayon.",
         "address": "Draft address",
         "newDraft": "Bagong draft",
-        "lanes": "Mga lane"
+        "lanes": "Mga lane",
+        "counterBuild": "Iangkop ang mga build",
+        "counterBuildIntro": "Mga item na babaguhin para sa bawat hero laban sa kabilang team.",
+        "counterBuildHero": "Build ni {name}"
       },
       "boardLabel": "Draft board",
       "explainToggle": "Mga pili, ipinaliwanag ({n})",
@@ -6195,6 +6224,63 @@
       "commentLabel": "Komento (opsyonal, hanggang {max} character)",
       "send": "I-save",
       "remove": "Alisin ang boto ko"
+    },
+    "counterBuild": {
+      "title": "Build laban sa kalabang team",
+      "lead": "Ang hero mo, ang lineup ng kalaban, at ang mga pagbabago sa build na kasunod: anti-heal laban sa mga healer, depensa ayon sa damage nila, penetration laban sa mga tank. Sinasabi ng bawat payo kung bakit.",
+      "methodTitle": "Paano ito kinakalkula",
+      "method1": "Mga takdang patakaran, inilalapat sa mga hero sheet na naka-sync mula sa wiki: uri ng damage, role, specialty, durability rating at teksto ng mga skill. Lumalabas lang ang payo kapag kailangan ito ng lineup:",
+      "ruleHeal": "hindi bababa sa {n} kalabang nagpapagaling (Regen specialty, o heal sa dalawang skill): anti-heal item na bagay sa damage mo (Dominance Ice para sa tank);",
+      "ruleDamage": "hindi bababa sa {n} kalabang physical, o magic, ang damage, hindi kasama ang tank (kalahati sa bawat panig ang mixed-damage hero): defense item at boots na pareho ang uri;",
+      "ruleBasicAttack": "hindi bababa sa {n} marksman: item laban sa basic attack at critical hit;",
+      "ruleControl": "hindi bababa sa {n} crowd-control hero (specialty, o hard control sa dalawang skill): boots na nagpapaikli ng control, at Purify kung bagay sa role mo;",
+      "ruleTanky": "hindi bababa sa {n} matibay na hero (tank, o durability na 8 sa 10 pataas): penetration, maliban kung tank ka;",
+      "ruleBurst": "hindi bababa sa {n} assassin o burst hero: survival item para sa marupok na hero, defensive talent para sa tank.",
+      "method2": "Mga pagbabago ito na isisingit sa karaniwan mong build, hindi buong build: panatilihin ang core items ng hero mo at palitan ang isang late item o ang boots. Hindi kailanman iminumungkahi ang item na tinanggal na sa laro.",
+      "dataOn": "Mga hero at item noong {date}, patch {v}.",
+      "itemsLink": "Lahat ng item",
+      "draftLink": "Draft assistant",
+      "matchupsLink": "Matchup matrix"
+    },
+    "counterBuildUI": {
+      "hero": "Ang hero mo",
+      "heroDesc": "Ang damage at role nito ang gumagabay sa pagpili ng item.",
+      "chooseHero": "Piliin ang hero mo",
+      "enemies": "Kalabang team",
+      "enemiesDesc": "Hanggang {max} hero ({n}/{max}).",
+      "addEnemy": "Magdagdag ng kalaban",
+      "copy": "Kopyahin ang link",
+      "linkCopied": "Nakopya ang link",
+      "copyFailed": "Hindi makopya",
+      "lineup": "Ang lineup ng kalaban",
+      "traits": {
+        "physical": "Physical damage",
+        "magic": "Magic damage",
+        "heals": "Heal",
+        "control": "Crowd control",
+        "durable": "Matibay",
+        "burst": "Burst"
+      },
+      "adviceTitle": "Mga mungkahing pagbabago",
+      "intro": "Piliin ang hero mo at kahit isang kalaban: dito lalabas ang mga pagbabago, bawat isa may dahilan.",
+      "none": "Walang espesyal laban sa lineup na ito: sapat ang karaniwang build ni {name}.",
+      "kind": {
+        "item": "Item",
+        "spell": "Battle spell",
+        "talent": "Emblem talent"
+      },
+      "reason": {
+        "heal": "{n} kalaban ang nagpapagaling ({names})",
+        "physical": "{n} kalabang physical damage ({names})",
+        "magic": "{n} kalabang magic damage ({names})",
+        "mixed": "Halo-halong damage sa kalaban ({names})",
+        "basicAttack": "{n} marksman ({names})",
+        "control": "{n} crowd-control hero ({names})",
+        "tanky": "{n} matibay na hero ({names})",
+        "burst": "{n} burst hero ({names})"
+      },
+      "heroBuilds": "Mga build ni {name}",
+      "simulator": "Subukan sa build simulator"
     }
   },
   "modeSheet": {
