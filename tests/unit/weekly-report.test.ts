@@ -64,6 +64,15 @@ describe("report", () => {
     expect(change({ current: 0, previous: 0 })).toBe("=");
   });
 
+  it("leaves out Matomo's folded long-tail rows", () => {
+    const { topPages, drops } = pageChanges(
+      [{ path: "/en/heroes/ - Others", views: 900 }, { path: "/en/quiz", views: 100 }],
+      [{ path: "/id/esports/players/ - Others", views: 111 }, { path: "/en/quiz", views: 90 }],
+    );
+    expect(topPages.map((p) => p.path)).toEqual(["/en/quiz"]);
+    expect(drops).toEqual([]);
+  });
+
   it("ranks the top pages and the biggest drops", () => {
     const { topPages, drops } = pageChanges(
       [
