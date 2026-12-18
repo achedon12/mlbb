@@ -291,6 +291,14 @@
     "games": {
       "label": "Jogos MLBB",
       "desc": "Cinco jogos diários"
+    },
+    "skinsTopRated": {
+      "label": "Skins mais bem avaliadas",
+      "desc": "Skins ranqueadas pela nota dos jogadores"
+    },
+    "beginnerGuide": {
+      "label": "Guia para iniciantes",
+      "desc": "Comece no MLBB em 5 passos"
     }
   },
   "account": {
@@ -5066,7 +5074,8 @@
           "thread": "Discussão",
           "post": "Resposta",
           "card": "Cartão de companheiro",
-          "data": "Erro em um arquivo"
+          "data": "Erro em um arquivo",
+          "review": "Avaliação de skin"
         },
         "banned": "autor banido",
         "hidden": "oculto",
@@ -6068,6 +6077,124 @@
         "readAt": "Lido no Matomo às {time} UTC.",
         "partMissing": ""
       }
+    },
+    "beginner": {
+      "metaTitle": "Guia MLBB para iniciantes: comece em 5 passos",
+      "metaDescription": "Novo no Mobile Legends? As 5 lanes, 3 heróis fáceis por lane, itens principais, o mapa e os objetivos, feitiços de batalha e emblemas, passo a passo.",
+      "keywords": "guia MLBB iniciantes, guia Mobile Legends iniciantes, dicas MLBB, heróis fáceis MLBB, como jogar Mobile Legends",
+      "title": "Guia MLBB para iniciantes",
+      "short": "Guia para iniciantes",
+      "lead": "Cinco passos para entender Mobile Legends: Bang Bang: as funções, heróis fáceis, itens, o mapa e os feitiços. Marque cada passo conforme avança; seu progresso fica neste aparelho.",
+      "hubLead": "Novo no jogo? Comece aqui: cinco passos curtos, das funções à sua primeira build.",
+      "hubCta": "Começar a trilha para iniciantes",
+      "heroesLead": "Novo no MLBB?",
+      "heroesCta": "Três heróis fáceis por lane no guia para iniciantes",
+      "laneGuide": "Ler o guia da {lane}",
+      "lanes": {
+        "Gold": "Os atiradores farmam a Gold Lane: crescem devagar, mas causam o maior dano no fim da partida.",
+        "Jungle": "O jungler limpa os monstros entre as lanes, ajuda as lanes e pega a Tartaruga e o Lorde.",
+        "Mid": "Os magos ficam na lane do meio, limpam os minions rápido e ajudam as lanes laterais.",
+        "Exp": "Os lutadores seguram sozinhos a EXP Lane, sobem de nível mais rápido e iniciam as lutas.",
+        "Roam": "Tanques e suportes fazem roam: protegem os aliados, dão visão e iniciam as lutas."
+      },
+      "difficulty": "Dificuldade {n}/10",
+      "allHeroes": "Todos os heróis",
+      "allItems": "Todos os itens",
+      "openMap": "Abrir o mapa interativo",
+      "spellLabel": "Feitiço de batalha:",
+      "emblemLabel": "Emblema:",
+      "allSpells": "Todos os feitiços de batalha",
+      "allEmblems": "Todos os emblemas",
+      "stepOf": "Passo {n} de {total}",
+      "after": "Já tem o básico? Vá além com os guias completos:",
+      "steps": {
+        "roles": {
+          "title": "As 5 funções e lanes",
+          "body": "Uma partida é cinco contra cinco, e cada jogador fica com uma lane ou posição. Conhecê-las diz para onde ir no início e o que seu time espera de você."
+        },
+        "heroes": {
+          "title": "3 heróis fáceis por lane",
+          "body": "Comece com heróis que perdoam erros: habilidades simples e poucos combos. Jogue um ou dois até conhecê-los bem, depois experimente outros.",
+          "rule": "Para cada lane, os {n} heróis com a menor dificuldade nos dados do jogo (de 10); em caso de empate, decide a taxa de vitória atual. Um herói aparece em uma única lane."
+        },
+        "items": {
+          "title": "Itens principais e como comprar",
+          "body": "O ouro vem dos minions, dos monstros da jungle, dos abates e das torres. Você pode abrir a loja e comprar a qualquer momento, em qualquer lugar do mapa. No começo, siga a build recomendada pela loja.",
+          "tip1": "Compre um par de botas cedo: todo herói usa um.",
+          "tip2": "Termine um item antes de começar outro: só um item completo dá sua passiva.",
+          "tip3": "Quando o inimigo está na frente, um item defensivo costuma ajudar mais do que mais dano.",
+          "rule": "Os itens abaixo são os que mais aparecem na build mais jogada de cada herói daquela lane, segundo as estatísticas do jogo."
+        },
+        "map": {
+          "title": "O mapa e os objetivos",
+          "body": "O mapa tem três lanes separadas pela jungle. O objetivo é destruir a base inimiga; todo o resto ajuda a chegar lá.",
+          "turrets": "Torres protegem cada lane: destrua-as uma a uma para abrir o caminho até a base.",
+          "turtle": "A Tartaruga aparece cedo na partida: matá-la dá ouro e experiência para todo o seu time.",
+          "lord": "O Lorde aparece mais tarde: depois de morto, ele empurra uma lane para o seu time. É o objetivo que fecha as partidas."
+        },
+        "spells": {
+          "title": "Feitiços de batalha e emblemas",
+          "body": "Antes de cada partida você escolhe um feitiço de batalha, uma habilidade extra com recarga longa, e um emblema, um conjunto de bônus e talentos. Pegue o que a maioria dos jogadores da sua lane pega e mude depois, quando souber por quê.",
+          "jungle": "O jungler sempre leva Retribution: ele limpa os monstros da jungle mais rápido e garante a Tartaruga e o Lorde.",
+          "rule": "Para cada lane: o feitiço de batalha e o emblema mais frequentes nas builds mais jogadas, segundo as estatísticas do jogo."
+        }
+      }
+    },
+    "beginnerUI": {
+      "progress": "{n} de {total} passos feitos",
+      "doneMark": "(feito)",
+      "continue": "Continuar: {step}",
+      "start": "Começar pelo passo 1",
+      "complete": "Trilha concluída: você já sabe o básico!",
+      "reset": "Recomeçar",
+      "markDone": "Fiz este passo",
+      "next": "Próximo: {step}",
+      "finishPath": "Pronto, voltar ao topo"
+    },
+    "skinReviews": {
+      "title": "Skins mais bem avaliadas",
+      "titleHero": "Skins mais bem avaliadas de {name}",
+      "metaTitle": "Melhores skins do MLBB segundo os jogadores",
+      "metaTitleHero": "Melhores skins de {name} segundo os jogadores",
+      "metaDescription": "As skins do MLBB mais bem avaliadas pelos jogadores: nota média, número de votos e quantos dizem que valem a pena. No ranking a partir de {n} votos.",
+      "metaDescriptionHero": "As skins de {name} pela nota dos jogadores: média, número de votos e quantos acham que valem a pena. No ranking a partir de {n} votos.",
+      "lead": "Notas de jogadores conectados, um voto por conta e por skin. Uma skin entra no ranking ao chegar a {n} votos.",
+      "unavailable": "As notas não podem ser lidas agora. Tente de novo em instantes.",
+      "empty": "Nenhuma skin tem {n} votos ainda. Avalie as skins que você conhece nas galerias dos heróis: seu voto pode abrir o ranking.",
+      "emptyCta": "Avaliar skins",
+      "emptyHeroCta": "Avaliar as skins de {name}",
+      "rule": "Nota média de 5, depois número de votos. Mínimo de {n} votos.",
+      "ranking": "Ranking",
+      "byHero": "Por herói",
+      "rateHero": "Avaliar as skins de {name}",
+      "rateAll": "Avaliar as skins nas galerias dos heróis",
+      "price": "{n} diamantes",
+      "galleryLead": "Os jogadores avaliam cada skin e dizem se ela vale a pena.",
+      "heroLink": "Skins mais bem avaliadas de {name}",
+      "hubLead": "Quais skins valem a pena? Os jogadores avaliam:"
+    },
+    "skinReviewsUI": {
+      "average": "{avg}/{max}",
+      "votes": {
+        "one": "{n} voto",
+        "other": "{n} votos"
+      },
+      "worthItShare": "{n}% dizem que vale a pena",
+      "title": "Notas dos jogadores para {skin}",
+      "none": "Ainda sem notas: seja o primeiro.",
+      "change": "Mudar minha nota",
+      "rate": "Avaliar esta skin",
+      "signIn": "Entre para avaliar",
+      "stars": "{n} de {max}",
+      "yes": "Vale a pena",
+      "no": "Não vale a pena",
+      "incomplete": "Escolha uma nota e responda a \"vale a pena?\".",
+      "commentInvalid": "O comentário deve ter no máximo {max} caracteres, sem links.",
+      "ratingLabel": "Sua nota",
+      "worthItQuestion": "Vale a pena?",
+      "commentLabel": "Comentário (opcional, até {max} caracteres)",
+      "send": "Salvar",
+      "remove": "Remover meu voto"
     }
   },
   "modeSheet": {
@@ -6219,6 +6346,11 @@
     "artCaption": "Imagem: {skin}",
     "jump": {
       "title": "Explorar MLBBDex"
+    },
+    "beginner": {
+      "title": "Novo no Mobile Legends?",
+      "lead": "Cinco passos curtos: as funções, heróis fáceis, itens, o mapa e os feitiços.",
+      "cta": "Começar o guia para iniciantes"
     }
   },
   "categories": {

@@ -291,6 +291,14 @@
     "games": {
       "label": "MLBB games",
       "desc": "Five daily games"
+    },
+    "skinsTopRated": {
+      "label": "Best rated skins",
+      "desc": "Skins ranked by players' ratings"
+    },
+    "beginnerGuide": {
+      "label": "Beginner guide",
+      "desc": "Start MLBB in 5 steps"
     }
   },
   "account": {
@@ -5066,7 +5074,8 @@
           "thread": "Thread",
           "post": "Reply",
           "card": "Teammate card",
-          "data": "Data page error"
+          "data": "Data page error",
+          "review": "Skin review"
         },
         "banned": "author banned",
         "hidden": "hidden",
@@ -6068,6 +6077,124 @@
         "readAt": "Read from Matomo at {time} UTC.",
         "partMissing": "Matomo did not provide this report."
       }
+    },
+    "beginner": {
+      "metaTitle": "MLBB beginner guide: start in 5 steps",
+      "metaDescription": "New to Mobile Legends? The 5 lanes, 3 easy heroes per lane, core items, the map and objectives, battle spells and emblems, step by step.",
+      "keywords": "MLBB beginner guide, Mobile Legends beginner guide, MLBB tips for beginners, easy MLBB heroes, how to play Mobile Legends",
+      "title": "MLBB beginner guide",
+      "short": "Beginner guide",
+      "lead": "Five steps to understand Mobile Legends: Bang Bang: the roles, easy heroes, items, the map and spells. Tick each step as you go; your progress stays on this device.",
+      "hubLead": "New to the game? Start here: five short steps, from the roles to your first build.",
+      "hubCta": "Start the beginner path",
+      "heroesLead": "New to MLBB?",
+      "heroesCta": "Three easy heroes per lane in the beginner guide",
+      "laneGuide": "Read the {lane} guide",
+      "lanes": {
+        "Gold": "Marksmen farm the Gold lane: they grow slowly but deal the most damage late in the game.",
+        "Jungle": "The jungler clears the monsters between the lanes, helps the lanes and takes the Turtle and the Lord.",
+        "Mid": "Mages hold the middle lane, clear minions fast and help the side lanes.",
+        "Exp": "Fighters hold the EXP lane alone, level up faster and start fights.",
+        "Roam": "Tanks and supports roam: they protect their allies, give vision and start fights."
+      },
+      "difficulty": "Difficulty {n}/10",
+      "allHeroes": "All heroes",
+      "allItems": "All items",
+      "openMap": "Open the interactive map",
+      "spellLabel": "Battle spell:",
+      "emblemLabel": "Emblem:",
+      "allSpells": "All battle spells",
+      "allEmblems": "All emblems",
+      "stepOf": "Step {n} of {total}",
+      "after": "Done with the basics? Go further with the full guides:",
+      "steps": {
+        "roles": {
+          "title": "The 5 roles and lanes",
+          "body": "A match is five against five, and each player takes one lane or position. Knowing them tells you where to go when the match starts and what your team expects from you."
+        },
+        "heroes": {
+          "title": "3 easy heroes per lane",
+          "body": "Start with heroes that forgive mistakes: simple skills and few combos. Play one or two until you know them well, then try others.",
+          "rule": "For each lane, the {n} heroes with the lowest difficulty rating in the game data (out of 10), ties broken by the current win rate. A hero appears in one lane only."
+        },
+        "items": {
+          "title": "Core items and how to buy",
+          "body": "Gold comes from minions, jungle monsters, kills and turrets. You can open the shop and buy at any moment, anywhere on the map. At first, follow the recommended build the shop suggests.",
+          "tip1": "Buy one pair of boots early: every hero takes one.",
+          "tip2": "Finish one item before starting the next: only a complete item gives its passive.",
+          "tip3": "When the enemy is ahead, a defensive item often helps more than more damage.",
+          "rule": "The items below are those found most often in the most played build of each hero in that lane, from the game's statistics."
+        },
+        "map": {
+          "title": "The map and objectives",
+          "body": "The map has three lanes separated by the jungle. The goal is to destroy the enemy base; everything else helps you get there.",
+          "turrets": "Turrets guard each lane: destroy them one by one to open the way to the base.",
+          "turtle": "The Turtle appears early in the match: killing it gives gold and experience to your whole team.",
+          "lord": "The Lord appears later: once killed, it pushes a lane for your team. It is the objective that ends games."
+        },
+        "spells": {
+          "title": "Battle spells and emblems",
+          "body": "Before each match you choose a battle spell, an extra skill with a long cooldown, and an emblem, a set of bonus stats and talents. Take what most players of your lane take, and change later once you know why.",
+          "jungle": "The jungler always takes Retribution: it clears jungle monsters faster and secures the Turtle and the Lord.",
+          "rule": "Shown for each lane: the battle spell and emblem found most often in the most played builds, from the game's statistics."
+        }
+      }
+    },
+    "beginnerUI": {
+      "progress": "{n} of {total} steps done",
+      "doneMark": "(done)",
+      "continue": "Continue: {step}",
+      "start": "Start with step 1",
+      "complete": "Path complete: you know the basics!",
+      "reset": "Start over",
+      "markDone": "I've done this step",
+      "next": "Next: {step}",
+      "finishPath": "Done, back to the top"
+    },
+    "skinReviews": {
+      "title": "Best rated skins",
+      "titleHero": "Best rated {name} skins",
+      "metaTitle": "Best rated MLBB skins by players",
+      "metaTitleHero": "Best {name} skins by player rating",
+      "metaDescription": "The MLBB skins players rate highest: average rating, number of votes and share who say they are worth it. Ranked from {n} votes.",
+      "metaDescriptionHero": "{name}'s skins ranked by player rating: average, number of votes and share who find them worth it. Ranked from {n} votes.",
+      "lead": "Ratings from signed-in players, one vote per account and skin. A skin enters the ranking once it has {n} votes.",
+      "unavailable": "The ratings cannot be read right now. Try again in a moment.",
+      "empty": "No skin has {n} votes yet. Rate the skins you know in the hero galleries: yours may be the vote that opens the ranking.",
+      "emptyCta": "Rate skins",
+      "emptyHeroCta": "Rate {name}'s skins",
+      "rule": "Average rating out of 5, then number of votes. At least {n} votes.",
+      "ranking": "Ranking",
+      "byHero": "By hero",
+      "rateHero": "Rate {name}'s skins",
+      "rateAll": "Rate the skins in the hero galleries",
+      "price": "{n} diamonds",
+      "galleryLead": "Players rate each skin and say whether it is worth it.",
+      "heroLink": "Best rated {name} skins",
+      "hubLead": "Which skins are worth buying? Players rate them:"
+    },
+    "skinReviewsUI": {
+      "average": "{avg}/{max}",
+      "votes": {
+        "one": "{n} vote",
+        "other": "{n} votes"
+      },
+      "worthItShare": "{n}% say it's worth it",
+      "title": "Player ratings of {skin}",
+      "none": "No ratings yet: be the first.",
+      "change": "Change my rating",
+      "rate": "Rate this skin",
+      "signIn": "Sign in to rate",
+      "stars": "{n} out of {max}",
+      "yes": "Worth it",
+      "no": "Not worth it",
+      "incomplete": "Choose a rating and answer \"worth it?\".",
+      "commentInvalid": "The comment must stay under {max} characters, with no links.",
+      "ratingLabel": "Your rating",
+      "worthItQuestion": "Worth it?",
+      "commentLabel": "Comment (optional, {max} characters max)",
+      "send": "Save",
+      "remove": "Remove my vote"
     }
   },
   "modeSheet": {
@@ -6219,6 +6346,11 @@
     "artCaption": "Image: {skin}",
     "jump": {
       "title": "Explore MLBBDex"
+    },
+    "beginner": {
+      "title": "New to Mobile Legends?",
+      "lead": "Five short steps: the roles, easy heroes, items, the map and spells.",
+      "cta": "Start the beginner guide"
     }
   },
   "categories": {

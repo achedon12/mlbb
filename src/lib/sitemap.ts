@@ -28,6 +28,9 @@ import { advanceSyncedAt, advanceVersion, advanceVersionNumbers, advanceVersions
 import { advanceDocumented } from "@/lib/advance-fresh";
 import { isHubIndexable } from "@/lib/community-builds";
 import { listBuilds } from "@/lib/community-builds-store";
+import { databaseConfigured } from "@/lib/db";
+import { allSummaries } from "@/lib/skin-reviews/store";
+import { heroesWithRanking, INDEX_OVERALL, rankedCount } from "@/lib/skin-reviews/ranking";
 
 /**
  * Multilingual sitemap, split by page type. Fixed texts (legal notice,
@@ -60,14 +63,22 @@ const newest = (...isos: (string | null | undefined)[]) =>
 export interface LiveSignals {
   /** The community builds hub is indexable: enough heroes have builds (`isHubIndexable`). */
   buildsHub: boolean;
+  /** The skin ranking is indexable (`metaTopRated`), and the heroes whose own ranking is. */
+  skinRanking: boolean;
+  skinRankingHeroes: string[];
 }
 
 /** Without live data (tests, a store that cannot be read): those pages stay out. */
-const OFFLINE: LiveSignals = { buildsHub: false };
+const OFFLINE: LiveSignals = { buildsHub: false, skinRanking: false, skinRankingHeroes: [] };
 
 /** The live signals, read when a child sitemap is (re)generated. */
 export async function liveSignals(): Promise<LiveSignals> {
-  return { buildsHub: isHubIndexable(await listBuilds().catch(() => [])) };
+  const ranking = databaseConfigured() ? await allSummaries().catch(() => null) : null;
+  return {
+    buildsHub: isHubIndexable(await listBuilds().catch(() => [])),
+    skinRanking: rankedCount(ranking) >= INDEX_OVERALL,
+    skinRankingHeroes: ranking ? heroesWithRanking(ranking) : [],
+  };
 }
 
 /** Every sitemap entry, all page types together, in a stable order. */
@@ -213,6 +224,7 @@ export function sitemapEntries(live: LiveSignals = OFFLINE): MetadataRoute.Sitem
     { path: "/news", changeFrequency: "daily", priority: 0.8, lastModified: dateOf(news[0]?.date) },
     // Guides: the hub, dated by its latest revision, then each guide by its own.
     { path: "/guides", changeFrequency: "monthly", priority: 0.7, lastModified: dateOf(guidesUpdated()) },
+    { path: "/guides/beginner", changeFrequency: "monthly", priority: 0.8, lastModified: measuredDate },
     ...guides("fr").map((g) => ({
       path: `/guides/${g.slug}`,
       changeFrequency: "monthly" as const,
@@ -268,6 +280,8 @@ export function sitemapEntries(live: LiveSignals = OFFLINE): MetadataRoute.Sitem
     statistics("/statistics", "daily", 0.8),
     ...RANKS_CLASSES.filter((r) => r !== "all").map((r) => statistics(`/statistics/${r}`, "daily", 0.6)),
     { path: "/skins", changeFrequency: "weekly", priority: 0.6, lastModified: synced },
+    ...(live.skinRanking ? [{ path: "/skins/top-rated", changeFrequency: "weekly" as const, priority: 0.5 }] : []),
+    ...live.skinRankingHeroes.map((slug) => ({ path: `/skins/top-rated/${slug}`, changeFrequency: "weekly" as const, priority: 0.4 })),
     ...heroesWithSkins.map((h) => ({
       path: `/heroes/${h.slug}/skins`,
       changeFrequency: "monthly" as const,

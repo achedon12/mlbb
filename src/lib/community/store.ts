@@ -21,6 +21,7 @@ import {
 import { screenText, type FilterVerdict } from "./filter";
 import { actingAccount, planReportMerge, planVoteMerge, type DiscordLink } from "./identity";
 import type { CardInput, ThreadEdit, ThreadInput } from "./rules";
+import { skinsById } from "@/lib/skin-reviews/catalog";
 
 /**
  * Guarded writes (caps, locks, one vote per account) run in one transaction or
@@ -181,6 +182,10 @@ export function linkAccounts(game: Author, discord: Author, now = Date.now()): P
     // Discord member now name the game account (the queue's fallbacks and
     // the card-hide reasoning read it).
     await tx.moderationLog.updateMany({ where: { accountId: discord.id }, data: { accountId: game.id } });
+    // One review per account and skin: the game account's wins.
+    const reviewed = await tx.skinReview.findMany({ where: { accountId: game.id }, select: { skinId: true } });
+    if (reviewed.length) await tx.skinReview.deleteMany({ where: { accountId: discord.id, skinId: { in: reviewed.map((r) => r.skinId) } } });
+    await tx.skinReview.updateMany({ where: { accountId: discord.id }, data: { accountId: game.id } });
     if (await tx.skinCollection.findUnique({ where: { accountId: game.id }, select: { accountId: true } })) {
       await tx.skinCollection.deleteMany({ where: { accountId: discord.id } });
     } else {
@@ -474,6 +479,11 @@ async function targetOf(tx: Prisma.TransactionClient, kind: TargetKind, id: numb
     const p = await tx.forumPost.findUnique({ where: { id }, select: { authorId: true, body: true } });
     return p && { author: p.authorId, text: p.body };
   }
+  if (kind === "review") {
+    // Found whenever the row exists, so a hide or delete never silently misses it; a report needs a comment.
+    const r = await tx.skinReview.findUnique({ where: { id }, select: { accountId: true, comment: true } });
+    return r && { author: r.accountId, text: r.comment ?? "" };
+  }
   const card = await tx.teammateCard.findUnique({ where: { id } });
   return card && { author: card.accountId, text: cardText(card) };
 }
@@ -482,6 +492,7 @@ async function setHidden(tx: Prisma.TransactionClient, kind: TargetKind, id: num
   const data = { hiddenAt };
   if (kind === "thread") await tx.forumThread.updateMany({ where: { id }, data });
   else if (kind === "post") await tx.forumPost.updateMany({ where: { id }, data });
+  else if (kind === "review") await tx.skinReview.updateMany({ where: { id }, data });
   else await tx.teammateCard.updateMany({ where: { id }, data });
 }
 
@@ -492,7 +503,7 @@ export function reportTarget(
 ): Promise<ReportResult> {
   return serial(async (tx) => {
     const target = await targetOf(tx, input.kind, input.id);
-    if (!target) return "unknown";
+    if (!target || (input.kind === "review" && !target.text)) return "unknown";
     if (target.author === reporter.id) return "own";
     const member = await tx.communityMember.upsert({
       where: { accountId: reporter.id },
@@ -659,7 +670,8 @@ export function moderate(
         else if (kind === "post") {
           const post = await tx.forumPost.findUniqueOrThrow({ where: { id }, select: { threadId: true, deletedAt: true } });
           if (!post.deletedAt) await removeReply(tx, id!, post.threadId, now);
-        } else await tx.teammateCard.delete({ where: { id } });
+        } else if (kind === "review") await tx.skinReview.deleteMany({ where: { id } });
+        else await tx.teammateCard.delete({ where: { id } });
         break;
       case "lock":
       case "unlock":
@@ -764,10 +776,11 @@ export async function moderationQueue(limit = 50, now = Date.now()): Promise<Que
     take: limit * 50,
   });
   const ids = (kind: TargetKind) => groups.filter((g) => g.kind === kind).map((g) => g.targetId);
-  const [threads, posts, cards] = await Promise.all([
+  const [threads, posts, cards, reviews] = await Promise.all([
     db().forumThread.findMany({ where: { id: { in: ids("thread") } } }),
     db().forumPost.findMany({ where: { id: { in: ids("post") } }, include: { thread: { select: { id: true, title: true, category: true, locked: true, pinned: true } } } }),
     db().teammateCard.findMany({ where: { id: { in: ids("card") } } }),
+    db().skinReview.findMany({ where: { id: { in: ids("review") } } }),
   ]);
   const authors = [...new Set(reports.map((r) => r.authorId))];
   const members = await db().communityMember.findMany({ where: { accountId: { in: authors } } });
@@ -792,7 +805,7 @@ export async function moderationQueue(limit = 50, now = Date.now()): Promise<Que
       body: "",
       hidden: false,
       deleted: true,
-      path: kind === "card" ? "/community/teammates" : "/community",
+      path: kind === "card" ? "/community/teammates" : kind === "review" ? "/skins/top-rated" : "/community",
       threadLocked: false,
       threadPinned: false,
     };
@@ -805,6 +818,20 @@ export async function moderationQueue(limit = 50, now = Date.now()): Promise<Que
       const p = posts.find((x) => x.id === g.targetId);
       if (!p) return base;
       return { ...base, title: p.thread.title, body: p.body, authorName: p.authorName, hidden: Boolean(p.hiddenAt), deleted: Boolean(p.deletedAt), path: `${threadPath(p.thread)}#post-${p.id}`, threadLocked: p.thread.locked, threadPinned: p.thread.pinned };
+    }
+    if (kind === "review") {
+      const r = reviews.find((x) => x.id === g.targetId);
+      if (!r) return base;
+      const skin = skinsById.get(r.skinId);
+      return {
+        ...base,
+        title: skin ? `${skin.hero.name} · ${skin.skin.name}` : r.skinId,
+        body: r.comment ?? "",
+        authorName: r.authorName,
+        hidden: Boolean(r.hiddenAt),
+        deleted: !r.comment,
+        path: `/heroes/${r.hero}/skins`,
+      };
     }
     const card = cards.find((x) => x.id === g.targetId);
     if (!card) return base;

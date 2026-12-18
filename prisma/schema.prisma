@@ -813,6 +813,29 @@ model StreakReminder {
   updatedAt     DateTime @default(now())
 }
 
+// ── Skin reviews (src/lib/skin-reviews/) ──
+
+/// A member's verdict on a skin: a 1-5 rating, "worth it?" and an optional
+/// short comment, one per account and skin (`skinId`, the catalogue id).
+/// A moderator hides the comment only; the rating still counts.
+model SkinReview {
+  id         Int       @id @default(autoincrement())
+  skinId     String    @db.VarChar(16)
+  hero       String    @db.VarChar(40)
+  accountId  String    @db.VarChar(24)
+  authorName String    @db.VarChar(40)
+  rating     Int       @db.SmallInt
+  worthIt    Boolean
+  comment    String?   @db.VarChar(280)
+  hiddenAt   DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @default(now())
+
+  @@unique([skinId, accountId])
+  @@index([hero])
+  @@index([accountId])
+}
+
 // ── The weekly stats report (src/lib/admin/weekly-report*) ──
 
 /// The site's weekly stats report to a Discord webhook: one row, `id`

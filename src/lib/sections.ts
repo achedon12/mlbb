@@ -15,6 +15,7 @@ import {
   Gamepad2,
   Gem,
   Gift,
+  GraduationCap,
   Grid3x3,
   Hammer,
   HandHelping,
@@ -34,6 +35,7 @@ import {
   Scale,
   ScrollText,
   Sparkles,
+  Star,
   Swords,
   Timer,
   TrendingUp,
@@ -99,6 +101,7 @@ const COMPARE = e("/compare", "compare", Scale);
 const LORE = e("/lore", "lore", BookOpen);
 const SKINS = e("/skins", "skins", Palette);
 const SKINS_CALENDAR = e("/skins/calendar", "skinsCalendar", CalendarRange);
+const SKINS_TOP_RATED = e("/skins/top-rated", "skinsTopRated", Star);
 const EVENTS = e("/events", "events", CalendarDays);
 
 const TIER_LIST = e("/tier-list", "tierList", Trophy);
@@ -108,6 +111,7 @@ const MATCHUPS = e("/tools/matchups", "matchups", Grid3x3);
 const BUILDS = e("/builds", "communityBuilds", Library);
 
 const GUIDES = e("/guides", "guides", BookOpen);
+const BEGINNER = e("/guides/beginner", "beginnerGuide", GraduationCap);
 const MAP = e("/map", "mapGuide", MapIcon);
 const GAME_MODES = e("/game-modes", "gameModes", Gamepad2);
 const RANKS = e("/ranks", "ranks", Medal);
@@ -196,7 +200,7 @@ export const SECTIONS: Section[] = [
     match: ["/heroes", "/compare", "/lore", "/skins"],
     columns: [
       { key: "browse", entries: [HEROES, FREE_ROTATION, COMPARE, LORE], rows: [ROW_HERO_ROLES] },
-      { key: "skins", entries: [SKINS, SKINS_CALENDAR, EVENTS] },
+      { key: "skins", entries: [SKINS, SKINS_TOP_RATED, SKINS_CALENDAR, EVENTS] },
     ],
   },
   {
@@ -216,7 +220,7 @@ export const SECTIONS: Section[] = [
     hub: "/guides",
     match: ["/guides", "/map", "/game-modes", "/ranks", "/items", "/emblems", "/spells"],
     columns: [
-      { key: "learn", entries: [GUIDES, MAP, GAME_MODES, RANKS] },
+      { key: "learn", entries: [BEGINNER, GUIDES, MAP, GAME_MODES, RANKS] },
       { key: "database", entries: [ITEMS, EMBLEMS, SPELLS], rows: [ROW_EMBLEMS] },
     ],
   },

@@ -101,6 +101,7 @@ function fakeClient() {
     teammateCard: table(),
     moderationLog: table(),
     skinCollection: table(),
+    skinReview: table(),
     $transaction: async <T,>(work: (tx: unknown) => Promise<T>) => work(client),
   };
   return client;
@@ -109,7 +110,7 @@ function fakeClient() {
 let fake = fakeClient();
 vi.mock("@/lib/db", () => ({ databaseConfigured: () => true, db: () => fake }));
 
-const { linkAccounts, moderate, unlinkAccounts } = await import("@/lib/community/store");
+const { linkAccounts, moderate, reportTarget, unlinkAccounts } = await import("@/lib/community/store");
 const { isBanned } = await import("@/lib/community/constants");
 
 const NOW = Date.UTC(2026, 10, 15, 12);
@@ -134,6 +135,9 @@ describe("linkAccounts", () => {
     fake.moderationLog.insert({ action: "dismiss", kind: "thread", targetId: 7, accountId: "o".repeat(24) });
     fake.teammateCard.insert({ accountId: DISCORD.id });
     fake.skinCollection.insert({ accountId: DISCORD.id });
+    fake.skinReview.insert({ skinId: "1", accountId: DISCORD.id, rating: 5 });
+    fake.skinReview.insert({ skinId: "2", accountId: DISCORD.id, rating: 1 });
+    fake.skinReview.insert({ skinId: "2", accountId: GAME.id, rating: 4 });
     fake.communityReport.insert({ kind: "post", targetId: 4, reporterId: "o".repeat(24), authorId: DISCORD.id });
 
     expect(await linkAccounts(GAME, DISCORD, NOW)).toBe("ok");
@@ -144,7 +148,12 @@ describe("linkAccounts", () => {
     expect(fake.teammateCard.rows[0].accountId).toBe(GAME.id);
     expect(fake.skinCollection.rows[0].accountId).toBe(GAME.id);
     expect(fake.communityReport.rows[0].authorId).toBe(GAME.id);
-    for (const t of [fake.forumThread, fake.forumPost, fake.forumVote, fake.communityReport, fake.teammateCard, fake.moderationLog, fake.skinCollection]) {
+    // One review per account and skin: the game account's own review of a skin wins.
+    expect(fake.skinReview.rows.map((r) => [r.skinId, r.accountId, r.rating])).toEqual([
+      ["1", GAME.id, 5],
+      ["2", GAME.id, 4],
+    ]);
+    for (const t of [fake.forumThread, fake.forumPost, fake.forumVote, fake.communityReport, fake.teammateCard, fake.moderationLog, fake.skinCollection, fake.skinReview]) {
       expect(JSON.stringify(t.rows)).not.toContain(DISCORD.id);
     }
     expect(member(DISCORD.id).linkedTo).toBe(GAME.id);
@@ -278,5 +287,18 @@ describe("unlinkAccounts", () => {
     expect(await moderate({ action: "unban", accountId: DISCORD.id }, MOD, NOW)).toBe("ok");
     expect(isBanned(member(DISCORD.id) as never, NOW)).toBe(false);
     expect(isBanned(member(GAME.id) as never, NOW)).toBe(true);
+  });
+});
+
+describe("skin review moderation", () => {
+  it("hides and deletes a review even once its comment is gone, and refuses reports on it", async () => {
+    const id = fake.skinReview.insert({ skinId: "1", accountId: DISCORD.id, rating: 3, comment: null, hiddenAt: null }).id as number;
+
+    expect(await moderate({ action: "hide", kind: "review", id }, MOD, NOW)).toBe("ok");
+    expect(fake.skinReview.rows[0].hiddenAt).toEqual(new Date(NOW));
+    expect(await reportTarget({ kind: "review", id, reason: "spam" }, GAME, NOW)).toBe("unknown");
+
+    expect(await moderate({ action: "delete", kind: "review", id }, MOD, NOW)).toBe("ok");
+    expect(fake.skinReview.rows).toHaveLength(0);
   });
 });
