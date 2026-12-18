@@ -1,6 +1,6 @@
 /**
  * Runs once per server startup (Node runtime only): announces the latest patch (a data sync always
- * redeploys), and starts the bot chores, backups, live esports refresh and log retention.
+ * redeploys), and starts the bot chores, backups, live esports refresh, weekly report and log retention.
  */
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
@@ -15,6 +15,11 @@ export async function register() {
   if (process.env.DATABASE_URL) {
     const { startEsportsLive } = await import("@/lib/esports-live/runner");
     startEsportsLive();
+  }
+  // Needs the bot's session secret, which seals the webhook address.
+  if (process.env.DATABASE_URL && process.env.BOT_SESSION_SECRET) {
+    const { startWeeklyReport } = await import("@/lib/admin/weekly-report-server");
+    void startWeeklyReport().catch(() => undefined);
   }
   if (process.env.DATABASE_URL && (process.env.NODE_ENV === "production" || process.env.BACKUP_DIR)) {
     const { startBackups } = await import("@/lib/db-backup");

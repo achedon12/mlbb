@@ -74,13 +74,17 @@ export interface ExactGoldPuzzle {
   answer: string[];
 }
 
-export const GOLD_ATTEMPTS = 4;
+export const GOLD_ATTEMPTS = 5;
 export const GOLD_PICKS = 3;
 /** 0 is the answer. */
 export const goldGap = (p: ExactGoldPuzzle, picks: string[]) =>
   picks.reduce((n, slug) => n + (p.items.find((o) => o.slug === slug)?.price ?? 0), 0) - p.budget;
-export const goldRow = (p: ExactGoldPuzzle, attempts: string[][]) =>
-  attempts
-    .map((a) => goldGap(p, a))
-    .map((gap) => (gap === 0 ? "🟩" : gap > 0 ? "🔺" : "🔻"))
-    .join("");
+/** Items of the answer among the picks: with the gap, enough to reason it out within the attempts. */
+export const goldRight = (p: ExactGoldPuzzle, picks: string[]) => picks.filter((slug) => p.answer.includes(slug)).length;
+/** One row per attempt: its right items, then over or under. */
+export const goldRows = (p: ExactGoldPuzzle, attempts: string[][]) =>
+  attempts.map((a) => {
+    const right = goldRight(p, a);
+    const gap = goldGap(p, a);
+    return "🟩".repeat(right) + "⬛".repeat(Math.max(0, GOLD_PICKS - right)) + (gap === 0 ? "" : gap > 0 ? " 🔺" : " 🔻");
+  });

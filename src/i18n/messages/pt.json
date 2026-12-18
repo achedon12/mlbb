@@ -1426,7 +1426,7 @@
       },
       "exactGold": {
         "title": "Exact Gold: adivinhe o preço dos itens de Mobile Legends",
-        "description": "Ache os três itens de MLBB que custam exatamente o ouro do dia, com preços ocultos e quatro tentativas. Um minuto por dia para decorar os preços."
+        "description": "Ache os três itens de MLBB que custam exatamente o ouro do dia, com preços ocultos e cinco tentativas. Um minuto por dia para decorar os preços."
       },
       "games": {
         "title": "Jogos de Mobile Legends: 5 jogos diários grátis",
@@ -5825,9 +5825,9 @@
     "exactGold": {
       "lead": "Escolha três itens que custem exatamente o ouro do dia. Os preços estão ocultos: lembre-se deles ou deduza.",
       "rule1": "Toque em três itens e pague: o total precisa bater com o orçamento.",
-      "rule2": "Depois de cada tentativa, o jogo diz quanto ouro sobra ou falta.",
-      "rule3": "Você tem quatro tentativas e só um trio está certo.",
-      "rule4": "Os preços são os da loja do jogo; eles aparecem no fim.",
+      "rule2": "Depois de cada tentativa, o jogo diz quanto ouro sobra ou falta, e quantos dos três itens estão certos.",
+      "rule3": "Você tem cinco tentativas e só um trio está certo.",
+      "rule4": "Os preços são os da loja do jogo. O preço de um item já pago aparece no balcão; todos aparecem no fim.",
       "q1": "De onde vêm os preços dos itens?",
       "a1": "Da base de itens do MLBBDex, conferida toda semana. A partida do dia mantém seus preços mesmo se sair um patch.",
       "q2": "Alguma dica para acertar em menos tentativas?",
@@ -5843,6 +5843,7 @@
       "over": "{n} de ouro a mais",
       "under": "Faltam {n} de ouro",
       "exact": "Conta exata",
+      "right": "Itens certos: {n} de {max}",
       "attempts": "Suas tentativas",
       "won": "Conta exata!",
       "lost": "Acabaram as tentativas"
@@ -5859,7 +5860,42 @@
       "backingUp": "Backup em andamento…",
       "backedUp": "Backup concluído.",
       "backupBusy": "Um backup já está em andamento.",
-      "backupFailed": "O backup falhou: veja o log."
+      "backupFailed": "O backup falhou: veja o log.",
+      "report": {
+        "title": "Relatório semanal no Discord",
+        "lead": "Toda segunda-feira por volta das 8h (horário de Paris), os números da semana passada, comparados com os da semana anterior, vão para o webhook do Discord escolhido: audiência, páginas, jogos do dia, cliques para o Discord e servidores do bot. O relatório é escrito em francês.",
+        "saved": "Webhook salvo: …{tail}",
+        "none": "Nenhum webhook salvo.",
+        "url": "Endereço do webhook do Discord",
+        "replace": "Novo webhook (vazio: mantém o atual)",
+        "help": "O endereço que o Discord fornece (configurações do canal, Integrações, Webhooks). Ele é criptografado e nunca mais aparece por inteiro.",
+        "enabled": "Enviar o relatório toda segunda-feira",
+        "save": "Salvar",
+        "test": "Enviar um teste",
+        "send": "Enviar o relatório agora",
+        "clear": "Remover o webhook",
+        "busy": {
+          "save": "Salvando…",
+          "clear": "Removendo…",
+          "test": "Enviando o teste…",
+          "send": "Enviando o relatório…"
+        },
+        "done": {
+          "save": "Configurações salvas.",
+          "clear": "Webhook removido.",
+          "test": "Mensagem de teste enviada.",
+          "send": "Relatório enviado."
+        },
+        "errors": {
+          "invalid": "Este endereço não é um webhook do Discord.",
+          "missing": "Salve um webhook primeiro.",
+          "running": "Já há um envio em andamento.",
+          "failed": "O envio falhou: o último erro aparece acima depois de recarregar."
+        },
+        "lastWeek": "Última semana enviada (segunda-feira)",
+        "lastSent": "Último envio",
+        "lastError": "Último erro"
+      }
     },
     "admin": {
       "title": "Administração do site",
@@ -5877,7 +5913,8 @@
           "pages": "Páginas",
           "events": "Eventos",
           "api": "API pública",
-          "community": "Comunidade"
+          "community": "Comunidade",
+          "reports": "Relatório semanal"
         },
         "bot": {
           "overview": "Visão geral",
@@ -7930,8 +7967,23 @@
     "mlbbdleOne": "Outro enigma da MLBBdle hoje",
     "allDone": "Todos os jogos do dia terminaram. Vejo você amanhã !",
     "streak": "{n} dias seguidos nos jogos de hoje",
+    "streak1": "Sequência iniciada: volte amanhã para mantê-la",
     "game": "{game}: ainda não jogado hoje",
     "play": "Jogar"
+  },
+  "dailySummary": {
+    "title": "Seus jogos de hoje",
+    "count": "{n} de {max} jogos do dia feitos",
+    "streak": "Dias seguidos: {n}",
+    "best": "Recorde: {n}",
+    "noStreak": "Nenhuma sequência em andamento",
+    "hint": "A sequência avança em cada dia em que você termina pelo menos um dos jogos do dia, qualquer um.",
+    "share": "Compartilhar meu dia",
+    "copied": "Resumo copiado: cole onde quiser.",
+    "shared": "Resumo compartilhado.",
+    "error": "Não consegui copiar o resumo.",
+    "done": "feito",
+    "todo": "ainda não jogado"
   },
   "comeback": {
     "title": "Desde sua última visita, {date}",

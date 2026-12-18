@@ -3,6 +3,7 @@ import {
   Bot,
   CalendarCheck,
   FileText,
+  FileBarChart,
   Globe,
   LayoutDashboard,
   Megaphone,
@@ -45,6 +46,7 @@ const NAV = {
     { key: "events", href: "/account/admin/events", icon: MousePointerClick },
     { key: "api", href: "/account/admin/api", icon: Webhook },
     { key: "community", href: "/account/admin/community", icon: Users },
+    { key: "reports", href: "/account/admin/reports", icon: FileBarChart },
   ],
   bot: [
     { key: "overview", href: "/bot/admin", icon: Activity },

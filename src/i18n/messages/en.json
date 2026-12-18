@@ -1426,7 +1426,7 @@
       },
       "exactGold": {
         "title": "Exact Gold: the Mobile Legends item price game",
-        "description": "Find the three MLBB items that cost exactly the day's gold, prices hidden, in four tries. A one-minute daily game to learn Mobile Legends item prices."
+        "description": "Find the three MLBB items that cost exactly the day's gold, prices hidden, in five tries. A one-minute daily game to learn Mobile Legends item prices."
       },
       "games": {
         "title": "Mobile Legends games: 5 free daily MLBB games",
@@ -5825,9 +5825,9 @@
     "exactGold": {
       "lead": "Choose three items that cost exactly the day's gold. Prices are hidden: remember them, or work them out.",
       "rule1": "Tap three items, then pay: their total must land exactly on the budget.",
-      "rule2": "After each try, the game tells how much gold you are over or short.",
-      "rule3": "You have four tries, and only one trio is right.",
-      "rule4": "Prices are those of the in-game shop; they are shown at the end.",
+      "rule2": "After each try, the game tells how much gold you are over or short, and how many of the three items are right.",
+      "rule3": "You have five tries, and only one trio is right.",
+      "rule4": "Prices are those of the in-game shop. An item's price shows on the counter once you have paid for it; all of them show at the end.",
       "q1": "Where do the item prices come from?",
       "a1": "From the MLBBDex item database, checked every week. The day's game keeps its prices even if a patch lands in the meantime.",
       "q2": "Any tip to find it in fewer tries?",
@@ -5843,6 +5843,7 @@
       "over": "{n} gold over",
       "under": "{n} gold short",
       "exact": "Exact amount",
+      "right": "Right items: {n} of {max}",
       "attempts": "Your tries",
       "won": "Exact amount!",
       "lost": "Out of tries"
@@ -5859,7 +5860,42 @@
       "backingUp": "Backup in progress…",
       "backedUp": "Backup complete.",
       "backupBusy": "A backup is already running.",
-      "backupFailed": "The backup failed: see the log."
+      "backupFailed": "The backup failed: see the log.",
+      "report": {
+        "title": "Weekly report on Discord",
+        "lead": "Every Monday around 8 am (Paris time), last week's figures, compared with the week before, go to the chosen Discord webhook: audience, pages, daily games, clicks to the Discord and the bot's servers. The report is written in French.",
+        "saved": "Saved webhook: …{tail}",
+        "none": "No webhook saved.",
+        "url": "Discord webhook address",
+        "replace": "New webhook (empty: the current one is kept)",
+        "help": "The address Discord gives (channel settings, Integrations, Webhooks). It is encrypted and never shown in full again.",
+        "enabled": "Send the report every Monday",
+        "save": "Save",
+        "test": "Send a test",
+        "send": "Send the report now",
+        "clear": "Remove the webhook",
+        "busy": {
+          "save": "Saving…",
+          "clear": "Removing…",
+          "test": "Sending the test…",
+          "send": "Sending the report…"
+        },
+        "done": {
+          "save": "Settings saved.",
+          "clear": "Webhook removed.",
+          "test": "Test message sent.",
+          "send": "Report sent."
+        },
+        "errors": {
+          "invalid": "This address is not a Discord webhook.",
+          "missing": "Save a webhook first.",
+          "running": "A send is already in progress.",
+          "failed": "The send failed: the last error shows above after a reload."
+        },
+        "lastWeek": "Last week sent (Monday)",
+        "lastSent": "Last sent",
+        "lastError": "Last error"
+      }
     },
     "admin": {
       "title": "Site administration",
@@ -5877,7 +5913,8 @@
           "pages": "Pages",
           "events": "Events",
           "api": "Public API",
-          "community": "Community"
+          "community": "Community",
+          "reports": "Weekly report"
         },
         "bot": {
           "overview": "Overview",
@@ -7930,8 +7967,23 @@
     "mlbbdleOne": "Another MLBBdle riddle today",
     "allDone": "All the games of the day are done. See you tomorrow !",
     "streak": "{n} days in a row on today's games",
+    "streak1": "Streak started: come back tomorrow to keep it going",
     "game": "{game}: not played yet today",
     "play": "Play"
+  },
+  "dailySummary": {
+    "title": "Your games today",
+    "count": "{n} of {max} daily games done",
+    "streak": "Day streak: {n}",
+    "best": "Best: {n}",
+    "noStreak": "No streak going",
+    "hint": "The streak grows on every day you finish at least one of the daily games, any of them.",
+    "share": "Share my day",
+    "copied": "Summary copied: paste it wherever you like.",
+    "shared": "Summary shared.",
+    "error": "I couldn't copy the summary.",
+    "done": "done",
+    "todo": "not played yet"
   },
   "comeback": {
     "title": "Since your last visit, {date}",

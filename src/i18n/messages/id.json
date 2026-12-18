@@ -1426,7 +1426,7 @@
       },
       "exactGold": {
         "title": "Exact Gold: tebak harga item Mobile Legends",
-        "description": "Temukan tiga item MLBB yang harganya pas dengan gold hari ini, harga disembunyikan, empat percobaan. Satu menit sehari untuk hafal harga item."
+        "description": "Temukan tiga item MLBB yang harganya pas dengan gold hari ini, harga disembunyikan, lima percobaan. Satu menit sehari untuk hafal harga item."
       },
       "games": {
         "title": "Game Mobile Legends: 5 game harian gratis",
@@ -5825,9 +5825,9 @@
     "exactGold": {
       "lead": "Pilih tiga item yang harganya pas dengan gold hari ini. Harga disembunyikan: ingat-ingat, atau simpulkan sendiri.",
       "rule1": "Ketuk tiga item, lalu bayar: totalnya harus tepat sama dengan anggaran.",
-      "rule2": "Setelah setiap percobaan, game memberi tahu kelebihan atau kekurangan gold.",
-      "rule3": "Kamu punya empat percobaan, dan hanya satu trio yang benar.",
-      "rule4": "Harga mengikuti toko di dalam game; ditampilkan di akhir.",
+      "rule2": "Setelah setiap percobaan, game memberi tahu kelebihan atau kekurangan gold, dan berapa dari tiga item yang benar.",
+      "rule3": "Kamu punya lima percobaan, dan hanya satu trio yang benar.",
+      "rule4": "Harga mengikuti toko di dalam game. Harga item yang sudah dibayar muncul di etalase; semuanya ditampilkan di akhir.",
       "q1": "Dari mana harga itemnya?",
       "a1": "Dari database item MLBBDex yang dicek setiap minggu. Game hari ini tetap memakai harganya walau ada patch baru.",
       "q2": "Ada tips agar lebih cepat ketemu?",
@@ -5843,6 +5843,7 @@
       "over": "Kelebihan {n} gold",
       "under": "Kurang {n} gold",
       "exact": "Jumlah pas",
+      "right": "Item benar: {n} dari {max}",
       "attempts": "Percobaanmu",
       "won": "Jumlah pas!",
       "lost": "Percobaan habis"
@@ -5859,7 +5860,42 @@
       "backingUp": "Pencadangan sedang berlangsung...",
       "backedUp": "Pencadangan selesai.",
       "backupBusy": "Pencadangan sedang berlangsung.",
-      "backupFailed": "Pencadangan gagal: lihat log."
+      "backupFailed": "Pencadangan gagal: lihat log.",
+      "report": {
+        "title": "Laporan mingguan di Discord",
+        "lead": "Setiap Senin sekitar pukul 08.00 (waktu Paris), angka minggu lalu, dibandingkan dengan minggu sebelumnya, dikirim ke webhook Discord yang dipilih: audiens, halaman, game harian, klik ke Discord, dan server bot. Laporan ditulis dalam bahasa Prancis.",
+        "saved": "Webhook tersimpan: …{tail}",
+        "none": "Belum ada webhook tersimpan.",
+        "url": "Alamat webhook Discord",
+        "replace": "Webhook baru (kosong: yang sekarang tetap dipakai)",
+        "help": "Alamat dari Discord (pengaturan channel, Integrasi, Webhook). Alamat ini dienkripsi dan tidak pernah ditampilkan utuh lagi.",
+        "enabled": "Kirim laporan setiap Senin",
+        "save": "Simpan",
+        "test": "Kirim tes",
+        "send": "Kirim laporan sekarang",
+        "clear": "Hapus webhook",
+        "busy": {
+          "save": "Menyimpan…",
+          "clear": "Menghapus…",
+          "test": "Mengirim tes…",
+          "send": "Mengirim laporan…"
+        },
+        "done": {
+          "save": "Pengaturan disimpan.",
+          "clear": "Webhook dihapus.",
+          "test": "Pesan tes terkirim.",
+          "send": "Laporan terkirim."
+        },
+        "errors": {
+          "invalid": "Alamat ini bukan webhook Discord.",
+          "missing": "Simpan webhook terlebih dahulu.",
+          "running": "Pengiriman sedang berlangsung.",
+          "failed": "Pengiriman gagal: error terakhir muncul di atas setelah dimuat ulang."
+        },
+        "lastWeek": "Minggu terakhir terkirim (Senin)",
+        "lastSent": "Terakhir dikirim",
+        "lastError": "Error terakhir"
+      }
     },
     "admin": {
       "title": "Administrasi situs",
@@ -5877,7 +5913,8 @@
           "pages": "Halaman",
           "events": "Acara",
           "api": "API Publik",
-          "community": "Komunitas"
+          "community": "Komunitas",
+          "reports": "Laporan mingguan"
         },
         "bot": {
           "overview": "Ringkasan",
@@ -7930,8 +7967,23 @@
     "mlbbdleOne": "Satu lagi teka-teki MLBBdle hari ini",
     "allDone": "Semua pertandingan hari ini telah selesai. Sampai jumpa besok!",
     "streak": "{n} hari berturut-turut pada pertandingan hari ini",
+    "streak1": "Streak dimulai: kembali besok untuk melanjutkannya",
     "game": "{game}: belum dimainkan hari ini",
     "play": "Main"
+  },
+  "dailySummary": {
+    "title": "Game kamu hari ini",
+    "count": "{n} dari {max} game harian selesai",
+    "streak": "Hari beruntun: {n}",
+    "best": "Rekor: {n}",
+    "noStreak": "Belum ada streak berjalan",
+    "hint": "Streak bertambah setiap hari kamu menyelesaikan setidaknya satu game harian, yang mana saja.",
+    "share": "Bagikan hariku",
+    "copied": "Ringkasan disalin: tempel di mana saja.",
+    "shared": "Ringkasan dibagikan.",
+    "error": "Ringkasan tidak bisa disalin.",
+    "done": "selesai",
+    "todo": "belum dimainkan"
   },
   "comeback": {
     "title": "Sejak kunjungan terakhir Anda, {date}",
