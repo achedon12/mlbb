@@ -118,6 +118,7 @@ ${FILTERS_ROLE.map(filterLine).join("\n")}
 - [Draft assistant](${link("/draft")}), [hero comparison](${link("/compare")}), [matchup matrix](${link("/tools/matchups")}) and [team analyzer](${link("/tools/team")}).
 - [Win-rate calculator](${link("/tools/win-rate")}), [server time, reset times by country and ranked season schedule](${link("/tools/server-time")}), [tier list maker](${link("/tools/tier-list-maker")}) and [strategy planner](${link("/tools/strategy-planner")}).
 - [Build simulator](${link("/tools/build")}) and [damage calculator](${link("/tools/damage-calculator")}): stats of an equipped hero, and what a hit deals after defense and penetration.
+- [Counter build](${link("/tools/counter-build")}): item, spell and talent adjustments against a chosen enemy lineup (healers, damage mix, crowd control, tanks).
 - [Collection value](${link("/tools/collection")}) and [account value estimator](${link("/tools/account-value")}): what a collection cost at shop prices, and an indicative, clearly approximate account estimate in USD, EUR, PHP, IDR and MYR.
 - [Nickname generator](${link("/tools/nickname")}), [draw odds calculator](${link("/tools/draw-calculator")}) and [all tools](${link("/tools")}).
 - [Daily quiz](${link("/quiz")}) and [MLBBdle](${link("/mlbbdle")}): daily hero-guessing games. [All daily games](${link("/games")}).

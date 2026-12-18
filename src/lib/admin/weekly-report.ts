@@ -93,10 +93,13 @@ export interface WeekFigures {
 }
 
 /** Most viewed pages, and those that lost the most views (a page off the current list counts zero). */
+const OTHERS = / - Others$/;
+
 export function pageChanges(now: { path: string; views: number }[], before: { path: string; views: number }[], top = 5, drops = 3, floor = 20) {
   const fold = (rows: { path: string; views: number }[]) => {
     const out = new Map<string, number>();
-    for (const r of rows) out.set(r.path, (out.get(r.path) ?? 0) + r.views);
+    // Matomo folds the long tail of a folder into "<folder> - Others": not a page.
+    for (const r of rows) if (!OTHERS.test(r.path)) out.set(r.path, (out.get(r.path) ?? 0) + r.views);
     return out;
   };
   const current = fold(now);

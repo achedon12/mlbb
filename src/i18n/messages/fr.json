@@ -299,6 +299,10 @@
     "beginnerGuide": {
       "label": "Guide débutant",
       "desc": "Bien débuter sur MLBB en 5 étapes"
+    },
+    "counterBuild": {
+      "label": "Build contre l'équipe adverse",
+      "desc": "Les objets à adapter aux ennemis"
     }
   },
   "account": {
@@ -428,6 +432,7 @@
         "trend": "Évolution sur {n} jours",
         "trendIntro": "Taux quotidiens mesurés sur les parties classées, au rang choisi en haut de la fiche.",
         "measure": "Taux",
+        "measureHistory": "Taux sur tout l'historique",
         "measures": {
           "win": "Victoire",
           "ban": "Ban",
@@ -473,7 +478,15 @@
           "empty": "Pas encore assez de recul : il faut au moins {n} jours mesurés de part et d'autre d'un patch, et l'historique de ce site commence le {date}.",
           "emptyNoHistory": "Pas encore d'historique pour mesurer l'effet des patchs sur {name}."
         },
-        "feed": "Suivre en RSS"
+        "feed": "Suivre en RSS",
+        "historyLabel": "{measure} sur tout l'historique",
+        "byPatch": "Patch par patch",
+        "byPatchIntro": "Taux moyens de {name} sous chaque patch couvert par l'historique ; les patchs qui l'ont modifié sont marqués.",
+        "byPatchCaption": "Taux moyens de {name} par patch",
+        "patch": "Patch",
+        "dates": "Période",
+        "changed": "Modifié",
+        "weeklyNote": "Période reconstituée en partie à partir de moyennes hebdomadaires."
       },
       "teammates": "Meilleurs coéquipiers",
       "teammatesIntro": "Les alliés avec lesquels {name} gagne le plus, en points de taux de victoire au-dessus de sa moyenne.",
@@ -517,7 +530,9 @@
         "build": "Le build le plus joué sur {name}, tous rangs confondus : {items}.",
         "buildEmblem": "Le build le plus joué sur {name}, tous rangs confondus : {items}, avec l'emblème {emblem}."
       },
-      "nextTitle": "À voir aussi sur {name}"
+      "nextTitle": "À voir aussi sur {name}",
+      "counterBuild": "Face à des soigneurs, des tanks ou beaucoup de contrôles ?",
+      "counterBuildLink": "Adapter le build de {name} à l'équipe adverse"
     },
     "items": {
       "title": "Objets",
@@ -593,7 +608,8 @@
         "sources": "Sources",
         "sourceRef": "Source : {site}, {page}"
       },
-      "methodTitle": "Méthode et sources"
+      "methodTitle": "Méthode et sources",
+      "counterBuildLink": "Build contre l'équipe adverse"
     },
     "compare": {
       "title": "Comparateur",
@@ -1431,6 +1447,10 @@
       "games": {
         "title": "Jeux Mobile Legends : 5 jeux quotidiens gratuits",
         "description": "Cinq jeux MLBB gratuits dans le navigateur : MLBBdle, quiz, grille Pick & Ban, L'espion et Bourse pleine. De nouveaux défis chaque jour, sans inscription."
+      },
+      "counterBuild": {
+        "title": "Build MLBB contre l'équipe adverse : anti-soin, défense, pénétration",
+        "description": "Choisissez votre héros et jusqu'à 5 ennemis : objets anti-soin, défense physique ou magique, pénétration, sorts et talents à adapter, chaque conseil expliqué. Pour les {n} héros de Mobile Legends."
       }
     },
     "sources": {
@@ -3169,7 +3189,14 @@
         "winRate": "Victoires en pro",
         "ranked": "Victoires en classé",
         "rankedDetail": "présence en classé {value}",
-        "link": "Méta pro et tournois"
+        "link": "Méta pro et tournois",
+        "teams": "Équipes qui le choisissent",
+        "players": "Joueurs",
+        "games": "Dernières parties pro",
+        "win": "Victoire",
+        "loss": "Défaite",
+        "versus": "contre",
+        "noBuilds": "Liquipedia ne relève ni objets, ni emblèmes, ni sorts dans les matchs pro de Mobile Legends : seuls les choix, bans et résultats sont montrés ici."
       },
       "nav": {
         "label": "Sections du tournoi",
@@ -3418,7 +3445,10 @@
         "shareIntro": "L'adresse contient les bans, les picks et les réglages : la draft se rouvre telle quelle.",
         "address": "Adresse de la draft",
         "newDraft": "Nouvelle draft",
-        "lanes": "Lanes"
+        "lanes": "Lanes",
+        "counterBuild": "Adapter les builds",
+        "counterBuildIntro": "Les objets à ajuster pour chaque héros face à l'équipe d'en face.",
+        "counterBuildHero": "Build de {name}"
       },
       "boardLabel": "Plateau de la draft",
       "explainToggle": "Choix expliqués ({n})",
@@ -6195,6 +6225,63 @@
       "commentLabel": "Commentaire (facultatif, {max} caractères au plus)",
       "send": "Enregistrer",
       "remove": "Retirer mon vote"
+    },
+    "counterBuild": {
+      "title": "Build contre l'équipe adverse",
+      "lead": "Votre héros, la composition ennemie, et les ajustements de build qui en découlent : anti-soin contre les soigneurs, défense selon les dégâts adverses, pénétration contre les tanks. Chaque conseil dit pourquoi.",
+      "methodTitle": "Comment c'est calculé",
+      "method1": "Des règles fixes, appliquées aux fiches des héros synchronisées depuis le wiki : type de dégâts, rôles, spécialités, note de résistance et textes des compétences. Un conseil n'apparaît que lorsque la composition le justifie :",
+      "ruleHeal": "au moins {n} ennemis qui se soignent (spécialité Regen, ou soins dans deux compétences) : un objet anti-soin adapté à vos dégâts (Dominance Ice pour un tank) ;",
+      "ruleDamage": "au moins {n} ennemis à dégâts physiques, ou magiques, tanks mis à part (un héros mixte compte pour moitié de chaque côté) : un objet de défense et des bottes du même type ;",
+      "ruleBasicAttack": "au moins {n} tireurs : un objet contre les attaques de base et les coups critiques ;",
+      "ruleControl": "au moins {n} héros à contrôle (spécialité, ou contrôles durs dans deux compétences) : des bottes qui réduisent les contrôles, et Purify si votre rôle s'y prête ;",
+      "ruleTanky": "au moins {n} héros résistants (tanks, ou résistance notée 8 sur 10 ou plus) : de la pénétration, sauf pour un tank ;",
+      "ruleBurst": "au moins {n} assassins ou héros à dégâts explosifs : un objet de survie pour un héros fragile, un talent défensif pour un tank.",
+      "method2": "Ce sont des ajustements à glisser dans votre build habituel, pas un build complet : gardez les objets clés de votre héros et remplacez un objet de fin de partie ou les bottes. Un objet retiré du jeu n'est jamais proposé.",
+      "dataOn": "Héros et objets au {date}, patch {v}.",
+      "itemsLink": "Tous les objets",
+      "draftLink": "Assistant de draft",
+      "matchupsLink": "Matrice des matchups"
+    },
+    "counterBuildUI": {
+      "hero": "Votre héros",
+      "heroDesc": "Ses dégâts et son rôle orientent le choix des objets.",
+      "chooseHero": "Choisir votre héros",
+      "enemies": "Équipe adverse",
+      "enemiesDesc": "Jusqu'à {max} héros ({n}/{max}).",
+      "addEnemy": "Ajouter un ennemi",
+      "copy": "Copier le lien",
+      "linkCopied": "Lien copié",
+      "copyFailed": "Copie impossible",
+      "lineup": "La composition ennemie",
+      "traits": {
+        "physical": "Dégâts physiques",
+        "magic": "Dégâts magiques",
+        "heals": "Soins",
+        "control": "Contrôles",
+        "durable": "Résistants",
+        "burst": "Explosifs"
+      },
+      "adviceTitle": "Ajustements conseillés",
+      "intro": "Choisissez votre héros et au moins un ennemi : les ajustements apparaissent ici, chacun avec sa raison.",
+      "none": "Rien de particulier contre cette composition : le build habituel de {name} convient.",
+      "kind": {
+        "item": "Objet",
+        "spell": "Sort de combat",
+        "talent": "Talent d'emblème"
+      },
+      "reason": {
+        "heal": "{n} ennemis se soignent ({names})",
+        "physical": "{n} ennemis à dégâts physiques ({names})",
+        "magic": "{n} ennemis à dégâts magiques ({names})",
+        "mixed": "Dégâts mixtes en face ({names})",
+        "basicAttack": "{n} tireurs ({names})",
+        "control": "{n} héros à contrôle ({names})",
+        "tanky": "{n} héros résistants ({names})",
+        "burst": "{n} héros explosifs ({names})"
+      },
+      "heroBuilds": "Builds de {name}",
+      "simulator": "Tester dans le simulateur de build"
     }
   },
   "modeSheet": {

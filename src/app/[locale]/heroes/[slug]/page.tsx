@@ -28,6 +28,7 @@ import { HeroAdjustmentsDeferred, HeroStatisticsDeferred } from "@/components/he
 import { NextPatch } from "@/components/next-patch";
 import { HeroProStats } from "@/components/hero-pro-stats";
 import { durationOf, historyOf, trendsOf } from "@/lib/evolution";
+import { counterBuildPath } from "@/lib/counter-build";
 import { Tabs } from "@/components/tabs";
 import { ScrollDepth } from "@/components/scroll-depth";
 import { HeroFeedLink } from "@/components/hero-feed-link";
@@ -857,6 +858,15 @@ export default async function HeroPage({ params }: Params) {
               label: t("pages.heroDetail.tab.builds"),
               content: hasBuilds || analysis ? (
                 <div className="space-y-10">
+                  <p className="text-sm text-chalk-300">
+                    {t("pages.heroDetail.counterBuild")}{" "}
+                    <Link
+                      href={counterBuildPath({ hero: h.slug, enemies: countersAll?.weak.map((c) => c.slug).slice(0, 5) })}
+                      className="font-semibold text-gold-400 transition-colors hover:text-gold-500"
+                    >
+                      {t("pages.heroDetail.counterBuildLink", { name: h.name })} →
+                    </Link>
+                  </p>
                   {hasBuilds && (
                     <section>
                       <BuildsByRank builds={packBuilds(buildsShown, guidesShown)} />

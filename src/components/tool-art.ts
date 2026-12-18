@@ -14,6 +14,7 @@ export const TOOL_ART: Record<string, { hero: string; dex: DexPose }> = {
   "/compare": { hero: "gusion", dex: "reflexion" },
   "/tools/build": { hero: "granger", dex: "idee" },
   "/tools/damage-calculator": { hero: "claude", dex: "reflexion" },
+  "/tools/counter-build": { hero: "uranus", dex: "idee" },
   "/tools/tier-list-maker": { hero: "lunox", dex: "pointe" },
   "/tools/collection": { hero: "freya", dex: "victoire" },
   "/tools/account-value": { hero: "harith", dex: "joie" },

@@ -299,6 +299,10 @@
     "beginnerGuide": {
       "label": "Guia para iniciantes",
       "desc": "Comece no MLBB em 5 passos"
+    },
+    "counterBuild": {
+      "label": "Build contra o time inimigo",
+      "desc": "Itens para adaptar aos inimigos"
     }
   },
   "account": {
@@ -428,6 +432,7 @@
         "trend": "Últimos {n} dias",
         "trendIntro": "Taxas diárias medidas em partidas ranqueadas, no elo escolhido no topo da página.",
         "measure": "Taxa",
+        "measureHistory": "Taxa em todo o histórico",
         "measures": {
           "win": "Vitória",
           "ban": "Ban",
@@ -473,7 +478,15 @@
           "empty": "Ainda não há distanciamento suficiente: são necessários pelo menos {n} dias medidos de cada lado de um patch, e o histórico deste site começa em {date}.",
           "emptyNoHistory": "Ainda não há histórico para medir o efeito dos patches em {name}."
         },
-        "feed": "Seguir via RSS"
+        "feed": "Seguir via RSS",
+        "historyLabel": "{measure} em todo o histórico",
+        "byPatch": "Patch a patch",
+        "byPatchIntro": "Taxas médias de {name} em cada patch coberto pelo histórico; os patches que o modificaram estão marcados.",
+        "byPatchCaption": "Taxas médias de {name} por patch",
+        "patch": "Patch",
+        "dates": "Período",
+        "changed": "Modificado",
+        "weeklyNote": "Período reconstruído em parte a partir de médias semanais."
       },
       "teammates": "Melhores parceiros",
       "teammatesIntro": "Os aliados com quem {name} mais vence, em pontos de taxa de vitória acima da média.",
@@ -517,7 +530,9 @@
         "build": "A versão mais jogada é {name}, todas as classificações combinadas: {items}.",
         "buildEmblem": "O mais jogado é baseado em {name}, todas as classificações combinadas: {items}, com o emblema {emblem}."
       },
-      "nextTitle": "Mais sobre {name}"
+      "nextTitle": "Mais sobre {name}",
+      "counterBuild": "Contra curandeiros, tanques ou muito controle?",
+      "counterBuildLink": "Adaptar a build de {name} ao time inimigo"
     },
     "items": {
       "title": "Itens",
@@ -593,7 +608,8 @@
         "sources": "Fontes",
         "sourceRef": "Fonte: {site}, {page}"
       },
-      "methodTitle": "Método e fontes"
+      "methodTitle": "Método e fontes",
+      "counterBuildLink": "Build contra o time inimigo"
     },
     "compare": {
       "title": "Comparador",
@@ -1431,6 +1447,10 @@
       "games": {
         "title": "Jogos de Mobile Legends: 5 jogos diários grátis",
         "description": "Cinco jogos MLBB grátis no navegador: MLBBdle, o quiz, a grade Pick & Ban, Draft Spy e Exact Gold. Desafios novos todo dia, sem cadastro."
+      },
+      "counterBuild": {
+        "title": "Build de MLBB contra o time inimigo: anticura, defesa, penetração",
+        "description": "Escolha seu herói e até 5 inimigos: itens anticura, defesa física ou mágica, penetração, feitiços e talentos para adaptar, cada dica explicada. Para os {n} heróis de Mobile Legends."
       }
     },
     "sources": {
@@ -3169,7 +3189,14 @@
         "winRate": "Taxa de vitória no pro",
         "ranked": "Taxa de vitória na ranqueada",
         "rankedDetail": "presença na ranqueada {value}",
-        "link": "Meta pro e torneios"
+        "link": "Meta pro e torneios",
+        "teams": "Times que o escolhem",
+        "players": "Jogadores",
+        "games": "Últimas partidas pro",
+        "win": "Vitória",
+        "loss": "Derrota",
+        "versus": "contra",
+        "noBuilds": "A Liquipedia não registra itens, emblemas nem feitiços nas partidas pro de Mobile Legends: aqui aparecem só picks, bans e resultados."
       },
       "nav": {
         "label": "Seções do torneio",
@@ -3418,7 +3445,10 @@
         "shareIntro": "O endereço guarda os bans, os picks e as configurações: o draft reabre exatamente como está.",
         "address": "Endereço do draft",
         "newDraft": "Novo draft",
-        "lanes": "Lanes"
+        "lanes": "Lanes",
+        "counterBuild": "Adaptar as builds",
+        "counterBuildIntro": "Os itens a ajustar para cada herói contra o outro time.",
+        "counterBuildHero": "Build de {name}"
       },
       "boardLabel": "Painel do draft",
       "explainToggle": "Escolhas explicadas ({n})",
@@ -6195,6 +6225,63 @@
       "commentLabel": "Comentário (opcional, até {max} caracteres)",
       "send": "Salvar",
       "remove": "Remover meu voto"
+    },
+    "counterBuild": {
+      "title": "Build contra o time inimigo",
+      "lead": "Seu herói, a formação inimiga e os ajustes de build que vêm daí: anticura contra quem cura, defesa conforme o dano deles, penetração contra tanques. Cada dica diz o porquê.",
+      "methodTitle": "Como é calculado",
+      "method1": "Regras fixas, aplicadas às fichas dos heróis sincronizadas da wiki: tipo de dano, funções, especialidades, nota de resistência e textos das habilidades. Uma dica só aparece quando a formação justifica:",
+      "ruleHeal": "pelo menos {n} inimigos que se curam (especialidade Regen, ou cura em duas habilidades): um item anticura de acordo com seu dano (Dominance Ice para um tanque);",
+      "ruleDamage": "pelo menos {n} inimigos de dano físico, ou mágico, sem contar tanques (um herói de dano misto conta metade de cada lado): um item de defesa e botas do mesmo tipo;",
+      "ruleBasicAttack": "pelo menos {n} atiradores: um item contra ataques básicos e acertos críticos;",
+      "ruleControl": "pelo menos {n} heróis de controle (especialidade, ou controle forte em duas habilidades): botas que reduzem o controle, e Purify se sua função combinar;",
+      "ruleTanky": "pelo menos {n} heróis resistentes (tanques, ou resistência de 8 em 10 ou mais): penetração, exceto para um tanque;",
+      "ruleBurst": "pelo menos {n} assassinos ou heróis de dano explosivo: um item de sobrevivência para um herói frágil, um talento defensivo para um tanque.",
+      "method2": "São ajustes para encaixar na sua build de sempre, não uma build completa: mantenha os itens principais do herói e troque um item final ou as botas. Um item removido do jogo nunca é sugerido.",
+      "dataOn": "Heróis e itens em {date}, patch {v}.",
+      "itemsLink": "Todos os itens",
+      "draftLink": "Assistente de draft",
+      "matchupsLink": "Matriz de confrontos"
+    },
+    "counterBuildUI": {
+      "hero": "Seu herói",
+      "heroDesc": "O dano e a função dele orientam a escolha dos itens.",
+      "chooseHero": "Escolher seu herói",
+      "enemies": "Time inimigo",
+      "enemiesDesc": "Até {max} heróis ({n}/{max}).",
+      "addEnemy": "Adicionar um inimigo",
+      "copy": "Copiar link",
+      "linkCopied": "Link copiado",
+      "copyFailed": "Não foi possível copiar",
+      "lineup": "A formação inimiga",
+      "traits": {
+        "physical": "Dano físico",
+        "magic": "Dano mágico",
+        "heals": "Cura",
+        "control": "Controle",
+        "durable": "Resistentes",
+        "burst": "Explosivos"
+      },
+      "adviceTitle": "Ajustes sugeridos",
+      "intro": "Escolha seu herói e pelo menos um inimigo: os ajustes aparecem aqui, cada um com o motivo.",
+      "none": "Nada de especial contra esta formação: a build de sempre de {name} serve.",
+      "kind": {
+        "item": "Item",
+        "spell": "Feitiço de batalha",
+        "talent": "Talento de emblema"
+      },
+      "reason": {
+        "heal": "{n} inimigos se curam ({names})",
+        "physical": "{n} inimigos de dano físico ({names})",
+        "magic": "{n} inimigos de dano mágico ({names})",
+        "mixed": "Dano misto do outro lado ({names})",
+        "basicAttack": "{n} atiradores ({names})",
+        "control": "{n} heróis de controle ({names})",
+        "tanky": "{n} heróis resistentes ({names})",
+        "burst": "{n} heróis explosivos ({names})"
+      },
+      "heroBuilds": "Builds de {name}",
+      "simulator": "Testar no simulador de build"
     }
   },
   "modeSheet": {
