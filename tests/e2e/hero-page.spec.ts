@@ -3,6 +3,15 @@ import type { Page } from "@playwright/test";
 import { analyses } from "../../src/data/heroes";
 import { expect, test } from "./visitor";
 
+/** A hero with no counters, allies or builds at all in the synced statistics, if any. */
+function unmeasuredHero(): string | undefined {
+  const stats = JSON.parse(readFileSync("src/data/game/statistics.json", "utf8")) as Record<string, Record<string, unknown>>;
+  const heroes = JSON.parse(readFileSync("src/data/game/heroes.json", "utf8")) as { slug: string }[];
+  const filled = (value: unknown): boolean =>
+    Array.isArray(value) ? value.length > 0 : typeof value === "object" && value !== null ? Object.values(value).some(filled) : value != null;
+  return heroes.map((h) => h.slug).find((slug) => !filled(stats.counters?.[slug]) && !filled(stats.teammates?.[slug]) && !filled(stats.builds?.[slug]));
+}
+
 const tabs = (page: Page) => page.getByRole("tablist", { name: /sections de la fiche/i });
 const tab = (page: Page, name: RegExp) => tabs(page).getByRole("tab", { name });
 const openPanel = (page: Page) => page.getByRole("tabpanel").filter({ visible: true });
@@ -464,7 +473,10 @@ test.describe("on a small phone, the first screen", () => {
   });
 
   test("of a hero not measured yet says so instead of empty boxes", async ({ page }) => {
-    await page.goto("/fr/heroes/dori");
+    // A new hero is unmeasured for a few days only: the test follows the data instead of naming one.
+    const slug = unmeasuredHero();
+    test.skip(!slug, "every hero has ranked figures in this data");
+    await page.goto(`/fr/heroes/${slug}`);
     await expect(glance(page)).toBeVisible();
     await expect(glance(page)).toContainText(/pas encore assez de parties class[ée]es/i);
     await expect(glance(page).getByRole("link", { name: /build le plus jou[ée]|contr[ée] par|meilleurs alli[ée]s/i })).toHaveCount(0);
