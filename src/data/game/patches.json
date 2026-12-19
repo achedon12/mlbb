@@ -1,11 +1,11 @@
 {
   "list": [
     {
-      "date": "2026-12-16",
-      "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.38",
       "version": "2.2.38",
-      "title": "Patch 2.2.38",
-      "link": "https://liquipedia.net/mobilelegends/Patch_2.2.38"
+      "title": "Patch Notes 2.2.38",
+      "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.38",
+      "date": "2026-12-18",
+      "liquipedia": null
     },
     {
       "version": "2.2.32",
@@ -295,25 +295,25 @@
       "link": "https://liquipedia.net/mobilelegends/Patch_1.9.06B"
     },
     {
-      "date": "2024-07-31",
-      "liquipedia": "https://liquipedia.net/mobilelegends/Patch_1.9.06",
       "version": "1.9.06",
-      "title": "Patch 1.9.06",
-      "link": "https://liquipedia.net/mobilelegends/Patch_1.9.06"
+      "title": "Patch Notes 1.9.06",
+      "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_1.9.06",
+      "date": null,
+      "liquipedia": null
     },
     {
-      "date": "2024-07-22",
-      "liquipedia": "https://liquipedia.net/mobilelegends/Patch_1.8.92C",
       "version": "1.8.92c",
-      "title": "Patch 1.8.92C",
-      "link": "https://liquipedia.net/mobilelegends/Patch_1.8.92C"
+      "title": "Patch Notes 1.8.92C",
+      "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_1.8.92C",
+      "date": null,
+      "liquipedia": null
     },
     {
-      "date": "2024-06-26",
-      "liquipedia": "https://liquipedia.net/mobilelegends/Patch_1.8.92B",
       "version": "1.8.92b",
-      "title": "Patch 1.8.92B",
-      "link": "https://liquipedia.net/mobilelegends/Patch_1.8.92B"
+      "title": "Patch Notes 1.8.92B",
+      "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_1.8.92B",
+      "date": null,
+      "liquipedia": null
     },
     {
       "version": "1.8.92",
@@ -2412,11 +2412,8 @@
   "details": {
     "2.2.38": {
       "version": "2.2.38",
-      "title": "Patch 2.2.38",
-      "date": "2026-12-16",
-      "link": "https://liquipedia.net/mobilelegends/Patch_2.2.38",
-      "source": "liquipedia",
-      "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.38",
+      "title": "Patch Notes 2.2.38",
+      "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.38",
       "toc": [
         {
           "level": 2,
@@ -2427,6 +2424,11 @@
           "level": 2,
           "title": "I. New Hero",
           "anchor": "i-new-hero"
+        },
+        {
+          "level": 3,
+          "title": "New Hero: Dori - Shepherd of Smiles",
+          "anchor": "new-hero-dori-shepherd-of-smiles"
         },
         {
           "level": 2,
@@ -2440,38 +2442,38 @@
         },
         {
           "level": 3,
-          "title": "Battlefield Mechanism Adjustments",
-          "anchor": "battlefield-mechanism-adjustments"
+          "title": "A. Battlefield Mechanism Adjustments",
+          "anchor": "a-battlefield-mechanism-adjustments"
         },
         {
           "level": 3,
-          "title": "Mythical Honor Battlefield Adjustments",
-          "anchor": "mythical-honor-battlefield-adjustments"
+          "title": "B. Mythical Honor Battlefield Adjustments",
+          "anchor": "b-mythical-honor-battlefield-adjustments"
         },
         {
           "level": 3,
-          "title": "Hero Skill Description Improvements (Full Mode)",
-          "anchor": "hero-skill-description-improvements-full-mode"
+          "title": "C. Hero Skill Description Improvements (Full Mode)",
+          "anchor": "c-hero-skill-description-improvements-full-mode"
         },
         {
           "level": 3,
-          "title": "Battlefield Effects Adjustments",
-          "anchor": "battlefield-effects-adjustments"
+          "title": "D. Battlefield Effect Adjustments",
+          "anchor": "d-battlefield-effect-adjustments"
         },
         {
           "level": 3,
-          "title": "Control Optimization",
-          "anchor": "control-optimization"
+          "title": "E. Control Optimization",
+          "anchor": "e-control-optimization"
         },
         {
           "level": 3,
-          "title": "Hero Skill Vision Effect Adjustments",
-          "anchor": "hero-skill-vision-effect-adjustments"
+          "title": "F. Hero Skill Vision Effect Adjustments",
+          "anchor": "f-hero-skill-vision-effect-adjustments"
         },
         {
           "level": 3,
-          "title": "Floating Text and Damage Animation Improvements",
-          "anchor": "floating-text-and-damage-animation-improvements"
+          "title": "G. Floating Text and Damage Animation Improvements",
+          "anchor": "g-floating-text-and-damage-animation-improvements"
         },
         {
           "level": 2,
@@ -2480,8 +2482,33 @@
         },
         {
           "level": 3,
-          "title": "Other New Features and Improvements",
-          "anchor": "other-new-features-and-improvements"
+          "title": "A. Ranked Mode",
+          "anchor": "a-ranked-mode"
+        },
+        {
+          "level": 3,
+          "title": "B. Preparation Revamp",
+          "anchor": "b-preparation-revamp"
+        },
+        {
+          "level": 3,
+          "title": "C. Lane Optimizations",
+          "anchor": "c-lane-optimizations"
+        },
+        {
+          "level": 3,
+          "title": "D. Main Interface Optimizations",
+          "anchor": "d-main-interface-optimizations"
+        },
+        {
+          "level": 3,
+          "title": "E. Share Feature Optimizations",
+          "anchor": "e-share-feature-optimizations"
+        },
+        {
+          "level": 3,
+          "title": "F. Other New Features and Improvements",
+          "anchor": "f-other-new-features-and-improvements"
         },
         {
           "level": 2,
@@ -2490,31 +2517,41 @@
         },
         {
           "level": 3,
-          "title": "Brawl",
-          "anchor": "brawl"
+          "title": "A. Brawl",
+          "anchor": "a-brawl"
         },
         {
           "level": 3,
-          "title": "New Mode: Bang Bang Mode",
-          "anchor": "new-mode-bang-bang-mode"
+          "title": "B. New Mode: Bang Bang Mode",
+          "anchor": "b-new-mode-bang-bang-mode"
         },
         {
           "level": 3,
-          "title": "Frozen Sea Showdown: Custom Mode Added",
-          "anchor": "frozen-sea-showdown-custom-mode-added"
+          "title": "C. Frozen Sea Showdown: Custom Mode Added",
+          "anchor": "c-frozen-sea-showdown-custom-mode-added"
+        },
+        {
+          "level": 2,
+          "title": "Undocumented changes",
+          "anchor": "undocumented-changes"
+        },
+        {
+          "level": 2,
+          "title": "References",
+          "anchor": "references"
         }
       ],
       "sections": [
         {
           "anchor": null,
           "title": null,
-          "html": "<p>Highlights of patch 2.2.38:</p>\n<ul><li>New Hero: Dori, Meet the cheerful troupe floor captain of the Whimsical Wonders, a Nature Spirit born with the ability to sense emotions and a Mage who wields a banner as her weapon.</li><li>Hero Adjustments: Masha, Lancelot</li><li>Battlefield Adjustments:</li><li>System Adjustments: New Custom Setups, Beginner Mode</li><li>Mode Adjustments: New Mode - Bang Bang Mode</li></ul>",
+          "html": "<dl><dd><i>This page contains patch notes released on the Official Server.</i></dd></dl>\n\n<p><br>\nAn update for <i><a href=\"https://mobilelegends.fandom.com/wiki/Mobile_Legends:_Bang_Bang\" title=\"Mobile Legends: Bang Bang\" rel=\"noreferrer nofollow\" target=\"_blank\">Mobile Legends: Bang Bang</a></i> has been released on the Original Server for the month of December 2026. This includes the new hero <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Dori\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Dori\" title=\"Dori\" rel=\"noreferrer nofollow\" target=\"_blank\">Dori</a></span></span>, along with hero adjustments, battlefield changes, system optimizations, and the introduction of the Bang Bang Mode.\n</p><p>The update was released in December 2026.\n</p>",
           "role": null
         },
         {
           "anchor": "from-the-designers",
           "title": "From The Designers",
-          "html": "<p>We've noticed that in the current meta, EXP Lane heroes often weren't the highest-level heroes, trailing Junglers. We'll significantly increase the EXP available in the EXP Lane and reduce the EXP Junglers earn, while compensating them in other ways. Most EXP Lane heroes will also gain more from each skill level: their skills will deal less damage early on but more in the mid and late game. This will make them stronger in the EXP Lane while preventing them from overwhelming Gold Lane Marksmen with overly high early-game base skill values.</p>\n<p>In this patch, we've also adjusted bounties, jungle area protection, Retribution damage, and respawn times, among other mechanics. The goal is to give teams that fall behind more chances to turn the match around.</p>",
+          "html": "<p>We've noticed that in the current meta, EXP Lane heroes often weren't the highest-level heroes, trailing Junglers. We'll significantly increase the EXP available in the EXP Lane and reduce the EXP Junglers earn, while compensating them in other ways. Most EXP Lane heroes will also gain more from each skill level: their skills will deal less damage early on but more in the mid and late game. This will make them stronger in the EXP Lane while preventing them from overwhelming Gold Lane Marksmen with overly high early-game base skill values.\n</p><p>In this patch, we've also adjusted bounties, jungle area protection, Retribution damage, and respawn times, among other mechanics. The goal is to give teams that fall behind more chances to turn the match around.\n</p>",
           "role": null
         },
         {
@@ -2532,29 +2569,43 @@
         {
           "anchor": "iii-battlefield-adjustments",
           "title": "III. Battlefield Adjustments",
-          "html": "<h3 id=\"battlefield-mechanism-adjustments\">Battlefield Mechanism Adjustments</h3>\n<h4 id=\"exp-lane-siege-minion\">Exp Lane Siege Minion</h4>\n<p>Significantly increased EXP from Exp Lane siege minions between 2 and 5 minutes.</p>\n<h4 id=\"retribution\">Retribution</h4>\n<p>Active Damage: 750 (+ 150 * Hero Level) → 1,000 (+ 200 * Match Duration) (rounded down to whole minutes)<br>Removed Effect: Creep rewards increased by 60% after 5 minutes.<br>Blessing Adjustment: Gain 10 Physical Attack, 10 Magic Power, and 100 Max HP after 15 total creep kills, hero kills, or assists → Gain 2 Adaptive Attack (Marksman / Mage / Fighter / Assassin) or 25 Max HP (Tank / Support) for each creep killed, hero kill, or assist (up to 40 stacks).</p>\n<h4 id=\"jungle-area\">Jungle Area</h4>\n<p>Rule Adjustment: Allied heroes take 20% more damage in the enemy jungle area during the first 2 minutes of a match → Allied heroes take 20% more damage in the enemy jungle area during the first 5 minutes of a match.</p>\n<h4 id=\"turtle\">Turtle</h4>\n<p>Stat Bonuses While Shielded: (20 + 2 * hero level) Physical Attack and (25 + 4 * hero level) Magic Power → (25 + 3 * hero level) Adaptive Attack</p>\n<h4 id=\"bounty-calculation\">Bounty Calculation</h4>\n<p>Adjusted bounty calculations to reduce the chance of bounty rewards quickly erasing small Gold leads. The new calculation also gives teams that are far behind a better chance to come back, encouraging them to look for openings and take the initiative.</p>\n<h4 id=\"respawn-time\">Respawn Time</h4>\n<p>Slightly reduced respawn times for heroes who die during the first 18 minutes of the game.</p>\n<h4 id=\"potions\">Potions</h4>\n<p>Added potion recommendations for full builds. After buying 6 advanced equipment items, players can view current potion recommendations in the Equipment Shop's [Recommended] tab.</p>\n<h3 id=\"mythical-honor-battlefield-adjustments\">Mythical Honor Battlefield Adjustments</h3>\n<p>Removed the adjustments to Melissa.</p>\n<h4 id=\"ixia\">Ixia</h4>\n<h4 id=\"star-helix\">Star Helix</h4>\n<p>Cooldown: 11-9s → 9-7s</p>\n<h3 id=\"hero-skill-description-improvements-full-mode\">Hero Skill Description Improvements (Full Mode)</h3>\n<p>Over the next few patches, we'll continue refining hero skill descriptions to make terminology more consistent and easier to understand. We'll also add descriptions for some previously omitted effects.<br>We've refined the descriptions for 70 heroes, including Bruno, Alpha, Yi Sun-shin, Argus, Pharsa, Gusion, and Belerick.</p>\n<h3 id=\"battlefield-effects-adjustments\">Battlefield Effects Adjustments</h3>\n<p><b>Golden Turret</b> <strong>◆ Adjusted</strong></p>\n<p><i>We're aiming to maintain this mode's high Gold gains while further slowing the leading team's snowballing.</i></p>\n<p>Removed Effect: Extra HP for Inner Turrets and Base Turrets.<br>New Effect: Greatly increased the Hybrid Defense of all Turrets. This bonus gradually decreases as the match progresses, reaching 0 near the 20-minute mark.</p>\n<p><b>Healing Turtle</b> <strong>◆ Adjusted</strong></p>\n<p><i>After we increased the rewards from the lane Turtle in the previous Official Server patch, we noticed that the advantage gained by the team securing the Healing Turtle had decreased significantly. We've therefore increased the rewards for pushing as a group around the Healing Turtle, giving the team that secures it a chance to build a larger lead.</i></p>\n<p>True Damage to Turrets per Turtle Companion: 1000 → 1500</p>\n<h3 id=\"control-optimization\">Control Optimization</h3>\n<p>Enabled a directional aiming indicator for some heroes, even with Basic Attack Smart Targeting disabled. Hold and drag Basic Attack to display it.</p>\n<h4 id=\"fixed-panning\">Fixed Panning</h4>\n<p>Added a fixed camera offset option to keep the battlefield in view in a chosen direction. This should reduce the need to repeatedly drag the screen.<br>Tap the small camera button to offset the camera in the hero's movement direction. Tap again to recenter.<br>Hold the small camera button to open the direction wheel. Drag to choose the camera offset direction, then release to lock it in.</p>\n<h4 id=\"gatotkaca\">Gatotkaca</h4>\n<p>We've noticed that keeping the landing area in view is far more important than tracking Gatotkaca's position during his Ultimate. Once he begins casting his Ultimate, the camera now stays on the landing area instead of returning to him. This keeps the entire landing area visible throughout the cast. Smart targeting no longer selects certain nearby enemies on a quick cast.</p>\n<h3 id=\"hero-skill-vision-effect-adjustments\">Hero Skill Vision Effect Adjustments</h3>\n<h4 id=\"bug-fixes\">Bug Fixes</h4>\n<p>Yu Zhong: Fixed an issue where Skill 2 unexpectedly revealed targets in bushes on hit.<br>Barats: Fixed an issue where Skill 2's missiles unexpectedly revealed enemies in bushes.<br>Ixia: Fixed an issue where targets in bushes remained revealed after her Passive's 3-stack effect triggered. This allowed her to keep attacking them with Basic Attacks from outside the bushes.<br>Beatrix: Fixed an issue where her Sniper Rifle Ultimate unexpectedly revealed targets in bushes on hit.<br>Fixed an issue where targets out of sight could still cause the target HP bar to appear at the top of the screen in some cases.</p>\n<h4 id=\"skill-description-optimization\">Skill Description Optimization</h4>\n<p>Cici: Clarified that her Ultimate keeps targets revealed while they are linked.<br>Gloo: Clarified that Sticky keeps targets revealed for its duration.<br>Xavier: Clarified that his Ultimate reveals targets on hit.</p>\n<h3 id=\"floating-text-and-damage-animation-improvements\">Floating Text and Damage Animation Improvements</h3>\n<p>Optimized regular floating text and unified the animations and icons for normal damage, high damage, and critical hits.</p>",
+          "html": "<h3 id=\"a-battlefield-mechanism-adjustments\"><span>A. Battlefield Mechanism Adjustments</span></h3>\n<p><b>[Exp Lane Siege Minion] <span>BUFF&#160;↑</span></b>\n</p>\n<dl><dd>Significantly increased EXP from Exp Lane siege minions between 2 and 5 minutes.</dd></dl>\n<p><b>[Retribution] <span>ADJUST&#160;~</span></b>\n</p>\n<ul><li>Active Damage: 750 (+ 150 × Hero Level) → 1,000 (+ 200 × Match Duration) (rounded down to whole minutes)</li>\n<li><b>Removed Effect:</b> Creep rewards increased by 60% after 5 minutes.</li>\n<li>Blessing Adjustment: Gain 10 Physical Attack, 10 Magic Power, and 100 Max HP after 15 total creep kills, hero kills, or assists → Gain 2 Adaptive Attack (Marksman / Mage / Fighter / Assassin) or 25 Max HP (Tank / Support) for each creep killed, hero kill, or assist (up to 40 stacks).</li></ul>\n<p><b>[Jungle Area] <span>BUFF&#160;↑</span></b>\n</p>\n<dl><dd>Rule Adjustment: Allied heroes take 20% more damage in the enemy jungle area during the first 2 minutes of a match → Allied heroes take 20% more damage in the enemy jungle area during the first 5 minutes of a match.</dd></dl>\n<p><b>[Turtle] <span>ADJUST&#160;~</span></b>\n</p>\n<dl><dd>Stat Bonuses While Shielded: (20 + 2 × hero level) Physical Attack and (25 + 4 × hero level) Magic Power → (25 + 3 × hero level) Adaptive Attack</dd></dl>\n<p><b>[Bounty Calculation] <span>ADJUST&#160;~</span></b>\n</p>\n<dl><dd>Adjusted bounty calculations to reduce the chance of bounty rewards quickly erasing small Gold leads. The new calculation also gives teams that are far behind a better chance to come back, encouraging them to look for openings and take the initiative.</dd></dl>\n<p><b>[Respawn Time] <span>BUFF&#160;↑</span></b>\n</p>\n<dl><dd>Slightly reduced hero respawn times during the first 18 minutes of the match.</dd></dl>\n<p><b>[Potions]</b>\n</p>\n<dl><dd>Added potion recommendations for full builds. After buying 6 advanced equipment items, players can view current potion recommendations in the Equipment Shop's [Recommended] tab.</dd></dl>\n<h3 id=\"b-mythical-honor-battlefield-adjustments\"><span>B. Mythical Honor Battlefield Adjustments</span></h3>\n<p><b>[Melissa] <span>ADJUST&#160;~</span></b>\n</p>\n<dl><dd>Removed from the Mythical Honor Battlefield.</dd></dl>\n<p><b>[Ixia] <span>BUFF&#160;↑</span></b>\n</p>\n<dl><dd>Skill 2 <span>BUFF&#160;↑</span></dd></dl>\n<ul><li>Cooldown: 11-9s → 9-7s</li></ul>\n<h3 id=\"c-hero-skill-description-improvements-full-mode\"><span></span><span>C. Hero Skill Description Improvements (Full Mode)</span></h3>\n<p>Over the next few patches, we'll continue refining hero skill descriptions to make terminology more consistent and easier to understand. We'll also add descriptions for some previously omitted effects.\n</p><p>We've refined the descriptions for 70 heroes, including Bruno, Alpha, Yi Sun-shin, Argus, Pharsa, Gusion, and Belerick.\n</p>\n<h3 id=\"d-battlefield-effect-adjustments\"><span>D. Battlefield Effect Adjustments</span></h3>\n<p><b>[Golden Turret] <span>ADJUST&#160;~</span></b>\n</p>\n<dl><dd>We're aiming to maintain this mode's high Gold gains while further slowing the leading team's snowballing.</dd></dl>\n<ul><li><b>Removed Effect:</b> Extra HP for Inner Turrets and Base Turrets.</li>\n<li><b>New Effect:</b> Greatly increased the Hybrid Defense of all Turrets. This bonus gradually decreases as the match progresses, reaching 0 near the 20-minute mark.</li></ul>\n<p><b>[Healing Turtle] <span>ADJUST&#160;~</span></b>\n</p>\n<dl><dd>After we increased the rewards from the lane Turtle in the previous Official Server patch, we noticed that the advantage gained by the team securing the Healing Turtle had decreased significantly. We've therefore increased the rewards for pushing as a group around the Healing Turtle, giving the team that secures it a chance to build a larger lead.</dd></dl>\n<ul><li>True Damage to Turrets per Turtle Companion: 1000 → 1500</li></ul>\n<h3 id=\"e-control-optimization\"><span>E. Control Optimization</span></h3>\n<p>Enabled a directional aiming indicator for some heroes, even with Basic Attack Smart Targeting disabled. Hold and drag Basic Attack to display it.\n</p><p><b>[Fixed Panning]</b>\n</p>\n<dl><dd>Added a fixed camera offset option to keep the battlefield in view in a chosen direction. This should reduce the need to repeatedly drag the screen.</dd></dl>\n<ul><li>Tap the small camera button to offset the camera in the hero's movement direction. Tap again to recenter.</li>\n<li>Hold the small camera button to open the direction wheel. Drag to choose the camera offset direction, then release to lock it in.</li></ul>\n<p><b>[Gatotkaca]</b>\n</p>\n<dl><dd>We've noticed that keeping the landing area in view is far more important than tracking Gatotkaca's position during his Ultimate. Once he begins casting his Ultimate, the camera now stays on the landing area instead of returning to him. This keeps the entire landing area visible throughout the cast. Smart targeting no longer selects certain nearby enemies on a quick cast.</dd></dl>\n<h3 id=\"f-hero-skill-vision-effect-adjustments\"><span>F. Hero Skill Vision Effect Adjustments</span></h3>\n<p><b>Bug Fixes</b>\n</p>\n<ul><li>Yu Zhong: Fixed an issue where Skill 2 unexpectedly revealed targets in bushes on hit.</li>\n<li>Barats: Fixed an issue where Skill 2's missiles unexpectedly revealed enemies in bushes.</li>\n<li>Ixia: Fixed an issue where targets in bushes remained revealed after her Passive's 3-stack effect triggered. This allowed her to keep attacking them with Basic Attacks from outside the bushes.</li>\n<li>Beatrix: Fixed an issue where her Sniper Rifle Ultimate unexpectedly revealed targets in bushes on hit.</li>\n<li>Fixed an issue where targets out of sight could still cause the target HP bar to appear at the top of the screen in some cases.</li></ul>\n<p><b>[Skill Description Optimization]</b>\n</p>\n<ul><li>Cici: Clarified that her Ultimate keeps targets revealed while they are linked.</li>\n<li>Gloo: Clarified that Sticky keeps targets revealed for its duration.</li>\n<li>Xavier: Clarified that his Ultimate reveals targets on hit.</li></ul>\n<h3 id=\"g-floating-text-and-damage-animation-improvements\"><span>G. Floating Text and Damage Animation Improvements</span></h3>\n<p>Optimized regular floating text and unified the animations and icons for normal damage, high damage, and critical hits.\n</p>",
           "role": null
         },
         {
           "anchor": "iv-system-adjustments",
           "title": "IV. System Adjustments",
-          "html": "<p><b>Ranked Mode</b><br>S42 will end at 21:59:59 on 12/15 (Server Time).<br>S43 will start at 00:00:00 on 12/16 (Server Time). Complete Ranked matches to claim rewards, including the S43 Seasonal Skin: Khufra \"Count of Curses\" and the S43 Avatar Border \"Whimsical Tour\".<br><b>Mythic Rank Skin</b><br>Valentina \"Jewel of Envy\", the S40–S43 Mythic rank skin, will be available for exchange starting 12/16 (Server Time).<br>Voting for the S44–S47 Mythic rank skin heroes opens on 12/16 (Server Time). Cast your vote!<br><b>Preparation Revamp</b><br>We've streamlined the Preparation feature with more intuitive interactions for easier use.<br>1. Revamped all screens with the new UI visual style.<br>2. Added a blur effect behind all pop-up and side-panel notifications to make in-game interactions more immersive.<br>3. Added lane tags to [Battle Setup]. You can now assign a lane to your setup. When viewing or applying a Pro Setup, you can also see which lane the player used the hero in.<br>4. Renamed the [Battle Effect] tab to [In-Match Custom] and added a new home screen. It previews all customization items equipped by selected heroes on one screen, making item types easier to find.<br>5. Consolidated the subtabs under [In-Match Custom] into broader categories such as [Character Effect] and [Expressions], making items easier to find without navigating an overly long tab list.<br>6. Optimized the rules and interactions for using in-match customization items across multiple heroes.<br>7. Renamed the [Customization] tab to [Non-Match Custom] and added a new home screen. It previews all non-match customization items currently equipped on your account on one screen, making item types easier to find.<br>8. Consolidated access to editing all non-match customization items, making it easier to adjust Avatar Borders, Namecard Backgrounds, and more.<br>9. Added a new Battlefield Guide home screen that combines Battle Equipment, Battlefield Map, Battle Spells, and Skill Layout. It helps new players learn MLBB's battlefield mechanics more quickly.<br><b>Lane Optimizations</b><br>1. Replaced the Needed Lane with the Bounty Lane feature. One lane is randomly selected as the Bounty Lane. Queueing for that lane speeds up matchmaking and grants access to higher-level emblems.<br>2. Added the Hero Namecard feature. Tap a hero's portrait in or out of a match to quickly view their lanes, skills, and other details.<br>3. Updated the lane preselection screen to show hero portraits under their corresponding lanes. Tap a portrait to quickly view that hero's details.<br>4. Updated each lane's hero list during Pick &amp; Ban to match the lane information shown outside matches.<br>5. Added lane navigation to the hero selection screen in non-Draft Pick matches, the [Heroes] screen, and the Shop's [Heroes] and [Skins] tabs. Players can now quickly filter heroes by lane on these screens.<br>6. Added lane indicators to guide players to their assigned lanes in Warrior, Elite, and Master ranks. These indicators can be turned off in [Settings].<br><b>Main Interface Optimizations</b><br>The new hero Dori is now featured on the Main Screen in a brand-new video format (some devices will display a simplified model instead).<br>To keep the main interface clean and clear, the [Manage Resources] shortcut will be hidden once all additional resources are downloaded. The page will still be accessible via Settings &gt; Manage Resources.<br><b>Share Feature Optimizations</b><br>1. Added the option to record and share videos when you unlock a skin, unlock a hero, or rank up.<br>2. You can now add emotes to images you share.<br>3. Added a [Share] button to your Profile.<br>4. Added sharing tasks to [My Videos]. Complete them to earn Highlight Tickets. Use these tickets to request Highlight Videos.</p>\n<h3 id=\"other-new-features-and-improvements\">Other New Features and Improvements</h3>\n<p><b>Battle Emote Collection</b><br>Favorite Battle Emotes to pin them to the top of the list under Preparation &gt; In-Match Custom &gt; Battle Emotes.<br><b>Auction House</b><br>1. Streamlined the Auction House item purchase process.<br>2. Added skin previews to the item purchase list screen.<br><b>Popularity</b><br>Updated how popularity is calculated and added a level requirement for sending the Agate gift.<br><b>Season Achievement: Style Plate</b><br>Adjusted when the Season Achievement Style Plate can be shared during Pick &amp; Ban. The share button now only appears after you lock in a hero.<br>Added [Master of All] as a Style Plate category for sharing in Pick &amp; Ban. It unlocks once you pick [Flex Pro] in Ranked.<br>Updated how progress toward the next Season Achievement level is shown.<br><b>New Custom Setups</b><br>To better accommodate player preferences, we've added custom Setups for the left-hand medium and large buttons in the Custom UI.<br><b>Beginner Mode</b><br>Added Beginner Mode under Settings - Controls - Auto Function. With Beginner Mode enabled, the game can buy equipment automatically during matches. New players can spend less time buying equipment and focus on controlling their hero and playing the match.</p>",
+          "html": "<h3 id=\"a-ranked-mode\"><span>A. Ranked Mode</span></h3>\n<ul><li>S42 will end at 21:59:59 on 12/15 (Server Time).</li>\n<li>S43 will start at 00:00:00 on 12/16 (Server Time). Complete Ranked matches to claim rewards, including the S43 Seasonal Skin: Khufra \"Count of Curses\" and the S43 Avatar Border \"Whimsical Tour\".</li></ul>\n<p><b>[Mythic Rank Skin]</b>\n</p>\n<ul><li>Valentina \"Jewel of Envy\", the S40–S43 Mythic rank skin, will be available for exchange starting 12/16 (Server Time).</li>\n<li>Voting for the S44–S47 Mythic rank skin heroes opens on 12/16 (Server Time). Cast your vote!</li></ul>\n<h3 id=\"b-preparation-revamp\"><span>B. Preparation Revamp</span></h3>\n<p>We've streamlined the Preparation feature with more intuitive interactions for easier use.\n</p>\n<ol><li>Revamped all screens with the new UI visual style.</li>\n<li>Added a blur effect behind all pop-up and side-panel notifications to make in-game interactions more immersive.</li>\n<li>Added lane tags to [Battle Setup]. You can now assign a lane to your setup. When viewing or applying a Pro Setup, you can also see which lane the player used the hero in.</li>\n<li>Renamed the [Battle Effect] tab to [In-Match Custom] and added a new home screen. It previews all customization items equipped by selected heroes on one screen, making item types easier to find.</li>\n<li>Consolidated the subtabs under [In-Match Custom] into broader categories such as [Character Effect] and [Expressions], making items easier to find without navigating an overly long tab list.</li>\n<li>Optimized the rules and interactions for using in-match customization items across multiple heroes.</li>\n<li>Renamed the [Customization] tab to [Non-Match Custom] and added a new home screen. It previews all non-match customization items currently equipped on your account on one screen, making item types easier to find.</li>\n<li>Consolidated access to editing all non-match customization items, making it easier to adjust Avatar Borders, Namecard Backgrounds, and more.</li>\n<li>Added a new Battlefield Guide home screen that combines Battle Equipment, Battlefield Map, Battle Spells, and Skill Layout. It helps new players learn MLBB's battlefield mechanics more quickly.</li></ol>\n<h3 id=\"c-lane-optimizations\"><span>C. Lane Optimizations</span></h3>\n<ol><li>Replaced the Needed Lane with the Bounty Lane feature. One lane is randomly selected as the Bounty Lane. Queueing for that lane speeds up matchmaking and grants access to higher-level emblems.</li>\n<li>Added the Hero Namecard feature. Tap a hero's portrait in or out of a match to quickly view their lanes, skills, and other details.</li>\n<li>Updated the lane preselection screen to show hero portraits under their corresponding lanes. Tap a portrait to quickly view that hero's details.</li>\n<li>Updated each lane's hero list during Pick &amp; Ban to match the lane information shown outside matches.</li>\n<li>Added lane navigation to the hero selection screen in non-Draft Pick matches, the [Heroes] screen, and the Shop's [Heroes] and [Skins] tabs. Players can now quickly filter heroes by lane on these screens.</li>\n<li>Added lane indicators to guide players to their assigned lanes in Warrior, Elite, and Master ranks. These indicators can be turned off in [Settings].</li></ol>\n<h3 id=\"d-main-interface-optimizations\"><span>D. Main Interface Optimizations</span></h3>\n<ul><li>The new hero Dori is now featured on the Main Screen in a brand-new video format (some devices will display a simplified model instead).</li>\n<li>To keep the main interface clean and clear, the [Manage Resources] shortcut will be hidden once all additional resources are downloaded. The page will still be accessible via Settings &gt; Manage Resources.</li></ul>\n<h3 id=\"e-share-feature-optimizations\"><span>E. Share Feature Optimizations</span></h3>\n<ol><li>Added the option to record and share videos when you unlock a skin, unlock a hero, or rank up.</li>\n<li>You can now add emotes to images you share.</li>\n<li>Added a [Share] button to your Profile.</li>\n<li>Added sharing tasks to [My Videos]. Complete them to earn Highlight Tickets. Use these tickets to request Highlight Videos.</li></ol>\n<h3 id=\"f-other-new-features-and-improvements\"><span>F. Other New Features and Improvements</span></h3>\n<p><b>[Battle Emote Collection]</b>\n</p>\n<ul><li>Favorite Battle Emotes to pin them to the top of the list under Preparation &gt; In-Match Custom &gt; Battle Emotes.</li></ul>\n<p><b>[Auction House]</b>\n</p>\n<ol><li>Streamlined the Auction House item purchase process.</li>\n<li>Added skin previews to the item purchase list screen.</li></ol>\n<p><b>[Popularity]</b>\n</p>\n<ul><li>Updated how popularity is calculated and added a level requirement for sending the Agate gift.</li></ul>\n<p><b>[Season Achievement: Style Plate]</b>\n</p>\n<ul><li>Adjusted when the Season Achievement Style Plate can be shared during Pick &amp; Ban. The share button now only appears after you lock in a hero.</li>\n<li>Added [Master of All] as a Style Plate category for sharing in Pick &amp; Ban. It unlocks once you pick [Flex Pro] in Ranked.</li>\n<li>Updated how progress toward the next Season Achievement level is shown.</li></ul>\n<p><b>[New Custom Setups]</b>\n</p>\n<ul><li>To better accommodate player preferences, we've added custom Setups for the left-hand medium and large buttons in the Custom UI.</li></ul>\n<p><b>[Beginner Mode]</b>\n</p>\n<ul><li>Added Beginner Mode under Settings - Controls - Auto Function. With Beginner Mode enabled, the game can buy equipment automatically during matches. New players can spend less time buying equipment and focus on controlling their hero and playing the match.</li></ul>",
           "role": null
         },
         {
           "anchor": "v-mode-adjustments",
           "title": "V. Mode Adjustments",
-          "html": "<h3 id=\"brawl\">Brawl</h3>\n<p><b>Hero Balance Adjustments</b><br>Based on recent Brawl hero win and pick rates, we've made the following balance adjustments.<br>[Sun] New: Damage Dealt -4%, Damage Taken: +2% → +4%<br>[Yu Zhong] New: Damage Dealt -2%, Damage Taken: -2% → +2%<br>[Edith] Damage Dealt: -16% → -18%, Damage Taken: +8% → +12%.<br>[Cici] Removed: Damage Taken -4%<br>[Lapu-Lapu] Damage Dealt: -6% → -10%<br>[Julian] New: Damage Dealt -2%, New: Damage Taken +2%<br>[Sora] Damage Dealt: -2% → -4%, Damage Taken: +12% → +14%<br>[Paquito] Damage Dealt: +4% → +2%, Damage Taken: -6% → -4%<br>[Nana] Damage Dealt: -10% → -8%<br>[Bruno] Damage Dealt: -12% → -14%, Damage Taken: +4% → +8%<br>[Kalea] Damage Dealt: +18% → +16%<br>[Roger] Damage Dealt: +6% → +4%<br>[Eudora] Damage Dealt: -8% → -6%<br>[Hilda] Damage Taken: -6% → -4%<br>[Pharsa] Damage Taken: -4% → -6%<br>[Lunox] Damage Dealt: +10% → +6%<br>[Cecilion] Damage Dealt: -4% → -2%<br>[Luo Yi] Damage Taken: -4% → -6%<br>[Brody] Damage Dealt: -10% → -12%, Damage Taken: +2% → +4%<br>[Natan] Damage Dealt: -14% → -16%, Damage Taken: +10% → +12%<br>[Gloo] New: Damage Dealt +2%, Damage Taken -2% → -4%<br>[Obsidia] Damage Dealt -4% → -6%, New: Damage Taken +2%</p>\n<h3 id=\"new-mode-bang-bang-mode\">New Mode: Bang Bang Mode</h3>\n<p>Dear Player, to bring you a more diverse and fast-paced 5VS5 experience, we plan to launch the new [Bang Bang Mode] on 12/24.<br><b>Mode Guide</b><br>Welcome to Bang Bang Mode! This is a fast-paced 5VS5 mode with no restrictions on role selection. Gold and EXP from creeps and minions are granted in full to up to 3 players within range.<br>At the 10-minute mark, both teams summon a Golem, and all players are confined to a small area in Mid Lane. Defeat the enemy Golem to win the final team fight and the match!<br>Bang Bang Mode features a different gameplay variant each week, shown at the mode entrance. Bang Bang: Overdrive kicks things off in the first week! Each match also comes with random Easter eggs to keep the surprises coming!<br><b>Guide</b><br><b>Bang Bang: Overdrive</b><br>In Bang Bang: Overdrive, all players start with increased Cooldown Reduction and Attack Speed, with higher caps for both. The level cap is also increased. Every minute after the first kill, a random player gains Overdrive Core for 1 minute! The Overdrive Core further increases their Cooldown Reduction, Attack Speed, and their caps! After 6 minutes, all players gain Overdrive Core for nonstop action!<br><b>Bang Bang: Skill Draft</b><br>Heroes are learning from one another across the battlefield! In Bang Bang: Skill Draft, heroes gain 1 skill from another hero at both the 1- and 6-minute marks. Skills are gained through a mix of random draws and player picks. Mix and match fun, powerful skills to create your own one-of-a-kind Mobile Legend! Skills gained in later rounds start at a higher level!</p>\n<h3 id=\"frozen-sea-showdown-custom-mode-added\">Frozen Sea Showdown: Custom Mode Added</h3>\n<p><b>Mode Guide</b><br>Welcome to Frozen Sea Showdown! This is a fast-paced 4VS4 battle where everyone plays Franco. The first team to reach 30 kills wins!<br>Everyone's Iron Hook has a longer range. It can also rescue allies and hook enemies on its way back!<br>Destroy a chest to grant your entire team a passive ability. Kill a crab to gain a special skill from the Frozen Sea!<br>Each enemy hero you kill raises your level, giving you a longer chain, a bigger hook, and higher Movement Speed. Crush your opponents!<br>Grab your hook, outmaneuver your opponents, and become the next Frozen King! For now, Custom Frozen Sea Showdown matches don't fill empty slots with bots.</p>",
+          "html": "<h3 id=\"a-brawl\"><span>A. Brawl</span></h3>\n<p><b>[Hero Balance Adjustments]</b>\n</p>\n<dl><dd>Based on recent Brawl hero win and pick rates, we've made the following balance adjustments.</dd></dl>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Sun\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Sun\" title=\"Sun\" rel=\"noreferrer nofollow\" target=\"_blank\">Sun</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>New: Damage Dealt -4%, Damage Taken: +2% → +4%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Yu Zhong\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Yu_Zhong\" title=\"Yu Zhong\" rel=\"noreferrer nofollow\" target=\"_blank\">Yu Zhong</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>New: Damage Dealt -2%, Damage Taken: -2% → +2%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Edith\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Edith\" title=\"Edith\" rel=\"noreferrer nofollow\" target=\"_blank\">Edith</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage Dealt: -16% → -18%, Damage Taken: +8% → +12%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Cici\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Cici\" title=\"Cici\" rel=\"noreferrer nofollow\" target=\"_blank\">Cici</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Removed: Damage Taken -4%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Lapu-Lapu\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Lapu-Lapu\" title=\"Lapu-Lapu\" rel=\"noreferrer nofollow\" target=\"_blank\">Lapu-Lapu</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage Dealt: -6% → -10%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Julian\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Julian\" title=\"Julian\" rel=\"noreferrer nofollow\" target=\"_blank\">Julian</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>New: Damage Dealt -2%, New: Damage Taken +2%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Sora\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Sora\" title=\"Sora\" rel=\"noreferrer nofollow\" target=\"_blank\">Sora</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage Dealt: -2% → -4%, Damage Taken: +12% → +14%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Paquito\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Paquito\" title=\"Paquito\" rel=\"noreferrer nofollow\" target=\"_blank\">Paquito</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage Dealt: +4% → +2%, Damage Taken: -6% → -4%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Nana\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Nana\" title=\"Nana\" rel=\"noreferrer nofollow\" target=\"_blank\">Nana</a></span></span> <span>BUFF&#160;↑</span>\n</p>\n<ul><li>Damage Dealt: -10% → -8%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Bruno\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Bruno\" title=\"Bruno\" rel=\"noreferrer nofollow\" target=\"_blank\">Bruno</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage Dealt: -12% → -14%, Damage Taken: +4% → +8%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Kalea\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Kalea\" title=\"Kalea\" rel=\"noreferrer nofollow\" target=\"_blank\">Kalea</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage Dealt: +18% → +16%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Roger\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Roger\" title=\"Roger\" rel=\"noreferrer nofollow\" target=\"_blank\">Roger</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage Dealt: +6% → +4%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Eudora\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Eudora\" title=\"Eudora\" rel=\"noreferrer nofollow\" target=\"_blank\">Eudora</a></span></span> <span>BUFF&#160;↑</span>\n</p>\n<ul><li>Damage Dealt: -8% → -6%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Hilda\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Hilda\" title=\"Hilda\" rel=\"noreferrer nofollow\" target=\"_blank\">Hilda</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage Taken: -6% → -4%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Pharsa\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Pharsa\" title=\"Pharsa\" rel=\"noreferrer nofollow\" target=\"_blank\">Pharsa</a></span></span> <span>BUFF&#160;↑</span>\n</p>\n<ul><li>Damage Taken: -4% → -6%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Lunox\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Lunox\" title=\"Lunox\" rel=\"noreferrer nofollow\" target=\"_blank\">Lunox</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage Dealt: +10% → +6%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Cecilion\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Cecilion\" title=\"Cecilion\" rel=\"noreferrer nofollow\" target=\"_blank\">Cecilion</a></span></span> <span>BUFF&#160;↑</span>\n</p>\n<ul><li>Damage Dealt: -4% → -2%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Luo Yi\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Luo_Yi\" title=\"Luo Yi\" rel=\"noreferrer nofollow\" target=\"_blank\">Luo Yi</a></span></span> <span>BUFF&#160;↑</span>\n</p>\n<ul><li>Damage Taken: -4% → -6%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Brody\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Brody\" title=\"Brody\" rel=\"noreferrer nofollow\" target=\"_blank\">Brody</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage Dealt: -10% → -12%, Damage Taken: +2% → +4%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Natan\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Natan\" title=\"Natan\" rel=\"noreferrer nofollow\" target=\"_blank\">Natan</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage Dealt: -14% → -16%, Damage Taken: +10% → +12%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Gloo\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Gloo\" title=\"Gloo\" rel=\"noreferrer nofollow\" target=\"_blank\">Gloo</a></span></span> <span>BUFF&#160;↑</span>\n</p>\n<ul><li>New: Damage Dealt +2%, Damage Taken: -2% → -4%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Obsidia\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Obsidia\" title=\"Obsidia\" rel=\"noreferrer nofollow\" target=\"_blank\">Obsidia</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage Dealt: -4% → -6%, New: Damage Taken +2%</li></ul>\n\n<p><br>\n</p>\n<h3 id=\"b-new-mode-bang-bang-mode\"><span>B. New Mode: Bang Bang Mode</span></h3>\n<p>Dear Player, to bring you a more diverse and fast-paced 5VS5 experience, we plan to launch the new [Bang Bang Mode] on 12/24.\n</p><p><b>[Mode Guide]</b>\nWelcome to Bang Bang Mode! This is a fast-paced 5VS5 mode with no restrictions on role selection. Gold and EXP from creeps and minions are granted in full to up to 3 players within range.\n</p><p>At the 10-minute mark, both teams summon a Golem, and all players are confined to a small area in Mid Lane. Defeat the enemy Golem to win the final team fight and the match!\n</p><p>Bang Bang Mode features a different gameplay variant each week, shown at the mode entrance. Bang Bang: Overdrive kicks things off in the first week! Each match also comes with random Easter eggs to keep the surprises coming!\n</p><p><b>[Bang Bang: Overdrive]</b>\nIn Bang Bang: Overdrive, all players start with increased Cooldown Reduction and Attack Speed, with higher caps for both. The level cap is also increased. Every minute after the first kill, a random player gains Overdrive Core for 1 minute! The Overdrive Core further increases their Cooldown Reduction, Attack Speed, and their caps! After 6 minutes, all players gain Overdrive Core for nonstop action!\n</p><p><b>[Bang Bang: Skill Draft]</b>\nHeroes are learning from one another across the battlefield! In Bang Bang: Skill Draft, heroes gain 1 skill from another hero at both the 1- and 6-minute marks. Skills are gained through a mix of random draws and player picks. Mix and match fun, powerful skills to create your own one-of-a-kind Mobile Legend! Skills gained in later rounds start at a higher level!\n</p>\n<h3 id=\"c-frozen-sea-showdown-custom-mode-added\"><span>C. Frozen Sea Showdown: Custom Mode Added</span></h3>\n<p><b>[Mode Guide]</b>\nWelcome to Frozen Sea Showdown! This is a fast-paced 4VS4 battle where everyone plays Franco. The first team to reach 30 kills wins!\n</p><p>Everyone's Iron Hook has a longer range. It can also rescue allies and hook enemies on its way back!\n</p><p>Destroy a chest to grant your entire team a passive ability. Kill a crab to gain a special skill from the Frozen Sea!\n</p><p>Each enemy hero you kill raises your level, giving you a longer chain, a bigger hook, and higher Movement Speed. Crush your opponents!\n</p><p>Grab your hook, outmaneuver your opponents, and become the next Frozen King! For now, Custom Frozen Sea Showdown matches don't fill empty slots with bots.\n</p>\n―Mobile Legends: Bang Bang",
+          "role": null
+        },
+        {
+          "anchor": "undocumented-changes",
+          "title": "Undocumented changes",
+          "html": "<p>-\n</p>",
+          "role": null
+        },
+        {
+          "anchor": "references",
+          "title": "References",
+          "html": "",
           "role": null
         }
       ],
       "newHeroes": [
         {
-          "name": "Dori",
-          "epithet": "Shepherd of Smiles",
-          "anchor": "new-shepherd-of-smiles-dori",
-          "lore": [],
-          "feature": "Dori waves her banner to conjure magic rings of different sizes, protecting her troupe and, above all, everyone's smile.",
+          "name": "Shepherd of Smiles",
+          "epithet": "Dori",
+          "anchor": "new-hero-dori-shepherd-of-smiles",
+          "lore": [
+            "Dori waves her banner to conjure magic rings of different sizes, protecting her troupe and, above all, everyone's smile."
+          ],
+          "feature": "Meet the cheerful troupe floor captain of the Whimsical Wonders, a Nature Spirit born with the ability to sense emotions and a Mage who wields a banner as her weapon.",
           "skills": [
             {
               "role": "Passive",
@@ -2579,14 +2630,14 @@
               ]
             },
             {
-              "role": "Ultimate",
+              "role": "Skill 3",
               "name": "Starlit Parade",
               "description": [
                 "Dori deals damage and stuns enemies within a larger ring area."
               ]
             }
           ],
-          "slug": "dori"
+          "slug": "shepherd-of-smiles"
         }
       ],
       "adjustments": [
@@ -2594,11 +2645,18 @@
           "name": "Masha",
           "type": "nerf",
           "intro": "",
+          "sections": [],
+          "slug": "masha"
+        },
+        {
+          "name": "Masha",
+          "type": "nerf",
+          "intro": "Reduced Masha's mobility and crowd control while improving her laning strength and wave clear. Also increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Passive buff",
           "sections": [
             {
-              "name": "Ancient Strength",
-              "category": "Passive",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "text": "Dealing damage to creeps no longer grants Feral."
@@ -2613,13 +2671,13 @@
                 },
                 {
                   "label": "Enhanced Basic Attack Damage",
-                  "before": "2 (+ 0.2 * Hero Level + 0.5% Extra Physical Attack)% of the target's Max HP",
-                  "after": "3 (+ 0.1 * Hero Level + 1% Extra Physical Attack)% of the target's Max HP"
+                  "before": "2 (+ 0.2 × hero level + 0.5% Extra Physical Attack)% of the target's Max HP",
+                  "after": "(3.5 + 0.1 × hero level + 1% Extra Physical Attack)% of the target's Max HP"
                 },
                 {
                   "label": "Enhanced Basic Attack HP Recovery",
-                  "before": "(3% + 0.2 * Hero Level)% of own Max HP",
-                  "after": "100 + 100 * Hero Level (Restores only 50% for non-hero units)"
+                  "before": "(3% + 0.2 × hero level)% of own Max HP",
+                  "after": "100 + 100 × hero level (50% of this amount against non-hero units)"
                 },
                 {
                   "text": "New Effect: Masha's skills now also inflict Wounds when dealing damage to minions."
@@ -2629,21 +2687,14 @@
                 },
                 {
                   "label": "Movement Speed Bonus While Feral",
-                  "before": "15% (+ 1% * Hero Level)",
+                  "before": "15% (+ 1% × Hero Level)",
                   "after": "15% at all levels"
                 },
                 {
                   "label": "Attack Speed Bonus While Feral",
-                  "before": "15% + (1% * Hero Level)",
+                  "before": "15% + (1% × Hero Level)",
                   "after": "60% at all levels"
-                }
-              ]
-            },
-            {
-              "name": "Wild Power",
-              "category": "Skill 1",
-              "type": "adjust",
-              "changes": [
+                },
                 {
                   "label": "Damage",
                   "before": "250/290/330/370/410/450 (+ 55% Total Physical Attack)",
@@ -2651,14 +2702,7 @@
                 },
                 {
                   "text": "Removed Effect: Extra damage to minions."
-                }
-              ]
-            },
-            {
-              "name": "Howl Shock",
-              "category": "Skill 2",
-              "type": "nerf",
-              "changes": [
+                },
                 {
                   "text": "Removed Effect: Losing an HP bar no longer resets skill cooldowns."
                 },
@@ -2671,14 +2715,7 @@
                   "label": "Damage",
                   "before": "60-240 (+ 40% Extra Physical Attack)",
                   "after": "100-175 (+ 25% Total Physical Attack)"
-                }
-              ]
-            },
-            {
-              "name": "Thunderclap",
-              "category": "Ultimate",
-              "type": "nerf",
-              "changes": [
+                },
                 {
                   "label": "Damage",
                   "before": "300/450/600 (+ 50% Extra HP)",
@@ -2697,12 +2734,12 @@
         {
           "name": "Ruby",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 1 buff",
           "sections": [
             {
-              "name": "Be Good!",
-              "category": "Skill 1",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Scythe Damage",
@@ -2713,26 +2750,12 @@
                   "label": "Shockwave Damage",
                   "before": "140/160/180/200/220/240 (+ 55% Total Physical Attack)",
                   "after": "125/145/170/200/235/275 (+ 60% Total Physical Attack)"
-                }
-              ]
-            },
-            {
-              "name": "Don't Run, Wolf King!",
-              "category": "Skill 2",
-              "type": "nerf",
-              "changes": [
+                },
                 {
                   "label": "Damage Per Hit",
                   "before": "60-185 (+ 55% Total Physical Attack)",
                   "after": "85-185 (+ 35% Total Physical Attack)"
-                }
-              ]
-            },
-            {
-              "name": "I'm Offended!",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Base Damage",
                   "before": "600/900/1,200",
@@ -2751,25 +2774,18 @@
         {
           "name": "Argus",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 2 buff",
           "sections": [
             {
-              "name": "Meteoric Sword",
-              "category": "Skill 2",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Damage",
                   "before": "120/132/144/156/168/180 (+ 100% Total Physical Attack)",
                   "after": "130/150/175/205/240/280 (+ 80% Total Physical Attack)"
-                }
-              ]
-            },
-            {
-              "name": "Eternal Evil",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Base Damage",
                   "before": "300/450/600",
@@ -2783,12 +2799,12 @@
         {
           "name": "Uranus",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 1 buff",
           "sections": [
             {
-              "name": "Ionic Edge",
-              "category": "Skill 1",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Base Damage",
@@ -2799,14 +2815,7 @@
                   "label": "Magic Bonus",
                   "before": "30%",
                   "after": "60%"
-                }
-              ]
-            },
-            {
-              "name": "Consecration",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Basic Regen",
                   "before": "200/300/400",
@@ -2820,25 +2829,18 @@
         {
           "name": "Freya",
           "type": "adjust",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. However, Freya was already strong in this patch, so we've reduced her Physical Bonus for balance. Skill 2 adjust",
           "sections": [
             {
-              "name": "Spirit Combo",
-              "category": "Skill 2",
-              "type": "adjust",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Base Damage",
                   "before": "150/180/210/240/270/300",
                   "after": "130/155/185/220/260/305"
-                }
-              ]
-            },
-            {
-              "name": "Valkyrie Descent",
-              "category": "Ultimate",
-              "type": "adjust",
-              "changes": [
+                },
                 {
                   "label": "Base Damage",
                   "before": "300/425/550",
@@ -2857,12 +2859,12 @@
         {
           "name": "Barats",
           "type": "nerf",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. However, Barats was already strong in this patch, so we've reduced his Physical Bonus for balance. Skill 1 nerf",
           "sections": [
             {
-              "name": "So-Called Teamwork",
-              "category": "Skill 1",
-              "type": "nerf",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Oil Base Damage",
@@ -2873,14 +2875,7 @@
                   "label": "Detonation Damage",
                   "before": "120/160/200/240/280/320 (+ 180% Total Physical Attack)",
                   "after": "120/150/185/225/270/320 (+ 150% Total Physical Attack)"
-                }
-              ]
-            },
-            {
-              "name": "Detona's Welcome",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Impact Base Damage",
                   "before": "120/160/200",
@@ -2899,17 +2894,17 @@
         {
           "name": "Lukas",
           "type": "buff",
-          "intro": "",
+          "intro": "As part of the Exp Lane hero adjustments, we've instead increased Lukas's early-game damage because his laning was relatively weak. Skill 1 buff",
           "sections": [
             {
-              "name": "Flash Combo",
-              "category": "Skill 1",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Pulverize Damage",
                   "before": "400/480/560/640/720/800",
-                  "after": "400/464/544/640/752/880"
+                  "after": "500/540/590/650/720/800"
                 }
               ]
             }
@@ -2919,12 +2914,12 @@
         {
           "name": "Aldous",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 1 buff",
           "sections": [
             {
-              "name": "Contract: Soul Steal",
-              "category": "Skill 1",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Base Damage",
@@ -2939,12 +2934,12 @@
         {
           "name": "X.Borg",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 1 buff",
           "sections": [
             {
-              "name": "Fire Missiles",
-              "category": "Skill 1",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Base Damage",
@@ -2955,21 +2950,14 @@
                   "label": "Physical Bonus",
                   "before": "60% Total Physical Attack",
                   "after": "40% Total Physical Attack"
-                }
-              ]
-            },
-            {
-              "name": "Last Insanity",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Fire Damage per Hit",
                   "before": "90/100/110 (+ 60% Extra Physical Attack) (+ 45% Magic Power)",
                   "after": "40/55/80 (+ 40% Total Physical Attack) (+ 40% Magic Power)"
                 },
                 {
-                  "label": "Detonation Base True Damage",
+                  "label": "Denotation Base True Damage",
                   "before": "300/500/700",
                   "after": "300/500/800"
                 }
@@ -2981,30 +2969,23 @@
         {
           "name": "Dyrroth",
           "type": "adjust",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. However, Dyrroth's laning was too strong in this patch, so we've reduced his early-game strength and increased his late-game strength. Passive adjust",
           "sections": [
             {
-              "name": "Wrath of the Abyss",
-              "category": "Passive",
-              "type": "adjust",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Enhanced Basic Attack Circle Strike Damage",
-                  "before": "152%-180% Total Physical Attack",
-                  "after": "100 (+ 25 * Hero Level) (+ 75% Total Physical Attack)"
+                  "before": "152%–180% Total Physical Attack",
+                  "after": "100 (+ 25 × Hero Level) (+ 75% Total Physical Attack)"
                 },
                 {
                   "label": "HP Recovery on Hitting Heroes",
                   "before": "7.2%-10% of Dyrroth's Max HP",
-                  "after": "5%-12% of Dyrroth's Max HP (scales with Hero Level)"
-                }
-              ]
-            },
-            {
-              "name": "Burst Strike",
-              "category": "Skill 1",
-              "type": "adjust",
-              "changes": [
+                  "after": "5%-12% of Dyrroth's Max HP (scales with hero level)"
+                },
                 {
                   "text": "Slightly reduced Skill 1's backswing time."
                 },
@@ -3024,25 +3005,18 @@
         {
           "name": "Silvanna",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 2 buff",
           "sections": [
             {
-              "name": "Spiral Strangling",
-              "category": "Skill 2",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Base Damage",
                   "before": "165/183/201/219/237/255",
                   "after": "150/170/195/225/260/300"
-                }
-              ]
-            },
-            {
-              "name": "Imperial Justice",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Base Damage",
                   "before": "350/500/650",
@@ -3056,25 +3030,18 @@
         {
           "name": "Yu Zhong",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 1 buff",
           "sections": [
             {
-              "name": "Dragon Tail",
-              "category": "Skill 1",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Inner Circle Base Damage",
                   "before": "220/280/340/400",
                   "after": "200/260/340/440"
-                }
-              ]
-            },
-            {
-              "name": "Black Dragon Form",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Base Max HP Increase",
                   "before": "1,000/1,500/2,000",
@@ -3088,12 +3055,12 @@
         {
           "name": "Paquito",
           "type": "nerf",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. However, Paquito was already strong in this patch, so we've reduced his early-game physical bonus to balance this change. Skill 2 nerf",
           "sections": [
             {
-              "name": "Jab",
-              "category": "Skill 2",
-              "type": "nerf",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Jab Base Damage",
@@ -3114,14 +3081,7 @@
                   "label": "Physical Bonus",
                   "before": "210%",
                   "after": "100%/120%/144%/172%/204%/240%"
-                }
-              ]
-            },
-            {
-              "name": "Knockout Strike",
-              "category": "Ultimate",
-              "type": "nerf",
-              "changes": [
+                },
                 {
                   "label": "Cooldown",
                   "before": "15-12s",
@@ -3135,30 +3095,23 @@
         {
           "name": "Phoveus",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Passive buff",
           "sections": [
             {
-              "name": "Demonic Intuition",
-              "category": "Passive",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Enhanced Basic Attack Bonus Damage",
-                  "before": "Around 4%-6%",
-                  "after": "4%-8% of the target's Max HP (scales with Hero Level)"
+                  "before": "around 4%–6%",
+                  "after": "4%–8% of the target's Max HP (scales with hero level)"
                 },
                 {
                   "label": "Shield",
-                  "before": "Around 8%-12%",
-                  "after": "8%-16% of the hero's Max HP (scales with Hero Level)"
-                }
-              ]
-            },
-            {
-              "name": "Malefic Terror",
-              "category": "Skill 1",
-              "type": "nerf",
-              "changes": [
+                  "before": "around 8%–12%",
+                  "after": "8%–16% of the hero's Max HP (scales with hero level)"
+                },
                 {
                   "label": "Base Damage",
                   "before": "200/260/320/380/440/500",
@@ -3168,14 +3121,7 @@
                   "label": "Phantom Seer Base Damage",
                   "before": "100/130/160/190/220/250",
                   "after": "100/120/145/175/210/250"
-                }
-              ]
-            },
-            {
-              "name": "Infernal Pursuit",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Base Damage",
                   "before": "250/375/500",
@@ -3199,25 +3145,18 @@
         {
           "name": "Edith",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 1 buff",
           "sections": [
             {
-              "name": "Earth Shatter",
-              "category": "Skill 1",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Base Damage",
                   "before": "225/270/315/360/405/450",
                   "after": "210/255/308/369/438/515"
-                }
-              ]
-            },
-            {
-              "name": "Primal Wrath",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Basic Attack Damage",
                   "before": "35/50/65 (+ 75% Total Physical Attack) (+ 25% Magic Power)",
@@ -3236,12 +3175,12 @@
         {
           "name": "Arlott",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 2 buff",
           "sections": [
             {
-              "name": "Vengeance",
-              "category": "Skill 2",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Base Damage",
@@ -3252,14 +3191,7 @@
                   "label": "Basic Regen",
                   "before": "70/110/150/190/230/270",
                   "after": "70/100/135/175/220/270"
-                }
-              ]
-            },
-            {
-              "name": "Final Slash",
-              "category": "Ultimate",
-              "type": "adjust",
-              "changes": [
+                },
                 {
                   "label": "Damage",
                   "before": "400/600/800 (+ 80% Total Physical Attack)",
@@ -3273,12 +3205,12 @@
         {
           "name": "Cici",
           "type": "nerf",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. However, Cici's laning was too strong in this patch, so we've reduced her early-game strength and increased her late-game strength. Skill 1 adjust",
           "sections": [
             {
-              "name": "Yo-Yo Blitz",
-              "category": "Skill 1",
-              "type": "adjust",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Base Damage",
@@ -3289,14 +3221,7 @@
                   "label": "Damage Based on Target's Max HP",
                   "before": "3.5%/3.8%/4.1%/4.4%/4.7%/5%",
                   "after": "3%/3.3%/3.7%/4.2%/4.8%/5.5%"
-                }
-              ]
-            },
-            {
-              "name": "Curtain Call",
-              "category": "Ultimate",
-              "type": "nerf",
-              "changes": [
+                },
                 {
                   "label": "Second Hit Damage Ratio (Single Target)",
                   "before": "25%/35%/45%",
@@ -3310,12 +3235,12 @@
         {
           "name": "Sora",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 1 buff",
           "sections": [
             {
-              "name": "Sundering Strike - Thunderflash",
-              "category": "Skill 1",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Strike's Base Damage",
@@ -3326,14 +3251,7 @@
                   "label": "Lunge's Base Damage",
                   "before": "240/280/320/360/400/440",
                   "after": "220/260/308/364/428/500"
-                }
-              ]
-            },
-            {
-              "name": "Sundering Strike - Overwhelm",
-              "category": "Ultimate",
-              "type": "adjust",
-              "changes": [
+                },
                 {
                   "label": "Base Damage per Hit When Ascending Into Thunder",
                   "before": "140/170/200",
@@ -3362,25 +3280,18 @@
         {
           "name": "Alice",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 2 buff",
           "sections": [
             {
-              "name": "Blood Awe",
-              "category": "Skill 2",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Base Damage",
                   "before": "350/390/430/470/510/550",
                   "after": "300/350/410/480/560/650"
-                }
-              ]
-            },
-            {
-              "name": "Blood Ode",
-              "category": "Ultimate",
-              "type": "adjust",
-              "changes": [
+                },
                 {
                   "label": "Base Damage",
                   "before": "500/600/700",
@@ -3399,59 +3310,38 @@
         {
           "name": "Zilong",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Passive buff",
           "sections": [
             {
-              "name": "Dragon Flurry",
-              "category": "Passive",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Basic Attack Damage",
                   "before": "100 (+ 80% Total Physical Attack)",
-                  "after": "100 (+ 7 * Hero Level) (+ 60% Total Physical Attack)"
+                  "after": "100 (+ 7 × Hero Level) (+ 60% Total Physical Attack)"
                 },
                 {
                   "label": "Enhanced Basic Attack Damage per Hit",
                   "before": "80 (+ 30% Total Physical Attack)",
-                  "after": "70 (+ 5 * Hero Level) (+ 20% Total Physical Attack)"
+                  "after": "70 (+ 5 × Hero Level) (+ 20% Total Physical Attack)"
                 },
                 {
                   "label": "Enhanced Basic Attack HP Regen per Hit",
                   "before": "50 (+ 20% Total Physical Attack)",
-                  "after": "50 (+ 3 * Hero Level) (+ 15% Total Physical Attack)"
-                }
-              ]
-            },
-            {
-              "name": "Spear Flip",
-              "category": "Skill 1",
-              "type": "nerf",
-              "changes": [
+                  "after": "50 (+ 3 × Hero Level) (+ 15% Total Physical Attack)"
+                },
                 {
                   "label": "Physical Bonus",
                   "before": "80% Total Physical Attack",
                   "after": "60% Total Physical Attack"
-                }
-              ]
-            },
-            {
-              "name": "Spear Strike",
-              "category": "Skill 2",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Damage",
                   "before": "250/290/330/370/410/450 (+ 60% Total Physical Attack)",
                   "after": "250/290/340/400/470/550 (+ 80% Total Physical Attack)"
-                }
-              ]
-            },
-            {
-              "name": "Supreme Warrior",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Attack Speed Bonus",
                   "before": "35%/45%/55%",
@@ -3465,93 +3355,22 @@
         {
           "name": "Sun",
           "type": "adjust",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. We've also balanced the strength of Tank Roam against standard EXP Lane playstyles.",
           "sections": [
             {
-              "name": "Attributes",
+              "name": "Skills 1 and 2",
               "category": null,
-              "type": "buff",
-              "changes": [
-                {
-                  "label": "Base Physical Attack",
-                  "before": "114",
-                  "after": "121"
-                },
-                {
-                  "label": "Max HP",
-                  "before": "2500",
-                  "after": "2600"
-                }
-              ]
-            },
-            {
-              "name": "Endless Variety",
-              "category": "Skill 1",
-              "type": "nerf",
-              "changes": [
-                {
-                  "label": "Doppelganger Damage",
-                  "before": "60%",
-                  "after": "35%/39%/44%/50%/57%/65%"
-                },
-                {
-                  "label": "Cast Range",
-                  "before": "5",
-                  "after": "4.5"
-                },
-                {
-                  "label": "Damage Taken by Doppelganger",
-                  "before": "150%",
-                  "after": "180%"
-                }
-              ]
-            },
-            {
-              "name": "Swift Exchange",
-              "category": "Skill 2",
-              "type": "nerf",
-              "changes": [
-                {
-                  "label": "Doppelganger Damage",
-                  "before": "60%",
-                  "after": "35%/39%/44%/50%/57%/65%"
-                },
-                {
-                  "label": "Cast Range",
-                  "before": "5",
-                  "after": "4.5"
-                },
-                {
-                  "label": "Damage Taken by Doppelganger",
-                  "before": "150%",
-                  "after": "180%"
-                }
-              ]
-            },
-            {
-              "name": "Instantaneous Move",
-              "category": "Skill 3",
               "type": "adjust",
               "changes": [
                 {
-                  "text": "This skill is no longer considered a Basic Attack."
+                  "label": "Base Damage",
+                  "before": "280/320/360/400/440/480",
+                  "after": "280/320/370/430/500/580"
                 },
                 {
-                  "label": "Damage",
-                  "before": "270-300 (+ 40%-55% Total Physical Attack)",
-                  "after": "270-320 (+ 60% Total Physical Attack)"
-                }
-              ]
-            },
-            {
-              "name": "Clone Techniques",
-              "category": "Ultimate",
-              "type": "nerf",
-              "changes": [
-                {
-                  "label": "Doppelganger Damage",
-                  "before": "80%/90%/100%",
-                  "after": "50%/70%/100%"
+                  "label": "Damage Taken by Doppelganger",
+                  "before": "150%",
+                  "after": "180%"
                 }
               ]
             }
@@ -3561,37 +3380,23 @@
         {
           "name": "Chou",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Passive adjust",
           "sections": [
             {
-              "name": "Only Fast",
-              "category": "Passive",
-              "type": "adjust",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Enhanced Basic Attack Damage",
                   "before": "180% Total Physical Attack",
-                  "after": "100 (+ 16 * Hero Level + 120% Total Physical Attack)"
-                }
-              ]
-            },
-            {
-              "name": "Jeet Kune Do",
-              "category": "Skill 1",
-              "type": "buff",
-              "changes": [
+                  "after": "100 (+ 16 × Hero Level + 120% Total Physical Attack)"
+                },
                 {
                   "label": "Base Damage Per Hit",
                   "before": "180/200/220/240/260/280",
                   "after": "165/190/220/255/295/340"
-                }
-              ]
-            },
-            {
-              "name": "The Way of Dragon",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Roundhouse Kick Damage",
                   "before": "400/500/600 (+ 200% Extra Physical Attack)",
@@ -3610,12 +3415,12 @@
         {
           "name": "Lapu-Lapu",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 1 buff",
           "sections": [
             {
-              "name": "Justice Blades",
-              "category": "Skill 1",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Base Damage",
@@ -3626,14 +3431,7 @@
                   "label": "Enhanced Skill 1's Base Damage",
                   "before": "250/280/310/340/370/400",
                   "after": "230/280/330/380/430/480"
-                }
-              ]
-            },
-            {
-              "name": "Bravest Fighter",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Leaping Slash Base Damage",
                   "before": "300/400/500",
@@ -3657,25 +3455,18 @@
         {
           "name": "Jawhead",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 1 buff",
           "sections": [
             {
-              "name": "Smart Missiles",
-              "category": "Skill 1",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Damage Per Hit",
                   "before": "135/160/185/210/235/260 (+ 30% Total Physical Attack)",
                   "after": "115/135/160/190/225/265 (+ 50% Total Physical Attack)"
-                }
-              ]
-            },
-            {
-              "name": "Unstoppable Force",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Base Damage",
                   "before": "350/475/600",
@@ -3689,25 +3480,18 @@
         {
           "name": "Thamuz",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Passive adjust",
           "sections": [
             {
-              "name": "Grand Lord Lava",
-              "category": "Passive",
-              "type": "adjust",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Lava Damage",
-                  "before": "55 (+ 8 * Hero Level) (+ 60% Total Physical Attack)",
-                  "after": "60 (+ 10 * Hero Level) (+ 50% Total Physical Attack)"
-                }
-              ]
-            },
-            {
-              "name": "Molten Scythes",
-              "category": "Skill 1",
-              "type": "buff",
-              "changes": [
+                  "before": "55 (+ 8 × Hero Level) (+ 60% Total Physical Attack)",
+                  "after": "60 (+ 10 × Hero Level) (+ 50% Total Physical Attack)"
+                },
                 {
                   "label": "Throw Base Damage",
                   "before": "120/150/180/210/240/270",
@@ -3717,14 +3501,7 @@
                   "label": "Continuous Base Damage",
                   "before": "45/52/59/66/73/80",
                   "after": "40/48/58/70/84/100"
-                }
-              ]
-            },
-            {
-              "name": "Cauterant Inferno",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Burst Base Damage",
                   "before": "300/390/480",
@@ -3753,25 +3530,18 @@
         {
           "name": "Minsitthar",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Passive buff",
           "sections": [
             {
-              "name": "Mark of the King",
-              "category": "Passive",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Detonation Damage",
                   "before": "400 (+ 6% of own Max HP)",
-                  "after": "300 (+ 20 * Hero Level) (+ 6% of own Max HP)"
-                }
-              ]
-            },
-            {
-              "name": "Shield Assault",
-              "category": "Skill 2",
-              "type": "buff",
-              "changes": [
+                  "after": "300 (+ 20 × Hero Level) (+ 6% of own Max HP)"
+                },
                 {
                   "label": "Skill and Enhanced Basic Attack Base Damage",
                   "before": "100/120/140/160/180/200",
@@ -3785,25 +3555,18 @@
         {
           "name": "Guinevere",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 1 buff",
           "sections": [
             {
-              "name": "Energy Wave",
-              "category": "Skill 1",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Base Damage",
                   "before": "300/345/390/435/480/525",
                   "after": "280/325/380/445/520/605"
-                }
-              ]
-            },
-            {
-              "name": "Violet Requiem",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Total Base Damage",
                   "before": "880/1,100/1,320",
@@ -3817,12 +3580,12 @@
         {
           "name": "Esmeralda",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 2 buff",
           "sections": [
             {
-              "name": "Stardust Dance",
-              "category": "Skill 2",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Base Physical Damage",
@@ -3833,14 +3596,7 @@
                   "label": "Base Magic Damage",
                   "before": "300/350/400/450/500/550",
                   "after": "280/325/380/445/520/605"
-                }
-              ]
-            },
-            {
-              "name": "Falling Starmoon",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Base Physical and Magic Damage",
                   "before": "350/500/650",
@@ -3854,25 +3610,18 @@
         {
           "name": "Terizla",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 2 buff",
           "sections": [
             {
-              "name": "Execution Strike",
-              "category": "Skill 2",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Third Strike Base Damage",
                   "before": "225/270/315/360/405/450",
                   "after": "225/270/320/375/435/500"
-                }
-              ]
-            },
-            {
-              "name": "Penalty Zone",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Ground Slam Base Damage",
                   "before": "300/450/600",
@@ -3891,12 +3640,12 @@
         {
           "name": "Benedetta",
           "type": "buff",
-          "intro": "",
+          "intro": "We've increased the benefits of raising skill levels as part of the Exp Lane hero adjustments. Skill 1 buff",
           "sections": [
             {
-              "name": "Phantom Slash",
-              "category": "Skill 1",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Shadow Damage",
@@ -3907,14 +3656,7 @@
                   "label": "Slash Damage",
                   "before": "75/100/125/150/175/200",
                   "after": "75/90/110/135/165/200"
-                }
-              ]
-            },
-            {
-              "name": "Alecto: Final Blow",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Base Damage",
                   "before": "1560/1820/2080",
@@ -3928,49 +3670,28 @@
         {
           "name": "Lancelot",
           "type": "buff",
-          "intro": "",
+          "intro": "Reduced the hero's mobility skill cooldowns and increased mid-game damage output. Passive nerf",
           "sections": [
             {
-              "name": "Soul Cutter",
-              "category": "Passive",
-              "type": "nerf",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": null,
                   "before": "Increases all damage",
-                  "after": "Increases skill and Basic Attack damage only"
-                }
-              ]
-            },
-            {
-              "name": "Puncture",
-              "category": "Skill 1",
-              "type": "buff",
-              "changes": [
+                  "after": "Increases skill and basic attack damage only"
+                },
                 {
                   "label": "Cooldown",
                   "before": "14-10s",
                   "after": "10-8s"
-                }
-              ]
-            },
-            {
-              "name": "Thorned Rose",
-              "category": "Skill 2",
-              "type": "buff",
-              "changes": [
+                },
                 {
                   "label": "Base Damage",
                   "before": "220-370",
                   "after": "220-420"
-                }
-              ]
-            },
-            {
-              "name": "Phantom Execution",
-              "category": "Ultimate",
-              "type": "adjust",
-              "changes": [
+                },
                 {
                   "label": "Cooldown",
                   "before": "36-28s",
@@ -3989,25 +3710,18 @@
         {
           "name": "Nolan",
           "type": "nerf",
-          "intro": "",
+          "intro": "Slightly reduced his early-to-mid-game damage output. Passive nerf",
           "sections": [
             {
-              "name": "Dimensional Rift",
-              "category": "Passive",
-              "type": "nerf",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Rift Activation Damage",
                   "before": "240 (+ 140% Extra Physical Attack)",
                   "after": "210 (+ 125% Extra Physical Attack)"
-                }
-              ]
-            },
-            {
-              "name": "Expansion",
-              "category": "Skill 1",
-              "type": "nerf",
-              "changes": [
+                },
                 {
                   "label": "Base Damage",
                   "before": "230-480",
@@ -4021,7 +3735,7 @@
         {
           "name": "Obsidia",
           "type": "nerf",
-          "intro": "",
+          "intro": "Obsidia is a late-game Marksman, but her early-game performance was slightly above expectations. We've reduced her base physical attack and Skill 1's damage to tone down her laning pressure.",
           "sections": [
             {
               "name": "Attributes",
@@ -4032,14 +3746,7 @@
                   "label": "Base Physical Attack",
                   "before": "120",
                   "after": "112"
-                }
-              ]
-            },
-            {
-              "name": "Return to Bone",
-              "category": "Skill 1",
-              "type": "nerf",
-              "changes": [
+                },
                 {
                   "label": "Damage",
                   "before": "325-500 (+ 80% Total Physical Attack)",
@@ -4053,29 +3760,22 @@
         {
           "name": "Melissa",
           "type": "buff",
-          "intro": "",
+          "intro": "Melissa's laning performance still had room for improvement. We've extended her previously Mythical Honor-only bonus to all ranks and slightly boosted her laning ability. Skill 1 buff",
           "sections": [
             {
-              "name": "Falling!",
-              "category": "Skill 1",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Cooldown",
-                  "before": "5-3.5s",
-                  "after": "4-2.5s"
-                }
-              ]
-            },
-            {
-              "name": "Eyes on You!",
-              "category": "Skill 2",
-              "type": "buff",
-              "changes": [
+                  "before": "5–3.5s",
+                  "after": "4–2.5s"
+                },
                 {
                   "label": "Cooldown",
-                  "before": "9-6s",
-                  "after": "7.5-6s"
+                  "before": "9–6s",
+                  "after": "7.5–6s"
                 }
               ]
             }
@@ -4085,29 +3785,17 @@
         {
           "name": "Wanwan",
           "type": "buff",
-          "intro": "",
+          "intro": "Increased Wanwan's damage in the mid-to-late game. Passive buff",
           "sections": [
             {
-              "name": "Tiger Pace",
-              "category": "Passive",
-              "type": "buff",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Extra Damage When Exposing a Weakness",
-                  "before": "67 + 3 * Hero Level",
-                  "after": "65 + 5 * Hero Level"
-                }
-              ]
-            },
-            {
-              "name": "Crossbow of Tang",
-              "category": "Ultimate",
-              "type": "buff",
-              "changes": [
-                {
-                  "label": "Total Physical Attack Bonus",
-                  "before": "35%",
-                  "after": "40%"
+                  "before": "67 + 3 × hero level",
+                  "after": "63 + 7 × hero level"
                 }
               ]
             }
@@ -4117,25 +3805,25 @@
         {
           "name": "Natan",
           "type": "buff",
-          "intro": "",
+          "intro": "Slightly improved Natan's combat performance in situations without minion waves. Passive buff",
           "sections": [
             {
-              "name": "Theory of Everything",
-              "category": "Passive",
-              "type": "adjust",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "text": "Natan gains 2 stacks of Entanglement when his skills hit enemy heroes or summoned units."
                 },
                 {
-                  "label": "Attack Speed granted per stack of Entanglement",
+                  "label": "Attack Speed per Entanglement Stack",
                   "before": "7.5% at all levels",
-                  "after": "4.5% + 0.2% Hero Level"
+                  "after": "4.5% + 0.2% × hero level"
                 },
                 {
-                  "label": "Movement Speed granted per stack of Entanglement",
+                  "label": "Movement Speed per Entanglement Stack",
                   "before": "5% at all levels",
-                  "after": "3.5% + 0.1% Hero Level"
+                  "after": "3.5% + 0.1% × hero level"
                 }
               ]
             }
@@ -4145,12 +3833,12 @@
         {
           "name": "Kalea",
           "type": "nerf",
-          "intro": "",
+          "intro": "Kalea was a little too strong, so we've reduced her early-game combat power. Passive nerf",
           "sections": [
             {
-              "name": "Surge of Life",
-              "category": "Passive",
-              "type": "nerf",
+              "name": "Attributes",
+              "category": null,
+              "type": null,
               "changes": [
                 {
                   "label": "Third Enhanced Basic Attack Base Damage",
@@ -4160,15 +3848,8 @@
                 {
                   "label": "HP Regen",
                   "before": "12% of Max HP",
-                  "after": "9 (+ 0.2 * Hero Level)% of Max HP"
-                }
-              ]
-            },
-            {
-              "name": "Wavebreaker",
-              "category": "Skill 1",
-              "type": "nerf",
-              "changes": [
+                  "after": "(9 + 0.2 × Hero Level)% of Max HP"
+                },
                 {
                   "label": "Base Damage",
                   "before": "200-450",
@@ -4182,68 +3863,33 @@
         {
           "name": "Fredrinn",
           "type": "adjust",
-          "intro": "",
-          "sections": [
-            {
-              "name": "Attributes",
-              "category": null,
-              "type": "adjust",
-              "changes": [
-                {
-                  "label": "Role",
-                  "before": "Fighter / Tank",
-                  "after": "Tank / Fighter"
-                }
-              ]
-            }
-          ],
+          "intro": "Role: Fighter / Tank → Tank / Fighter",
+          "sections": [],
           "slug": "fredrinn"
         },
         {
           "name": "Angela",
           "type": "adjust",
-          "intro": "",
-          "sections": [
-            {
-              "name": "Heartguard",
-              "category": "Ultimate",
-              "type": "adjust",
-              "changes": [
-                {
-                  "text": "Improved the minimap display when Angela attaches to an ally with her Ultimate."
-                },
-                {
-                  "text": "Once Angela attaches to an ally, her minimap portrait disappears immediately. A special marker appears on the ally's portrait to show who she's attached to."
-                }
-              ]
-            }
-          ],
+          "intro": "We've improved the minimap display when Angela attaches to an ally with her Ultimate. Once Angela attaches to an ally, her minimap portrait disappears immediately. A special marker appears on the ally's portrait to show who she's attached to.",
+          "sections": [],
           "slug": "angela"
         },
         {
           "name": "Khufra",
           "type": "adjust",
-          "intro": "",
-          "sections": [
-            {
-              "name": "Spell Curse",
-              "category": "Passive",
-              "type": "adjust",
-              "changes": [
-                {
-                  "text": "Changed the enhanced Basic Attack to be consumed immediately upon use instead of after dealing damage."
-                }
-              ]
-            }
-          ],
+          "intro": "Changed the enhanced Basic Attack to be consumed immediately upon use instead of after dealing damage. Bug Fixes # Fixed an issue where casting skills in succession could cause a skill's actual direction or landing point not to match its indicator. Affected heroes: Yi Sun-shin, Suyou, Gatotkaca, Kimmy, Barats, Esmeralda, Alpha, and Luo Yi. # Fixed an issue where the enhanced state from Lukas's Skill 2 lasted for the wrong duration.",
+          "sections": [],
           "slug": "khufra"
         }
       ],
       "balance": {
         "buff": 27,
-        "nerf": 7,
+        "nerf": 8,
         "adjust": 6
-      }
+      },
+      "date": "2026-12-18",
+      "source": "fandom",
+      "liquipedia": null
     },
     "2.2.32": {
       "version": "2.2.32",

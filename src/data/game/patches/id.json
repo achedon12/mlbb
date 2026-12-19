@@ -1,11 +1,8 @@
 {
   "2.2.38": {
     "version": "2.2.38",
-    "title": "Patch 2.2.38",
-    "date": "2026-12-16",
-    "link": "https://liquipedia.net/mobilelegends/Patch_2.2.38",
-    "source": "liquipedia",
-    "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.38",
+    "title": "Patch Notes 2.2.38",
+    "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.38",
     "toc": [
       {
         "level": 2,
@@ -16,6 +13,11 @@
         "level": 2,
         "title": "I. Hero Baru",
         "anchor": "i-new-hero"
+      },
+      {
+        "level": 3,
+        "title": "Hero Baru: Dori - Gembala Senyum",
+        "anchor": "new-hero-dori-shepherd-of-smiles"
       },
       {
         "level": 2,
@@ -29,38 +31,38 @@
       },
       {
         "level": 3,
-        "title": "Penyesuaian Mekanisme Medan Perang",
-        "anchor": "battlefield-mechanism-adjustments"
+        "title": "A. Penyesuaian Mekanisme Medan Perang",
+        "anchor": "a-battlefield-mechanism-adjustments"
       },
       {
         "level": 3,
-        "title": "Penyesuaian Medan Perang Kehormatan Mitos",
-        "anchor": "mythical-honor-battlefield-adjustments"
+        "title": "B. Penyesuaian Medan Perang Kehormatan Mitos",
+        "anchor": "b-mythical-honor-battlefield-adjustments"
       },
       {
         "level": 3,
-        "title": "Peningkatan Deskripsi Skill Hero (Mode Penuh)",
-        "anchor": "hero-skill-description-improvements-full-mode"
+        "title": "C. Peningkatan Deskripsi Skill Hero (Mode Penuh)",
+        "anchor": "c-hero-skill-description-improvements-full-mode"
       },
       {
         "level": 3,
-        "title": "Penyesuaian Efek Medan Perang",
-        "anchor": "battlefield-effects-adjustments"
+        "title": "D. Penyesuaian Efek Medan Perang",
+        "anchor": "d-battlefield-effect-adjustments"
       },
       {
         "level": 3,
-        "title": "Optimasi Kontrol",
-        "anchor": "control-optimization"
+        "title": "E. Optimasi Kontrol",
+        "anchor": "e-control-optimization"
       },
       {
         "level": 3,
-        "title": "Penyesuaian Efek Vision Skill Hero",
-        "anchor": "hero-skill-vision-effect-adjustments"
+        "title": "F. Penyesuaian Efek Penglihatan Skill Hero",
+        "anchor": "f-hero-skill-vision-effect-adjustments"
       },
       {
         "level": 3,
-        "title": "Peningkatan Teks Mengambang dan Animasi Damage",
-        "anchor": "floating-text-and-damage-animation-improvements"
+        "title": "G. Peningkatan Teks Mengambang dan Animasi Damage",
+        "anchor": "g-floating-text-and-damage-animation-improvements"
       },
       {
         "level": 2,
@@ -69,8 +71,33 @@
       },
       {
         "level": 3,
-        "title": "Fitur dan Peningkatan Baru Lainnya",
-        "anchor": "other-new-features-and-improvements"
+        "title": "A. Mode Peringkat",
+        "anchor": "a-ranked-mode"
+      },
+      {
+        "level": 3,
+        "title": "B. Perubahan Persiapan",
+        "anchor": "b-preparation-revamp"
+      },
+      {
+        "level": 3,
+        "title": "C. Optimasi Lane",
+        "anchor": "c-lane-optimizations"
+      },
+      {
+        "level": 3,
+        "title": "D. Optimasi Antarmuka Utama",
+        "anchor": "d-main-interface-optimizations"
+      },
+      {
+        "level": 3,
+        "title": "E. Bagikan Optimasi Fitur",
+        "anchor": "e-share-feature-optimizations"
+      },
+      {
+        "level": 3,
+        "title": "F. Fitur dan Peningkatan Baru Lainnya",
+        "anchor": "f-other-new-features-and-improvements"
       },
       {
         "level": 2,
@@ -79,31 +106,41 @@
       },
       {
         "level": 3,
-        "title": "Ribut",
-        "anchor": "brawl"
+        "title": "A. Perkelahian",
+        "anchor": "a-brawl"
       },
       {
         "level": 3,
-        "title": "Mode Baru: Mode Bang Bang",
-        "anchor": "new-mode-bang-bang-mode"
+        "title": "B. Mode Baru: Mode Bang Bang",
+        "anchor": "b-new-mode-bang-bang-mode"
       },
       {
         "level": 3,
-        "title": "Pertarungan Laut Beku: Mode Kustom Ditambahkan",
-        "anchor": "frozen-sea-showdown-custom-mode-added"
+        "title": "C. Pertarungan Laut Beku: Mode Kustom Ditambahkan",
+        "anchor": "c-frozen-sea-showdown-custom-mode-added"
+      },
+      {
+        "level": 2,
+        "title": "Perubahan yang tidak terdokumentasi",
+        "anchor": "undocumented-changes"
+      },
+      {
+        "level": 2,
+        "title": "Referensi",
+        "anchor": "references"
       }
     ],
     "sections": [
       {
         "anchor": null,
         "title": null,
-        "html": "<p>Sorotan dari patch 2.2.38:</p>\n<ul><li>Hero Baru: Dori, Temui kapten rombongan ceria dari Keajaiban Aneh, Roh Alam yang lahir dengan kemampuan merasakan emosi dan Mage yang menggunakan spanduk sebagai senjatanya.</li><li>Penyesuaian Hero: Masha, Lancelot</li><li>Penyesuaian Medan Perang:</li><li>Penyesuaian Sistem: Pengaturan Kustom Baru, Mode Pemula</li><li>Penyesuaian Mode: Mode Baru - Mode Bang Bang</li></ul>",
+        "html": "<dl><dd><i>Halaman ini berisi catatan patch yang dirilis di Server Resmi.</i></dd></dl>\n\n<p><br>\nUpdate <i><a href=\"https://mobilelegends.fandom.com/wiki/Mobile_Legends:_Bang_Bang\" title=\"Mobile Legends: Bang Bang\" rel=\"noreferrer nofollow\" target=\"_blank\">Mobile Legends: Bang Bang</a></i> telah rilis di Original Server bulan Desember 2026. Termasuk hero baru <span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Dori\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Dori\" title=\"Dori\" rel=\"noreferrer nofollow\" target=\"_blank\">Dori</a></span></span>, bersama dengan penyesuaian hero, perubahan medan perang, optimalisasi sistem, dan pengenalan Mode Bang Bang.\n</p><p>Pembaruan dirilis pada Desember 2026.\n</p>",
         "role": null
       },
       {
         "anchor": "from-the-designers",
         "title": "Dari Para Desainer",
-        "html": "<p>Kami memperhatikan bahwa dalam meta saat ini, hero EXP Lane sering kali bukan hero dengan level tertinggi, tertinggal dari Jungler. Kami akan meningkatkan EXP yang tersedia di EXP Lane secara signifikan dan mengurangi EXP yang diperoleh Jungler, sambil memberikan kompensasi kepada mereka dengan cara lain. Sebagian besar hero EXP Lane juga akan memperoleh lebih banyak dari setiap level skill: skill mereka akan menghasilkan lebih sedikit damage di awal tetapi lebih banyak di pertengahan dan akhir permainan. Hal ini akan membuat mereka lebih kuat di EXP Lane sekaligus mencegah mereka mengalahkan Gold Lane Marksmen yang memiliki nilai skill dasar awal permainan yang terlalu tinggi.</p>\n<p>Dalam patch ini, kami juga telah menyesuaikan bounty, perlindungan area hutan, Retribution damage, waktu respawn, dan mekanik lainnya. Tujuannya adalah memberi tim yang tertinggal lebih banyak peluang untuk membalikkan keadaan.</p>",
+        "html": "<p>Kami memperhatikan bahwa dalam meta saat ini, hero EXP Lane sering kali bukan hero dengan level tertinggi, tertinggal dari Jungler. Kami akan meningkatkan EXP yang tersedia di EXP Lane secara signifikan dan mengurangi EXP yang diperoleh Jungler, sambil memberikan kompensasi kepada mereka dengan cara lain. Sebagian besar hero EXP Lane juga akan memperoleh lebih banyak dari setiap level skill: skill mereka akan menghasilkan lebih sedikit damage di awal tetapi lebih banyak di pertengahan dan akhir permainan. Hal ini akan membuat mereka lebih kuat di EXP Lane sekaligus mencegah mereka mengalahkan Gold Lane Marksmen yang memiliki nilai skill dasar awal permainan yang terlalu tinggi.\n</p><p>Dalam patch ini, kami juga telah menyesuaikan bounty, perlindungan area hutan, Retribution damage, waktu respawn, dan mekanik lainnya. Tujuannya adalah memberi tim yang tertinggal lebih banyak peluang untuk membalikkan keadaan.\n</p>",
         "role": null
       },
       {
@@ -121,29 +158,43 @@
       {
         "anchor": "iii-battlefield-adjustments",
         "title": "III. Penyesuaian Medan Perang",
-        "html": "<h3 id=\"battlefield-mechanism-adjustments\">Penyesuaian Mekanisme Medan Perang</h3>\n<h4 id=\"exp-lane-siege-minion\">Exp Lane Siege Minion</h4>\n<p>Meningkatkan EXP secara signifikan dari minion pengepungan EXP Lane antara 2 dan 5 menit.</p>\n<h4 id=\"retribution\">Retribution</h4>\n<p>Damage Aktif: 750 (+150 * Level Hero) → 1.000 (+200 * Durasi Pertandingan) (dibulatkan ke bawah menjadi satu menit penuh)<br>Efek yang Dihapus: Hadiah Creep meningkat sebesar 60% setelah 5 menit.<br>Penyesuaian Berkat: Mendapatkan 10 Serangan Fisik, 10 Kekuatan Sihir, dan 100 HP Maks setelah 15 total pembunuhan creep, pembunuhan hero, atau assist → Mendapatkan 2 Adaptive Attack (Marksman/Mage/Fighter/Assassin) atau 25 Max HP (Tank/Support) untuk setiap creep yang terbunuh, hero kill, atau assist (hingga 40 stack).</p>\n<h4 id=\"jungle-area\">Kawasan Hutan</h4>\n<p>Penyesuaian Aturan: Hero sekutu menerima 20% lebih banyak damage di area hutan musuh selama 2 menit pertama pertandingan → Hero sekutu menerima 20% lebih banyak damage di area hutan musuh selama 5 menit pertama pertandingan.</p>\n<h4 id=\"turtle\">Turtle</h4>\n<p>Bonus Stat Saat Terlindung: (20 + 2 * level hero) Serangan Fisik dan (25 + 4 * level hero) Kekuatan Sihir → (25 + 3 * level hero) Serangan Adaptif</p>\n<h4 id=\"bounty-calculation\">Perhitungan Hadiah</h4>\n<p>Perhitungan bounty yang disesuaikan untuk mengurangi kemungkinan hadiah bounty dengan cepat menghapus prospek Emas kecil. Perhitungan baru ini juga memberikan kesempatan yang lebih baik bagi tim yang tertinggal jauh untuk bangkit, mendorong mereka untuk mencari celah dan mengambil inisiatif.</p>\n<h4 id=\"respawn-time\">Waktu Respawn</h4>\n<p>Sedikit pengurangan waktu respawn untuk hero yang mati pada 18 menit pertama permainan.</p>\n<h4 id=\"potions\">Ramuan</h4>\n<p>Menambahkan rekomendasi ramuan untuk build lengkap. Setelah membeli 6 item perlengkapan tingkat lanjut, pemain dapat melihat rekomendasi ramuan terkini di tab [Rekomendasi] Toko Peralatan.</p>\n<h3 id=\"mythical-honor-battlefield-adjustments\">Penyesuaian Medan Perang Kehormatan Mitos</h3>\n<p>Menghapus penyesuaian pada Melissa.</p>\n<h4 id=\"ixia\">Ixia</h4>\n<h4 id=\"star-helix\">Bintang Heliks</h4>\n<p>Waktu Jeda: 11-9dtk → 9-7dtk</p>\n<h3 id=\"hero-skill-description-improvements-full-mode\">Peningkatan Deskripsi Skill Hero (Mode Penuh)</h3>\n<p>Selama beberapa patch berikutnya, kami akan terus menyempurnakan deskripsi skill hero agar terminologinya lebih konsisten dan lebih mudah dipahami. Kami juga akan menambahkan deskripsi untuk beberapa efek yang sebelumnya dihilangkan.<br>Kami telah menyempurnakan deskripsi untuk 70 hero, termasuk Bruno, Alpha, Yi Sun-shin, Argus, Pharsa, Gusion, dan Belerick.</p>\n<h3 id=\"battlefield-effects-adjustments\">Penyesuaian Efek Medan Perang</h3>\n<p><b>Menara Emas</b> <strong>◆ Disesuaikan</strong></p>\n<p><i>Kami bertujuan untuk mempertahankan perolehan Emas yang tinggi pada mode ini sambil semakin memperlambat pertumbuhan tim terdepan.</i></p>\n<p>Efek yang Dihapus: HP Tambahan untuk Turret Dalam dan Turret Dasar.<br>Efek Baru: Meningkatkan Pertahanan Hybrid semua Turret secara signifikan. Bonus ini secara bertahap berkurang seiring berjalannya pertandingan, mencapai 0 mendekati tanda 20 menit.</p>\n<p><b>Penyembuhan Turtle</b> <strong>◆ Disesuaikan</strong></p>\n<p><i>Setelah kami meningkatkan hadiah dari lane Turtle pada patch Server Resmi sebelumnya, kami melihat bahwa keuntungan yang diperoleh tim yang mengamankan Healing Turtle telah berkurang secara signifikan. Oleh karena itu, kami meningkatkan imbalan karena mendorong secara berkelompok di sekitar Healing Turtle, memberikan kesempatan kepada tim yang mengamankannya untuk membangun keunggulan yang lebih besar.</i></p>\n<p>Damage Sebenarnya pada Turret per Pendamping Turtle: 1000 → 1500</p>\n<h3 id=\"control-optimization\">Optimasi Kontrol</h3>\n<p>Mengaktifkan indikator arah bidik untuk beberapa hero, meskipun Basic Attack Smart Targeting dinonaktifkan. Tahan dan tarik Basic Attack untuk menampilkannya.</p>\n<h4 id=\"fixed-panning\">Memperbaiki Panning</h4>\n<p>Menambahkan opsi offset kamera tetap untuk menjaga medan perang tetap terlihat pada arah yang dipilih. Ini akan mengurangi kebutuhan untuk menyeret layar berulang kali.<br>Ketuk tombol kamera kecil untuk mengimbangi kamera ke arah pergerakan hero. Ketuk lagi untuk masuk kembali.<br>Tahan tombol kamera kecil untuk membuka roda arah. Seret untuk memilih arah offset kamera, lalu lepaskan untuk menguncinya.</p>\n<h4 id=\"gatotkaca\">Gatotkaca</h4>\n<p>Kami menyadari bahwa menjaga area pendaratan tetap terlihat jauh lebih penting daripada melacak posisi Gatotkaca selama Ultimate-nya. Saat dia mulai mengeluarkan Ultimate-nya, kamera kini tetap berada di area pendaratan dan tidak kembali ke arahnya. Hal ini membuat seluruh area pendaratan terlihat di seluruh pemeran. Penargetan cerdas tidak lagi memilih musuh tertentu di sekitar dengan cepat.</p>\n<h3 id=\"hero-skill-vision-effect-adjustments\">Penyesuaian Efek Vision Skill Hero</h3>\n<h4 id=\"bug-fixes\">Perbaikan Bug</h4>\n<p>Yu Zhong: Memperbaiki masalah di mana Skill 2 tiba-tiba memperlihatkan target di semak-semak saat terkena serangan.<br>Barats: Memperbaiki masalah di mana misil Skill 2 tiba-tiba memperlihatkan musuh di semak-semak.<br>Ixia: Memperbaiki masalah di mana target di semak-semak tetap terlihat setelah efek 3 tumpukan Pasifnya terpicu. Hal ini memungkinkannya untuk terus menyerang mereka dengan Serangan Dasar dari luar semak-semak.<br>Beatrix: Memperbaiki masalah di mana Sniper Rifle Ultimate-nya tiba-tiba memperlihatkan target di semak-semak saat terkena serangan.<br>Memperbaiki masalah di mana target yang tidak terlihat masih dapat menyebabkan bilah HP target muncul di bagian atas layar dalam beberapa kasus.</p>\n<h4 id=\"skill-description-optimization\">Optimasi Deskripsi Skill</h4>\n<p>Cici: Mengklarifikasi bahwa Ultimate-nya membuat target tetap terlihat saat mereka terhubung.<br>Gloo: Mengklarifikasi bahwa Sticky membuat target tetap terlihat selama durasinya.<br>Xavier: Mengklarifikasi bahwa Ultimate-nya mengungkapkan target yang terkena.</p>\n<h3 id=\"floating-text-and-damage-animation-improvements\">Peningkatan Teks Mengambang dan Animasi Damage</h3>\n<p>Mengoptimalkan teks mengambang biasa dan menyatukan animasi dan ikon untuk damage normal, damage tinggi, dan serangan kritis.</p>",
+        "html": "<h3 id=\"a-battlefield-mechanism-adjustments\"><span>A. Penyesuaian Mekanisme Medan Perang</span></h3>\n<p><b>[Exp Lane Siege Minion] <span>BUFF&#160;↑</span></b>\n</p>\n<dl><dd>Meningkatkan EXP secara signifikan dari minion pengepungan EXP Lane antara 2 dan 5 menit.</dd></dl>\n<p><b>[Retribution] <span>SESUAIKAN ~</span></b>\n</p>\n<ul><li>Damage Aktif: 750 (+150 × Level Hero) → 1.000 (+ 200 × Durasi Pertandingan) (dibulatkan ke bawah menjadi menit penuh)</li>\n<li><b>Efek yang Dihapus:</b> Hadiah Creep meningkat sebesar 60% setelah 5 menit.</li>\n<li>Blessing Adjustment: Mendapat 10 Physical Attack, 10 Magic Power, dan 100 Max HP setelah 15 total creep kill, hero kill, atau assist → Mendapatkan 2 Adaptive Attack (Marksman/Mage/Fighter/Assassin) atau 25 Max HP (Tank/Support) untuk setiap creep yang terbunuh, hero kill, atau assist (hingga 40 stack).</li></ul>\n<p><b>[Area Hutan] <span>BUFF ↑</span></b>\n</p>\n<dl><dd>Penyesuaian Aturan: Hero sekutu menerima 20% lebih banyak damage di area hutan musuh selama 2 menit pertama pertandingan → Hero sekutu menerima 20% lebih banyak damage di area hutan musuh selama 5 menit pertama pertandingan.</dd></dl>\n<p><b>[Turtle] <span>SESUAIKAN ~</span></b>\n</p>\n<dl><dd>Bonus Stat Saat Terlindung: (20 + 2 × level hero) Serangan Fisik dan (25 + 4 × level hero) Kekuatan Sihir → (25 + 3 × level hero) Serangan Adaptif</dd></dl>\n<p><b>[Perhitungan Bounty] <span>ADJUST ~</span></b>\n</p>\n<dl><dd>Perhitungan bounty yang disesuaikan untuk mengurangi kemungkinan hadiah bounty dengan cepat menghapus prospek Emas kecil. Perhitungan baru ini juga memberikan kesempatan yang lebih baik bagi tim yang tertinggal jauh untuk bangkit, mendorong mereka untuk mencari celah dan mengambil inisiatif.</dd></dl>\n<p><b>[Waktu Respawn] <span>BUFF ↑</span></b>\n</p>\n<dl><dd>Waktu respawn hero sedikit berkurang selama 18 menit pertama pertandingan.</dd></dl>\n<p><b>[Ramuan]</b>\n</p>\n<dl><dd>Menambahkan rekomendasi ramuan untuk build lengkap. Setelah membeli 6 item perlengkapan tingkat lanjut, pemain dapat melihat rekomendasi ramuan terkini di tab [Rekomendasi] Toko Peralatan.</dd></dl>\n<h3 id=\"b-mythical-honor-battlefield-adjustments\"><span>B. Penyesuaian Medan Perang Kehormatan Mistis</span></h3>\n<p><b>[Melissa] <span>SESUAIKAN ~</span></b>\n</p>\n<dl><dd>Dihapus dari Medan Perang Mythical Honor.</dd></dl>\n<p><b>[Ixia] <span>BUFF&#160;↑</span></b>\n</p>\n<dl><dd>Skill 2 <span>BUFF&#160;↑</span></dd></dl>\n<ul><li>Waktu Jeda: 11-9dtk → 9-7dtk</li></ul>\n<h3 id=\"c-hero-skill-description-improvements-full-mode\"><span></span><span>C. Peningkatan Deskripsi Skill Hero (Mode Penuh)</span></h3>\n<p>Selama beberapa patch berikutnya, kami akan terus menyempurnakan deskripsi skill hero agar terminologinya lebih konsisten dan lebih mudah dipahami. Kami juga akan menambahkan deskripsi untuk beberapa efek yang sebelumnya dihilangkan.\n</p><p>Kami telah menyempurnakan deskripsi untuk 70 hero, termasuk Bruno, Alpha, Yi Sun-shin, Argus, Pharsa, Gusion, dan Belerick.\n</p>\n<h3 id=\"d-battlefield-effect-adjustments\"><span>D. Penyesuaian Efek Medan Perang</span></h3>\n<p><b>[Menara Emas] <span>SESUAIKAN ~</span></b>\n</p>\n<dl><dd>Kami bertujuan untuk mempertahankan perolehan Emas yang tinggi pada mode ini sambil semakin memperlambat pertumbuhan tim terdepan.</dd></dl>\n<ul><li><b>Efek yang Dihapus:</b> HP Ekstra untuk Turret Dalam dan Turret Dasar.</li>\n<li><b>Efek Baru:</b> Meningkatkan Pertahanan Hibrid semua Menara secara signifikan. Bonus ini secara bertahap berkurang seiring berjalannya pertandingan, mencapai 0 mendekati tanda 20 menit.</li></ul>\n<p><b>[Penyembuhan Turtle] <span>SESUAIKAN ~</span></b>\n</p>\n<dl><dd>Setelah kami meningkatkan hadiah dari lane Turtle pada patch Official Server sebelumnya, kami menyadari bahwa keuntungan yang diperoleh tim yang mengamankan Healing Turtle telah berkurang secara signifikan. Oleh karena itu, kami meningkatkan imbalan karena mendorong sebagai kelompok di sekitar Healing Turtle, memberikan tim yang mengamankannya peluang untuk membangun keunggulan yang lebih besar.</dd></dl>\n<ul><li>Damage Sebenarnya pada Turret per Pendamping Turtle: 1000 → 1500</li></ul>\n<h3 id=\"e-control-optimization\"><span>E. Optimasi Kontrol</span></h3>\n<p>Mengaktifkan indikator arah bidik untuk beberapa hero, meskipun Basic Attack Smart Targeting dinonaktifkan. Tahan dan tarik Basic Attack untuk menampilkannya.\n</p><p><b>[Penggeseran Tetap]</b>\n</p>\n<dl><dd>Menambahkan opsi offset kamera tetap untuk menjaga medan perang tetap terlihat pada arah yang dipilih. Ini akan mengurangi kebutuhan untuk menyeret layar berulang kali.</dd></dl>\n<ul><li>Ketuk tombol kamera kecil untuk mengimbangi kamera ke arah pergerakan hero. Ketuk lagi untuk masuk kembali.</li>\n<li>Tahan tombol kamera kecil untuk membuka roda arah. Seret untuk memilih arah offset kamera, lalu lepaskan untuk menguncinya.</li></ul>\n<p><b>[Gatotkaca]</b>\n</p>\n<dl><dd>Kami menyadari bahwa menjaga area pendaratan tetap terlihat jauh lebih penting daripada melacak posisi Gatotkaca selama Ultimate-nya. Saat dia mulai mengeluarkan Ultimate-nya, kamera kini tetap berada di area pendaratan dan tidak kembali ke arahnya. Hal ini membuat seluruh area pendaratan terlihat di seluruh pemeran. Penargetan cerdas tidak lagi memilih musuh tertentu di sekitar dengan cepat.</dd></dl>\n<h3 id=\"f-hero-skill-vision-effect-adjustments\"><span>F. Penyesuaian Efek Penglihatan Skill Hero</span></h3>\n<p><b>Perbaikan Bug</b>\n</p>\n<ul><li>Yu Zhong: Memperbaiki masalah di mana Skill 2 secara tidak terduga memperlihatkan target di semak-semak saat terkena serangan.</li>\n<li>Barats: Memperbaiki masalah ketika misil Skill 2 secara tak terduga mengungkap musuh di semak-semak.</li>\n<li>Ixia: Memperbaiki masalah di mana target di semak-semak tetap terlihat setelah efek 3 tumpukan Pasifnya terpicu. Hal ini memungkinkannya untuk terus menyerang mereka dengan Basic Attack dari luar semak-semak.</li>\n<li>Beatrix: Memperbaiki masalah di mana Sniper Rifle Ultimate-nya tiba-tiba memperlihatkan target di semak-semak saat terkena serangan.</li>\n<li>Memperbaiki masalah di mana target yang tidak terlihat masih dapat menyebabkan bilah HP target muncul di bagian atas layar dalam beberapa kasus.</li></ul>\n<p><b>[Optimasi Deskripsi Skill]</b>\n</p>\n<ul><li>Cici: Mengklarifikasi bahwa Ultimate-nya membuat target tetap terlihat saat target terhubung.</li>\n<li>Gloo: Mengklarifikasi bahwa Sticky terus mengungkapkan target selama durasinya.</li>\n<li>Xavier: Mengklarifikasi bahwa Ultimate-nya mengungkapkan target yang terkena.</li></ul>\n<h3 id=\"g-floating-text-and-damage-animation-improvements\"><span>G. Teks Mengambang dan Peningkatan Animasi Damage</span></h3>\n<p>Mengoptimalkan teks mengambang biasa dan menyatukan animasi dan ikon untuk damage normal, damage tinggi, dan serangan kritis.\n</p>",
         "role": null
       },
       {
         "anchor": "iv-system-adjustments",
         "title": "IV. Penyesuaian Sistem",
-        "html": "<p><b>Mode Peringkat</b><br>S42 akan berakhir pada 21:59:59 pada 15/12 (Waktu Server).<br>S43 akan dimulai pada 00:00:00 pada 16/12 (Waktu Server). Selesaikan pertandingan Peringkat untuk mengklaim hadiah, termasuk Skin Musiman S43: Khufra \"Count of Curses\" dan \"Whimsical Tour\" Perbatasan Avatar S43.<br><b>Skin Peringkat Mythic</b><br>Valentina \"Jewel of Envy\", skin peringkat Mythic S40–S43, akan tersedia untuk ditukarkan mulai 16/12 (Waktu Server).<br>Voting untuk skin hero rank Mythic S44–S47 dibuka pada 16/12 (Waktu Server). Berikan suara Anda!<br><b>Perombakan Persiapan</b><br>Kami telah menyederhanakan fitur Persiapan dengan interaksi yang lebih intuitif agar lebih mudah digunakan.<br>1. Merubah semua layar dengan gaya visual UI baru.<br>2. Menambahkan efek buram di belakang semua notifikasi pop-up dan panel samping untuk membuat interaksi dalam game lebih mendalam.<br>3. Menambahkan tag lane ke [Battle Setup]. Anda sekarang dapat menetapkan lane ke pengaturan Anda. Saat melihat atau menerapkan Pro Setup, Anda juga dapat melihat di lane mana pemain menggunakan hero tersebut.<br>4. Mengganti nama tab [Efek Pertempuran] menjadi [Kustom Dalam Pertandingan] dan menambahkan layar beranda baru. Ini mempratinjau semua item penyesuaian yang dilengkapi oleh hero yang dipilih di satu layar, membuat jenis item lebih mudah ditemukan.<br>5. Menggabungkan subtab pada [Kustom Dalam Pertandingan] ke dalam kategori yang lebih luas seperti [Efek Karakter] dan [Ekspresi], membuat item lebih mudah ditemukan tanpa menavigasi daftar tab yang terlalu panjang.<br>6. Mengoptimalkan aturan dan interaksi untuk menggunakan item penyesuaian dalam pertandingan di beberapa hero.<br>7. Mengganti nama tab [Kustomisasi] menjadi [Tidak Cocok Kustom] dan menambahkan layar beranda baru. Ini mempratinjau semua item penyesuaian non-pertandingan yang saat ini dilengkapi di akun Anda pada satu layar, membuat jenis item lebih mudah ditemukan.<br>8. Akses terkonsolidasi untuk mengedit semua item penyesuaian yang tidak cocok, membuatnya lebih mudah untuk menyesuaikan Batas Avatar, Latar Belakang Kartu Nama, dan banyak lagi.<br>9. Menambahkan layar beranda Panduan Medan Perang baru yang menggabungkan Peralatan Pertempuran, Peta Medan Perang, Battle Spell, dan Tata Letak Skill. Ini membantu pemain baru mempelajari mekanisme medan perang MLBB dengan lebih cepat.<br><b>Optimasi Lane</b><br>1. Menggantikan Needed Lane dengan fitur Bounty Lane. Satu lane dipilih secara acak sebagai Lane Bounty. Mengantri di lane tersebut akan mempercepat perjodohan dan memberikan akses ke emblem dengan level yang lebih tinggi.<br>2. Menambahkan fitur Kartu Nama Hero. Ketuk potret hero di dalam atau di luar pertandingan untuk melihat lane, skill, dan detail lainnya dengan cepat.<br>3. Memperbarui layar pemilihan lane untuk menampilkan potret hero di lane yang sesuai. Ketuk potret untuk melihat detail hero itu dengan cepat.<br>4. Memperbarui daftar hero setiap lane selama Pick &amp; Ban agar sesuai dengan informasi lane yang ditampilkan di luar pertandingan.<br>5. Menambahkan navigasi lane ke layar pemilihan hero di pertandingan non-Draft Pick, layar [Hero], dan tab [Hero] dan [Skin] di Toko. Pemain sekarang dapat dengan cepat memfilter hero berdasarkan lane di layar ini.<br>6. Menambahkan indikator lane untuk memandu pemain ke lane yang ditugaskan pada peringkat Warrior, Elite, dan Master. Indikator ini dapat dimatikan di [Pengaturan].<br><b>Optimasi Antarmuka Utama</b><br>Hero baru Dori kini ditampilkan di Layar Utama dalam format video baru (beberapa perangkat akan menampilkan model yang disederhanakan).<br>Untuk menjaga antarmuka utama tetap bersih dan jelas, pintasan [Kelola Sumber Daya] akan disembunyikan setelah semua sumber daya tambahan diunduh. Halaman ini masih dapat diakses melalui Pengaturan &gt; Kelola Sumber Daya.<br><b>Bagikan Pengoptimalan Fitur</b><br>1. Menambahkan opsi untuk merekam dan berbagi video saat Anda membuka kunci skin, membuka kunci hero, atau naik peringkat.<br>2. Anda sekarang dapat menambahkan emote ke gambar yang Anda bagikan.<br>3. Menambahkan tombol [Bagikan] ke Profil Anda.<br>4. Menambahkan tugas berbagi ke [Video Saya]. Selesaikan untuk mendapatkan Tiket Sorotan. Gunakan tiket ini untuk meminta Video Sorotan.</p>\n<h3 id=\"other-new-features-and-improvements\">Fitur dan Peningkatan Baru Lainnya</h3>\n<p><b>Koleksi Emote Pertempuran</b><br>Emotes Pertempuran Favorit untuk disematkan ke daftar teratas pada Persiapan &gt; Kustom Dalam Pertandingan &gt; Emote Pertempuran.<br><b>Rumah Lelang</b><br>1. Menyederhanakan proses pembelian barang Rumah Lelang.<br>2. Menambahkan pratinjau skin ke layar daftar pembelian item.<br><b>Popularitas</b><br>Memperbarui cara menghitung popularitas dan menambahkan persyaratan level untuk mengirim hadiah Agate.<br><b>Pencapaian Musim: Pelat Gaya</b><br>Disesuaikan saat Pencapaian Musim Style Plate dapat dibagikan selama Pick &amp; Ban. Tombol bagikan sekarang hanya muncul setelah Anda mengunci hero.<br>Menambahkan [Master of All] sebagai kategori Style Plate untuk berbagi di Pick &amp; Ban. Ini terbuka setelah Anda memilih [Flex Pro] di Peringkat.<br>Memperbarui bagaimana kemajuan menuju level Pencapaian Musim berikutnya ditampilkan.<br><b>Pengaturan Kustom Baru</b><br>Untuk mengakomodasi preferensi pemain dengan lebih baik, kami telah menambahkan Pengaturan khusus untuk tombol sedang dan besar di sebelah kiri di Kustom UI.<br><b>Mode Pemula</b><br>Menambahkan Mode Pemula di bawah Pengaturan - Kontrol - Fungsi Otomatis. Dengan mengaktifkan Mode Pemula, game dapat membeli peralatan secara otomatis selama pertandingan. Pemain baru dapat menghabiskan lebih sedikit waktu untuk membeli peralatan dan fokus mengendalikan hero mereka dan memainkan pertandingan.</p>",
+        "html": "<h3 id=\"a-ranked-mode\"><span>A. Mode Peringkat</span></h3>\n<ul><li>S42 akan berakhir pada 21:59:59 pada 15/12 (Waktu Server).</li>\n<li>S43 akan dimulai pada 00:00:00 pada 16/12 (Waktu Server). Selesaikan pertandingan Peringkat untuk mengklaim hadiah, termasuk Skin Musiman S43: Khufra \"Hitungan Kutukan\" dan \"Tur Aneh\" Perbatasan Avatar S43.</li></ul>\n<p><b>[Skin Pangkat Mythic]</b>\n</p>\n<ul><li>Valentina \"Jewel of Envy\", skin peringkat Mythic S40–S43, akan tersedia untuk ditukarkan mulai 16/12 (Waktu Server).</li>\n<li>Voting skin hero rank Mythic S44–S47 dibuka pada 16/12 (Waktu Server). Berikan suara Anda!</li></ul>\n<h3 id=\"b-preparation-revamp\"><span>B. Perubahan Persiapan</span></h3>\n<p>Kami telah menyederhanakan fitur Persiapan dengan interaksi yang lebih intuitif agar lebih mudah digunakan.\n</p>\n<ol><li>Merubah semua layar dengan gaya visual UI baru.</li>\n<li>Menambahkan efek blur di belakang semua notifikasi pop-up dan panel samping untuk membuat interaksi dalam game lebih mendalam.</li>\n<li>Menambahkan tag lane ke [Battle Setup]. Anda sekarang dapat menetapkan lane ke pengaturan Anda. Saat melihat atau menerapkan Pro Setup, Anda juga dapat melihat di lane mana pemain menggunakan hero tersebut.</li>\n<li>Mengganti nama tab [Efek Pertempuran] menjadi [Kustom Dalam Pertandingan] dan menambahkan layar beranda baru. Ini mempratinjau semua item penyesuaian yang dilengkapi oleh hero yang dipilih di satu layar, membuat jenis item lebih mudah ditemukan.</li>\n<li>Menggabungkan subtab pada [Kustom Dalam Pertandingan] ke dalam kategori yang lebih luas seperti [Efek Karakter] dan [Ekspresi], membuat item lebih mudah ditemukan tanpa menavigasi daftar tab yang terlalu panjang.</li>\n<li>Mengoptimalkan aturan dan interaksi untuk menggunakan item penyesuaian dalam pertandingan di beberapa hero.</li>\n<li>Mengganti nama tab [Kustomisasi] menjadi [Tidak Cocok Kustom] dan menambahkan layar beranda baru. Ini mempratinjau semua item penyesuaian non-pertandingan yang saat ini dilengkapi di akun Anda pada satu layar, membuat jenis item lebih mudah ditemukan.</li>\n<li>Akses terkonsolidasi untuk mengedit semua item penyesuaian yang tidak cocok, membuatnya lebih mudah untuk menyesuaikan Batas Avatar, Latar Belakang Kartu Nama, dan banyak lagi.</li>\n<li>Menambahkan layar beranda Panduan Medan Perang baru yang menggabungkan Peralatan Pertempuran, Peta Medan Perang, Battle Spell, dan Tata Letak Skill. Ini membantu pemain baru mempelajari mekanisme medan perang MLBB dengan lebih cepat.</li></ol>\n<h3 id=\"c-lane-optimizations\"><span>C. Optimasi Lane</span></h3>\n<ol><li>Menggantikan Needed Lane dengan fitur Bounty Lane. Satu lane dipilih secara acak sebagai Lane Bounty. Mengantri di lane tersebut akan mempercepat perjodohan dan memberikan akses ke emblem dengan level yang lebih tinggi.</li>\n<li>Menambahkan fitur Kartu Nama Hero. Ketuk potret hero di dalam atau di luar pertandingan untuk melihat lane, skill, dan detail lainnya dengan cepat.</li>\n<li>Memperbarui layar pemilihan lane untuk menampilkan potret hero di lane yang sesuai. Ketuk potret untuk melihat detail hero itu dengan cepat.</li>\n<li>Memperbarui daftar hero setiap lane selama Pick &amp; Ban agar sesuai dengan informasi lane yang ditampilkan di luar pertandingan.</li>\n<li>Menambahkan navigasi lane ke layar pemilihan hero di pertandingan non-Draft Pick, layar [Hero], dan tab [Hero] dan [Skin] di Toko. Pemain sekarang dapat dengan cepat memfilter hero berdasarkan lane di layar ini.</li>\n<li>Menambahkan indikator lane untuk memandu pemain ke lane yang ditugaskan pada peringkat Warrior, Elite, dan Master. Indikator ini dapat dimatikan di [Pengaturan].</li></ol>\n<h3 id=\"d-main-interface-optimizations\"><span>D. Optimasi Antarmuka Utama</span></h3>\n<ul><li>Hero baru Dori kini ditampilkan di Layar Utama dalam format video baru (beberapa perangkat akan menampilkan model yang disederhanakan).</li>\n<li>Untuk menjaga antarmuka utama tetap bersih dan jernih, pintasan [Kelola Sumber Daya] akan disembunyikan setelah semua sumber daya tambahan diunduh. Halaman tersebut masih dapat diakses melalui Pengaturan &gt; Kelola Sumber Daya.</li></ul>\n<h3 id=\"e-share-feature-optimizations\"><span>E. Bagikan Pengoptimalan Fitur</span></h3>\n<ol><li>Menambahkan opsi untuk merekam dan berbagi video saat Anda membuka kunci skin, membuka kunci hero, atau menaikkan peringkat.</li>\n<li>Anda sekarang dapat menambahkan emote ke gambar yang Anda bagikan.</li>\n<li>Menambahkan tombol [Bagikan] ke Profil Anda.</li>\n<li>Menambahkan tugas berbagi ke [Video Saya]. Selesaikan untuk mendapatkan Tiket Sorotan. Gunakan tiket ini untuk meminta Video Sorotan.</li></ol>\n<h3 id=\"f-other-new-features-and-improvements\"><span>F. Fitur dan Peningkatan Baru Lainnya</span></h3>\n<p><b>[Koleksi Emote Pertempuran]</b>\n</p>\n<ul><li>Battle Emote Favorit untuk disematkan ke daftar teratas di bagian Persiapan &gt; Kustom Dalam Pertandingan &gt; Emote Pertempuran.</li></ul>\n<p><b>[Rumah Lelang]</b>\n</p>\n<ol><li>Menyederhanakan proses pembelian barang Rumah Lelang.</li>\n<li>Menambahkan pratinjau skin ke layar daftar pembelian item.</li></ol>\n<p><b>[Popularitas]</b>\n</p>\n<ul><li>Memperbarui cara penghitungan popularitas dan menambahkan persyaratan level untuk mengirim hadiah Agate.</li></ul>\n<p><b>[Pencapaian Musim: Style Plate]</b>\n</p>\n<ul><li>Penyesuaian saat Pelat Gaya Pencapaian Musim dapat dibagikan selama Pick &amp; Ban. Tombol bagikan sekarang hanya muncul setelah Anda mengunci hero.</li>\n<li>Menambahkan [Master of All] sebagai kategori Style Plate untuk berbagi di Pick &amp; Ban. Ini terbuka setelah Anda memilih [Flex Pro] di Peringkat.</li>\n<li>Memperbarui bagaimana kemajuan menuju level Pencapaian Musim berikutnya ditampilkan.</li></ul>\n<p><b>[Pengaturan Kustom Baru]</b>\n</p>\n<ul><li>Untuk mengakomodasi preferensi pemain dengan lebih baik, kami telah menambahkan Pengaturan khusus untuk tombol kiri sedang dan besar di UI Kustom.</li></ul>\n<p><b>[Mode Pemula]</b>\n</p>\n<ul><li>Menambahkan Mode Pemula di bawah Pengaturan - Kontrol - Fungsi Otomatis. Dengan mengaktifkan Mode Pemula, game dapat membeli peralatan secara otomatis selama pertandingan. Pemain baru dapat menghabiskan lebih sedikit waktu untuk membeli peralatan dan fokus mengendalikan hero mereka dan memainkan pertandingan.</li></ul>",
         "role": null
       },
       {
         "anchor": "v-mode-adjustments",
         "title": "V. Penyesuaian Mode",
-        "html": "<h3 id=\"brawl\">Ribut</h3>\n<p><b>Penyesuaian Saldo Hero</b><br>Berdasarkan win rate dan pengambilan hero Brawl baru-baru ini, kami telah membuat penyesuaian saldo berikut.<br>[Sun] Baru: Damage yang Diberikan -4%, Damage yang Diterima: +2% → +4%<br>[Yu Zhong] Baru: Damage yang Diberikan -2%, Damage yang Diterima: -2% → +2%<br>[Edith] Damage yang Diberikan: -16% → -18%, Damage yang Diterima: +8% → +12%.<br>[Cici] Dihapus: Damage yang Diterima -4%<br>[Lapu-Lapu] Damage yang Diberikan: -6% → -10%<br>[Julian] Baru: Damage yang Diberikan -2%, Baru: Damage yang Diterima +2%<br>[Sora] Damage yang Diberikan: -2% → -4%, Damage yang Diterima: +12% → +14%<br>[Paquito] Damage yang Diberikan: +4% → +2%, Damage yang Diterima: -6% → -4%<br>[Nana] Damage yang Diberikan: -10% → -8%<br>[Bruno] Damage yang Diberikan: -12% → -14%, Damage yang Diberikan: +4% → +8%<br>[Kalea] Damage yang Diberikan: +18% → +16%<br>[Roger] Damage yang Diberikan: +6% → +4%<br>[Eudora] Damage yang Diberikan: -8% → -6%<br>[Hilda] Damage yang Diterima: -6% → -4%<br>[Pharsa] Damage yang Diterima: -4% → -6%<br>[Lunox] Damage yang Diberikan: +10% → +6%<br>[Cecilion] Damage yang Diberikan: -4% → -2%<br>[Luo Yi] Damage yang Diberikan: -4% → -6%<br>[Brody] Damage yang Diberikan: -10% → -12%, Damage yang Diterima: +2% → +4%<br>[Natan] Damage yang Diberikan: -14% → -16%, Damage yang Diterima: +10% → +12%<br>[Gloo] Baru: Damage yang Diberikan +2%, Damage yang Diterima -2% → -4%<br>[Obsidia] Damage Ditangani -4% → -6%, Baru: Damage Diterima +2%</p>\n<h3 id=\"new-mode-bang-bang-mode\">Mode Baru: Mode Bang Bang</h3>\n<p>Pemain yang terhormat, untuk memberi Anda pengalaman 5VS5 yang lebih beragam dan serba cepat, kami berencana meluncurkan [Mode Bang Bang] baru pada 24/12.<br><b>Panduan Mode</b><br>Selamat datang di Mode Bang Bang! Ini adalah mode 5VS5 yang bergerak cepat tanpa batasan pada pemilihan peran. Emas dan EXP dari creep dan minion diberikan secara penuh kepada maksimal 3 pemain dalam jangkauan.<br>Pada menit ke-10, kedua tim memanggil Golem, dan semua pemain dibatasi di area kecil di Mid Lane. Kalahkan Golem musuh untuk memenangkan pertarungan tim terakhir dan pertandingan!<br>Mode Bang Bang menampilkan varian gameplay berbeda setiap minggunya, ditampilkan di pintu masuk mode. Bang Bang: Overdrive dimulai di minggu pertama! Setiap pertandingan juga dilengkapi dengan telur Paskah acak agar kejutan tetap datang!<br><b>Panduan</b><br><b>Bang Bang: Overdrive</b><br>Di Bang Bang: Overdrive, semua pemain memulai dengan peningkatan Pengurangan Cooldown dan Kecepatan Serangan, dengan batas lebih tinggi untuk keduanya. Batas level juga ditingkatkan. Setiap menit setelah pembunuhan pertama, pemain acak mendapatkan Overdrive Core selama 1 menit! Overdrive Core semakin meningkatkan Pengurangan Cooldown, Kecepatan Serangan, dan batasnya! Setelah 6 menit, semua pemain mendapatkan Overdrive Core untuk aksi nonstop!<br><b>Bang Bang: Skill Draft</b><br>Para hero belajar satu sama lain di medan perang! Dalam Bang Bang: Skill Draft, hero mendapatkan 1 skill dari hero lain dalam waktu 1 dan 6 menit. Skill diperoleh melalui campuran undian acak dan pilihan pemain. Padu padankan skill yang menyenangkan dan kuat untuk menciptakan Mobile Legend unik Anda sendiri! Skill yang diperoleh di babak selanjutnya dimulai dari level yang lebih tinggi!</p>\n<h3 id=\"frozen-sea-showdown-custom-mode-added\">Pertarungan Laut Beku: Mode Kustom Ditambahkan</h3>\n<p><b>Panduan Mode</b><br>Selamat datang di Frozen Sea Showdown! Ini adalah pertarungan 4VS4 cepat di mana semua orang bermain Franco. Tim pertama yang mencapai 30 kill menang!<br>Iron Hook milik semua orang memiliki jangkauan yang lebih jauh. Ia juga dapat menyelamatkan sekutu dan menggaet musuh dalam perjalanan kembali!<br>Hancurkan peti untuk memberikan kemampuan pasif kepada seluruh tim Anda. Bunuh seekor kepiting untuk mendapatkan keahlian khusus dari Laut Beku!<br>Setiap hero musuh yang Anda bunuh akan menaikkan level Anda, memberi Anda rantai yang lebih panjang, kait yang lebih besar, dan Kecepatan Gerakan yang lebih tinggi. Hancurkan lawanmu!<br>Raih kailmu, atasi manuver lawanmu, dan jadilah Raja Beku berikutnya! Untuk saat ini, pertandingan Custom Frozen Sea Showdown tidak mengisi slot kosong dengan bot.</p>",
+        "html": "<h3 id=\"a-brawl\"><span>A. Perkelahian</span></h3>\n<p><b>[Penyesuaian Saldo Hero]</b>\n</p>\n<dl><dd>Berdasarkan win rate dan pemilihan hero Brawl baru-baru ini, kami telah melakukan penyesuaian saldo berikut.</dd></dl>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Sun\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Sun\" title=\"Sun\" rel=\"noreferrer nofollow\" target=\"_blank\">Sun</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Baru: Damage Diberikan -4%, Damage Diterima: +2% → +4%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Yu Zhong\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Yu_Zhong\" title=\"Yu Zhong\" rel=\"noreferrer nofollow\" target=\"_blank\">Yu Zhong</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Baru: Damage Diberikan -2%, Damage Diterima: -2% → +2%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Edith\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Edith\" title=\"Edith\" rel=\"noreferrer nofollow\" target=\"_blank\">Edith</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage yang Diberikan: -16% → -18%, Damage yang Diterima: +8% → +12%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Cici\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Cici\" title=\"Cici\" rel=\"noreferrer nofollow\" target=\"_blank\">Cici</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Dihapus: Damage yang Diterima -4%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Lapu-Lapu\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Lapu-Lapu\" title=\"Lapu-Lapu\" rel=\"noreferrer nofollow\" target=\"_blank\">Lapu-Lapu</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage yang Ditangani: -6% → -10%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Julian\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Julian\" title=\"Julian\" rel=\"noreferrer nofollow\" target=\"_blank\">Julian</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Baru: Damage Diberikan -2%, Baru: Damage Diterima +2%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Sora\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Sora\" title=\"Sora\" rel=\"noreferrer nofollow\" target=\"_blank\">Sora</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage yang Diberikan: -2% → -4%, Damage yang Diterima: +12% → +14%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Paquito\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Paquito\" title=\"Paquito\" rel=\"noreferrer nofollow\" target=\"_blank\">Paquito</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage yang Diberikan: +4% → +2%, Damage yang Diterima: -6% → -4%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Nana\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Nana\" title=\"Nana\" rel=\"noreferrer nofollow\" target=\"_blank\">Nana</a></span></span> <span>BUFF&#160;↑</span>\n</p>\n<ul><li>Damage yang Ditangani: -10% → -8%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Bruno\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Bruno\" title=\"Bruno\" rel=\"noreferrer nofollow\" target=\"_blank\">Bruno</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage yang Diberikan: -12% → -14%, Damage yang Diterima: +4% → +8%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Kalea\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Kalea\" title=\"Kalea\" rel=\"noreferrer nofollow\" target=\"_blank\">Kalea</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage yang Ditangani: +18% → +16%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Roger\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Roger\" title=\"Roger\" rel=\"noreferrer nofollow\" target=\"_blank\">Roger</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage yang Ditangani: +6% → +4%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Eudora\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Eudora\" title=\"Eudora\" rel=\"noreferrer nofollow\" target=\"_blank\">Eudora</a></span></span> <span>BUFF&#160;↑</span>\n</p>\n<ul><li>Damage yang Ditangani: -8% → -6%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Hilda\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Hilda\" title=\"Hilda\" rel=\"noreferrer nofollow\" target=\"_blank\">Hilda</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage yang Diterima: -6% → -4%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Pharsa\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Pharsa\" title=\"Pharsa\" rel=\"noreferrer nofollow\" target=\"_blank\">Pharsa</a></span></span> <span>BUFF&#160;↑</span>\n</p>\n<ul><li>Damage yang Diterima: -4% → -6%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Lunox\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Lunox\" title=\"Lunox\" rel=\"noreferrer nofollow\" target=\"_blank\">Lunox</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage yang Ditangani: +10% → +6%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Cecilion\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Cecilion\" title=\"Cecilion\" rel=\"noreferrer nofollow\" target=\"_blank\">Cecilion</a></span></span> <span>BUFF&#160;↑</span>\n</p>\n<ul><li>Damage yang Ditangani: -4% → -2%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Luo Yi\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Luo_Yi\" title=\"Luo Yi\" rel=\"noreferrer nofollow\" target=\"_blank\">Luo Yi</a></span></span> <span>BUFF&#160;↑</span>\n</p>\n<ul><li>Damage yang Diterima: -4% → -6%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Brody\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Brody\" title=\"Brody\" rel=\"noreferrer nofollow\" target=\"_blank\">Brody</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage yang Diberikan: -10% → -12%, Damage yang Diterima: +2% → +4%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Natan\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Natan\" title=\"Natan\" rel=\"noreferrer nofollow\" target=\"_blank\">Natan</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage yang Diberikan: -14% → -16%, Damage yang Diterima: +10% → +12%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Gloo\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Gloo\" title=\"Gloo\" rel=\"noreferrer nofollow\" target=\"_blank\">Gloo</a></span></span> <span>BUFF&#160;↑</span>\n</p>\n<ul><li>Baru: Damage Diberikan +2%, Damage Diterima: -2% → -4%</li></ul>\n<p><span data-param><span data-width=\"20\"><span typeof=\"mw:File\"><span title=\"Obsidia\"></span></span></span> <span><a href=\"https://mobilelegends.fandom.com/wiki/Obsidia\" title=\"Obsidia\" rel=\"noreferrer nofollow\" target=\"_blank\">Obsidia</a></span></span> <span>NERF&#160;↓</span>\n</p>\n<ul><li>Damage yang Diberikan: -4% → -6%, Baru: Damage yang Diterima +2%</li></ul>\n\n<p><br>\n</p>\n<h3 id=\"b-new-mode-bang-bang-mode\"><span>B. Mode Baru: Mode Bang Bang</span></h3>\n<p>Pemain yang terhormat, untuk memberi Anda pengalaman 5VS5 yang lebih beragam dan serba cepat, kami berencana meluncurkan [Mode Bang Bang] baru pada 24/12.\n</p><p><b>[Panduan Mode]</b>\nSelamat datang di Mode Bang Bang! Ini adalah mode 5VS5 yang bergerak cepat tanpa batasan pada pemilihan peran. Gold dan EXP dari creep dan minion diberikan secara penuh kepada maksimal 3 pemain dalam jangkauan.\n</p><p>Pada menit ke-10, kedua tim memanggil Golem, dan semua pemain dikurung di area kecil di Mid Lane. Kalahkan Golem musuh untuk memenangkan pertarungan tim terakhir dan pertandingan!\n</p><p>Mode Bang Bang menampilkan varian gameplay yang berbeda setiap minggunya, ditampilkan di pintu masuk mode. Bang Bang: Overdrive dimulai di minggu pertama! Setiap pertandingan juga dilengkapi dengan telur Paskah acak untuk menjaga kejutan tetap datang!\n</p><p><b>[Bang Bang: Berlebihan]</b>\nDi Bang Bang: Overdrive, semua pemain memulai dengan peningkatan Pengurangan Cooldown dan Kecepatan Serangan, dengan batas yang lebih tinggi untuk keduanya. Batas level juga ditingkatkan. Setiap menit setelah pembunuhan pertama, pemain acak mendapatkan Overdrive Core selama 1 menit! Overdrive Core semakin meningkatkan Pengurangan Cooldown, Kecepatan Serangan, dan batasnya! Setelah 6 menit, semua pemain mendapatkan Overdrive Core untuk aksi nonstop!\n</p><p><b>[Bang Bang: Draft Skill]</b>\nPara hero belajar satu sama lain di medan perang! Dalam Bang Bang: Skill Draft, hero mendapatkan 1 skill dari hero lain dalam waktu 1 dan 6 menit. Skill diperoleh melalui campuran undian acak dan pilihan pemain. Padu padankan skill yang menyenangkan dan kuat untuk menciptakan Mobile Legend unik Anda sendiri! Skill yang diperoleh di babak selanjutnya dimulai dari level yang lebih tinggi!\n</p>\n<h3 id=\"c-frozen-sea-showdown-custom-mode-added\"><span>C. Pertarungan Laut Beku: Mode Kustom Ditambahkan</span></h3>\n<p><b>[Panduan Mode]</b>\nSelamat datang di Pertarungan Laut Beku! Ini adalah pertarungan 4VS4 bertempo cepat di mana semua orang bermain Franco. Tim pertama yang mencapai 30 kill menang!\n</p><p>Iron Hook setiap orang memiliki jangkauan yang lebih jauh. Ia juga dapat menyelamatkan sekutu dan menggaet musuh dalam perjalanan pulang!\n</p><p>Hancurkan peti untuk memberi seluruh tim Anda kemampuan pasif. Bunuh seekor kepiting untuk mendapatkan keahlian khusus dari Laut Beku!\n</p><p>Setiap hero musuh yang kamu bunuh akan menaikkan levelmu, memberimu rantai yang lebih panjang, hook yang lebih besar, dan Kecepatan Gerakan yang lebih tinggi. Hancurkan lawanmu!\n</p><p>Raih kailmu, atasi lawanmu, dan jadilah Raja Beku berikutnya! Untuk saat ini, pertandingan Custom Frozen Sea Showdown tidak mengisi slot kosong dengan bot.\n</p>\n―Mobile Legends: Bang Bang",
+        "role": null
+      },
+      {
+        "anchor": "undocumented-changes",
+        "title": "Perubahan yang tidak terdokumentasi",
+        "html": "<p>-\n</p>",
+        "role": null
+      },
+      {
+        "anchor": "references",
+        "title": "Referensi",
+        "html": "",
         "role": null
       }
     ],
     "newHeroes": [
       {
-        "name": "Dori",
-        "epithet": "Shepherd of Smiles",
-        "anchor": "new-shepherd-of-smiles-dori",
-        "lore": [],
-        "feature": "Dori mengibarkan spanduknya untuk memunculkan cincin ajaib dengan ukuran berbeda, melindungi rombongannya dan, yang terpenting, senyuman semua orang.",
+        "name": "Shepherd of Smiles",
+        "epithet": "Dori",
+        "anchor": "new-hero-dori-shepherd-of-smiles",
+        "lore": [
+          "Dori mengibarkan spanduknya untuk memunculkan cincin ajaib dengan ukuran berbeda, melindungi rombongannya dan, yang terpenting, senyuman semua orang."
+        ],
+        "feature": "Temui kapten rombongan ceria dari Keajaiban Aneh, Roh Alam yang lahir dengan kemampuan merasakan emosi dan Mage yang menggunakan spanduk sebagai senjatanya.",
         "skills": [
           {
             "role": "Pasif",
@@ -168,14 +219,14 @@
             ]
           },
           {
-            "role": "Terakhir",
+            "role": "Skill 3",
             "name": "Starlit Parade",
             "description": [
               "Dori menimbulkan damage dan membuat musuh terkena stun dalam area cincin yang lebih besar."
             ]
           }
         ],
-        "slug": "dori"
+        "slug": "shepherd-of-smiles"
       }
     ],
     "adjustments": [
@@ -183,11 +234,18 @@
         "name": "Masha",
         "type": "nerf",
         "intro": "",
+        "sections": [],
+        "slug": "masha"
+      },
+      {
+        "name": "Masha",
+        "type": "nerf",
+        "intro": "Mengurangi mobilitas dan pengendalian massa Masha sekaligus meningkatkan kekuatan lane dan kejernihan gelombangnya. Juga meningkatkan manfaat menaikkan level skill sebagai bagian dari penyesuaian Exp Lane hero. Penggemar pasif",
         "sections": [
           {
-            "name": "Ancient Strength",
-            "category": "Pasif",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "text": "Memberikan damage pada creep tidak lagi memberikan Feral."
@@ -202,13 +260,13 @@
               },
               {
                 "label": "Peningkatan Damage Serangan Dasar",
-                "before": "2 (+ 0.2 * Hero Level + 0.5% Extra Physical Attack)% of the target's Max HP",
-                "after": "3 (+ 0.1 * Hero Level + 1% Extra Physical Attack)% of the target's Max HP"
+                "before": "2 (+ 0.2 × hero level + 0.5% Extra Physical Attack)% of the target's Max HP",
+                "after": "(3.5 + 0.1 × hero level + 1% Extra Physical Attack)% of the target's Max HP"
               },
               {
                 "label": "Peningkatan Pemulihan HP Serangan Dasar",
-                "before": "(3% + 0.2 * Hero Level)% of own Max HP",
-                "after": "100 + 100 * Hero Level (Restores only 50% for non-hero units)"
+                "before": "(3% + 0.2 × hero level)% of own Max HP",
+                "after": "100 + 100 × hero level (50% of this amount against non-hero units)"
               },
               {
                 "text": "Efek Baru: Skill Masha kini juga menimbulkan Luka saat memberikan damage pada minion."
@@ -218,21 +276,14 @@
               },
               {
                 "label": "Bonus Kecepatan Gerakan Saat Liar",
-                "before": "15% (+ 1% * Hero Level)",
+                "before": "15% (+ 1% × Hero Level)",
                 "after": "15% at all levels"
               },
               {
                 "label": "Bonus Kecepatan Serangan Saat Liar",
-                "before": "15% + (1% * Hero Level)",
+                "before": "15% + (1% × Hero Level)",
                 "after": "60% at all levels"
-              }
-            ]
-          },
-          {
-            "name": "Wild Power",
-            "category": "Skill 1",
-            "type": "adjust",
-            "changes": [
+              },
               {
                 "label": "Damage",
                 "before": "250/290/330/370/410/450 (+ 55% Total Physical Attack)",
@@ -240,14 +291,7 @@
               },
               {
                 "text": "Efek yang Dihapus: Damage ekstra pada minion."
-              }
-            ]
-          },
-          {
-            "name": "Howl Shock",
-            "category": "Skill 2",
-            "type": "nerf",
-            "changes": [
+              },
               {
                 "text": "Efek yang Dihapus: Kehilangan satu bar HP tidak lagi mereset cooldown skill."
               },
@@ -260,14 +304,7 @@
                 "label": "Damage",
                 "before": "60-240 (+ 40% Extra Physical Attack)",
                 "after": "100-175 (+ 25% Total Physical Attack)"
-              }
-            ]
-          },
-          {
-            "name": "Thunderclap",
-            "category": "Terakhir",
-            "type": "nerf",
-            "changes": [
+              },
               {
                 "label": "Damage",
                 "before": "300/450/600 (+ 50% Extra HP)",
@@ -286,12 +323,12 @@
       {
         "name": "Ruby",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Skill 1 penggemar",
         "sections": [
           {
-            "name": "Be Good!",
-            "category": "Skill 1",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Sabit",
@@ -302,26 +339,12 @@
                 "label": "Damage Gelombang Kejut",
                 "before": "140/160/180/200/220/240 (+ 55% Total Physical Attack)",
                 "after": "125/145/170/200/235/275 (+ 60% Total Physical Attack)"
-              }
-            ]
-          },
-          {
-            "name": "Don't Run, Wolf King!",
-            "category": "Skill 2",
-            "type": "nerf",
-            "changes": [
+              },
               {
                 "label": "Damage Per Pukulan",
                 "before": "60-185 (+ 55% Total Physical Attack)",
                 "after": "85-185 (+ 35% Total Physical Attack)"
-              }
-            ]
-          },
-          {
-            "name": "I'm Offended!",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Damage Dasar",
                 "before": "600/900/1,200",
@@ -340,25 +363,18 @@
       {
         "name": "Argus",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Penggemar skill 2",
         "sections": [
           {
-            "name": "Meteoric Sword",
-            "category": "Skill 2",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage",
                 "before": "120/132/144/156/168/180 (+ 100% Total Physical Attack)",
                 "after": "130/150/175/205/240/280 (+ 80% Total Physical Attack)"
-              }
-            ]
-          },
-          {
-            "name": "Eternal Evil",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Damage Dasar",
                 "before": "300/450/600",
@@ -372,12 +388,12 @@
       {
         "name": "Uranus",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Skill 1 penggemar",
         "sections": [
           {
-            "name": "Ionic Edge",
-            "category": "Skill 1",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Dasar",
@@ -388,14 +404,7 @@
                 "label": "Bonus Ajaib",
                 "before": "30%",
                 "after": "60%"
-              }
-            ]
-          },
-          {
-            "name": "Consecration",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Regen Dasar",
                 "before": "200/300/400",
@@ -409,25 +418,18 @@
       {
         "name": "Freya",
         "type": "adjust",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Namun, Freya sudah kuat di patch ini, jadi kami mengurangi Bonus Fisiknya untuk keseimbangan. Skill 2 menyesuaikan",
         "sections": [
           {
-            "name": "Spirit Combo",
-            "category": "Skill 2",
-            "type": "adjust",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Dasar",
                 "before": "150/180/210/240/270/300",
                 "after": "130/155/185/220/260/305"
-              }
-            ]
-          },
-          {
-            "name": "Valkyrie Descent",
-            "category": "Terakhir",
-            "type": "adjust",
-            "changes": [
+              },
               {
                 "label": "Damage Dasar",
                 "before": "300/425/550",
@@ -446,12 +448,12 @@
       {
         "name": "Barats",
         "type": "nerf",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Namun, Barats sudah kuat di patch ini, jadi kami mengurangi Bonus Fisiknya untuk keseimbangan. Skill 1 nerf",
         "sections": [
           {
-            "name": "So-Called Teamwork",
-            "category": "Skill 1",
-            "type": "nerf",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Basis Minyak",
@@ -462,14 +464,7 @@
                 "label": "Damage Akibat Ledakan",
                 "before": "120/160/200/240/280/320 (+ 180% Total Physical Attack)",
                 "after": "120/150/185/225/270/320 (+ 150% Total Physical Attack)"
-              }
-            ]
-          },
-          {
-            "name": "Detona's Welcome",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Damage Basis Dampak",
                 "before": "120/160/200",
@@ -488,17 +483,17 @@
       {
         "name": "Lukas",
         "type": "buff",
-        "intro": "",
+        "intro": "Sebagai bagian dari penyesuaian lane hero Exp, kami malah meningkatkan damage awal game sebesar Lukas karena laningnya relatif lemah. Skill 1 penggemar",
         "sections": [
           {
-            "name": "Flash Combo",
-            "category": "Skill 1",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Hancurkan Damage",
                 "before": "400/480/560/640/720/800",
-                "after": "400/464/544/640/752/880"
+                "after": "500/540/590/650/720/800"
               }
             ]
           }
@@ -508,12 +503,12 @@
       {
         "name": "Aldous",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Skill 1 penggemar",
         "sections": [
           {
-            "name": "Contract: Soul Steal",
-            "category": "Skill 1",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Dasar",
@@ -528,12 +523,12 @@
       {
         "name": "X.Borg",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Skill 1 penggemar",
         "sections": [
           {
-            "name": "Fire Missiles",
-            "category": "Skill 1",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Dasar",
@@ -544,21 +539,14 @@
                 "label": "Bonus Fisik",
                 "before": "60% Total Physical Attack",
                 "after": "40% Total Physical Attack"
-              }
-            ]
-          },
-          {
-            "name": "Last Insanity",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Damage akibat Kebakaran per Pukulan",
                 "before": "90/100/110 (+ 60% Extra Physical Attack) (+ 45% Magic Power)",
                 "after": "40/55/80 (+ 40% Total Physical Attack) (+ 40% Magic Power)"
               },
               {
-                "label": "Damage Sejati Basis Detonasi",
+                "label": "Basis Denotasi Damage Sejati",
                 "before": "300/500/700",
                 "after": "300/500/800"
               }
@@ -570,30 +558,23 @@
       {
         "name": "Dyrroth",
         "type": "adjust",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Namun, laning Dyrroth terlalu kuat di patch ini, jadi kami mengurangi kekuatan di awal game dan meningkatkan kekuatan di akhir game. Penyesuaian pasif",
         "sections": [
           {
-            "name": "Wrath of the Abyss",
-            "category": "Pasif",
-            "type": "adjust",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Peningkatan Damage Serangan Lingkaran Serangan Dasar",
-                "before": "152%-180% Total Physical Attack",
-                "after": "100 (+ 25 * Hero Level) (+ 75% Total Physical Attack)"
+                "before": "152%–180% Total Physical Attack",
+                "after": "100 (+ 25 × Hero Level) (+ 75% Total Physical Attack)"
               },
               {
                 "label": "Pemulihan HP saat Memukul Hero",
                 "before": "7.2%-10% of Dyrroth's Max HP",
-                "after": "5%-12% of Dyrroth's Max HP (scales with Hero Level)"
-              }
-            ]
-          },
-          {
-            "name": "Burst Strike",
-            "category": "Skill 1",
-            "type": "adjust",
-            "changes": [
+                "after": "5%-12% of Dyrroth's Max HP (scales with hero level)"
+              },
               {
                 "text": "Sedikit mengurangi waktu ayunan mundur Skill 1."
               },
@@ -613,25 +594,18 @@
       {
         "name": "Silvanna",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Penggemar skill 2",
         "sections": [
           {
-            "name": "Spiral Strangling",
-            "category": "Skill 2",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Dasar",
                 "before": "165/183/201/219/237/255",
                 "after": "150/170/195/225/260/300"
-              }
-            ]
-          },
-          {
-            "name": "Imperial Justice",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Damage Dasar",
                 "before": "350/500/650",
@@ -645,25 +619,18 @@
       {
         "name": "Yu Zhong",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Skill 1 penggemar",
         "sections": [
           {
-            "name": "Dragon Tail",
-            "category": "Skill 1",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Dasar Lingkaran Dalam",
                 "before": "220/280/340/400",
                 "after": "200/260/340/440"
-              }
-            ]
-          },
-          {
-            "name": "Black Dragon Form",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Peningkatan HP Maks Dasar",
                 "before": "1,000/1,500/2,000",
@@ -677,12 +644,12 @@
       {
         "name": "Paquito",
         "type": "nerf",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Namun, Paquito sudah kuat di patch ini, jadi kami mengurangi bonus fisik awal gamenya untuk menyeimbangkan perubahan ini. Keahlian 2 nerf",
         "sections": [
           {
-            "name": "Jab",
-            "category": "Skill 2",
-            "type": "nerf",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Basis Jab",
@@ -703,14 +670,7 @@
                 "label": "Bonus Fisik",
                 "before": "210%",
                 "after": "100%/120%/144%/172%/204%/240%"
-              }
-            ]
-          },
-          {
-            "name": "Knockout Strike",
-            "category": "Terakhir",
-            "type": "nerf",
-            "changes": [
+              },
               {
                 "label": "Pendinginan",
                 "before": "15-12s",
@@ -724,30 +684,23 @@
       {
         "name": "Phoveus",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Penggemar pasif",
         "sections": [
           {
-            "name": "Demonic Intuition",
-            "category": "Pasif",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Peningkatan Damage Bonus Serangan Dasar",
-                "before": "Around 4%-6%",
-                "after": "4%-8% of the target's Max HP (scales with Hero Level)"
+                "before": "around 4%–6%",
+                "after": "4%–8% of the target's Max HP (scales with hero level)"
               },
               {
                 "label": "Tameng",
-                "before": "Around 8%-12%",
-                "after": "8%-16% of the hero's Max HP (scales with Hero Level)"
-              }
-            ]
-          },
-          {
-            "name": "Malefic Terror",
-            "category": "Skill 1",
-            "type": "nerf",
-            "changes": [
+                "before": "around 8%–12%",
+                "after": "8%–16% of the hero's Max HP (scales with hero level)"
+              },
               {
                 "label": "Damage Dasar",
                 "before": "200/260/320/380/440/500",
@@ -757,14 +710,7 @@
                 "label": "Damage Pangkalan Phantom Seer",
                 "before": "100/130/160/190/220/250",
                 "after": "100/120/145/175/210/250"
-              }
-            ]
-          },
-          {
-            "name": "Infernal Pursuit",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Damage Dasar",
                 "before": "250/375/500",
@@ -788,25 +734,18 @@
       {
         "name": "Edith",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Skill 1 penggemar",
         "sections": [
           {
-            "name": "Earth Shatter",
-            "category": "Skill 1",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Dasar",
                 "before": "225/270/315/360/405/450",
                 "after": "210/255/308/369/438/515"
-              }
-            ]
-          },
-          {
-            "name": "Primal Wrath",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Damage Serangan Dasar",
                 "before": "35/50/65 (+ 75% Total Physical Attack) (+ 25% Magic Power)",
@@ -825,12 +764,12 @@
       {
         "name": "Arlott",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Penggemar skill 2",
         "sections": [
           {
-            "name": "Vengeance",
-            "category": "Skill 2",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Dasar",
@@ -841,14 +780,7 @@
                 "label": "Regen Dasar",
                 "before": "70/110/150/190/230/270",
                 "after": "70/100/135/175/220/270"
-              }
-            ]
-          },
-          {
-            "name": "Final Slash",
-            "category": "Terakhir",
-            "type": "adjust",
-            "changes": [
+              },
               {
                 "label": "Damage",
                 "before": "400/600/800 (+ 80% Total Physical Attack)",
@@ -862,12 +794,12 @@
       {
         "name": "Cici",
         "type": "nerf",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Namun, laning Cici terlalu kuat di patch ini, jadi kami mengurangi kekuatan di awal game dan meningkatkan kekuatan di akhir game. Skill 1 menyesuaikan",
         "sections": [
           {
-            "name": "Yo-Yo Blitz",
-            "category": "Skill 1",
-            "type": "adjust",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Dasar",
@@ -878,14 +810,7 @@
                 "label": "Damage Berdasarkan Max HP Target",
                 "before": "3.5%/3.8%/4.1%/4.4%/4.7%/5%",
                 "after": "3%/3.3%/3.7%/4.2%/4.8%/5.5%"
-              }
-            ]
-          },
-          {
-            "name": "Curtain Call",
-            "category": "Terakhir",
-            "type": "nerf",
-            "changes": [
+              },
               {
                 "label": "Rasio Damage Pukulan Kedua (Target Tunggal)",
                 "before": "25%/35%/45%",
@@ -899,12 +824,12 @@
       {
         "name": "Sora",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Skill 1 penggemar",
         "sections": [
           {
-            "name": "Sundering Strike - Thunderflash",
-            "category": "Skill 1",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Dasar Serangan",
@@ -915,14 +840,7 @@
                 "label": "Damage Dasar Lunge",
                 "before": "240/280/320/360/400/440",
                 "after": "220/260/308/364/428/500"
-              }
-            ]
-          },
-          {
-            "name": "Sundering Strike - Overwhelm",
-            "category": "Terakhir",
-            "type": "adjust",
-            "changes": [
+              },
               {
                 "label": "Damage Dasar per Pukulan Saat Naik Menjadi Guntur",
                 "before": "140/170/200",
@@ -951,25 +869,18 @@
       {
         "name": "Alice",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Penggemar skill 2",
         "sections": [
           {
-            "name": "Blood Awe",
-            "category": "Skill 2",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Dasar",
                 "before": "350/390/430/470/510/550",
                 "after": "300/350/410/480/560/650"
-              }
-            ]
-          },
-          {
-            "name": "Blood Ode",
-            "category": "Terakhir",
-            "type": "adjust",
-            "changes": [
+              },
               {
                 "label": "Damage Dasar",
                 "before": "500/600/700",
@@ -988,59 +899,38 @@
       {
         "name": "Zilong",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Penggemar pasif",
         "sections": [
           {
-            "name": "Dragon Flurry",
-            "category": "Pasif",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Serangan Dasar",
                 "before": "100 (+ 80% Total Physical Attack)",
-                "after": "100 (+ 7 * Hero Level) (+ 60% Total Physical Attack)"
+                "after": "100 (+ 7 × Hero Level) (+ 60% Total Physical Attack)"
               },
               {
                 "label": "Peningkatan Damage Serangan Dasar per Pukulan",
                 "before": "80 (+ 30% Total Physical Attack)",
-                "after": "70 (+ 5 * Hero Level) (+ 20% Total Physical Attack)"
+                "after": "70 (+ 5 × Hero Level) (+ 20% Total Physical Attack)"
               },
               {
                 "label": "Peningkatan Regen HP Serangan Dasar per Pukulan",
                 "before": "50 (+ 20% Total Physical Attack)",
-                "after": "50 (+ 3 * Hero Level) (+ 15% Total Physical Attack)"
-              }
-            ]
-          },
-          {
-            "name": "Spear Flip",
-            "category": "Skill 1",
-            "type": "nerf",
-            "changes": [
+                "after": "50 (+ 3 × Hero Level) (+ 15% Total Physical Attack)"
+              },
               {
                 "label": "Bonus Fisik",
                 "before": "80% Total Physical Attack",
                 "after": "60% Total Physical Attack"
-              }
-            ]
-          },
-          {
-            "name": "Spear Strike",
-            "category": "Skill 2",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Damage",
                 "before": "250/290/330/370/410/450 (+ 60% Total Physical Attack)",
                 "after": "250/290/340/400/470/550 (+ 80% Total Physical Attack)"
-              }
-            ]
-          },
-          {
-            "name": "Supreme Warrior",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Bonus Kecepatan Serangan",
                 "before": "35%/45%/55%",
@@ -1054,93 +944,22 @@
       {
         "name": "Sun",
         "type": "adjust",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Kami juga menyeimbangkan kekuatan Tank Roam dengan gaya bermain EXP Lane standar.",
         "sections": [
           {
-            "name": "Atribut",
+            "name": "Skill 1 dan 2",
             "category": null,
-            "type": "buff",
-            "changes": [
-              {
-                "label": "Serangan Fisik Dasar",
-                "before": "114",
-                "after": "121"
-              },
-              {
-                "label": "HP Maks",
-                "before": "2500",
-                "after": "2600"
-              }
-            ]
-          },
-          {
-            "name": "Endless Variety",
-            "category": "Skill 1",
-            "type": "nerf",
-            "changes": [
-              {
-                "label": "Damage Doppelganger",
-                "before": "60%",
-                "after": "35%/39%/44%/50%/57%/65%"
-              },
-              {
-                "label": "Rentang Pemeran",
-                "before": "5",
-                "after": "4.5"
-              },
-              {
-                "label": "Damage yang Diterima oleh Doppelganger",
-                "before": "150%",
-                "after": "180%"
-              }
-            ]
-          },
-          {
-            "name": "Swift Exchange",
-            "category": "Skill 2",
-            "type": "nerf",
-            "changes": [
-              {
-                "label": "Damage Doppelganger",
-                "before": "60%",
-                "after": "35%/39%/44%/50%/57%/65%"
-              },
-              {
-                "label": "Rentang Pemeran",
-                "before": "5",
-                "after": "4.5"
-              },
-              {
-                "label": "Damage yang Diterima oleh Doppelganger",
-                "before": "150%",
-                "after": "180%"
-              }
-            ]
-          },
-          {
-            "name": "Instantaneous Move",
-            "category": "Skill 3",
             "type": "adjust",
             "changes": [
               {
-                "text": "Skill ini tidak lagi dianggap sebagai Basic Attack."
+                "label": "Damage Dasar",
+                "before": "280/320/360/400/440/480",
+                "after": "280/320/370/430/500/580"
               },
               {
-                "label": "Damage",
-                "before": "270-300 (+ 40%-55% Total Physical Attack)",
-                "after": "270-320 (+ 60% Total Physical Attack)"
-              }
-            ]
-          },
-          {
-            "name": "Clone Techniques",
-            "category": "Terakhir",
-            "type": "nerf",
-            "changes": [
-              {
-                "label": "Damage Doppelganger",
-                "before": "80%/90%/100%",
-                "after": "50%/70%/100%"
+                "label": "Damage yang Diterima oleh Doppelganger",
+                "before": "150%",
+                "after": "180%"
               }
             ]
           }
@@ -1150,37 +969,23 @@
       {
         "name": "Chou",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Penyesuaian pasif",
         "sections": [
           {
-            "name": "Only Fast",
-            "category": "Pasif",
-            "type": "adjust",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Peningkatan Damage Serangan Dasar",
                 "before": "180% Total Physical Attack",
-                "after": "100 (+ 16 * Hero Level + 120% Total Physical Attack)"
-              }
-            ]
-          },
-          {
-            "name": "Jeet Kune Do",
-            "category": "Skill 1",
-            "type": "buff",
-            "changes": [
+                "after": "100 (+ 16 × Hero Level + 120% Total Physical Attack)"
+              },
               {
                 "label": "Damage Dasar Per Pukulan",
                 "before": "180/200/220/240/260/280",
                 "after": "165/190/220/255/295/340"
-              }
-            ]
-          },
-          {
-            "name": "The Way of Dragon",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Damage Tendangan Roundhouse",
                 "before": "400/500/600 (+ 200% Extra Physical Attack)",
@@ -1199,12 +1004,12 @@
       {
         "name": "Lapu-Lapu",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Skill 1 penggemar",
         "sections": [
           {
-            "name": "Justice Blades",
-            "category": "Skill 1",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Dasar",
@@ -1215,14 +1020,7 @@
                 "label": "Damage Dasar Skill 1 yang Ditingkatkan",
                 "before": "250/280/310/340/370/400",
                 "after": "230/280/330/380/430/480"
-              }
-            ]
-          },
-          {
-            "name": "Bravest Fighter",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Melompati Damage Dasar Tebasan",
                 "before": "300/400/500",
@@ -1246,25 +1044,18 @@
       {
         "name": "Jawhead",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Skill 1 penggemar",
         "sections": [
           {
-            "name": "Smart Missiles",
-            "category": "Skill 1",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Per Pukulan",
                 "before": "135/160/185/210/235/260 (+ 30% Total Physical Attack)",
                 "after": "115/135/160/190/225/265 (+ 50% Total Physical Attack)"
-              }
-            ]
-          },
-          {
-            "name": "Unstoppable Force",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Damage Dasar",
                 "before": "350/475/600",
@@ -1278,25 +1069,18 @@
       {
         "name": "Thamuz",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Penyesuaian pasif",
         "sections": [
           {
-            "name": "Grand Lord Lava",
-            "category": "Pasif",
-            "type": "adjust",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Lahar",
-                "before": "55 (+ 8 * Hero Level) (+ 60% Total Physical Attack)",
-                "after": "60 (+ 10 * Hero Level) (+ 50% Total Physical Attack)"
-              }
-            ]
-          },
-          {
-            "name": "Molten Scythes",
-            "category": "Skill 1",
-            "type": "buff",
-            "changes": [
+                "before": "55 (+ 8 × Hero Level) (+ 60% Total Physical Attack)",
+                "after": "60 (+ 10 × Hero Level) (+ 50% Total Physical Attack)"
+              },
               {
                 "label": "Lempar Damage Dasar",
                 "before": "120/150/180/210/240/270",
@@ -1306,14 +1090,7 @@
                 "label": "Damage Basis Terus Menerus",
                 "before": "45/52/59/66/73/80",
                 "after": "40/48/58/70/84/100"
-              }
-            ]
-          },
-          {
-            "name": "Cauterant Inferno",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Damage Basis Meledak",
                 "before": "300/390/480",
@@ -1342,25 +1119,18 @@
       {
         "name": "Minsitthar",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Penggemar pasif",
         "sections": [
           {
-            "name": "Mark of the King",
-            "category": "Pasif",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Akibat Ledakan",
                 "before": "400 (+ 6% of own Max HP)",
-                "after": "300 (+ 20 * Hero Level) (+ 6% of own Max HP)"
-              }
-            ]
-          },
-          {
-            "name": "Shield Assault",
-            "category": "Skill 2",
-            "type": "buff",
-            "changes": [
+                "after": "300 (+ 20 × Hero Level) (+ 6% of own Max HP)"
+              },
               {
                 "label": "Skill dan Peningkatan Basic Attack Base Damage",
                 "before": "100/120/140/160/180/200",
@@ -1374,25 +1144,18 @@
       {
         "name": "Guinevere",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Skill 1 penggemar",
         "sections": [
           {
-            "name": "Energy Wave",
-            "category": "Skill 1",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Dasar",
                 "before": "300/345/390/435/480/525",
                 "after": "280/325/380/445/520/605"
-              }
-            ]
-          },
-          {
-            "name": "Violet Requiem",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Total Damage Basis",
                 "before": "880/1,100/1,320",
@@ -1406,12 +1169,12 @@
       {
         "name": "Esmeralda",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Penggemar skill 2",
         "sections": [
           {
-            "name": "Stardust Dance",
-            "category": "Skill 2",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Fisik Dasar",
@@ -1422,14 +1185,7 @@
                 "label": "Damage Sihir Dasar",
                 "before": "300/350/400/450/500/550",
                 "after": "280/325/380/445/520/605"
-              }
-            ]
-          },
-          {
-            "name": "Falling Starmoon",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Damage Fisik dan Sihir Dasar",
                 "before": "350/500/650",
@@ -1443,25 +1199,18 @@
       {
         "name": "Terizla",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Penggemar skill 2",
         "sections": [
           {
-            "name": "Execution Strike",
-            "category": "Skill 2",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Basis Serangan Ketiga",
                 "before": "225/270/315/360/405/450",
                 "after": "225/270/320/375/435/500"
-              }
-            ]
-          },
-          {
-            "name": "Penalty Zone",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Damage Pangkalan Ground Slam",
                 "before": "300/450/600",
@@ -1480,12 +1229,12 @@
       {
         "name": "Benedetta",
         "type": "buff",
-        "intro": "",
+        "intro": "Kami telah meningkatkan manfaat meningkatkan level skill sebagai bagian dari penyesuaian EXP Lane Hero. Skill 1 penggemar",
         "sections": [
           {
-            "name": "Phantom Slash",
-            "category": "Skill 1",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Bayangan",
@@ -1496,14 +1245,7 @@
                 "label": "Damage Tebasan",
                 "before": "75/100/125/150/175/200",
                 "after": "75/90/110/135/165/200"
-              }
-            ]
-          },
-          {
-            "name": "Alecto: Final Blow",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Damage Dasar",
                 "before": "1560/1820/2080",
@@ -1517,49 +1259,28 @@
       {
         "name": "Lancelot",
         "type": "buff",
-        "intro": "",
+        "intro": "Mengurangi cooldown skill mobilitas hero dan meningkatkan damage yang dihasilkan di pertengahan game. Nerf pasif",
         "sections": [
           {
-            "name": "Soul Cutter",
-            "category": "Pasif",
-            "type": "nerf",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": null,
                 "before": "Increases all damage",
-                "after": "Increases skill and Basic Attack damage only"
-              }
-            ]
-          },
-          {
-            "name": "Puncture",
-            "category": "Skill 1",
-            "type": "buff",
-            "changes": [
+                "after": "Increases skill and basic attack damage only"
+              },
               {
                 "label": "Pendinginan",
                 "before": "14-10s",
                 "after": "10-8s"
-              }
-            ]
-          },
-          {
-            "name": "Thorned Rose",
-            "category": "Skill 2",
-            "type": "buff",
-            "changes": [
+              },
               {
                 "label": "Damage Dasar",
                 "before": "220-370",
                 "after": "220-420"
-              }
-            ]
-          },
-          {
-            "name": "Phantom Execution",
-            "category": "Terakhir",
-            "type": "adjust",
-            "changes": [
+              },
               {
                 "label": "Pendinginan",
                 "before": "36-28s",
@@ -1578,25 +1299,18 @@
       {
         "name": "Nolan",
         "type": "nerf",
-        "intro": "",
+        "intro": "Sedikit mengurangi hasil damagenya di awal hingga pertengahan permainan. Nerf pasif",
         "sections": [
           {
-            "name": "Dimensional Rift",
-            "category": "Pasif",
-            "type": "nerf",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Aktivasi Rift",
                 "before": "240 (+ 140% Extra Physical Attack)",
                 "after": "210 (+ 125% Extra Physical Attack)"
-              }
-            ]
-          },
-          {
-            "name": "Expansion",
-            "category": "Skill 1",
-            "type": "nerf",
-            "changes": [
+              },
               {
                 "label": "Damage Dasar",
                 "before": "230-480",
@@ -1610,7 +1324,7 @@
       {
         "name": "Obsidia",
         "type": "nerf",
-        "intro": "",
+        "intro": "Obsidia adalah Marksman di akhir game, namun performanya di awal game sedikit di atas ekspektasi. Kami telah mengurangi serangan fisik dasar dan damage Skill 1 untuk mengurangi tekanan lanenya.",
         "sections": [
           {
             "name": "Atribut",
@@ -1621,14 +1335,7 @@
                 "label": "Serangan Fisik Dasar",
                 "before": "120",
                 "after": "112"
-              }
-            ]
-          },
-          {
-            "name": "Return to Bone",
-            "category": "Skill 1",
-            "type": "nerf",
-            "changes": [
+              },
               {
                 "label": "Damage",
                 "before": "325-500 (+ 80% Total Physical Attack)",
@@ -1642,29 +1349,22 @@
       {
         "name": "Melissa",
         "type": "buff",
-        "intro": "",
+        "intro": "Performa laning Melissa masih memiliki ruang untuk ditingkatkan. Kami telah memperluas bonus khusus Mythical Honor yang sebelumnya ia miliki ke semua peringkat dan sedikit meningkatkan kemampuan laningnya. Skill 1 penggemar",
         "sections": [
           {
-            "name": "Falling!",
-            "category": "Skill 1",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Pendinginan",
-                "before": "5-3.5s",
-                "after": "4-2.5s"
-              }
-            ]
-          },
-          {
-            "name": "Eyes on You!",
-            "category": "Skill 2",
-            "type": "buff",
-            "changes": [
+                "before": "5–3.5s",
+                "after": "4–2.5s"
+              },
               {
                 "label": "Pendinginan",
-                "before": "9-6s",
-                "after": "7.5-6s"
+                "before": "9–6s",
+                "after": "7.5–6s"
               }
             ]
           }
@@ -1674,29 +1374,17 @@
       {
         "name": "Wanwan",
         "type": "buff",
-        "intro": "",
+        "intro": "Meningkatkan damage Wanwan di pertengahan hingga akhir game. Penggemar pasif",
         "sections": [
           {
-            "name": "Tiger Pace",
-            "category": "Pasif",
-            "type": "buff",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Damage Ekstra Saat Mengekspos Kelemahan",
-                "before": "67 + 3 * Hero Level",
-                "after": "65 + 5 * Hero Level"
-              }
-            ]
-          },
-          {
-            "name": "Crossbow of Tang",
-            "category": "Terakhir",
-            "type": "buff",
-            "changes": [
-              {
-                "label": "Bonus Serangan Fisik Total",
-                "before": "35%",
-                "after": "40%"
+                "before": "67 + 3 × hero level",
+                "after": "63 + 7 × hero level"
               }
             ]
           }
@@ -1706,25 +1394,25 @@
       {
         "name": "Natan",
         "type": "buff",
-        "intro": "",
+        "intro": "Sedikit meningkatkan performa tempur Natan dalam situasi tanpa gelombang minion. Penggemar pasif",
         "sections": [
           {
-            "name": "Theory of Everything",
-            "category": "Pasif",
-            "type": "adjust",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "text": "Natan memperoleh 2 tumpukan Keterikatan ketika skillnya mengenai hero musuh atau unit yang dipanggil."
               },
               {
-                "label": "Kecepatan Serangan diberikan per tumpukan Keterikatan",
+                "label": "Kecepatan Serangan per Tumpukan Keterikatan",
                 "before": "7.5% at all levels",
-                "after": "4.5% + 0.2% Hero Level"
+                "after": "4.5% + 0.2% × hero level"
               },
               {
-                "label": "Kecepatan Gerakan diberikan per tumpukan Keterikatan",
+                "label": "Kecepatan Gerakan per Tumpukan Keterikatan",
                 "before": "5% at all levels",
-                "after": "3.5% + 0.1% Hero Level"
+                "after": "3.5% + 0.1% × hero level"
               }
             ]
           }
@@ -1734,12 +1422,12 @@
       {
         "name": "Kalea",
         "type": "nerf",
-        "intro": "",
+        "intro": "Kalea agak terlalu kuat, jadi kami mengurangi kekuatan tempurnya di awal game. Nerf pasif",
         "sections": [
           {
-            "name": "Surge of Life",
-            "category": "Pasif",
-            "type": "nerf",
+            "name": "Atribut",
+            "category": null,
+            "type": null,
             "changes": [
               {
                 "label": "Peningkatan Base Damage Serangan Dasar Ketiga",
@@ -1749,15 +1437,8 @@
               {
                 "label": "Regenerasi HP",
                 "before": "12% of Max HP",
-                "after": "9 (+ 0.2 * Hero Level)% of Max HP"
-              }
-            ]
-          },
-          {
-            "name": "Wavebreaker",
-            "category": "Skill 1",
-            "type": "nerf",
-            "changes": [
+                "after": "(9 + 0.2 × Hero Level)% of Max HP"
+              },
               {
                 "label": "Damage Dasar",
                 "before": "200-450",
@@ -1771,68 +1452,33 @@
       {
         "name": "Fredrinn",
         "type": "adjust",
-        "intro": "",
-        "sections": [
-          {
-            "name": "Atribut",
-            "category": null,
-            "type": "adjust",
-            "changes": [
-              {
-                "label": "Peran",
-                "before": "Fighter / Tank",
-                "after": "Tank / Fighter"
-              }
-            ]
-          }
-        ],
+        "intro": "Peran: Fighter / Tank → Tank / Fighter",
+        "sections": [],
         "slug": "fredrinn"
       },
       {
         "name": "Angela",
         "type": "adjust",
-        "intro": "",
-        "sections": [
-          {
-            "name": "Heartguard",
-            "category": "Terakhir",
-            "type": "adjust",
-            "changes": [
-              {
-                "text": "Meningkatkan tampilan peta mini saat Angela menempel pada sekutu dengan Skill Ultimate-nya."
-              },
-              {
-                "text": "Setelah Angela menempel pada sekutu, potret minimapnya langsung menghilang. Penanda khusus muncul di potret sekutu untuk menunjukkan dengan siapa dia terikat."
-              }
-            ]
-          }
-        ],
+        "intro": "Kami telah meningkatkan tampilan peta mini ketika Angela menempel pada sekutu dengan Ultimate-nya. Setelah Angela menempel pada sekutu, potret minimapnya langsung menghilang. Penanda khusus muncul di potret sekutu untuk menunjukkan dengan siapa dia terikat.",
+        "sections": [],
         "slug": "angela"
       },
       {
         "name": "Khufra",
         "type": "adjust",
-        "intro": "",
-        "sections": [
-          {
-            "name": "Spell Curse",
-            "category": "Pasif",
-            "type": "adjust",
-            "changes": [
-              {
-                "text": "Mengubah Serangan Dasar yang ditingkatkan agar langsung dikonsumsi saat digunakan, bukan setelah menimbulkan damage."
-              }
-            ]
-          }
-        ],
+        "intro": "Mengubah Serangan Dasar yang ditingkatkan agar langsung dikonsumsi saat digunakan, bukan setelah menimbulkan damage. Perbaikan Bug # Memperbaiki masalah ketika mengeluarkan skill secara berurutan dapat menyebabkan arah sebenarnya atau titik pendaratan skill tidak sesuai dengan indikatornya. Hero yang terkena dampak: Yi Sun-shin, Suyou, Gatotkaca, Kimmy, Barats, Esmeralda, Alpha, dan Luo Yi. # Memperbaiki masalah ketika status yang ditingkatkan dari Skill 2 Lukas berlangsung dalam durasi yang salah.",
+        "sections": [],
         "slug": "khufra"
       }
     ],
     "balance": {
       "buff": 27,
-      "nerf": 7,
+      "nerf": 8,
       "adjust": 6
-    }
+    },
+    "date": "2026-12-18",
+    "source": "fandom",
+    "liquipedia": null
   },
   "2.2.32": {
     "version": "2.2.32",
