@@ -64,11 +64,11 @@ x-site: &site
 
 services:
 
-  # The site runs in one of two slots: `mlbb` (port 3003) and `mlbb-b` (port
-  # 3004), the same image. scripts/deploy.sh starts the new release in the
-  # free slot, waits until it answers, then stops the other; nginx sends the
-  # traffic to whichever slot answers (primary 3003, backup 3004), so a
-  # deployment never takes the site down. Use the script, not a bare
+  # The site runs in two slots of the same image: the primary `mlbb` (port
+  # 3003) and the standby `mlbb-b` (port 3004). scripts/deploy.sh starts the
+  # release in the standby, recreates the primary on it while the standby
+  # serves, then stops the standby: a deployment never takes the site down and
+  # always ends on the primary, which nginx tries first and the bot calls. Use the script, not a bare
   # `docker compose up -d`, to deploy or to apply a .env change.
   mlbb:
     <<: *site
