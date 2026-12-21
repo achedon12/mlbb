@@ -33,7 +33,9 @@
     "origin": null,
     "birthday": "22 mars",
     "affiliations": [],
-    "relations": [],
+    "relations": [
+      "Freya (compagne)"
+    ],
     "powers": [
       "Bénédiction des terres sauvages"
     ]
