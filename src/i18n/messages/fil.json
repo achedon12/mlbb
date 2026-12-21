@@ -732,15 +732,15 @@
         "tab": "Tier list ng komunidad",
         "title": "Tier list ng komunidad",
         "metaTitle": "Tier list ng komunidad ng MLBB",
-        "description": "Ang pinakamalalakas na hero sa bawat lane ayon sa mga miyembro ng Discord server ng MLBBDex, binoboto bawat buwan.",
-        "lead": "Bawat buwan, pumipili ang mga miyembro ng Discord server ng MLBBDex ng hanggang limang pinakamalakas na hero sa bawat lane. Ang score ng isang hero ay ang bahagi ng mga botante ng lane nito na pumili rito.",
-        "method": "Mga tier: S mula {s} ng mga botante ng lane, A mula {a}, B mula {b}, C mula {c}, D kung mas mababa. Ang opisyal na tier list naman ay kinukuwenta mula sa stats ng laro.",
-        "month": "Botohan ng {month} · {voters} botante",
-        "laneVoters": "{count} botante",
-        "laneEmpty": "Walang boto para sa lane na ito ngayong buwan.",
-        "empty": "Kasalukuyang ginaganap ang unang botohan sa Discord server: lalabas dito ang resulta sa ika-1 ng susunod na buwan.",
+        "description": "Ang pinakamalakas na hero sa bawat lane ayon sa mga miyembro ng MLBBDex Discord server, bumoto sa bawat buwan.",
+        "lead": "Bawat buwan, ang mga miyembro ng MLBBDex Discord server ay humirang ng hanggang lima sa pinakamalakas na hero mula sa bawat lane. Ang marka ng isang hero ay ang bahagi ng mga botante sa kanyang lane na nagbanggit sa kanya.",
+        "method": "Mga Antas: S mula sa {s} ng mga botante ng landas, A mula sa {a}, B mula sa {b}, C mula sa {c}, D sa ibaba. Ang opisyal na tier list ay kinakalkula mula sa mga istatistika ng laro.",
+        "month": "Boto ng {month} · {voters} na botante",
+        "laneVoters": "{count} mga botante",
+        "laneEmpty": "Walang mga boto para sa landas na ito ngayong buwan.",
+        "empty": "Ang unang boto ay isinasagawa sa server ng Discord: ang mga resulta ay lalabas dito sa ika-1 ng susunod na buwan.",
         "official": "Opisyal na tier list",
-        "join": "Ang botohan ngayong buwan ay nasa Discord server: piliin ang pinakamalalakas mong hero sa bawat lane."
+        "join": "Nagaganap ang boto ngayong buwan sa server ng Discord: piliin ang iyong pinakamalakas na hero mula sa bawat landas."
       }
     },
     "patchNotes": {
@@ -5956,7 +5956,7 @@
           "pages": "Mga pahina",
           "events": "Mga event",
           "api": "Pampublikong API",
-          "community": "Community",
+          "community": "Komunidad",
           "reports": "Lingguhang ulat"
         },
         "bot": {

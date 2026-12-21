@@ -70,8 +70,7 @@
         "286": "/visuels/heros/alpha/skins/286-general-void.webp",
         "287": "/visuels/heros/alpha/skins/287-star-enforcer.webp",
         "288": "/visuels/heros/alpha/skins/288-mecha-king-perseus.webp",
-        "289": "/visuels/heros/alpha/skins/289-revenant-of-roses.webp",
-        "102810": "/visuels/heros/alpha/skins/102810-edict-of-the-sands.webp"
+        "289": "/visuels/heros/alpha/skins/289-revenant-of-roses.webp"
       }
     },
     "alucard": {
@@ -105,8 +104,7 @@
         "558": "/visuels/heros/angela/skins/558-heartstring.webp",
         "559": "/visuels/heros/angela/skins/559-cyber-cherubin.webp",
         "105510": "/visuels/heros/angela/skins/105510-avatar-of-time.webp",
-        "105511": "/visuels/heros/angela/skins/105511-strings-of-fate.webp",
-        "105512": "/visuels/heros/angela/skins/105512-wind-up-courier.webp"
+        "105511": "/visuels/heros/angela/skins/105511-strings-of-fate.webp"
       }
     },
     "argus": {
@@ -142,8 +140,7 @@
         "934": "/visuels/heros/atlas/skins/934-space-mech.webp",
         "935": "/visuels/heros/atlas/skins/935-rune-of-sentinel.webp",
         "936": "/visuels/heros/atlas/skins/936-mecha-infernus.webp",
-        "937": "/visuels/heros/atlas/skins/937-sunken-curse.webp",
-        "938": "/visuels/heros/atlas/skins/938-maelstrom-lurker.webp"
+        "937": "/visuels/heros/atlas/skins/937-sunken-curse.webp"
       }
     },
     "aulus": {
@@ -167,8 +164,7 @@
         "364": "/visuels/heros/aurora/skins/364-foxy-lady.webp",
         "365": "/visuels/heros/aurora/skins/365-aquarius.webp",
         "366": "/visuels/heros/aurora/skins/366-kula-diamond.webp",
-        "367": "/visuels/heros/aurora/skins/367-veil-of-the-celestials.webp",
-        "368": "/visuels/heros/aurora/skins/368-candle-s-vigil.webp"
+        "367": "/visuels/heros/aurora/skins/367-veil-of-the-celestials.webp"
       }
     },
     "badang": {
@@ -190,7 +186,6 @@
       "portrait": "/visuels/heros/balmond/portrait.webp",
       "icon": "/visuels/heros/balmond/icone.webp",
       "skins": {
-        "100210": "/visuels/heros/balmond/skins/100210-ironhide-berserker.webp",
         "021": "/visuels/heros/balmond/skins/021-bloody-beast.webp",
         "022": "/visuels/heros/balmond/skins/022-power-source.webp",
         "023": "/visuels/heros/balmond/skins/023-ghoul-s-fury.webp",
@@ -236,8 +231,7 @@
         "873": "/visuels/heros/baxia/skins/873-badass-roller.webp",
         "874": "/visuels/heros/baxia/skins/874-ba-tender.webp",
         "875": "/visuels/heros/baxia/skins/875-black-tortoise.webp",
-        "876": "/visuels/heros/baxia/skins/876-dauntless-shield.webp",
-        "877": "/visuels/heros/baxia/skins/877-aegis-of-honor.webp"
+        "876": "/visuels/heros/baxia/skins/876-dauntless-shield.webp"
       }
     },
     "beatrix": {
@@ -423,8 +417,7 @@
         "139": "/visuels/heros/clint/skins/139-crimson-blast.webp",
         "101310": "/visuels/heros/clint/skins/101310-captain-of-the-reefs.webp",
         "101311": "/visuels/heros/clint/skins/101311-scarlet-musketeer.webp",
-        "101312": "/visuels/heros/clint/skins/101312-dragon-s-maw.webp",
-        "101313": "/visuels/heros/clint/skins/101313-vessel-of-ruin.webp"
+        "101312": "/visuels/heros/clint/skins/101312-dragon-s-maw.webp"
       }
     },
     "cyclops": {
@@ -457,7 +450,7 @@
     },
     "dori": {
       "portrait": "/visuels/heros/dori/portrait.webp",
-      "icon": null,
+      "icon": "/visuels/heros/dori/icone.webp",
       "skins": {
         "1341": "/visuels/heros/dori/skins/1341-shepherd-of-smiles.webp"
       }
@@ -508,7 +501,6 @@
       "skins": {
         "341": "/visuels/heros/estes/skins/341-moon-elf-king.webp",
         "342": "/visuels/heros/estes/skins/342-holy-priest.webp",
-        "343": "/visuels/heros/estes/skins/343-galaxy-dominator.webp",
         "344": "/visuels/heros/estes/skins/344-white-crane.webp",
         "345": "/visuels/heros/estes/skins/345-crow-bishop.webp",
         "346": "/visuels/heros/estes/skins/346-rattan-dragon.webp",
@@ -548,7 +540,6 @@
         "101710": "/visuels/heros/fanny/skins/101710-blade-of-kibou.webp",
         "101711": "/visuels/heros/fanny/skins/101711-heart-afloat.webp",
         "101712": "/visuels/heros/fanny/skins/101712-mikasa.webp",
-        "101713": "/visuels/heros/fanny/skins/101713-galactic-starhawk.webp",
         "101714": "/visuels/heros/fanny/skins/101714-p-ace-fanny.webp"
       }
     },
@@ -632,8 +623,7 @@
         "414": "/visuels/heros/gatotkaca/skins/414-sentinel.webp",
         "415": "/visuels/heros/gatotkaca/skins/415-spark.webp",
         "417": "/visuels/heros/gatotkaca/skins/417-tide-preserver.webp",
-        "418": "/visuels/heros/gatotkaca/skins/418-nutcracker-monarch.webp",
-        "419": "/visuels/heros/gatotkaca/skins/419-solar-spark.webp"
+        "418": "/visuels/heros/gatotkaca/skins/418-nutcracker-monarch.webp"
       }
     },
     "gloo": {
@@ -643,8 +633,7 @@
         "1041": "/visuels/heros/gloo/skins/1041-swamp-spirits.webp",
         "1042": "/visuels/heros/gloo/skins/1042-verdant-enchanter.webp",
         "1043": "/visuels/heros/gloo/skins/1043-jellyman.webp",
-        "1044": "/visuels/heros/gloo/skins/1044-patrick.webp",
-        "1045": "/visuels/heros/gloo/skins/1045-abominable-snowgloo.webp"
+        "1044": "/visuels/heros/gloo/skins/1044-patrick.webp"
       }
     },
     "gord": {
@@ -675,9 +664,7 @@
         "798": "/visuels/heros/granger/skins/798-megatron.webp",
         "799": "/visuels/heros/granger/skins/799-hellbringer.webp",
         "107910": "/visuels/heros/granger/skins/107910-exorcist-granger.webp",
-        "107911": "/visuels/heros/granger/skins/107911-alluring-enigma.webp",
-        "107912": "/visuels/heros/granger/skins/107912-thunder-ascendant.webp",
-        "107913": "/visuels/heros/granger/skins/107913-cosmic-finality.webp"
+        "107911": "/visuels/heros/granger/skins/107911-alluring-enigma.webp"
       }
     },
     "grock": {
@@ -727,8 +714,7 @@
         "569": "/visuels/heros/gusion/skins/569-night-owl.webp",
         "105610": "/visuels/heros/gusion/skins/105610-soul-revelation.webp",
         "105611": "/visuels/heros/gusion/skins/105611-dimension-walker.webp",
-        "105613": "/visuels/heros/gusion/skins/105613-desert-spider.webp",
-        "105614": "/visuels/heros/gusion/skins/105614-minato-namikaze.webp"
+        "105613": "/visuels/heros/gusion/skins/105613-desert-spider.webp"
       }
     },
     "hanabi": {
@@ -930,8 +916,7 @@
         "1162": "/visuels/heros/julian/skins/1162-silent-edge.webp",
         "1163": "/visuels/heros/julian/skins/1163-megumi-fushiguro.webp",
         "1166": "/visuels/heros/julian/skins/1166-meowkin-tracker.webp",
-        "1167": "/visuels/heros/julian/skins/1167-kurapika.webp",
-        "1168": "/visuels/heros/julian/skins/1168-itachi-uchiha.webp"
+        "1167": "/visuels/heros/julian/skins/1167-kurapika.webp"
       }
     },
     "kadita": {
@@ -941,7 +926,6 @@
         "751": "/visuels/heros/kadita/skins/751-ocean-goddess.webp",
         "752": "/visuels/heros/kadita/skins/752-atlantean-princess.webp",
         "753": "/visuels/heros/kadita/skins/753-white-robin.webp",
-        "754": "/visuels/heros/kadita/skins/754-anthem-of-tides.webp",
         "755": "/visuels/heros/kadita/skins/755-hydromancer.webp",
         "756": "/visuels/heros/kadita/skins/756-heart-of-the-sea.webp",
         "757": "/visuels/heros/kadita/skins/757-maiden-of-the-tide.webp"
@@ -961,8 +945,7 @@
         "258": "/visuels/heros/kagura/skins/258-exorcist-kagura.webp",
         "259": "/visuels/heros/kagura/skins/259-beyond-the-clouds-kagura.webp",
         "102510": "/visuels/heros/kagura/skins/102510-jade-blossom.webp",
-        "102511": "/visuels/heros/kagura/skins/102511-lady-parasol.webp",
-        "102512": "/visuels/heros/kagura/skins/102512-feast-of-eternity.webp"
+        "102511": "/visuels/heros/kagura/skins/102511-lady-parasol.webp"
       }
     },
     "kaja": {
@@ -1253,8 +1236,7 @@
         "586": "/visuels/heros/martis/skins/586-deathrock.webp",
         "587": "/visuels/heros/martis/skins/587-levi.webp",
         "588": "/visuels/heros/martis/skins/588-darkwater-terror.webp",
-        "589": "/visuels/heros/martis/skins/589-warlord-king.webp",
-        "105810": "/visuels/heros/martis/skins/105810-wild-renegade.webp"
+        "589": "/visuels/heros/martis/skins/589-warlord-king.webp"
       }
     },
     "masha": {
@@ -1937,8 +1919,7 @@
       "General Void": "/visuels/heros/alpha/illustrations/general-void.webp",
       "Star Enforcer": "/visuels/heros/alpha/illustrations/star-enforcer.webp",
       "Mecha-King Perseus": "/visuels/heros/alpha/illustrations/mecha-king-perseus.webp",
-      "Revenant of Roses": "/visuels/heros/alpha/illustrations/revenant-of-roses.webp",
-      "Edict of the Sands": "/visuels/heros/alpha/illustrations/edict-of-the-sands.webp"
+      "Revenant of Roses": "/visuels/heros/alpha/illustrations/revenant-of-roses.webp"
     },
     "alucard": {
       "Demon Hunter": "/visuels/heros/alucard/illustrations/demon-hunter.webp",
@@ -1963,8 +1944,7 @@
       "Heartstring": "/visuels/heros/angela/illustrations/heartstring.webp",
       "Cyber Cherubin": "/visuels/heros/angela/illustrations/cyber-cherubin.webp",
       "Avatar of Time": "/visuels/heros/angela/illustrations/avatar-of-time.webp",
-      "Strings of Fate": "/visuels/heros/angela/illustrations/strings-of-fate.webp",
-      "Wind-up Courier": "/visuels/heros/angela/illustrations/wind-up-courier.webp"
+      "Strings of Fate": "/visuels/heros/angela/illustrations/strings-of-fate.webp"
     },
     "argus": {
       "Dark Angel": "/visuels/heros/argus/illustrations/dark-angel.webp",
@@ -1989,8 +1969,7 @@
       "Space Mech": "/visuels/heros/atlas/illustrations/space-mech.webp",
       "Rune Sentinel": "/visuels/heros/atlas/illustrations/rune-sentinel.webp",
       "Mecha Infernus": "/visuels/heros/atlas/illustrations/mecha-infernus.webp",
-      "Sunken Curse": "/visuels/heros/atlas/illustrations/sunken-curse.webp",
-      "Maelstrom Lurker": "/visuels/heros/atlas/illustrations/maelstrom-lurker.webp"
+      "Sunken Curse": "/visuels/heros/atlas/illustrations/sunken-curse.webp"
     },
     "aulus": {
       "Warrior of Ferocity": "/visuels/heros/aulus/illustrations/warrior-of-ferocity.webp",
@@ -2006,8 +1985,7 @@
       "Foxy Lady": "/visuels/heros/aurora/illustrations/foxy-lady.webp",
       "Aquarius": "/visuels/heros/aurora/illustrations/aquarius.webp",
       "Kula Diamond": "/visuels/heros/aurora/illustrations/kula-diamond.webp",
-      "Veil of the Celestials": "/visuels/heros/aurora/illustrations/veil-of-the-celestials.webp",
-      "Candle's Vigil": "/visuels/heros/aurora/illustrations/candle-s-vigil.webp"
+      "Veil of the Celestials": "/visuels/heros/aurora/illustrations/veil-of-the-celestials.webp"
     },
     "badang": {
       "Susanoo": "/visuels/heros/badang/illustrations/susanoo.webp",
@@ -2028,7 +2006,6 @@
       "Bioroid": "/visuels/heros/balmond/illustrations/bioroid.webp",
       "Infernal Warlord": "/visuels/heros/balmond/illustrations/infernal-warlord.webp",
       "Razor Edge": "/visuels/heros/balmond/illustrations/razor-edge.webp",
-      "Ironhide Berserker": "/visuels/heros/balmond/illustrations/ironhide-berserker.webp",
       "Vulcan Lionheart": "/visuels/heros/balmond/illustrations/vulcan-lionheart.webp"
     },
     "bane": {
@@ -2052,8 +2029,7 @@
       "Wild Totem": "/visuels/heros/baxia/illustrations/wild-totem.webp",
       "Badass Roller": "/visuels/heros/baxia/illustrations/badass-roller.webp",
       "Ba-rista": "/visuels/heros/baxia/illustrations/ba-rista.webp",
-      "Dauntless Shield": "/visuels/heros/baxia/illustrations/dauntless-shield.webp",
-      "Aegis of Honor": "/visuels/heros/baxia/illustrations/aegis-of-honor.webp"
+      "Dauntless Shield": "/visuels/heros/baxia/illustrations/dauntless-shield.webp"
     },
     "beatrix": {
       "Dawnbreak Soldier": "/visuels/heros/beatrix/illustrations/dawnbreak-soldier.webp",
@@ -2184,8 +2160,7 @@
       "Crimson Blast": "/visuels/heros/clint/illustrations/crimson-blast.webp",
       "Captain of the Reefs": "/visuels/heros/clint/illustrations/captain-of-the-reefs.webp",
       "Scarlet Musketeer": "/visuels/heros/clint/illustrations/scarlet-musketeer.webp",
-      "Dragon's Maw": "/visuels/heros/clint/illustrations/dragon-s-maw.webp",
-      "Vessel of Ruin": "/visuels/heros/clint/illustrations/vessel-of-ruin.webp"
+      "Dragon's Maw": "/visuels/heros/clint/illustrations/dragon-s-maw.webp"
     },
     "cyclops": {
       "Exorcist": "/visuels/heros/cyclops/illustrations/exorcist.webp",
@@ -2240,7 +2215,6 @@
     "estes": {
       "Moon Elf King": "/visuels/heros/estes/illustrations/moon-elf-king.webp",
       "Holy Priest": "/visuels/heros/estes/illustrations/holy-priest.webp",
-      "Galaxy Dominator": "/visuels/heros/estes/illustrations/galaxy-dominator.webp",
       "White Crane": "/visuels/heros/estes/illustrations/white-crane.webp",
       "Crow Bishop": "/visuels/heros/estes/illustrations/crow-bishop.webp",
       "Rattan Dragon": "/visuels/heros/estes/illustrations/rattan-dragon.webp",
@@ -2271,8 +2245,7 @@
       "Blade of Kibou": "/visuels/heros/fanny/illustrations/blade-of-kibou.webp",
       "Heart Afloat": "/visuels/heros/fanny/illustrations/heart-afloat.webp",
       "Mikasa": "/visuels/heros/fanny/illustrations/mikasa.webp",
-      "P.ACE Fanny": "/visuels/heros/fanny/illustrations/p-ace-fanny.webp",
-      "Galactic Starhawk": "/visuels/heros/fanny/illustrations/galactic-starhawk.webp"
+      "P.ACE Fanny": "/visuels/heros/fanny/illustrations/p-ace-fanny.webp"
     },
     "faramis": {
       "Soul Binder": "/visuels/heros/faramis/illustrations/soul-binder.webp",
@@ -2332,15 +2305,13 @@
       "Sentinel": "/visuels/heros/gatotkaca/illustrations/sentinel.webp",
       "Spark": "/visuels/heros/gatotkaca/illustrations/spark.webp",
       "Tide Preserver": "/visuels/heros/gatotkaca/illustrations/tide-preserver.webp",
-      "Nutcracker Monarch": "/visuels/heros/gatotkaca/illustrations/nutcracker-monarch.webp",
-      "Solar Spark": "/visuels/heros/gatotkaca/illustrations/solar-spark.webp"
+      "Nutcracker Monarch": "/visuels/heros/gatotkaca/illustrations/nutcracker-monarch.webp"
     },
     "gloo": {
       "Swamp Spirits": "/visuels/heros/gloo/illustrations/swamp-spirits.webp",
       "Verdant Enchanter": "/visuels/heros/gloo/illustrations/verdant-enchanter.webp",
       "Jellyman": "/visuels/heros/gloo/illustrations/jellyman.webp",
-      "Patrick": "/visuels/heros/gloo/illustrations/patrick.webp",
-      "Abominable Snowgloo": "/visuels/heros/gloo/illustrations/abominable-snowgloo.webp"
+      "Patrick": "/visuels/heros/gloo/illustrations/patrick.webp"
     },
     "gord": {
       "Professor of the Mystics": "/visuels/heros/gord/illustrations/professor-of-the-mystics.webp",
@@ -2363,9 +2334,7 @@
       "Megatron": "/visuels/heros/granger/illustrations/megatron.webp",
       "Hellbringer": "/visuels/heros/granger/illustrations/hellbringer.webp",
       "Exorcist Granger": "/visuels/heros/granger/illustrations/exorcist-granger.webp",
-      "Alluring Enigma": "/visuels/heros/granger/illustrations/alluring-enigma.webp",
-      "Thunder Ascendant": "/visuels/heros/granger/illustrations/thunder-ascendant.webp",
-      "Cosmic Finality": "/visuels/heros/granger/illustrations/cosmic-finality.webp"
+      "Alluring Enigma": "/visuels/heros/granger/illustrations/alluring-enigma.webp"
     },
     "grock": {
       "Fortress Titan": "/visuels/heros/grock/illustrations/fortress-titan.webp",
@@ -2403,8 +2372,7 @@
       "Night Owl": "/visuels/heros/gusion/illustrations/night-owl.webp",
       "Soul Revelation": "/visuels/heros/gusion/illustrations/soul-revelation.webp",
       "Dimension Walker": "/visuels/heros/gusion/illustrations/dimension-walker.webp",
-      "Desert Spider": "/visuels/heros/gusion/illustrations/desert-spider.webp",
-      "Minato Namikaze": "/visuels/heros/gusion/illustrations/minato-namikaze.webp"
+      "Desert Spider": "/visuels/heros/gusion/illustrations/desert-spider.webp"
     },
     "hanabi": {
       "Scarlet Flower": "/visuels/heros/hanabi/illustrations/scarlet-flower.webp",
@@ -2550,12 +2518,10 @@
       "Scarlet Raven": "/visuels/heros/julian/illustrations/scarlet-raven.webp",
       "Silent Edge": "/visuels/heros/julian/illustrations/silent-edge.webp",
       "Meowkin Tracker": "/visuels/heros/julian/illustrations/meowkin-tracker.webp",
-      "Kurapika": "/visuels/heros/julian/illustrations/kurapika.webp",
-      "Itachi Uchiha": "/visuels/heros/julian/illustrations/itachi-uchiha.webp"
+      "Kurapika": "/visuels/heros/julian/illustrations/kurapika.webp"
     },
     "kadita": {
       "White Robin": "/visuels/heros/kadita/illustrations/white-robin.webp",
-      "Anthem of Tides": "/visuels/heros/kadita/illustrations/anthem-of-tides.webp",
       "Hydromancer": "/visuels/heros/kadita/illustrations/hydromancer.webp",
       "Heart of the Sea": "/visuels/heros/kadita/illustrations/heart-of-the-sea.webp",
       "Maiden of the Tide": "/visuels/heros/kadita/illustrations/maiden-of-the-tide.webp",
@@ -2572,8 +2538,7 @@
       "Exorcist Kagura": "/visuels/heros/kagura/illustrations/exorcist-kagura.webp",
       "Beyond the Clouds Kagura": "/visuels/heros/kagura/illustrations/beyond-the-clouds-kagura.webp",
       "Jade Blossom": "/visuels/heros/kagura/illustrations/jade-blossom.webp",
-      "Lady Parasol": "/visuels/heros/kagura/illustrations/lady-parasol.webp",
-      "Feast of Eternity": "/visuels/heros/kagura/illustrations/feast-of-eternity.webp"
+      "Lady Parasol": "/visuels/heros/kagura/illustrations/lady-parasol.webp"
     },
     "kaja": {
       "Nazar King": "/visuels/heros/kaja/illustrations/nazar-king.webp",
@@ -2785,8 +2750,7 @@
       "Deathrock": "/visuels/heros/martis/illustrations/deathrock.webp",
       "Levi": "/visuels/heros/martis/illustrations/levi.webp",
       "Darkwater Terror": "/visuels/heros/martis/illustrations/darkwater-terror.webp",
-      "Warlord King": "/visuels/heros/martis/illustrations/warlord-king.webp",
-      "Wild Renegade": "/visuels/heros/martis/illustrations/wild-renegade.webp"
+      "Warlord King": "/visuels/heros/martis/illustrations/warlord-king.webp"
     },
     "masha": {
       "Wild-oats Fist": "/visuels/heros/masha/illustrations/wild-oats-fist.webp",
@@ -2936,8 +2900,7 @@
       "Fist of Light": "/visuels/heros/paquito/illustrations/fist-of-light.webp",
       "Blazing Tiger": "/visuels/heros/paquito/illustrations/blazing-tiger.webp",
       "Terry Bogard": "/visuels/heros/paquito/illustrations/terry-bogard.webp",
-      "Fist of Glory": "/visuels/heros/paquito/illustrations/fist-of-glory.webp",
-      "Ryu (Outfit 2)": "/visuels/heros/paquito/illustrations/ryu-outfit-2.webp"
+      "Fist of Glory": "/visuels/heros/paquito/illustrations/fist-of-glory.webp"
     },
     "pharsa": {
       "Wings of Heaven": "/visuels/heros/pharsa/illustrations/wings-of-heaven.webp",

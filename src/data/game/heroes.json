@@ -27,8 +27,8 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "2455",
-      "hp15": "4583",
+      "hp1": "2614",
+      "hp15": "4742",
       "hp_regen1": "8",
       "mana1": "500",
       "mana15": "1900",
@@ -114,8 +114,8 @@
       "difficulty": 7
     },
     "stats": {
-      "hp1": "2490",
-      "hp15": "5150",
+      "hp1": "2668",
+      "hp15": "5328",
       "hp_regen1": "9.8",
       "mana1": "500",
       "mana15": "1900",
@@ -382,8 +382,8 @@
       "difficulty": 7
     },
     "stats": {
-      "hp1": "2450",
-      "hp15": "5250",
+      "hp1": "2628",
+      "hp15": "5428",
       "hp_regen1": "8",
       "mana1": "0",
       "mana15": "0",
@@ -428,7 +428,7 @@
     "stats": {
       "hp1": "2800",
       "hp15": "6720",
-      "hp_regen1": "8.4",
+      "hp_regen1": "3",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "135",
@@ -473,7 +473,6 @@
       "hp1": "2500",
       "hp15": "5440",
       "hp_regen1": "10.2",
-      "mana1": "0",
       "physical_atk1": "90",
       "physical_atk15": "202",
       "physical_def1": "20",
@@ -558,10 +557,9 @@
       "difficulty": 3
     },
     "stats": {
-      "hp1": "2530",
-      "hp15": "5610",
+      "hp1": "2708",
+      "hp15": "5788",
       "hp_regen1": "8",
-      "mana1": "0",
       "physical_atk1": "111",
       "physical_atk15": "244",
       "physical_def1": "23",
@@ -693,15 +691,15 @@
       "difficulty": 4
     },
     "stats": {
-      "hp1": "2450",
-      "hp15": "5865",
+      "hp1": "2350",
+      "hp15": "5765",
       "hp_regen1": "8.8",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "135",
       "physical_atk15": "207",
-      "physical_def1": "23",
-      "physical_def15": "85",
+      "physical_def1": "18",
+      "physical_def15": "80",
       "magic_def1": "15",
       "magic_def15": "50",
       "movement_spd": "268",
@@ -738,8 +736,8 @@
       "difficulty": 3
     },
     "stats": {
-      "hp1": "2660",
-      "hp15": "5362",
+      "hp1": "2769",
+      "hp15": "5471",
       "hp_regen1": "8.4",
       "mana1": "500",
       "mana15": "1900",
@@ -869,8 +867,8 @@
       "difficulty": 8
     },
     "stats": {
-      "hp1": "2410",
-      "hp15": "4692",
+      "hp1": "2569",
+      "hp15": "4851",
       "hp_regen1": "6.6",
       "mana1": "500",
       "mana15": "1900",
@@ -956,8 +954,8 @@
       "difficulty": 4
     },
     "stats": {
-      "hp1": "2320",
-      "hp15": "4560",
+      "hp1": "2270",
+      "hp15": "4510",
       "hp_regen1": "6",
       "mana1": "500",
       "mana15": "1900",
@@ -967,7 +965,7 @@
       "physical_def15": "77",
       "magic_def1": "15",
       "magic_def15": "50",
-      "movement_spd": "245",
+      "movement_spd": "240",
       "basic_atk_range": "4.8"
     },
     "released": true
@@ -1001,8 +999,8 @@
       "difficulty": 1
     },
     "stats": {
-      "hp1": "2419",
-      "hp15": "5597",
+      "hp1": "2528",
+      "hp15": "5706",
       "hp_regen1": "7.8",
       "mana1": "500",
       "mana15": "1900",
@@ -1044,18 +1042,18 @@
       "difficulty": 4
     },
     "stats": {
-      "hp1": "2380",
-      "hp15": "4375",
+      "hp1": "2456",
+      "hp15": "4451",
       "hp_regen1": "6.8",
       "mana1": "700",
       "mana15": "2660",
       "physical_atk1": "105",
       "physical_atk15": "171",
-      "physical_def1": "17",
-      "physical_def15": "61",
+      "physical_def1": "18",
+      "physical_def15": "62",
       "magic_def1": "15",
       "magic_def15": "38",
-      "movement_spd": "250"
+      "movement_spd": "255"
     },
     "released": true
   },
@@ -1087,15 +1085,15 @@
       "difficulty": 4
     },
     "stats": {
-      "hp1": "2320",
-      "hp15": "4182",
+      "hp1": "2301",
+      "hp15": "4163",
       "hp_regen1": "6.8",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "115",
       "physical_atk15": "222",
-      "physical_def1": "17",
-      "physical_def15": "56",
+      "physical_def1": "16",
+      "physical_def15": "55",
       "magic_def1": "15",
       "magic_def15": "38",
       "movement_spd": "240"
@@ -1264,14 +1262,15 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "2380",
-      "hp15": "4165",
+      "hp1": "2370",
+      "hp15": "4155",
       "hp_regen1": "8",
-      "mana1": "500",
-      "physical_atk1": "100",
-      "physical_atk15": "198",
-      "physical_def1": "18",
-      "physical_def15": "60",
+      "mana1": "0",
+      "mana15": "0",
+      "physical_atk1": "97",
+      "physical_atk15": "195",
+      "physical_def1": "14",
+      "physical_def15": "56",
       "magic_def1": "15",
       "magic_def15": "38",
       "movement_spd": "240"
@@ -1306,18 +1305,18 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "2260",
-      "hp15": "4290",
+      "hp1": "2285",
+      "hp15": "4315",
       "hp_regen1": "7.2",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "120",
       "physical_atk15": "288",
-      "physical_def1": "16",
-      "physical_def15": "76",
+      "physical_def1": "20",
+      "physical_def15": "80",
       "magic_def1": "15",
       "magic_def15": "50",
-      "movement_spd": "245",
+      "movement_spd": "240",
       "basic_atk_range": "4.8"
     },
     "released": true
@@ -1350,8 +1349,8 @@
       "difficulty": 4
     },
     "stats": {
-      "hp1": "2440",
-      "hp15": "4837",
+      "hp1": "2400",
+      "hp15": "4797",
       "hp_regen1": "7.6",
       "mana1": "500",
       "mana15": "1900",
@@ -1432,19 +1431,25 @@
     "attackType": "Ranged",
     "region": "Moniyan Empire",
     "ratings": {
-      "offense": 1,
-      "durability": 1,
-      "abilityEffects": 1,
-      "difficulty": 1
+      "offense": 9,
+      "durability": 3,
+      "abilityEffects": 5,
+      "difficulty": 2
     },
     "stats": {
       "hp1": "2360",
+      "hp15": "4460",
       "hp_regen1": "7.6",
       "mana1": "500",
+      "mana15": "1900",
       "physical_atk1": "112",
+      "physical_atk15": "193",
       "physical_def1": "17",
+      "physical_def15": "75",
       "magic_def1": "15",
-      "movement_spd": "245"
+      "magic_def15": "50",
+      "movement_spd": "245",
+      "basic_atk_range": "4.8"
     },
     "released": true
   },
@@ -1477,8 +1482,8 @@
       "difficulty": 5
     },
     "stats": {
-      "hp1": "2580",
-      "hp15": "5590",
+      "hp1": "2758",
+      "hp15": "5768",
       "hp_regen1": "8.2",
       "mana1": "0",
       "mana15": "0",
@@ -1522,8 +1527,8 @@
       "difficulty": 4
     },
     "stats": {
-      "hp1": "2440",
-      "hp15": "5380",
+      "hp1": "2549",
+      "hp15": "5489",
       "hp_regen1": "9",
       "mana1": "0",
       "mana15": "0",
@@ -1567,15 +1572,15 @@
       "difficulty": 7
     },
     "stats": {
-      "hp1": "2660",
-      "hp15": "5341",
+      "hp1": "2573",
+      "hp15": "5254",
       "hp_regen1": "7.2",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "114",
       "physical_atk15": "191",
-      "physical_def1": "25",
-      "physical_def15": "79",
+      "physical_def1": "21",
+      "physical_def15": "75",
       "magic_def1": "15",
       "magic_def15": "45",
       "movement_spd": "240"
@@ -1654,15 +1659,15 @@
       "difficulty": 2
     },
     "stats": {
-      "hp1": "2440",
-      "hp15": "4808",
+      "hp1": "2403",
+      "hp15": "4771",
       "hp_regen1": "7.6",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "112",
       "physical_atk15": "193",
-      "physical_def1": "18",
-      "physical_def15": "76",
+      "physical_def1": "19",
+      "physical_def15": "77",
       "magic_def1": "15",
       "magic_def15": "50",
       "movement_spd": "250",
@@ -1698,8 +1703,8 @@
       "difficulty": 10
     },
     "stats": {
-      "hp1": "2267",
-      "hp15": "4241",
+      "hp1": "2426",
+      "hp15": "4400",
       "hp_regen1": "6.6",
       "physical_atk1": "126",
       "physical_atk15": "269",
@@ -1742,18 +1747,18 @@
       "difficulty": 4
     },
     "stats": {
-      "hp1": "2500",
-      "hp15": "4859",
+      "hp1": "2543",
+      "hp15": "4902",
       "hp_regen1": "6.8",
       "mana1": "500",
       "mana15": "1900",
-      "physical_atk1": "118",
-      "physical_atk15": "191",
+      "physical_atk1": "143",
+      "physical_atk15": "216",
       "physical_def1": "20",
       "physical_def15": "66",
       "magic_def1": "15",
       "magic_def15": "38",
-      "movement_spd": "240"
+      "movement_spd": "245"
     },
     "released": true
   },
@@ -1785,8 +1790,8 @@
       "difficulty": 3
     },
     "stats": {
-      "hp1": "2280",
-      "hp15": "4135",
+      "hp1": "2401",
+      "hp15": "4256",
       "hp_regen1": "7.6",
       "mana1": "500",
       "mana15": "1900",
@@ -1851,8 +1856,8 @@
     "id": "1171",
     "title": "Rogue Appraiser",
     "roles": [
-      "Fighter",
-      "Tank"
+      "Tank",
+      "Fighter"
     ],
     "lanes": [
       "Jungle"
@@ -1874,13 +1879,13 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "2500",
-      "hp15": "5860",
+      "hp1": "2709",
+      "hp15": "6069",
       "hp_regen1": "6.4",
       "mana1": "0",
       "mana15": "0",
-      "physical_atk1": "125",
-      "physical_atk15": "239",
+      "physical_atk1": "126",
+      "physical_atk15": "240",
       "physical_def1": "20",
       "physical_def15": "76",
       "magic_def1": "15",
@@ -2009,8 +2014,8 @@
       "difficulty": 7
     },
     "stats": {
-      "hp1": "2710",
-      "hp15": "6070",
+      "hp1": "2819",
+      "hp15": "6179",
       "hp_regen1": "12.4",
       "mana1": "500",
       "mana15": "1900",
@@ -2052,18 +2057,18 @@
       "difficulty": 3
     },
     "stats": {
-      "hp1": "2380",
-      "hp15": "4830",
+      "hp1": "2478",
+      "hp15": "4928",
       "hp_regen1": "6.4",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "110",
       "physical_atk15": "196",
-      "physical_def1": "17",
-      "physical_def15": "73",
+      "physical_def1": "13",
+      "physical_def15": "69",
       "magic_def1": "15",
       "magic_def15": "50",
-      "movement_spd": "250",
+      "movement_spd": "240",
       "basic_atk_range": "4.5"
     },
     "released": true
@@ -2229,8 +2234,8 @@
       "difficulty": 8
     },
     "stats": {
-      "hp1": "2419",
-      "hp15": "4729",
+      "hp1": "2578",
+      "hp15": "4888",
       "hp_regen1": "7.8",
       "mana1": "500",
       "mana15": "1900",
@@ -2360,15 +2365,15 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "2260",
-      "hp15": "4549",
+      "hp1": "2401",
+      "hp15": "4690",
       "hp_regen1": "7.2",
       "mana1": "500",
       "mana15": "1900",
-      "physical_atk1": "115",
-      "physical_atk15": "188",
-      "physical_def1": "17",
-      "physical_def15": "77",
+      "physical_atk1": "114",
+      "physical_atk15": "187",
+      "physical_def1": "19",
+      "physical_def15": "79",
       "magic_def1": "15",
       "magic_def15": "50",
       "movement_spd": "240",
@@ -2406,8 +2411,8 @@
       "difficulty": 4
     },
     "stats": {
-      "hp1": "2380",
-      "hp15": "4235",
+      "hp1": "2501",
+      "hp15": "4356",
       "hp_regen1": "7.2",
       "mana1": "500",
       "mana15": "1900",
@@ -2450,10 +2455,9 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "2270",
-      "hp15": "4461",
+      "hp1": "2429",
+      "hp15": "4620",
       "hp_regen1": "7.4",
-      "mana1": "100",
       "physical_atk1": "117",
       "physical_atk15": "251",
       "physical_def1": "17",
@@ -2494,11 +2498,11 @@
       "difficulty": 4
     },
     "stats": {
-      "hp1": "2440",
-      "hp15": "4694",
+      "hp1": "2599",
+      "hp15": "4853",
       "hp_regen1": "7",
-      "mana1": "0",
-      "mana15": "1400",
+      "mana1": "500",
+      "mana15": "1900",
       "physical_atk1": "121",
       "physical_atk15": "275",
       "physical_def1": "17",
@@ -2587,7 +2591,6 @@
       "hp1": "2440",
       "hp15": "4750",
       "hp_regen1": "6.6",
-      "mana1": "0",
       "physical_atk1": "125",
       "physical_atk15": "266",
       "physical_def1": "18",
@@ -2670,15 +2673,15 @@
       "difficulty": 3
     },
     "stats": {
-      "hp1": "2260",
-      "hp15": "4500",
+      "hp1": "2300",
+      "hp15": "4540",
       "hp_regen1": "7",
       "mana1": "0",
       "mana15": "0",
       "physical_atk1": "125",
       "physical_atk15": "244",
-      "physical_def1": "16",
-      "physical_def15": "76",
+      "physical_def1": "17",
+      "physical_def15": "77",
       "magic_def1": "15",
       "magic_def15": "50",
       "movement_spd": "260",
@@ -2714,18 +2717,18 @@
       "difficulty": 4
     },
     "stats": {
-      "hp1": "2260",
-      "hp15": "4339",
+      "hp1": "2620",
+      "hp15": "4699",
       "hp_regen1": "8",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "100",
       "physical_atk15": "205",
-      "physical_def1": "16",
-      "physical_def15": "72",
+      "physical_def1": "17",
+      "physical_def15": "73",
       "magic_def1": "15",
       "magic_def15": "50",
-      "movement_spd": "250",
+      "movement_spd": "240",
       "basic_atk_range": "5"
     },
     "released": true
@@ -2759,8 +2762,8 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "2480",
-      "hp15": "5602",
+      "hp1": "2658",
+      "hp15": "5780",
       "hp_regen1": "7.8",
       "mana1": "500",
       "mana15": "1900",
@@ -2804,8 +2807,8 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "2700",
-      "hp15": "5990",
+      "hp1": "2809",
+      "hp15": "6099",
       "hp_regen1": "8.4",
       "mana1": "0",
       "mana15": "0",
@@ -2848,8 +2851,8 @@
       "difficulty": 9
     },
     "stats": {
-      "hp1": "2519",
-      "hp15": "5249",
+      "hp1": "2678",
+      "hp15": "5408",
       "hp_regen1": "7.8",
       "mana1": "0",
       "mana15": "0",
@@ -2893,8 +2896,8 @@
       "difficulty": 5
     },
     "stats": {
-      "hp1": "2700",
-      "hp15": "5486",
+      "hp1": "2878",
+      "hp15": "5664",
       "hp_regen1": "7.8",
       "mana1": "500",
       "mana15": "1900",
@@ -2937,8 +2940,8 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "2440",
-      "hp15": "4761",
+      "hp1": "2370",
+      "hp15": "4691",
       "hp_regen1": "7.2",
       "mana1": "500",
       "mana15": "1900",
@@ -2981,8 +2984,8 @@
       "difficulty": 9
     },
     "stats": {
-      "hp1": "2380",
-      "hp15": "4381",
+      "hp1": "2375",
+      "hp15": "4376",
       "hp_regen1": "7",
       "mana1": "500",
       "mana15": "1900",
@@ -3027,7 +3030,6 @@
       "hp1": "2440",
       "hp15": "5520",
       "hp_regen1": "10.4",
-      "mana1": "0",
       "physical_atk1": "120",
       "physical_atk15": "218",
       "physical_def1": "22",
@@ -3112,8 +3114,8 @@
       "difficulty": 5
     },
     "stats": {
-      "hp1": "2474",
-      "hp15": "5103",
+      "hp1": "2633",
+      "hp15": "5262",
       "hp_regen1": "7.8",
       "mana1": "500",
       "mana15": "1900",
@@ -3156,8 +3158,8 @@
       "difficulty": 4
     },
     "stats": {
-      "hp1": "2320",
-      "hp15": "4630",
+      "hp1": "2278",
+      "hp15": "4588",
       "hp_regen1": "8",
       "mana1": "500",
       "mana15": "1900",
@@ -3201,10 +3203,9 @@
       "difficulty": 5
     },
     "stats": {
-      "hp1": "2600",
-      "hp15": "5540",
+      "hp1": "2778",
+      "hp15": "5718",
       "hp_regen1": "7",
-      "mana1": "0",
       "physical_atk1": "109",
       "physical_atk15": "266",
       "physical_def1": "23",
@@ -3244,8 +3245,8 @@
       "difficulty": 5
     },
     "stats": {
-      "hp1": "2670",
-      "hp15": "6030",
+      "hp1": "2779",
+      "hp15": "6139",
       "hp_regen1": "9.4",
       "mana1": "500",
       "mana15": "1900",
@@ -3290,13 +3291,13 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "2380",
-      "hp15": "4025",
+      "hp1": "2450",
+      "hp15": "4095",
       "hp_regen1": "8",
-      "physical_atk1": "100",
-      "physical_atk15": "226",
-      "physical_def1": "17",
-      "physical_def15": "64",
+      "physical_atk1": "90",
+      "physical_atk15": "216",
+      "physical_def1": "22",
+      "physical_def15": "69",
       "magic_def1": "15",
       "magic_def15": "45",
       "movement_spd": "245"
@@ -3331,8 +3332,8 @@
       "difficulty": 5
     },
     "stats": {
-      "hp1": "2390",
-      "hp15": "4448",
+      "hp1": "2549",
+      "hp15": "4607",
       "hp_regen1": "7",
       "mana1": "500",
       "mana15": "1900",
@@ -3374,8 +3375,8 @@
       "difficulty": 5
     },
     "stats": {
-      "hp1": "2450",
-      "hp15": "5436",
+      "hp1": "2628",
+      "hp15": "5614",
       "hp_regen1": "7",
       "mana1": "0",
       "mana15": "0",
@@ -3417,18 +3418,18 @@
       "difficulty": 2
     },
     "stats": {
-      "hp1": "2320",
-      "hp15": "4448",
+      "hp1": "2250",
+      "hp15": "4378",
       "hp_regen1": "5.4",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "133",
       "physical_atk15": "252",
-      "physical_def1": "17",
-      "physical_def15": "73",
+      "physical_def1": "15",
+      "physical_def15": "71",
       "magic_def1": "15",
       "magic_def15": "50",
-      "movement_spd": "250",
+      "movement_spd": "240",
       "basic_atk_range": "4.3"
     },
     "released": true
@@ -3461,13 +3462,13 @@
       "difficulty": 3
     },
     "stats": {
-      "hp1": "2560",
-      "hp15": "5400",
+      "hp1": "2908",
+      "hp15": "5748",
       "hp_regen1": "7",
       "mana1": "0",
       "mana15": "0",
-      "physical_atk1": "126",
-      "physical_atk15": "247",
+      "physical_atk1": "148",
+      "physical_atk15": "269",
       "physical_def1": "21",
       "physical_def15": "74",
       "magic_def1": "15",
@@ -3505,13 +3506,13 @@
       "difficulty": 5
     },
     "stats": {
-      "hp1": "2260",
-      "hp15": "4220",
+      "hp1": "2280",
+      "hp15": "4240",
       "hp_regen1": "7.2",
       "physical_atk1": "145",
       "physical_atk15": "243",
-      "physical_def1": "15",
-      "physical_def15": "73",
+      "physical_def1": "14",
+      "physical_def15": "72",
       "magic_def1": "15",
       "magic_def15": "50",
       "movement_spd": "240",
@@ -3590,8 +3591,8 @@
       "difficulty": 5
     },
     "stats": {
-      "hp1": "2342",
-      "hp15": "4694",
+      "hp1": "2451",
+      "hp15": "4803",
       "hp_regen1": "9.6",
       "mana1": "500",
       "mana15": "1900",
@@ -3679,8 +3680,8 @@
       "difficulty": 9
     },
     "stats": {
-      "hp1": "2440",
-      "hp15": "5215",
+      "hp1": "2880",
+      "hp15": "5655",
       "hp_regen1": "6.8",
       "mana1": "500",
       "mana15": "1900",
@@ -3722,15 +3723,15 @@
       "difficulty": 8
     },
     "stats": {
-      "hp1": "2440",
-      "hp15": "4995",
+      "hp1": "2601",
+      "hp15": "5156",
       "hp_regen1": "7.2",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "107",
       "physical_atk15": "193",
-      "physical_def1": "18",
-      "physical_def15": "72",
+      "physical_def1": "20",
+      "physical_def15": "74",
       "magic_def1": "15",
       "magic_def15": "45",
       "movement_spd": "250"
@@ -3765,8 +3766,8 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "2380",
-      "hp15": "4263",
+      "hp1": "2501",
+      "hp15": "4384",
       "hp_regen1": "6.8",
       "mana1": "500",
       "mana15": "1900",
@@ -3853,10 +3854,9 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "2560",
-      "hp15": "5416",
+      "hp1": "2738",
+      "hp15": "5594",
       "hp_regen1": "7",
-      "mana1": "0",
       "physical_atk1": "128",
       "physical_atk15": "250",
       "physical_def1": "25",
@@ -3896,12 +3896,11 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "1100",
-      "hp15": "3410",
+      "hp1": "2043",
+      "hp15": "4353",
       "hp_regen1": "3.8",
-      "mana1": "0",
-      "physical_atk1": "110",
-      "physical_atk15": "246",
+      "physical_atk1": "91",
+      "physical_atk15": "227",
       "physical_def1": "15",
       "physical_def15": "50",
       "magic_def1": "15",
@@ -3984,18 +3983,18 @@
       "difficulty": 5
     },
     "stats": {
-      "hp1": "2320",
-      "hp15": "4560",
+      "hp1": "2288",
+      "hp15": "4528",
       "hp_regen1": "6.6",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "123",
       "physical_atk15": "221",
-      "physical_def1": "17",
-      "physical_def15": "77",
+      "physical_def1": "18",
+      "physical_def15": "78",
       "magic_def1": "15",
       "magic_def15": "50",
-      "movement_spd": "240",
+      "movement_spd": "248",
       "basic_atk_range": "4.6"
     },
     "released": true
@@ -4028,17 +4027,17 @@
       "difficulty": 4
     },
     "stats": {
-      "hp1": "2750",
-      "hp15": "6236",
+      "hp1": "2859",
+      "hp15": "6345",
       "hp_regen1": "8.8",
       "mana1": "0",
       "mana15": "0",
       "physical_atk1": "123",
       "physical_atk15": "195",
-      "physical_def1": "23",
-      "physical_def15": "78",
-      "magic_def1": "15",
-      "magic_def15": "50",
+      "physical_def1": "18",
+      "physical_def15": "73",
+      "magic_def1": "10",
+      "magic_def15": "45",
       "movement_spd": "260",
       "basic_atk_range": "1.8"
     },
@@ -4072,8 +4071,8 @@
       "difficulty": 3
     },
     "stats": {
-      "hp1": "2520",
-      "hp15": "5292",
+      "hp1": "2698",
+      "hp15": "5470",
       "hp_regen1": "7.4",
       "mana1": "500",
       "mana15": "1900",
@@ -4116,8 +4115,8 @@
       "difficulty": 1
     },
     "stats": {
-      "hp1": "2320",
-      "hp15": "4462",
+      "hp1": "2225",
+      "hp15": "4367",
       "hp_regen1": "6",
       "mana1": "500",
       "mana15": "1900",
@@ -4127,7 +4126,7 @@
       "physical_def15": "74",
       "magic_def1": "15",
       "magic_def15": "50",
-      "movement_spd": "250",
+      "movement_spd": "240",
       "basic_atk_range": "4.8"
     },
     "released": true
@@ -4160,15 +4159,15 @@
       "difficulty": 4
     },
     "stats": {
-      "hp1": "2380",
-      "hp15": "4382",
+      "hp1": "2255",
+      "hp15": "4257",
       "hp_regen1": "6.4",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "125",
       "physical_atk15": "265",
-      "physical_def1": "18",
-      "physical_def15": "78",
+      "physical_def1": "16",
+      "physical_def15": "76",
       "magic_def1": "15",
       "magic_def15": "50",
       "movement_spd": "240",
@@ -4204,8 +4203,8 @@
       "difficulty": null
     },
     "stats": {
-      "hp1": "2380",
-      "hp15": "4200",
+      "hp1": "2501",
+      "hp15": "4321",
       "hp_regen1": "6.8",
       "mana1": "500",
       "mana15": "1900",
@@ -4248,8 +4247,8 @@
       "difficulty": 9
     },
     "stats": {
-      "hp1": "2480",
-      "hp15": "4776",
+      "hp1": "2639",
+      "hp15": "4935",
       "hp_regen1": "7",
       "mana1": "0",
       "mana15": "0",
@@ -4292,15 +4291,15 @@
       "difficulty": 2
     },
     "stats": {
-      "hp1": "2260",
-      "hp15": "4498",
+      "hp1": "2285",
+      "hp15": "4523",
       "hp_regen1": "6",
       "mana1": "500",
       "mana15": "1900",
-      "physical_atk1": "107",
-      "physical_atk15": "261",
-      "physical_def1": "16",
-      "physical_def15": "62",
+      "physical_atk1": "110",
+      "physical_atk15": "264",
+      "physical_def1": "17",
+      "physical_def15": "63",
       "magic_def1": "15",
       "magic_def15": "38",
       "movement_spd": "245"
@@ -4335,8 +4334,8 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "2390",
-      "hp15": "4448",
+      "hp1": "2549",
+      "hp15": "4607",
       "hp_regen1": "7",
       "physical_atk1": "124",
       "physical_atk15": "289",
@@ -4510,8 +4509,8 @@
       "difficulty": 9
     },
     "stats": {
-      "hp1": "2620",
-      "hp15": "5280",
+      "hp1": "2798",
+      "hp15": "5458",
       "hp_regen1": "9.8",
       "mana1": "0",
       "mana15": "0",
@@ -4553,15 +4552,15 @@
       "difficulty": 5
     },
     "stats": {
-      "hp1": "2320",
-      "hp15": "4154",
+      "hp1": "2421",
+      "hp15": "4255",
       "hp_regen1": "6.8",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "109",
       "physical_atk15": "199",
-      "physical_def1": "16",
-      "physical_def15": "72",
+      "physical_def1": "17",
+      "physical_def15": "73",
       "magic_def1": "15",
       "magic_def15": "50",
       "movement_spd": "240",
@@ -4642,15 +4641,15 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "2260",
-      "hp15": "4220",
+      "hp1": "2425",
+      "hp15": "4385",
       "hp_regen1": "6",
       "mana1": "500",
       "mana15": "1900",
-      "physical_atk1": "100",
-      "physical_atk15": "198",
-      "physical_def1": "16",
-      "physical_def15": "66",
+      "physical_atk1": "95",
+      "physical_atk15": "193",
+      "physical_def1": "17",
+      "physical_def15": "67",
       "magic_def1": "15",
       "magic_def15": "50",
       "movement_spd": "250",
@@ -4865,8 +4864,8 @@
       "difficulty": 8
     },
     "stats": {
-      "hp1": "2280",
-      "hp15": "4863",
+      "hp1": "2401",
+      "hp15": "4984",
       "hp_regen1": "6.8",
       "mana1": "500",
       "mana15": "1900",
@@ -4953,8 +4952,8 @@
       "difficulty": 5
     },
     "stats": {
-      "hp1": "2800",
-      "hp15": "5880",
+      "hp1": "2650",
+      "hp15": "5730",
       "hp_regen1": "10.8",
       "mana1": "0",
       "mana15": "0",
@@ -5003,8 +5002,8 @@
       "hp_regen1": "8.2",
       "mana1": "500",
       "mana15": "1900",
-      "physical_atk1": "121",
-      "physical_atk15": "198",
+      "physical_atk1": "114",
+      "physical_atk15": "191",
       "physical_def1": "23",
       "physical_def15": "86",
       "magic_def1": "15",
@@ -5042,8 +5041,8 @@
       "difficulty": 5
     },
     "stats": {
-      "hp1": "2390",
-      "hp15": "4448",
+      "hp1": "2549",
+      "hp15": "4607",
       "hp_regen1": "7",
       "mana1": "0",
       "mana15": "0",
@@ -5132,8 +5131,8 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "2580",
-      "hp15": "5562",
+      "hp1": "2758",
+      "hp15": "5740",
       "hp_regen1": "7.4",
       "mana1": "0",
       "mana15": "0",
@@ -5218,15 +5217,15 @@
       "difficulty": 3
     },
     "stats": {
-      "hp1": "2380",
-      "hp15": "4900",
+      "hp1": "2489",
+      "hp15": "5009",
       "hp_regen1": "6.4",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "115",
       "physical_atk15": "217",
-      "physical_def1": "19",
-      "physical_def15": "52",
+      "physical_def1": "14",
+      "physical_def15": "47",
       "magic_def1": "15",
       "magic_def15": "24",
       "movement_spd": "260"
@@ -5261,15 +5260,15 @@
       "difficulty": 2
     },
     "stats": {
-      "hp1": "2380",
-      "hp15": "4363",
+      "hp1": "2280",
+      "hp15": "4263",
       "hp_regen1": "6.8",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "115",
       "physical_atk15": "215",
-      "physical_def1": "17",
-      "physical_def15": "73",
+      "physical_def1": "15",
+      "physical_def15": "71",
       "magic_def1": "15",
       "movement_spd": "250",
       "basic_atk_range": "4.7"
@@ -5304,15 +5303,15 @@
       "difficulty": 8
     },
     "stats": {
-      "hp1": "2500",
-      "hp15": "5125",
+      "hp1": "2701",
+      "hp15": "5326",
       "hp_regen1": "7.2",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "115",
       "physical_atk15": "205",
-      "physical_def1": "20",
-      "physical_def15": "74",
+      "physical_def1": "21",
+      "physical_def15": "75",
       "magic_def1": "15",
       "magic_def15": "38",
       "movement_spd": "240"
@@ -5347,18 +5346,18 @@
       "difficulty": 2
     },
     "stats": {
-      "hp1": "2380",
-      "hp15": "4501",
+      "hp1": "2390",
+      "hp15": "4511",
       "hp_regen1": "6.8",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "105",
       "physical_atk15": "171",
-      "physical_def1": "17",
-      "physical_def15": "74",
+      "physical_def1": "20",
+      "physical_def15": "77",
       "magic_def1": "15",
       "magic_def15": "50",
-      "movement_spd": "250",
+      "movement_spd": "245",
       "basic_atk_range": "4.7"
     },
     "released": true
@@ -5391,8 +5390,8 @@
       "difficulty": 1
     },
     "stats": {
-      "hp1": "2380",
-      "hp15": "4305",
+      "hp1": "2481",
+      "hp15": "4406",
       "hp_regen1": "7.6",
       "mana1": "500",
       "mana15": "1900",
@@ -5402,7 +5401,7 @@
       "physical_def15": "63",
       "magic_def1": "15",
       "magic_def15": "38",
-      "movement_spd": "250"
+      "movement_spd": "245"
     },
     "released": true
   },
@@ -5434,18 +5433,18 @@
       "difficulty": 8
     },
     "stats": {
-      "hp1": "2320",
-      "hp15": "4189",
+      "hp1": "2540",
+      "hp15": "4409",
       "hp_regen1": "5.4",
       "mana1": "500",
       "mana15": "1900",
-      "physical_atk1": "110",
-      "physical_atk15": "257",
-      "physical_def1": "17",
-      "physical_def15": "61",
+      "physical_atk1": "95",
+      "physical_atk15": "242",
+      "physical_def1": "15",
+      "physical_def15": "59",
       "magic_def1": "15",
       "magic_def15": "38",
-      "movement_spd": "240"
+      "movement_spd": "245"
     },
     "released": true
   },
@@ -5477,10 +5476,9 @@
       "difficulty": 6
     },
     "stats": {
-      "hp1": "917",
-      "hp15": "2443",
+      "hp1": "998",
+      "hp15": "2524",
       "hp_regen1": "7.8",
-      "mana1": "0",
       "physical_atk1": "117",
       "physical_atk15": "232",
       "physical_def1": "25",
@@ -5520,15 +5518,15 @@
       "difficulty": 5
     },
     "stats": {
-      "hp1": "2380",
-      "hp15": "4375",
+      "hp1": "2616",
+      "hp15": "4611",
       "hp_regen1": "6.8",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "111",
       "physical_atk15": "198",
-      "physical_def1": "17",
-      "physical_def15": "61",
+      "physical_def1": "15",
+      "physical_def15": "59",
       "magic_def1": "15",
       "magic_def15": "38",
       "movement_spd": "250"
@@ -5573,8 +5571,8 @@
       "physical_atk15": "222",
       "physical_def1": "22",
       "physical_def15": "82",
-      "magic_def1": "10",
-      "magic_def15": "40",
+      "magic_def1": "15",
+      "magic_def15": "45",
       "movement_spd": "250",
       "basic_atk_range": "4.5"
     },
@@ -5610,8 +5608,8 @@
       "difficulty": 4
     },
     "stats": {
-      "hp1": "2400",
-      "hp15": "5060",
+      "hp1": "2578",
+      "hp15": "5238",
       "hp_regen1": "9.8",
       "mana1": "0",
       "mana15": "0",
@@ -5697,15 +5695,15 @@
       "difficulty": 5
     },
     "stats": {
-      "hp1": "2320",
-      "hp15": "4856",
+      "hp1": "2530",
+      "hp15": "5066",
       "hp_regen1": "7.2",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "115",
       "physical_atk15": "205",
-      "physical_def1": "16",
-      "physical_def15": "63",
+      "physical_def1": "19",
+      "physical_def15": "66",
       "magic_def1": "15",
       "magic_def15": "38",
       "movement_spd": "245"
@@ -5740,14 +5738,15 @@
       "difficulty": 2
     },
     "stats": {
-      "hp1": "2380",
-      "hp15": "4270",
+      "hp1": "2550",
+      "hp15": "4440",
       "hp_regen1": "6.8",
       "mana1": "500",
       "mana15": "1900",
-      "physical_atk1": "95",
-      "physical_def1": "17",
-      "physical_def15": "71",
+      "physical_atk1": "0",
+      "physical_atk15": "0",
+      "physical_def1": "18",
+      "physical_def15": "72",
       "magic_def1": "15",
       "magic_def15": "50",
       "movement_spd": "240",
@@ -5783,18 +5782,18 @@
       "difficulty": 7
     },
     "stats": {
-      "hp1": "2380",
-      "hp15": "4356",
+      "hp1": "2280",
+      "hp15": "4256",
       "hp_regen1": "6.8",
       "mana1": "500",
       "mana15": "1900",
       "physical_atk1": "107",
       "physical_atk15": "208",
-      "physical_def1": "17",
-      "physical_def15": "65",
+      "physical_def1": "15",
+      "physical_def15": "63",
       "magic_def1": "15",
       "magic_def15": "50",
-      "movement_spd": "250",
+      "movement_spd": "240",
       "basic_atk_range": "4.5"
     },
     "released": true
@@ -5827,14 +5826,14 @@
       "difficulty": 4
     },
     "stats": {
-      "hp1": "2440",
-      "hp15": "4416",
+      "hp1": "2280",
+      "hp15": "4256",
       "hp_regen1": "7.2",
       "mana1": "1200",
       "physical_atk1": "115",
       "physical_atk15": "205",
-      "physical_def1": "18",
-      "physical_def15": "67",
+      "physical_def1": "20",
+      "physical_def15": "69",
       "magic_def1": "15",
       "magic_def15": "50",
       "movement_spd": "245",

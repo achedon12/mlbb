@@ -175,8 +175,7 @@
       "Dagger",
       "Iron Hunting Bow"
     ],
-    "bestFor": null,
-    "removed": true
+    "bestFor": null
   },
   {
     "slug": "book-of-sages",
@@ -1242,8 +1241,7 @@
       "Rogue Meteor",
       "Javelin"
     ],
-    "bestFor": null,
-    "removed": true
+    "bestFor": null
   },
   {
     "slug": "sea-halberd",
@@ -1275,8 +1273,7 @@
       "Exotic Veil",
       "Mystic Container"
     ],
-    "bestFor": null,
-    "removed": true
+    "bestFor": null
   },
   {
     "slug": "shimmering-lantern",

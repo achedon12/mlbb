@@ -731,16 +731,16 @@
       "community": {
         "tab": "Tier list da comunidade",
         "title": "Tier list da comunidade",
-        "metaTitle": "Tier list de MLBB da comunidade",
-        "description": "Os heróis mais fortes de cada rota segundo os membros do servidor do Discord do MLBBDex, votados todo mês.",
-        "lead": "Todo mês, os membros do servidor do Discord do MLBBDex escolhem até cinco dos heróis mais fortes de cada rota. A pontuação de um herói é a parcela dos votantes da rota que o citaram.",
-        "method": "Tiers: S a partir de {s} dos votantes da rota, A a partir de {a}, B a partir de {b}, C a partir de {c}, D abaixo disso. Já a tier list oficial é calculada a partir das estatísticas do jogo.",
-        "month": "Votação de {month} · {voters} votantes",
-        "laneVoters": "{count} votantes",
-        "laneEmpty": "Nenhum voto para esta rota este mês.",
-        "empty": "A primeira votação está em andamento no servidor do Discord: os resultados aparecerão aqui no dia 1º do próximo mês.",
-        "official": "Tier list oficial",
-        "join": "A votação do mês acontece no servidor do Discord: escolha seus heróis mais fortes de cada rota."
+        "metaTitle": "Tier list da comunidade MLBB",
+        "description": "Os heróis mais fortes em cada lane de acordo com os membros do servidor MLBBDex Discord, votados a cada mês.",
+        "lead": "A cada mês, os membros do servidor MLBBDex Discord nomeiam até cinco dos heróis mais fortes de cada lane. A pontuação de um herói é a proporção de eleitores em sua faixa que o citaram.",
+        "method": "Níveis: S de {s} dos eleitores do caminho, A de {a}, B de {b}, C de {c}, D abaixo. A lista oficial de níveis é calculada a partir das estatísticas do jogo.",
+        "month": "Votação de {month} · {voters} eleitores",
+        "laneVoters": "{count} eleitores",
+        "laneEmpty": "Não há votos para este caminho este mês.",
+        "empty": "A primeira votação está em andamento no servidor Discord: os resultados aparecerão aqui no dia 1º do próximo mês.",
+        "official": "Lista oficial de níveis",
+        "join": "A votação deste mês acontece no servidor Discord: escolha seus heróis mais fortes de cada caminho."
       }
     },
     "patchNotes": {
@@ -7383,7 +7383,7 @@
       "mana": "Mana",
       "energy": "Energia",
       "rage": "Raiva",
-      "none": "Nenhum"
+      "none": "Nenhuma"
     },
     "damage": {
       "magic": "Mágico",

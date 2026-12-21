@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-21",
   "sources": {
     "starlight": {
       "title": "StarLight",
@@ -1374,6 +1374,113 @@
       "skin": "The Purifier",
       "id": "101210",
       "hero": "bruno"
+    }
+  ],
+  "patchEvents": [
+    {
+      "name": "MSC Pass",
+      "start": "2024-06-26",
+      "end": "2024-07-16",
+      "patch": "1.8.92",
+      "text": "1. MSC Pass is here from 6/26 to 7/16 server time! The new skin, Valentina \"Dark Nexus\" is available for a limited time! Reach full Activity throughout the event for a chance to get this new skin for free."
+    },
+    {
+      "name": "Soul Vessels Draw",
+      "start": "2024-07-06",
+      "end": "2024-08-05",
+      "patch": "1.8.92",
+      "text": "1. The Soul Vessels Draw event will be available from 7/6 to 8/5 server time with the new skins, Aamon \"Vessel of Deceit\" and Hanabi \"Vessel of Rage\"!"
+    },
+    {
+      "name": "Premium Supply",
+      "start": "2024-07-13",
+      "end": "2024-07-16",
+      "patch": "1.8.92",
+      "text": "2. Enjoy the Premium Supply event from 7/13 to 7/16 and 7/20 to 7/23 server time. Log in to claim a Token for free and complete tasks to get extra ones!"
+    },
+    {
+      "name": "Silvanna's Gallery",
+      "start": "2024-07-17",
+      "end": "2024-08-06",
+      "patch": "1.8.92",
+      "text": "1. From 7/17 to 8/6, participate in the Silvanna's Gallery event to get the new Special skin, Silvanna \"Classroom Charm\", for free and have a chance to get a limited Epic Permanent Skin Pack for free!"
+    },
+    {
+      "name": "Diamonds Vault",
+      "start": "2024-07-23",
+      "end": "2024-08-01",
+      "patch": "1.8.92",
+      "text": "The Diamonds Vault will be available for a limited time from 7/23 to 8/1 server time. Participate in the draw for a chance to win the limited skin, Chou \"Dragon Boy\", Avatar Borders, and other rewards!"
+    },
+    {
+      "name": "Nostalgia",
+      "start": "2024-08-10",
+      "end": "2024-08-24",
+      "patch": "1.8.92",
+      "text": "3. From 8/10 to 8/24, participate in the Nostalgia event to choose a permanent Basic skin for free!"
+    },
+    {
+      "name": "Youth Fair Lucky Wheel",
+      "start": "2024-08-17",
+      "end": "2024-08-31",
+      "patch": "1.8.92",
+      "text": "4. From 8/17 to 8/31, participate in the Youth Fair Lucky Wheel event to get the new Elimination Effect for free!"
+    },
+    {
+      "name": "Anniversary Battle Bonus",
+      "start": "2024-09-27",
+      "end": "2024-10-22",
+      "patch": "1.9.20",
+      "text": "Participate in the Anniversary Battle Bonus events from 09/27 to 10/22 (Server Time) to get Killing Notification, Ducati Tokens, and many more rewards for free!"
+    },
+    {
+      "name": "Grand Adventure",
+      "start": "2024-09-27",
+      "end": "2024-10-27",
+      "patch": "1.9.20",
+      "text": "The Grand Adventure event will be available from 09/27 to 10/27 (Server Time). Time to get the new Akai skin! Stay tuned for more Anniversary rewards!"
+    },
+    {
+      "name": "Anniversary Skin Giveaway",
+      "start": "2024-10-04",
+      "end": "2024-10-17",
+      "patch": "1.9.20",
+      "text": "The Anniversary Skin Giveaway event is on from 10/04 to 10/17 (Server Time), with free Epic skins up for grabs!"
+    },
+    {
+      "name": "Kagura's Anniversary Gift",
+      "start": "2024-10-18",
+      "end": "2024-11-03",
+      "patch": "1.9.20",
+      "text": "The new Kagura skin will be available from 10/18 to 11/03 (Server Time). Participate in the Kagura's Anniversary Gift event to get it for free! Don't miss out!"
+    },
+    {
+      "name": "Tidal Treasure Hunt",
+      "start": "2026-04-30",
+      "end": "2026-06-28",
+      "patch": "2.1.67",
+      "text": "The [Tidal Treasure Hunt] event will be available from 04/30 to 06/28 (Server Time). The event features limited drops of rare rewards, such as real gold jewelry and in-game Diamonds. You can also get the new exclusive skin Yu Zhong \"Tidescale Sealord\" and the painted skin Yu Zhong \"Fathomless Sealor"
+    },
+    {
+      "name": "Tidal Boost",
+      "start": "2026-05-08",
+      "end": "2026-06-16",
+      "patch": "2.1.67",
+      "text": "The [Tidal Boost] event will be available from 05/08 to 06/16 (Server Time). Multiple spending tiers have been added, allowing you to get more Treasure Hunt Coins for the Tidal Treasure Hunt event."
+    },
+    {
+      "name": "Tide Clash 5vs5",
+      "start": "2026-05-08",
+      "end": "2026-06-16",
+      "patch": "2.1.67",
+      "text": "The [Tide Clash 5vs5] event will be available from 05/08 to 06/16 (Server Time). It supports both Team Mode and Solo Mode. Participate once to get a guaranteed Bait."
+    },
+    {
+      "name": "Tidal Fishing",
+      "start": "2026-05-15",
+      "end": "2026-06-28",
+      "patch": "2.1.67",
+      "text": "The [Tidal Fishing] mini-game will be available from 05/15 to 06/28 (Server Time). Complete the Fish Collection to unlock achievements. Collect 5 Legendary Fish to get an extra exclusive battle emote."
     }
   ]
 }

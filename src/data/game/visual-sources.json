@@ -4290,13 +4290,6 @@
     "width": 1080,
     "height": 608
   },
-  "public/visuels/heros/alpha/illustrations/edict-of-the-sands.webp": {
-    "file": "File:Alpha (Edict of the Sands).jpg",
-    "sha1": "ed59d56bda8cbbd89412dc5e2099740a445903de",
-    "timestamp": "2026-06-05T02:10:05Z",
-    "width": 1780,
-    "height": 1000
-  },
   "public/visuels/heros/alpha/illustrations/fierce-dragon.webp": {
     "file": "File:Alpha (Fierce Dragon).jpg",
     "sha1": "47069630944f8509d9faa738edefc852c3d2edb0",
@@ -4350,13 +4343,6 @@
     "file": "File:Hero281-portrait.png",
     "sha1": "742ea198ad013e102ab56acc9dd00ce9a2144dd5",
     "timestamp": "2025-08-02T15:50:20Z",
-    "width": 240,
-    "height": 390
-  },
-  "public/visuels/heros/alpha/skins/102810-edict-of-the-sands.webp": {
-    "file": "File:Hero102810-portrait.png",
-    "sha1": "ba67174ee20d2cc41630099ac353fa2358f8cbc4",
-    "timestamp": "2026-06-04T03:29:32Z",
     "width": 240,
     "height": 390
   },
@@ -4668,13 +4654,6 @@
     "width": 1920,
     "height": 1080
   },
-  "public/visuels/heros/angela/illustrations/wind-up-courier.webp": {
-    "file": "File:Angela (Wind-up Courier).jpg",
-    "sha1": "a55ffdf6cadf22b98e5714ae05d0dcc47b8148e6",
-    "timestamp": "2026-06-05T00:36:00Z",
-    "width": 1780,
-    "height": 1001
-  },
   "public/visuels/heros/angela/portrait.webp": {
     "file": "File:Hero551-portrait.png",
     "sha1": "5f6af58912147038f7acf2f08f2befe417077b04",
@@ -4693,13 +4672,6 @@
     "file": "File:Hero105511-portrait.png",
     "sha1": "dacdbd1aca617e5c904bc63e0ec4952c02f8301c",
     "timestamp": "2024-12-09T14:43:04Z",
-    "width": 240,
-    "height": 390
-  },
-  "public/visuels/heros/angela/skins/105512-wind-up-courier.webp": {
-    "file": "File:Hero105512-portrait.png",
-    "sha1": "c3e585b88021cde3818b14b7fb3f8232284856c3",
-    "timestamp": "2026-06-03T22:34:12Z",
     "width": 240,
     "height": 390
   },
@@ -4969,13 +4941,6 @@
     "width": 1920,
     "height": 1080
   },
-  "public/visuels/heros/atlas/illustrations/maelstrom-lurker.webp": {
-    "file": "File:Atlas (Maelstrom Lurker).jpg",
-    "sha1": "5b4eca9d5441a1f5d2bd6be6c185859a1309715b",
-    "timestamp": "2026-04-19T02:38:20Z",
-    "width": 1780,
-    "height": 1000
-  },
   "public/visuels/heros/atlas/illustrations/mecha-infernus.webp": {
     "file": "File:Atlas (Mecha Infernus).jpg",
     "sha1": "9ea7aac7659a871245846ad2422f117cd047cc91",
@@ -5073,13 +5038,6 @@
     "timestamp": "2025-12-11T05:17:46Z",
     "width": 1358,
     "height": 2207
-  },
-  "public/visuels/heros/atlas/skins/938-maelstrom-lurker.webp": {
-    "file": "File:Hero938-portrait.png",
-    "sha1": "47848d2e8b3963f7cda2e8d0e56c806ab7d3ad5d",
-    "timestamp": "2026-06-03T05:20:40Z",
-    "width": 240,
-    "height": 390
   },
   "public/visuels/heros/aulus/icone.webp": {
     "file": "File:Hero1081-icon.png",
@@ -5186,13 +5144,6 @@
     "width": 1772,
     "height": 994
   },
-  "public/visuels/heros/aurora/illustrations/candle-s-vigil.webp": {
-    "file": "File:Aurora (Candle's Vigil).jpg",
-    "sha1": "c3fa96c5de6f4cc052ffcb572f99af204e364648",
-    "timestamp": "2026-04-13T00:27:28Z",
-    "width": 1780,
-    "height": 1000
-  },
   "public/visuels/heros/aurora/illustrations/foxy-lady.webp": {
     "file": "File:Aurora (Foxy Lady).jpg",
     "sha1": "39b2b84ed6a60d63f5485b103fe62aaf9ce19d33",
@@ -5281,13 +5232,6 @@
     "file": "File:Hero367-portrait.png",
     "sha1": "1854c9dcdad6b321b8e7df11c1baa2b91100222b",
     "timestamp": "2024-09-22T10:37:24Z",
-    "width": 240,
-    "height": 390
-  },
-  "public/visuels/heros/aurora/skins/368-candle-s-vigil.webp": {
-    "file": "File:Hero368-portrait.png",
-    "sha1": "307924c0bcb1753e529a3187af997f0f23a4e209",
-    "timestamp": "2026-06-03T10:37:25Z",
     "width": 240,
     "height": 390
   },
@@ -5459,13 +5403,6 @@
     "width": 1024,
     "height": 576
   },
-  "public/visuels/heros/balmond/illustrations/ironhide-berserker.webp": {
-    "file": "File:Balmond (Ironhide Berserker).jpg",
-    "sha1": "d59da0d69926384041e97337f8cc51bf38514d7c",
-    "timestamp": "2025-12-09T01:13:57Z",
-    "width": 1780,
-    "height": 1000
-  },
   "public/visuels/heros/balmond/illustrations/power-source.webp": {
     "file": "File:Balmond (Power Source).jpg",
     "sha1": "17eaeb2dcc6e215f320dd409ee18825b3fe68345",
@@ -5568,13 +5505,6 @@
     "file": "File:Hero029-portrait.png",
     "sha1": "3a069d72338f88cf7d48c159ee014aa6fe513b20",
     "timestamp": "2024-09-23T12:41:23Z",
-    "width": 240,
-    "height": 390
-  },
-  "public/visuels/heros/balmond/skins/100210-ironhide-berserker.webp": {
-    "file": "File:Hero100210-portrait.png",
-    "sha1": "5ecda94df2fd3ac1518905f34c19418bfb5161e9",
-    "timestamp": "2026-06-03T00:57:08Z",
     "width": 240,
     "height": 390
   },
@@ -5788,13 +5718,6 @@
     "width": 128,
     "height": 128
   },
-  "public/visuels/heros/baxia/illustrations/aegis-of-honor.webp": {
-    "file": "File:Baxia Aegis of Honor.jpg",
-    "sha1": "067ccd5256c29a37fee2af070922366af14080de",
-    "timestamp": "2026-07-10T02:07:05Z",
-    "width": 1780,
-    "height": 1000
-  },
   "public/visuels/heros/baxia/illustrations/ba-rista.webp": {
     "file": "File:Baxia (Ba-tender).jpg",
     "sha1": "62dc7b305507325e079732ec7bb972550f97f18a",
@@ -5876,13 +5799,6 @@
     "file": "File:Hero876-portrait.png",
     "sha1": "cd5008713fb8c65c516286ee3daf37b56eb36c09",
     "timestamp": "2024-09-23T12:41:40Z",
-    "width": 240,
-    "height": 390
-  },
-  "public/visuels/heros/baxia/skins/877-aegis-of-honor.webp": {
-    "file": "File:Hero877-portrait.png",
-    "sha1": "33ec8d9b3b05a077ef209ba1a29bd44710269a8d",
-    "timestamp": "2026-06-13T02:23:32Z",
     "width": 240,
     "height": 390
   },
@@ -7459,13 +7375,6 @@
     "width": 1780,
     "height": 1000
   },
-  "public/visuels/heros/clint/illustrations/vessel-of-ruin.webp": {
-    "file": "File:Clint (Vessel of Ruin).jpg",
-    "sha1": "dbfe50f09119c228587fc0aa40607b1976959f78",
-    "timestamp": "2025-12-06T06:47:02Z",
-    "width": 4320,
-    "height": 2432
-  },
   "public/visuels/heros/clint/illustrations/west-justice.webp": {
     "file": "File:Clint (West Justice).jpg",
     "sha1": "0bcb6aaeb920631a33fc8084b99346a4ba7f6186",
@@ -7507,13 +7416,6 @@
     "timestamp": "2024-12-07T07:32:28Z",
     "width": 240,
     "height": 390
-  },
-  "public/visuels/heros/clint/skins/101313-vessel-of-ruin.webp": {
-    "file": "File:Hero101313-portrait.png",
-    "sha1": "bfd232248c38ce4cfa4fa74152b12ab456e3a74c",
-    "timestamp": "2025-12-11T04:51:37Z",
-    "width": 1358,
-    "height": 2207
   },
   "public/visuels/heros/clint/skins/131-west-justice.webp": {
     "file": "File:Hero131-portrait.png",
@@ -7823,12 +7725,19 @@
     "width": 240,
     "height": 390
   },
+  "public/visuels/heros/dori/icone.webp": {
+    "file": "File:Hero1341-icon.png",
+    "sha1": "a20cf8c1075f967ca6abf066f182dfb5a29e520b",
+    "timestamp": "2026-12-17T13:39:22Z",
+    "width": 128,
+    "height": 128
+  },
   "public/visuels/heros/dori/illustrations/shepherd-of-smiles.webp": {
     "file": "File:Dori (Shepherd of Smiles).jpg",
-    "sha1": "eba66ae90524ee19edb6c439d6909542fa0ca741",
-    "timestamp": "2026-11-01T13:48:14Z",
-    "width": 1640,
-    "height": 1020
+    "sha1": "be3b3d6923df26851a37d258748df774b7c1dbce",
+    "timestamp": "2026-12-19T06:30:09Z",
+    "width": 1780,
+    "height": 1000
   },
   "public/visuels/heros/dori/portrait.webp": {
     "file": "File:Hero1341-portrait.png",
@@ -8222,13 +8131,6 @@
     "width": 1920,
     "height": 1080
   },
-  "public/visuels/heros/estes/illustrations/galaxy-dominator.webp": {
-    "file": "File:Estes (Galaxy Dominator).jpg",
-    "sha1": "497f01ecd80824fcb94ffd6e0497a480d3803cda",
-    "timestamp": "2023-03-21T15:21:52Z",
-    "width": 1778,
-    "height": 1000
-  },
   "public/visuels/heros/estes/illustrations/holy-priest.webp": {
     "file": "File:Estes (Holy Priest).jpg",
     "sha1": "bc187979fe83dd8ca9b4105d173c2f9dbf9c3842",
@@ -8282,13 +8184,6 @@
     "file": "File:Hero342-portrait.png",
     "sha1": "5fdfcadb2a8f3b180baea634ddf9528312b4b8cc",
     "timestamp": "2022-05-25T16:50:42Z",
-    "width": 240,
-    "height": 390
-  },
-  "public/visuels/heros/estes/skins/343-galaxy-dominator.webp": {
-    "file": "File:Hero343-portrait.png",
-    "sha1": "48688e729c05d886a9f968d1e35f0ee99f682a32",
-    "timestamp": "2023-02-12T04:10:09Z",
     "width": 240,
     "height": 390
   },
@@ -8509,13 +8404,6 @@
     "width": 4000,
     "height": 2250
   },
-  "public/visuels/heros/fanny/illustrations/galactic-starhawk.webp": {
-    "file": "File:Fanny (Galactic Starhawk).jpg",
-    "sha1": "4c3bcbe86a67a863681d086aca064810c4d85d0f",
-    "timestamp": "2026-03-08T07:09:48Z",
-    "width": 1780,
-    "height": 1000
-  },
   "public/visuels/heros/fanny/illustrations/heart-afloat.webp": {
     "file": "File:Fanny (Heart Afloat).jpg",
     "sha1": "46f1099c608d904c0260af695b88d30232db043b",
@@ -8597,13 +8485,6 @@
     "file": "File:Hero101712-portrait.png",
     "sha1": "68d37d07bc0e536d68af7a22aef8c395de910365",
     "timestamp": "2024-01-27T07:47:33Z",
-    "width": 240,
-    "height": 390
-  },
-  "public/visuels/heros/fanny/skins/101713-galactic-starhawk.webp": {
-    "file": "File:Hero101713-portrait.png",
-    "sha1": "a80e6e911a48874e6db72f22e3203edd7e55bc69",
-    "timestamp": "2026-06-03T05:11:24Z",
     "width": 240,
     "height": 390
   },
@@ -9356,13 +9237,6 @@
     "width": 1920,
     "height": 1080
   },
-  "public/visuels/heros/gatotkaca/illustrations/solar-spark.webp": {
-    "file": "File:Gatotkaca (Solar Spark).png",
-    "sha1": "40b979f380d0528957a20dd6f5f686e20819048f",
-    "timestamp": "2026-01-02T00:27:35Z",
-    "width": 1780,
-    "height": 1000
-  },
   "public/visuels/heros/gatotkaca/illustrations/spark.webp": {
     "file": "File:Gatotkaca (Spark).jpg",
     "sha1": "689cd720a5839577118ef79fd6f268af40bad468",
@@ -9433,26 +9307,12 @@
     "width": 240,
     "height": 390
   },
-  "public/visuels/heros/gatotkaca/skins/419-solar-spark.webp": {
-    "file": "File:Hero419-portrait.png",
-    "sha1": "0e6d45ef382110ee00240e9bd36dc23cc589971b",
-    "timestamp": "2026-06-03T01:02:26Z",
-    "width": 240,
-    "height": 390
-  },
   "public/visuels/heros/gloo/icone.webp": {
     "file": "File:Hero1041-icon.png",
     "sha1": "ab4cdeba29821fd59dbb7194c22bfd22c80824aa",
     "timestamp": "2025-04-02T10:58:57Z",
     "width": 128,
     "height": 128
-  },
-  "public/visuels/heros/gloo/illustrations/abominable-snowgloo.webp": {
-    "file": "File:Gloo (Abominable Snowgloo).jpg",
-    "sha1": "248f65d8dedf5c9bc0fb719c6334f93d8bfa13a6",
-    "timestamp": "2026-08-06T01:14:38Z",
-    "width": 1780,
-    "height": 1000
   },
   "public/visuels/heros/gloo/illustrations/jellyman.webp": {
     "file": "File:Gloo Jellyman.png",
@@ -9514,13 +9374,6 @@
     "file": "File:Hero1044-portrait.png",
     "sha1": "5d76693c7f2ca89c1c4d2f14d879c9e3f6afc5db",
     "timestamp": "2026-06-03T00:59:29Z",
-    "width": 240,
-    "height": 390
-  },
-  "public/visuels/heros/gloo/skins/1045-abominable-snowgloo.webp": {
-    "file": "File:Hero1045-portrait.png",
-    "sha1": "6d70bdbc558fea461b5cd0ceb93da1712149e1e8",
-    "timestamp": "2026-06-26T04:01:25Z",
     "width": 240,
     "height": 390
   },
@@ -9685,13 +9538,6 @@
     "width": 1920,
     "height": 1080
   },
-  "public/visuels/heros/granger/illustrations/cosmic-finality.webp": {
-    "file": "File:Granger (Cosmic Finality).jpg",
-    "sha1": "088ea4ba3c6779a58c5c1b14c293c1ad0b838c22",
-    "timestamp": "2025-11-30T12:47:47Z",
-    "width": 1920,
-    "height": 1080
-  },
   "public/visuels/heros/granger/illustrations/death-chanter.webp": {
     "file": "File:Granger (Death Chanter).jpg",
     "sha1": "e7d4724057c45ce0ce24da47e415738759987902",
@@ -9741,13 +9587,6 @@
     "width": 1920,
     "height": 1080
   },
-  "public/visuels/heros/granger/illustrations/thunder-ascendant.webp": {
-    "file": "File:Granger (Thunder Ascendant).png",
-    "sha1": "a81ae7123954e1af3d56105bd5a861c271ad5a5e",
-    "timestamp": "2026-01-02T00:19:40Z",
-    "width": 1780,
-    "height": 1000
-  },
   "public/visuels/heros/granger/portrait.webp": {
     "file": "File:Hero791-portrait.png",
     "sha1": "d54a91b82d5cdebba481e1d30c5b6f3b26d05483",
@@ -9766,20 +9605,6 @@
     "file": "File:Hero107911-portrait.png",
     "sha1": "ccef72fa61a2f234743ae3526518f459f64a7276",
     "timestamp": "2024-02-01T10:29:49Z",
-    "width": 240,
-    "height": 390
-  },
-  "public/visuels/heros/granger/skins/107912-thunder-ascendant.webp": {
-    "file": "File:Hero107912-portrait.png",
-    "sha1": "52287fadb1a40c7d33dbfb7afc66c99c1924666a",
-    "timestamp": "2026-06-03T01:01:24Z",
-    "width": 240,
-    "height": 390
-  },
-  "public/visuels/heros/granger/skins/107913-cosmic-finality.webp": {
-    "file": "File:Hero107913-portrait.png",
-    "sha1": "1ef66be566a63710f5f87b297d336928dbc0d14e",
-    "timestamp": "2026-06-03T01:02:09Z",
     "width": 240,
     "height": 390
   },
@@ -10217,13 +10042,6 @@
     "width": 1920,
     "height": 1080
   },
-  "public/visuels/heros/gusion/illustrations/minato-namikaze.webp": {
-    "file": "File:Gusion (Minato Namikaze).jpg",
-    "sha1": "0ef27e5e1fc56c271561a43c06acebad8c105a70",
-    "timestamp": "2026-03-22T23:40:04Z",
-    "width": 1780,
-    "height": 1000
-  },
   "public/visuels/heros/gusion/illustrations/moonlight-sonata.webp": {
     "file": "File:Gusion (Moonlight Sonata).jpg",
     "sha1": "3165a820ace21d5f7bd30232ed93d525df209466",
@@ -10277,13 +10095,6 @@
     "file": "File:Hero105613-portrait.png",
     "sha1": "0bacef4ed61bf98526079655c69e5a4a43fc56ac",
     "timestamp": "2024-06-19T17:12:36Z",
-    "width": 240,
-    "height": 390
-  },
-  "public/visuels/heros/gusion/skins/105614-minato-namikaze.webp": {
-    "file": "File:Hero105614-portrait.png",
-    "sha1": "735868e280f9f20e8d20ccfa59422f0f46de8e21",
-    "timestamp": "2026-06-03T05:19:33Z",
     "width": 240,
     "height": 390
   },
@@ -12086,13 +11897,6 @@
     "width": 128,
     "height": 128
   },
-  "public/visuels/heros/julian/illustrations/itachi-uchiha.webp": {
-    "file": "File:Julian (Itachi Uchiha).jpg",
-    "sha1": "a1311ca931b9fd2886f82803db5ac59de8ef1bd6",
-    "timestamp": "2026-03-22T23:40:50Z",
-    "width": 1780,
-    "height": 1000
-  },
   "public/visuels/heros/julian/illustrations/kurapika.webp": {
     "file": "File:Julian (Kurapika).jpg",
     "sha1": "8f8a0f58954b5f66d055b12b390f00d8b8c7c6a7",
@@ -12163,26 +11967,12 @@
     "width": 240,
     "height": 390
   },
-  "public/visuels/heros/julian/skins/1168-itachi-uchiha.webp": {
-    "file": "File:Hero1168-portrait.png",
-    "sha1": "b470fce191175c0125deae591fea68c4ebb1bb7c",
-    "timestamp": "2026-06-03T05:20:00Z",
-    "width": 240,
-    "height": 390
-  },
   "public/visuels/heros/kadita/icone.webp": {
     "file": "File:Hero751-icon.png",
     "sha1": "c53360ec94cd14b28f5ec24673b5aaa3d8125c1d",
     "timestamp": "2026-09-25T05:29:28Z",
     "width": 128,
     "height": 128
-  },
-  "public/visuels/heros/kadita/illustrations/anthem-of-tides.webp": {
-    "file": "File:Kadita (Anthem of Tides).jpg",
-    "sha1": "654ec80526c9c19a9036d90b9611bfd3d504e875",
-    "timestamp": "2026-08-07T03:00:48Z",
-    "width": 1780,
-    "height": 1000
   },
   "public/visuels/heros/kadita/illustrations/heart-of-the-sea.webp": {
     "file": "File:Kadita (Heart of the Sea).jpg",
@@ -12247,13 +12037,6 @@
     "width": 240,
     "height": 390
   },
-  "public/visuels/heros/kadita/skins/754-anthem-of-tides.webp": {
-    "file": "File:Hero754-portrait.png",
-    "sha1": "1ba90dd55d316ed8dbeb42b101bfe13ff50b9658",
-    "timestamp": "2026-08-07T05:40:35Z",
-    "width": 240,
-    "height": 390
-  },
   "public/visuels/heros/kadita/skins/755-hydromancer.webp": {
     "file": "File:Hero755-portrait.png",
     "sha1": "530cc5cf8788d2d566b0801ffdf33fd556884869",
@@ -12302,13 +12085,6 @@
     "timestamp": "2022-09-15T13:36:12Z",
     "width": 1920,
     "height": 1080
-  },
-  "public/visuels/heros/kagura/illustrations/feast-of-eternity.webp": {
-    "file": "File:Kagura (Feast of Eternity).jpg",
-    "sha1": "d3dd02c5c0113b605d9a4d570af795ce4d2c9b15",
-    "timestamp": "2026-11-01T01:19:21Z",
-    "width": 1780,
-    "height": 1000
   },
   "public/visuels/heros/kagura/illustrations/flower-season.webp": {
     "file": "File:Kagura (Flower Season).jpg",
@@ -12384,13 +12160,6 @@
     "file": "File:Hero102511-portrait.png",
     "sha1": "1ffd31d7cbf7b505e67855fc32c2df6771aac330",
     "timestamp": "2026-06-02T04:02:57Z",
-    "width": 240,
-    "height": 390
-  },
-  "public/visuels/heros/kagura/skins/102512-feast-of-eternity.webp": {
-    "file": "File:Hero102512-portrait.png",
-    "sha1": "93f269c0cd9cc677dc73ce7c78a8b4bf16739648",
-    "timestamp": "2026-11-01T01:22:40Z",
     "width": 240,
     "height": 390
   },
@@ -15068,24 +14837,10 @@
     "width": 1780,
     "height": 1000
   },
-  "public/visuels/heros/martis/illustrations/wild-renegade.webp": {
-    "file": "File:Martis (Wild Renegade).jpg",
-    "sha1": "d7f36f12a560e775674f745b950aa583791bba39",
-    "timestamp": "2026-05-06T04:16:54Z",
-    "width": 1780,
-    "height": 1000
-  },
   "public/visuels/heros/martis/portrait.webp": {
     "file": "File:Hero581-portrait.png",
     "sha1": "f6e0d709bda14e13e4fdad76504aeb85161056ba",
     "timestamp": "2024-10-21T14:20:36Z",
-    "width": 240,
-    "height": 390
-  },
-  "public/visuels/heros/martis/skins/105810-wild-renegade.webp": {
-    "file": "File:Hero105810-portrait.png",
-    "sha1": "90f4944143c190c730b7526ad9d485af12b0b80b",
-    "timestamp": "2026-06-03T05:23:33Z",
     "width": 240,
     "height": 390
   },
@@ -16927,13 +16682,6 @@
     "timestamp": "2021-12-14T08:00:40Z",
     "width": 1920,
     "height": 1080
-  },
-  "public/visuels/heros/paquito/illustrations/ryu-outfit-2.webp": {
-    "file": "File:Paquito (Ryu (Outfit 2)).jpg",
-    "sha1": "542767a5f081930bbdf5571c07139f49c8e6f396",
-    "timestamp": "2026-06-17T00:52:41Z",
-    "width": 1780,
-    "height": 1000
   },
   "public/visuels/heros/paquito/illustrations/terry-bogard.webp": {
     "file": "File:Paquito (Terry Bogard).jpg",
@@ -20065,7 +19813,7 @@
     "height": 128
   },
   "public/visuels/heros/yin/illustrations/eren.webp": {
-    "file": "File:Yin (Eren Yeager).jpg",
+    "file": "File:Yin (Eren).jpg",
     "sha1": "6b5fa1bb0242f2a5755e79691ea76f5944c7b37f",
     "timestamp": "2024-01-22T04:12:47Z",
     "width": 2048,

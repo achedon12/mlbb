@@ -729,18 +729,18 @@
         "top": "N. 1: {name}"
       },
       "community": {
-        "tab": "Tier list della community",
-        "title": "Tier list della community",
-        "metaTitle": "Tier list MLBB della community",
-        "description": "Gli eroi più forti di ogni corsia secondo i membri del server Discord di MLBBDex, votati ogni mese.",
-        "lead": "Ogni mese i membri del server Discord di MLBBDex indicano fino a cinque eroi tra i più forti di ogni corsia. Il punteggio di un eroe è la quota dei votanti della sua corsia che lo hanno indicato.",
-        "method": "Fasce: S dal {s} dei votanti della corsia, A dal {a}, B dal {b}, C dal {c}, D sotto. La tier list ufficiale invece si calcola dalle statistiche del gioco.",
-        "month": "Voto di {month} · {voters} votanti",
-        "laneVoters": "{count} votanti",
-        "laneEmpty": "Nessun voto per questa corsia questo mese.",
-        "empty": "Il primo voto è in corso sul server Discord: i risultati appariranno qui il 1° del mese prossimo.",
-        "official": "Tier list ufficiale",
-        "join": "Il voto del mese si svolge sul server Discord: scegli i tuoi eroi più forti di ogni corsia."
+        "tab": "Elenco dei livelli della comunità",
+        "title": "Elenco dei livelli della comunità",
+        "metaTitle": "Elenco dei livelli della comunità MLBB",
+        "description": "Gli eroi più forti di ogni corsia secondo i membri del server Discord MLBBDex, votati ogni mese.",
+        "lead": "Ogni mese, i membri del server Discord MLBBDex nominano fino a cinque degli eroi più forti di ciascuna corsia. Il punteggio di un eroe è la percentuale di elettori nella sua corsia che lo hanno citato.",
+        "method": "Livelli: S da {s} degli elettori del percorso, A da {a}, B da {b}, C da {c}, D sotto. L'elenco ufficiale dei livelli viene calcolato dalle statistiche di gioco.",
+        "month": "Voto di {month} · {voters} elettori",
+        "laneVoters": "{count} elettori",
+        "laneEmpty": "Nessun voto per questo percorso questo mese.",
+        "empty": "È in corso la prima votazione sul server Discord: i risultati appariranno qui l'1 del prossimo mese.",
+        "official": "Elenco ufficiale dei livelli",
+        "join": "La votazione di questo mese avviene sul server Discord: scegli i tuoi eroi più forti da ogni percorso."
       }
     },
     "patchNotes": {

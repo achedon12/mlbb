@@ -129,7 +129,9 @@
       "birthday": "Marso 9",
       "affiliations": [],
       "relations": [
-        "Palaka Immortal (master)"
+        "Palaka Immortal (master)",
+        "Zilong, Ling, Baxia, Wanwan (kapwa alagad)",
+        "Sun (mga kasama)"
       ],
       "powers": [
         "Umiikot na atake"
@@ -804,7 +806,8 @@
       "birthday": "Nobyembre 21",
       "affiliations": [
         "Orc Legion",
-        "Ang Kalaliman"
+        "Ang Kalaliman",
+        "Duwende (mga kaaway)"
       ],
       "relations": [
         "Hindi pinangalanang ama",
@@ -1616,7 +1619,10 @@
       "relations": [
         "Yoyo (sidekick)",
         "Madam Mimi (tiya)",
-        "Aamon, Odette, Ruby, Joy, Arlott (mga kasama), Silvanna (isang beses nakilala)"
+        "Aamon, Odette, Ruby, Joy, Arlott (mga kasama)",
+        "Silvanna (isang beses nakilala)",
+        "Dori (confidants)",
+        "Gloo, *Cyclops (mga kapwa gumaganap)"
       ],
       "powers": []
     }
@@ -1824,7 +1830,8 @@
     ],
     "headings": [],
     "trivia": [
-      "Siya ay orihinal na tatawaging Collie."
+      "Siya ay orihinal na tatawaging Collie.",
+      "Si Dori ang pangatlong bayani na na-upgrade ang kanyang Ultimate hanggang level 5, ang pangalawa ay Suyou at ang una ay Julian"
     ],
     "profile": {
       "fullName": null,
@@ -2161,7 +2168,7 @@
       "Ang kanyang apelyido na \"Wertz\" ay isang sikat na Germanic na apelyido, alinman ay nagmula sa Old English na personal na pangalan na Hwit, ibig sabihin ay \"the white one\" o nagmula sa Middle High German na salitang \"wert\" na nangangahulugang \"ilog island\", o \"river bank\".",
       "Ang hitsura at istilo ng pakikipaglaban ni Fanny ay kahawig ng mga sundalo sa serye. Nagkataon na may collab skin siya, Mikasa, kasama ang serye.",
       "Ang Fanny ay ang pinakamahirap na bayani ayon sa rating ng kahirapan ng bayani, bilang ang tanging bayani na may antas ng kahirapan na 10 sa 10, ang pinakamataas sa lahat ng mga bayani.",
-      "Malapit nang sumali sa listahan ang paparating na bayani Hirara.",
+      "Sasali sana si Hirara sa listahan hanggang sa maalis ang kanyang Ultimate, na mag-iiwan sa kanya ng dalawang kakayahan lang.",
       "Siya ang unang bayani na gumamit ng Enerhiya bilang pinagmumulan ng kasanayan.",
       "Siya ang nag-iisang bayani na walang anumang uri ng crowd control sa kanyang kit, ni kahit isang slowing effect.",
       "Ang kanyang balat na \"Skylark\" ay inspirado sa isang uri ng bird skylark na kilala sa mabilis nitong paglipad at liksi, na perpektong tumutugma sa mabilis at aerial na istilo ng pakikipaglaban ni Fanny.",
@@ -2916,7 +2923,9 @@
       "Ang balat ni Hanabi na Rakshesha ay inspirasyon ng Rakshasa (राक्षस), na mga demonyong nilalang sa Hindu at Buddhist mythology.",
       "Medyo inspired siya kay Coco ng Magic Rush: Heroes.",
       "Ang disenyo ni Hanabi ay hango sa kunoichi (babaeng ninja) mula sa Japanese folklore. Ang kanyang karibal, Hayabusa, ay may mala-samurai na disiplina, habang ang Hanabi ay naglalaman ng archetype ng rogue ninja na nagsasagawa ng mga ipinagbabawal na diskarte.",
-      "Ibinahagi niya ang kanyang Japanese-language voice actor, si Ono Saki, sa Fanny."
+      "Ibinahagi niya ang kanyang Japanese-language voice actor, si Ono Saki, sa Fanny.",
+      "Ibinahagi niya ang kanyang voice actor na Chinese-language, si Tang Yajing, sa Silvanna.",
+      "Kilala rin ang voice actor sa pagboses ng Seele sa seryeng Honkai."
     ],
     "profile": {
       "fullName": null,
@@ -2988,7 +2997,7 @@
         "Bahay ng Akakage (pagalit)"
       ],
       "relations": [
-        "Hanabi, Hayabusa (mga kaaway)",
+        "Hanabi, Hayabusa, Kagura (mga kaaway)",
         "Hirara (mga karibal)",
         "Kurēn (dating kasama, namatay)"
       ],
@@ -3246,7 +3255,9 @@
       "affiliations": [
         "Ang Kalaliman"
       ],
-      "relations": [],
+      "relations": [
+        "Obsidia, Thamuz (mga kaaway)"
+      ],
       "powers": []
     }
   },
@@ -3285,7 +3296,9 @@
       "origin": null,
       "birthday": "Marso 22",
       "affiliations": [],
-      "relations": [],
+      "relations": [
+        "Freya (mga kasama)"
+      ],
       "powers": [
         "Pagpapala ng Ilang"
       ]
@@ -3419,8 +3432,8 @@
       ],
       "relations": [
         "Hindi pinangalanang smilodon (inang inaalagaan)",
-        "Leo (foster brother, companion)",
-        "Nana (kasama)"
+        "Leo (kapatid na lalaki)",
+        "Nana, Estes, Miya (mga kasama)"
       ],
       "powers": []
     }
@@ -3849,7 +3862,7 @@
       "relations": [
         "Hayabusa (close bilang magkakapatid)",
         "Hanabi (malapit na kaibigan)",
-        "Hirara (mga kaaway)",
+        "Hirara, Hanzo (mga kaaway)",
         "Seimei"
       ],
       "powers": [
@@ -3957,7 +3970,8 @@
       "Ang kanyang tindig ay kumakatawan sa S na sumisimbolo sa dakilang ahas.",
       "Mahilig siya sa niyog at paborito niya ito.",
       "Bagama't hindi pa ito opisyal na nakumpirma, pinaniniwalaan si Kalea na isa sa mga bayani na nilikha dahil sa paparating na skin ng collaboration ng anime. Ang iba pang mga bayani na kasangkot ay mga miyembro ng Forsaken Light— Yin, Melissa, Xavier, at Julian—para sa Jujutsu Kaisen collaboration, gayundin sa Suyou, at Lukas para sa Naruto Team 7 collaboration event.",
-      "Siya at si Kaja lamang ang mga bayaning kasalukuyang may tungkuling Suporta/Manlalaban."
+      "Siya at si Kaja lamang ang mga bayaning kasalukuyang may tungkuling Suporta/Manlalaban.",
+      "Gayunpaman, pagkatapos ng revamp ni Kaja, siya na ngayon ang tanging bayani na may nasabing papel."
     ],
     "profile": {
       "fullName": null,
@@ -5073,7 +5087,7 @@
       "relations": [
         "Bear King (kasama)",
         "maliliit na oso (nailigtas)",
-        "Popol and Kupa (mga kasama)"
+        "Popol and Kupa, Franco (mga kasama)"
       ],
       "powers": [
         "Mga kakayahan na pinagpala ng Bear King",
@@ -5339,7 +5353,8 @@
       "relations": [
         "Estes (nakatatandang kapatid)",
         "Alucard (interes sa pag-ibig)",
-        "Alice, Balmond (mga kaaway)"
+        "Alice, Balmond (mga kaaway)",
+        "Irithel, Belerick, Lunox (mga kasama)"
       ],
       "powers": [
         "Tumatawag ng Moonlight Shadows at Moon Eclipse",
@@ -5447,8 +5462,8 @@
       "affiliations": [],
       "relations": [
         "Molina (kaibigan, namatay)",
-        "Irithel (mga kasama)",
-        "Harith (mga kaibigan)"
+        "Irithel, Miya (mga kasama)",
+        "Harith, Aulus, Joy (mga kababayan)"
       ],
       "powers": [
         "Pagpapala na ipinagkaloob ni Molina, ginagawang Nana morph sa isang hindi magagapi na pusa",
@@ -6062,7 +6077,8 @@
       "Ang balat ni Rafaela na \"Fertility Goddess\" ay maaaring nakabatay kay Isis, ang diyosa ng pagpapagaling at mahika, ay napakahalaga sa sinaunang paniniwala sa relihiyon ng Egypt.",
       "Ang Rafaela ay isa sa iilang bayani sa laro na tumanggap ng opisyal na skin ng tournament, \"Biomedic MPL Special\".",
       "Isa siya sa mga bayaning walang basic skin.",
-      "Argus at Rafaela ay dizygotic twins"
+      "Argus at Rafaela ay dizygotic twins.",
+      "Ang kanyang voice actor sa wikang Chinese, si Tao Dian, ay kilala rin sa boses ni Kiana Kaslana sa seryeng Honkai, Hu Tao sa Genshin Impact, at D.Va sa Overwatch."
     ],
     "profile": {
       "fullName": "Rafaela",
@@ -6287,7 +6303,9 @@
       "Ang sandata at sibat ni Silvanna ay kahawig ng mga European medieval knight, na pinagsasama ang estetika ng holy warrior sa magic power. Ang kanyang disenyo ay inspirasyon ng medieval knight culture.",
       "Ang kanyang in-game quotes na \"Moniyan warriors, show your teeth\" ay isang idiomatic expression na nangangahulugang ipakita ang iyong lakas, o kahandaang lumaban. (parang hayop na naglalabas ng ngipin). Ang parirala ay British English na karaniwang ginagamit sa Europa dahil ang Moniyan Empire ay nakabase sa Europe.",
       "Ang katotohanang hindi nagbago ang naghaharing dinastiya ay nagpapakita sa atin ng pagkakamag-anak nito sa Odette at Vexana.",
-      "Ibinahagi ni Silvanna ang kanyang voice actor sa wikang Hapon, si Takada Sakie, sa mga kapwa bayani ng Moniyan na Carmilla at Lesley."
+      "Ibinahagi ni Silvanna ang kanyang voice actor sa wikang Hapon, si Takada Sakie, sa mga kapwa bayani ng Moniyan na Carmilla at Lesley.",
+      "Ibinahagi rin niya ang kanyang voice actor na Chinese-language, si Tang Yajing, sa Hanabi.",
+      "Kilala rin ang voice actor sa pagboses ng Seele sa seryeng Honkai."
     ],
     "profile": {
       "fullName": "Princess Silvanna of the Moniyan Empire",
@@ -6443,7 +6461,8 @@
       "birthday": "Disyembre 2",
       "affiliations": [],
       "relations": [
-        "Li Li (namatay)"
+        "Li Li (namatay)",
+        "Akai (mga kasama)"
       ],
       "powers": [
         "Paglilinang ng Qi"
@@ -7022,7 +7041,8 @@
       "Hindi tulad ng ibang Marksmen na malayang makakapag-cast ng kanilang Ultimates, Wanwan dapat munang tamaan ang lahat ng Weaknesses (Vital Points) ng isang kaaway para ma-unlock ang Crossbow of Tang.",
       "Wanwan Ang \"Pixel Blast\" ay may musika mula sa 515 UNITE ngunit pinaikli.",
       "Isa sa pinakamalaking running joke sa komunidad ng Mobile Legends ay ang Wanwan ay patuloy na nagiging nerf, gaano man siya kabalanse o mahina. Sa tuwing bumababa ang mga bagong patch notes, binibiro ng mga manlalaro na ang Wanwan ay palaging nasa seksyong \"Naayos.\"",
-      "Ibinahagi niya ang kanyang voice actor sa wikang Hapon, si Akane Fujikawa, sa Lylia."
+      "Ibinahagi niya ang kanyang voice actor sa wikang Hapon, si Akane Fujikawa, sa Lylia.",
+      "Ang kanyang voice actor sa wikang Chinese, si Elise Zhang, ay kilala sa pagboses ng Mei sa English at sa Chinese sa Overwatch."
     ],
     "profile": {
       "fullName": "Tang Wanwan (Chinese: 唐绾绾)",

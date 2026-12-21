@@ -129,7 +129,9 @@
       "birthday": "9 mars",
       "affiliations": [],
       "relations": [
-        "Grenouille Immortelle (maître)"
+        "Grenouille Immortelle (maître)",
+        "Zilong, Ling, Baxia, Wanwan (collègue disciple)",
+        "Sun (compagnons)"
       ],
       "powers": [
         "Attaque tournoyante"
@@ -804,7 +806,8 @@
       "birthday": "21 novembre",
       "affiliations": [
         "Légion Orque",
-        "L'abîme"
+        "L'abîme",
+        "Elfes (ennemis)"
       ],
       "relations": [
         "Père anonyme",
@@ -1616,7 +1619,10 @@
       "relations": [
         "Yoyo (acolyte)",
         "Madame Mimi (tante)",
-        "Aamon, Odette, Ruby, Joy, Arlott (compagnons), Silvanna (rencontré une fois)"
+        "Aamon, Odette, Ruby, Joy, Arlott (compagnons)",
+        "Silvanna (rencontré une fois)",
+        "Dori (confidents)",
+        "Gloo, *Cyclops (collègues interprètes)"
       ],
       "powers": []
     }
@@ -1824,7 +1830,8 @@
     ],
     "headings": [],
     "trivia": [
-      "À l’origine, elle devait s’appeler Collie."
+      "À l’origine, elle devait s’appeler Collie.",
+      "Dori était le troisième héros à voir son Ultimate amélioré jusqu'au niveau 5, le deuxième étant Suyou et le premier étant Julian"
     ],
     "profile": {
       "fullName": null,
@@ -2161,7 +2168,7 @@
       "Son nom de famille \"Wertz\" est un nom de famille germanique populaire, soit dérivé du nom personnel du vieil anglais Hwit, signifiant \"le blanc\", soit dérivé du mot moyen haut-allemand \"wert\" signifiant \"île fluviale\" ou \"rive de la rivière\".",
       "L'apparence et le style de combat de Fanny ressemblent aux soldats de la série. Par coïncidence, elle a également un skin collaboratif, Mikasa, avec la série.",
       "Fanny est le héros le plus difficile selon son niveau de difficulté, étant le seul héros avec un niveau de difficulté de 10 sur 10, le plus élevé de tous les héros.",
-      "Le prochain héros Hirara rejoindra bientôt la liste.",
+      "Hirara aurait rejoint la liste jusqu'à ce que son Ultimate soit abandonné, ne lui laissant que deux capacités.",
       "Elle est le premier héros à utiliser l'énergie comme source de compétences.",
       "Elle est le seul héros sans aucune forme de contrôle des foules sur son kit, pas même un effet de ralentissement.",
       "Son skin \"Skylark\" est inspiré d'un type d'alouette oiseau connu pour son vol à grande vitesse et son agilité, correspondant parfaitement au style de combat aérien rapide de Fanny.",
@@ -2916,7 +2923,9 @@
       "La peau Rakshesha de Hanabi est inspirée des Rakshasa (राक्षस), qui sont des entités démoniaques dans la mythologie hindoue et bouddhiste.",
       "Elle s'inspire quelque peu de Coco de Magic Rush : Heroes.",
       "Le design de Hanabi est inspiré de la kunoichi (ninja féminine) du folklore japonais. Son rival, Hayabusa, a une discipline semblable à celle d'un samouraï, tandis que Hanabi incarne l'archétype du ninja voyou qui poursuit des techniques interdites.",
-      "Elle partage son doubleur en japonais, Ono Saki, avec Fanny."
+      "Elle partage son doubleur en japonais, Ono Saki, avec Fanny.",
+      "Elle partage son doubleur en langue chinoise, Tang Yajing, avec Silvanna.",
+      "Le doubleur est également bien connu pour avoir exprimé Seele dans la série Honkai."
     ],
     "profile": {
       "fullName": null,
@@ -2988,7 +2997,7 @@
         "Maison d'Akakage (hostile)"
       ],
       "relations": [
-        "Hanabi, Hayabusa (ennemis)",
+        "Hanabi, Hayabusa, Kagura (ennemis)",
         "Hirara (rivaux)",
         "Kurēn (ancien compagnon, décédé)"
       ],
@@ -3246,7 +3255,9 @@
       "affiliations": [
         "L'abîme"
       ],
-      "relations": [],
+      "relations": [
+        "Obsidia, Thamuz (ennemis)"
+      ],
       "powers": []
     }
   },
@@ -3285,7 +3296,9 @@
       "origin": null,
       "birthday": "22 mars",
       "affiliations": [],
-      "relations": [],
+      "relations": [
+        "Freya (compagnons)"
+      ],
       "powers": [
         "Bénédiction du désert"
       ]
@@ -3419,8 +3432,8 @@
       ],
       "relations": [
         "Smilodon sans nom (mère nourricière)",
-        "Lion (frère adoptif, compagnon)",
-        "Nana (compagnon)"
+        "Léo (frère adoptif)",
+        "Nana, Estes, Miya (compagnons)"
       ],
       "powers": []
     }
@@ -3849,7 +3862,7 @@
       "relations": [
         "Hayabusa (proche comme frères et sœurs)",
         "Hanabi (ami proche)",
-        "Hirara (ennemis)",
+        "Hirara, Hanzo (ennemis)",
         "Seimei"
       ],
       "powers": [
@@ -3957,7 +3970,8 @@
       "Sa position représente S qui symbolise le grand serpent.",
       "Elle adore les noix de coco et c'est sa préférée.",
       "Bien que cela n'ait pas été officiellement confirmé, Kalea serait l'un des héros créés en raison d'un prochain skin de collaboration anime. Les autres héros impliqués sont des membres de Forsaken Light — Yin, Melissa, Xavier et Julian — pour la collaboration Jujutsu Kaisen, ainsi que Suyou et Lukas pour l'événement de collaboration Naruto Team 7.",
-      "Elle et Kaja sont les seuls héros actuellement avec un rôle de soutien/combattant."
+      "Elle et Kaja sont les seuls héros actuellement avec un rôle de soutien/combattant.",
+      "Cependant, après la refonte de Kaja, elle est désormais le seul héros à jouer ce rôle."
     ],
     "profile": {
       "fullName": null,
@@ -5073,7 +5087,7 @@
       "relations": [
         "Roi Ours (compagnon)",
         "petits ours (sauvés)",
-        "Popol and Kupa (compagnons)"
+        "Popol and Kupa, Franco (compagnons)"
       ],
       "powers": [
         "Capacités bénies par le Roi Ours",
@@ -5339,7 +5353,8 @@
       "relations": [
         "Estes (frère aîné)",
         "Alucard (intérêt amoureux)",
-        "Alice, Balmond (ennemis)"
+        "Alice, Balmond (ennemis)",
+        "Irithel, Belerick, Lunox (compagnons)"
       ],
       "powers": [
         "Invoque les ombres du clair de lune et l'éclipse de lune",
@@ -5447,8 +5462,8 @@
       "affiliations": [],
       "relations": [
         "Molina (amie, décédée)",
-        "Irithel (compagnons)",
-        "Harith (amis)"
+        "Irithel, Miya (compagnons)",
+        "Harith, Aulus, Joy (compatriotes)"
       ],
       "powers": [
         "Bénédiction accordée par Molina, transformant Nana en un chat invincible",
@@ -6062,7 +6077,8 @@
       "La peau \"Déesse de la fertilité\" de Rafaela pourrait être basée sur Isis, la déesse de la guérison et de la magie, et était cruciale pour les croyances religieuses égyptiennes anciennes.",
       "Rafaela est l'un des rares héros du jeu à recevoir un skin officiel de tournoi, \"Biomedic MPL Special\".",
       "Elle fait partie des héros qui n'ont pas de skin de base.",
-      "Argus et Rafaela sont des jumeaux dizygotes"
+      "Argus et Rafaela sont des jumeaux dizygotes.",
+      "Son doubleur en langue chinoise, Tao Dian, est également bien connu pour avoir interprété Kiana Kaslana dans la série Honkai, Hu Tao dans Genshin Impact et D.Va dans Overwatch."
     ],
     "profile": {
       "fullName": "Rafaela",
@@ -6287,7 +6303,9 @@
       "L'armure et la lance de Silvanna ressemblent à des chevaliers médiévaux européens, mêlant l'esthétique du guerrier sacré au pouvoir magique. Son design s'inspire de la culture des chevaliers médiévaux.",
       "Ses citations dans le jeu « Guerriers Moniyan, montrez vos dents » sont une expression idiomatique signifiant montrez votre force ou votre volonté de vous battre. (comme un animal montrant ses dents). L'expression est un anglais britannique habituellement utilisé en Europe, car l'Empire Moniyan est basé en Europe.",
       "Le fait que la dynastie régnante n'ait jamais changé nous montre sa parenté avec Odette et Vexana.",
-      "Silvanna partage son doubleur en japonais, Takada Sakie, avec ses collègues héros Moniyan Carmilla et Lesley."
+      "Silvanna partage son doubleur en japonais, Takada Sakie, avec ses collègues héros Moniyan Carmilla et Lesley.",
+      "Elle partage également son doubleur en langue chinoise, Tang Yajing, avec Hanabi.",
+      "Le doubleur est également bien connu pour avoir exprimé Seele dans la série Honkai."
     ],
     "profile": {
       "fullName": "Princess Silvanna of the Moniyan Empire",
@@ -6443,7 +6461,8 @@
       "birthday": "2 décembre",
       "affiliations": [],
       "relations": [
-        "Li Li (décédé)"
+        "Li Li (décédé)",
+        "Akai (compagnons)"
       ],
       "powers": [
         "Culture du Qi"
@@ -7022,7 +7041,8 @@
       "Contrairement aux autres tireurs d'élite qui peuvent lancer librement leurs ultimes, Wanwan doit d'abord toucher toutes les faiblesses (points vitaux) d'un ennemi pour débloquer l'arbalète de Tang.",
       "Wanwan \"Pixel Blast\" avait la musique de 515 UNITE mais abrégée.",
       "L'une des plus grandes blagues de la communauté Mobile Legends est que Wanwan est constamment nerfé, peu importe à quel point il devient équilibré ou faible. Chaque fois que de nouvelles notes de mise à jour sont publiées, les joueurs plaisantent en disant que Wanwan est toujours dans la section « Ajusté ».",
-      "Elle partage son doubleur en japonais, Akane Fujikawa, avec Lylia."
+      "Elle partage son doubleur en japonais, Akane Fujikawa, avec Lylia.",
+      "Sa comédienne de langue chinoise, Elise Zhang, est surtout connue pour avoir exprimé Mei en anglais et en chinois dans Overwatch."
     ],
     "profile": {
       "fullName": "Tang Wanwan (Chinese: 唐绾绾)",

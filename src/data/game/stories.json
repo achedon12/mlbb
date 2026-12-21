@@ -116,7 +116,9 @@
       "birthday": "March 9",
       "affiliations": [],
       "relations": [
-        "Frog Immortal (master)"
+        "Frog Immortal (master)",
+        "Zilong, Ling, Baxia, Wanwan (fellow disciple)",
+        "Sun (companions)"
       ],
       "powers": [
         "Spinning attack"
@@ -796,7 +798,8 @@
       "birthday": "November 21",
       "affiliations": [
         "Orc Legion",
-        "The Abyss"
+        "The Abyss",
+        "Elves (enemies)"
       ],
       "relations": [
         "Unnamed father",
@@ -1608,7 +1611,10 @@
       "relations": [
         "Yoyo (sidekick)",
         "Madam Mimi (aunt)",
-        "Aamon, Odette, Ruby, Joy, Arlott (companions), Silvanna (met once)"
+        "Aamon, Odette, Ruby, Joy, Arlott (companions)",
+        "Silvanna (met once)",
+        "Dori (confidants)",
+        "Gloo, *Cyclops (fellow performers)"
       ],
       "powers": []
     },
@@ -1840,7 +1846,8 @@
       "powers": []
     },
     "trivia": [
-      "She was originally going to be called Collie."
+      "She was originally going to be called Collie.",
+      "Dori was the third hero to have her Ultimate upgraded up to level 5, the second one being Suyou and the first one being Julian"
     ]
   },
   "dyrroth": {
@@ -2181,7 +2188,7 @@
       "Her surname \"Wertz\" is a popular Germanic surname, either derived the Old English personal name Hwit, meaning \"the white one\" or derived from the Middle High German word \"wert\" meaning \"river island\", or \"river bank\".",
       "Fanny's appearance and fighting style resembles the soldiers in the series. Coincidentally, she has a collab skin, Mikasa, with the series as well.",
       "Fanny is the most difficult hero according to the hero difficulty rating, being the only hero with the difficulty level of 10 out of 10, the highest of all heroes.",
-      "Upcoming hero Hirara will soon join the list.",
+      "Hirara would have joined the list until her Ultimate is scrapped, leaving her with just two abilities.",
       "She is the first heroes to use Energy as the skill source.",
       "She is the only hero without any form of crowd control on her kit, not even a slowing effect.",
       "Her skin \"Skylark\" is inspired to a type of bird skylark known for its high-speed flight and agility, perfectly matching Fanny’s fast, aerial combat style.",
@@ -2933,7 +2940,9 @@
       "Hanabi's skin Rakshesha is inspired by Rakshasa (राक्षस), which are demonic entities in Hindu and Buddhist mythology.",
       "She is somewhat inspired by Coco of Magic Rush: Heroes.",
       "Hanabi’s design is inspired by kunoichi (female ninja) from Japanese folklore. Her rival, Hayabusa, has a samurai-like discipline, while Hanabi embodies the rogue ninja archetype who pursues forbidden techniques.",
-      "She shares her Japanese-language voice actor, Ono Saki, with Fanny."
+      "She shares her Japanese-language voice actor, Ono Saki, with Fanny.",
+      "She shares her Chinese-language voice actor, Tang Yajing, with Silvanna.",
+      "The voice actor is also well known for voicing Seele in the Honkai series."
     ]
   },
   "hanzo": {
@@ -2979,7 +2988,7 @@
         "House of Akakage (hostile)"
       ],
       "relations": [
-        "Hanabi, Hayabusa (enemies)",
+        "Hanabi, Hayabusa, Kagura (enemies)",
         "Hirara (rivals)",
         "Kurēn (former companion, deceased)"
       ],
@@ -3236,7 +3245,9 @@
       "affiliations": [
         "The Abyss"
       ],
-      "relations": [],
+      "relations": [
+        "Obsidia, Thamuz (enemies)"
+      ],
       "powers": []
     },
     "trivia": [
@@ -3279,7 +3290,9 @@
       "origin": null,
       "birthday": "March 22",
       "affiliations": [],
-      "relations": [],
+      "relations": [
+        "Freya (companions)"
+      ],
       "powers": [
         "Blessing of Wilderness"
       ]
@@ -3409,8 +3422,8 @@
       ],
       "relations": [
         "Unnamed smilodon (foster mother)",
-        "Leo (foster brother, companion)",
-        "Nana (companion)"
+        "Leo (foster brother)",
+        "Nana, Estes, Miya (companions)"
       ],
       "powers": []
     },
@@ -3838,7 +3851,7 @@
       "relations": [
         "Hayabusa (close as siblings)",
         "Hanabi (close friend)",
-        "Hirara (enemies)",
+        "Hirara, Hanzo (enemies)",
         "Seimei"
       ],
       "powers": [
@@ -3973,7 +3986,8 @@
       "Her stance represents S which symbolizes the great serpent.",
       "She loves coconuts and it's her favorite.",
       "Although it has not been officially confirmed, Kalea is believed to be one of the heroes created due to an upcoming anime collaboration skin. The other heroes involved are members of the Forsaken Light— Yin, Melissa, Xavier, and Julian—for the Jujutsu Kaisen collaboration, as well as Suyou, and Lukas for the Naruto Team 7 collaboration event.",
-      "She and Kaja are the only heroes currently with a Support/Fighter role."
+      "She and Kaja are the only heroes currently with a Support/Fighter role.",
+      "However, after Kaja's revamp, she is now the only hero with the said role."
     ]
   },
   "karina": {
@@ -5064,7 +5078,7 @@
       "relations": [
         "Bear King (companion)",
         "little bears (saved)",
-        "Popol and Kupa (companions)"
+        "Popol and Kupa, Franco (companions)"
       ],
       "powers": [
         "Abilities blessed by the Bear King",
@@ -5328,7 +5342,8 @@
       "relations": [
         "Estes (older brother)",
         "Alucard (love interest)",
-        "Alice, Balmond (enemies)"
+        "Alice, Balmond (enemies)",
+        "Irithel, Belerick, Lunox (companions)"
       ],
       "powers": [
         "Summons Moonlight Shadows and Moon Eclipse",
@@ -5439,8 +5454,8 @@
       "affiliations": [],
       "relations": [
         "Molina (friend, deceased)",
-        "Irithel (companions)",
-        "Harith (friends)"
+        "Irithel, Miya (companions)",
+        "Harith, Aulus, Joy (compatriots)"
       ],
       "powers": [
         "Blessing bestowed by Molina, making Nana morph into an invincible cat",
@@ -6084,7 +6099,8 @@
       "Rafaela's skin \"Fertility Goddess\" could be based on Isis, the goddess of healing and magic, was crucial to ancient Egyptian religious beliefs.",
       "Rafaela is one of the few heroes in the game to receive an official tournament skin, \"Biomedic MPL Special\".",
       "She is one of the heroes who doesn't have a basic skin.",
-      "Argus and Rafaela are dizygotic twins"
+      "Argus and Rafaela are dizygotic twins.",
+      "Her Chinese-language voice actor, Tao Dian, is also well known for voicing Kiana Kaslana in the Honkai series, Hu Tao in Genshin Impact, and D.Va in Overwatch."
     ]
   },
   "roger": {
@@ -6320,7 +6336,9 @@
       "Silvanna’s armor and spear resemble European medieval knights, blending holy warrior aesthetics with magic power. Her design is inspired by medieval knight culture.",
       "Her in-game quotes \"Moniyan warriors, show your teeth\" is an idiomatic expression meaning show your strength, or readiness to fight. (like an animal baring its teeth). The phrase is British English usually use in Europe as Moniyan Empire is based in Europe.",
       "The fact that the ruling dynasty has never changed shows us its kinship with Odette and Vexana.",
-      "Silvanna shares her Japanese-language voice actor, Takada Sakie, with fellow Moniyan heroes Carmilla and Lesley."
+      "Silvanna shares her Japanese-language voice actor, Takada Sakie, with fellow Moniyan heroes Carmilla and Lesley.",
+      "She also shares her Chinese-language voice actor, Tang Yajing, with Hanabi.",
+      "The voice actor is also well known for voicing Seele in the Honkai series."
     ]
   },
   "sora": {
@@ -6434,7 +6452,8 @@
       "birthday": "December 2",
       "affiliations": [],
       "relations": [
-        "Li Li (deceased)"
+        "Li Li (deceased)",
+        "Akai (companions)"
       ],
       "powers": [
         "Qi Cultivation"
@@ -7048,7 +7067,8 @@
       "Unlike other Marksmen who can freely cast their Ultimates, Wanwan must first hit all Weaknesses (Vital Points) of an enemy to unlock Crossbow of Tang.",
       "Wanwan \"Pixel Blast\" had the music from 515 UNITE but abridged.",
       "One of the biggest running jokes in the Mobile Legends community is that Wanwan is constantly getting nerfed, no matter how balanced or weak she becomes. Every time new patch notes drop, players joke that Wanwan is always in the \"Adjusted\" section.",
-      "She shares her Japanese-language voice actor, Akane Fujikawa, with Lylia."
+      "She shares her Japanese-language voice actor, Akane Fujikawa, with Lylia.",
+      "Her Chinese-language voice actor, Elise Zhang, is best known for voicing Mei both in English and in Chinese in Overwatch."
     ]
   },
   "x-borg": {

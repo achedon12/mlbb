@@ -129,7 +129,9 @@
       "birthday": "9 Maret",
       "affiliations": [],
       "relations": [
-        "Katak Abadi (tuan)"
+        "Katak Abadi (tuan)",
+        "Zilong, Ling, Baxia, Wanwan (sesama murid)",
+        "Sun (pendamping)"
       ],
       "powers": [
         "Serangan berputar"
@@ -804,7 +806,8 @@
       "birthday": "21 November",
       "affiliations": [
         "Legiun Orc",
-        "jurang maut"
+        "jurang maut",
+        "Elf (musuh)"
       ],
       "relations": [
         "Ayah yang tidak disebutkan namanya",
@@ -1616,7 +1619,10 @@
       "relations": [
         "Yoyo (sahabat karib)",
         "Nyonya Mimi (bibi)",
-        "Aamon, Odette, Ruby, Joy, Arlott (pendamping), Silvanna (bertemu sekali)"
+        "Aamon, Odette, Ruby, Joy, Arlott (pendamping)",
+        "Silvanna (bertemu sekali)",
+        "Dori (orang kepercayaan)",
+        "Gloo, *Cyclops (sesama pemain)"
       ],
       "powers": []
     }
@@ -1824,7 +1830,8 @@
     ],
     "headings": [],
     "trivia": [
-      "Dia awalnya akan dipanggil Collie."
+      "Dia awalnya akan dipanggil Collie.",
+      "Dori adalah pahlawan ketiga yang Ultimate-nya ditingkatkan hingga level 5, yang kedua adalah Suyou dan yang pertama adalah Julian"
     ],
     "profile": {
       "fullName": null,
@@ -2161,7 +2168,7 @@
       "Nama belakangnya \"Wertz\" adalah nama keluarga Jerman yang populer, berasal dari nama pribadi Inggris Kuno Hwit, yang berarti \"yang putih\" atau berasal dari kata Jerman Menengah Atas \"wert\" yang berarti \"pulau sungai\", atau \"tepi sungai\".",
       "Penampilan dan gaya bertarung Fanny mirip dengan prajurit di serial tersebut. Kebetulan dia juga punya skin kolaborasi Mikasa dengan serial tersebut.",
       "Fanny adalah hero tersulit menurut tingkat kesulitan hero, menjadi satu-satunya hero dengan tingkat kesulitan 10 dari 10, tertinggi dari semua hero.",
-      "Pahlawan yang akan datang Hirara akan segera bergabung dalam daftar.",
+      "Hirara akan bergabung dalam daftar sampai Ultimate-nya dihilangkan, sehingga dia hanya memiliki dua kemampuan.",
       "Dia adalah hero pertama yang menggunakan Energi sebagai sumber skill.",
       "Dia adalah satu-satunya hero yang tidak memiliki crowd control dalam bentuk apa pun, bahkan tidak memiliki efek slow.",
       "Kulitnya \"Skylark\" terinspirasi dari jenis burung skylark yang dikenal dengan penerbangan berkecepatan tinggi dan kelincahannya, sangat cocok dengan gaya pertarungan udara cepat Fanny.",
@@ -2916,7 +2923,9 @@
       "Kulit Hanabi Rakshesha terinspirasi oleh Rakshasa (राक्षस), yang merupakan entitas setan dalam mitologi Hindu dan Budha.",
       "Dia agak terinspirasi oleh Coco dari Magic Rush: Heroes.",
       "Desain Hanabi terinspirasi oleh kunoichi (ninja wanita) dari cerita rakyat Jepang. Saingannya, Hayabusa, memiliki disiplin seperti samurai, sementara Hanabi merupakan perwujudan arketipe ninja nakal yang mengejar teknik terlarang.",
-      "Dia berbagi pengisi suara berbahasa Jepangnya, Ono Saki, dengan Fanny."
+      "Dia berbagi pengisi suara berbahasa Jepangnya, Ono Saki, dengan Fanny.",
+      "Dia berbagi pengisi suara berbahasa Mandarinnya, Tang Yajing, dengan Silvanna.",
+      "Pengisi suara ini juga terkenal karena mengisi suara Seele di serial Honkai."
     ],
     "profile": {
       "fullName": null,
@@ -2988,7 +2997,7 @@
         "Keluarga Akakage (bermusuhan)"
       ],
       "relations": [
-        "Hanabi, Hayabusa (musuh)",
+        "Hanabi, Hayabusa, Kagura (musuh)",
         "Hirara (saingan)",
         "Kurēn (mantan rekan, meninggal)"
       ],
@@ -3246,7 +3255,9 @@
       "affiliations": [
         "jurang maut"
       ],
-      "relations": [],
+      "relations": [
+        "Obsidia, Thamuz (musuh)"
+      ],
       "powers": []
     }
   },
@@ -3285,7 +3296,9 @@
       "origin": null,
       "birthday": "22 Maret",
       "affiliations": [],
-      "relations": [],
+      "relations": [
+        "Freya (pendamping)"
+      ],
       "powers": [
         "Berkah dari Hutan Belantara"
       ]
@@ -3419,8 +3432,8 @@
       ],
       "relations": [
         "Smilodon yang tidak disebutkan namanya (ibu angkat)",
-        "Leo (saudara angkat, pendamping)",
-        "Nana (pendamping)"
+        "Leo (saudara angkat)",
+        "Nana, Estes, Miya (pendamping)"
       ],
       "powers": []
     }
@@ -3849,7 +3862,7 @@
       "relations": [
         "Hayabusa (dekat seperti saudara kandung)",
         "Hanabi (teman dekat)",
-        "Hirara (musuh)",
+        "Hirara, Hanzo (musuh)",
         "Seimei"
       ],
       "powers": [
@@ -3957,7 +3970,8 @@
       "Pendiriannya melambangkan S yang melambangkan ular besar.",
       "Dia menyukai kelapa dan itu favoritnya.",
       "Meski belum dikonfirmasi secara resmi, namun Kalea diyakini menjadi salah satu hero yang tercipta karena adanya skin kolaborasi anime yang akan datang. Pahlawan lain yang terlibat adalah anggota Forsaken Light— Yin, Melissa, Xavier, dan Julian—untuk kolaborasi Jujutsu Kaisen, serta Suyou, dan Lukas untuk acara kolaborasi Naruto Team 7.",
-      "Dia dan Kaja adalah satu-satunya pahlawan yang saat ini memiliki peran Support/Fighter."
+      "Dia dan Kaja adalah satu-satunya pahlawan yang saat ini memiliki peran Support/Fighter.",
+      "Namun, setelah perombakan Kaja, dia sekarang menjadi satu-satunya pahlawan dengan peran tersebut."
     ],
     "profile": {
       "fullName": null,
@@ -5073,7 +5087,7 @@
       "relations": [
         "Raja Beruang (pendamping)",
         "beruang kecil (disimpan)",
-        "Popol and Kupa (pendamping)"
+        "Popol and Kupa, Franco (pendamping)"
       ],
       "powers": [
         "Kemampuan yang diberkati oleh Raja Beruang",
@@ -5339,7 +5353,8 @@
       "relations": [
         "Estes (kakak laki-laki)",
         "Alucard (minat cinta)",
-        "Alice, Balmond (musuh)"
+        "Alice, Balmond (musuh)",
+        "Irithel, Belerick, Lunox (pendamping)"
       ],
       "powers": [
         "Memanggil Bayangan Cahaya Bulan dan Gerhana Bulan",
@@ -5447,8 +5462,8 @@
       "affiliations": [],
       "relations": [
         "Molina (teman, almarhum)",
-        "Irithel (pendamping)",
-        "Harith (teman)"
+        "Irithel, Miya (pendamping)",
+        "Harith, Aulus, Joy (rekan senegaranya)"
       ],
       "powers": [
         "Berkah yang diberikan oleh Molina, membuat Nana berubah menjadi kucing yang tak terkalahkan",
@@ -6062,7 +6077,8 @@
       "Kulit Rafaela \"Dewi Kesuburan\" mungkin didasarkan pada Isis, dewi penyembuhan dan sihir, sangat penting bagi kepercayaan agama Mesir kuno.",
       "Rafaela adalah salah satu dari sedikit pahlawan dalam game yang menerima skin turnamen resmi, \"Biomedic MPL Special\".",
       "Ia merupakan salah satu hero yang tidak memiliki basic skin.",
-      "Argus dan Rafaela adalah kembar dizigotik"
+      "Argus dan Rafaela adalah kembar dizigotik.",
+      "Pengisi suara berbahasa Mandarinnya, Tao Dian, juga terkenal karena mengisi suara Kiana Kaslana di serial Honkai, Hu Tao di Genshin Impact, dan D.Va di Overwatch."
     ],
     "profile": {
       "fullName": "Rafaela",
@@ -6287,7 +6303,9 @@
       "Baju besi dan tombak Silvanna menyerupai ksatria abad pertengahan Eropa, memadukan estetika prajurit suci dengan kekuatan sihir. Desainnya terinspirasi oleh budaya ksatria abad pertengahan.",
       "Kutipan dalam gamenya \"Prajurit Moniyan, tunjukkan gigimu\" adalah ekspresi idiomatik yang berarti menunjukkan kekuatan atau kesiapanmu untuk bertarung. (seperti binatang yang memamerkan giginya). Ungkapan bahasa Inggris British biasanya digunakan di Eropa karena Moniyan Empire berbasis di Eropa.",
       "Fakta bahwa dinasti yang berkuasa tidak pernah berubah menunjukkan kepada kita kekerabatannya dengan Odette dan Vexana.",
-      "Silvanna berbagi pengisi suara berbahasa Jepangnya, Takada Sakie, dengan sesama pahlawan Moniyan Carmilla dan Lesley."
+      "Silvanna berbagi pengisi suara berbahasa Jepangnya, Takada Sakie, dengan sesama pahlawan Moniyan Carmilla dan Lesley.",
+      "Dia juga berbagi pengisi suara berbahasa Mandarinnya, Tang Yajing, dengan Hanabi.",
+      "Pengisi suara ini juga terkenal karena mengisi suara Seele di serial Honkai."
     ],
     "profile": {
       "fullName": "Princess Silvanna of the Moniyan Empire",
@@ -6443,7 +6461,8 @@
       "birthday": "2 Desember",
       "affiliations": [],
       "relations": [
-        "Li Li (almarhum)"
+        "Li Li (almarhum)",
+        "Akai (pendamping)"
       ],
       "powers": [
         "Budidaya Qi"
@@ -7022,7 +7041,8 @@
       "Berbeda dengan Marksman lain yang dapat dengan bebas mengeluarkan Ultimate-nya, Wanwan harus mengenai semua Kelemahan (Poin Vital) musuh terlebih dahulu untuk membuka Crossbow of Tang.",
       "Wanwan \"Pixel Blast\" memiliki musik dari 515 UNITE tetapi diringkas.",
       "Salah satu lelucon terbesar di komunitas Mobile Legends adalah Wanwan terus-menerus mendapatkan nerf, tidak peduli seberapa seimbang atau lemahnya dia. Setiap kali catatan tempel baru dirilis, pemain bercanda bahwa Wanwan selalu ada di bagian \"Disesuaikan\".",
-      "Dia berbagi pengisi suara berbahasa Jepangnya, Akane Fujikawa, dengan Lylia."
+      "Dia berbagi pengisi suara berbahasa Jepangnya, Akane Fujikawa, dengan Lylia.",
+      "Pengisi suara berbahasa Mandarinnya, Elise Zhang, terkenal karena mengisi suara Mei dalam bahasa Inggris dan Mandarin di Overwatch."
     ],
     "profile": {
       "fullName": "Tang Wanwan (Chinese: 唐绾绾)",

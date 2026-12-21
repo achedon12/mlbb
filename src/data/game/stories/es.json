@@ -129,7 +129,9 @@
       "birthday": "9 de marzo",
       "affiliations": [],
       "relations": [
-        "Rana Inmortal (maestro)"
+        "Rana Inmortal (maestro)",
+        "Zilong, Ling, Baxia, Wanwan (compañero discípulo)",
+        "Sun (compañeros)"
       ],
       "powers": [
         "Ataque giratorio"
@@ -804,7 +806,8 @@
       "birthday": "21 de noviembre",
       "affiliations": [
         "Legión Orca",
-        "El abismo"
+        "El abismo",
+        "Elfos (enemigos)"
       ],
       "relations": [
         "padre anónimo",
@@ -1616,7 +1619,10 @@
       "relations": [
         "Yoyo (compañero)",
         "Señora Mimi (tía)",
-        "Aamon, Odette, Ruby, Joy, Arlott (compañeros), Silvanna (se reunió una vez)"
+        "Aamon, Odette, Ruby, Joy, Arlott (compañeros)",
+        "Silvanna (se reunió una vez)",
+        "Dori (confidentes)",
+        "Gloo, *Cyclops (compañeros intérpretes)"
       ],
       "powers": []
     }
@@ -1824,7 +1830,8 @@
     ],
     "headings": [],
     "trivia": [
-      "Originalmente iba a llamarse Collie."
+      "Originalmente iba a llamarse Collie.",
+      "Dori fue el tercer héroe en mejorar su Ultimate hasta el nivel 5, siendo el segundo Suyou y el primero Julian."
     ],
     "profile": {
       "fullName": null,
@@ -2161,7 +2168,7 @@
       "Su apellido \"Wertz\" es un apellido germánico popular, ya sea derivado del nombre personal en inglés antiguo Hwit, que significa \"el blanco\" o de la palabra en alto alemán medio \"wert\" que significa \"isla del río\" o \"orilla del río\".",
       "La apariencia y el estilo de lucha de Fanny se parecen a los soldados de la serie. Casualmente, ella también tiene un aspecto de colaboración, Mikasa, con la serie.",
       "Fanny es el héroe más difícil según el índice de dificultad del héroe, siendo el único héroe con un nivel de dificultad de 10 sobre 10, el más alto de todos los héroes.",
-      "El próximo héroe Hirara pronto se unirá a la lista.",
+      "Hirara se habría unido a la lista hasta que se elimine su Ultimate, dejándola con solo dos habilidades.",
       "Ella es el primer héroe en utilizar la energía como fuente de habilidades.",
       "Ella es la única heroína sin ningún tipo de control de masas en su kit, ni siquiera un efecto de desaceleración.",
       "Su aspecto \"Skylark\" está inspirado en un tipo de ave alondra conocida por su vuelo a alta velocidad y su agilidad, que combina perfectamente con el rápido estilo de combate aéreo de Fanny.",
@@ -2916,7 +2923,9 @@
       "La piel de Hanabi, Rakshesha, está inspirada en Rakshasa (राक्षस), que son entidades demoníacas en la mitología hindú y budista.",
       "Está algo inspirada en Coco de Magic Rush: Heroes.",
       "El diseño de Hanabi está inspirado en la kunoichi (mujer ninja) del folclore japonés. Su rival, Hayabusa, tiene una disciplina similar a la de un samurái, mientras que Hanabi encarna el arquetipo del ninja rebelde que persigue técnicas prohibidas.",
-      "Comparte su actor de doblaje en japonés, Ono Saki, con Fanny."
+      "Comparte su actor de doblaje en japonés, Ono Saki, con Fanny.",
+      "Comparte su actor de doblaje en chino, Tang Yajing, con Silvanna.",
+      "El actor de doblaje también es conocido por interpretar a Seele en la serie Honkai."
     ],
     "profile": {
       "fullName": null,
@@ -2988,7 +2997,7 @@
         "Casa de Akakage (hostil)"
       ],
       "relations": [
-        "Hanabi, Hayabusa (enemigos)",
+        "Hanabi, Hayabusa, Kagura (enemigos)",
         "Hirara (rivales)",
         "Kurēn (ex compañero, fallecido)"
       ],
@@ -3246,7 +3255,9 @@
       "affiliations": [
         "El abismo"
       ],
-      "relations": [],
+      "relations": [
+        "Obsidia, Thamuz (enemigos)"
+      ],
       "powers": []
     }
   },
@@ -3285,7 +3296,9 @@
       "origin": null,
       "birthday": "22 de marzo",
       "affiliations": [],
-      "relations": [],
+      "relations": [
+        "Freya (compañeros)"
+      ],
       "powers": [
         "Bendición del desierto"
       ]
@@ -3419,8 +3432,8 @@
       ],
       "relations": [
         "Smilodon sin nombre (madre adoptiva)",
-        "Leo (hermano adoptivo, compañero)",
-        "Nana (compañero)"
+        "Leo (hermano adoptivo)",
+        "Nana, Estes, Miya (compañeros)"
       ],
       "powers": []
     }
@@ -3849,7 +3862,7 @@
       "relations": [
         "Hayabusa (cercanos como hermanos)",
         "Hanabi (amigo cercano)",
-        "Hirara (enemigos)",
+        "Hirara, Hanzo (enemigos)",
         "Seimei"
       ],
       "powers": [
@@ -3957,7 +3970,8 @@
       "Su postura representa la S, que simboliza la gran serpiente.",
       "Le encantan los cocos y es su favorito.",
       "Aunque no se ha confirmado oficialmente, se cree que Kalea es uno de los héroes creados debido a una próxima colaboración de anime. Los otros héroes involucrados son miembros de Forsaken Light (Yin, Melissa, Xavier y Julian) para la colaboración de Jujutsu Kaisen, así como Suyou y Lukas para el evento de colaboración Naruto Team 7.",
-      "Ella y Kaja son los únicos héroes actualmente con un rol de apoyo/luchador."
+      "Ella y Kaja son los únicos héroes actualmente con un rol de apoyo/luchador.",
+      "Sin embargo, después de la renovación de Kaja, ahora es la única heroína con dicho papel."
     ],
     "profile": {
       "fullName": null,
@@ -5073,7 +5087,7 @@
       "relations": [
         "Rey Oso (compañero)",
         "ositos (salvados)",
-        "Popol and Kupa (compañeros)"
+        "Popol and Kupa, Franco (compañeros)"
       ],
       "powers": [
         "Habilidades bendecidas por el Rey Oso",
@@ -5339,7 +5353,8 @@
       "relations": [
         "Estes (hermano mayor)",
         "Alucard (interés amoroso)",
-        "Alice, Balmond (enemigos)"
+        "Alice, Balmond (enemigos)",
+        "Irithel, Belerick, Lunox (compañeros)"
       ],
       "powers": [
         "Invoca sombras de luz de luna y eclipse de luna",
@@ -5447,8 +5462,8 @@
       "affiliations": [],
       "relations": [
         "Molina (amigo, fallecido)",
-        "Irithel (compañeros)",
-        "Harith (amigos)"
+        "Irithel, Miya (compañeros)",
+        "Harith, Aulus, Joy (compatriotas)"
       ],
       "powers": [
         "Bendición otorgada por Molina, que convierte a Nana en un gato invencible",
@@ -6062,7 +6077,8 @@
       "La \"Diosa de la Fertilidad\" de la piel de Rafaela podría estar basada en Isis, la diosa de la curación y la magia, y era crucial para las creencias religiosas del antiguo Egipto.",
       "Rafaela es uno de los pocos héroes del juego que recibe un aspecto oficial del torneo, \"Biomedic MPL Special\".",
       "Ella es uno de los héroes que no tiene un aspecto básico.",
-      "Argus y Rafaela son gemelos dicigóticos"
+      "Argus y Rafaela son gemelos dicigóticos.",
+      "Su actor de doblaje en chino, Tao Dian, también es conocido por interpretar a Kiana Kaslana en la serie Honkai, Hu Tao en Genshin Impact y D.Va en Overwatch."
     ],
     "profile": {
       "fullName": "Rafaela",
@@ -6287,7 +6303,9 @@
       "La armadura y la lanza de Silvanna se parecen a los caballeros medievales europeos, combinando la estética del guerrero sagrado con el poder mágico. Su diseño está inspirado en la cultura de los caballeros medievales.",
       "Sus citas en el juego \"Guerreros Moniyan, muestra tus dientes\" es una expresión idiomática que significa muestra tu fuerza o tu disposición para luchar. (como un animal mostrando los dientes). La frase es inglés británico que se suele utilizar en Europa, ya que Moniyan Empire tiene su sede en Europa.",
       "El hecho de que la dinastía gobernante nunca haya cambiado nos muestra su parentesco con Odette y Vexana.",
-      "Silvanna comparte su actor de doblaje en japonés, Takada Sakie, con sus compañeros héroes Moniyan Carmilla y Lesley."
+      "Silvanna comparte su actor de doblaje en japonés, Takada Sakie, con sus compañeros héroes Moniyan Carmilla y Lesley.",
+      "También comparte su actor de doblaje en chino, Tang Yajing, con Hanabi.",
+      "El actor de doblaje también es conocido por interpretar a Seele en la serie Honkai."
     ],
     "profile": {
       "fullName": "Princess Silvanna of the Moniyan Empire",
@@ -6443,7 +6461,8 @@
       "birthday": "2 de diciembre",
       "affiliations": [],
       "relations": [
-        "Li Li (fallecida)"
+        "Li Li (fallecida)",
+        "Akai (compañeros)"
       ],
       "powers": [
         "Cultivo de Qi"
@@ -7022,7 +7041,8 @@
       "A diferencia de otros tiradores que pueden lanzar sus Ultimates libremente, Wanwan primero debe atacar todas las debilidades (puntos vitales) de un enemigo para desbloquear Crossbow of Tang.",
       "Wanwan \"Pixel Blast\" tenía la música de 515 UNITE pero abreviada.",
       "Uno de los chistes más importantes en la comunidad de Mobile Legends es que Wanwan se debilita constantemente, sin importar cuán equilibrada o débil se vuelva. Cada vez que aparecen nuevas notas de parche, los jugadores bromean diciendo que Wanwan siempre está en la sección \"Ajustado\".",
-      "Comparte su actor de doblaje en japonés, Akane Fujikawa, con Lylia."
+      "Comparte su actor de doblaje en japonés, Akane Fujikawa, con Lylia.",
+      "Su actriz de doblaje en chino, Elise Zhang, es mejor conocida por interpretar a Mei tanto en inglés como en chino en Overwatch."
     ],
     "profile": {
       "fullName": "Tang Wanwan (Chinese: 唐绾绾)",

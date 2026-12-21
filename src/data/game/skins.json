@@ -388,7 +388,7 @@
       "id": "048",
       "name": "Dreaming Monarch",
       "release": "2026-05",
-      "availability": "Limited",
+      "availability": null,
       "rarity": null,
       "label": "Collector",
       "price": {},
@@ -396,16 +396,6 @@
     }
   ],
   "alpha": [
-    {
-      "id": "102810",
-      "name": "Edict of the Sands",
-      "release": null,
-      "availability": "Available",
-      "rarity": null,
-      "label": "Epic",
-      "price": {},
-      "released": true
-    },
     {
       "id": "281",
       "name": "Blade of Enmity",
@@ -653,16 +643,6 @@
       "availability": "Limited",
       "rarity": "Grand",
       "label": "Kishin Densetsu",
-      "price": {},
-      "released": true
-    },
-    {
-      "id": "105512",
-      "name": "Wind-up Courier",
-      "release": null,
-      "availability": "Limited",
-      "rarity": null,
-      "label": "Special",
       "price": {},
       "released": true
     },
@@ -981,16 +961,6 @@
       "label": "Epic",
       "price": {},
       "released": true
-    },
-    {
-      "id": "938",
-      "name": "Maelstrom Lurker",
-      "release": null,
-      "availability": "Limited",
-      "rarity": null,
-      "label": "Elite",
-      "price": {},
-      "released": true
     }
   ],
   "aulus": [
@@ -1057,7 +1027,7 @@
       "id": "1086",
       "name": "Starwake Corsair",
       "release": "2026-08",
-      "availability": "Limited",
+      "availability": null,
       "rarity": null,
       "label": "StarLight",
       "price": {},
@@ -1143,16 +1113,6 @@
       "availability": "Limited",
       "rarity": "Exquisite",
       "label": "Collector",
-      "price": {},
-      "released": true
-    },
-    {
-      "id": "368",
-      "name": "Candle's Vigil",
-      "release": null,
-      "availability": "Available",
-      "rarity": null,
-      "label": "Epic",
       "price": {},
       "released": true
     }
@@ -1369,22 +1329,10 @@
       "released": true
     },
     {
-      "id": "100210",
-      "name": "Ironhide Berserker",
-      "release": null,
-      "availability": "Limited",
-      "rarity": "Common",
-      "label": "S39",
-      "price": {
-        "other": "Season 39"
-      },
-      "released": true
-    },
-    {
       "id": "100211",
       "name": "Vulcan Lionheart",
       "release": "2026-08",
-      "availability": "Limited",
+      "availability": null,
       "rarity": null,
       "label": "Collector",
       "price": {},
@@ -1623,16 +1571,6 @@
       "price": {
         "other": "M6 Pass"
       },
-      "released": true
-    },
-    {
-      "id": "877",
-      "name": "Aegis of Honor",
-      "release": null,
-      "availability": "Limited",
-      "rarity": null,
-      "label": "MSC",
-      "price": {},
       "released": true
     }
   ],
@@ -2818,16 +2756,6 @@
       "released": true
     },
     {
-      "id": "101313",
-      "name": "Vessel of Ruin",
-      "release": null,
-      "availability": "Limited",
-      "rarity": null,
-      "label": "Soul Vessel",
-      "price": {},
-      "released": true
-    },
-    {
       "id": "131",
       "name": "West Justice",
       "release": "2016",
@@ -3417,16 +3345,6 @@
       "released": true
     },
     {
-      "id": "343",
-      "name": "Galaxy Dominator",
-      "release": "2017X",
-      "availability": "Limited",
-      "rarity": "Exquisite",
-      "label": "Luckybox",
-      "price": {},
-      "released": true
-    },
-    {
       "id": "344",
       "name": "White Crane",
       "release": "2018",
@@ -3624,16 +3542,6 @@
       "price": {
         "other": "Obtained via the MLBB × Attack on Titan event"
       },
-      "released": true
-    },
-    {
-      "id": "101713",
-      "name": "Galactic Starhawk",
-      "release": null,
-      "availability": "Limited",
-      "rarity": null,
-      "label": "Legend",
-      "price": {},
       "released": true
     },
     {
@@ -4127,7 +4035,7 @@
       "id": "102211",
       "name": "Starborn Resolve",
       "release": "2026-03",
-      "availability": "Limited",
+      "availability": null,
       "rarity": null,
       "label": "StarLight",
       "price": {},
@@ -4319,16 +4227,6 @@
         "other": "2024/08 StarLight Member"
       },
       "released": true
-    },
-    {
-      "id": "419",
-      "name": "Solar Spark",
-      "release": null,
-      "availability": "Limited",
-      "rarity": null,
-      "label": "Special",
-      "price": {},
-      "released": true
     }
   ],
   "gloo": [
@@ -4376,16 +4274,6 @@
       "availability": "Limited",
       "rarity": "Deluxe",
       "label": "SpongeBob",
-      "price": {},
-      "released": true
-    },
-    {
-      "id": "1045",
-      "name": "Abominable Snowgloo",
-      "release": null,
-      "availability": "Limited",
-      "rarity": null,
-      "label": "Elite",
       "price": {},
       "released": true
     }
@@ -4505,26 +4393,6 @@
       "availability": "Limited",
       "rarity": "Deluxe",
       "label": "Valentine",
-      "price": {},
-      "released": true
-    },
-    {
-      "id": "107912",
-      "name": "Thunder Ascendant",
-      "release": null,
-      "availability": "Limited",
-      "rarity": null,
-      "label": "M7",
-      "price": {},
-      "released": true
-    },
-    {
-      "id": "107913",
-      "name": "Cosmic Finality",
-      "release": null,
-      "availability": "Limited",
-      "rarity": null,
-      "label": "PRIME",
       "price": {},
       "released": true
     },
@@ -4906,16 +4774,6 @@
       "released": true
     },
     {
-      "id": "105614",
-      "name": "Minato Namikaze",
-      "release": null,
-      "availability": "Limited",
-      "rarity": null,
-      "label": "Naruto Shippuden",
-      "price": {},
-      "released": true
-    },
-    {
       "id": "561",
       "name": "Holy Blade",
       "release": "2018-04-17",
@@ -5246,7 +5104,7 @@
       "id": "107310",
       "name": "Rebel Emberfang",
       "release": "2026-06",
-      "availability": "Limited",
+      "availability": null,
       "rarity": null,
       "label": "StarLight",
       "price": {},
@@ -6384,16 +6242,6 @@
         "other": "Obtained via the MLBB & HUNTER×HUNTER collab event"
       },
       "released": true
-    },
-    {
-      "id": "1168",
-      "name": "Itachi Uchiha",
-      "release": null,
-      "availability": "Limited",
-      "rarity": null,
-      "label": "Naruto Shippuden",
-      "price": {},
-      "released": true
     }
   ],
   "kadita": [
@@ -6432,16 +6280,6 @@
       "price": {
         "dm": "749"
       },
-      "released": true
-    },
-    {
-      "id": "754",
-      "name": "Anthem of Tides",
-      "release": null,
-      "availability": "Limited",
-      "rarity": null,
-      "label": "Elite",
-      "price": {},
       "released": true
     },
     {
@@ -6504,16 +6342,6 @@
       "price": {
         "other": "S37 First Recharge"
       },
-      "released": true
-    },
-    {
-      "id": "102512",
-      "name": "Feast of Eternity",
-      "release": null,
-      "availability": "Limited",
-      "rarity": null,
-      "label": "Legend",
-      "price": {},
       "released": true
     },
     {
@@ -6743,7 +6571,7 @@
       "id": "1284",
       "name": "Tideborn Sailor",
       "release": "2026-11",
-      "availability": "Limited",
+      "availability": null,
       "rarity": null,
       "label": "StarLight",
       "price": {},
@@ -7155,7 +6983,7 @@
       "id": "107110",
       "name": "Starbound Sentry",
       "release": "2026-06",
-      "availability": "Limited",
+      "availability": null,
       "rarity": null,
       "label": "Collector",
       "price": {},
@@ -8523,16 +8351,6 @@
   ],
   "martis": [
     {
-      "id": "105810",
-      "name": "Wild Renegade",
-      "release": null,
-      "availability": "Available",
-      "rarity": null,
-      "label": "Epic",
-      "price": {},
-      "released": true
-    },
-    {
       "id": "581",
       "name": "Ashura King",
       "release": "2018-02",
@@ -9765,7 +9583,7 @@
       "id": "1303",
       "name": "Magitech Wraith",
       "release": "2026-05",
-      "availability": "Limited",
+      "availability": null,
       "rarity": null,
       "label": "StarLight",
       "price": {},
@@ -9996,16 +9814,6 @@
       "availability": "Limited",
       "rarity": "Deluxe",
       "label": "Finals MVP",
-      "price": {},
-      "released": true
-    },
-    {
-      "id": "110311",
-      "name": "Ryu (Outfit 2)",
-      "release": null,
-      "availability": "Limited",
-      "rarity": null,
-      "label": "Street Fighter",
       "price": {},
       "released": true
     }
