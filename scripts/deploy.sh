@@ -1,15 +1,18 @@
 #!/bin/sh
 # Deploys a release without taking the site down.
 #
-# The site runs in one of two slots of docker-compose.yml, the same image:
-# `mlbb` on port 3003 and `mlbb-b` on port 3004. nginx proxies to both, the
-# primary first, and uses whichever answers. This script builds the image,
-# starts the release in the free slot, waits until it answers on
-# /api/health, then stops the slot that was serving. If the new release
-# never answers, it is stopped and the running one keeps serving.
+# The site runs in two slots of docker-compose.yml, the same image: `mlbb` on
+# port 3003 (the primary) and `mlbb-b` on port 3004 (a standby). nginx proxies
+# to the primary and falls back to the standby, and the bot reaches the site as
+# `mlbb`: so a release always ends with the primary serving. The script builds
+# the image, starts the release in the standby while the primary keeps
+# serving, then recreates the primary on the release (the standby answers in
+# the meantime) and stops the standby once the primary answers on
+# /api/health. If a release never answers, the slot already serving keeps
+# serving.
 #
-#   sh scripts/deploy.sh             build, then swap slots (a release)
-#   sh scripts/deploy.sh --no-build  swap slots only (after a .env change)
+#   sh scripts/deploy.sh             build, then roll the release out
+#   sh scripts/deploy.sh --no-build  roll out again only (after a .env change)
 #
 # The database and the bot, when the `bot` profile is on, are updated with a
 # plain `up -d`: the bot reconnects on its own and Postgres only restarts
@@ -51,15 +54,24 @@ if [ -n "$OTHERS" ]; then
   fi
 fi
 
-# The slot serving now; the other one receives the release. With both
-# running (an interrupted earlier run), the release goes to `mlbb-b`.
-if running mlbb && ! running mlbb-b; then
-  OLD=mlbb NEW=mlbb-b NEW_PORT="$PORT_B"
-elif running mlbb-b && ! running mlbb; then
-  OLD=mlbb-b NEW=mlbb NEW_PORT="$PORT_A"
-elif running mlbb && running mlbb-b; then
-  OLD=mlbb NEW=mlbb-b NEW_PORT="$PORT_B"
-else
+# Waits until the slot answers on its port; on failure, stops it and exits.
+wait_for() {
+  slot="$1" port="$2" fallback="$3"
+  elapsed=0
+  until answers "$port"; do
+    if ! running "$slot" || [ "$elapsed" -ge "$WAIT_SECONDS" ]; then
+      echo "The release in $slot does not answer: it is stopped, $fallback keeps serving." >&2
+      docker compose logs --tail 60 "$slot" >&2 || true
+      docker compose stop "$slot" >/dev/null 2>&1 || true
+      exit 1
+    fi
+    sleep 2
+    elapsed=$((elapsed + 2))
+  done
+  echo "$slot answers after ${elapsed}s."
+}
+
+if ! running mlbb && ! running mlbb-b; then
   # Nothing running (first start, or after a reboot without restart): start
   # the primary slot and stop there.
   docker compose up -d --no-deps mlbb
@@ -67,24 +79,24 @@ else
   exit 0
 fi
 
-echo "Serving: $OLD. Starting the release in $NEW (port $NEW_PORT)."
-docker compose up -d --no-deps --force-recreate "$NEW"
+# 1. The standby takes the release while the primary keeps serving. Skipped
+#    when only the standby is running (an earlier run stopped half-way): it
+#    keeps serving the previous release while the primary is recreated.
+if running mlbb; then
+  echo "Serving: mlbb. Starting the release in mlbb-b (port $PORT_B)."
+  docker compose up -d --no-deps --force-recreate mlbb-b
+  wait_for mlbb-b "$PORT_B" mlbb
+  # A few seconds for the requests the primary is serving to finish.
+  sleep 5
+fi
 
-elapsed=0
-until answers "$NEW_PORT"; do
-  if ! running "$NEW" || [ "$elapsed" -ge "$WAIT_SECONDS" ]; then
-    echo "The release in $NEW does not answer: it is stopped, $OLD keeps serving." >&2
-    docker compose logs --tail 60 "$NEW" >&2 || true
-    docker compose stop "$NEW" >/dev/null 2>&1 || true
-    exit 1
-  fi
-  sleep 2
-  elapsed=$((elapsed + 2))
-done
-echo "$NEW answers after ${elapsed}s."
+# 2. The primary is recreated on the release; nginx sends the traffic to the
+#    standby until it answers again (it retries the primary every 2 s).
+echo "Starting the release in mlbb (port $PORT_A)."
+docker compose up -d --no-deps --force-recreate -t 20 mlbb
+wait_for mlbb "$PORT_A" mlbb-b
 
-# A few seconds for nginx to send new requests there (it retries the
-# primary every 2 s) and for the requests the old slot is serving to finish.
+# 3. The standby is no longer needed.
 sleep 5
-docker compose stop -t 20 "$OLD"
-echo "Done: $NEW serves, $OLD is stopped."
+docker compose stop -t 20 mlbb-b
+echo "Done: mlbb serves, mlbb-b is stopped."

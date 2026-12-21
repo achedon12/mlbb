@@ -75,8 +75,8 @@ jobs:
           cache-to: type=gha,mode=max
 
   # The server follows the documented deployment: it pulls main and runs
-  # scripts/deploy.sh, which starts the release next to the running one and
-  # only then stops the old one, so the site stays up. Inactive until the repository settings are filled in (see
+  # scripts/deploy.sh, which rolls the release out through the standby slot
+  # and ends on the primary one, so the site stays up. Inactive until the repository settings are filled in (see
   # docs/wiki/Data-and-sync.md).
   deploy:
     name: Deploy to the server

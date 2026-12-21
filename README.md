@@ -242,15 +242,18 @@ sync, branches, CI and deployment, API, translations.
 ## Deployment
 
 ```bash
-sh scripts/deploy.sh             # build, then start the release next to the running one
+sh scripts/deploy.sh             # build, then roll the release out without downtime
 sh scripts/deploy.sh --no-build  # apply a .env change, same way
 ```
 
-The site runs in one of two slots, `mlbb` on `127.0.0.1:3003` (the `PORT`
-variable) and `mlbb-b` on `127.0.0.1:3004` (`PORT_B`), 3001 inside the
-container. The script starts the new release in the free slot, waits until it
-answers on `/api/health`, then stops the other one; if the release never
-answers, the running slot keeps serving. The reverse proxy lists both slots,
+The site runs in two slots, the primary `mlbb` on `127.0.0.1:3003` (the
+`PORT` variable) and the standby `mlbb-b` on `127.0.0.1:3004` (`PORT_B`), 3001
+inside the container. The script starts the release in the standby and waits
+until it answers on `/api/health`, then recreates the primary on the release
+while the standby serves, and stops the standby once the primary answers: a
+deployment always ends with `mlbb` serving, the slot nginx tries first and the
+one the bot calls. If a release never answers, the slot already serving keeps
+serving. The reverse proxy lists both slots,
 the first as primary and the second as backup (nginx: `server
 127.0.0.1:3003 max_fails=0; server 127.0.0.1:3004 backup max_fails=0;`): neither
 is ever marked down, and nginx retries the other slot when one answers with an
