@@ -1637,7 +1637,7 @@
   "guinevere": [
     {
       "name": "Super Magic",
-      "description": "Ginebra causa un 25 % de daño adicional a los enemigos en el aire y causa (+80 % de ataque físico total) (+60 % de poder mágico total) de daño mágico con sus ataques básicos. Ginebra acumula súper magia cada vez que inflige daño y, cuando está completamente cargada, su siguiente ataque básico se vuelve guiado, lo que inflige 80 (+100 % del ataque físico total) (+90 % del poder mágico total) de daño mágico al golpear y restaura 80 (+8 % de los HP perdidos de Guinevere). Los enemigos golpeados por el ataque básico mejorado, la onda de energía o la migración espacial de Ginebra quedan marcados durante 5 segundos. Aquellos con 3 marcas serán lanzados al aire cuando sean golpeados por su Violet Requiem."
+      "description": "Guinevere causa un 25 % de daño adicional a los enemigos en el aire y causa (+80 % de ataque físico total) (+60 % de poder mágico total) de daño mágico con sus ataques básicos. Guinevere acumula súper magia cada vez que inflige daño y cuando está completamente cargada, su siguiente ataque básico se vuelve guiado, lo que inflige 80 (+100 % del ataque físico total) (+90 % del poder mágico total) de daño mágico al golpear y restaura 40 (+3*nivel de héroe) (+8 % de los HP perdidos de Guinevere) HP. Los enemigos golpeados por el ataque básico, la onda de energía o la migración espacial mejorados de Guinevere quedan marcados durante 5 segundos. Aquellos con 3 marcas serán lanzados al aire cuando sean golpeados por su Violet Requiem."
     },
     {
       "name": "Energy Wave",

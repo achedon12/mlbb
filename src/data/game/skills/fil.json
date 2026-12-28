@@ -1637,7 +1637,7 @@
   "guinevere": [
     {
       "name": "Super Magic",
-      "description": "Magbibigay ang Guinevere ng 25% na dagdag na damage sa mga nasa eruplanong kaaway at mga deal (+80% Kabuuang Pisikal na Pag-atake) (+60% Kabuuang Magic Power) Magic Damage sa kanyang Mga Basic Attack. Binubuo ng Guinevere ang Super Magic sa tuwing makakatanggap siya ng damage at kapag siya ay ganap na na-charge, ang kanyang susunod na Basic Attack ay magiging guided, na humaharap ng 80 (+100% Total Physical Attack) (+90% Total Magic Power) Magic Damage kapag na-hit at na-restore ang 80 (+8% ng Guinevere's Lost HP) HP. Ang mga kaaway na tinamaan ng pinahusay na Basic Attack, Energy Wave, o Spatial Migration ng Guinevere ay minarkahan sa loob ng 5 segundo. Ang may 3 marka ay kakatok sa hangin kapag natamaan ng kanyang Violet Requiem."
+      "description": "Magbibigay ang Guinevere ng 25% na dagdag na damage sa mga nasa eruplanong kaaway at mga deal (+80% Kabuuang Pisikal na Pag-atake) (+60% Kabuuang Magic Power) Magic Damage sa kanyang Mga Basic Attack. Binubuo ng Guinevere ang Super Magic sa tuwing makakatanggap siya ng damage at kapag siya ay ganap na na-charge, ang kanyang susunod na Basic Attack ay magiging guided, na humaharap ng 80 (+100% Total Physical Attack) (+90% Total Magic Power) Magic Damage kapag na-hit at nagre-restore ng 40 (+3*Hero Level) (+8% ng Guinevere HP's Lost HP. Ang mga kaaway na tinamaan ng pinahusay na Basic Attack, Energy Wave, o Spatial Migration ng Guinevere ay minarkahan sa loob ng 5 segundo. Ang may 3 marka ay kakatok sa hangin kapag natamaan ng kanyang Violet Requiem."
     },
     {
       "name": "Energy Wave",

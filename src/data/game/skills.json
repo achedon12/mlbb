@@ -1637,7 +1637,7 @@
   "guinevere": [
     {
       "name": "Super Magic",
-      "description": "Guinevere deals 25% extra damage to airborne enemies and deals (+80% Total Physical Attack) (+60% Total Magic Power) Magic Damage with her Basic Attacks. Guinevere builds up Super Magic each time she deals damage and when she's fully charged, her next Basic Attack becomes guided, dealing 80 (+100% Total Physical Attack) (+90% Total Magic Power) Magic Damage on hit and restoring 80 (+8% of Guinevere's Lost HP) HP. Enemies hit by Guinevere's enhanced Basic Attack, Energy Wave, or Spatial Migration are marked for 5 seconds. Those with 3 marks will be knocked airborne when hit by her Violet Requiem."
+      "description": "Guinevere deals 25% extra damage to airborne enemies and deals (+80% Total Physical Attack) (+60% Total Magic Power) Magic Damage with her Basic Attacks. Guinevere builds up Super Magic each time she deals damage and when she's fully charged, her next Basic Attack becomes guided, dealing 80 (+100% Total Physical Attack) (+90% Total Magic Power) Magic Damage on hit and restoring 40 (+3*Hero Level) (+8% of Guinevere's Lost HP) HP. Enemies hit by Guinevere's enhanced Basic Attack, Energy Wave, or Spatial Migration are marked for 5 seconds. Those with 3 marks will be knocked airborne when hit by her Violet Requiem."
     },
     {
       "name": "Energy Wave",

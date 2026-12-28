@@ -1637,7 +1637,7 @@
   "guinevere": [
     {
       "name": "Super Magic",
-      "description": "Guinevere infligge il 25% di danni extra ai nemici in volo e infligge (+80% attacco fisico totale) (+60% potere magico totale) danni magici con i suoi attacchi base. Guinevere accumula Super Magia ogni volta che infligge danni e quando è completamente carica, il suo successivo attacco base diventa guidato, infliggendo 80 (+100% attacco fisico totale) (+90% potere magico totale) danni magici al colpo e ripristinando 80 (+8% dei PS persi di Guinevere) HP. I nemici colpiti dall'attacco base potenziato, dall'ondata di energia o dalla migrazione spaziale di Guinevere vengono marchiati per 5 secondi. Quelli con 3 punti verranno lanciati in aria quando colpiti dal suo Violet Requiem."
+      "description": "Guinevere infligge il 25% di danni extra ai nemici in volo e infligge (+80% attacco fisico totale) (+60% potere magico totale) danni magici con i suoi attacchi base. Guinevere accumula Super Magia ogni volta che infligge danni e quando è completamente carica, il suo successivo attacco base diventa guidato, infliggendo 80 (+100% attacco fisico totale) (+90% potere magico totale) danni magici al colpo e ripristinando 40 (+3*livello eroe) (+8% dei PS persi di Guinevere) HP. I nemici colpiti dall'attacco base potenziato, dall'ondata di energia o dalla migrazione spaziale di Guinevere vengono marchiati per 5 secondi. Quelli con 3 punti verranno lanciati in aria quando colpiti dal suo Violet Requiem."
     },
     {
       "name": "Energy Wave",

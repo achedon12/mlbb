@@ -1,4 +1,37 @@
 {
-  "measuredAt": "2026-12-21T12:14:36.611Z",
-  "news": []
+  "measuredAt": "2026-12-28T13:17:37.437Z",
+  "news": [
+    {
+      "title": "Esports statistics 2026: Most watched games, events and prize pools",
+      "link": "https://esports.gg/guides/esports-statistics/",
+      "date": "Mon, 28 Dec 2026 10:18:11 +0000",
+      "excerpt": "Competitive gaming delivered yet another eventful year in 2026. A mobile game drew the biggest crowd, with 5.68 million peak viewers for Mobile Legends: Bang Bang s M7 World…",
+      "source": "Esports.gg",
+      "sourceSlug": "esports-gg"
+    },
+    {
+      "title": "MLBB Friend Fest: How to get free Natan Tempus Admiral skin",
+      "link": "https://esports.gg/guides/mobile-legends-bang-bang/how-to-get-free-natan-tempus-admiral-skin-mlbb-friend-fest/",
+      "date": "Fri, 25 Dec 2026 15:02:28 +0000",
+      "excerpt": "Another event tied to the Mobile Legends: Bang Bang (MLBB) Friend Fest has arrived, featuring a free Natan “Tempus Admiral” skin . Acquiring the skin is fairly simple. However, it…",
+      "source": "Esports.gg",
+      "sourceSlug": "esports-gg"
+    },
+    {
+      "title": "MLBB Original Server patch 2.3.36 notes: New hero Dori, Nolan and Obsidia nerf",
+      "link": "https://esports.gg/guides/mobile-legends-bang-bang/mlbb-patch-2-3-36-notes-dori-nolan-obsidia-nerf/",
+      "date": "Fri, 25 Dec 2026 15:02:13 +0000",
+      "excerpt": "To welcome the new Ranked Season 43, Mobile Legends: Bang Bang (MLBB) drops the Original Server patch 2.3.36 with a lot of things to take note of. Aside from the release of the new…",
+      "source": "Esports.gg",
+      "sourceSlug": "esports-gg"
+    },
+    {
+      "title": "Is Valir EXP Meta in MLBB? Team Yandex Castle answers",
+      "link": "https://esports.gg/news/is-valir-exp-meta-mlbb-team-yandex-castle-m8-wild-card/",
+      "date": "Fri, 25 Dec 2026 15:00:39 +0000",
+      "excerpt": "One of the main highlights of the M8 Wild Card during day 1 was when Team Yandex Ramazan Castle Atalaev picked Valir, a hero usually used in the Mid Lane, in the EXP Lane. While…",
+      "source": "Esports.gg",
+      "sourceSlug": "esports-gg"
+    }
+  ]
 }

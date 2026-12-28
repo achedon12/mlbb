@@ -353,7 +353,7 @@
       ],
       "relations": [
         "Ayah yang tidak disebutkan namanya (almarhum)",
-        "Miya (minat cinta)",
+        "Miya (pendamping)",
         "Granger (teman, anggota Lightborn)",
         "Xavier (pendamping)",
         "Tigreal, Harith, Fanny, Silvanna (anggota Lightborn)",
@@ -535,7 +535,7 @@
       "relations": [
         "Mila (teman, dieksekusi oleh Gereja Cahaya karena bid'ah)",
         "Cici (pendamping)",
-        "Alice (mantan sekutu; musuh)"
+        "Alice (mantan master)"
       ],
       "powers": []
     }
@@ -767,7 +767,8 @@
       "birthday": "10 Agustus",
       "affiliations": [],
       "relations": [
-        "Kalea (pendamping)"
+        "Kalea (mentor dan siswa)",
+        "Kadita (pendamping)"
       ],
       "powers": [
         "Tinju yang ditingkatkan"
@@ -861,7 +862,8 @@
       ],
       "relations": [
         "Paman yang tidak disebutkan namanya (dibunuh oleh Bane)",
-        "Atlas, Franco, Freya (musuh)"
+        "Franco (Musuh berat)",
+        "Atlas, Freya (musuh)"
       ],
       "powers": [
         "Menanamkan pedangnya dengan Tidal Energy",
@@ -978,7 +980,7 @@
       "relations": [
         "Naga Besar (tuan)",
         "Ling, Wanwan, Zilong (rekan Pejuang Oriental)",
-        "Zetian (pendamping)",
+        "Zetian, Akai (pendamping)",
         "Yu Zhong (teman lama/musuh)",
         "Luo Yi (musuh)",
         "bohong",
@@ -1118,7 +1120,7 @@
         "Yang Purba (leluhur)",
         "Floryn (ciptaan/anak perempuan)",
         "Lunox, Natan Uranus, Aamon, Gusion, Valentina, Sora(pendamping)",
-        "Estes, Miya (ditemui)",
+        "Estes, Miya (pendamping)",
         "Kaja (ditemui)",
         "Thamuz, Alice (musuh)"
       ],
@@ -1622,7 +1624,7 @@
         "Aamon, Odette, Ruby, Joy, Arlott (pendamping)",
         "Silvanna (bertemu sekali)",
         "Dori (orang kepercayaan)",
-        "Gloo, *Cyclops (sesama pemain)"
+        "Gloo, Cyclops (sesama pemain)"
       ],
       "powers": []
     }
@@ -1777,7 +1779,9 @@
       "origin": null,
       "birthday": "30 Januari",
       "affiliations": [],
-      "relations": [],
+      "relations": [
+        "Gloo, Cici, Dori (sesama pemain)"
+      ],
       "powers": []
     }
   },
@@ -1830,8 +1834,8 @@
     ],
     "headings": [],
     "trivia": [
-      "Dia awalnya akan dipanggil Collie.",
-      "Dori adalah pahlawan ketiga yang Ultimate-nya ditingkatkan hingga level 5, yang kedua adalah Suyou dan yang pertama adalah Julian"
+      "Dia awalnya akan dipanggil Collie, tetapi pengembang belum mengumumkan alasan resmi perubahan nama tersebut menjadi Dori. Namun, masyarakat luas mengaitkan penggantian nama tersebut dengan konotasi slang yang canggung di Indonesia dan Malaysia. Collie paling sering mengacu pada jenis anjing penggembala Skotlandia. Nama ini berakar pada kata-kata yang diasosiasikan dengan arti seperti \"berguna\", \"hitam\" atau \"batubara\", dan \"anjing muda\". Kadang-kadang juga digunakan sebagai nama tertentu atau nama keluarga, dengan kemungkinan koneksi ke bentuk Irlandia dan Skotlandia seperti Colleen (\"gadis\") dan cuilean (\"anak anjing\"). Nama ini cocok dengan penampilannya yang setengah manusia, setengah anjing.",
+      "Dori hanyalah pahlawan keempat, setelah Julian, Suyou, dan Hirara, yang tidak memiliki Keterampilan Ultimate, karena semua keterampilannya dapat dibuka di Level 1. Dia juga merupakan pahlawan ketiga, setelah Julian dan Suyou, yang dapat meningkatkan salah satu keterampilannya hingga Level 5."
     ],
     "profile": {
       "fullName": null,
@@ -1841,7 +1845,9 @@
       "age": null,
       "origin": null,
       "birthday": null,
-      "affiliations": [],
+      "affiliations": [
+        "Biara Cahaya (sebelumnya)"
+      ],
       "relations": [
         "Cici (orang kepercayaan)",
         "Gloo, Cyclops (sesama pemain)",
@@ -2029,7 +2035,7 @@
         "Ahli nujum Agelta"
       ],
       "relations": [
-        "Khufra (mantan kekasih, musuh)"
+        "Khufra (Musuh berat)"
       ],
       "powers": [
         "Lindungi melalui kekuatan Starmoon Casket",
@@ -2069,7 +2075,7 @@
         "Miya (adik perempuan)",
         "Gavana",
         "Alice, Balmond (musuh)",
-        "Lunox, Belerick",
+        "Lunox, Belerick, Irithel (pendamping)",
         "Valentina, Irlan"
       ],
       "powers": [
@@ -2360,7 +2366,8 @@
       ],
       "relations": [
         "Freya (pendamping)",
-        "Bane, Atlas (musuh)"
+        "Bane (Musuh berat)",
+        "Atlas (musuh)"
       ],
       "powers": []
     }
@@ -2502,9 +2509,7 @@
         "Skuld (kakak perempuan, nasib tidak diketahui)",
         "Franco (pendamping)",
         "Bane, Atlas (musuh)",
-        "Popol and Kupa (pendamping)",
-        "Hilda (diselamatkan)",
-        "Aurora"
+        "Popol and Kupa, Hilda, Masha, Aurora (pendamping)"
       ],
       "powers": [
         "Membawa prajurit yang gugur ke Valhalla",
@@ -2538,7 +2543,7 @@
         "Asura (bermusuhan)"
       ],
       "relations": [
-        "Martis (musuh)"
+        "Martis (Musuh berat)"
       ],
       "powers": [
         "Elektrokinesis",
@@ -2600,6 +2605,7 @@
         "Rawa Bayangan"
       ],
       "relations": [
+        "Cici, Dori, Cyclops (sesama pemain)",
         "Karina",
         "Miya",
         "Eudora"
@@ -2638,7 +2644,7 @@
         "Eudora (rekan)",
         "Valir (mantan magang)",
         "Harley, Lylia (siswa)",
-        "Guinevere (kemungkinan siswa)"
+        "Vale (musuh)"
       ],
       "powers": [
         "Sihir misterius"
@@ -2777,6 +2783,13 @@
       "Guinevere dirilis secara resmi pada tanggal 21 Februari 2019 di Official Server dan merupakan hero ke-80.",
       "Guinevere memiliki salah satu durasi rantai CC terlama dalam game, yaitu sekitar 3,5 detik hingga 4 detik.",
       "Saat masih di Server Lanjutan, 2-3 hari sebelum rilis awal Guinevere, dia dapat mengabaikan Pengurangan Damage Turret dan memberikan damage besar pada Turret dengan Migrasi Spasial dan Violet Requiem. Namun bug yang sangat kuat ini segera ditambal setelahnya.",
+      "Guinevere berada di META kurang lebih 5 kali.",
+      "Mulai tahun 2019, 8 bulan setelah dirilis ketika hero Burst yang bergantung pada CC namun lemah menjadi META.",
+      "Kali kedua adalah saat Pasifnya, Super Magic, mendapatkan BUFF besar di mana Guinevere dapat menumpuk musuh dan menghempaskan mereka ke udara dengan Ultimate-nya, Violet Requiem (BUFF ini adalah BUFF paling berguna dan signifikan Guinevere yang pernah diterima).",
+      "Yang ketiga adalah ketika Skill 2 miliknya, Spatial Migration mendapatkan BUFF dimana dia akan langsung memberikan stun kepada musuh di area tersebut saat mendarat (BUFF ini membuatnya bertahan di META selama hampir 7 Minggu).",
+      "Yang keempat adalah saat pasifnya, Super Magic, mendapatkan BUFF lainnya, yang membuatnya membutuhkan lebih sedikit waktu untuk menggunakan Enhanced Basic Attack yang juga meningkatkan konsistensi Sustainability-nya.",
+      "Yang kelima adalah saat Skill 1 miliknya, Energy Wave, dan Violet Requiem mendapat peningkatan damage yang besar di mid-late game.",
+      "Dalam 5 kali Guinevere berada di META, dia META sebagai Jungler 3/5 kali dan sisanya menjadikan META-nya sebagai EXP Laner tetapi dia tetap hebat sebagai Jungler. Bahkan ketika dia tidak berada di META, dia secara konsisten tetap berada di peringkat A, A/A- hingga A-. Rank tertinggi yang pernah ia dapatkan adalah SS (Maksimum) ketika Skill 2 miliknya, Spatial Migration mendapatkan BUFF yang membuat Ban Rate miliknya melonjak hingga hampir 98%.",
       "Guinevere menggunakan dua jenis sihir unik yang disebut Sihir Super dan Sihir Anti Gravitasi.",
       "Menurut salah satu Artis VFX yang mengerjakan efek Keterampilan KOF Guinevere, Migrasi Spasial (KOF) miliknya awalnya memiliki jejak ketika dia berlari; itu dibatalkan karena akan merusak gaya franchise King of Fighters dan tidak terlalu cocok dengan karakter Athena.",
       "Nama Guinevere berasal dari bahasa Welsh dan berasal dari unsur \"gwen\" dan \"ever\". \"Gwen\" berarti \"adil\", \"putih\", atau \"diberkati\" dalam bahasa Welsh. Hal ini sering dikaitkan dengan kemurnian, keindahan, dan kebaikan. \"Ever\" berasal dari kata Welsh \"hwyfar\", yang berarti \"halus\" atau \"lembut\".",
@@ -2940,7 +2953,7 @@
         "Hayabusa (kekasih masa kecil)",
         "Kagura (teman dekat)",
         "Hanzo (musuh)",
-        "Hirara (sekutu-berubah-musuh)"
+        "Hirara (saingan)"
       ],
       "powers": []
     }
@@ -3034,13 +3047,7 @@
         "Lightborn (Pasukan)"
       ],
       "relations": [
-        "Nana (teman)",
-        "Silvanna (pemimpin Lightborn/pendamping)",
-        "Joy (pendamping)",
-        "Tigreal, Fanny, Granger (anggota Lightborn)",
-        "Alucard (anggota Juruselamat/Lightborn)",
-        "Claude, Clint (sekutu)",
-        "Alice, Dyrroth, Thamuz, Balmond, Helcurt (musuh)"
+        "{Hai"
       ],
       "powers": [
         "Kontrol Ruang dan Waktu"
@@ -3354,7 +3361,7 @@
       "relations": [
         "Hanabi (kekaguman)",
         "Hanzo (saingan)",
-        "Hayabusa, Kagura (musuh)"
+        "Hayabusa, Kagura (diabaikan)"
       ],
       "powers": []
     }
@@ -3716,7 +3723,7 @@
     ],
     "trivia": [
       "Nama \"Julian\" adalah nama pemberian maskulin yang umum di Eropa dan Amerika Latin. Hal ini didasarkan pada nama Romawi \"Julianus,\" yang berasal dari \"Julius.\"",
-      "Julian adalah pahlawan pertama yang memiliki keterampilan Ultimate level 5, yang kedua adalah Suyou.",
+      "Julian adalah pahlawan pertama dalam permainan yang tidak memiliki Keterampilan Ultimate, karena semua keterampilannya dapat dibuka di Level 1. Namun, banyak pemain menganggap keterampilan ketiganya yang ditingkatkan sebagai \"Ultimate\" -nya. Julian juga merupakan pahlawan pertama dalam game yang dapat meningkatkan salah satu keterampilannya hingga Level 5, dengan Suyou menjadi yang kedua.",
       "Dari anggota Forsaken Light, Julian adalah satu-satunya yang tidak memiliki komik promosi.",
       "Dari anggota Forsaken Light, Julian adalah satu-satunya yang tidak memiliki trailer sinematik, hanya trailer animasi.",
       "Julian memiliki gangguan bicara seperti beberapa saluran suaranya ada jeda di dalamnya. Ini karena trauma masa kecilnya.",
@@ -3851,7 +3858,7 @@
     "profile": {
       "fullName": null,
       "title": null,
-      "species": "Roh",
+      "species": "Semangat Payung",
       "gender": "Perempuan",
       "age": "16",
       "origin": null,
@@ -4143,7 +4150,7 @@
       "affiliations": [],
       "relations": [
         "Khaleed, Moskov (musuh)",
-        "Esmeralda (mantan kekasih; musuh)"
+        "Esmeralda (Musuh berat)"
       ],
       "powers": [
         "Tubuh mempunyai sifat seperti perban",
@@ -4584,7 +4591,7 @@
       "relations": [
         "Zilong (rekan Pejuang Oriental, sesama murid, saingan)",
         "Baxia, Wanwan (rekan Pejuang Oriental)",
-        "Zetian (pendamping)",
+        "Zetian, Akai (pendamping)",
         "Yu Zhong, Luo Yi (musuh)",
         "Naga Besar (tuan)",
         "Semangat Burung Vermillion"
@@ -4774,7 +4781,7 @@
         "Aamon, Gusion, Valentina (musuh yang berubah menjadi sekutu)",
         "Uranus (sekutu/pelayan)",
         "Kaja (ditemui)",
-        "Estes, Miya (ditemui)",
+        "Estes, Miya (pendamping)",
         "Alice, Thamuz (musuh)",
         "Tuhan Yang Unik (Pencipta)",
         "Ibu Tanpa Nama (Ibu/Almarhum)",
@@ -4861,8 +4868,8 @@
       ],
       "relations": [
         "Cadian Kuno (leluhur)",
-        "Yu Zhong (pendamping)",
-        "Baxia, Ling, Wanwan, Zilong Pejuang Oriental (musuh)"
+        "Yu Zhong (kaki tangan)",
+        "Baxia, Ling, Wanwan, Zilong (musuh)"
       ],
       "powers": [
         "Membuat sigil antara Yin dan Yang"
@@ -4908,7 +4915,7 @@
       "relations": [
         "Penyihir Kegelapan (orang tua)",
         "Kesuraman (hewan peliharaan)",
-        "Eudora (guru)",
+        "Eudora, Gord (guru)",
         "Harley (teman sekelas)"
       ],
       "powers": []
@@ -5352,7 +5359,7 @@
       ],
       "relations": [
         "Estes (kakak laki-laki)",
-        "Alucard (minat cinta)",
+        "Alucard (pendamping)",
         "Alice, Balmond (musuh)",
         "Irithel, Belerick, Lunox (pendamping)"
       ],
@@ -5499,7 +5506,8 @@
         "Biara Cahaya"
       ],
       "relations": [
-        "Tigreal (pendamping)"
+        "Tigreal (Sejarah Kusut)",
+        "Alucard (mantan mitra)"
       ],
       "powers": [
         "tembus pandang"
@@ -5727,7 +5735,7 @@
       "relations": [
         "Ibu tanpa nama (nasib tidak diketahui)",
         "Layla (siswa)",
-        "Diggie (pendamping)"
+        "Diggie (rekan)"
       ],
       "powers": [
         "Manipulasi Bola Astral"
@@ -5810,8 +5818,9 @@
     "headings": [],
     "trivia": [
       "Nama lengkap Odette adalah Putri Odette Alvin.",
+      "Odette adalah nama perempuan Perancis yang secara umum berarti \"kaya\" atau \"makmur\"",
       "Pedang yang dibawa Odette digunakan sebagai fokus mantranya. Dia tidak menggunakan pedang dengan cara konvensional.",
-      "Sejak berdirinya kekaisaran oleh Gayus, dinasti Monian yang berkuasa tidak pernah berubah, karena Silvanna adalah keturunan langsung Gayus. Artinya Odette dan Silvanna dan Dyrroth mempunyai nenek moyang yang sama.",
+      "Sejak berdirinya kekaisaran oleh Gayus, dinasti Monian yang berkuasa tidak pernah berubah, karena Silvanna adalah keturunan langsung Gayus. Artinya Odette, Silvanna dan Dyrroth mempunyai nenek moyang yang sama.",
       "Fakta bahwa dinasti yang berkuasa tidak pernah berubah menunjukkan kepada kita hubungannya dengan Vexana, yang juga seorang putri Kekaisaran Monian.",
       "Salah satu kutipannya mengisyaratkan bahwa pedang adalah anugerah. Pedang yang dihadiahkan oleh Lancelot.",
       "Lancelot direferensikan dalam dua kutipannya: \"Jangan tanya kenapa penyihir membawa pedang!\" “Pedang ini adalah hadiah.”",
@@ -5911,6 +5920,7 @@
       "\"Pharsa\" mungkin terinspirasi dari kata Arab untuk \"burung\" atau \"elang\", yang sesuai dengan kemampuan berbasis burung dan terbang Pharsa. Sebagai hero mage dengan pendamping burung yang kuat dan kemampuan melayang di udara, interpretasi ini selaras dengan desain dan keahliannya.",
       "Pharsa adalah nama perempuan yang sangat langka yang sering digunakan oleh komunitas Muslim yang artinya \"Persamaan\"",
       "Dalam beberapa bahasa namanya Fasha yang mungkin merupakan singkatan dari kata Arab Farasha yang berarti \"Kupu-kupu\", melambangkan keindahan, transformasi, dan kebebasan.",
+      "Kulit \"Samba Muse\" Pharsa terinspirasi oleh Samba, sejenis tradisi musik dan tarian Afro-Brasil yang ditandai dengan tanda birama 2/4 dan gerakan yang hidup, biasanya dibawakan dengan musik samba.",
       "Sebagai putri Klan Gagak di Hutan Askati, dia dilahirkan dengan darah yang bermutasi.",
       "Sebelum melakukan revamp, dia sempat dibanned sementara di game Brawl karena skill ultinya memberikan kerugian yang sangat besar kepada musuh karena cooldown, jangkauan, dan damage yang pendek."
     ],
@@ -5928,7 +5938,7 @@
       "relations": [
         "Osana (leluhur)",
         "Verri (pasangan)",
-        "Alice (musuh)"
+        "Alice (Musuh berat)"
       ],
       "powers": [
         "Hancur menjadi kabut dan menyelimuti Verri untuk perjalanan cepat"
@@ -5972,7 +5982,7 @@
       "Phoveus adalah hero ketiga yang diberikan secara gratis selama event 515 (tahun 2021). Yang lainnya adalah Faramis, Luo Yi dan Julian.",
       "Di saluran suara lama, Astaros berbicara dalam bahasa Latin dengan kutipan tertentu.",
       "Dulunya merupakan Hero Magic Damage, namun direvamp menjadi Physical Damage dengan tetap mempertahankan beberapa Magic Damage.",
-      "Phoveus belum mendapatkan skin sejak dirilis pada 11 Mei 2021, sehingga memecahkan rekor waktu terlama seorang hero menerima skin selain skin basic yaitu Faramis (1255 hari) dalam rentang hari pada tanggal 30 Juni 20",
+      "Phoveus belum mendapatkan skin sejak dirilis pada 11 Mei 2021, sehingga memecahkan rekor waktu terlama seorang hero menerima skin selain skin dasar, yaitu Faramis (1255 hari) dalam rentang hari pada tanggal 30 Juni 20. Salah satu lelucon dan meme yang beredar di komunitas Mobile Legends: Bang Bang berkisar pada pemain yang menunggu skin Phoveus baru. Leluconnya adalah Layla, Miya, Zilong, Chou, Lesley dan Hanabi masing-masing mungkin menerima skin ke-100 sebelum Phoveus akhirnya mendapatkan yang baru.",
       "Dulunya ia satu tim dengan pasukan ranger, namun diubah menjadi prajurit tunggal.",
       "Pengisi suara bahasa Inggrisnya, Jordan Reynolds, menikah dengan pengisi suara Valentina, Mara Junot. Di luar MLBB, mereka juga diketahui mengisi suara Adam Warlock dan Storm dari Marvel Rivals."
     ],
@@ -5990,7 +6000,7 @@
       "relations": [
         "Astaro",
         "Tigreal (pendamping)",
-        "Thamuz (musuh)"
+        "Alucard (pendamping)"
       ],
       "powers": []
     }
@@ -6141,9 +6151,8 @@
       "birthday": "29 April",
       "affiliations": [],
       "relations": [
-        "Ruby (pendamping)",
-        "Taring Putih (musuh)",
-        "Chang'e"
+        "Ruby (mentor dan siswa)",
+        "Taring Putih (musuh)"
       ],
       "powers": []
     }
@@ -6182,7 +6191,7 @@
       "relations": [
         "Nenek yang tidak disebutkan namanya (almarhum)",
         "Kakek yang tidak disebutkan namanya (almarhum)",
-        "Roger (pendamping)",
+        "Roger (mentor dan siswa)",
         "Cici (pendamping)",
         "Taring Putih (musuh)"
       ],
@@ -6480,12 +6489,12 @@
     "headings": [],
     "trivia": [
       "Suyou (肃游) adalah nama Cina yang berarti \"khusyuk\" (肃) dan \"wisatawan\" (游).",
+      "Suyou merupakan hero kedua setelah Julian yang tidak memiliki skill Ultimate, karena semua skillnya dapat dibuka di Level 1, ia juga merupakan hero kedua setelah Julian yang memiliki salah satu skillnya yang dapat dinaikkan levelnya hingga Level 5",
       "Konsepnya 'Nuo' didasarkan pada agama pengusiran setan yang populer di Tiongkok. Nuo artinya sumpah atau mengusir roh jahat.",
       "Efek suara permainannya didasarkan pada sampel kehidupan nyata.",
       "3 senjatanya, tombak, bilah ganda, dan busur perang disembunyikan sebagai potongan batu giok di pinggangnya. Dia memakai topeng berbeda untuk senjata berbeda.",
       "3 topengnya yang berbeda dapat dilihat di intro ini dan di dalam game saat dia menggunakan skill holdnya yang berbeda.",
       "Secara teknis, Suyou memiliki 6 keterampilan.",
-      "Suyou adalah pahlawan kedua yang memiliki keterampilan Ultimate level 5, yang pertama adalah Julian.",
       "Meski belum dikonfirmasi secara resmi, namun Suyou diyakini menjadi salah satu hero yang tercipta karena adanya skin kolaborasi anime yang akan datang. Pahlawan lain yang terlibat adalah anggota Forsaken Light— Yin, Melissa, Xavier, dan Julian—untuk kolaborasi Jujutsu Kaisen, serta Lukas, dan Kalea untuk acara kolaborasi Naruto Team 7.",
       "Suyou adalah pahlawan pertama yang memiliki mekanisme tap-casting dan hold-casting.",
       "Minuman favoritnya adalah teh.",
@@ -6770,7 +6779,8 @@
       ],
       "relations": [
         "Raja Lembah Angin (Ayah)",
-        "Valir (teman masa kecil)"
+        "Valir (orang kepercayaan)",
+        "Gord (musuh)"
       ],
       "powers": [
         "Sihir angin"
@@ -6871,7 +6881,7 @@
       "affiliations": [],
       "relations": [
         "Raja Kerajaan Api (Ayah, almarhum)",
-        "Vale (teman masa kecil)",
+        "Vale (saingan)",
         "Gord (mantan mentor)"
       ],
       "powers": []
@@ -7060,8 +7070,8 @@
         "Tuan Klan Tang (ayah angkat)",
         "Yin (kekasih masa kecil)",
         "Baxia, Ling, Zilong (rekan Pejuang Oriental)",
-        "Zetian (pendamping)",
-        "Yu Zhong (mantan teman/musuh)",
+        "Zetian, Akai (pendamping)",
+        "Yu Zhong (teman lama)",
         "Luo Yi (musuh)",
         "Semangat Macan Tangkas"
       ],
@@ -7356,7 +7366,7 @@
         "Pejuang Oriental (bermusuhan)"
       ],
       "relations": [
-        "Luo Yi (pendamping)",
+        "Luo Yi (kaki tangan)",
         "Baxia, Wanwan (teman lama, musuh)",
         "Zilong, Ling, Yin (musuh)"
       ],
@@ -7401,7 +7411,7 @@
       "birthday": "11 Oktober",
       "affiliations": [],
       "relations": [
-        "Zhask (Musuh)"
+        "Zhask (Musuh berat)"
       ],
       "powers": [
         "Kekuatan Bintang",
@@ -7497,7 +7507,7 @@
       "birthday": "4 Juli",
       "affiliations": [],
       "relations": [
-        "Yve (Musuh)"
+        "Yve (Musuh berat)"
       ],
       "powers": [
         "Memanggil Nightmaric Spawn",
@@ -7656,7 +7666,7 @@
         "Baxia, Wanwan (rekan Pejuang Oriental, sekutu)",
         "Yu Zhong, Luo Yi (musuh)",
         "Chang'e (adik angkat)",
-        "Zetian (pendamping)",
+        "Zetian, Akai (pendamping)",
         "Saber [sebagai Duan Meng]",
         "Tuan Longma",
         "Semangat Naga Awan"

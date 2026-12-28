@@ -353,7 +353,7 @@
       ],
       "relations": [
         "Hindi pinangalanang ama (namatay)",
-        "Miya (interes sa pag-ibig)",
+        "Miya (mga kasama)",
         "Granger (mga kaibigan, kasamang miyembro ni Lightborn)",
         "Xavier (mga kasama)",
         "Tigreal, Harith, Fanny, Silvanna (Lightborn co-members)",
@@ -535,7 +535,7 @@
       "relations": [
         "Mila (kaibigan, pinatay ng Simbahan ng Liwanag dahil sa maling pananampalataya)",
         "Cici (kasama)",
-        "Alice (dating kaalyado; kaaway)"
+        "Alice (dating master)"
       ],
       "powers": []
     }
@@ -767,7 +767,8 @@
       "birthday": "Agosto 10",
       "affiliations": [],
       "relations": [
-        "Kalea (kasama)"
+        "Kalea (tagapayo at mag-aaral)",
+        "Kadita (mga kasama)"
       ],
       "powers": [
         "Pinahusay na kamao"
@@ -861,7 +862,8 @@
       ],
       "relations": [
         "Hindi pinangalanang tiyuhin (pinatay ni Bane)",
-        "Atlas, Franco, Freya (mga kaaway)"
+        "Franco (Pangunahing kaaway)",
+        "Atlas, Freya (mga kaaway)"
       ],
       "powers": [
         "Binubuhos ang kanyang talim ng Tidal Energy",
@@ -978,7 +980,7 @@
       "relations": [
         "Mahusay na Dragon (panginoon)",
         "Ling, Wanwan, Zilong (co-Oriental Fighters)",
-        "Zetian (kasama)",
+        "Zetian, Akai (mga kasama)",
         "Yu Zhong (matandang kaibigan/kaaway)",
         "Luo Yi (kaaway)",
         "Lieh",
@@ -1118,7 +1120,7 @@
         "Ang mga Sinaunang (mga ninuno)",
         "Floryn (paglikha/anak na babae)",
         "Lunox, Natan Uranus, Aamon, Gusion, Valentina, Sora(mga kasama)",
-        "Estes, Miya (nakatagpo)",
+        "Estes, Miya (mga kasama)",
         "Kaja (nakatagpo)",
         "Thamuz, Alice (mga kaaway)"
       ],
@@ -1622,7 +1624,7 @@
         "Aamon, Odette, Ruby, Joy, Arlott (mga kasama)",
         "Silvanna (isang beses nakilala)",
         "Dori (confidants)",
-        "Gloo, *Cyclops (mga kapwa gumaganap)"
+        "Gloo, Cyclops (mga kapwa gumaganap)"
       ],
       "powers": []
     }
@@ -1777,7 +1779,9 @@
       "origin": null,
       "birthday": "Enero 30",
       "affiliations": [],
-      "relations": [],
+      "relations": [
+        "Gloo, Cici, Dori (mga kapwa performer)"
+      ],
       "powers": []
     }
   },
@@ -1830,8 +1834,8 @@
     ],
     "headings": [],
     "trivia": [
-      "Siya ay orihinal na tatawaging Collie.",
-      "Si Dori ang pangatlong bayani na na-upgrade ang kanyang Ultimate hanggang level 5, ang pangalawa ay Suyou at ang una ay Julian"
+      "Siya ay orihinal na tatawaging Collie, ngunit ang mga developer ay hindi pa nag-anunsyo ng isang opisyal na dahilan para sa pagpapalit ng pangalan sa Dori. Gayunpaman, malawak na iniuugnay ng komunidad ang pagpapalit ng pangalan sa mga awkward slang konotasyon ng pangalan sa parehong Indonesia at Malaysia. Si Collie ay karaniwang tumutukoy sa isang Scottish herding dog breed. Ang pangalan ay may mga ugat sa mga salitang nauugnay sa mga kahulugan tulad ng \"kapaki-pakinabang,\" \"itim\" o \"karbon,\" at \"batang aso.\" Ginagamit din ito paminsan-minsan bilang isang ibinigay na pangalan o apelyido, na may posibleng koneksyon sa mga Irish at Scottish na anyo gaya ng Colleen (\"babae\") at cuilean (\"pup\"). Ang pangalang ito ay nababagay sa kanyang kalahating tao, kalahating aso na hitsura.",
+      "Ang Dori ay pang-apat na bayani lamang, pagkatapos ng Julian, Suyou, at Hirara, na walang Ultimate Skill, dahil maa-unlock ang lahat ng kanyang kakayahan sa Level 1. Siya rin ang ikatlong bayani, na sinusundan ng Julian at Suyou sa kanyang mga kasanayan, na maaaring mag-upgrade sa Level 1 ng kanyang mga kasanayan."
     ],
     "profile": {
       "fullName": null,
@@ -1841,7 +1845,9 @@
       "age": null,
       "origin": null,
       "birthday": null,
-      "affiliations": [],
+      "affiliations": [
+        "Monastery of Light (dating)"
+      ],
       "relations": [
         "Cici (confidantes)",
         "Gloo, Cyclops (mga kapwa gumaganap)",
@@ -2029,7 +2035,7 @@
         "Mga astrologo ng Agelta"
       ],
       "relations": [
-        "Khufra (dating magkasintahan, mga kaaway)"
+        "Khufra (Pangunahing kaaway)"
       ],
       "powers": [
         "Shield sa pamamagitan ng kapangyarihan ng Starmoon Casket",
@@ -2069,7 +2075,7 @@
         "Miya (nakababatang kapatid na babae)",
         "Gavana",
         "Alice, Balmond (mga kaaway)",
-        "Lunox, Belerick",
+        "Lunox, Belerick, Irithel (mga kasama)",
         "Valentina, Irlan"
       ],
       "powers": [
@@ -2360,7 +2366,8 @@
       ],
       "relations": [
         "Freya (mga kasama)",
-        "Bane, Atlas (mga kaaway)"
+        "Bane (Pangunahing kaaway)",
+        "Atlas (mga kaaway)"
       ],
       "powers": []
     }
@@ -2502,9 +2509,7 @@
         "Skuld (nakatatandang kapatid na babae, hindi alam ang kapalaran)",
         "Franco (mga kasama)",
         "Bane, Atlas (mga kaaway)",
-        "Popol and Kupa (mga kasama)",
-        "Hilda (iniligtas)",
-        "Aurora"
+        "Popol and Kupa, Hilda, Masha, Aurora (mga kasama)"
       ],
       "powers": [
         "Dinadala ang mga nahulog na mandirigma sa Valhalla",
@@ -2538,7 +2543,7 @@
         "Asuras (pagalit)"
       ],
       "relations": [
-        "Martis (kaaway)"
+        "Martis (Pangunahing kaaway)"
       ],
       "powers": [
         "Electrokinesis",
@@ -2600,6 +2605,7 @@
         "Shadow Swamp"
       ],
       "relations": [
+        "Cici, Dori, Cyclops (mga kapwa performer)",
         "Karina",
         "Miya",
         "Eudora"
@@ -2638,7 +2644,7 @@
         "Eudora (katrabaho)",
         "Valir (dating apprentice)",
         "Harley, Lylia (mga mag-aaral)",
-        "Guinevere (posibleng mag-aaral)"
+        "Vale (kaaway)"
       ],
       "powers": [
         "Arcane magic"
@@ -2777,6 +2783,13 @@
       "Ang Guinevere ay opisyal na inilabas noong 2019 Pebrero 21 sa Opisyal na Server at ito ang ika-80 na bayani.",
       "Ang Guinevere ay may isa sa pinakamahabang tagal ng CC chain sa laro na may humigit-kumulang 3.5 segundo hanggang 4 na segundo.",
       "Habang nasa Advanced Server pa rin, 2-3 araw bago ang unang paglabas ng Guinevere, maaari niyang balewalain ang Damage Reduction of Turrets at mahaharap ang malaking pinsala sa Turrets gamit ang Spatial Migration at Violet Requiem. Ngunit ang overpowered bug na ito ay na-patch sa ilang sandali.",
+      "Ang Guinevere ay nasa META nang humigit-kumulang 5 beses.",
+      "Simula noong 2019, 8 buwan matapos siyang ilabas nang si Burst na umaasa ngunit mahina sa mga bayani ng CC ay naging META.",
+      "Ang pangalawang pagkakataon ay noong ang kanyang Passive, Super Magic ay nakakuha ng napakalaking BUFF kung saan Guinevere maaaring maglapat ng mga stack sa mga kalaban at matumba sila sa hangin gamit ang kanyang Ultimate, Violet Requiem (Ang BUFF na ito ay ang pinakakapaki-pakinabang at makabuluhang BUFF na natanggap ni Guinevere).",
+      "Ang pangatlong beses ay noong ang kanyang Skill 2, Spatial Migration ay nakakuha ng BUFF kung saan siya ay magpapatigil sa mga kalaban sa lugar sa paglapag kaagad (Ang BUFF na ito ay nagpatuloy sa kanya sa META ng halos 7 Linggo).",
+      "Ang pang-apat na pagkakataon ay noong ang kanyang Passive, Super Magic ay nakakuha ng isa pang BUFF, na naging dahilan upang mas kaunting oras ang kanyang gagawin para harapin ang kanyang Enhanced Basic Attack na nagpalakas din sa kanyang Sustainability consistency.",
+      "Ang panglima ay kasalukuyang kapag ang kanyang Skill 1, Energy Wave at Violet Requiem ay nakakuha ng malaking damage boost sa mid-late game.",
+      "Sa 5 beses na ito noong nasa META si Guinevere, 3/5 beses siyang naging META bilang Jungler at ang iba ay ginawa siyang META bilang EXP Laner ngunit magaling pa rin siya bilang Jungler. Kahit na wala siya sa META, palagi siyang nananatili sa mga ranking ng A, A/A- hanggang A-. Ang pinakamataas niyang ranggo na nakuha niya ay SS (Maximum) nang ang kanyang Skill 2, Spatial Migration ay nakakuha ng BUFF na nagpapataas ng kanyang Ban Rate sa halos 98%.",
       "Gumagamit ang Guinevere ng dalawang magkaibang uri ng natatanging mahika na tinatawag na Super Magic at Anti-Gravity Magic.",
       "Ayon sa isa sa mga Artist ng VFX na nagtrabaho sa KOF Skill effects ni Guinevere, ang kanyang Spatial Migration (KOF) ay orihinal na nagkaroon ng trail nang siya ay sumugod, gayunpaman; binasura ito dahil sisirain nito ang istilo ng prangkisa ng King of Fighters at hindi talaga bagay sa karakter ni Athena.",
       "Ang pangalang Guinevere ay may mga ugat sa Welsh at hinango sa mga elementong \"gwen\" at \"kailanman\". Ang ibig sabihin ng \"Gwen\" ay \"patas,\" \"maputi,\" o \"pinagpala\" sa Welsh. Madalas itong nauugnay sa kadalisayan, kagandahan, at kabutihan. Ang \"Kailanman\" ay mula sa salitang Welsh na \"hwyfar\", na nangangahulugang \"makinis\" o \"malambot\".",
@@ -2940,7 +2953,7 @@
         "Hayabusa (childhood sweetheart)",
         "Kagura (malapit na kaibigan)",
         "Hanzo (kaaway)",
-        "Hirara (mga kaalyado-naging-kaaway)"
+        "Hirara (mga karibal)"
       ],
       "powers": []
     }
@@ -3034,13 +3047,7 @@
         "Lightborn (Squad)"
       ],
       "relations": [
-        "Nana (kaibigan)",
-        "Silvanna (pinuno ng Lightborn/mga kasama)",
-        "Joy (mga kasama)",
-        "Tigreal, Fanny, Granger (Lightborn co-members)",
-        "Alucard (Savior/Lightborn co-members)",
-        "Claude, Clint (kaalyado)",
-        "Alice, Dyrroth, Thamuz, Balmond, Helcurt (mga kaaway)"
+        "{hi"
       ],
       "powers": [
         "Space at Time Control"
@@ -3354,7 +3361,7 @@
       "relations": [
         "Hanabi (paghanga)",
         "Hanzo (karibal)",
-        "Hayabusa, Kagura (mga kaaway)"
+        "Hayabusa, Kagura (binalewala)"
       ],
       "powers": []
     }
@@ -3716,7 +3723,7 @@
     ],
     "trivia": [
       "Ang pangalang \"Julian\" ay isang pangalang panlalaki na karaniwan sa Europa at Latin America. Ito ay batay sa pangalang Romano na \"Julianus,\" na nagmula sa \"Julius.\"",
-      "Ang Julian ang unang bayani na may level 5 Ultimate skill, ang pangalawa ay Suyou.",
+      "Ang Julian ay ang unang bayani sa laro na walang Ultimate Skill, dahil ang lahat ng kanyang kakayahan ay maaaring i-unlock sa Level 1. Gayunpaman, itinuturing ng maraming manlalaro ang kanyang pinahusay na ikatlong kasanayan bilang kanyang \"Ultimate.\" Si Julian din ang unang bayani sa laro na maaaring mag-upgrade ng isa sa kanyang mga kasanayan hanggang sa Level 5, kung saan si Suyou ang pangalawa.",
       "Sa mga miyembro ng Forsaken Light, si Julian lang ang walang pampromosyong komiks.",
       "Sa mga miyembro ng Forsaken Light, ang Julian lang ang walang cinematic na trailer, isang animated na trailer lang.",
       "Si Julian ay may kapansanan sa pagsasalita tulad ng ilan sa kanyang mga linya ng boses ay naka-pause dito. Ito ay dahil sa trauma ng kanyang pagkabata.",
@@ -3851,7 +3858,7 @@
     "profile": {
       "fullName": null,
       "title": null,
-      "species": "Espiritu",
+      "species": "Umbrella Spirit",
       "gender": "Babae",
       "age": "16",
       "origin": null,
@@ -4143,7 +4150,7 @@
       "affiliations": [],
       "relations": [
         "Khaleed, Moskov (mga kaaway)",
-        "Esmeralda (dating magkasintahan; mga kaaway)"
+        "Esmeralda (Pangunahing kaaway)"
       ],
       "powers": [
         "Katawan na may katangiang parang benda",
@@ -4584,7 +4591,7 @@
       "relations": [
         "Zilong (co-Oriental Fighter, kapwa alagad, karibal)",
         "Baxia, Wanwan (co-Oriental Fighters)",
-        "Zetian (kasama)",
+        "Zetian, Akai (mga kasama)",
         "Yu Zhong, Luo Yi (mga kaaway)",
         "Mahusay na Dragon (panginoon)",
         "Ang Espiritu ng Vermillion Bird"
@@ -4774,7 +4781,7 @@
         "Aamon, Gusion, Valentina (mga kaaway na naging kaalyado)",
         "Uranus (kaalyado/lingkod)",
         "Kaja (nakatagpo)",
-        "Estes, Miya (nakatagpo)",
+        "Estes, Miya (mga kasama)",
         "Alice, Thamuz (mga kaaway)",
         "Natatanging Diyos (Tagapaglikha)",
         "Hindi Pinangalanang Ina (Nanay/Namatay)",
@@ -4861,8 +4868,8 @@
       ],
       "relations": [
         "Mga Sinaunang Cadian (ninuno)",
-        "Yu Zhong (kasama)",
-        "Baxia, Ling, Wanwan, Zilong Oriental Fighters (mga kaaway)"
+        "Yu Zhong (kasabwat)",
+        "Baxia, Ling, Wanwan, Zilong (mga kaaway)"
       ],
       "powers": [
         "Lumilikha ng sigil sa pagitan ng Yin at Yang"
@@ -4908,7 +4915,7 @@
       "relations": [
         "Dark Mages (mga magulang)",
         "Dilim (alaga)",
-        "Eudora (guro)",
+        "Eudora, Gord (mga guro)",
         "Harley (kamag-aral)"
       ],
       "powers": []
@@ -5352,7 +5359,7 @@
       ],
       "relations": [
         "Estes (nakatatandang kapatid)",
-        "Alucard (interes sa pag-ibig)",
+        "Alucard (mga kasama)",
         "Alice, Balmond (mga kaaway)",
         "Irithel, Belerick, Lunox (mga kasama)"
       ],
@@ -5499,7 +5506,8 @@
         "Monasteryo ng Liwanag"
       ],
       "relations": [
-        "Tigreal (kasama)"
+        "Tigreal (Gulong Kasaysayan)",
+        "Alucard (dating partner)"
       ],
       "powers": [
         "Invisibility"
@@ -5727,7 +5735,7 @@
       "relations": [
         "Hindi pinangalanang ina (hindi alam ang kapalaran)",
         "Layla (mag-aaral)",
-        "Diggie (kasama)"
+        "Diggie (katrabaho)"
       ],
       "powers": [
         "Pagmamanipula ng Astral Sphere"
@@ -5810,8 +5818,9 @@
     "headings": [],
     "trivia": [
       "Ang buong pangalan ni Odette ay Princess Odette Alvin.",
+      "Ang Odette ay isang pambabaeng French na ibinigay na pangalan na karaniwang nangangahulugang \"mayaman\" o \"maunlad\"",
       "Ang sword Odette carry ay ginagamit bilang focus para sa kanyang mga spells. Hindi niya ginagamit ang espada sa karaniwang paraan.",
-      "Mula nang itatag ni Gaius ang imperyo, hindi nagbago ang namumunong dinastiya ng Monian, dahil ang Silvanna ay direktang inapo ni Gaius. Nangangahulugan ito na ang Odette at Silvanna at Dyrroth ay may iisang ninuno.",
+      "Mula nang itatag ni Gaius ang imperyo, hindi nagbago ang namumunong dinastiya ng Monian, dahil ang Silvanna ay direktang inapo ni Gaius. Nangangahulugan ito na ang Odette, Silvanna at Dyrroth ay may iisang ninuno.",
       "Ang katotohanang hindi nagbago ang naghaharing dinastiya ay nagpapakita sa atin ng koneksyon nito kay Vexana, na isa ring prinsesa ng Monian Empire.",
       "Ito ay nagpapahiwatig sa isa sa kanyang mga quote na ang espada ay isang regalo. Ang espadang iniregalo ni Lancelot.",
       "Ang Lancelot ay tinutukoy sa dalawa sa kanyang mga quote: \"Huwag mo akong tanungin kung bakit may dalang espada ang isang salamangkero!\" \"Ang espadang ito ay isang regalo.\"",
@@ -5911,6 +5920,7 @@
       "Ang \"Pharsa\" ay maaaring inspirasyon ng salitang Arabic para sa \"ibon\" o \"agila,\" na umaangkop sa mga kakayahan ng avian at flight-based na kakayahan ni Pharsa. Bilang isang bayani ng salamangkero na may makapangyarihang kasamang ibon at kakayahang pumailanglang sa himpapawid, ang interpretasyong ito ay naaayon nang husto sa kanyang disenyo at skillset.",
       "Ang Pharsa ay isang napakabihirang pangalan ng babae na kadalasang ginagamit ng komunidad ng Muslim na nangangahulugang \"Equitation\"",
       "Sa ilang mga wika ang kanyang pangalan ay Fasha na maaaring isang abbreviation para sa salitang Arabe na Farasha na nangangahulugang \"Paruparo\", na sumisimbolo sa kagandahan, pagbabago, at kalayaan.",
+      "Ang balat ng \"Samba Muse\" ni Pharsa ay hango sa Samba, isang uri ng Afro-Brazilian na musika at tradisyon ng sayaw na nailalarawan sa pamamagitan ng 2/4 time signature at masiglang paggalaw, na karaniwang ginagawa sa samba music.",
       "Bilang prinsesa ng Crow Clan ng Askati Forest, ipinanganak siyang may mutated blood.",
       "Bago ang kanyang revamp, pansamantala siyang pinagbawalan sa mga larong Brawl dahil ang kanyang ultimate skill ay nagbigay ng malaking disadvantage sa kanyang mga kaaway dahil sa maikling cooldown, range, at damage nito."
     ],
@@ -5928,7 +5938,7 @@
       "relations": [
         "Osana (ninuno)",
         "Verri (asawa)",
-        "Alice (kaaway)"
+        "Alice (Pangunahing kaaway)"
       ],
       "powers": [
         "Nawasak sa isang ambon at bumabalot sa paligid ng Verri para sa mabilis na paglalakbay"
@@ -5972,7 +5982,7 @@
       "Ang Phoveus ay ang ikatlong bayani na ibibigay nang libre sa panahon ng 515 na kaganapan (ng 2021). Ang iba pa ay Faramis, Luo Yi at Julian.",
       "Sa mga lumang voiceline, nagsasalita si Astaros sa Latin sa ilang partikular na quote.",
       "Dati siyang Magic Damage Hero, ngunit na-revamp sa Physical Damage habang nananatili pa rin ang ilang Magic Damage.",
-      "Hindi nakatanggap ng skin si Phoveus mula nang ilabas siya noong Mayo 11, 2021, kaya sinira ang rekord sa pinakamahabang panahon para sa isang bayani na makatanggap ng skin maliban sa pangunahing skin, na Faramis (1255 araw) sa loob ng mga araw sa 30 Hunyo 20",
+      "Si Phoveus ay hindi nakatanggap ng skin mula noong siya ay ilabas noong 11 May 2021, kaya sinira ang rekord para sa pinakamatagal na panahon para sa isang bayani na makatanggap ng skin maliban sa basic na skin, na Faramis (1255 araw) sa loob ng ilang araw noong 30 Hunyo 20. Isa sa mga tumatakbong biro at meme sa Mobile Legends: Bang Bang na komunidad ay umiikot sa mga bagong manlalarong naghihintay ng skin sa Phove na komunidad ng Bang Bang. Ang biro ay maaaring matanggap nina Layla, Miya, Zilong, Chou, Lesley at Hanabi ang kanilang ika-100 na balat bago tuluyang makakuha ng bago si Phoveus.",
       "Dati siyang nakikipagtambal sa ranger squad, ngunit binago upang maging isang nag-iisang mandirigma.",
       "Ang kanyang English voice actor, si Jordan Reynolds, ay kasal sa voice actress ni Valentina na si Mara Junot. Sa labas ng MLBB, kilala rin sila bilang boses ni Adam Warlock at Storm mula sa Marvel Rivals."
     ],
@@ -5990,7 +6000,7 @@
       "relations": [
         "Astaros",
         "Tigreal (kasama)",
-        "Thamuz (kaaway)"
+        "Alucard (kasama)"
       ],
       "powers": []
     }
@@ -6141,9 +6151,8 @@
       "birthday": "Abril 29",
       "affiliations": [],
       "relations": [
-        "Ruby (kasama)",
-        "Whitefang (kaaway)",
-        "Chang'e"
+        "Ruby (tagapayo at mag-aaral)",
+        "Whitefang (kaaway)"
       ],
       "powers": []
     }
@@ -6182,7 +6191,7 @@
       "relations": [
         "Hindi pinangalanang lola (namatay)",
         "Hindi pinangalanang lolo (namatay)",
-        "Roger (mga kasama)",
+        "Roger (tagapayo at mag-aaral)",
         "Cici (mga kasama)",
         "Whitefang (kaaway)"
       ],
@@ -6480,12 +6489,12 @@
     "headings": [],
     "trivia": [
       "Ang Suyou (肃游) ay isang Chinese na pangalan na nangangahulugang \"solemne\" (肃) at \"manlalakbay\" (游).",
+      "Ang Suyou ay ang pangalawang bayani pagkatapos ng Julian na walang Ultimate skill, dahil ang lahat ng kanyang mga kasanayan ay maaaring i-unlock sa Level 1, siya rin ang pangalawang bayani pagkatapos ng Julian na magkaroon ng isa sa kanyang mga kasanayan na maaaring i-level up sa Level 5",
       "Ang kanyang konsepto na 'Nuo' ay batay sa popular na relihiyong exorcism ng Tsino. Ang ibig sabihin ng Nuo ay panunumpa o pagpapaalis ng masasamang espiritu.",
       "Ang kanyang mga sound effect ng laro ay batay sa mga sample ng totoong buhay.",
       "Ang kanyang 3 weapons halberd, dual blades, at war bow ay pinananatiling nakatago bilang mga piraso ng jade sa kanyang baywang. Nagsusuot siya ng ibang maskara para sa iba't ibang sandata.",
       "Ang kanyang 3 iba't ibang maskara ay makikita sa intro na ito at sa laro kapag ginamit niya ang kanyang iba't ibang kasanayan sa paghawak.",
       "Sa teknikal, ang Suyou ay may 6 na kasanayan.",
-      "Ang Suyou ay ang pangalawang bayani na may level 5 Ultimate skill, ang una ay Julian.",
       "Bagama't hindi pa ito opisyal na nakumpirma, pinaniniwalaan si Suyou na isa sa mga bayani na nilikha dahil sa paparating na skin ng collaboration ng anime. Ang iba pang mga bayani na kasangkot ay mga miyembro ng Forsaken Light— Yin, Melissa, Xavier, at Julian—para sa Jujutsu Kaisen collaboration, gayundin sa Lukas, at Kalea para sa Naruto Team 7 collaboration event.",
       "Si Suyou ang unang bayani na nagkaroon ng tap-casting at hold-casting mechanic.",
       "Ang paborito niyang inumin ay tsaa.",
@@ -6770,7 +6779,8 @@
       ],
       "relations": [
         "Hari ng Lambak ng Hangin (Ama)",
-        "Valir (kaibigan noong bata pa)"
+        "Valir (confidants)",
+        "Gord (kaaway)"
       ],
       "powers": [
         "Salamangka ng hangin"
@@ -6871,7 +6881,7 @@
       "affiliations": [],
       "relations": [
         "Hari ng Kaharian ng Apoy (Ama, namatay)",
-        "Vale (kaibigan noong bata pa)",
+        "Vale (mga karibal)",
         "Gord (dating tagapagturo)"
       ],
       "powers": []
@@ -7060,8 +7070,8 @@
         "Master ng Tang Clan (foster father)",
         "Yin (childhood sweetheart)",
         "Baxia, Ling, Zilong (co-Oriental Fighters)",
-        "Zetian (kasama)",
-        "Yu Zhong (dating kaibigan/kaaway)",
+        "Zetian, Akai (mga kasama)",
+        "Yu Zhong (dating kaibigan)",
         "Luo Yi (kaaway)",
         "Ang Espiritu ng Agile Tiger"
       ],
@@ -7356,7 +7366,7 @@
         "Mga Manlalaban sa Oriental (kaaway)"
       ],
       "relations": [
-        "Luo Yi (kasama)",
+        "Luo Yi (kasabwat)",
         "Baxia, Wanwan (matandang kaibigan, mga kaaway)",
         "Zilong, Ling, Yin (mga kaaway)"
       ],
@@ -7401,7 +7411,7 @@
       "birthday": "Oktubre 11",
       "affiliations": [],
       "relations": [
-        "Zhask (Kaaway)"
+        "Zhask (Pangunahing kaaway)"
       ],
       "powers": [
         "Kapangyarihan ng mga Bituin",
@@ -7497,7 +7507,7 @@
       "birthday": "Hulyo 4",
       "affiliations": [],
       "relations": [
-        "Yve (Kaaway)"
+        "Yve (Pangunahing kaaway)"
       ],
       "powers": [
         "Ipinatawag ang Nightmaric Spawn",
@@ -7656,7 +7666,7 @@
         "Baxia, Wanwan (co-Oriental Fighters, kapanalig)",
         "Yu Zhong, Luo Yi (mga kaaway)",
         "Chang'e (ampon na nakababatang kapatid na babae)",
-        "Zetian (mga kasama)",
+        "Zetian, Akai (mga kasama)",
         "Saber [bilang Duan Meng]",
         "Master Longma",
         "Ang Espiritu ng Cloud Dragon"

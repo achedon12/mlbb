@@ -353,7 +353,7 @@
       ],
       "relations": [
         "Padre anónimo (fallecido)",
-        "Miya (interés amoroso)",
+        "Miya (compañeros)",
         "Granger (amigos, co-miembro de Lightborn)",
         "Xavier (compañeros)",
         "Tigreal, Harith, Fanny, Silvanna (co-miembros de Lightborn)",
@@ -535,7 +535,7 @@
       "relations": [
         "Mila (amiga, ejecutada por la Iglesia de la Luz por herejía)",
         "Cici (compañero)",
-        "Alice (antiguo aliado; enemigo)"
+        "Alice (antiguo maestro)"
       ],
       "powers": []
     }
@@ -767,7 +767,8 @@
       "birthday": "10 de agosto",
       "affiliations": [],
       "relations": [
-        "Kalea (compañero)"
+        "Kalea (mentor y alumno)",
+        "Kadita (compañeros)"
       ],
       "powers": [
         "Puños mejorados"
@@ -861,7 +862,8 @@
       ],
       "relations": [
         "Tío anónimo (asesinado por Bane)",
-        "Atlas, Franco, Freya (enemigos)"
+        "Franco (Archienemigo)",
+        "Atlas, Freya (enemigos)"
       ],
       "powers": [
         "Infunde su espada con energía de marea.",
@@ -978,7 +980,7 @@
       "relations": [
         "Gran Dragón (maestro)",
         "Ling, Wanwan, Zilong (luchadores co-orientales)",
-        "Zetian (compañero)",
+        "Zetian, Akai (compañeros)",
         "Yu Zhong (viejo amigo/enemigo)",
         "Luo Yi (enemigo)",
         "mentira",
@@ -1118,7 +1120,7 @@
         "Los Antiguos (antepasados)",
         "Floryn (creación/hija)",
         "Lunox, Natan Uranus, Aamon, Gusion, Valentina, Sora(compañeros)",
-        "Estes, Miya (encontrado)",
+        "Estes, Miya (compañeros)",
         "Kaja (encontrado)",
         "Thamuz, Alice (enemigos)"
       ],
@@ -1622,7 +1624,7 @@
         "Aamon, Odette, Ruby, Joy, Arlott (compañeros)",
         "Silvanna (se reunió una vez)",
         "Dori (confidentes)",
-        "Gloo, *Cyclops (compañeros intérpretes)"
+        "Gloo, Cyclops (compañeros intérpretes)"
       ],
       "powers": []
     }
@@ -1777,7 +1779,9 @@
       "origin": null,
       "birthday": "30 de enero",
       "affiliations": [],
-      "relations": [],
+      "relations": [
+        "Gloo, Cici, Dori (compañeros intérpretes)"
+      ],
       "powers": []
     }
   },
@@ -1830,8 +1834,8 @@
     ],
     "headings": [],
     "trivia": [
-      "Originalmente iba a llamarse Collie.",
-      "Dori fue el tercer héroe en mejorar su Ultimate hasta el nivel 5, siendo el segundo Suyou y el primero Julian."
+      "Originalmente iba a llamarse Collie, pero los desarrolladores aún no han anunciado el motivo oficial del cambio de nombre a Dori. Sin embargo, la comunidad atribuye ampliamente el cambio de nombre a las incómodas connotaciones de jerga del nombre tanto en Indonesia como en Malasia. Collie se refiere más comúnmente a una raza de perro pastor escocés. El nombre tiene sus raíces en palabras asociadas con significados como \"útil\", \"negro\" o \"carbón\" y \"perro joven\". También se utiliza ocasionalmente como nombre de pila o apellido, con posibles conexiones con formas irlandesas y escocesas como Colleen (\"niña\") y cuilean (\"cachorro\"). Este nombre se habría adaptado a su apariencia mitad humana, mitad perro.",
+      "Dori es solo el cuarto héroe, después de Julian, Suyou y Hirara, que no tiene una habilidad definitiva, ya que todas sus habilidades se pueden desbloquear en el nivel 1. También es el tercer héroe, después de Julian y Suyou, que puede mejorar una de sus habilidades hasta el nivel 5."
     ],
     "profile": {
       "fullName": null,
@@ -1841,7 +1845,9 @@
       "age": null,
       "origin": null,
       "birthday": null,
-      "affiliations": [],
+      "affiliations": [
+        "Monasterio de la Luz (anteriormente)"
+      ],
       "relations": [
         "Cici (confidentes)",
         "Gloo, Cyclops (compañeros intérpretes)",
@@ -2029,7 +2035,7 @@
         "Astrólogos de Agelt"
       ],
       "relations": [
-        "Khufra (antiguo amante, enemigos)"
+        "Khufra (Archienemigo)"
       ],
       "powers": [
         "Escudo a través del poder del Starmoon Casket",
@@ -2069,7 +2075,7 @@
         "Miya (hermana menor)",
         "Gavana",
         "Alice, Balmond (enemigos)",
-        "Lunox, Belerick",
+        "Lunox, Belerick, Irithel (compañeros)",
         "Valentina, Irlanda"
       ],
       "powers": [
@@ -2360,7 +2366,8 @@
       ],
       "relations": [
         "Freya (compañeros)",
-        "Bane, Atlas (enemigos)"
+        "Bane (Archienemigo)",
+        "Atlas (enemigos)"
       ],
       "powers": []
     }
@@ -2502,9 +2509,7 @@
         "Skuld (hermana mayor, destino desconocido)",
         "Franco (compañeros)",
         "Bane, Atlas (enemigos)",
-        "Popol and Kupa (compañeros)",
-        "Hilda (rescatado)",
-        "Aurora"
+        "Popol and Kupa, Hilda, Masha, Aurora (compañeros)"
       ],
       "powers": [
         "Llevando guerreros caídos al Valhalla",
@@ -2538,7 +2543,7 @@
         "Asuras (hostiles)"
       ],
       "relations": [
-        "Martis (enemigo)"
+        "Martis (Archienemigo)"
       ],
       "powers": [
         "electroquinesis",
@@ -2600,6 +2605,7 @@
         "Pantano de las Sombras"
       ],
       "relations": [
+        "Cici, Dori, Cyclops (compañeros intérpretes)",
         "Karina",
         "Miya",
         "Eudora"
@@ -2638,7 +2644,7 @@
         "Eudora (colega)",
         "Valir (ex-aprendiz)",
         "Harley, Lylia (estudiantes)",
-        "Guinevere (posible estudiante)"
+        "Vale (enemigo)"
       ],
       "powers": [
         "magia arcana"
@@ -2777,6 +2783,13 @@
       "Guinevere se lanzó oficialmente el 21 de febrero de 2019 en el servidor oficial y es el héroe número 80.",
       "Guinevere tiene una de las cadenas de CC de mayor duración del juego, con aproximadamente 3,5 segundos a 4 segundos.",
       "Mientras todavía estaba en el Servidor Avanzado, 2 o 3 días antes del lanzamiento inicial de Guinevere, podía ignorar la Reducción de Daño de las Torretas y causar un daño masivo a las Torretas con Migración Espacial y Réquiem Violeta. Pero este error dominado fue corregido poco después.",
+      "Guinevere estuvo en META aproximadamente 5 veces.",
+      "A partir de 2019, 8 meses después de su lanzamiento, cuando Burst, que dependía pero era débil de los héroes CC, se convirtió en META.",
+      "La segunda vez fue cuando su Súper Magia Pasiva obtuvo una BUFF enorme donde Guinevere podía aplicar acumulaciones a los enemigos y lanzarlos por el aire con su Ultimate, Violet Requiem (esta BUFF fue la BUFF más útil y significativa que Guinevere haya recibido).",
+      "La tercera vez fue cuando su Habilidad 2, Migración espacial obtuvo una MEJORA que aturdía a los enemigos en el área al aterrizar inmediatamente (Esta MEJORA la hizo permanecer en META durante casi 7 semanas).",
+      "La cuarta vez fue cuando su Súper Magia Pasiva obtuvo otra MEJORA, lo que le tomó menos tiempo para lidiar con su Ataque Básico Mejorado, lo que también aumentó su consistencia de Sostenibilidad.",
+      "El quinto es actualmente cuando su Habilidad 1, Energy Wave y Violet Requiem obtuvieron un aumento de daño masivo a mitad del juego.",
+      "En estas 5 veces cuando Guinevere estuvo en META, ella fue META como Jungler 3/5 veces y el resto la convirtió en META como EXP Laner pero aún así era genial como Jungler. Incluso cuando no estaba en META, se mantuvo constantemente en las clasificaciones de A, A/A- a A-. Su clasificación más alta que jamás haya obtenido fue SS (Máximo) cuando su Habilidad 2, Migración espacial obtuvo una MEJORACIÓN que disparó su tasa de prohibición a casi el 98%.",
       "Guinevere utiliza dos tipos diferentes de magia única llamada Super Magic y Anti-Gravity Magic.",
       "Sin embargo, según uno de los artistas de efectos visuales que trabajó en los efectos de las habilidades KOF de Guinevere, su migración espacial (KOF) originalmente tenía un rastro cuando se lanza; fue descartado porque destruiría el estilo de la franquicia King of Fighters y realmente no encajaba con el personaje de Athena.",
       "El nombre Guinevere tiene sus raíces en galés y se deriva de los elementos \"gwen\" y \"ever\". \"Gwen\" significa \"bella\", \"blanca\" o \"bendita\" en galés. A menudo se asocia con la pureza, la belleza y la bondad. \"Ever\" proviene de la palabra galesa \"hwyfar\", que significa \"suave\" o \"suave\".",
@@ -2940,7 +2953,7 @@
         "Hayabusa (novio de la infancia)",
         "Kagura (amigo cercano)",
         "Hanzo (enemigo)",
-        "Hirara (aliados convertidos en enemigos)"
+        "Hirara (rivales)"
       ],
       "powers": []
     }
@@ -3034,13 +3047,7 @@
         "Lightborn (escuadrón)"
       ],
       "relations": [
-        "Nana (amigo)",
-        "Silvanna (líder de Lightborn/compañeros)",
-        "Joy (compañeros)",
-        "Tigreal, Fanny, Granger (co-miembros de Lightborn)",
-        "Alucard (co-miembros de Salvador/Lightborn)",
-        "Claude, Clint (aliados)",
-        "Alice, Dyrroth, Thamuz, Balmond, Helcurt (enemigos)"
+        "{Hola"
       ],
       "powers": [
         "Control de espacio y tiempo"
@@ -3354,7 +3361,7 @@
       "relations": [
         "Hanabi (admiración)",
         "Hanzo (rival)",
-        "Hayabusa, Kagura (enemigos)"
+        "Hayabusa, Kagura (ignorado)"
       ],
       "powers": []
     }
@@ -3716,7 +3723,7 @@
     ],
     "trivia": [
       "El nombre \"Julian\" es un nombre masculino común en Europa y América Latina. Se basa en el nombre romano \"Julianus\", que se deriva de \"Julius\".",
-      "Julian es el primer héroe en tener una habilidad definitiva de nivel 5, siendo el segundo Suyou.",
+      "Julian es el primer héroe del juego que no tiene una habilidad definitiva, ya que todas sus habilidades se pueden desbloquear en el nivel 1. Sin embargo, muchos jugadores consideran que su tercera habilidad mejorada es su \"definitiva\". Julian también es el primer héroe del juego que puede mejorar una de sus habilidades hasta el nivel 5, siendo Suyou el segundo.",
       "De los miembros de Forsaken Light, Julian es el único que no tiene cómic promocional.",
       "De los miembros de Forsaken Light, Julian es el único que no tiene avance cinematográfico, solo un avance animado.",
       "Julian tiene un trastorno del habla, ya que algunas de sus líneas de voz tienen pausas. Esto se debe a su trauma infantil.",
@@ -3851,7 +3858,7 @@
     "profile": {
       "fullName": null,
       "title": null,
-      "species": "Espíritu",
+      "species": "Espíritu paraguas",
       "gender": "Mujer",
       "age": "16",
       "origin": null,
@@ -4143,7 +4150,7 @@
       "affiliations": [],
       "relations": [
         "Khaleed, Moskov (enemigos)",
-        "Esmeralda (antiguo amante; enemigos)"
+        "Esmeralda (Archienemigo)"
       ],
       "powers": [
         "Cuerpo que tiene propiedades similares a las de un vendaje.",
@@ -4584,7 +4591,7 @@
       "relations": [
         "Zilong (co-Luchador Oriental, compañero discípulo, rival)",
         "Baxia, Wanwan (luchadores co-orientales)",
-        "Zetian (compañero)",
+        "Zetian, Akai (compañeros)",
         "Yu Zhong, Luo Yi (enemigos)",
         "Gran Dragón (maestro)",
         "El espíritu del pájaro bermellón"
@@ -4774,7 +4781,7 @@
         "Aamon, Gusion, Valentina (enemigos convertidos en aliados)",
         "Uranus (aliado/sirviente)",
         "Kaja (encontrado)",
-        "Estes, Miya (encontrado)",
+        "Estes, Miya (compañeros)",
         "Alice, Thamuz (enemigos)",
         "Dios único (Creador)",
         "Madre anónima (Madre/fallecida)",
@@ -4861,8 +4868,8 @@
       ],
       "relations": [
         "Antiguos cadianos (antepasado)",
-        "Yu Zhong (compañero)",
-        "Baxia, Ling, Wanwan, Zilong Luchadores orientales (enemigos)"
+        "Yu Zhong (cómplice)",
+        "Baxia, Ling, Wanwan, Zilong (enemigos)"
       ],
       "powers": [
         "Crea un sigilo entre Yin y Yang"
@@ -4908,7 +4915,7 @@
       "relations": [
         "Magos Oscuros (padres)",
         "Penumbra (mascota)",
-        "Eudora (maestro)",
+        "Eudora, Gord (profesores)",
         "Harley (compañero de clase)"
       ],
       "powers": []
@@ -5352,7 +5359,7 @@
       ],
       "relations": [
         "Estes (hermano mayor)",
-        "Alucard (interés amoroso)",
+        "Alucard (compañeros)",
         "Alice, Balmond (enemigos)",
         "Irithel, Belerick, Lunox (compañeros)"
       ],
@@ -5499,7 +5506,8 @@
         "Monasterio de la Luz"
       ],
       "relations": [
-        "Tigreal (compañero)"
+        "Tigreal (Historia enredada)",
+        "Alucard (ex pareja)"
       ],
       "powers": [
         "Invisibilidad"
@@ -5727,7 +5735,7 @@
       "relations": [
         "Madre anónima (destino desconocido)",
         "Layla (estudiante)",
-        "Diggie (compañero)"
+        "Diggie (colega)"
       ],
       "powers": [
         "Manipulación de la esfera astral"
@@ -5810,6 +5818,7 @@
     "headings": [],
     "trivia": [
       "El nombre completo de Odette es Princesa Odette Alvin.",
+      "Odette es un nombre femenino francés que generalmente significa \"rico\" o \"próspero\"",
       "La espada que lleva Odette se usa como foco para sus hechizos. Ella no usa la espada por medios convencionales.",
       "Desde la fundación del imperio por Cayo, la dinastía moniana gobernante nunca ha cambiado, ya que Silvanna es descendiente directo de Cayo. Esto significa que Odette, Silvanna y Dyrroth tienen un ancestro común.",
       "El hecho de que la dinastía gobernante nunca haya cambiado nos muestra su conexión con Vexana, quien también fue una princesa del Imperio Monian.",
@@ -5911,6 +5920,7 @@
       "\"Pharsa\" podría estar inspirado en la palabra árabe para \"pájaro\" o \"águila\", que se ajusta a las habilidades aviares y de vuelo de Pharsa. Como héroe mago con un poderoso pájaro compañero y la capacidad de volar por el aire, esta interpretación se alinea bien con su diseño y conjunto de habilidades.",
       "Pharsa es un nombre femenino muy raro que la comunidad musulmana utiliza a menudo y que significa \"Equitación\".",
       "En algunos idiomas su nombre es Fasha, que puede ser una abreviatura de la palabra árabe Farasha que significa \"Mariposa\", que simboliza belleza, transformación y libertad.",
+      "El aspecto \"Samba Muse\" de Pharsa está inspirado en la samba, un tipo de música y danza tradicional afrobrasileña caracterizada por un compás de 2/4 y movimientos animados, típicamente interpretados con música de samba.",
       "Como princesa del Clan Cuervo del Bosque Askati, nació con sangre mutada.",
       "Antes de su renovación, fue prohibida temporalmente en los juegos de Brawl ya que su habilidad máxima daba una gran desventaja a sus enemigos debido a su corto tiempo de reutilización, alcance y daño."
     ],
@@ -5928,7 +5938,7 @@
       "relations": [
         "Osana (ancestro)",
         "Verri (cónyuge)",
-        "Alice (enemigo)"
+        "Alice (Archienemigo)"
       ],
       "powers": [
         "Se desintegra en una niebla y envuelve a Verri para un viaje rápido."
@@ -5972,7 +5982,7 @@
       "Phoveus es el tercer héroe que se entrega gratis durante el evento 515 (de 2021). Los otros son Faramis, Luo Yi y Julian.",
       "En las líneas de voz antiguas, Astaros habla en latín sobre ciertas citas.",
       "Solía ​​ser un héroe de daño mágico, pero fue renovado a daño físico y al mismo tiempo conservaba algo de daño mágico.",
-      "Phoveus no ha recibido ningún aspecto desde su lanzamiento el 11 de mayo de 2021, por lo que batió el récord de mayor tiempo para que un héroe reciba un aspecto distinto del básico, que es Faramis (1255 días) en un lapso de días al 30 de junio de 2021.",
+      "Phoveus no ha recibido un aspecto desde su lanzamiento el 11 de mayo de 2021, por lo que rompe el récord de mayor tiempo para que un héroe reciba un aspecto distinto del básico, que es Faramis (1255 días) en un lapso de días el 30 de junio de 20. Uno de los chistes y memes recurrentes en la comunidad Mobile Legends: Bang Bang gira en torno a los jugadores que esperan un nuevo Phoveus. piel. La broma es que Layla, Miya, Zilong, Chou, Lesley y Hanabi podrían recibir cada uno su aspecto número 100 antes de que Phoveus finalmente obtenga uno nuevo.",
       "Solía ​​formar equipo con el escuadrón de guardabosques, pero fue renovado para convertirse en un guerrero solitario.",
       "Su actor de doblaje en inglés, Jordan Reynolds, está casado con la actriz de doblaje de Valentina, Mara Junot. Fuera de MLBB, también son conocidos por expresar a Adam Warlock y Storm de Marvel Rivals."
     ],
@@ -5990,7 +6000,7 @@
       "relations": [
         "Astarós",
         "Tigreal (compañero)",
-        "Thamuz (enemigo)"
+        "Alucard (compañero)"
       ],
       "powers": []
     }
@@ -6141,9 +6151,8 @@
       "birthday": "29 de abril",
       "affiliations": [],
       "relations": [
-        "Ruby (compañero)",
-        "Colmillo Blanco (enemigo)",
-        "Chang'e"
+        "Ruby (mentor y alumno)",
+        "Colmillo Blanco (enemigo)"
       ],
       "powers": []
     }
@@ -6182,7 +6191,7 @@
       "relations": [
         "Abuela anónima (fallecida)",
         "Abuelo anónimo (fallecido)",
-        "Roger (compañeros)",
+        "Roger (mentor y alumno)",
         "Cici (compañeros)",
         "Colmillo Blanco (enemigo)"
       ],
@@ -6480,12 +6489,12 @@
     "headings": [],
     "trivia": [
       "Suyou (肃游) es un nombre chino que significa \"solemne\" (肃) y \"viajero\" (游).",
+      "Suyou es el segundo héroe después de Julian que no tiene una habilidad definitiva, ya que todas sus habilidades se pueden desbloquear en el nivel 1. También es el segundo héroe después de Julian que tiene una de sus habilidades que se puede subir de nivel hasta el nivel 5.",
       "Su concepto 'Nuo' se basa en la religión del exorcismo popular chino. Nuo significa juramento o expulsión de los espíritus malignos.",
       "Los efectos de sonido de sus juegos se basan en muestras de la vida real.",
       "Sus 3 armas, alabarda, espadas dobles y arco de guerra, se mantienen ocultas como piezas de jade en su cintura. Lleva una máscara diferente para cada arma.",
       "Sus 3 máscaras diferentes se pueden ver en esta introducción y en el juego cuando usa sus diferentes habilidades de agarre.",
       "Técnicamente, Suyou tiene 6 habilidades.",
-      "Suyou es el segundo héroe que tiene una habilidad definitiva de nivel 5, siendo el primero Julian.",
       "Aunque no se ha confirmado oficialmente, se cree que Suyou es uno de los héroes creados debido a una próxima colaboración de anime. Los otros héroes involucrados son miembros de Forsaken Light (Yin, Melissa, Xavier y Julian) para la colaboración de Jujutsu Kaisen, así como Lukas y Kalea para el evento de colaboración Naruto Team 7.",
       "Suyou es el primer héroe que tiene la mecánica de tocar y mantener.",
       "Su bebida favorita es el té.",
@@ -6770,7 +6779,8 @@
       ],
       "relations": [
         "Rey del Valle de los Vientos (Padre)",
-        "Valir (amigo de la infancia)"
+        "Valir (confidentes)",
+        "Gord (enemigo)"
       ],
       "powers": [
         "magia del viento"
@@ -6871,7 +6881,7 @@
       "affiliations": [],
       "relations": [
         "Rey del Reino del Fuego (Padre, fallecido)",
-        "Vale (amigo de la infancia)",
+        "Vale (rivales)",
         "Gord (ex-mentor)"
       ],
       "powers": []
@@ -7060,8 +7070,8 @@
         "Maestro del Clan Tang (padre adoptivo)",
         "Yin (novio de la infancia)",
         "Baxia, Ling, Zilong (luchadores co-orientales)",
-        "Zetian (compañero)",
-        "Yu Zhong (antiguo amigo/enemigo)",
+        "Zetian, Akai (compañeros)",
+        "Yu Zhong (amigo anterior)",
         "Luo Yi (enemigo)",
         "El espíritu del tigre ágil"
       ],
@@ -7356,7 +7366,7 @@
         "Luchadores orientales (hostiles)"
       ],
       "relations": [
-        "Luo Yi (compañero)",
+        "Luo Yi (cómplice)",
         "Baxia, Wanwan (viejo amigo, enemigos)",
         "Zilong, Ling, Yin (enemigos)"
       ],
@@ -7401,7 +7411,7 @@
       "birthday": "11 de octubre",
       "affiliations": [],
       "relations": [
-        "Zhask (enemigo)"
+        "Zhask (Archienemigo)"
       ],
       "powers": [
         "El poder de las estrellas",
@@ -7497,7 +7507,7 @@
       "birthday": "4 de julio",
       "affiliations": [],
       "relations": [
-        "Yve (enemigo)"
+        "Yve (Archienemigo)"
       ],
       "powers": [
         "Invoca engendros de pesadilla",
@@ -7656,7 +7666,7 @@
         "Baxia, Wanwan (luchadores co-orientales, aliado)",
         "Yu Zhong, Luo Yi (enemigos)",
         "Chang'e (hermana menor adoptiva)",
-        "Zetian (compañeros)",
+        "Zetian, Akai (compañeros)",
         "Saber [como Duan Meng]",
         "Maestro Longma",
         "El espíritu del dragón nube"

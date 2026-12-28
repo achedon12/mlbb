@@ -1637,7 +1637,7 @@
   "guinevere": [
     {
       "name": "Super Magic",
-      "description": "Guinevere memberikan 25% damage ekstra kepada lawan di udara dan memberikan (+80% Total Physical Attack) (+60% Total Magic Power) Magic Damage dengan Basic Attack-nya. Guinevere membangun Super Magic setiap kali dia memberikan damage dan ketika dia terisi penuh, Basic Attack berikutnya menjadi terpandu, memberikan 80 (+100% Total Serangan Fisik) (+90% Total Magic Power) Magic Damage saat mengenainya dan memulihkan 80 (+8% dari HP Guinevere yang Hilang) HP. Musuh yang terkena Serangan Dasar, Gelombang Energi, atau Migrasi Spasial Guinevere yang ditingkatkan akan ditandai selama 5 detik. Mereka yang memiliki 3 tanda akan terlempar ke udara ketika terkena Violet Requiem miliknya."
+      "description": "Guinevere Menimbulkan 25% damage ekstra pada musuh di udara dan memberikan (+80% Total Serangan Fisik) (+60% Total Kekuatan Sihir) Magic Damage dengan Serangan Dasarnya. Guinevere membangun Super Magic setiap kali dia memberikan damage dan saat dia terisi penuh, Basic Attack berikutnya menjadi terpandu, memberikan 80 (+100% Total Serangan Fisik) (+90% Total Magic Power) Magic Damage saat terkena dan memulihkan 40 (+3*Level Hero) (+8% dari Guinevere HP yang Hilang) HP. Musuh yang terkena serangan dasar, gelombang energi, atau migrasi spasial Guinevere yang ditingkatkan akan ditandai selama 5 detik. Mereka yang memiliki 3 tanda akan terlempar ke udara ketika terkena Violet Requiem miliknya."
     },
     {
       "name": "Energy Wave",

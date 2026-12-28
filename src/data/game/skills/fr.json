@@ -1637,7 +1637,7 @@
   "guinevere": [
     {
       "name": "Super Magic",
-      "description": "Guinevere inflige 25 % de dégâts supplémentaires aux ennemis aériens et inflige (+80 % d'attaque physique totale) (+60 % de puissance magique totale) des dégâts magiques avec ses attaques de base. Guinevere accumule Super Magic à chaque fois qu'elle inflige des dégâts et lorsqu'elle est complètement chargée, sa prochaine attaque de base devient guidée, infligeant 80 (+100% de l'attaque physique totale) (+90% de la puissance magique totale) dégâts magiques à l'impact et restaurant 80 (+8% des PV perdus de Guinevere) PV. Les ennemis touchés par l'attaque de base améliorée de Guinevere, Energy Wave ou Spatial Migration sont marqués pendant 5 secondes. Ceux avec 3 marques seront projetés dans les airs lorsqu'ils seront touchés par son Violet Requiem."
+      "description": "Guinevere inflige 25 % de dégâts supplémentaires aux ennemis aériens et inflige (+80 % d'attaque physique totale) (+60 % de puissance magique totale) des dégâts magiques avec ses attaques de base. Guinevere accumule Super Magic chaque fois qu'elle inflige des dégâts et lorsqu'elle est complètement chargée, sa prochaine attaque de base devient guidée, infligeant 80 (+100% de l'attaque physique totale) (+90% de la puissance magique totale) dégâts magiques à l'impact et restaurant 40 (+3*niveau du héros) (+8% des PV perdus de Guinevere). Les ennemis touchés par l'attaque de base améliorée de Guinevere, Energy Wave ou Spatial Migration sont marqués pendant 5 secondes. Ceux avec 3 marques seront projetés dans les airs lorsqu'ils seront touchés par son Violet Requiem."
     },
     {
       "name": "Energy Wave",
