@@ -9,6 +9,7 @@ import {
   plainLinks,
   plainValue,
   sectionsPage,
+  withDoubledBraces,
 } from "../../scripts/wikitext.mjs";
 import { resourceOf } from "../../scripts/heroes.mjs";
 import { findMarkup, markupIn, reportMarkup } from "../../scripts/markup-guard.mjs";
@@ -115,6 +116,20 @@ describe("hero stories", () => {
     expect(sheet.gender).toBe("Male");
     expect(sheet.birthday).toBe("December 29");
     expect(sheet.affiliations).toEqual(["House Paxley", "Moniyan Empire"]);
+  });
+
+  it("reads a sheet whose template lost an opening brace", () => {
+    const typo = [
+      "{{Infobox hero story",
+      "| relationships  = *{hi|Joy}} (companions)",
+      "*{{hi|Alucard}} (Role Model)",
+      "| abilities = *Space and Time Control",
+      "}}",
+    ].join("\n");
+    const { sheet } = extractStory(typo);
+    expect(sheet.relations).toEqual(["Joy (companions)", "Alucard (Role Model)"]);
+    expect(sheet.powers).toEqual(["Space and Time Control"]);
+    expect(withDoubledBraces("{| class=x\n{{{1|a}}} {{hi|B}}")).toBe("{| class=x\n{{{1|a}}} {{hi|B}}");
   });
 
   it("drops a heading that introduces nothing", () => {
