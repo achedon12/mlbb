@@ -2784,12 +2784,12 @@
       "Guinevere имеет одну из самых длинных цепочек CC в игре — примерно от 3,5 до 4 секунд.",
       "Еще находясь на продвинутом сервере, за 2-3 дня до первого выпуска Guinevere, она могла игнорировать уменьшение урона турелей и наносить огромный урон турелям с помощью пространственной миграции и фиолетового реквиема. Но вскоре эта серьезная ошибка была исправлена.",
       "Guinevere находился в МЕТА примерно 5 раз.",
-      "Starting from 2019, 8 months after her release when Burst reliant yet weak to CC heroes became META.",
-      "The second time was when her Passive, Super Magic got a massive BUFF where Guinevere could apply stacks on enemies and knock them airborne with her Ultimate, Violet Requiem (This BUFF was the most useful and significant BUFF Guinevere has ever received).",
-      "The third time was when her Skill 2, Spatial Migration got a BUFF where she would stun enemies in the area upon landing immediately (This BUFF made her stay in META for almost 7 Weeks).",
-      "The fourth time was when her Passive, Super Magic got an another BUFF, making her take less time to deal with her Enhanced Basic Attack which also boosted her Sustainability consistency.",
-      "The fifth is currently when her Skill 1, Energy Wave and Violet Requiem got massive damage boost in mid-late game.",
-      "In these 5 times when Guinevere was in META, she was META as a Jungler 3/5 times and the rest made her META as EXP Laner but she was still great as a Jungler. Even when she wasn't in the META, she consistently stayed around the rankings of A, A/A- to A-. Her highest ranking she's ever gotten was SS (Maximum) when her Skill 2, Spatial Migration got a BUFF which skyrocketed her Ban Rate to almost 98%.",
+      "Начиная с 2019 года, через 8 месяцев после ее выпуска, когда зависящие от Burst, но слабые для героев CC, они стали МЕТА.",
+      "Второй раз это произошло, когда ее пассивная супермагия получила огромный УСИЛИТЕЛЬ, благодаря которому Guinevere могла накладывать стаки на врагов и подбрасывать их в воздух с помощью своего ультимейта, Фиолетового Реквиема (этот УСИЛИТЕЛЬ был самым полезным и значительным УСИЛЕНИЕМ, которое Guinevere когда-либо получала).",
+      "В третий раз ее навык 2, «Пространственная миграция», получил УСИЛЕНИЕ, позволяющее ей немедленно оглушать врагов в этом районе после приземления (этот УСИЛИТЕЛЬ позволил ей оставаться в МЕТА почти на 7 недель).",
+      "В четвертый раз ее пассивная супермагия получила еще одно УСИЛЕНИЕ, благодаря чему ей требовалось меньше времени для борьбы с усиленной базовой атакой, что также повысило ее устойчивость.",
+      "Пятый — в настоящее время, когда ее навык 1, «Энергетическая волна» и «Фиолетовый реквием» получили значительное увеличение урона в середине поздней игры.",
+      "За эти 5 раз, когда Guinevere была в МЕТА, она была МЕТА как лесник 3/5 раз, а остальные сделали ее МЕТА как игрок на линии опыта, но она все равно была великолепна как лесник. Даже когда она не входила в МЕТА, она постоянно оставалась в пределах от А, от А/А- до А-. Ее самый высокий рейтинг, который она когда-либо получала, был SS (Максимальный), когда ее Навык 2, Пространственная миграция, получил УСИЛЕНИЕ, которое резко увеличило ее показатель банов почти до 98%.",
       "Guinevere использует два разных типа уникальной магии: СуперМагия и Антигравитационная Магия.",
       "Однако, по словам одного из художников по визуальным эффектам, который работал над эффектами навыка Guinevere, ее пространственная миграция (KOF) изначально оставляла след во время рывка; от него отказались, потому что он разрушил бы стиль франшизы «Король бойцов» и не совсем соответствовал характеру Афины.",
       "Имя Guinevere имеет валлийские корни и образовано от элементов «гвен» и «всегда». «Гвен» на валлийском языке означает «справедливая», «белая» или «благословенная». Он часто ассоциируется с чистотой, красотой и добром. «Эвер» происходит от валлийского слова «hwyfar», что означает «гладкий» или «мягкий».",
@@ -3047,7 +3047,11 @@
         "Лайтборн (Отряд)"
       ],
       "relations": [
-        "{hi"
+        "Joy (спутники)",
+        "Tigreal, Fanny, Granger, Silvanna (соучастники Lightborn)",
+        "Alucard (Образец для подражания, соучастник Lightborn)",
+        "Claude, Clint (союзники)",
+        "Alice, Dyrroth, Thamuz, Balmond, Helcurt (враги)"
       ],
       "powers": [
         "Контроль пространства и времени"
@@ -3361,7 +3365,7 @@
       "relations": [
         "Hanabi (восхищение)",
         "Hanzo (соперник)",
-        "Hayabusa, Kagura (disregarded)"
+        "Hayabusa, Kagura (не учитывается)"
       ],
       "powers": []
     }
@@ -3723,7 +3727,7 @@
     ],
     "trivia": [
       "Имя «Julian» — мужское имя, распространенное в Европе и Латинской Америке. Оно основано на римском имени «Юлиан», которое произошло от имени «Юлий».",
-      "Julian is the first hero in the game who doesn't have an Ultimate Skill, as all of his skills can be unlocked at Level 1. However, many players consider his enhanced third skill to be his \"Ultimate.\" Julian is also the first hero in the game who can upgrade one of his skills up to Level 5, with Suyou being the second.",
+      "Julian — первый герой в игре, у которого нет Ultimate Skill, поскольку все его навыки можно разблокировать на уровне 1. Однако многие игроки считают его улучшенный третий навык его «Ultimate». Julian также является первым героем в игре, который может улучшить один из своих навыков до 5-го уровня, а Suyou — вторым.",
       "Из участников Forsaken Light Julian — единственный, у кого нет рекламного комикса.",
       "Из участников Forsaken Light Julian — единственный, у кого нет кинематографического трейлера, а только анимационный трейлер.",
       "У Julian нарушение речи, например, в некоторых его голосовых репликах есть паузы. Это из-за его детской травмы.",
@@ -3858,7 +3862,7 @@
     "profile": {
       "fullName": null,
       "title": null,
-      "species": "Umbrella Spirit",
+      "species": "Зонтичный дух",
       "gender": "Женский",
       "age": "16",
       "origin": null,
