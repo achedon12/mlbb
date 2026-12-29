@@ -130,6 +130,11 @@ Une seule traduction par terme, pour les 133 fiches de ce dossier. Priorité : l
 | companion(s) | compagnon, compagne, compagnons, compagnes |
 | ally, allies | allié, alliée, alliés, alliées |
 | enemy, enemies | ennemi, ennemie, ennemis |
+| arch-enemy | ennemi juré, ennemie jurée |
+| accomplice | complice |
+| confidant(s) | confident, confidente, confidents |
+| fellow performers | partenaires de scène |
+| mentor and student | maître et élève |
 | friend / close friend / childhood friend | ami(e) / ami(e) proche / ami(e) d'enfance |
 | rival | rival, rivale |
 | mentor | mentor, mentore |

@@ -338,9 +338,17 @@ function textField(value) {
   return light || null;
 }
 
+/**
+ * A template typed with one opening brace (`*{hi|Joy}} (companions)`): its
+ * `}}` would close the infobox early and drop every field after it.
+ */
+export function withDoubledBraces(wikitext) {
+  return String(wikitext).replace(/(^|[^{])\{(?=[A-Za-z][\w -]*\|[^{}\n]*\}\})/g, "$1{{");
+}
+
 /** Every field is optional: the wiki fills them unevenly. */
 export function sheetStory(wikitext) {
-  const body = bodyTemplate(wikitext, "Infobox hero story");
+  const body = bodyTemplate(withDoubledBraces(wikitext), "Infobox hero story");
   if (!body) return null;
   // Strip references and galleries before splitting: their inner pipes are
   // not field separators and would break the split.

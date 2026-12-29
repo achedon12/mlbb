@@ -18,6 +18,15 @@ updates:
     # Minor and patch updates are grouped, safe to take as a batch; major
     # versions come in separate pull requests, to be reviewed and tested one by
     # one rather than applied blindly.
+    ignore:
+      # Prisma 8 drops `prisma generate` (replaced by `prisma contract emit`)
+      # and @prisma/client has no 8.x release yet: a migration to do on purpose,
+      # not through Dependabot. Once on Prisma 8, the mysql2 override in
+      # package.json can go too.
+      - dependency-name: "prisma"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@prisma/*"
+        update-types: ["version-update:semver-major"]
     groups:
       dependencies:
         update-types:
