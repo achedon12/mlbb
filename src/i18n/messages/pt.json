@@ -5938,6 +5938,36 @@
         "lastWeek": "Última semana enviada (segunda-feira)",
         "lastSent": "Último envio",
         "lastError": "Último erro"
+      },
+      "errors": {
+        "lead": "Erros do site e dos navegadores, agrupados quando a mensagem e o ponto do código são os mesmos. Cada um é mantido 30 dias após a última ocorrência; um erro resolvido que volta é reaberto.",
+        "filters": {
+          "source": "Origem",
+          "status": "Estado"
+        },
+        "sources": {
+          "all": "Todos",
+          "server": "Servidor",
+          "browser": "Navegador",
+          "bot": "Bot"
+        },
+        "statuses": {
+          "open": "Abertos",
+          "resolved": "Resolvidos",
+          "all": "Todos"
+        },
+        "shown": "{shown} de {total}, do mais recente ao mais antigo.",
+        "none": "Nenhum erro para estes filtros.",
+        "count": "vezes",
+        "firstSeen": "Primeira vez",
+        "lastSeen": "Última vez",
+        "open": "Aberto",
+        "resolvedOn": "Resolvido em {date}",
+        "details": "Contexto da última ocorrência",
+        "resolve": "Marcar como resolvido",
+        "reopen": "Reabrir",
+        "failed": "A ação falhou, tente novamente.",
+        "gone": "Este erro já não existe: recarregue a página."
       }
     },
     "admin": {
@@ -5957,7 +5987,8 @@
           "events": "Eventos",
           "api": "API pública",
           "community": "Comunidade",
-          "reports": "Relatório semanal"
+          "reports": "Relatório semanal",
+          "errors": "Erros"
         },
         "bot": {
           "overview": "Visão geral",

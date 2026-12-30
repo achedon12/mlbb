@@ -68,6 +68,11 @@ async function savedWebhook(): Promise<{ url: string; enabled: boolean; lastWeek
   return url ? { url, enabled: row.enabled, lastWeek: row.lastWeek } : null;
 }
 
+/** The saved address, for the other alerts sent to the same channel. Never logged nor returned to a page. */
+export async function reportWebhookUrl(): Promise<string | null> {
+  return (await savedWebhook())?.url ?? null;
+}
+
 export class WebhookError extends Error {
   constructor(readonly status: number) {
     super(`discord webhook answered ${status}`);

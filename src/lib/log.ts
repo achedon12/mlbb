@@ -10,6 +10,18 @@ const FOLDER = process.env.LOGS_DIR ?? "logs";
 
 export type Level = "info" | "warning" | "error";
 
+/**
+ * Where errors also go once the server runs: the database, for the admin's Errors page
+ * (`startErrorGroups`). Unset during the build and the tests. It must return at once and never throw, nor
+ * call `log()` itself.
+ */
+type ErrorSink = (message: string, context: Record<string, unknown>) => void;
+let errorSink: ErrorSink | null = null;
+
+export function setErrorSink(sink: ErrorSink | null): void {
+  errorSink = sink;
+}
+
 function fileOfDay(level: Level): string {
   const day = new Date().toISOString().slice(0, 10);
   return level === "error" ? `erreurs-${day}.log` : `evenements-${day}.log`;
@@ -24,6 +36,14 @@ export async function log(
 
   // Standard output: always, for platforms that collect logs.
   (level === "error" ? console.error : console.log)(row.trimEnd());
+
+  if (level === "error" && errorSink) {
+    try {
+      errorSink(message, context);
+    } catch {
+      // Best effort: standard output already has it.
+    }
+  }
 
   try {
     // A runtime folder: nothing for the build to trace.
