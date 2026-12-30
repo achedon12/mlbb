@@ -28,12 +28,14 @@ afterEach(() => {
 describe("detailMatch shared between the players of a match", () => {
   it("asks the service once for two players of the same match", async () => {
     const calls = service();
+    const ally = tokenFor(1000, ME.zoneId, "b");
+    // The ally's token was accepted by the service on an earlier call.
+    await detailMatch(ally, 40, "4143043017340290999");
     const me = await detailMatch(tokenFor(ME.roleId, ME.zoneId, "a"), 40, "4143043017340290910");
-    // An ally of the sample match (role 1000, same server), signed in with another token.
-    const ally = await detailMatch(tokenFor(1000, ME.zoneId, "b"), 40, "4143043017340290910");
+    const again = await detailMatch(ally, 40, "4143043017340290910");
     expect(me.status).toBe("ok");
-    expect(ally).toEqual(me);
-    expect(calls).toHaveLength(1);
+    expect(again).toEqual(me);
+    expect(calls).toHaveLength(2);
   });
 
   it("never hands the shared copy to a player who is not in the match", async () => {
@@ -41,6 +43,14 @@ describe("detailMatch shared between the players of a match", () => {
     await detailMatch(tokenFor(ME.roleId, ME.zoneId, "a"), 40, "4143043017340290911");
     await detailMatch(tokenFor(999_999, ME.zoneId, "c"), 40, "4143043017340290911");
     // The stranger's request goes to the service, which decides what they may see.
+    expect(calls).toHaveLength(2);
+  });
+
+  it("does not trust a token the service never accepted, whatever player it names", async () => {
+    const calls = service();
+    await detailMatch(tokenFor(ME.roleId, ME.zoneId, "a"), 40, "4143043017340290912");
+    // A hand-made token naming an ally of that match: its first call must reach the service.
+    await detailMatch(tokenFor(1000, ME.zoneId, "forged"), 40, "4143043017340290912");
     expect(calls).toHaveLength(2);
   });
 });

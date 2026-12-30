@@ -240,7 +240,7 @@ export class GameData {
   }
 
   patch(version: string): Promise<PatchDetail | null> {
-    if (!/^\d+(\.\d+){1,3}$/.test(version)) return Promise.resolve(null);
+    if (!/^\d+(\.\d+){1,3}[a-z]?$/.test(version)) return Promise.resolve(null);
     return this.optional(this.details, `/patches/${version}?locale=${LANGUAGE}`, patchDetail);
   }
 

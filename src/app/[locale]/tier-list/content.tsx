@@ -36,7 +36,7 @@ import { describeGap, isNotable, THRESHOLD_NOTABLE, variationWeek } from "@/lib/
 import type { Tier } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
 import { createT, type T } from "@/i18n/translations";
-import { heroListData, metaPage } from "@/i18n/seo";
+import { fitTitle, heroListData, metaPage } from "@/i18n/seo";
 import { buildsPlayed, counters, heroesBySlug, itemsFor, tierNotes as tierNotesOf } from "@/lib/data";
 import { imageLane, imageRank, imageRole } from "@/lib/emblems";
 import { visualItem } from "@/lib/build-visuals";
@@ -101,7 +101,7 @@ export function metaTierList(locale: Locale, rank: MeasuredRank, filter: FilterT
       })
     : rank === "all"
       ? t("pages.seo.tierList.title", markers)
-      : t("pages.seo.tierList.titleRank", markers);
+      : fitTitle(t("pages.seo.tierList.titleRank", markers));
   return metaPage(locale, {
     title,
     description: descriptionTierList(locale, rank, filter),

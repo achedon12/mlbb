@@ -167,6 +167,15 @@ export function shareImage(locale: Locale) {
 /** Past this, "… — MLBBDex" would be cut in results: the title then goes without the brand. */
 export const TITLE_MAX = 60;
 
+/**
+ * A title past the limit loses its closing "(…)" — the patch in every language —
+ * rather than be cut mid-word in results: a longer patch name ("2.2.38a") or rank
+ * name must not push it over.
+ */
+export function fitTitle(title: string): string {
+  return title.length > TITLE_MAX ? title.replace(/\s*\([^()]*\)\s*$/, "") : title;
+}
+
 export const brandedTitle = (title: string) => `${title} — ${site.name}`;
 
 export const DESCRIPTION_MAX = 155;

@@ -97,6 +97,7 @@ export function resetBreakers(): void {
   arenaGate.reset();
   MEMORY.clear();
   SHARED_MATCHES.clear();
+  VERIFIED.clear();
 }
 
 /**
@@ -212,8 +213,12 @@ async function authenticated<T>(
     const response = await apiCall(path, { headers: { Authorization: `Bearer ${token}` } }, READ_TIMEOUT_MS, priority);
     if (!response) return { status: "unavailable" };
 
-    if (response.status === 401) return { status: "expired" };
+    if (response.status === 401) {
+      VERIFIED.delete(tokenKey(token));
+      return { status: "expired" };
+    }
     if (!response.ok) return { status: "unavailable" };
+    vouch(token);
 
     // Read as text: cursors and match IDs exceed number precision,
     // `readJson` keeps them as strings.
@@ -466,23 +471,43 @@ const SHARED_MATCHES = new Map<string, { until: number; participants: Participan
 const SHARED_MATCHES_MAX = 3000;
 const SHARED_MATCHES_SECONDS = 24 * 3600;
 
+/**
+ * Tokens the service accepted in the last minutes, by hash. The token's
+ * claims are read without its signature, which only the service can check:
+ * a forged token naming another player must not open the shared copies.
+ */
+const VERIFIED = new Map<string, number>();
+const VERIFIED_SECONDS = 10 * 60;
+
+function vouch(token: string): void {
+  const key = tokenKey(token);
+  VERIFIED.delete(key);
+  VERIFIED.set(key, Date.now() + VERIFIED_SECONDS * 1000);
+  for (const old of VERIFIED.keys()) {
+    if (VERIFIED.size <= MEMORY_MAX) break;
+    VERIFIED.delete(old);
+  }
+}
+
+const vouched = (token: string) => (VERIFIED.get(tokenKey(token)) ?? 0) > Date.now();
+
 /** True when the player carried by the token is one of the match's participants. */
 function playedIn(token: string, participants: Participant[]): boolean {
   const { roleId, zoneId } = identity(token);
-  return participants.some((p) => p.roleId === roleId && (p.zoneId === null || p.zoneId === zoneId));
+  return participants.some((p) => p.roleId === roleId && p.zoneId === zoneId);
 }
 
 /**
  * Match details: its participants, teams included. A played match never
  * changes. A copy fetched for another player of the same match is reused, but
- * only for a player who is in it: the shared copy never shows a stranger's
- * match.
+ * only for a player who is in it and whose token the service accepted in the
+ * last minutes: the shared copy never shows a stranger's match.
  */
 export function detailMatch(token: string, season: number, id: string): Promise<Result<Participant[]>> {
   if (!seasonValid(season) || !ID.test(id)) return Promise.resolve({ status: "unavailable" });
   const key = `${season}:${id}`;
   const shared = SHARED_MATCHES.get(key);
-  if (shared && shared.until > Date.now() && playedIn(token, shared.participants)) {
+  if (shared && shared.until > Date.now() && vouched(token) && playedIn(token, shared.participants)) {
     return Promise.resolve({ status: "ok", data: shared.participants });
   }
   const path = `/matches/${id}?sid=${season}&lang=en`;
