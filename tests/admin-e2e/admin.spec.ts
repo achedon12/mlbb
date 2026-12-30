@@ -3,7 +3,7 @@ import { sealSession, SESSION_COOKIE } from "../../src/lib/bot/session";
 import { ADMIN_ID, GUILD_ID, MATOMO_TOKEN, PLAYER_ID, PORT, SESSION_SECRET } from "./env";
 
 /** Every page of both panels: who gets it, how it is served, how it looks on a phone and on a desktop. */
-const SITE_PAGES = { overview: "", audience: "/audience", pages: "/pages", events: "/events", api: "/api", community: "/community" };
+const SITE_PAGES = { overview: "", audience: "/audience", pages: "/pages", events: "/events", api: "/api", community: "/community", errors: "/errors" };
 const BOT_PAGES = { overview: "", servers: "/servers", server: `/servers/${GUILD_ID}`, commands: "/commands", announcements: "/announcements", games: "/games", system: "/system" };
 const PAGES = [
   ...Object.entries(SITE_PAGES).map(([name, path]) => ({ name: `site-${name}`, path: `/fr/account/admin${path}`, site: true })),

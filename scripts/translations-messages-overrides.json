@@ -10595,6 +10595,98 @@
     "prose.community.reviews": {
       "fr": "vos avis sur les skins : la note, votre réponse à « ça vaut le coup ? » et votre commentaire s'il y en a un, avec votre pseudo et la date ; ils sont publics, et vous pouvez les supprimer à tout moment, sauf un avis dont un modérateur a masqué le commentaire ;",
       "text": "your skin reviews: the rating, your answer to \"worth it?\" and your comment if you wrote one, with your name and the date; they are public, and you can delete them at any time, except a review whose comment a moderator hid;"
+    },
+    "pages.admin.nav.site.errors": {
+      "fr": "Erreurs",
+      "text": "Errors"
+    },
+    "pages.adminUI.errors.lead": {
+      "fr": "Les erreurs du site et des navigateurs, regroupées quand le message et l'endroit du code sont les mêmes. Chacune est gardée 30 jours après sa dernière apparition ; une erreur résolue qui revient est rouverte.",
+      "text": "Site and browser errors, grouped when the message and the place in the code are the same. Each is kept 30 days after it was last seen; a resolved error that comes back is reopened."
+    },
+    "pages.adminUI.errors.filters.source": {
+      "fr": "Origine",
+      "text": "Source"
+    },
+    "pages.adminUI.errors.filters.status": {
+      "fr": "État",
+      "text": "Status"
+    },
+    "pages.adminUI.errors.sources.all": {
+      "fr": "Toutes",
+      "text": "All"
+    },
+    "pages.adminUI.errors.sources.server": {
+      "fr": "Serveur",
+      "text": "Server"
+    },
+    "pages.adminUI.errors.sources.browser": {
+      "fr": "Navigateur",
+      "text": "Browser"
+    },
+    "pages.adminUI.errors.sources.bot": {
+      "fr": "Bot",
+      "text": "Bot"
+    },
+    "pages.adminUI.errors.statuses.open": {
+      "fr": "Ouvertes",
+      "text": "Open"
+    },
+    "pages.adminUI.errors.statuses.resolved": {
+      "fr": "Résolues",
+      "text": "Resolved"
+    },
+    "pages.adminUI.errors.statuses.all": {
+      "fr": "Toutes",
+      "text": "All"
+    },
+    "pages.adminUI.errors.shown": {
+      "fr": "{shown} sur {total}, de la plus récente à la plus ancienne.",
+      "text": "{shown} of {total}, most recent first."
+    },
+    "pages.adminUI.errors.none": {
+      "fr": "Aucune erreur pour ces filtres.",
+      "text": "No errors for these filters."
+    },
+    "pages.adminUI.errors.count": {
+      "fr": "fois",
+      "text": "times"
+    },
+    "pages.adminUI.errors.firstSeen": {
+      "fr": "Première fois",
+      "text": "First seen"
+    },
+    "pages.adminUI.errors.lastSeen": {
+      "fr": "Dernière fois",
+      "text": "Last seen"
+    },
+    "pages.adminUI.errors.open": {
+      "fr": "Ouverte",
+      "text": "Open"
+    },
+    "pages.adminUI.errors.resolvedOn": {
+      "fr": "Résolue le {date}",
+      "text": "Resolved on {date}"
+    },
+    "pages.adminUI.errors.details": {
+      "fr": "Contexte de la dernière occurrence",
+      "text": "Context of the last occurrence"
+    },
+    "pages.adminUI.errors.resolve": {
+      "fr": "Marquer résolue",
+      "text": "Mark resolved"
+    },
+    "pages.adminUI.errors.reopen": {
+      "fr": "Rouvrir",
+      "text": "Reopen"
+    },
+    "pages.adminUI.errors.failed": {
+      "fr": "L'action a échoué, réessayez.",
+      "text": "The action failed, try again."
+    },
+    "pages.adminUI.errors.gone": {
+      "fr": "Cette erreur n'existe plus : rechargez la page.",
+      "text": "This error no longer exists: reload the page."
     }
   },
   "es": {
@@ -17285,6 +17377,98 @@
     "prose.community.reviews": {
       "fr": "vos avis sur les skins : la note, votre réponse à « ça vaut le coup ? » et votre commentaire s'il y en a un, avec votre pseudo et la date ; ils sont publics, et vous pouvez les supprimer à tout moment, sauf un avis dont un modérateur a masqué le commentaire ;",
       "text": "tus opiniones sobre skins: la nota, tu respuesta a «¿vale la pena?» y tu comentario si escribiste uno, con tu nombre y la fecha; son públicas, y puedes eliminarlas cuando quieras, salvo una opinión cuyo comentario ocultó un moderador;"
+    },
+    "pages.admin.nav.site.errors": {
+      "fr": "Erreurs",
+      "text": "Errores"
+    },
+    "pages.adminUI.errors.lead": {
+      "fr": "Les erreurs du site et des navigateurs, regroupées quand le message et l'endroit du code sont les mêmes. Chacune est gardée 30 jours après sa dernière apparition ; une erreur résolue qui revient est rouverte.",
+      "text": "Errores del sitio y de los navegadores, agrupados cuando el mensaje y el lugar del código son los mismos. Cada uno se conserva 30 días después de su última aparición; un error resuelto que vuelve se reabre."
+    },
+    "pages.adminUI.errors.filters.source": {
+      "fr": "Origine",
+      "text": "Origen"
+    },
+    "pages.adminUI.errors.filters.status": {
+      "fr": "État",
+      "text": "Estado"
+    },
+    "pages.adminUI.errors.sources.all": {
+      "fr": "Toutes",
+      "text": "Todos"
+    },
+    "pages.adminUI.errors.sources.server": {
+      "fr": "Serveur",
+      "text": "Servidor"
+    },
+    "pages.adminUI.errors.sources.browser": {
+      "fr": "Navigateur",
+      "text": "Navegador"
+    },
+    "pages.adminUI.errors.sources.bot": {
+      "fr": "Bot",
+      "text": "Bot"
+    },
+    "pages.adminUI.errors.statuses.open": {
+      "fr": "Ouvertes",
+      "text": "Abiertos"
+    },
+    "pages.adminUI.errors.statuses.resolved": {
+      "fr": "Résolues",
+      "text": "Resueltos"
+    },
+    "pages.adminUI.errors.statuses.all": {
+      "fr": "Toutes",
+      "text": "Todos"
+    },
+    "pages.adminUI.errors.shown": {
+      "fr": "{shown} sur {total}, de la plus récente à la plus ancienne.",
+      "text": "{shown} de {total}, del más reciente al más antiguo."
+    },
+    "pages.adminUI.errors.none": {
+      "fr": "Aucune erreur pour ces filtres.",
+      "text": "No hay errores para estos filtros."
+    },
+    "pages.adminUI.errors.count": {
+      "fr": "fois",
+      "text": "veces"
+    },
+    "pages.adminUI.errors.firstSeen": {
+      "fr": "Première fois",
+      "text": "Primera vez"
+    },
+    "pages.adminUI.errors.lastSeen": {
+      "fr": "Dernière fois",
+      "text": "Última vez"
+    },
+    "pages.adminUI.errors.open": {
+      "fr": "Ouverte",
+      "text": "Abierto"
+    },
+    "pages.adminUI.errors.resolvedOn": {
+      "fr": "Résolue le {date}",
+      "text": "Resuelto el {date}"
+    },
+    "pages.adminUI.errors.details": {
+      "fr": "Contexte de la dernière occurrence",
+      "text": "Contexto de la última aparición"
+    },
+    "pages.adminUI.errors.resolve": {
+      "fr": "Marquer résolue",
+      "text": "Marcar como resuelto"
+    },
+    "pages.adminUI.errors.reopen": {
+      "fr": "Rouvrir",
+      "text": "Reabrir"
+    },
+    "pages.adminUI.errors.failed": {
+      "fr": "L'action a échoué, réessayez.",
+      "text": "La acción ha fallado, inténtalo de nuevo."
+    },
+    "pages.adminUI.errors.gone": {
+      "fr": "Cette erreur n'existe plus : rechargez la page.",
+      "text": "Este error ya no existe: recarga la página."
     }
   },
   "id": {
@@ -26111,6 +26295,98 @@
     "prose.community.reviews": {
       "fr": "vos avis sur les skins : la note, votre réponse à « ça vaut le coup ? » et votre commentaire s'il y en a un, avec votre pseudo et la date ; ils sont publics, et vous pouvez les supprimer à tout moment, sauf un avis dont un modérateur a masqué le commentaire ;",
       "text": "ulasan skin-mu: nilai, jawabanmu untuk \"worth it?\", dan komentarmu jika kamu menulisnya, beserta namamu dan tanggalnya; ulasan ini publik, dan kamu bisa menghapusnya kapan saja, kecuali ulasan yang komentarnya disembunyikan moderator;"
+    },
+    "pages.admin.nav.site.errors": {
+      "fr": "Erreurs",
+      "text": "Galat"
+    },
+    "pages.adminUI.errors.lead": {
+      "fr": "Les erreurs du site et des navigateurs, regroupées quand le message et l'endroit du code sont les mêmes. Chacune est gardée 30 jours après sa dernière apparition ; une erreur résolue qui revient est rouverte.",
+      "text": "Galat situs dan browser, dikelompokkan jika pesan dan letaknya di kode sama. Setiap galat disimpan 30 hari setelah terakhir muncul; galat yang sudah diselesaikan lalu muncul lagi akan dibuka kembali."
+    },
+    "pages.adminUI.errors.filters.source": {
+      "fr": "Origine",
+      "text": "Sumber"
+    },
+    "pages.adminUI.errors.filters.status": {
+      "fr": "État",
+      "text": "Status"
+    },
+    "pages.adminUI.errors.sources.all": {
+      "fr": "Toutes",
+      "text": "Semua"
+    },
+    "pages.adminUI.errors.sources.server": {
+      "fr": "Serveur",
+      "text": "Server"
+    },
+    "pages.adminUI.errors.sources.browser": {
+      "fr": "Navigateur",
+      "text": "Browser"
+    },
+    "pages.adminUI.errors.sources.bot": {
+      "fr": "Bot",
+      "text": "Bot"
+    },
+    "pages.adminUI.errors.statuses.open": {
+      "fr": "Ouvertes",
+      "text": "Terbuka"
+    },
+    "pages.adminUI.errors.statuses.resolved": {
+      "fr": "Résolues",
+      "text": "Selesai"
+    },
+    "pages.adminUI.errors.statuses.all": {
+      "fr": "Toutes",
+      "text": "Semua"
+    },
+    "pages.adminUI.errors.shown": {
+      "fr": "{shown} sur {total}, de la plus récente à la plus ancienne.",
+      "text": "{shown} dari {total}, terbaru lebih dulu."
+    },
+    "pages.adminUI.errors.none": {
+      "fr": "Aucune erreur pour ces filtres.",
+      "text": "Tidak ada galat untuk filter ini."
+    },
+    "pages.adminUI.errors.count": {
+      "fr": "fois",
+      "text": "kali"
+    },
+    "pages.adminUI.errors.firstSeen": {
+      "fr": "Première fois",
+      "text": "Pertama kali"
+    },
+    "pages.adminUI.errors.lastSeen": {
+      "fr": "Dernière fois",
+      "text": "Terakhir kali"
+    },
+    "pages.adminUI.errors.open": {
+      "fr": "Ouverte",
+      "text": "Terbuka"
+    },
+    "pages.adminUI.errors.resolvedOn": {
+      "fr": "Résolue le {date}",
+      "text": "Diselesaikan pada {date}"
+    },
+    "pages.adminUI.errors.details": {
+      "fr": "Contexte de la dernière occurrence",
+      "text": "Konteks kemunculan terakhir"
+    },
+    "pages.adminUI.errors.resolve": {
+      "fr": "Marquer résolue",
+      "text": "Tandai selesai"
+    },
+    "pages.adminUI.errors.reopen": {
+      "fr": "Rouvrir",
+      "text": "Buka kembali"
+    },
+    "pages.adminUI.errors.failed": {
+      "fr": "L'action a échoué, réessayez.",
+      "text": "Tindakan gagal, coba lagi."
+    },
+    "pages.adminUI.errors.gone": {
+      "fr": "Cette erreur n'existe plus : rechargez la page.",
+      "text": "Galat ini sudah tidak ada: muat ulang halaman."
     }
   },
   "it": {
@@ -32805,6 +33081,98 @@
     "prose.community.reviews": {
       "fr": "vos avis sur les skins : la note, votre réponse à « ça vaut le coup ? » et votre commentaire s'il y en a un, avec votre pseudo et la date ; ils sont publics, et vous pouvez les supprimer à tout moment, sauf un avis dont un modérateur a masqué le commentaire ;",
       "text": "le tue recensioni delle skin: il voto, la tua risposta a «ne vale la pena?» e il tuo commento se ne hai scritto uno, con il tuo nome e la data; sono pubbliche, e puoi cancellarle in qualsiasi momento, tranne una recensione il cui commento è stato nascosto da un moderatore;"
+    },
+    "pages.admin.nav.site.errors": {
+      "fr": "Erreurs",
+      "text": "Errori"
+    },
+    "pages.adminUI.errors.lead": {
+      "fr": "Les erreurs du site et des navigateurs, regroupées quand le message et l'endroit du code sont les mêmes. Chacune est gardée 30 jours après sa dernière apparition ; une erreur résolue qui revient est rouverte.",
+      "text": "Errori del sito e dei browser, raggruppati quando il messaggio e il punto del codice sono gli stessi. Ognuno viene conservato 30 giorni dopo l'ultima comparsa; un errore risolto che si ripresenta viene riaperto."
+    },
+    "pages.adminUI.errors.filters.source": {
+      "fr": "Origine",
+      "text": "Origine"
+    },
+    "pages.adminUI.errors.filters.status": {
+      "fr": "État",
+      "text": "Stato"
+    },
+    "pages.adminUI.errors.sources.all": {
+      "fr": "Toutes",
+      "text": "Tutti"
+    },
+    "pages.adminUI.errors.sources.server": {
+      "fr": "Serveur",
+      "text": "Server"
+    },
+    "pages.adminUI.errors.sources.browser": {
+      "fr": "Navigateur",
+      "text": "Browser"
+    },
+    "pages.adminUI.errors.sources.bot": {
+      "fr": "Bot",
+      "text": "Bot"
+    },
+    "pages.adminUI.errors.statuses.open": {
+      "fr": "Ouvertes",
+      "text": "Aperti"
+    },
+    "pages.adminUI.errors.statuses.resolved": {
+      "fr": "Résolues",
+      "text": "Risolti"
+    },
+    "pages.adminUI.errors.statuses.all": {
+      "fr": "Toutes",
+      "text": "Tutti"
+    },
+    "pages.adminUI.errors.shown": {
+      "fr": "{shown} sur {total}, de la plus récente à la plus ancienne.",
+      "text": "{shown} su {total}, dal più recente al più vecchio."
+    },
+    "pages.adminUI.errors.none": {
+      "fr": "Aucune erreur pour ces filtres.",
+      "text": "Nessun errore per questi filtri."
+    },
+    "pages.adminUI.errors.count": {
+      "fr": "fois",
+      "text": "volte"
+    },
+    "pages.adminUI.errors.firstSeen": {
+      "fr": "Première fois",
+      "text": "Prima volta"
+    },
+    "pages.adminUI.errors.lastSeen": {
+      "fr": "Dernière fois",
+      "text": "Ultima volta"
+    },
+    "pages.adminUI.errors.open": {
+      "fr": "Ouverte",
+      "text": "Aperto"
+    },
+    "pages.adminUI.errors.resolvedOn": {
+      "fr": "Résolue le {date}",
+      "text": "Risolto il {date}"
+    },
+    "pages.adminUI.errors.details": {
+      "fr": "Contexte de la dernière occurrence",
+      "text": "Contesto dell'ultima occorrenza"
+    },
+    "pages.adminUI.errors.resolve": {
+      "fr": "Marquer résolue",
+      "text": "Segna come risolto"
+    },
+    "pages.adminUI.errors.reopen": {
+      "fr": "Rouvrir",
+      "text": "Riapri"
+    },
+    "pages.adminUI.errors.failed": {
+      "fr": "L'action a échoué, réessayez.",
+      "text": "L'azione non è riuscita, riprova."
+    },
+    "pages.adminUI.errors.gone": {
+      "fr": "Cette erreur n'existe plus : rechargez la page.",
+      "text": "Questo errore non esiste più: ricarica la pagina."
     }
   },
   "fil": {
@@ -49855,6 +50223,98 @@
     "prose.community.reviews": {
       "fr": "vos avis sur les skins : la note, votre réponse à « ça vaut le coup ? » et votre commentaire s'il y en a un, avec votre pseudo et la date ; ils sont publics, et vous pouvez les supprimer à tout moment, sauf un avis dont un modérateur a masqué le commentaire ;",
       "text": "ang iyong mga review ng skin: ang rating, ang sagot mo sa \"sulit ba?\" at ang komento mo kung sumulat ka, kasama ang pangalan mo at ang petsa; public ang mga ito, at puwede mo itong burahin anumang oras, maliban sa review na itinago ng moderator ang komento;"
+    },
+    "pages.admin.nav.site.errors": {
+      "fr": "Erreurs",
+      "text": "Mga error"
+    },
+    "pages.adminUI.errors.lead": {
+      "fr": "Les erreurs du site et des navigateurs, regroupées quand le message et l'endroit du code sont les mêmes. Chacune est gardée 30 jours après sa dernière apparition ; une erreur résolue qui revient est rouverte.",
+      "text": "Mga error ng site at ng mga browser, pinagsasama kapag pareho ang mensahe at ang lugar sa code. Bawat isa ay itinatago nang 30 araw mula nang huling makita; binubuksang muli ang naresolbang error na bumalik."
+    },
+    "pages.adminUI.errors.filters.source": {
+      "fr": "Origine",
+      "text": "Pinagmulan"
+    },
+    "pages.adminUI.errors.filters.status": {
+      "fr": "État",
+      "text": "Status"
+    },
+    "pages.adminUI.errors.sources.all": {
+      "fr": "Toutes",
+      "text": "Lahat"
+    },
+    "pages.adminUI.errors.sources.server": {
+      "fr": "Serveur",
+      "text": "Server"
+    },
+    "pages.adminUI.errors.sources.browser": {
+      "fr": "Navigateur",
+      "text": "Browser"
+    },
+    "pages.adminUI.errors.sources.bot": {
+      "fr": "Bot",
+      "text": "Bot"
+    },
+    "pages.adminUI.errors.statuses.open": {
+      "fr": "Ouvertes",
+      "text": "Bukas"
+    },
+    "pages.adminUI.errors.statuses.resolved": {
+      "fr": "Résolues",
+      "text": "Naresolba"
+    },
+    "pages.adminUI.errors.statuses.all": {
+      "fr": "Toutes",
+      "text": "Lahat"
+    },
+    "pages.adminUI.errors.shown": {
+      "fr": "{shown} sur {total}, de la plus récente à la plus ancienne.",
+      "text": "{shown} sa {total}, pinakabago muna."
+    },
+    "pages.adminUI.errors.none": {
+      "fr": "Aucune erreur pour ces filtres.",
+      "text": "Walang error para sa mga filter na ito."
+    },
+    "pages.adminUI.errors.count": {
+      "fr": "fois",
+      "text": "beses"
+    },
+    "pages.adminUI.errors.firstSeen": {
+      "fr": "Première fois",
+      "text": "Unang nakita"
+    },
+    "pages.adminUI.errors.lastSeen": {
+      "fr": "Dernière fois",
+      "text": "Huling nakita"
+    },
+    "pages.adminUI.errors.open": {
+      "fr": "Ouverte",
+      "text": "Bukas"
+    },
+    "pages.adminUI.errors.resolvedOn": {
+      "fr": "Résolue le {date}",
+      "text": "Naresolba noong {date}"
+    },
+    "pages.adminUI.errors.details": {
+      "fr": "Contexte de la dernière occurrence",
+      "text": "Konteksto ng huling paglitaw"
+    },
+    "pages.adminUI.errors.resolve": {
+      "fr": "Marquer résolue",
+      "text": "Markahang naresolba"
+    },
+    "pages.adminUI.errors.reopen": {
+      "fr": "Rouvrir",
+      "text": "Buksang muli"
+    },
+    "pages.adminUI.errors.failed": {
+      "fr": "L'action a échoué, réessayez.",
+      "text": "Nabigo ang aksyon, subukang muli."
+    },
+    "pages.adminUI.errors.gone": {
+      "fr": "Cette erreur n'existe plus : rechargez la page.",
+      "text": "Wala na ang error na ito: i-reload ang page."
     }
   },
   "th": {
@@ -65793,6 +66253,98 @@
     "prose.community.reviews": {
       "fr": "vos avis sur les skins : la note, votre réponse à « ça vaut le coup ? » et votre commentaire s'il y en a un, avec votre pseudo et la date ; ils sont publics, et vous pouvez les supprimer à tout moment, sauf un avis dont un modérateur a masqué le commentaire ;",
       "text": "รีวิวสกินของคุณ: คะแนน คำตอบของคุณต่อคำถาม “คุ้มไหม?” และความคิดเห็นหากคุณเขียนไว้ พร้อมชื่อและวันที่ รีวิวเป็นสาธารณะ และคุณลบได้ทุกเมื่อ ยกเว้นรีวิวที่ผู้ดูแลซ่อนความคิดเห็นไว้;"
+    },
+    "pages.admin.nav.site.errors": {
+      "fr": "Erreurs",
+      "text": "ข้อผิดพลาด"
+    },
+    "pages.adminUI.errors.lead": {
+      "fr": "Les erreurs du site et des navigateurs, regroupées quand le message et l'endroit du code sont les mêmes. Chacune est gardée 30 jours après sa dernière apparition ; une erreur résolue qui revient est rouverte.",
+      "text": "ข้อผิดพลาดของเว็บไซต์และเบราว์เซอร์ จัดกลุ่มเมื่อข้อความและตำแหน่งในโค้ดเหมือนกัน แต่ละรายการเก็บไว้ 30 วันหลังพบครั้งล่าสุด ข้อผิดพลาดที่แก้แล้วแต่กลับมาอีกจะถูกเปิดใหม่"
+    },
+    "pages.adminUI.errors.filters.source": {
+      "fr": "Origine",
+      "text": "แหล่งที่มา"
+    },
+    "pages.adminUI.errors.filters.status": {
+      "fr": "État",
+      "text": "สถานะ"
+    },
+    "pages.adminUI.errors.sources.all": {
+      "fr": "Toutes",
+      "text": "ทั้งหมด"
+    },
+    "pages.adminUI.errors.sources.server": {
+      "fr": "Serveur",
+      "text": "เซิร์ฟเวอร์"
+    },
+    "pages.adminUI.errors.sources.browser": {
+      "fr": "Navigateur",
+      "text": "เบราว์เซอร์"
+    },
+    "pages.adminUI.errors.sources.bot": {
+      "fr": "Bot",
+      "text": "บอท"
+    },
+    "pages.adminUI.errors.statuses.open": {
+      "fr": "Ouvertes",
+      "text": "เปิดอยู่"
+    },
+    "pages.adminUI.errors.statuses.resolved": {
+      "fr": "Résolues",
+      "text": "แก้แล้ว"
+    },
+    "pages.adminUI.errors.statuses.all": {
+      "fr": "Toutes",
+      "text": "ทั้งหมด"
+    },
+    "pages.adminUI.errors.shown": {
+      "fr": "{shown} sur {total}, de la plus récente à la plus ancienne.",
+      "text": "{shown} จาก {total} ล่าสุดก่อน"
+    },
+    "pages.adminUI.errors.none": {
+      "fr": "Aucune erreur pour ces filtres.",
+      "text": "ไม่มีข้อผิดพลาดสำหรับตัวกรองนี้"
+    },
+    "pages.adminUI.errors.count": {
+      "fr": "fois",
+      "text": "ครั้ง"
+    },
+    "pages.adminUI.errors.firstSeen": {
+      "fr": "Première fois",
+      "text": "พบครั้งแรก"
+    },
+    "pages.adminUI.errors.lastSeen": {
+      "fr": "Dernière fois",
+      "text": "พบล่าสุด"
+    },
+    "pages.adminUI.errors.open": {
+      "fr": "Ouverte",
+      "text": "เปิดอยู่"
+    },
+    "pages.adminUI.errors.resolvedOn": {
+      "fr": "Résolue le {date}",
+      "text": "แก้แล้วเมื่อ {date}"
+    },
+    "pages.adminUI.errors.details": {
+      "fr": "Contexte de la dernière occurrence",
+      "text": "บริบทของครั้งล่าสุด"
+    },
+    "pages.adminUI.errors.resolve": {
+      "fr": "Marquer résolue",
+      "text": "ทำเครื่องหมายว่าแก้แล้ว"
+    },
+    "pages.adminUI.errors.reopen": {
+      "fr": "Rouvrir",
+      "text": "เปิดใหม่"
+    },
+    "pages.adminUI.errors.failed": {
+      "fr": "L'action a échoué, réessayez.",
+      "text": "ดำเนินการไม่สำเร็จ ลองอีกครั้ง"
+    },
+    "pages.adminUI.errors.gone": {
+      "fr": "Cette erreur n'existe plus : rechargez la page.",
+      "text": "ข้อผิดพลาดนี้ไม่มีแล้ว: โหลดหน้าใหม่"
     }
   },
   "pt": {
@@ -79731,6 +80283,98 @@
     "prose.community.reviews": {
       "fr": "vos avis sur les skins : la note, votre réponse à « ça vaut le coup ? » et votre commentaire s'il y en a un, avec votre pseudo et la date ; ils sont publics, et vous pouvez les supprimer à tout moment, sauf un avis dont un modérateur a masqué le commentaire ;",
       "text": "suas avaliações de skins: a nota, sua resposta a “vale a pena?” e seu comentário, se escreveu um, com seu nome e a data; elas são públicas, e você pode excluí-las a qualquer momento, exceto uma avaliação cujo comentário um moderador ocultou;"
+    },
+    "pages.admin.nav.site.errors": {
+      "fr": "Erreurs",
+      "text": "Erros"
+    },
+    "pages.adminUI.errors.lead": {
+      "fr": "Les erreurs du site et des navigateurs, regroupées quand le message et l'endroit du code sont les mêmes. Chacune est gardée 30 jours après sa dernière apparition ; une erreur résolue qui revient est rouverte.",
+      "text": "Erros do site e dos navegadores, agrupados quando a mensagem e o ponto do código são os mesmos. Cada um é mantido 30 dias após a última ocorrência; um erro resolvido que volta é reaberto."
+    },
+    "pages.adminUI.errors.filters.source": {
+      "fr": "Origine",
+      "text": "Origem"
+    },
+    "pages.adminUI.errors.filters.status": {
+      "fr": "État",
+      "text": "Estado"
+    },
+    "pages.adminUI.errors.sources.all": {
+      "fr": "Toutes",
+      "text": "Todos"
+    },
+    "pages.adminUI.errors.sources.server": {
+      "fr": "Serveur",
+      "text": "Servidor"
+    },
+    "pages.adminUI.errors.sources.browser": {
+      "fr": "Navigateur",
+      "text": "Navegador"
+    },
+    "pages.adminUI.errors.sources.bot": {
+      "fr": "Bot",
+      "text": "Bot"
+    },
+    "pages.adminUI.errors.statuses.open": {
+      "fr": "Ouvertes",
+      "text": "Abertos"
+    },
+    "pages.adminUI.errors.statuses.resolved": {
+      "fr": "Résolues",
+      "text": "Resolvidos"
+    },
+    "pages.adminUI.errors.statuses.all": {
+      "fr": "Toutes",
+      "text": "Todos"
+    },
+    "pages.adminUI.errors.shown": {
+      "fr": "{shown} sur {total}, de la plus récente à la plus ancienne.",
+      "text": "{shown} de {total}, do mais recente ao mais antigo."
+    },
+    "pages.adminUI.errors.none": {
+      "fr": "Aucune erreur pour ces filtres.",
+      "text": "Nenhum erro para estes filtros."
+    },
+    "pages.adminUI.errors.count": {
+      "fr": "fois",
+      "text": "vezes"
+    },
+    "pages.adminUI.errors.firstSeen": {
+      "fr": "Première fois",
+      "text": "Primeira vez"
+    },
+    "pages.adminUI.errors.lastSeen": {
+      "fr": "Dernière fois",
+      "text": "Última vez"
+    },
+    "pages.adminUI.errors.open": {
+      "fr": "Ouverte",
+      "text": "Aberto"
+    },
+    "pages.adminUI.errors.resolvedOn": {
+      "fr": "Résolue le {date}",
+      "text": "Resolvido em {date}"
+    },
+    "pages.adminUI.errors.details": {
+      "fr": "Contexte de la dernière occurrence",
+      "text": "Contexto da última ocorrência"
+    },
+    "pages.adminUI.errors.resolve": {
+      "fr": "Marquer résolue",
+      "text": "Marcar como resolvido"
+    },
+    "pages.adminUI.errors.reopen": {
+      "fr": "Rouvrir",
+      "text": "Reabrir"
+    },
+    "pages.adminUI.errors.failed": {
+      "fr": "L'action a échoué, réessayez.",
+      "text": "A ação falhou, tente novamente."
+    },
+    "pages.adminUI.errors.gone": {
+      "fr": "Cette erreur n'existe plus : rechargez la page.",
+      "text": "Este erro já não existe: recarregue a página."
     }
   },
   "ru": {
@@ -95141,6 +95785,98 @@
     "prose.community.reviews": {
       "fr": "vos avis sur les skins : la note, votre réponse à « ça vaut le coup ? » et votre commentaire s'il y en a un, avec votre pseudo et la date ; ils sont publics, et vous pouvez les supprimer à tout moment, sauf un avis dont un modérateur a masqué le commentaire ;",
       "text": "ваши отзывы о скинах: оценка, ваш ответ на вопрос «стоит ли?» и комментарий, если вы его написали, с вашим именем и датой; они публичны, и вы можете удалить их в любой момент, кроме отзыва, комментарий к которому скрыл модератор;"
+    },
+    "pages.admin.nav.site.errors": {
+      "fr": "Erreurs",
+      "text": "Ошибки"
+    },
+    "pages.adminUI.errors.lead": {
+      "fr": "Les erreurs du site et des navigateurs, regroupées quand le message et l'endroit du code sont les mêmes. Chacune est gardée 30 jours après sa dernière apparition ; une erreur résolue qui revient est rouverte.",
+      "text": "Ошибки сайта и браузеров, сгруппированные, когда совпадают сообщение и место в коде. Каждая хранится 30 дней после последнего появления; решённая ошибка, которая повторилась, открывается снова."
+    },
+    "pages.adminUI.errors.filters.source": {
+      "fr": "Origine",
+      "text": "Источник"
+    },
+    "pages.adminUI.errors.filters.status": {
+      "fr": "État",
+      "text": "Статус"
+    },
+    "pages.adminUI.errors.sources.all": {
+      "fr": "Toutes",
+      "text": "Все"
+    },
+    "pages.adminUI.errors.sources.server": {
+      "fr": "Serveur",
+      "text": "Сервер"
+    },
+    "pages.adminUI.errors.sources.browser": {
+      "fr": "Navigateur",
+      "text": "Браузер"
+    },
+    "pages.adminUI.errors.sources.bot": {
+      "fr": "Bot",
+      "text": "Бот"
+    },
+    "pages.adminUI.errors.statuses.open": {
+      "fr": "Ouvertes",
+      "text": "Открытые"
+    },
+    "pages.adminUI.errors.statuses.resolved": {
+      "fr": "Résolues",
+      "text": "Решённые"
+    },
+    "pages.adminUI.errors.statuses.all": {
+      "fr": "Toutes",
+      "text": "Все"
+    },
+    "pages.adminUI.errors.shown": {
+      "fr": "{shown} sur {total}, de la plus récente à la plus ancienne.",
+      "text": "{shown} из {total}, сначала новые."
+    },
+    "pages.adminUI.errors.none": {
+      "fr": "Aucune erreur pour ces filtres.",
+      "text": "Нет ошибок для этих фильтров."
+    },
+    "pages.adminUI.errors.count": {
+      "fr": "fois",
+      "text": "раз"
+    },
+    "pages.adminUI.errors.firstSeen": {
+      "fr": "Première fois",
+      "text": "Впервые"
+    },
+    "pages.adminUI.errors.lastSeen": {
+      "fr": "Dernière fois",
+      "text": "В последний раз"
+    },
+    "pages.adminUI.errors.open": {
+      "fr": "Ouverte",
+      "text": "Открыта"
+    },
+    "pages.adminUI.errors.resolvedOn": {
+      "fr": "Résolue le {date}",
+      "text": "Решена {date}"
+    },
+    "pages.adminUI.errors.details": {
+      "fr": "Contexte de la dernière occurrence",
+      "text": "Контекст последнего появления"
+    },
+    "pages.adminUI.errors.resolve": {
+      "fr": "Marquer résolue",
+      "text": "Отметить решённой"
+    },
+    "pages.adminUI.errors.reopen": {
+      "fr": "Rouvrir",
+      "text": "Открыть снова"
+    },
+    "pages.adminUI.errors.failed": {
+      "fr": "L'action a échoué, réessayez.",
+      "text": "Действие не удалось, попробуйте ещё раз."
+    },
+    "pages.adminUI.errors.gone": {
+      "fr": "Cette erreur n'existe plus : rechargez la page.",
+      "text": "Этой ошибки больше нет: обновите страницу."
     }
   }
 }

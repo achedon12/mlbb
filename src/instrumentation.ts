@@ -1,6 +1,7 @@
 /**
  * Runs once per server startup (Node runtime only): announces the latest patch (a data sync always
- * redeploys), and starts the bot chores, backups, live esports refresh, weekly report and log retention.
+ * redeploys), and starts the bot chores, backups, live esports refresh, weekly report, log retention and the
+ * recorded errors.
  */
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
@@ -10,6 +11,11 @@ export async function register() {
   if (process.env.BOT_API_SECRET && process.env.DATABASE_URL) {
     const { startBotChores } = await import("@/lib/bot/startup");
     startBotChores();
+  }
+  // Errors kept for the admin's Errors page, 30 days.
+  if (process.env.DATABASE_URL) {
+    const { startErrorGroups } = await import("@/lib/admin/errors-server");
+    startErrorGroups();
   }
   // Unless ESPORTS_LIVE=off.
   if (process.env.DATABASE_URL) {

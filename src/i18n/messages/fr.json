@@ -5938,6 +5938,36 @@
         "lastWeek": "Dernière semaine envoyée (lundi)",
         "lastSent": "Dernier envoi",
         "lastError": "Dernière erreur"
+      },
+      "errors": {
+        "lead": "Les erreurs du site et des navigateurs, regroupées quand le message et l'endroit du code sont les mêmes. Chacune est gardée 30 jours après sa dernière apparition ; une erreur résolue qui revient est rouverte.",
+        "filters": {
+          "source": "Origine",
+          "status": "État"
+        },
+        "sources": {
+          "all": "Toutes",
+          "server": "Serveur",
+          "browser": "Navigateur",
+          "bot": "Bot"
+        },
+        "statuses": {
+          "open": "Ouvertes",
+          "resolved": "Résolues",
+          "all": "Toutes"
+        },
+        "shown": "{shown} sur {total}, de la plus récente à la plus ancienne.",
+        "none": "Aucune erreur pour ces filtres.",
+        "count": "fois",
+        "firstSeen": "Première fois",
+        "lastSeen": "Dernière fois",
+        "open": "Ouverte",
+        "resolvedOn": "Résolue le {date}",
+        "details": "Contexte de la dernière occurrence",
+        "resolve": "Marquer résolue",
+        "reopen": "Rouvrir",
+        "failed": "L'action a échoué, réessayez.",
+        "gone": "Cette erreur n'existe plus : rechargez la page."
       }
     },
     "admin": {
@@ -5957,7 +5987,8 @@
           "events": "Événements",
           "api": "API publique",
           "community": "Communauté",
-          "reports": "Rapport hebdo"
+          "reports": "Rapport hebdo",
+          "errors": "Erreurs"
         },
         "bot": {
           "overview": "Vue d'ensemble",

@@ -5938,6 +5938,36 @@
         "lastWeek": "Minggu terakhir terkirim (Senin)",
         "lastSent": "Terakhir dikirim",
         "lastError": "Error terakhir"
+      },
+      "errors": {
+        "lead": "Galat situs dan browser, dikelompokkan jika pesan dan letaknya di kode sama. Setiap galat disimpan 30 hari setelah terakhir muncul; galat yang sudah diselesaikan lalu muncul lagi akan dibuka kembali.",
+        "filters": {
+          "source": "Sumber",
+          "status": "Status"
+        },
+        "sources": {
+          "all": "Semua",
+          "server": "Server",
+          "browser": "Browser",
+          "bot": "Bot"
+        },
+        "statuses": {
+          "open": "Terbuka",
+          "resolved": "Selesai",
+          "all": "Semua"
+        },
+        "shown": "{shown} dari {total}, terbaru lebih dulu.",
+        "none": "Tidak ada galat untuk filter ini.",
+        "count": "kali",
+        "firstSeen": "Pertama kali",
+        "lastSeen": "Terakhir kali",
+        "open": "Terbuka",
+        "resolvedOn": "Diselesaikan pada {date}",
+        "details": "Konteks kemunculan terakhir",
+        "resolve": "Tandai selesai",
+        "reopen": "Buka kembali",
+        "failed": "Tindakan gagal, coba lagi.",
+        "gone": "Galat ini sudah tidak ada: muat ulang halaman."
       }
     },
     "admin": {
@@ -5957,7 +5987,8 @@
           "events": "Acara",
           "api": "API Publik",
           "community": "Komunitas",
-          "reports": "Laporan mingguan"
+          "reports": "Laporan mingguan",
+          "errors": "Galat"
         },
         "bot": {
           "overview": "Ringkasan",
