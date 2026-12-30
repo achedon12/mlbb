@@ -20,6 +20,7 @@ import {
 } from "@/lib/player-api";
 import { logError } from "@/lib/log";
 import { createBreaker, isOutage } from "@/lib/circuit-breaker";
+import { createRateGate, type Priority } from "@/lib/rate-gate";
 
 const BASE = "https://arena.rone.dev/api/user";
 
@@ -75,10 +76,27 @@ function isTimeout(e: unknown): boolean {
 const arena = createBreaker();
 const moonton = createBreaker();
 
-/** Closes both breakers. For tests. */
+/**
+ * Every visitor's calls to arena.rone.dev leave from this server's address,
+ * and the service allows 50 requests per 10 s per address. One shared budget:
+ * 15 calls at once, then 3 a second, so at most 45 in any 10 s. A busy moment
+ * queues calls for a second or two instead of drawing 429s that pause the
+ * service for everyone. Signing in and the profile pass before match lists
+ * and details.
+ */
+const ARENA_BURST = 15;
+const ARENA_PER_SECOND = 3;
+/** Past this wait, a call gives up: the page shows "unavailable" rather than hanging. */
+const ARENA_MAX_WAIT_MS = 5000;
+const arenaGate = createRateGate({ burst: ARENA_BURST, perSecond: ARENA_PER_SECOND, maxWaitMs: ARENA_MAX_WAIT_MS });
+
+/** Closes both breakers, empties the shared budget and the caches. For tests. */
 export function resetBreakers(): void {
   arena.reset();
   moonton.reset();
+  arenaGate.reset();
+  MEMORY.clear();
+  SHARED_MATCHES.clear();
 }
 
 /**
@@ -89,7 +107,11 @@ async function apiCall(
   path: string,
   options: RequestInit = {},
   timeoutMs = READ_TIMEOUT_MS,
+  priority: Priority = "low",
 ): Promise<Response | null> {
+  if (arena.paused()) return null;
+  if (!(await arenaGate.acquire(priority))) return null;
+  // The breaker may have opened while this call waited its turn.
   if (arena.paused()) return null;
   const response = await fetch(`${BASE}${path}`, {
     ...options,
@@ -119,6 +141,7 @@ export async function sendCode(
       "/auth/send-vc",
       { method: "POST", body: JSON.stringify({ role_id: roleId, zone_id: zoneId }) },
       LOGIN_TIMEOUT_MS,
+      "high",
     );
     // Overloaded or down: not a verdict on the account.
     if (!response || isOutage(response.status)) return { ok: false, reason: "loginForm.errors.unavailable" };
@@ -152,6 +175,7 @@ export async function connect(
       "/auth/login",
       { method: "POST", body: JSON.stringify({ role_id: roleId, zone_id: zoneId, vc: Number(code) }) },
       LOGIN_TIMEOUT_MS,
+      "high",
     );
     // Overloaded or down: not a verdict on the code.
     if (!response || isOutage(response.status)) return { ok: false, reason: "loginForm.errors.unavailable" };
@@ -182,9 +206,10 @@ async function authenticated<T>(
   path: string,
   token: string,
   transform: (data: unknown) => T,
+  priority: Priority = "low",
 ): Promise<Result<T>> {
   try {
-    const response = await apiCall(path, { headers: { Authorization: `Bearer ${token}` } });
+    const response = await apiCall(path, { headers: { Authorization: `Bearer ${token}` } }, READ_TIMEOUT_MS, priority);
     if (!response) return { status: "unavailable" };
 
     if (response.status === 401) return { status: "expired" };
@@ -285,7 +310,7 @@ export function profile(token: string): Promise<Result<Profile>> {
         country: String(d.reg_country ?? ""),
         avatar: cdnImage(d.avatar),
       } satisfies Profile;
-    }),
+    }, "high"),
   ).then((result) => {
     const key = tokenKey(token);
     if (result.status === "ok") {
@@ -432,11 +457,46 @@ export async function seasonHeroes(
   return { status: "ok", data: { heroes, full: false } };
 }
 
-/** Match details: its participants, teams included. A played match never changes. */
+/**
+ * Match details shared between players: a match is the same for its ten
+ * players, so it is asked once, not once per player who opens it. Kept by
+ * season and ID, never by token.
+ */
+const SHARED_MATCHES = new Map<string, { until: number; participants: Participant[] }>();
+const SHARED_MATCHES_MAX = 3000;
+const SHARED_MATCHES_SECONDS = 24 * 3600;
+
+/** True when the player carried by the token is one of the match's participants. */
+function playedIn(token: string, participants: Participant[]): boolean {
+  const { roleId, zoneId } = identity(token);
+  return participants.some((p) => p.roleId === roleId && (p.zoneId === null || p.zoneId === zoneId));
+}
+
+/**
+ * Match details: its participants, teams included. A played match never
+ * changes. A copy fetched for another player of the same match is reused, but
+ * only for a player who is in it: the shared copy never shows a stranger's
+ * match.
+ */
 export function detailMatch(token: string, season: number, id: string): Promise<Result<Participant[]>> {
   if (!seasonValid(season) || !ID.test(id)) return Promise.resolve({ status: "unavailable" });
+  const key = `${season}:${id}`;
+  const shared = SHARED_MATCHES.get(key);
+  if (shared && shared.until > Date.now() && playedIn(token, shared.participants)) {
+    return Promise.resolve({ status: "ok", data: shared.participants });
+  }
   const path = `/matches/${id}?sid=${season}&lang=en`;
-  return remember(token, path, 6 * 3600, () => authenticated(path, token, readDetailMatch));
+  return remember(token, path, 6 * 3600, () => authenticated(path, token, readDetailMatch)).then((r) => {
+    if (r.status === "ok" && r.data.length > 0 && playedIn(token, r.data)) {
+      SHARED_MATCHES.delete(key);
+      SHARED_MATCHES.set(key, { until: Date.now() + SHARED_MATCHES_SECONDS * 1000, participants: r.data });
+      for (const old of SHARED_MATCHES.keys()) {
+        if (SHARED_MATCHES.size <= SHARED_MATCHES_MAX) break;
+        SHARED_MATCHES.delete(old);
+      }
+    }
+    return r;
+  });
 }
 
 /**
