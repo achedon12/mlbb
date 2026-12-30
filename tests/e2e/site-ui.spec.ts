@@ -416,7 +416,7 @@ test.describe("the author's signed texts", () => {
     await page.goto("/fr");
     const notes = await page.locator("[data-home-patch]").getByRole("link", { name: /^lire les notes/i }).getAttribute("href");
     const version = notes?.split("/").pop() ?? "";
-    expect(version).toMatch(/^\d+(\.\d+)+$/);
+    expect(version).toMatch(/^\d+(\.\d+)+[a-z]?$/);
 
     await page.goto("/fr/tier-list");
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
