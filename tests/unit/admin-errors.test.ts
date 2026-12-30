@@ -38,7 +38,7 @@ const hook = vi.hoisted(() => ({
 vi.mock("@/lib/admin/weekly-report-server", () => ({ reportWebhookUrl: hook.url, postWebhook: hook.post }));
 
 const { createThrottle, describeError, errorFilters, fingerprint, firstFrame, normalise, trimSample } = await import("@/lib/admin/errors");
-const { alertBudget, alertEmbed, alertNewError, ALERTS_PER_HOUR, BROWSER_NEW_PER_HOUR, BROWSER_OPEN_MAX, errorRecorder, inertText, purgeErrorGroups, writeErrorGroup } = await import("@/lib/admin/errors-server");
+const { alertBudget, alertEmbed, alertNewError, ALERTS_PER_HOUR, BROWSER_NEW_PER_HOUR, BROWSER_OPEN_MAX, errorRecorder, THROTTLE_KEYS, inertText, purgeErrorGroups, writeErrorGroup } = await import("@/lib/admin/errors-server");
 const { log, logError, setErrorSink } = await import("@/lib/log");
 const { readBotConfig } = await import("@/lib/bot/config");
 const { sealSession } = await import("@/lib/bot/session");
@@ -323,6 +323,24 @@ describe("hostile browser input", () => {
   });
 });
 
+/** A distinct letters-only word per number: digits would be masked by the fingerprint. */
+const letters = (n: number): string => (n < 26 ? "" : letters(Math.floor(n / 26) - 1)) + String.fromCharCode(97 + (n % 26));
+
+describe("throttle per source", () => {
+  it("lets a flood of browser reports fold browser errors only", () => {
+    const write = vi.fn<(e: { fingerprint: string }, n: number) => Promise<undefined>>(async () => undefined);
+    const record = errorRecorder(write);
+    for (let i = 0; i < THROTTLE_KEYS.browser + 50; i++) record("browser error", { source: "client", message: `kind ${letters(i)}` });
+    const browser = write.mock.calls.map(([e]) => e.fingerprint);
+    expect(browser).toHaveLength(THROTTLE_KEYS.browser + 1);
+    expect(browser.at(-1)).toBe("browser:overflow");
+    record("sync failed", { error: "a server problem" });
+    const last = write.mock.calls.at(-1)![0];
+    expect(last.fingerprint).not.toMatch(/overflow/);
+    expect(last).toMatchObject({ source: "server" });
+  });
+});
+
 describe("browser group cap", () => {
   beforeEach(() => {
     store.errorGroup.updateMany.mockReset().mockResolvedValue({ count: 0 });
@@ -341,6 +359,25 @@ describe("browser group cap", () => {
     expect(await writeErrorGroup(report(2), 3, new Date("2027-01-01T00:00:01Z"))).toBe("folded");
     expect(store.errorGroup.updateMany).toHaveBeenLastCalledWith({ where: { fingerprint: "browser:overflow" }, data: expect.objectContaining({ count: { increment: 3 } }) });
     expect(created()).toHaveLength(1);
+  });
+
+  it("reserves the hourly slot before the open count, so concurrent writes cannot overshoot", async () => {
+    const at = new Date("2027-01-10T00:00:00Z");
+    store.errorGroup.count.mockImplementation(() => new Promise<number>((done) => setTimeout(() => done(0), 5)));
+    await Promise.all(Array.from({ length: BROWSER_NEW_PER_HOUR + 10 }, (_, i) => writeErrorGroup(report(i), 1, at)));
+    expect(store.errorGroup.count).toHaveBeenCalledTimes(BROWSER_NEW_PER_HOUR);
+    expect(created().filter((f) => f !== "browser:overflow")).toHaveLength(BROWSER_NEW_PER_HOUR);
+  });
+
+  it("gives the slot back when the open count refuses or fails", async () => {
+    const at = new Date("2027-01-20T00:00:00Z");
+    store.errorGroup.count.mockResolvedValueOnce(BROWSER_OPEN_MAX);
+    expect(await writeErrorGroup(report(0), 1, at)).toBe("folded");
+    store.errorGroup.count.mockRejectedValueOnce(new Error("down"));
+    await expect(writeErrorGroup(report(1), 1, at)).rejects.toThrow("down");
+    store.errorGroup.create.mockClear();
+    for (let i = 2; i < BROWSER_NEW_PER_HOUR + 2; i++) await writeErrorGroup(report(i), 1, at);
+    expect(created().filter((f) => f !== "browser:overflow")).toHaveLength(BROWSER_NEW_PER_HOUR);
   });
 
   it("creates at most 20 new browser groups an hour, server ones still free", async () => {

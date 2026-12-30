@@ -25,9 +25,20 @@ async function browserRoomFor(now: Date): Promise<boolean> {
   const at = now.getTime();
   if (at - browserNew.start >= 3600_000) Object.assign(browserNew, { start: at, count: 0 });
   if (browserNew.count >= BROWSER_NEW_PER_HOUR) return false;
-  if ((await db().errorGroup.count({ where: { source: "browser", resolvedAt: null } })) >= BROWSER_OPEN_MAX) return false;
+  // Reserved before the await, so concurrent writes cannot all pass; given back if refused.
   browserNew.count += 1;
-  return true;
+  const window = browserNew.start;
+  const release = () => {
+    if (browserNew.start === window && browserNew.count > 0) browserNew.count -= 1;
+  };
+  try {
+    if ((await db().errorGroup.count({ where: { source: "browser", resolvedAt: null } })) < BROWSER_OPEN_MAX) return true;
+  } catch (error) {
+    release();
+    throw error;
+  }
+  release();
+  return false;
 }
 
 /** Adds `count` occurrences to the group, reopened; creates it on the first one (or folds a browser one). */
@@ -121,11 +132,23 @@ function writeFailed(): void {
   console.error(JSON.stringify({ t: new Date(now).toISOString(), level: "error", message: "errors: group not recorded" }));
 }
 
+/** Keys held per source: one throttle each, so a flood of browser reports can only fold browser errors. */
+export const THROTTLE_KEYS: Record<ErrorSource, number> = { server: 1_000, bot: 1_000, browser: 300 };
+
 export function errorRecorder(write: (entry: ErrorEntry, count: number) => Promise<unknown> = recordAndAlert) {
-  const throttled = createThrottle<ErrorEntry>(write, { failed: writeFailed, overflowOf: (entry) => [`${entry.source}:overflow`, overflowEntry(entry)] });
+  const throttles = Object.fromEntries(
+    (Object.keys(THROTTLE_KEYS) as ErrorSource[]).map((source) => [
+      source,
+      createThrottle<ErrorEntry>(write, {
+        failed: writeFailed,
+        keysMax: THROTTLE_KEYS[source],
+        overflowOf: (entry) => [`${entry.source}:overflow`, overflowEntry(entry)],
+      }),
+    ]),
+  ) as Record<ErrorSource, ReturnType<typeof createThrottle<ErrorEntry>>>;
   return (message: string, context: Record<string, unknown>) => {
     const entry = describeError(message, context);
-    throttled(entry.fingerprint, entry);
+    throttles[entry.source](entry.fingerprint, entry);
   };
 }
 
