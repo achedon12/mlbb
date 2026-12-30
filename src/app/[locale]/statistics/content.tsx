@@ -10,7 +10,7 @@ import { MetaPoster, artOf } from "@/components/meta/meta-poster";
 import { MethodFold } from "@/components/meta/method-fold";
 import { PosterHero } from "@/components/meta/poster-hero";
 import { LOCALE_HTML, type Locale } from "@/i18n/config";
-import { metaPage, metaPaged } from "@/i18n/seo";
+import { fitTitle, metaPage, metaPaged } from "@/i18n/seo";
 import { createT, type T } from "@/i18n/translations";
 import { heroesBySlug } from "@/lib/data";
 import { trendsOf } from "@/lib/evolution";
@@ -108,7 +108,7 @@ export function metaStatistics(locale: Locale, rank: MeasuredRank, page = 1): Me
   const path = pathStatistics(rank);
   return metaPaged(
     metaPage(locale, {
-      title: t(all ? "pages.statistics.metaTitle" : "pages.statistics.metaTitleRank", v),
+      title: fitTitle(t(all ? "pages.statistics.metaTitle" : "pages.statistics.metaTitleRank", v)),
       description: t(all ? "pages.statistics.metaDescription" : "pages.statistics.metaDescriptionRank", v),
       path,
       card: true,

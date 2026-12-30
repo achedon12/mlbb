@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TITLE_MAX } from "@/i18n/seo";
+import { fitTitle, TITLE_MAX } from "@/i18n/seo";
 import { createT } from "@/i18n/translations";
 import { frenchOf } from "@/lib/counters";
 import { titleHero } from "@/lib/hero-title";
@@ -39,10 +39,11 @@ function titles(): { page: string; title: string }[] {
 
   for (const rank of MEASURED_RANKS) {
     const markers = { month, v, rank: t(`measuredRanks.${rank}`) };
-    add(`tier-list ${rank}`, t(rank === "all" ? "pages.seo.tierList.title" : "pages.seo.tierList.titleRank", markers));
+    // As the pages do: a title past the limit drops its "(patch …)".
+    add(`tier-list ${rank}`, rank === "all" ? t("pages.seo.tierList.title", markers) : fitTitle(t("pages.seo.tierList.titleRank", markers)));
     add(
       `statistics ${rank}`,
-      t(rank === "all" ? "pages.statistics.metaTitle" : "pages.statistics.metaTitleRank", markers),
+      fitTitle(t(rank === "all" ? "pages.statistics.metaTitle" : "pages.statistics.metaTitleRank", markers)),
     );
   }
   const markers = { month, v };
@@ -86,5 +87,15 @@ describe("page titles", () => {
   it(`keep the main page types under ${TITLE_MAX} characters`, () => {
     const long = titles().filter((x) => x.title.length > TITLE_MAX);
     expect(long.map((x) => `${x.page} (${x.title.length}): ${x.title}`)).toEqual([]);
+  });
+});
+
+describe("fitTitle", () => {
+  it("keeps a title within the limit as it is", () => {
+    expect(fitTitle("Tier list MLBB (patch 2.2.38a)")).toBe("Tier list MLBB (patch 2.2.38a)");
+  });
+  it("drops the closing parenthesis of a title past the limit", () => {
+    const long = "Stats MLBB Honneur mythique : winrate et bans (patch 2.2.38a)";
+    expect(fitTitle(long)).toBe("Stats MLBB Honneur mythique : winrate et bans");
   });
 });
