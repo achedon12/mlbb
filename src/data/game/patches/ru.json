@@ -1,4 +1,196 @@
 {
+  "2.2.38a": {
+    "version": "2.2.38a",
+    "title": "Patch 2.2.38a",
+    "date": "2026-12-24",
+    "link": "https://liquipedia.net/mobilelegends/Patch_2.2.38a",
+    "source": "liquipedia",
+    "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.38a",
+    "toc": [
+      {
+        "level": 2,
+        "title": "От дизайнеров",
+        "anchor": "from-the-designers"
+      },
+      {
+        "level": 2,
+        "title": "I. Изменения героев",
+        "anchor": "i-hero-adjustments"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<p>Основные моменты патча 2.2.38a:</p>\n<ul><li>Изменения героев</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "from-the-designers",
+        "title": "От дизайнеров",
+        "html": "<p>Основываясь на данных рейтингов и турниров из последнего обновления, мы скорректировали некоторых героев, чтобы дать большему количеству из них шанс увидеть игру.</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. Изменения героев",
+        "html": "",
+        "role": "adjustments"
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Baxia",
+        "type": "buff",
+        "intro": "Немного улучшены скорость и урон героя в зачистке лесов в начале и середине игры.",
+        "sections": [
+          {
+            "name": "Shield of Spirit",
+            "category": "Навык 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Базовый урон",
+                "before": "120-220",
+                "after": "140-240"
+              }
+            ]
+          }
+        ],
+        "slug": "baxia"
+      },
+      {
+        "name": "Freya",
+        "type": "adjust",
+        "intro": "В целях компенсации уменьшено чрезмерное давление в начале игры и увеличен урон в середине и конце игры.",
+        "sections": [
+          {
+            "name": "Power of Einherjar",
+            "category": "Пассивный",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "HP восстанавливается за исцеление",
+                "before": "20 + 3 * Hero Level (+ 20% Total Physical Attack)",
+                "after": "3 * Hero Level (+ 20% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Valkyrie Descent",
+            "category": "Окончательный",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Урон от базовой атаки",
+                "before": "100/150/240 (+ 60% Total Physical Attack)",
+                "after": "100/150/240 (+ 75% Total Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "freya"
+      },
+      {
+        "name": "Kaja",
+        "type": "buff",
+        "intro": "Мы немного увеличили частоту применения его навыков контроля толпы.",
+        "sections": [
+          {
+            "name": "Lightning Bomb",
+            "category": "Навык 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Остывать",
+                "before": "14s at all levels",
+                "after": "14-11s"
+              }
+            ]
+          },
+          {
+            "name": "Divine Judgment",
+            "category": "Окончательный",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Остывать",
+                "before": "70-60s",
+                "after": "60-50s"
+              }
+            ]
+          }
+        ],
+        "slug": "kaja"
+      },
+      {
+        "name": "Kalea",
+        "type": "nerf",
+        "intro": "Уменьшена ее мобильность и частота контроля толпы.",
+        "sections": [
+          {
+            "name": "Tidal Strike",
+            "category": "Навык 2",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Остывать",
+                "before": "16-13s",
+                "after": "20-16s"
+              }
+            ]
+          }
+        ],
+        "slug": "kalea"
+      },
+      {
+        "name": "Karrie",
+        "type": "buff",
+        "intro": "Немного улучшена ее гибкость в середине и конце игры.",
+        "sections": [
+          {
+            "name": "Phantom Step",
+            "category": "Навык 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Остывать",
+                "before": "4.5-3.5s",
+                "after": "4.5-3s"
+              }
+            ]
+          }
+        ],
+        "slug": "karrie"
+      },
+      {
+        "name": "Marcel",
+        "type": "nerf",
+        "intro": "Снижена эффективность контроля толпы пассивным умением.",
+        "sections": [
+          {
+            "name": "Platinum Snap",
+            "category": "Пассивный",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Продолжительность «Замороженного момента»",
+                "before": "0.4s",
+                "after": "0.2s"
+              }
+            ]
+          }
+        ],
+        "slug": "marcel"
+      }
+    ],
+    "balance": {
+      "buff": 3,
+      "nerf": 2,
+      "adjust": 1
+    }
+  },
   "2.2.38": {
     "version": "2.2.38",
     "title": "Patch Notes 2.2.38",

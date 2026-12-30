@@ -1,6 +1,13 @@
 {
   "list": [
     {
+      "version": "2.2.38a",
+      "title": "Patch 2.2.38a",
+      "link": "https://liquipedia.net/mobilelegends/Patch_2.2.38a",
+      "date": "2026-12-24",
+      "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.38a"
+    },
+    {
       "version": "2.2.38",
       "title": "Patch Notes 2.2.38",
       "link": "https://mobilelegends.fandom.com/wiki/Patch_Notes_2.2.38",
@@ -2410,6 +2417,198 @@
     }
   ],
   "details": {
+    "2.2.38a": {
+      "version": "2.2.38a",
+      "title": "Patch 2.2.38a",
+      "date": "2026-12-24",
+      "link": "https://liquipedia.net/mobilelegends/Patch_2.2.38a",
+      "source": "liquipedia",
+      "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.38a",
+      "toc": [
+        {
+          "level": 2,
+          "title": "From The Designers",
+          "anchor": "from-the-designers"
+        },
+        {
+          "level": 2,
+          "title": "I. Hero Adjustments",
+          "anchor": "i-hero-adjustments"
+        }
+      ],
+      "sections": [
+        {
+          "anchor": null,
+          "title": null,
+          "html": "<p>Highlights of patch 2.2.38a:</p>\n<ul><li>Hero Adjustments</li></ul>",
+          "role": null
+        },
+        {
+          "anchor": "from-the-designers",
+          "title": "From The Designers",
+          "html": "<p>Based on ranked and tournament data from the latest patch, we've adjusted several heroes to give more of them a chance to see play.</p>",
+          "role": null
+        },
+        {
+          "anchor": "i-hero-adjustments",
+          "title": "I. Hero Adjustments",
+          "html": "",
+          "role": "adjustments"
+        }
+      ],
+      "newHeroes": [],
+      "adjustments": [
+        {
+          "name": "Baxia",
+          "type": "buff",
+          "intro": "Slightly improved the hero's early-to-mid-game jungle clear speed and damage.",
+          "sections": [
+            {
+              "name": "Shield of Spirit",
+              "category": "Skill 2",
+              "type": "buff",
+              "changes": [
+                {
+                  "label": "Base Damage",
+                  "before": "120-220",
+                  "after": "140-240"
+                }
+              ]
+            }
+          ],
+          "slug": "baxia"
+        },
+        {
+          "name": "Freya",
+          "type": "adjust",
+          "intro": "Reduced excessive early-game pressure and increased mid-to-late-game damage output to compensate.",
+          "sections": [
+            {
+              "name": "Power of Einherjar",
+              "category": "Passive",
+              "type": "nerf",
+              "changes": [
+                {
+                  "label": "HP Recovered per Heal",
+                  "before": "20 + 3 * Hero Level (+ 20% Total Physical Attack)",
+                  "after": "3 * Hero Level (+ 20% Total Physical Attack)"
+                }
+              ]
+            },
+            {
+              "name": "Valkyrie Descent",
+              "category": "Ultimate",
+              "type": "buff",
+              "changes": [
+                {
+                  "label": "Damage per Basic Attack",
+                  "before": "100/150/240 (+ 60% Total Physical Attack)",
+                  "after": "100/150/240 (+ 75% Total Physical Attack)"
+                }
+              ]
+            }
+          ],
+          "slug": "freya"
+        },
+        {
+          "name": "Kaja",
+          "type": "buff",
+          "intro": "We've slightly increased how often his crowd control skills can be cast.",
+          "sections": [
+            {
+              "name": "Lightning Bomb",
+              "category": "Skill 2",
+              "type": "buff",
+              "changes": [
+                {
+                  "label": "Cooldown",
+                  "before": "14s at all levels",
+                  "after": "14-11s"
+                }
+              ]
+            },
+            {
+              "name": "Divine Judgment",
+              "category": "Ultimate",
+              "type": "buff",
+              "changes": [
+                {
+                  "label": "Cooldown",
+                  "before": "70-60s",
+                  "after": "60-50s"
+                }
+              ]
+            }
+          ],
+          "slug": "kaja"
+        },
+        {
+          "name": "Kalea",
+          "type": "nerf",
+          "intro": "Reduced her mobility and crowd control frequency.",
+          "sections": [
+            {
+              "name": "Tidal Strike",
+              "category": "Skill 2",
+              "type": "nerf",
+              "changes": [
+                {
+                  "label": "Cooldown",
+                  "before": "16-13s",
+                  "after": "20-16s"
+                }
+              ]
+            }
+          ],
+          "slug": "kalea"
+        },
+        {
+          "name": "Karrie",
+          "type": "buff",
+          "intro": "Slightly improved her mid-to-late-game flexibility.",
+          "sections": [
+            {
+              "name": "Phantom Step",
+              "category": "Skill 2",
+              "type": "buff",
+              "changes": [
+                {
+                  "label": "Cooldown",
+                  "before": "4.5-3.5s",
+                  "after": "4.5-3s"
+                }
+              ]
+            }
+          ],
+          "slug": "karrie"
+        },
+        {
+          "name": "Marcel",
+          "type": "nerf",
+          "intro": "Reduced the Passive's crowd control effectiveness.",
+          "sections": [
+            {
+              "name": "Platinum Snap",
+              "category": "Passive",
+              "type": "nerf",
+              "changes": [
+                {
+                  "label": "Frozen Moment's Duration",
+                  "before": "0.4s",
+                  "after": "0.2s"
+                }
+              ]
+            }
+          ],
+          "slug": "marcel"
+        }
+      ],
+      "balance": {
+        "buff": 3,
+        "nerf": 2,
+        "adjust": 1
+      }
+    },
     "2.2.38": {
       "version": "2.2.38",
       "title": "Patch Notes 2.2.38",

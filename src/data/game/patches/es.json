@@ -1,4 +1,196 @@
 {
+  "2.2.38a": {
+    "version": "2.2.38a",
+    "title": "Patch 2.2.38a",
+    "date": "2026-12-24",
+    "link": "https://liquipedia.net/mobilelegends/Patch_2.2.38a",
+    "source": "liquipedia",
+    "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.38a",
+    "toc": [
+      {
+        "level": 2,
+        "title": "De los diseñadores",
+        "anchor": "from-the-designers"
+      },
+      {
+        "level": 2,
+        "title": "I. Ajustes de héroe",
+        "anchor": "i-hero-adjustments"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<p>Aspectos destacados del parche 2.2.38a:</p>\n<ul><li>Ajustes de héroe</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "from-the-designers",
+        "title": "De los diseñadores",
+        "html": "<p>Según los datos de clasificación y torneos del último parche, hemos ajustado varios héroes para que más de ellos tengan la oportunidad de ver el juego.</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. Ajustes de héroe",
+        "html": "",
+        "role": "adjustments"
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Baxia",
+        "type": "buff",
+        "intro": "Se mejoró ligeramente la velocidad y el daño del héroe para limpiar la jungla desde el principio hasta la mitad del juego.",
+        "sections": [
+          {
+            "name": "Shield of Spirit",
+            "category": "Habilidad 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Daño básico",
+                "before": "120-220",
+                "after": "140-240"
+              }
+            ]
+          }
+        ],
+        "slug": "baxia"
+      },
+      {
+        "name": "Freya",
+        "type": "adjust",
+        "intro": "Se redujo la presión excesiva al principio del juego y se aumentó la producción de daño en la mitad y el final del juego para compensar.",
+        "sections": [
+          {
+            "name": "Power of Einherjar",
+            "category": "Pasivo",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "HP recuperado por curación",
+                "before": "20 + 3 * Hero Level (+ 20% Total Physical Attack)",
+                "after": "3 * Hero Level (+ 20% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Valkyrie Descent",
+            "category": "Último",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Daño por ataque básico",
+                "before": "100/150/240 (+ 60% Total Physical Attack)",
+                "after": "100/150/240 (+ 75% Total Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "freya"
+      },
+      {
+        "name": "Kaja",
+        "type": "buff",
+        "intro": "Hemos aumentado ligeramente la frecuencia con la que se pueden lanzar sus habilidades de control de masas.",
+        "sections": [
+          {
+            "name": "Lightning Bomb",
+            "category": "Habilidad 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Enfriarse",
+                "before": "14s at all levels",
+                "after": "14-11s"
+              }
+            ]
+          },
+          {
+            "name": "Divine Judgment",
+            "category": "Último",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Enfriarse",
+                "before": "70-60s",
+                "after": "60-50s"
+              }
+            ]
+          }
+        ],
+        "slug": "kaja"
+      },
+      {
+        "name": "Kalea",
+        "type": "nerf",
+        "intro": "Redujo su movilidad y frecuencia de control de multitudes.",
+        "sections": [
+          {
+            "name": "Tidal Strike",
+            "category": "Habilidad 2",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Enfriarse",
+                "before": "16-13s",
+                "after": "20-16s"
+              }
+            ]
+          }
+        ],
+        "slug": "kalea"
+      },
+      {
+        "name": "Karrie",
+        "type": "buff",
+        "intro": "Mejoró ligeramente su flexibilidad en la mitad y el final del juego.",
+        "sections": [
+          {
+            "name": "Phantom Step",
+            "category": "Habilidad 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Enfriarse",
+                "before": "4.5-3.5s",
+                "after": "4.5-3s"
+              }
+            ]
+          }
+        ],
+        "slug": "karrie"
+      },
+      {
+        "name": "Marcel",
+        "type": "nerf",
+        "intro": "Se redujo la efectividad del control de multitudes de la pasiva.",
+        "sections": [
+          {
+            "name": "Platinum Snap",
+            "category": "Pasivo",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Duración del momento congelado",
+                "before": "0.4s",
+                "after": "0.2s"
+              }
+            ]
+          }
+        ],
+        "slug": "marcel"
+      }
+    ],
+    "balance": {
+      "buff": 3,
+      "nerf": 2,
+      "adjust": 1
+    }
+  },
   "2.2.38": {
     "version": "2.2.38",
     "title": "Patch Notes 2.2.38",

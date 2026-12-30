@@ -1,4 +1,196 @@
 {
+  "2.2.38a": {
+    "version": "2.2.38a",
+    "title": "Patch 2.2.38a",
+    "date": "2026-12-24",
+    "link": "https://liquipedia.net/mobilelegends/Patch_2.2.38a",
+    "source": "liquipedia",
+    "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.38a",
+    "toc": [
+      {
+        "level": 2,
+        "title": "Dari Para Desainer",
+        "anchor": "from-the-designers"
+      },
+      {
+        "level": 2,
+        "title": "I. Penyesuaian Hero",
+        "anchor": "i-hero-adjustments"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<p>Sorotan dari patch 2.2.38a:</p>\n<ul><li>Penyesuaian Hero</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "from-the-designers",
+        "title": "Dari Para Desainer",
+        "html": "<p>Berdasarkan data peringkat dan turnamen dari patch terbaru, kami telah menyesuaikan beberapa hero untuk memberikan lebih banyak kesempatan kepada mereka untuk bermain.</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. Penyesuaian Hero",
+        "html": "",
+        "role": "adjustments"
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Baxia",
+        "type": "buff",
+        "intro": "Sedikit meningkatkan kecepatan dan damage pembersihan hutan hero di awal hingga pertengahan permainan.",
+        "sections": [
+          {
+            "name": "Shield of Spirit",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage Dasar",
+                "before": "120-220",
+                "after": "140-240"
+              }
+            ]
+          }
+        ],
+        "slug": "baxia"
+      },
+      {
+        "name": "Freya",
+        "type": "adjust",
+        "intro": "Mengurangi tekanan berlebihan di awal permainan dan meningkatkan keluaran damage di pertengahan hingga akhir permainan sebagai kompensasi.",
+        "sections": [
+          {
+            "name": "Power of Einherjar",
+            "category": "Pasif",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "HP Dipulihkan per Sembuh",
+                "before": "20 + 3 * Hero Level (+ 20% Total Physical Attack)",
+                "after": "3 * Hero Level (+ 20% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Valkyrie Descent",
+            "category": "Terakhir",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage per Serangan Dasar",
+                "before": "100/150/240 (+ 60% Total Physical Attack)",
+                "after": "100/150/240 (+ 75% Total Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "freya"
+      },
+      {
+        "name": "Kaja",
+        "type": "buff",
+        "intro": "Kami sedikit meningkatkan seberapa sering skill pengendalian massanya dapat digunakan.",
+        "sections": [
+          {
+            "name": "Lightning Bomb",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Pendinginan",
+                "before": "14s at all levels",
+                "after": "14-11s"
+              }
+            ]
+          },
+          {
+            "name": "Divine Judgment",
+            "category": "Terakhir",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Pendinginan",
+                "before": "70-60s",
+                "after": "60-50s"
+              }
+            ]
+          }
+        ],
+        "slug": "kaja"
+      },
+      {
+        "name": "Kalea",
+        "type": "nerf",
+        "intro": "Mengurangi mobilitas dan frekuensi pengendalian massanya.",
+        "sections": [
+          {
+            "name": "Tidal Strike",
+            "category": "Skill 2",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Pendinginan",
+                "before": "16-13s",
+                "after": "20-16s"
+              }
+            ]
+          }
+        ],
+        "slug": "kalea"
+      },
+      {
+        "name": "Karrie",
+        "type": "buff",
+        "intro": "Sedikit meningkatkan fleksibilitas permainannya di pertengahan hingga akhir.",
+        "sections": [
+          {
+            "name": "Phantom Step",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Pendinginan",
+                "before": "4.5-3.5s",
+                "after": "4.5-3s"
+              }
+            ]
+          }
+        ],
+        "slug": "karrie"
+      },
+      {
+        "name": "Marcel",
+        "type": "nerf",
+        "intro": "Mengurangi efektivitas pengendalian massa Pasif.",
+        "sections": [
+          {
+            "name": "Platinum Snap",
+            "category": "Pasif",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Durasi Momen Beku",
+                "before": "0.4s",
+                "after": "0.2s"
+              }
+            ]
+          }
+        ],
+        "slug": "marcel"
+      }
+    ],
+    "balance": {
+      "buff": 3,
+      "nerf": 2,
+      "adjust": 1
+    }
+  },
   "2.2.38": {
     "version": "2.2.38",
     "title": "Patch Notes 2.2.38",

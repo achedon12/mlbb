@@ -1,4 +1,196 @@
 {
+  "2.2.38a": {
+    "version": "2.2.38a",
+    "title": "Patch 2.2.38a",
+    "date": "2026-12-24",
+    "link": "https://liquipedia.net/mobilelegends/Patch_2.2.38a",
+    "source": "liquipedia",
+    "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.38a",
+    "toc": [
+      {
+        "level": 2,
+        "title": "Mula sa The Designers",
+        "anchor": "from-the-designers"
+      },
+      {
+        "level": 2,
+        "title": "I. Mga Pagsasaayos ng Hero",
+        "anchor": "i-hero-adjustments"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<p>Mga highlight ng patch 2.2.38a:</p>\n<ul><li>Mga Pagsasaayos ng Hero</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "from-the-designers",
+        "title": "Mula sa The Designers",
+        "html": "<p>Batay sa ranggo at data ng tournament mula sa pinakabagong patch, inayos namin ang ilang mga hero upang bigyan ang higit pa sa kanila ng pagkakataong makakita ng paglalaro.</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. Mga Pagsasaayos ng Hero",
+        "html": "",
+        "role": "adjustments"
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Baxia",
+        "type": "buff",
+        "intro": "Bahagyang napabuti ang maagang-hanggang-kalagitnaan ng laro na malinaw na bilis at damage ng hero.",
+        "sections": [
+          {
+            "name": "Shield of Spirit",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa Base",
+                "before": "120-220",
+                "after": "140-240"
+              }
+            ]
+          }
+        ],
+        "slug": "baxia"
+      },
+      {
+        "name": "Freya",
+        "type": "adjust",
+        "intro": "Binawasan ang sobrang presyur sa maagang laro at pinataas ang output ng damage sa kalagitnaan hanggang huli na laro upang mabayaran.",
+        "sections": [
+          {
+            "name": "Power of Einherjar",
+            "category": "Passive",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Nabawi ang HP sa bawat Heal",
+                "before": "20 + 3 * Hero Level (+ 20% Total Physical Attack)",
+                "after": "3 * Hero Level (+ 20% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Valkyrie Descent",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Damage sa bawat Basic Attack",
+                "before": "100/150/240 (+ 60% Total Physical Attack)",
+                "after": "100/150/240 (+ 75% Total Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "freya"
+      },
+      {
+        "name": "Kaja",
+        "type": "buff",
+        "intro": "Bahagyang nadagdagan namin kung gaano kadalas mai-cast ang kanyang mga skill sa crowd control.",
+        "sections": [
+          {
+            "name": "Lightning Bomb",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Cooldown",
+                "before": "14s at all levels",
+                "after": "14-11s"
+              }
+            ]
+          },
+          {
+            "name": "Divine Judgment",
+            "category": "Ultimate",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Cooldown",
+                "before": "70-60s",
+                "after": "60-50s"
+              }
+            ]
+          }
+        ],
+        "slug": "kaja"
+      },
+      {
+        "name": "Kalea",
+        "type": "nerf",
+        "intro": "Binawasan ang kanyang kadaliang kumilos at dalas ng crowd control.",
+        "sections": [
+          {
+            "name": "Tidal Strike",
+            "category": "Skill 2",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Cooldown",
+                "before": "16-13s",
+                "after": "20-16s"
+              }
+            ]
+          }
+        ],
+        "slug": "kalea"
+      },
+      {
+        "name": "Karrie",
+        "type": "buff",
+        "intro": "Bahagyang napabuti ang kanyang mid-to-late-game flexibility.",
+        "sections": [
+          {
+            "name": "Phantom Step",
+            "category": "Skill 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "Cooldown",
+                "before": "4.5-3.5s",
+                "after": "4.5-3s"
+              }
+            ]
+          }
+        ],
+        "slug": "karrie"
+      },
+      {
+        "name": "Marcel",
+        "type": "nerf",
+        "intro": "Binawasan ang pagiging epektibo ng crowd control ng Passive.",
+        "sections": [
+          {
+            "name": "Platinum Snap",
+            "category": "Passive",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "Tagal ng Frozen Moment",
+                "before": "0.4s",
+                "after": "0.2s"
+              }
+            ]
+          }
+        ],
+        "slug": "marcel"
+      }
+    ],
+    "balance": {
+      "buff": 3,
+      "nerf": 2,
+      "adjust": 1
+    }
+  },
   "2.2.38": {
     "version": "2.2.38",
     "title": "Patch Notes 2.2.38",

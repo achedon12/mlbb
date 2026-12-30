@@ -1,4 +1,196 @@
 {
+  "2.2.38a": {
+    "version": "2.2.38a",
+    "title": "Patch 2.2.38a",
+    "date": "2026-12-24",
+    "link": "https://liquipedia.net/mobilelegends/Patch_2.2.38a",
+    "source": "liquipedia",
+    "liquipedia": "https://liquipedia.net/mobilelegends/Patch_2.2.38a",
+    "toc": [
+      {
+        "level": 2,
+        "title": "จากนักออกแบบ",
+        "anchor": "from-the-designers"
+      },
+      {
+        "level": 2,
+        "title": "I. การปรับเปลี่ยนฮีโร่",
+        "anchor": "i-hero-adjustments"
+      }
+    ],
+    "sections": [
+      {
+        "anchor": null,
+        "title": null,
+        "html": "<p>ไฮไลท์ของแพตช์ 2.2.38a:</p>\n<ul><li>การปรับเปลี่ยนฮีโร่</li></ul>",
+        "role": null
+      },
+      {
+        "anchor": "from-the-designers",
+        "title": "จากนักออกแบบ",
+        "html": "<p>จากข้อมูลอันดับและทัวร์นาเมนต์จากแพตช์ล่าสุด เราได้ปรับแต่งฮีโร่หลายตัวเพื่อให้มีโอกาสดูการเล่นมากขึ้น</p>",
+        "role": null
+      },
+      {
+        "anchor": "i-hero-adjustments",
+        "title": "I. การปรับเปลี่ยนฮีโร่",
+        "html": "",
+        "role": "adjustments"
+      }
+    ],
+    "newHeroes": [],
+    "adjustments": [
+      {
+        "name": "Baxia",
+        "type": "buff",
+        "intro": "ปรับปรุงความเร็วและความเสียหายในการเคลียร์ป่าในช่วงต้นถึงกลางเกมของฮีโร่เล็กน้อย",
+        "sections": [
+          {
+            "name": "Shield of Spirit",
+            "category": "สกิล 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "ความเสียหายพื้นฐาน",
+                "before": "120-220",
+                "after": "140-240"
+              }
+            ]
+          }
+        ],
+        "slug": "baxia"
+      },
+      {
+        "name": "Freya",
+        "type": "adjust",
+        "intro": "ลดแรงกดดันมากเกินไปในช่วงต้นเกม และเพิ่มความเสียหายในช่วงกลางถึงปลายเกมเพื่อชดเชย",
+        "sections": [
+          {
+            "name": "Power of Einherjar",
+            "category": "เฉยๆ",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "HP ฟื้นต่อการรักษา",
+                "before": "20 + 3 * Hero Level (+ 20% Total Physical Attack)",
+                "after": "3 * Hero Level (+ 20% Total Physical Attack)"
+              }
+            ]
+          },
+          {
+            "name": "Valkyrie Descent",
+            "category": "สุดยอด",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "ความเสียหายต่อการโจมตีพื้นฐาน",
+                "before": "100/150/240 (+ 60% Total Physical Attack)",
+                "after": "100/150/240 (+ 75% Total Physical Attack)"
+              }
+            ]
+          }
+        ],
+        "slug": "freya"
+      },
+      {
+        "name": "Kaja",
+        "type": "buff",
+        "intro": "เราได้เพิ่มความถี่ในการร่ายสกิลควบคุมฝูงชนของเขาเล็กน้อย",
+        "sections": [
+          {
+            "name": "Lightning Bomb",
+            "category": "สกิล 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "คูลดาวน์",
+                "before": "14s at all levels",
+                "after": "14-11s"
+              }
+            ]
+          },
+          {
+            "name": "Divine Judgment",
+            "category": "สุดยอด",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "คูลดาวน์",
+                "before": "70-60s",
+                "after": "60-50s"
+              }
+            ]
+          }
+        ],
+        "slug": "kaja"
+      },
+      {
+        "name": "Kalea",
+        "type": "nerf",
+        "intro": "ลดความคล่องตัวและความถี่ในการควบคุมฝูงชนของเธอ",
+        "sections": [
+          {
+            "name": "Tidal Strike",
+            "category": "สกิล 2",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "คูลดาวน์",
+                "before": "16-13s",
+                "after": "20-16s"
+              }
+            ]
+          }
+        ],
+        "slug": "kalea"
+      },
+      {
+        "name": "Karrie",
+        "type": "buff",
+        "intro": "ปรับปรุงความยืดหยุ่นในช่วงกลางถึงปลายเกมของเธอเล็กน้อย",
+        "sections": [
+          {
+            "name": "Phantom Step",
+            "category": "สกิล 2",
+            "type": "buff",
+            "changes": [
+              {
+                "label": "คูลดาวน์",
+                "before": "4.5-3.5s",
+                "after": "4.5-3s"
+              }
+            ]
+          }
+        ],
+        "slug": "karrie"
+      },
+      {
+        "name": "Marcel",
+        "type": "nerf",
+        "intro": "ลดประสิทธิภาพการควบคุมฝูงชนของ Passive",
+        "sections": [
+          {
+            "name": "Platinum Snap",
+            "category": "เฉยๆ",
+            "type": "nerf",
+            "changes": [
+              {
+                "label": "ระยะเวลาของช่วงเวลาแช่แข็ง",
+                "before": "0.4s",
+                "after": "0.2s"
+              }
+            ]
+          }
+        ],
+        "slug": "marcel"
+      }
+    ],
+    "balance": {
+      "buff": 3,
+      "nerf": 2,
+      "adjust": 1
+    }
+  },
   "2.2.38": {
     "version": "2.2.38",
     "title": "Patch Notes 2.2.38",
