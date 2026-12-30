@@ -5938,6 +5938,36 @@
         "lastWeek": "Huling linggong naipadala (Lunes)",
         "lastSent": "Huling pagpapadala",
         "lastError": "Huling error"
+      },
+      "errors": {
+        "lead": "Mga error ng site at ng mga browser, pinagsasama kapag pareho ang mensahe at ang lugar sa code. Bawat isa ay itinatago nang 30 araw mula nang huling makita; binubuksang muli ang naresolbang error na bumalik.",
+        "filters": {
+          "source": "Pinagmulan",
+          "status": "Status"
+        },
+        "sources": {
+          "all": "Lahat",
+          "server": "Server",
+          "browser": "Browser",
+          "bot": "Bot"
+        },
+        "statuses": {
+          "open": "Bukas",
+          "resolved": "Naresolba",
+          "all": "Lahat"
+        },
+        "shown": "{shown} sa {total}, pinakabago muna.",
+        "none": "Walang error para sa mga filter na ito.",
+        "count": "beses",
+        "firstSeen": "Unang nakita",
+        "lastSeen": "Huling nakita",
+        "open": "Bukas",
+        "resolvedOn": "Naresolba noong {date}",
+        "details": "Konteksto ng huling paglitaw",
+        "resolve": "Markahang naresolba",
+        "reopen": "Buksang muli",
+        "failed": "Nabigo ang aksyon, subukang muli.",
+        "gone": "Wala na ang error na ito: i-reload ang page."
       }
     },
     "admin": {
@@ -5957,7 +5987,8 @@
           "events": "Mga event",
           "api": "Pampublikong API",
           "community": "Komunidad",
-          "reports": "Lingguhang ulat"
+          "reports": "Lingguhang ulat",
+          "errors": "Mga error"
         },
         "bot": {
           "overview": "Pangkalahatang-ideya",

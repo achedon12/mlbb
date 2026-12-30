@@ -853,3 +853,24 @@ model WeeklyReport {
   lastError   String?   @db.VarChar(300)
   updatedAt   DateTime  @default(now())
 }
+
+// ── Recorded errors (src/lib/admin/errors*) ──
+
+/// One kind of error, its occurrences counted together: `fingerprint` hashes
+/// the source, the message and the first stack frame of the site's own code,
+/// numbers, ids and query strings masked. `sample` is the context of the last
+/// occurrence, size-capped. A new occurrence of a resolved group reopens it;
+/// a group not seen for 30 days is deleted.
+model ErrorGroup {
+  id          Int       @id @default(autoincrement())
+  fingerprint String    @unique @db.VarChar(64)
+  source      String    @db.VarChar(10)
+  message     String    @db.VarChar(500)
+  sample      Json
+  count       Int       @default(1)
+  firstSeen   DateTime  @default(now())
+  lastSeen    DateTime  @default(now())
+  resolvedAt  DateTime?
+
+  @@index([lastSeen])
+}

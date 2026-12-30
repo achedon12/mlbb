@@ -5938,6 +5938,36 @@
         "lastWeek": "Last week sent (Monday)",
         "lastSent": "Last sent",
         "lastError": "Last error"
+      },
+      "errors": {
+        "lead": "Site and browser errors, grouped when the message and the place in the code are the same. Each is kept 30 days after it was last seen; a resolved error that comes back is reopened.",
+        "filters": {
+          "source": "Source",
+          "status": "Status"
+        },
+        "sources": {
+          "all": "All",
+          "server": "Server",
+          "browser": "Browser",
+          "bot": "Bot"
+        },
+        "statuses": {
+          "open": "Open",
+          "resolved": "Resolved",
+          "all": "All"
+        },
+        "shown": "{shown} of {total}, most recent first.",
+        "none": "No errors for these filters.",
+        "count": "times",
+        "firstSeen": "First seen",
+        "lastSeen": "Last seen",
+        "open": "Open",
+        "resolvedOn": "Resolved on {date}",
+        "details": "Context of the last occurrence",
+        "resolve": "Mark resolved",
+        "reopen": "Reopen",
+        "failed": "The action failed, try again.",
+        "gone": "This error no longer exists: reload the page."
       }
     },
     "admin": {
@@ -5957,7 +5987,8 @@
           "events": "Events",
           "api": "Public API",
           "community": "Community",
-          "reports": "Weekly report"
+          "reports": "Weekly report",
+          "errors": "Errors"
         },
         "bot": {
           "overview": "Overview",

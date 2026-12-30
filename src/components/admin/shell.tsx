@@ -1,6 +1,7 @@
 import {
   Activity,
   Bot,
+  Bug,
   CalendarCheck,
   FileText,
   FileBarChart,
@@ -47,6 +48,7 @@ const NAV = {
     { key: "api", href: "/account/admin/api", icon: Webhook },
     { key: "community", href: "/account/admin/community", icon: Users },
     { key: "reports", href: "/account/admin/reports", icon: FileBarChart },
+    { key: "errors", href: "/account/admin/errors", icon: Bug },
   ],
   bot: [
     { key: "overview", href: "/bot/admin", icon: Activity },
