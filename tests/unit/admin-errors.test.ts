@@ -26,6 +26,7 @@ const store = vi.hoisted(() => ({
     updateMany: vi.fn<(a: unknown) => Promise<{ count: number }>>(async () => ({ count: 1 })),
     create: vi.fn<(a: unknown) => Promise<unknown>>(async () => ({})),
     deleteMany: vi.fn<(a: unknown) => Promise<{ count: number }>>(async () => ({ count: 2 })),
+    count: vi.fn<(a: unknown) => Promise<number>>(async () => 0),
   },
 }));
 vi.mock("@/lib/db", () => ({ databaseConfigured: () => true, db: () => ({ errorGroup: store.errorGroup }) }));
@@ -37,7 +38,7 @@ const hook = vi.hoisted(() => ({
 vi.mock("@/lib/admin/weekly-report-server", () => ({ reportWebhookUrl: hook.url, postWebhook: hook.post }));
 
 const { createThrottle, describeError, errorFilters, fingerprint, firstFrame, normalise, trimSample } = await import("@/lib/admin/errors");
-const { alertAllowed, alertNewError, ALERTS_PER_HOUR, errorRecorder, purgeErrorGroups, writeErrorGroup } = await import("@/lib/admin/errors-server");
+const { alertBudget, alertEmbed, alertNewError, ALERTS_PER_HOUR, BROWSER_NEW_PER_HOUR, BROWSER_OPEN_MAX, errorRecorder, inertText, purgeErrorGroups, writeErrorGroup } = await import("@/lib/admin/errors-server");
 const { log, logError, setErrorSink } = await import("@/lib/log");
 const { readBotConfig } = await import("@/lib/bot/config");
 const { sealSession } = await import("@/lib/bot/session");
@@ -236,18 +237,118 @@ describe("storage", () => {
 });
 
 describe("new error alerts", () => {
-  const entry = describeError("sync failed", { error: "boom" });
-
-  it("posts only when the report's webhook is set, ten an hour at most", async () => {
-    hook.url.mockResolvedValueOnce(null);
-    await alertNewError(entry, hook.post);
-    expect(hook.post).not.toHaveBeenCalled();
-
+  const server = describeError("sync failed", { error: "boom" });
+  const browser = describeError("browser error", { source: "client", message: "@everyone free skins https://evil.example" });
+  const HOUR = 3600_000;
+  beforeEach(() => {
+    hook.post.mockClear();
     hook.url.mockResolvedValue("https://discord.com/api/webhooks/1/x");
-    for (let i = 0; i < ALERTS_PER_HOUR + 5; i++) await alertNewError(entry, hook.post);
-    // The unconfigured round counted towards the hour too.
-    expect(hook.post).toHaveBeenCalledTimes(ALERTS_PER_HOUR - 1);
-    expect(alertAllowed(Date.now() + 3600_000)).toBe(true);
+  });
+  const texts = () => (hook.post.mock.calls as unknown as [string, { title: string; description?: string }[]][]).map(([, [embed]]) => `${embed.title} ${embed.description}`);
+
+  it("posts only when the report's webhook is set", async () => {
+    hook.url.mockResolvedValueOnce(null);
+    await alertNewError(server, hook.post, 1 * HOUR);
+    expect(hook.post).not.toHaveBeenCalled();
+  });
+
+  it("keeps a budget per source, then says once that the next ones are suppressed", async () => {
+    const at = 10 * HOUR;
+    for (let i = 0; i < 10; i++) await alertNewError(browser, hook.post, at);
+    expect(hook.post).toHaveBeenCalledTimes(ALERTS_PER_HOUR.browser + 1);
+    expect(texts().at(-1)).toContain("suspendues");
+    // The browser's flood leaves the server's budget whole.
+    for (let i = 0; i < 15; i++) await alertNewError(server, hook.post, at);
+    expect(hook.post).toHaveBeenCalledTimes(ALERTS_PER_HOUR.browser + 1 + ALERTS_PER_HOUR.server + 1);
+    expect(alertBudget("server", at + HOUR)).toBe("send");
+  });
+
+  it("never quotes a browser's words, and makes a server message inert", async () => {
+    expect(alertEmbed(browser, "send")).toEqual({ title: "Nouvelle erreur navigateur", description: expect.stringMatching(/\/fr\/account\/admin\/errors$/), color: expect.any(Number) });
+    expect(JSON.stringify(alertEmbed(browser, "send"))).not.toContain("everyone");
+    const text = inertText("@everyone [click](https://evil.example/x) `code`\n**bold** <@&123> line two");
+    expect(text).toMatch(/^`[^`]+`$/);
+    expect(text).not.toMatch(/https:\/\/|\]\(|\n|\*\*|<@/);
+    expect(text).toContain("@\u200beveryone");
+    expect(text).toContain("evil.example");
+  });
+
+  it("sends the webhook with mentions off", async () => {
+    const actual = await vi.importActual<typeof import("@/lib/admin/weekly-report-server")>("@/lib/admin/weekly-report-server");
+    const fetcher = vi.fn(async () => new Response(null, { status: 204 }));
+    await actual.postWebhook("https://discord.com/api/webhooks/1/x", [alertEmbed(server, "send")], fetcher as unknown as typeof fetch);
+    const sent = JSON.parse(String((fetcher.mock.calls[0] as unknown as [string, RequestInit])[1].body));
+    expect(sent.allowed_mentions).toEqual({ parse: [] });
+  });
+});
+
+describe("hostile browser input", () => {
+  const fast = (run: () => unknown) => {
+    const start = performance.now();
+    run();
+    return performance.now() - start;
+  };
+
+  it("runs in linear time on pathological stacks and messages", () => {
+    const huge = 200_000;
+    const inputs = [
+      "at " + " ".repeat(huge) + "x",
+      "a@" + ":1".repeat(huge / 2),
+      "@".repeat(huge) + ":1",
+      "?" + "a".repeat(huge),
+      "?token" + "x".repeat(huge) + "=",
+      "&".repeat(huge) + "=1",
+      "1a".repeat(huge / 2),
+      ("x".repeat(400) + "\n").repeat(5_000),
+    ];
+    for (const text of inputs) {
+      expect(fast(() => describeError("browser error", { source: "client", message: text, stack: text, path: text }))).toBeLessThan(250);
+      expect(fast(() => inertText(text))).toBeLessThan(50);
+    }
+  });
+
+  it("folds new keys once the throttle is full, instead of growing", () => {
+    const write = vi.fn<(e: string, n: number) => Promise<undefined>>(async () => undefined);
+    const record = createThrottle(write, { keysMax: 2, overflowOf: (e: string) => ["overflow", `folded ${e}`] });
+    record("a", "a");
+    record("b", "b");
+    record("c", "c");
+    record("d", "d");
+    expect(write.mock.calls.map(([e]) => e)).toEqual(["a", "b", "folded c"]);
+    const dropper = vi.fn<(e: string, n: number) => Promise<undefined>>(async () => undefined);
+    const strict = createThrottle(dropper, { keysMax: 1 });
+    strict("a", "a");
+    strict("b", "b");
+    expect(dropper).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("browser group cap", () => {
+  beforeEach(() => {
+    store.errorGroup.updateMany.mockReset().mockResolvedValue({ count: 0 });
+    store.errorGroup.create.mockReset().mockResolvedValue({});
+    store.errorGroup.count.mockReset().mockResolvedValue(0);
+  });
+  const report = (i: number) => describeError("browser error", { source: "client", message: `failure kind ${"abcdefghij"[i % 10]}${"klmnopqrst"[Math.floor(i / 10) % 10]}` });
+  const created = () => store.errorGroup.create.mock.calls.map(([a]) => (a as { data: { fingerprint: string } }).data.fingerprint);
+
+  it("folds new browser groups into one past 500 open", async () => {
+    store.errorGroup.count.mockResolvedValue(BROWSER_OPEN_MAX);
+    expect(await writeErrorGroup(report(1), 1, new Date("2027-01-01T00:00:00Z"))).toBe("folded");
+    expect(created()).toEqual(["browser:overflow"]);
+    // The overflow group exists: counted, not created again.
+    store.errorGroup.updateMany.mockResolvedValueOnce({ count: 0 }).mockResolvedValueOnce({ count: 1 });
+    expect(await writeErrorGroup(report(2), 3, new Date("2027-01-01T00:00:01Z"))).toBe("folded");
+    expect(store.errorGroup.updateMany).toHaveBeenLastCalledWith({ where: { fingerprint: "browser:overflow" }, data: expect.objectContaining({ count: { increment: 3 } }) });
+    expect(created()).toHaveLength(1);
+  });
+
+  it("creates at most 20 new browser groups an hour, server ones still free", async () => {
+    const at = new Date("2027-02-01T00:00:00Z");
+    for (let i = 0; i < BROWSER_NEW_PER_HOUR + 3; i++) await writeErrorGroup(report(i), 1, at);
+    expect(created().filter((f) => f !== "browser:overflow")).toHaveLength(BROWSER_NEW_PER_HOUR);
+    expect(created().filter((f) => f === "browser:overflow")).toHaveLength(3);
+    expect(await writeErrorGroup(describeError("sync failed", { error: "new" }), 1, at)).toBe("created");
   });
 });
 

@@ -2,7 +2,8 @@ import type { Prisma } from "@/generated/prisma/client";
 import { databaseConfigured, db } from "@/lib/db";
 import { setErrorSink } from "@/lib/log";
 import { site } from "@/lib/site";
-import { createThrottle, describeError, ERROR_RETENTION_DAYS, type ErrorEntry, type ErrorSource, type ErrorStatus } from "./errors";
+import { createThrottle, describeError, ERROR_RETENTION_DAYS, overflowEntry, type ErrorEntry, type ErrorSource, type ErrorStatus } from "./errors";
+import type { DiscordEmbed } from "./weekly-report";
 import { postWebhook, reportWebhookUrl } from "./weekly-report-server";
 
 /**
@@ -12,48 +13,100 @@ import { postWebhook, reportWebhookUrl } from "./weekly-report-server";
 
 const DAY_MS = 24 * 3600 * 1000;
 
-/** Adds `count` occurrences to the group, reopened; creates it on the first one. */
-export async function writeErrorGroup(entry: ErrorEntry, count: number, now = new Date()): Promise<"created" | "updated"> {
-  const seen = { source: entry.source, message: entry.message, sample: entry.sample as Prisma.InputJsonValue, lastSeen: now, resolvedAt: null };
-  const bump = () => db().errorGroup.updateMany({ where: { fingerprint: entry.fingerprint }, data: { ...seen, count: { increment: count } } });
-  if ((await bump()).count) return "updated";
+/**
+ * Browser reports come from a public route, from any number of addresses: new browser groups are created at
+ * most 20 an hour (per process) and while fewer than 500 are open. Past either, they join `browser:overflow`.
+ */
+export const BROWSER_NEW_PER_HOUR = 20;
+export const BROWSER_OPEN_MAX = 500;
+const browserNew = { start: 0, count: 0 };
+
+async function browserRoomFor(now: Date): Promise<boolean> {
+  const at = now.getTime();
+  if (at - browserNew.start >= 3600_000) Object.assign(browserNew, { start: at, count: 0 });
+  if (browserNew.count >= BROWSER_NEW_PER_HOUR) return false;
+  if ((await db().errorGroup.count({ where: { source: "browser", resolvedAt: null } })) >= BROWSER_OPEN_MAX) return false;
+  browserNew.count += 1;
+  return true;
+}
+
+/** Adds `count` occurrences to the group, reopened; creates it on the first one (or folds a browser one). */
+export async function writeErrorGroup(given: ErrorEntry, count: number, now = new Date()): Promise<"created" | "updated" | "folded"> {
+  const bump = (entry: ErrorEntry) =>
+    db().errorGroup.updateMany({
+      where: { fingerprint: entry.fingerprint },
+      data: { source: entry.source, message: entry.message, sample: entry.sample as Prisma.InputJsonValue, lastSeen: now, resolvedAt: null, count: { increment: count } },
+    });
+  if ((await bump(given)).count) return "updated";
+  const folded = given.source === "browser" && !given.fingerprint.endsWith(":overflow") && !(await browserRoomFor(now));
+  const entry = folded ? overflowEntry(given) : given;
+  if (folded && (await bump(entry)).count) return "folded";
   try {
-    await db().errorGroup.create({ data: { fingerprint: entry.fingerprint, ...seen, count, firstSeen: now } });
-    return "created";
+    await db().errorGroup.create({
+      data: { fingerprint: entry.fingerprint, source: entry.source, message: entry.message, sample: entry.sample as Prisma.InputJsonValue, count, firstSeen: now, lastSeen: now },
+    });
+    return folded ? "folded" : "created";
   } catch (error) {
     // The other app slot created it in between.
     if ((error as { code?: unknown } | null)?.code !== "P2002") throw error;
-    await bump();
-    return "updated";
+    await bump(entry);
+    return folded ? "folded" : "updated";
   }
 }
 
 // -- New error alerts ----------------------------------------------------------
 
-export const ALERTS_PER_HOUR = 10;
+/**
+ * Budgets an hour per process, one per source, so browser reports (public, hostile) never use up the server's.
+ * The first alert past a budget is replaced by one "suppressed" line, then nothing until the hour ends.
+ */
+export const ALERTS_PER_HOUR: Record<ErrorSource, number> = { server: 10, bot: 10, browser: 3 };
 const ALERT_COLOR = 0xe5484d;
-const alerts = { start: 0, count: 0 };
+const ADMIN_PAGE = "/fr/account/admin/errors";
+const budgets = new Map<ErrorSource, { start: number; count: number }>();
 
-/** At most ten an hour per process, so a broken release does not flood the channel. */
-export function alertAllowed(now = Date.now()): boolean {
-  if (now - alerts.start >= 3600_000) Object.assign(alerts, { start: now, count: 0 });
-  if (alerts.count >= ALERTS_PER_HOUR) return false;
-  alerts.count += 1;
-  return true;
+export function alertBudget(source: ErrorSource, now = Date.now()): "send" | "suppressed" | "drop" {
+  let budget = budgets.get(source);
+  if (!budget || now - budget.start >= 3600_000) budgets.set(source, (budget = { start: now, count: 0 }));
+  budget.count += 1;
+  if (budget.count <= ALERTS_PER_HOUR[source]) return "send";
+  return budget.count === ALERTS_PER_HOUR[source] + 1 ? "suppressed" : "drop";
+}
+
+/**
+ * A message made inert for Discord: one line, no backticks, Markdown or link syntax, addresses defanged; shown
+ * in inline code. Mentions are off in the payload too (`postWebhook`).
+ */
+export function inertText(text: string, max = 200): string {
+  const flat = text
+    .slice(0, max * 2)
+    .replace(/[\r\n\t]+/g, " ")
+    .replace(/[`*_~|>#[\]()<\\]/g, "")
+    .replace(/:\/\//g, "[:]//")
+    .replace(/@/g, "@\u200b")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, max);
+  return `\`${flat || "?"}\``;
+}
+
+/** The alert's text: never the browser's own words, which anyone can send to `/api/log`. */
+export function alertEmbed(entry: ErrorEntry, kind: "send" | "suppressed"): DiscordEmbed {
+  const link = `${site.url}${ADMIN_PAGE}`;
+  if (kind === "suppressed") {
+    return { title: `Alertes « ${entry.source} » suspendues`, description: `Trop de nouvelles erreurs : les suivantes de cette heure ne sont plus signalées.\n${link}`, color: ALERT_COLOR };
+  }
+  if (entry.source === "browser") return { title: "Nouvelle erreur navigateur", description: link, color: ALERT_COLOR };
+  return { title: `Nouvelle erreur (${entry.source})`, description: `${inertText(entry.message)}\n${link}`, color: ALERT_COLOR };
 }
 
 /** One line to the weekly report's channel when it is set. The address is never logged; a failure is dropped. */
-export async function alertNewError(entry: ErrorEntry, post: typeof postWebhook = postWebhook): Promise<void> {
-  if (!alertAllowed()) return;
+export async function alertNewError(entry: ErrorEntry, post: typeof postWebhook = postWebhook, now = Date.now()): Promise<void> {
+  const kind = alertBudget(entry.source, now);
+  if (kind === "drop") return;
   const url = await reportWebhookUrl().catch(() => null);
   if (!url) return;
-  await post(url, [
-    {
-      title: `Nouvelle erreur (${entry.source})`,
-      description: `${entry.message.slice(0, 300)}\n${site.url}/fr/account/admin/errors`,
-      color: ALERT_COLOR,
-    },
-  ]).catch(() => undefined);
+  await post(url, [alertEmbed(entry, kind)]).catch(() => undefined);
 }
 
 // -- Recording -----------------------------------------------------------------
@@ -69,7 +122,7 @@ function writeFailed(): void {
 }
 
 export function errorRecorder(write: (entry: ErrorEntry, count: number) => Promise<unknown> = recordAndAlert) {
-  const throttled = createThrottle<ErrorEntry>(write, { failed: writeFailed });
+  const throttled = createThrottle<ErrorEntry>(write, { failed: writeFailed, overflowOf: (entry) => [`${entry.source}:overflow`, overflowEntry(entry)] });
   return (message: string, context: Record<string, unknown>) => {
     const entry = describeError(message, context);
     throttled(entry.fingerprint, entry);
