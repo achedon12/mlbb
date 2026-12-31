@@ -167,12 +167,15 @@ export async function purgeErrorGroups(now = new Date()): Promise<number> {
 let started = false;
 
 /** From instrumentation: errors recorded from now on, the old groups purged at startup then daily. Once per process. */
+const PURGE_DELAY_MS = 5 * 60_000;
+
 export function startErrorGroups(): void {
   if (started || !databaseConfigured()) return;
   started = true;
   setErrorSink(errorRecorder());
   const purge = () => void purgeErrorGroups().catch(writeFailed);
-  purge();
+  // Not at boot: a new container is busy and the purge can wait.
+  setTimeout(purge, PURGE_DELAY_MS).unref();
   setInterval(purge, DAY_MS).unref();
 }
 
