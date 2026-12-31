@@ -34,8 +34,13 @@ async function chores(retries = RETRIES): Promise<void> {
     const linkedRoles = await dropOrphanLinkedRoles();
     if (purged.guilds || purged.logs || cards || linkedRoles) await log("info", "discord bot: retention", { ...purged, cards, linkedRoles });
   } catch (error) {
-    await logError("discord bot: startup chores failed", error);
-    if (retries > 0) setTimeout(() => void chores(retries - 1), RETRY_MS).unref();
+    // A new container is still warming up and the database can answer late: only the last try is an error.
+    if (retries > 0) {
+      await log("warning", "discord bot: chores postponed", { error: error instanceof Error ? error.message : String(error), retriesLeft: retries });
+      setTimeout(() => void chores(retries - 1), RETRY_MS).unref();
+    } else {
+      await logError("discord bot: startup chores failed", error);
+    }
   }
 }
 
