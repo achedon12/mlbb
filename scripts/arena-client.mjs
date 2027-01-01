@@ -1,7 +1,7 @@
 /**
  * Single client for the community API (arena.rone.dev), a free one-person service limited to 50 requests
  * per 10 s. As its author asked: each address fetched once per run, answers cached on disk, requests
- * spaced out (defaults stay under 29 per 10 s; 429/503 honour Retry-After). Failures are not cached; 404s are.
+ * spaced out (defaults stay at 20 per 10 s, the service allows 25; 429/503 honour Retry-After). Failures are not cached; 404s are.
  */
 import { createHash } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
@@ -52,7 +52,7 @@ function retryAfter(header) {
 export function createArenaClient({
   userAgent,
   cacheDir = null,
-  minInterval = 350,
+  minInterval = 500,
   inFlight = 3,
   timeout = 30000,
   fetch: fetchImpl = globalThis.fetch,

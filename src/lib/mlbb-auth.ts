@@ -78,14 +78,14 @@ const moonton = createBreaker();
 
 /**
  * Every visitor's calls to arena.rone.dev leave from this server's address,
- * and the service allows 50 requests per 10 s per address. One shared budget:
- * 15 calls at once, then 3 a second, so at most 45 in any 10 s. A busy moment
+ * and the service allows 25 requests per 10 s per address (since 31 December 2026). One shared budget:
+ * 6 calls at once, then 1.5 a second, so at most 21 in any 10 s, leaving room for the data sync's ranking step. A busy moment
  * queues calls for a second or two instead of drawing 429s that pause the
  * service for everyone. Signing in and the profile pass before match lists
  * and details.
  */
-const ARENA_BURST = 15;
-const ARENA_PER_SECOND = 3;
+const ARENA_BURST = 6;
+const ARENA_PER_SECOND = 1.5;
 /** Past this wait, a call gives up: the page shows "unavailable" rather than hanging. */
 const ARENA_MAX_WAIT_MS = 5000;
 const arenaGate = createRateGate({ burst: ARENA_BURST, perSecond: ARENA_PER_SECOND, maxWaitMs: ARENA_MAX_WAIT_MS });

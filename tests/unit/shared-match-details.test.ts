@@ -56,7 +56,7 @@ describe("detailMatch shared between the players of a match", () => {
 });
 
 describe("the shared budget for arena.rone.dev", () => {
-  it("lets 15 calls start at once, then 3 a second, whoever makes them", async () => {
+  it("lets 6 calls start at once, then 1.5 a second, whoever makes them", async () => {
     vi.useFakeTimers();
     try {
       const calls = service();
@@ -64,9 +64,9 @@ describe("the shared budget for arena.rone.dev", () => {
         detailMatch(tokenFor(ME.roleId, ME.zoneId, `burst-${i}`), 40, String(5000 + i)),
       );
       await vi.advanceTimersByTimeAsync(0);
-      expect(calls).toHaveLength(15);
-      await vi.advanceTimersByTimeAsync(1_100);
-      expect(calls).toHaveLength(18);
+      expect(calls).toHaveLength(6);
+      await vi.advanceTimersByTimeAsync(1_400);
+      expect(calls).toHaveLength(8);
       // The last ones would wait past 5 s: refused at once, the page says "unavailable".
       await vi.advanceTimersByTimeAsync(10_000);
       const results = await Promise.all(burst);
