@@ -12,13 +12,19 @@ import ru from "./messages/ru.json";
 
 const MESSAGES: Record<Locale, Tree> = { en, fr, it, es, id, fil, th, pt, ru } as unknown as Record<Locale, Tree>;
 
+/**
+ * A page can render before its layout's `notFound()` with any first segment as the locale (`/api/heroes` is the
+ * heroes page in "api"): the default language, so the layout answers 404 instead of the page crashing.
+ */
+const catalog = (locale: Locale): Tree => (Object.hasOwn(MESSAGES, locale) ? MESSAGES[locale] : MESSAGES[DEFAULT_LOCALE]);
+
 /** A missing key falls back on the default language, then on the key itself. */
 export function createT(locale: Locale): T {
-  return createTFrom(MESSAGES[locale], MESSAGES[DEFAULT_LOCALE], { elide: locale === "fr" });
+  return createTFrom(catalog(locale), MESSAGES[DEFAULT_LOCALE], { elide: locale === "fr" });
 }
 
 export function messagesFor(locale: Locale): Tree {
-  return MESSAGES[locale];
+  return catalog(locale);
 }
 
 export type { Tree, T };
@@ -45,7 +51,7 @@ export const PAGE_SECTIONS = ["pages", "emblemData", "tools", "teamUI", "winRate
 const ALWAYS_COMMON = ["pages.notFound"];
 
 function full(locale: Locale): Tree {
-  return merge(MESSAGES[DEFAULT_LOCALE], MESSAGES[locale]);
+  return merge(MESSAGES[DEFAULT_LOCALE], catalog(locale));
 }
 
 function extract(tree: Tree, paths: string[]): Tree {
